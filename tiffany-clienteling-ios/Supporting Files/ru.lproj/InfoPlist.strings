@@ -1,0 +1,8 @@
+"NSCameraUsageDescription" = "Для видео-консультации требуется доступ к вашей камере";
+"NSLocationWhenInUseUsageDescription" = "Видеоконсультации требует доступа к вашему местоположению, если вы хотите поделиться им.";
+"NSMicrophoneUsageDescription" = "Для видео-консультации требуется доступ к вашему микрофону";
+/* InfoPlist.strings
+  MaisonKit
+  Copyright © 2020 LVMH. All rights reserved. */
+"NSPhotoLibraryAddUsageDescription" = "Приложению требуется этот доступ, чтобы добавлять фотографии в вашу библиотеку.";
+"NSPhotoLibraryUsageDescription" = "Этому приложению необходим доступ, чтобы просматривать ваши фотографии и делиться ими через виртуальную консультацию.";

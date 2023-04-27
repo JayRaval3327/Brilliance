@@ -1,0 +1,8 @@
+"NSCameraUsageDescription" = "视频咨询需要访问您的相机";
+"NSLocationWhenInUseUsageDescription" = "如果您要共享位置，视频咨询需要访问您的位置。";
+"NSMicrophoneUsageDescription" = "视频咨询需要使用您的麦克风";
+/* InfoPlist.strings
+  MaisonKit
+  Copyright © 2020 LVMH. All rights reserved. */
+"NSPhotoLibraryAddUsageDescription" = "该应用程序需要此访问权限才能将照片添加到您的库中";
+"NSPhotoLibraryUsageDescription" = "此应用程序需要访问权限才能查看您的照片以通过虚拟咨询共享它们";

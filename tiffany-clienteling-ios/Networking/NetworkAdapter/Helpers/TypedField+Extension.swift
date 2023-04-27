@@ -1,0 +1,88 @@
+// Copyright © 2022 LVMH. All rights reserved.
+
+import MaisonKit
+import StylableSwiftUI
+
+struct CurrencyFormatterFactory {
+    let factory: ((String) -> NumberFormatter)
+}
+
+extension CurrencyFormatterFactory {
+    static let short: CurrencyFormatterFactory = {
+        return CurrencyFormatterFactory(factory: {
+            return NumberFormatter.shortCurrencyFormatter(locale: .autoupdatingCurrent, currencyCode: $0)
+        })
+    }()
+}
+
+extension CurrencyFormatterFactory {
+    static let `default`: CurrencyFormatterFactory = {
+        return CurrencyFormatterFactory(factory: {
+            return NumberFormatter.currencyFormatter(locale: .autoupdatingCurrent, currencyCode: $0)
+        })
+    }()
+}
+
+// MARK: - TypedField
+extension TypedField {
+    init(from typedValue: ITypedValue, dateFormatter: DateFormatter? = nil, currencyFormatter: CurrencyFormatterFactory? = nil, icon: StylistIdentifier? = nil) {
+        let valueParser = MaisonKit.TypedValue(from: typedValue, dateFormatter: dateFormatter, currencyFormatter: currencyFormatter)
+        self = .init(id: typedValue.apiName,
+                     title: MKLocalizedString(typedValue.translationKey ?? "", comment: "The translation for this typed field's title"),
+                     value: valueParser,
+                     isCopyable: typedValue.isCopyable,
+                     icon: icon)
+    }
+}
+
+// MARK: - TypedValue
+extension MaisonKit.TypedValue {
+    init(from typedValue: ITypedValue, dateFormatter: DateFormatter? = nil, currencyFormatter: CurrencyFormatterFactory? = nil) {
+        switch typedValue {
+        case .typedValueBoolean(let val):
+            self = .text(lines: [val.value.map { "\($0)" } ?? Localization.Strings.notAvailable])
+        case .typedValueCurrency(let val):
+            self = Self.parseCurrency(from: val, currencyFormatter: currencyFormatter)
+        case .typedValueDatetime(let val):
+            self = val.value.map { return .datetime($0.value, dateFormatter ?? .default) } ?? .text(lines: [Localization.Strings.notAvailable])
+        case .typedValueMultiPicklist(let val):
+            var value = val.value
+            value = value?.replacingOccurrences(of: "field.emptyValue", with: Localization.Strings.notAvailable)
+            self = .text(lines: [value ?? Localization.Strings.notAvailable])
+        case .typedValueMultiText(let val):
+            self = Self.parseMultiValueText(from: val)
+        case .typedValueNumber(let val):
+            self = .text(lines: [val.value.map { "\($0)" } ?? "N/A"])
+        case .typedValuePicklist(let val):
+            var value = val.value
+            value = value?.replacingOccurrences(of: "field.emptyValue", with: Localization.Strings.notAvailable)
+            self = .text(lines: [value ?? Localization.Strings.notAvailable])
+        case .typedValueText(let val):
+            var value = val.value
+            value = value?.replacingOccurrences(of: "field.emptyValue", with: Localization.Strings.notAvailable)
+            self = .text(lines: [value ?? Localization.Strings.notAvailable])
+        case .typedValueDate(let val):
+            self = val.value.map { return .datetime($0.value, dateFormatter ?? .defaultUTC) } ?? .text(lines: [Localization.Strings.notAvailable])
+        }
+    }
+
+    private static func parseCurrency(from val: TypedValueCurrency, currencyFormatter: CurrencyFormatterFactory? = nil) -> MaisonKit.TypedValue {
+        guard let amount = val.value else {
+            return .text(lines: [Localization.Strings.notAvailable])
+        }
+        let currencyCode = val.currencyCode ?? "EUR"
+        let divisor = val.currencyDivisor
+        return .currency(CurrencyConvertable(fractionalUnitAmount: amount,
+                                             numberOfFractionalUnitsInMonetaryUnit: divisor.map { Int($0) } ?? 1,
+                                             currencyCode: currencyCode), currencyFormatter?.factory(currencyCode))
+    }
+
+    private static func parseMultiValueText(from val: TypedValueMultiText) -> MaisonKit.TypedValue {
+        if var multiValue = val.value?.filter({ !$0.isEmpty }), !multiValue.isEmpty {
+            multiValue = multiValue.map { $0.replacingOccurrences(of: "field.emptyValue", with: Localization.Strings.notAvailable) }
+            return .text(lines: multiValue)
+        } else {
+            return .text(lines: [Localization.Strings.notAvailable])
+        }
+    }
+}

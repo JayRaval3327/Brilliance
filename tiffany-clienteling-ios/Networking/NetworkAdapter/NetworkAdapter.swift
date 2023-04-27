@@ -1,0 +1,90 @@
+// Copyright © 2020 LVMH. All rights reserved.
+
+import Foundation
+import Combine
+import MaisonKit
+import MaisonKitAuth
+import StylableSwiftUI
+
+/// A class like this must be implemented by every client of the library
+final class NetworkAdapter {
+    let networking: MaisonKitNetworking
+
+    var cancellables = Set<AnyCancellable>()
+
+    let appointmentStore = AdapterStore<[AppointmentV2]>()
+    let clientDetailsStore = IdentifiedAdapterStore<ClientDetails, String>()
+    let clientHeaderStore = IdentifiedAdapterStore<ClientHeader, String>()
+    let clientTimelineStore = IdentifiedAdapterStore<ClientTimelineV3, String>()
+
+    private enum Constants {
+        static let currencyCodeKey = "UserDefaultsCurrencyCodeKey"
+        static let storeCodeKey = "UserDefaultsStoreCodeKey"
+    }
+
+    static var currentCurrencyCode: String? {
+        get {
+            UserDefaults.standard.string(forKey: Constants.currencyCodeKey)
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Constants.currencyCodeKey)
+        }
+    }
+
+    static var currentStoreCode: String? {
+        get {
+            UserDefaults.standard.string(forKey: Constants.storeCodeKey)
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Constants.storeCodeKey)
+        }
+    }
+
+    var currentAcceptLanguageHeaderValue: String {
+        // The LVMH API only accepts these languages,
+        // so we map the preferred localization to the first one that we find
+        let acceptedLanguages = ["en", "fr", "it", "ja", "ko", "zh-CN"]
+        let preferredLocalization = Bundle.main.preferredLocalizations.compactMap { localization -> String? in
+            if localization.lowercased() == "zh-hans" {
+                return "zh-CN"
+            }
+            let language = localization.contains("-") ? String(localization.split(separator: "-")[0]) : localization
+            if acceptedLanguages.contains(language) {
+                return localization
+            }
+            return nil
+        }.first ?? "en"
+        return preferredLocalization
+    }
+
+    init() {
+        self.networking = MaisonKitNetworking(tokenRefresher: AuthTokenRefresher(tokenRefreshAdapter: MaisonKitAuth.refreshToken))
+    }
+}
+
+let iconsByFieldApiName: [String: StylistIdentifier] = [
+    "lastPurchaseDate": StylistIdentifier("icon-cart"),
+    "lastContactDate": StylistIdentifier("icon-last-contact"),
+    "advisor": StylistIdentifier("icon-associate"),
+    "cart": StylistIdentifier("icon-cart"),
+    "store": StylistIdentifier("icon-location"),
+    "outreachTemplate": StylistIdentifier("icon-template"),
+    "productShare": StylistIdentifier("icon-cart"),
+    "newsletter": StylistIdentifier("icon-newsletter"),
+    "timespan": StylistIdentifier("icon-calendar"),
+    "team": StylistIdentifier("icon-team")
+]
+
+let titleByFieldApiName: [String: String] = [
+    "lastPurchaseDate": MKLocalizedString("client-list.subtitle.last-purchase-date", comment: "The last purchase date subtitle"),
+    "lastContactDate": MKLocalizedString("client-list.subtitle.last-contact-date", comment: "The last contact date subtitle"),
+    "advisor": MKLocalizedString("client-list.subtitle.advisor", comment: "The advisor subtitle"),
+    "cart": MKLocalizedString("client-list.subtitle.cart", comment: "The cart subtitle"),
+    "store": MKLocalizedString("client-list.subtitle.store", comment: "The store subtitle"),
+    "outreachTemplate": MKLocalizedString("client-list.subtitle.outreach-template", comment: "The outreach template subtitle"),
+    "productShare": MKLocalizedString("client-list.subtitle.product-share", comment: "The product share subtitle"),
+    "newsletter": MKLocalizedString("client-list.subtitle.newsletter", comment: "The newsletter subtitle"),
+    "timespan": MKLocalizedString("client-list.subtitle.timespan", comment: "The timespan subtitle"),
+    "team": MKLocalizedString("client-list.subtitle.team", comment: "The team subtitle"),
+    "mainStoreName": MKLocalizedString("client-list.subtitle.store", comment: "The store subtitle")
+]

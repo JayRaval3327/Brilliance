@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "Video Consultation requires access to your camera.";
+"NSLocationWhenInUseUsageDescription" = "Video Consultation requires access to your location if you are to share it.";
+"NSMicrophoneUsageDescription" = "Video Consultation requires access to your microphone.";
+"NSPhotoLibraryAddUsageDescription" = "The app needs this access to add photos into your library.";
+"NSPhotoLibraryUsageDescription" = "This app needs access to view your photos to share them.";
+"NSFaceIDUsageDescription" = "This app needs access to your face ID.";

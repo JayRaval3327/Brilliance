@@ -1,0 +1,8 @@
+"NSCameraUsageDescription" = "La consultation vidéo nécessite l'accès à votre caméra";
+"NSLocationWhenInUseUsageDescription" = "La consultation vidéo nécessite l'accès à votre position si vous souhaitez la partager.";
+"NSMicrophoneUsageDescription" = "La consultation vidéo nécessite l'accès à votre microphone";
+/* InfoPlist.strings
+  MaisonKit
+  Copyright © 2020 LVMH. All rights reserved. */
+"NSPhotoLibraryAddUsageDescription" = "L'application a besoin de cet accès pour ajouter des photos dans votre bibliothèque";
+"NSPhotoLibraryUsageDescription" = "Cette application a besoin d'un accès pour visualiser vos photos afin de les partager via la Consultation Virtuelle";

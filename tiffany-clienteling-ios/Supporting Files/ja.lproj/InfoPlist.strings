@@ -1,0 +1,8 @@
+"NSCameraUsageDescription" = "ビデオ相談にはカメラへのアクセスが必要です";
+"NSLocationWhenInUseUsageDescription" = "あなたがそれを共有することになっているならば、ビデオ相談はあなたの場所へのアクセスを必要とします。";
+"NSMicrophoneUsageDescription" = "ビデオ相談にはマイクへのアクセスが必要です";
+/* InfoPlist.strings
+  MaisonKit
+  Copyright © 2020 LVMH. All rights reserved. */
+"NSPhotoLibraryAddUsageDescription" = "ライブラリに写真を追加するには、アプリにこのアクセス権が必要です";
+"NSPhotoLibraryUsageDescription" = "このアプリは、仮想相談を介して写真を共有するために写真を表示するためのアクセスが必要です";

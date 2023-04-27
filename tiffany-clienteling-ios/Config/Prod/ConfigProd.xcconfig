@@ -1,0 +1,12 @@
+// Copyright © 2022 LVMH. All rights reserved.
+
+// Configuration settings file format documentation can be found at:
+// https://help.apple.com/xcode/#/dev745c5c974
+
+URL_SCHEME=lvmh
+CLIENT_ID=0oa39gbmop9G3bK0E417
+AUTH_URL=https:/$()/lvmh-sandbox.okta.com/oauth2/aus39dsjh2BHqhXAR417/v1/authorize
+TOKEN_URL=https:/$()/lvmh-sandbox.okta.com/oauth2/aus39dsjh2BHqhXAR417/v1/token
+RETURN_URL=lvmh:/$()/login-success
+BUNDLE_DISPLAY_NAME=MaisonKit
+ENVIRONMENT=prod

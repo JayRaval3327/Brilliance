@@ -1,0 +1,8 @@
+"NSCameraUsageDescription" = "화상 상담은 카메라에 액세스해야 합니다.";
+"NSLocationWhenInUseUsageDescription" = "영상 상담을 하려면 내 위치에 대한 액세스 권한이 필요합니다.";
+"NSMicrophoneUsageDescription" = "화상 상담을 위해서는 마이크에 액세스해야 합니다.";
+/* InfoPlist.strings
+  MaisonKit
+  Copyright © 2020 LVMH. All rights reserved. */
+"NSPhotoLibraryAddUsageDescription" = "앱에서 라이브러리에 사진을 추가하려면 이 액세스 권한이 필요합니다.";
+"NSPhotoLibraryUsageDescription" = "가상 상담을 통해 사진을 공유하려면 이 앱에 액세스 권한이 필요합니다.";
