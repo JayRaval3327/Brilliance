@@ -40,12 +40,19 @@ struct MockClientListAdapter: ClientListAdapter {
             createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false),
             createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false)
         ]
-        return Just(.success(ClientListSection(featured: ClientListSectionDisplayable(title: "Featured lists",
-                                                                                      listTypeIdentifier: "identifier",
-                                                                                      clientLists: featuredLists),
-                                               personal: ClientListSectionDisplayable(title: "Personal lists",
-                                                                                      listTypeIdentifier: "identifier2",
-                                                                                      clientLists: personalLists))))
+        let featured = ClientListSectionDisplayable(title: "Featured lists",
+                                                           listTypeIdentifier: "identifier",
+                                                           clientLists: featuredLists)
+        let personal = ClientListSectionDisplayable(title: "Personal lists",
+                                                           listTypeIdentifier: "identifier2",
+                                                           clientLists: personalLists)
+        let global = ClientListSectionDisplayable(title: "Global lists",
+                                                  actions: [.createClientListAction()],
+                                                  listTypeIdentifier: "identifier3",
+                                                  clientLists: featuredLists + personalLists,
+                                                  presenter: .paged())
+        return Just(.success(ClientListSection(personal: personal,
+                                               allSections: [global, featured])))
         .setFailureType(to: Error.self)
         .delay(for: 0.2, scheduler: DispatchQueue.main)
         .eraseToAnyPublisher()
@@ -64,20 +71,6 @@ struct MockClientListAdapter: ClientListAdapter {
             .delay(for: 0.2, scheduler: DispatchQueue.main)
             .eraseToAnyPublisher()
     }
-    
-//    func getClientListCreateFields() -> AnyPublisher<Result<CreateClientListFormDisplayable, ErrorDisplayable>, Error> {
-//        let criteriaForm: [FormSection<ClientListFormData>] = [
-//            FormSection(title: "General",
-//                        fields: [
-//                            .bestFitMultipleSelection(title: "Segment", items: [SelectionListItem(id: UUID().uuidString, title: "VIP")], keyPath: \.additionalData[dynamicMember: "segments"]),
-//                            .toggle(title: "Is Contactable", keyPath: \.additionalData[dynamicMember: "contactable"])
-//                        ])
-//        ]
-//        return Just(.success(CreateClientListFormDisplayable(criteriaForm: criteriaForm, data: ClientListFormData(listName: "Some Name"))))
-//            .setFailureType(to: Error.self)
-//            .delay(for: .seconds(1), scheduler: DispatchQueue.main)
-//            .eraseToAnyPublisher()
-//    }
 }
 
 extension MockClientListAdapter {
