@@ -17,7 +17,7 @@ final class NPSDetailsViewController: StylableViewController<NPSDetailsView> {
     }
 
     override var stylistSection: String? {
-        return StylistIdentifier.buildFullIdentifier(for: "clients", variant: "profile")
+        return "clients/profile"
     }
 
     override func viewDidLoad() {

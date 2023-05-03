@@ -4,6 +4,7 @@ import Foundation
 import Combine
 import MaisonKit
 import StylableSwiftUI
+import MaisonKitUI
 
 extension NetworkAdapter: Client360Adapter {
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {

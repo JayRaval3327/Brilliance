@@ -52,18 +52,22 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let tokenEndpoint = URL(string: Config.default.tokenURL)!
         MaisonKitAuth.configure(withAuthURL: authorizationEndpoint, tokenURL: tokenEndpoint)
 
-        let createLoginController: (AuthenticationDelegate) -> UIViewController = { delegate in
-            return self.createLoginController(factory: factory, delegate: delegate)
-        }
+//        let createLoginController: (AuthenticationDelegate) -> UIViewController = { delegate in
+//            return self.createLoginController(factory: factory, delegate: delegate)
+//        }
 
         self.setupLogoutListeners()
         UNUserNotificationCenter.current().delegate = self
 
-        self.appCoordinator = AppCoordinator(window: self.window,
-                                             stylist: stylist,
-                                             delegate: self,
-                                             loginControllerFactory: createLoginController,
-                                             mainControllerFactory: createMainController)
+//        self.appCoordinator = AppCoordinator(window: self.window,
+//                                             stylist: stylist,
+//                                             delegate: self,
+//                                             loginControllerFactory: createLoginController,
+//                                             mainControllerFactory: createMainController)
+
+        /// temporary code to remove once  authentication is established
+        self.window?.rootViewController = createMainController()
+        self.window?.makeKeyAndVisible()
 
         if let window = self.window {
             self.toastViewPresenter = ToastViewPresenter(window: window, windowScene: windowScene, stylist: stylist, sceneFactory: factory)
@@ -165,9 +169,9 @@ private extension SceneDelegate {
         let viewControllers: [UIViewController] = {
             let allControllers = [
                 self.buildClientsTab(factory: factory),
-                self.buildDashboardTab(factory: factory),
-                self.buildCatalogTab(factory: factory),
-                self.buildSettingsTab(factory: factory)
+//                self.buildDashboardTab(factory: factory),
+//                self.buildCatalogTab(factory: factory),
+//                self.buildSettingsTab(factory: factory)
             ]
             if Features.manager.isEnabled(.bookAnAppointment) {
                 return [

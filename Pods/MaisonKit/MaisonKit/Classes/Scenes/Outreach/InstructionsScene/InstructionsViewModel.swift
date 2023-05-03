@@ -20,6 +20,7 @@ final class InstructionsViewModel: ObservableObject {
         static let wechatOutreachInstructionTitle = MKLocalizedString("outreach.instructions.title.wechat", comment: "The outreach instructions title for wechat")
         static let lineOutreachInstructionTitle = MKLocalizedString("outreach.instructions.title.line", comment: "The outreach instructions title for line")
         static let kakaoOutreachInstructionTitle = MKLocalizedString("outreach.instructions.title.kakao", comment: "The outreach instructions title for Kakao")
+        static let outlookOutreachInstructionTitle = MKLocalizedString("outreach.instructions.title.outlook", comment: "The outreach instructions title for outlook")
 
         static let smsDontForgetMessage = MKLocalizedString("outreach.instructions.dont-forget.message.sms",
                                                             comment: "The message for the don't forget part of the instructions for sms")
@@ -35,11 +36,15 @@ final class InstructionsViewModel: ObservableObject {
                                                              comment: "The message for the don't forget part of the instructions for line")
         static let kakaoDontForgetMessage = MKLocalizedString("outreach.instructions.dont-forget.message.kakao",
                                                               comment: "The message for the don't forget part of the instructions for line")
+        static let outlookDontForgetMessage = MKLocalizedString("outreach.instructions.dont-forget.message.outlook",
+                                                              comment: "The message for the don't forget part of the instructions for outlook")
 
         static let smsContinueButtonTitle = MKLocalizedString("outreach.instructions.continue-button.title.sms",
                                                               comment: "The title for the button that sends the user to the third party app for sms")
         static let emailContinueButtonTitle = MKLocalizedString("outreach.instructions.continue-button.title.email",
                                                                 comment: "The title for the button that sends the user to the third party app for email")
+        static let outlookContinueButtonTitle = MKLocalizedString("outreach.instructions.continue-button.title.outlook",
+                                                                comment: "The title for the button that sends the user to the third party app for outlook")
         static let lineWorksContinueButtonTitle = MKLocalizedString("outreach.instructions.continue-button.title.lineworks",
                                                                     comment: "The title for the button that sends the user to lineworks")
         static let whatsappContinueButtonTitle = MKLocalizedString("outreach.instructions.continue-button.title.whatsapp",
@@ -70,6 +75,8 @@ final class InstructionsViewModel: ObservableObject {
             return Labels.smsDontForgetMessage
         case .email:
             return Labels.emailDontForgetMessage
+        case .outlook:
+            return Labels.outlookDontForgetMessage
         case .lineWorks:
             return Labels.lineWorksDontForgetMessage
         case .whatsapp:
@@ -92,6 +99,8 @@ final class InstructionsViewModel: ObservableObject {
             return Labels.smsContinueButtonTitle
         case .email:
             return Labels.emailContinueButtonTitle
+        case .outlook:
+            return Labels.outlookContinueButtonTitle
         case .lineWorks:
             return Labels.lineWorksContinueButtonTitle
         case .whatsapp:
@@ -115,6 +124,8 @@ final class InstructionsViewModel: ObservableObject {
             return InstructionsDisplayable(title: Labels.smsOutreachInstructionTitle, instructions: instructions)
         case .email:
             return InstructionsDisplayable(title: Labels.emailOutreachInstructionTitle, instructions: instructions)
+        case .outlook:
+            return InstructionsDisplayable(title: Labels.outlookOutreachInstructionTitle, instructions: instructions)
         case .lineWorks:
             return InstructionsDisplayable(title: Labels.lineWorksOutreachInstructionTitle, instructions: instructions)
         case .whatsapp:

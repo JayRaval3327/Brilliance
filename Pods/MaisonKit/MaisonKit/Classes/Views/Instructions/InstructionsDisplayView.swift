@@ -4,40 +4,47 @@ import SwiftUI
 
 struct InstructionsDisplayView<Footer: View>: View {
 
+    struct ButtonConfiguration {
+        let buttonTitle: String
+        let buttonIsLoading: Bool
+        let buttonIdentifier: ButtonIdentifier
+        let onButtonTapped: () -> Void
+
+        internal init(buttonTitle: String,
+                      buttonIsLoading: Bool,
+                      buttonIdentifier: ButtonIdentifier = .primary,
+                      onButtonTapped: @escaping () -> Void) {
+            self.buttonTitle = buttonTitle
+            self.buttonIsLoading = buttonIsLoading
+            self.buttonIdentifier = buttonIdentifier
+            self.onButtonTapped = onButtonTapped
+        }
+    }
+
     @Environment(\.isModalPresentationStyle) private var isPresentedModally
 
-    let icon: ImageSource?
-    let title: String
-    let subtitle: String?
-
-    let footerView: (() -> Footer)?
-    let buttonTitle: String
-    let onButtonTapped: () -> Void
-    let buttonIsLoading: Bool
-    let buttonIdentifier: ButtonIdentifier
-    let instructionsDisplayable: InstructionsDisplayable?
-    let instructionsVariant: String?
+    private let icon: ImageSource?
+    private let title: String
+    private let subtitle: String?
+    private let footerView: (() -> Footer)?
+    private let instructionsVariant: String?
+    private let instructionsDisplayable: InstructionsDisplayable?
+    private let buttonConfiguration: ButtonConfiguration?
 
     init(icon: ImageSource?,
          title: String,
          subtitle: String?,
          instructionsDisplayable: InstructionsDisplayable?,
          instructionsVariant: String? = nil,
-         buttonTitle: String,
-         buttonIsLoading: Bool,
-         buttonIdentifier: ButtonIdentifier = .primary,
-         onButtonTapped: @escaping () -> Void,
+         buttonConfiguration: ButtonConfiguration? = nil,
          footerView: (() -> Footer)? = nil) {
         self.icon = icon
         self.title = title
         self.subtitle = subtitle
         self.footerView = footerView
-        self.buttonTitle = buttonTitle
-        self.onButtonTapped = onButtonTapped
-        self.buttonIsLoading = buttonIsLoading
-        self.buttonIdentifier = buttonIdentifier
         self.instructionsDisplayable = instructionsDisplayable
         self.instructionsVariant = instructionsVariant
+        self.buttonConfiguration = buttonConfiguration
     }
 
     var body: some View {
@@ -59,16 +66,18 @@ struct InstructionsDisplayView<Footer: View>: View {
                 }
             }
             self.footerView?().padding(.bottom, 20)
-            self.buildContinueButton()
+            if let buttonConfiguration {
+                self.buildContinueButton(buttonConfiguration)
+            }
         }
     }
 
     @ViewBuilder
-    private func buildContinueButton() -> some View {
-        StyledButton.fullWidthPaddedButton(data: ButtonData(label: self.buttonTitle,
-                                                            action: self.onButtonTapped),
-                                           style: self.buttonIdentifier,
-                                           isLoading: self.buttonIsLoading)
+    private func buildContinueButton(_ buttonConfiguration: ButtonConfiguration) -> some View {
+        StyledButton.fullWidthPaddedButton(data: ButtonData(label: buttonConfiguration.buttonTitle,
+                                                            action: buttonConfiguration.onButtonTapped),
+                                           style: buttonConfiguration.buttonIdentifier,
+                                           isLoading: buttonConfiguration.buttonIsLoading)
     }
 }
 
@@ -78,19 +87,13 @@ extension InstructionsDisplayView where Footer == Never {
          subtitle: String?,
          instructionsDisplayable: InstructionsDisplayable?,
          instructionsVariant: String? = nil,
-         buttonTitle: String,
-         buttonIsLoading: Bool,
-         buttonIdentifier: ButtonIdentifier = .primary,
-         onButtonTapped: @escaping () -> Void) {
+         buttonConfiguration: ButtonConfiguration? = nil) {
         self.icon = icon
         self.title = title
         self.subtitle = subtitle
-        self.buttonTitle = buttonTitle
-        self.onButtonTapped = onButtonTapped
-        self.buttonIsLoading = buttonIsLoading
-        self.buttonIdentifier = buttonIdentifier
         self.instructionsDisplayable = instructionsDisplayable
         self.footerView = nil
         self.instructionsVariant = instructionsVariant
+        self.buttonConfiguration = buttonConfiguration
     }
 }

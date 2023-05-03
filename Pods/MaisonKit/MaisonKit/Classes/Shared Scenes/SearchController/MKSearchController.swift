@@ -33,7 +33,6 @@ final class MKSearchController: UISearchController, StylableStatusBarController 
         self.stylist = stylist
         self.styleContainer = styleContainer
         super.init(searchResultsController: searchResultsController)
-        self.showsSearchResultsController = true
         self.searchBar.returnKeyType = .search
 
         self.stylist.$currentTheme
@@ -43,6 +42,14 @@ final class MKSearchController: UISearchController, StylableStatusBarController 
             .sink { [weak self] _ in
                 self?.styleSearchBar()
             }.store(in: &self.cancellables)
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        // `showsSearchResultsController` loads the `view` of the contained controller and
+        // that's not the behaviour we want because it means we send the analytics for the
+        // screen are sent before it is presented.
+        self.showsSearchResultsController = true
     }
 
     required init?(coder: NSCoder) {

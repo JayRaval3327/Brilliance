@@ -119,7 +119,7 @@ extension InteractionChannel {
             self = .call
         case .sms:
             self = .sms
-        case .email:
+        case .email, .outlook:
             self = .email
         case .whatsapp:
             self = .whatsApp

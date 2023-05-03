@@ -159,7 +159,12 @@ public extension NotificationCenterItem {
     ///   - date: The date of the notification.
     ///   - isRead: Whether the notification has been read or not.
     /// - Returns: A new `NotificationCenterItem` fully configured and translated.
-    static func oneToManyAppointmentStartingSoon(id: String = UUID().uuidString, clientName: String, appointmentID: String, appointmentDate: Date, date: Date, isRead: Bool) -> NotificationCenterItem {
+    static func oneToManyAppointmentStartingSoon(id: String = UUID().uuidString,
+                                                 clientName: String,
+                                                 appointmentID: String,
+                                                 appointmentDate: Date,
+                                                 date: Date,
+                                                 isRead: Bool) -> NotificationCenterItem {
         let minutes = Calendar.current.dateComponents([.minute], from: Date(), to: appointmentDate).minute ?? 0
         return Self.createAppointmentNotificationCenterItem(id: id,
                                                             title: String(format: Labels.oneToManyAppointmentStartingSoon,
@@ -172,7 +177,12 @@ public extension NotificationCenterItem {
     }
 
     // swiftlint:disable:next function_parameter_count
-    private static func createAppointmentNotificationCenterItem(id: String, title: String, clientName: String, appointmentID: String, date: Date, isRead: Bool) -> NotificationCenterItem {
+    private static func createAppointmentNotificationCenterItem(id: String,
+                                                                title: String,
+                                                                clientName: String,
+                                                                appointmentID: String,
+                                                                date: Date,
+                                                                isRead: Bool) -> NotificationCenterItem {
         return NotificationCenterItem(id: id,
                                       icon: .styledImage(identifier: Constants.appointmentsImageIdentifier),
                                       title: title,

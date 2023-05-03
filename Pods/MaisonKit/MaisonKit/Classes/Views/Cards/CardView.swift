@@ -19,11 +19,16 @@ public struct CardView: View {
     public var viewModel: CardViewModel
     private let alignment: HorizontalAlignment
     private let width: CGFloat
+    private let bottomPadding: CGFloat
 
-    public init(viewModel: CardViewModel, alignment: HorizontalAlignment = .leading, width: CGFloat = 130) {
+    public init(viewModel: CardViewModel,
+                alignment: HorizontalAlignment = .leading,
+                width: CGFloat = 130,
+                bottomPadding: CGFloat = 26) {
         self.viewModel = viewModel
         self.alignment = alignment
         self.width = width
+        self.bottomPadding = bottomPadding
     }
 
     public var body: some View {
@@ -53,7 +58,7 @@ public struct CardView: View {
                     .frame(maxWidth: self.width, alignment: .leading)
             }
             .style("background")
-            .padding(.bottom, 26)
+            .padding(.bottom, self.bottomPadding)
         }
     }
 

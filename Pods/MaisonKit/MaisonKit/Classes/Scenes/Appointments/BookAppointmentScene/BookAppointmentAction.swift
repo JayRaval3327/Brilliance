@@ -21,9 +21,6 @@ public extension MenuAction {
                     ToastView.show(text: MKLocalizedString("appointments.appointment-booked.toast.title",
                                                            comment: "The text to show on a toast when an appointment has been successfully booked"),
                                    style: .success)
-                    if !Features.manager.isEnabled(.enableTimelinePublisherRefreshFromImplementation, defaultValue: true) {
-                        NotificationCenter.default.post(name: .outreachCompletedSuccessfullyNotification, object: clientId)
-                    }
                 }
             })
         })

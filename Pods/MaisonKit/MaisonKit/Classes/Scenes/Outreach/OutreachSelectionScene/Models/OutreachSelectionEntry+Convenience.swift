@@ -132,6 +132,23 @@ public extension OutreachSelectionEntry {
                                                 recipient: nil,
                                                 outreachType: .kakao))
     }
+
+    /// Creates a `.outlook` type `OutreachSelectionEntry`
+    /// - Parameters:
+    ///   - recipients: The recipients for the email action.
+    ///   - isPreferred: Whether this action is the preferred action or not
+    /// - Returns: A configured `OutreachSelectionEntry`
+    static func outlook(recipients: [String], isPreferred: Bool = false) -> OutreachSelectionEntry {
+        let item = OutreachSelectionItemDisplayable.outlook(isPreferred: isPreferred)
+        if recipients.count > 1 {
+            return .expandableItem(OutreachSelectionParentEntryItem(item: item,
+                                                                    children: recipients.map { .recipients(for: .outlook, $0) }))
+        } else {
+            return .item(OutreachSelectionEntryItem(item: item,
+                                                    recipient: recipients.first,
+                                                    outreachType: .outlook))
+        }
+    }
 }
 
 private extension OutreachSelectionEntryItem {
@@ -172,6 +189,8 @@ private extension OutreachSelectionItemDisplayable {
                                                      comment: "The name of the app LineWorks")
         static let kakaoAppName = MKLocalizedString("outreach-selection.item.kakao",
                                                      comment: "The name of the app Kakao")
+        static let outlookAppName = MKLocalizedString("outreach-selection.item.outlook",
+                                                     comment: "The name of the app Outlook")
     }
 
     private enum Constants {
@@ -248,5 +267,17 @@ private extension OutreachSelectionItemDisplayable {
                                                 tag: isPreferred ? Labels.isPreferredLabel : nil,
                                                 body: KakaoOutreachAction.isAvailable ? nil : Labels.installAppLabel,
                                                 trailingIcon: KakaoOutreachAction.isAvailable ? nil : Constants.launchAppStoreIcon)
+    }
+
+    /// Creates a `.outlook` type `OutreachSelectionEntry`
+    /// - Parameters:
+    ///   - isPreferred: Whether this action is the preferred action or not
+    /// - Returns: A configured `OutreachSelectionEntry`
+    static func outlook(isPreferred: Bool = false) -> OutreachSelectionItemDisplayable {
+        return OutreachSelectionItemDisplayable(icon: .styledImage(identifier: "icon-email-app"),
+                                                title: Labels.outlookAppName,
+                                                tag: isPreferred ? Labels.isPreferredLabel : nil,
+                                                body: OutlookOutreachAction.isAvailable ? nil : Labels.installAppLabel,
+                                                trailingIcon: OutlookOutreachAction.isAvailable ? nil : Constants.launchAppStoreIcon)
     }
 }

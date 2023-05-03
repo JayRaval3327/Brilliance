@@ -27,9 +27,11 @@ struct InstructionsSceneView: View {
                                 title: Labels.dontForgetTitle,
                                 subtitle: self.viewModel.instructionsSubtitle,
                                 instructionsDisplayable: self.viewModel.instructionsDisplayable,
-                                buttonTitle: self.viewModel.picturesDownload.isLoading ? Labels.savingAssetsTitle : self.viewModel.instructionsButtonTitle,
-                                buttonIsLoading: self.viewModel.picturesDownload.isLoading,
-                                onButtonTapped: self.viewModel.didTapOpenAppButton,
+                                buttonConfiguration: InstructionsDisplayView.ButtonConfiguration(
+                                    buttonTitle: self.viewModel.picturesDownload.isLoading ? Labels.savingAssetsTitle : self.viewModel.instructionsButtonTitle,
+                                    buttonIsLoading: self.viewModel.picturesDownload.isLoading,
+                                    onButtonTapped: self.viewModel.didTapOpenAppButton
+                                ),
                                 footerView: self.viewModel.showSaveImagesToggle ? {
                                     StylableGroup("input[radio-box]") {
                                         Toggle(isOn: self.$viewModel.isToggleOn, label: {

@@ -2,6 +2,7 @@
 
 import Foundation
 import MaisonKit
+import MaisonKitUI
 
 extension FormSchemaPage {
     func formFieldsAsDynamicData() -> [String: Any] {

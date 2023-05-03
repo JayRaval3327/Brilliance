@@ -46,10 +46,12 @@ struct ConfirmAppointmentView: View {
                                     title: self.viewModel.actionType.instructionsTitle,
                                     instructions: [ConfirmAppointmentInstruction(appointment: self.viewModel.appointment)]),
                                 instructionsVariant: "appointment",
-                                buttonTitle: self.viewModel.actionType.buttonTitle,
-                                buttonIsLoading: self.viewModel.isLoading,
-                                buttonIdentifier: self.viewModel.actionType == .delete ? .alert : .primary,
-                                onButtonTapped: self.viewModel.didTapConfirm)
+                                buttonConfiguration: InstructionsDisplayView.ButtonConfiguration(
+                                    buttonTitle: self.viewModel.actionType.buttonTitle,
+                                    buttonIsLoading: self.viewModel.isLoading,
+                                    buttonIdentifier: self.viewModel.actionType == .delete ? .alert : .primary,
+                                    onButtonTapped: self.viewModel.didTapConfirm
+                                ))
         .padding(.horizontal)
         .padding(.bottom)
     }

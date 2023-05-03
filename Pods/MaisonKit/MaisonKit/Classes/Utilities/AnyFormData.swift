@@ -2,7 +2,7 @@
 
 import Foundation
 
-/// A class that can be used to create a generic form where all data is dynamic, and we don't have a
+/// A type that can be used to create a generic form where all data is dynamic, and we don't have a
 /// specific class or struct that we want to model. The underlying data store is a dictionary.
 @dynamicMemberLookup public struct AnyFormData {
 

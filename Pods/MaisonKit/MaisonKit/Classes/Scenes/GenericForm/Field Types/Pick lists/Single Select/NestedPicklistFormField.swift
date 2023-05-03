@@ -1,0 +1,63 @@
+// Copyright © 2023 LVMH. All rights reserved.
+
+import Foundation
+import SwiftUI
+import MaisonKitUI
+import Combine
+
+struct NestedPicklistFormField<Object>: View {
+
+    private let fieldID: FieldID
+    private let title: String?
+    private let subject: CurrentValueSubject<Object, Never>
+    private let items: [SelectionListItem]
+    private let validator: Validation<SelectionListItem?>?
+    private let keyPath: WritableKeyPath<Object, SelectionListItem?>
+    private let actionHandler: (ActionType) -> Void
+    @Binding private var error: GenericForm.FieldError?
+
+    init(fieldID: FieldID,
+         title: String?,
+         subject: CurrentValueSubject<Object, Never>,
+         items: [SelectionListItem],
+         validator: Validation<SelectionListItem?>?,
+         keyPath: WritableKeyPath<Object, SelectionListItem?>,
+         actionHandler: @escaping (ActionType) -> Void,
+         error: Binding<GenericForm.FieldError?>) {
+        self.fieldID = fieldID
+        self.title = title
+        self.subject = subject
+        self.items = items
+        self.validator = validator
+        self.keyPath = keyPath
+        self.actionHandler = actionHandler
+        self._error = error
+    }
+
+    var body: some View {
+        PicklistFormField(fieldID: self.fieldID,
+                          title: self.title,
+                          subject: self.subject,
+                          items: self.items,
+                          validator: self.validator,
+                          keyPath: self.keyPath,
+                          error: self.$error,
+                          trailingIcon: .styledImage(identifier: "icon-right"))
+        .onPicklistTapped {
+            self.actionHandler(.routeDescriptorProvider(routeDescriptorFactory: { onDone in
+                return SingleSelectionListRouteDescriptor(
+                    items: self.items,
+                    selection: self.subject.value[keyPath: self.keyPath]?.id,
+                    title: self.title ?? PicklistFormFieldLabels.selectTitle,
+                    onDismiss: onDone,
+                    doneButtonTitle: Localization.Keys.picklistDoneButtonTitle,
+                    onDone: { controllerToDismiss, selection in
+                        subject.value[keyPath: self.keyPath] = self.items.first(where: { $0.id == selection })
+                        onDone?(controllerToDismiss)
+                    },
+                    shouldShowToolbar: true)
+            },
+                                                        preferredPresentationStyle: .modal))
+        }
+    }
+}

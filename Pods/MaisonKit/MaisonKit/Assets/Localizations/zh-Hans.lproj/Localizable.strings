@@ -242,6 +242,8 @@
 "client360.contact.button-disabled.title" = "没有联系渠道";
 /* Title for the contact button in Client 360 view */
 "client360.contact.button.title" = "联系";
+/* The success toast message to show in client details screen ufter editing the client profile. */
+"client360.details.edit-profile.success-toast-message" = "已编辑客户资料";
 /* The title of the button to start editing a client's profile */
 "client360.details.navigation-bar.trailing.edit" = "编辑";
 /* Title for the client 360 details subview navigation bar */
@@ -362,6 +364,32 @@
 "client360.transactions.sections.pay-by-link.status.title" = "状态";
 /* Title for the transactions screen */
 "client360.transactions.title" = "交易";
+/* The cancel button title when canceling edit/create client process */
+"clients.client-form.cancel-alert.buttons.cancel.title" = "是的,取消";
+/* The continue button title when canceling edit/create client process */
+"clients.client-form.cancel-alert.buttons.continue.title" = "继续编辑";
+/* The cancel alert message when canceling edit/create client process */
+"clients.client-form.cancel-alert.message" = "如果取消,你的更新将不会保存。";
+/* The cancel alert title when canceling edit/create client process */
+"clients.client-form.cancel-alert.title" = "你确定吗？";
+/* The reason to show on the passcode authentication when closing client creation scene */
+"clients.create-client.device-authentication.reason.close-create-client" = "回到应用程序";
+/* The reason to show on the passcode authentication before creating a client */
+"clients.create-client.device-authentication.reason.open-create-client" = "创建一个新客户端";
+/* The title for the 'I agree' button in create client */
+"clients.create-client.navigation-bar.trailing.title" = "我同意";
+/* Message for alert shown when creating a new client. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.create-client.save.error.message" = "保存失败。请重试";
+/* Title for alert shown when creating a new client */
+"clients.create-client.save.error.title" = "保存失败";
+/* Message for alert shown when validation has failed in client creation process. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.create-client.validation.error.message" = "页面验证失败。请重试。";
+/* The instruction in edit client thank screen. The placeholder is the user name. */
+"clients.edit-client-thank-you.instruction" = "请将设备交还给 %1$@。";
+/* The subtitle for thank the client after editing its card. The placeholder is the client name. */
+"clients.edit-client-thank-you.subtitle" = "感谢更新你的卡片。";
+/* The title for thank the client after editing its card. The placeholder is the client name. */
+"clients.edit-client-thank-you.title" = "你好,%1$@！";
 /* The subtitle of the button to confirm changes to a client's record. This explains the action tapping on the button will have. */
 "clients.edit-client.confirmation.confirm-button.subtitle" = "客户将收到通知";
 /* The title of the button to confirm changes to a client's record */
@@ -370,12 +398,22 @@
 "clients.edit-client.confirmation.navigation-bar.title" = "确认更改";
 /* The title for the section that shows the updates that will be applied to the client's profile */
 "clients.edit-client.confirmation.section.title" = "更新";
+/* The reason to show on the passcode authentication when closing edit client scene */
+"clients.edit-client.device-authentication.reason.close-edit-client" = "返回到应用程序";
+/* The reason to show on the passcode authentication before editing a client */
+"clients.edit-client.device-authentication.reason.open-edit-client" = "编辑客户端";
 /* The title of the cancel editing a client's profile */
 "clients.edit-client.navigation-bar.leading.cancel" = "取消";
 /* The title of the screen to edit a client */
 "clients.edit-client.navigation-bar.title" = "编辑客户";
 /* The title of the save button when editing a client's profile */
 "clients.edit-client.navigation-bar.trailing.next" = "下一步";
+/* Message for alert shown when editing a client. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.edit-client.save.error.message" = "保存失败。请重试";
+/* Title for alert shown when editing a client */
+"clients.edit-client.save.error.title" = "保存失败";
+/* Message for alert shown when validation has failed in edit client process. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.edit-client.validation.error.message" = "页面验证失败。请重试。";
 /* The create client button title for in client search */
 "clients.search.create-client-button.title" = "创建新客户端";
 /* Empty view subtitle when there are no clients */
@@ -402,6 +440,14 @@
 "clients.search.recently-searched.help.body" = "您可以使用客户的名字或姓氏、电子邮件、电话号码或客户ID搜索客户。";
 /* The placeholder for the searchbar in client search */
 "clients.search.searchBar.placeholder" = "搜索客户";
+/* The instruction in welcome client screen. The placeholder is the user name. */
+"clients.welcome-client.instruction" = "请将设备交还给 %1$@。";
+/* The close navigation bar button title ion welcome client screen after creating a client */
+"clients.welcome-client.navigation-bar.close.title" = "关闭";
+/* The subtitle for welcome the new client. The placeholder is the client name. */
+"clients.welcome-client.welcome.subtitle" = "感谢加入我们,%1$@,你现在是我们大家庭的一份子了。";
+/* The title for welcome the new client. The placeholder is the client name. */
+"clients.welcome-client.welcome.title" = "欢迎,%1$@！";
 /* The title for the button in the instructions to confirm an appointment */
 "confirm-appointment.button.title" = "确认并发送预约";
 /* The format for the instructions in the appointment. The first placeholder is the date of an appointment, the second placeholder is the time of the appointment and the third placeholder is a theme for the appointment. For example, in English: '12th June at 13:00\nCustomer Care'. */
@@ -434,8 +480,6 @@
 "device-authentication.error.description" = "为了执行这一操作,我们需要使用设备验证。";
 /* The error title to present when the device authentication has failed */
 "device-authentication.error.title" = "设备验证失败";
-/* The reason to show on the passcode authentication before creating a client */
-"device-authentication.reason.create-client" = "创建一个新客户端";
 /* Title for delete appointment button in edit appointment screen */
 "edit-appointment.delete-button.title" = "删除预约";
 /* Title for edit appointment navigation bar */
@@ -486,6 +530,14 @@
 "general.not-available" = "无";
 /* A default message to show in a toast view when a value is copied to the pasteboard */
 "general.value-copied.success.title" = "值已复制";
+/* The default placeholder for the birthday field in generic form */
+"generic-form.birthday.default-placeholder" = "选择一个日期";
+/* The default error message to show if the birthday field failed local validation */
+"generic-form.birthday.validation.error.message" = "无法验证生日";
+/* The default placeholder for the date field in generic form */
+"generic-form.date.default-placeholder" = "选择一个日期";
+/* The default error message to show if the date field failed local validation */
+"generic-form.date.validation.error.message" = "无效的日期";
 /* The title to show instead of the value when the selected value is invalid for birthday field in generic form */
 "generic-form.field.birthday.invalid-selection.title" = "无效的日期";
 /* The default placeholder for birthday field in generic form */
@@ -510,10 +562,38 @@
 "generic-form.field.textarea.characters-count.title" = "%1$li/%2$li";
 /* The default placeholder for time field in generic form */
 "generic-form.field.time.placeholder" = "选择时间";
+/* The title for the clear button in the signature component. Tapping this will remove the signature. */
+"generic-form.fields.signature.clear-button.title" = "清除签名";
+/* The default error message to display when validation fails locally. */
+"generic-form.fields.signature.error.message" = "必须要有签名";
+/* The subtitle for the signature component */
+"generic-form.fields.signature.subtitle" = "如果您同意并认可上述内容,请在此签名";
+/* The title for the signature component */
+"generic-form.fields.signature.title" = "签名";
+/* The default title for a picklist when there are no selected values */
+"generic-form.picklist.default-title" = "选择";
+/* The default message for a picklist when validation failed */
+"generic-form.picklist.validation-failed.message" = "验证失败";
 /* Message for alert shown when saving a generic form */
 "generic-form.save.error.message" = "保存失败。请重试";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "保存失败";
+/* The default error message to show on a toggle form field when validation fails */
+"generic-form.text.validation.error.message" = "无效值";
+/* The default placeholder for the time field in generic form */
+"generic-form.time.default-placeholder" = "选择一个时间";
+/* The default error message to show on a toggle form field when validation fails */
+"generic-form.toggle.validation.error.message" = "无效值";
+/* Title for alert shown when a general form validation error has happened */
+"generic-form.validation.error.title" = "页面验证失败";
+/* The cancel button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.cancel" = "取消";
+/* The done button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.done" = "完成";
+/* The next button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.next" = "下一步";
+/* The title for the navigation bar in a form wizard. The first parameter is the page number and the second is the total number of pages. */
+"generic-form.wizard.navigation-bar.title" = "第 %1$li/%2$li 步";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
 "labeled-value.label.format" = "%1$@ ：";
 /* Title of the delete list button */
@@ -648,6 +728,8 @@
 "outreach-selection.item.line" = "Line";
 /* The name of the app LineWorks */
 "outreach-selection.item.lineworks" = "LineWorks";
+/* The name of the app Outlook */
+"outreach-selection.item.outlook" = "Outlook";
 /* The title for the label to show to allow the user to call a client */
 "outreach-selection.item.phone.label.title" = "电话";
 /* The name of the app SMS */
@@ -678,6 +760,8 @@
 "outreach.instructions.continue-button.title.line" = "使用Line进行下一步";
 /* The title for the button that sends the user to lineworks */
 "outreach.instructions.continue-button.title.lineworks" = "使用Line Works应用进行下一步";
+/* The title for the button that sends the user to the third party app for outlook */
+"outreach.instructions.continue-button.title.outlook" = "继续前往 Outlook 应用程序";
 /* The title for the button that sends the user to the third party app for sms */
 "outreach.instructions.continue-button.title.sms" = "使用信息应用进行下一步";
 /* The title for the button that sends the user to wechat */
@@ -692,6 +776,8 @@
 "outreach.instructions.dont-forget.message.line" = "现在，您将被导向到Line应用以继续并发送信息。";
 /* The message for the don't forget part of the instructions for lineworks */
 "outreach.instructions.dont-forget.message.lineworks" = "现在，您将被导向到Line Works应用以继续并发送信息。";
+/* The message for the don't forget part of the instructions for outlook */
+"outreach.instructions.dont-forget.message.outlook" = "你现在会被重定向到 Outlook 应用程序,你可以在那里继续并发送你的信息。";
 /* The message for the don't forget part of the instructions for sms */
 "outreach.instructions.dont-forget.message.sms" = "现在，您将被导向到短信应用以继续并发送信息。";
 /* The message for the don't forget part of the instructions for wechat */
@@ -718,6 +804,8 @@
 "outreach.instructions.title.line" = "Line的说明";
 /* The outreach instructions title for lineworks */
 "outreach.instructions.title.lineworks" = "Line Works的说明";
+/* The outreach instructions title for outlook */
+"outreach.instructions.title.outlook" = "Outlook 说明";
 /* The outreach instructions title for sms */
 "outreach.instructions.title.sms" = "信息的说明";
 /* The outreach instructions title for wechat */
@@ -922,6 +1010,8 @@
 "product-details.attributes.value-no-items.title" = "无";
 /* Title of close button in navigation bar */
 "product-details.navigation-bar.close.title" = "关闭";
+/* The title of navigation bar in product details screen. The placeholder is the product name. */
+"product-details.navigation-bar.title" = "%@";
 /* A text to appear in a toast message when a user copies the product SKU */
 "product-details.product-info.sku-copied.title" = "产品 SKU 已复制";
 /* The title of the similar products button */

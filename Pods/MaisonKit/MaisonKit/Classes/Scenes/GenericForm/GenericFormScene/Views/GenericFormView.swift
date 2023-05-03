@@ -65,7 +65,7 @@ public struct GenericFormView<Object>: View {
         ForEach(Array(0..<fields.count), id: \.self) { index in
             fields[index].makeBody(self.$viewModel.data, self.viewModel.isReadOnly, { actionType in
                 self.viewModel.handleActionType(action: actionType)
-            })
+            }).eraseToAnyView()
         }
     }
 }

@@ -9,7 +9,7 @@ extension OutreachType {
             return []
         case .sms, .whatsapp, .lineWorks, .line, .wechat, .kakao:
             return [.text]
-        case .email:
+        case .email, .outlook:
             return [.text, .html]
         }
     }

@@ -6,7 +6,8 @@ source 'https://cdn.cocoapods.org/'
 source 'https://github.com/lvmh-clienteling/ios-pod-specs.git'
 
 def default_pods
-  pod 'MaisonKit'
+  pod 'MaisonKit', :git => 'https://github.com/lvmh-clienteling/maisonkit', :branch => 'master'
+
 #  pod 'MaisonKitUI', :git => 'https://github.com/lvmh-clienteling/maisonkitui.git', :branch => 'main'
 
   pod 'MaisonKitAuth', "~> 0.4.0" # Authentication framework
@@ -33,4 +34,46 @@ target 'tiffany-clienteling-ios' do
     # Pods for testing
   end
 
+end
+post_install do |installer_representation|
+  puts 'Running post-install hook'
+  project = installer_representation.pods_project
+
+  # Because we have custom configs, we have to set some settings up
+  project.targets.each do |target|
+    target.build_configurations.each do |config|
+      if config.name == 'Dev' || config.name == 'Staging' || config.name == 'Production'
+        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)', 'DEBUG=1']
+        config.build_settings['OTHER_SWIFT_FLAGS'] = ['$(inherited)', '-D', 'DEBUG']
+        config.build_settings['ENABLE_TESTABILITY'] = 'YES'
+        config.build_settings['SWIFT_OPTIMIZATION_LEVEL'] = '-Onone'
+        config.build_settings['GCC_OPTIMIZATION_LEVEL'] = '0'
+      end
+    end
+
+    # We also enable debugging for auth
+    if target.name == "AppAuth"
+      target.build_configurations.each do |config|
+        if config.name == 'Dev'
+          config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)', '_APPAUTHTRACE=1']
+        end
+      end
+    end
+  end
+
+  # We want all pods to have the same deployment target as the podfile.
+  project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings.delete 'IPHONEOS_DEPLOYMENT_TARGET'
+    end
+  end
+
+  # Xcode14 wants all pods to be signed, but we don't want that
+  project.targets.each do |target|
+    if target.respond_to?(:product_type) and target.product_type == "com.apple.product-type.bundle"
+      target.build_configurations.each do |config|
+          config.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
+      end
+    end
+  end
 end

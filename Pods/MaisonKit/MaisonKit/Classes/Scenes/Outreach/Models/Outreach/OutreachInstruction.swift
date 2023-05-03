@@ -54,7 +54,7 @@ public extension OutreachType {
                 return [.selectClient, .pasteMessage, .insertPhotos]
             case .line, .lineWorks:
                 return [.selectClient, .insertPhotos]
-            case .whatsapp, .email, .sms:
+            case .whatsapp, .email, .sms, .outlook:
                 return [.insertPhotos]
             default:
                 return []

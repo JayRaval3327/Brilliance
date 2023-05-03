@@ -27,7 +27,7 @@ final class PBLCopyLinkViewController: StylableViewController<PBLCopyLinkView> {
         self.title = Labels.title
 
         self.viewModel.fetchOrderData()
-        
+
         self.setRightBarButtonItem(NavigationButton(title: .text(Labels.doneButtonTitle), action: self.viewModel.didTapDone))
     }
 }

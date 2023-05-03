@@ -242,6 +242,8 @@
 "client360.contact.button-disabled.title" = "Aucun canal de contact";
 /* Title for the contact button in Client 360 view */
 "client360.contact.button.title" = "Contact";
+/* The success toast message to show in client details screen ufter editing the client profile. */
+"client360.details.edit-profile.success-toast-message" = "Profil client modifié";
 /* The title of the button to start editing a client's profile */
 "client360.details.navigation-bar.trailing.edit" = "Modifier";
 /* Title for the client 360 details subview navigation bar */
@@ -362,6 +364,32 @@
 "client360.transactions.sections.pay-by-link.status.title" = "Statut";
 /* Title for the transactions screen */
 "client360.transactions.title" = "Transaction";
+/* The cancel button title when canceling edit/create client process */
+"clients.client-form.cancel-alert.buttons.cancel.title" = "Oui, annuler";
+/* The continue button title when canceling edit/create client process */
+"clients.client-form.cancel-alert.buttons.continue.title" = "Continuer de modifier";
+/* The cancel alert message when canceling edit/create client process */
+"clients.client-form.cancel-alert.message" = "Si vous annulez, vos modifications ne seront pas enregistrées.";
+/* The cancel alert title when canceling edit/create client process */
+"clients.client-form.cancel-alert.title" = "Êtes-vous sûr(e) ?";
+/* The reason to show on the passcode authentication when closing client creation scene */
+"clients.create-client.device-authentication.reason.close-create-client" = "Retour à l'application";
+/* The reason to show on the passcode authentication before creating a client */
+"clients.create-client.device-authentication.reason.open-create-client" = "Créer un nouveau client";
+/* The title for the 'I agree' button in create client */
+"clients.create-client.navigation-bar.trailing.title" = "Je suis d'accord";
+/* Message for alert shown when creating a new client. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.create-client.save.error.message" = "Échec de l'enregistrement du formulaire. Veuillez réessayer.";
+/* Title for alert shown when creating a new client */
+"clients.create-client.save.error.title" = "Échec de l'enregistrement";
+/* Message for alert shown when validation has failed in client creation process. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.create-client.validation.error.message" = "La validation de la page a échoué. Veuillez réessayer.";
+/* The instruction in edit client thank screen. The placeholder is the user name. */
+"clients.edit-client-thank-you.instruction" = "Veuillez rendre l'appareil à %1$@.";
+/* The subtitle for thank the client after editing its card. The placeholder is the client name. */
+"clients.edit-client-thank-you.subtitle" = "Merci d'avoir mis votre carte à jour.";
+/* The title for thank the client after editing its card. The placeholder is the client name. */
+"clients.edit-client-thank-you.title" = "Bonjour %1$@ !";
 /* The subtitle of the button to confirm changes to a client's record. This explains the action tapping on the button will have. */
 "clients.edit-client.confirmation.confirm-button.subtitle" = "Une notification sera envoyée au client";
 /* The title of the button to confirm changes to a client's record */
@@ -370,12 +398,22 @@
 "clients.edit-client.confirmation.navigation-bar.title" = "Confirmer les changements";
 /* The title for the section that shows the updates that will be applied to the client's profile */
 "clients.edit-client.confirmation.section.title" = "Mises à jour";
+/* The reason to show on the passcode authentication when closing edit client scene */
+"clients.edit-client.device-authentication.reason.close-edit-client" = "Retour à l'application";
+/* The reason to show on the passcode authentication before editing a client */
+"clients.edit-client.device-authentication.reason.open-edit-client" = "Modifier le client";
 /* The title of the cancel editing a client's profile */
 "clients.edit-client.navigation-bar.leading.cancel" = "Annuler";
 /* The title of the screen to edit a client */
 "clients.edit-client.navigation-bar.title" = "Modifier le client";
 /* The title of the save button when editing a client's profile */
 "clients.edit-client.navigation-bar.trailing.next" = "Suivant";
+/* Message for alert shown when editing a client. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.edit-client.save.error.message" = "Échec de l'enregistrement du formulaire. Veuillez réessayer.";
+/* Title for alert shown when editing a client */
+"clients.edit-client.save.error.title" = "Échec de l'enregistrement";
+/* Message for alert shown when validation has failed in edit client process. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.edit-client.validation.error.message" = "La validation de la page a échoué. Veuillez réessayer.";
 /* The create client button title for in client search */
 "clients.search.create-client-button.title" = "Créer un nouveau client";
 /* Empty view subtitle when there are no clients */
@@ -402,6 +440,14 @@
 "clients.search.recently-searched.help.body" = "Vous pouvez rechercher des clients en utilisant leur nom ou prénom, e-mail, numéro de téléphone ou identifiant client.";
 /* The placeholder for the searchbar in client search */
 "clients.search.searchBar.placeholder" = "Rechercher des clients";
+/* The instruction in welcome client screen. The placeholder is the user name. */
+"clients.welcome-client.instruction" = "Veuillez rendre l'appareil à %1$@.";
+/* The close navigation bar button title ion welcome client screen after creating a client */
+"clients.welcome-client.navigation-bar.close.title" = "Fermer";
+/* The subtitle for welcome the new client. The placeholder is the client name. */
+"clients.welcome-client.welcome.subtitle" = "Merci de nous avoir rejoint, %1$@. Vous faites désormais partie de notre Maison.";
+/* The title for welcome the new client. The placeholder is the client name. */
+"clients.welcome-client.welcome.title" = "Bienvenue %1$@ !";
 /* The title for the button in the instructions to confirm an appointment */
 "confirm-appointment.button.title" = "Confirmer et envoyer le rendez-vous";
 /* The format for the instructions in the appointment. The first placeholder is the date of an appointment, the second placeholder is the time of the appointment and the third placeholder is a theme for the appointment. For example, in English: '12th June at 13:00\nCustomer Care'. */
@@ -434,8 +480,6 @@
 "device-authentication.error.description" = "Nous devons utiliser l'authentification de l'appareil pour exécuter cette action.";
 /* The error title to present when the device authentication has failed */
 "device-authentication.error.title" = "L'authentification de l'appareil a échoué";
-/* The reason to show on the passcode authentication before creating a client */
-"device-authentication.reason.create-client" = "Créer un nouveau client";
 /* Title for delete appointment button in edit appointment screen */
 "edit-appointment.delete-button.title" = "Supprimer le rendez-vous";
 /* Title for edit appointment navigation bar */
@@ -486,6 +530,14 @@
 "general.not-available" = "N/A";
 /* A default message to show in a toast view when a value is copied to the pasteboard */
 "general.value-copied.success.title" = "Valeur copiée";
+/* The default placeholder for the birthday field in generic form */
+"generic-form.birthday.default-placeholder" = "Sélectionnez une date";
+/* The default error message to show if the birthday field failed local validation */
+"generic-form.birthday.validation.error.message" = "Impossible de valider la date de naissance";
+/* The default placeholder for the date field in generic form */
+"generic-form.date.default-placeholder" = "Sélectionnez une date";
+/* The default error message to show if the date field failed local validation */
+"generic-form.date.validation.error.message" = "Date non valide";
 /* The title to show instead of the value when the selected value is invalid for birthday field in generic form */
 "generic-form.field.birthday.invalid-selection.title" = "Date non valide";
 /* The default placeholder for birthday field in generic form */
@@ -510,10 +562,38 @@
 "generic-form.field.textarea.characters-count.title" = "%1$li/%2$li";
 /* The default placeholder for time field in generic form */
 "generic-form.field.time.placeholder" = "Sélectionner l'heure";
+/* The title for the clear button in the signature component. Tapping this will remove the signature. */
+"generic-form.fields.signature.clear-button.title" = "Effacer la signature";
+/* The default error message to display when validation fails locally. */
+"generic-form.fields.signature.error.message" = "La signature est requise";
+/* The subtitle for the signature component */
+"generic-form.fields.signature.subtitle" = "Signez ici si vous acceptez ce qui précède.";
+/* The title for the signature component */
+"generic-form.fields.signature.title" = "Signature";
+/* The default title for a picklist when there are no selected values */
+"generic-form.picklist.default-title" = "Sélectionner";
+/* The default message for a picklist when validation failed */
+"generic-form.picklist.validation-failed.message" = "Échec de la validation";
 /* Message for alert shown when saving a generic form */
 "generic-form.save.error.message" = "Échec de l'enregistrement du formulaire. Veuillez réessayer.";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "L'enregistrement a échoué";
+/* The default error message to show on a toggle form field when validation fails */
+"generic-form.text.validation.error.message" = "Valeur incorrecte";
+/* The default placeholder for the time field in generic form */
+"generic-form.time.default-placeholder" = "Sélectionner une heure";
+/* The default error message to show on a toggle form field when validation fails */
+"generic-form.toggle.validation.error.message" = "Valeur incorrecte";
+/* Title for alert shown when a general form validation error has happened */
+"generic-form.validation.error.title" = "La validation de la page a échoué";
+/* The cancel button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.cancel" = "Annuler";
+/* The done button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.done" = "Fait";
+/* The next button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.next" = "Suivant";
+/* The title for the navigation bar in a form wizard. The first parameter is the page number and the second is the total number of pages. */
+"generic-form.wizard.navigation-bar.title" = "Étape %1$li sur %2$li";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
 "labeled-value.label.format" = "%1$@ :";
 /* Title of the delete list button */
@@ -648,6 +728,8 @@
 "outreach-selection.item.line" = "Line";
 /* The name of the app LineWorks */
 "outreach-selection.item.lineworks" = "LineWorks";
+/* The name of the app Outlook */
+"outreach-selection.item.outlook" = "Outlook";
 /* The title for the label to show to allow the user to call a client */
 "outreach-selection.item.phone.label.title" = "Téléphone";
 /* The name of the app SMS */
@@ -678,6 +760,8 @@
 "outreach.instructions.continue-button.title.line" = "CONTINUER SUR LINE";
 /* The title for the button that sends the user to lineworks */
 "outreach.instructions.continue-button.title.lineworks" = "CONTINUER SUR L'APPLICATION LINE WORKS";
+/* The title for the button that sends the user to the third party app for outlook */
+"outreach.instructions.continue-button.title.outlook" = "CONTINUER VERS L'APPLICATION OUTLOOK";
 /* The title for the button that sends the user to the third party app for sms */
 "outreach.instructions.continue-button.title.sms" = "CONTINUER SUR L'APPLICATION DE MESSAGERIE";
 /* The title for the button that sends the user to wechat */
@@ -692,6 +776,8 @@
 "outreach.instructions.dont-forget.message.line" = "Vous allez être redirigé vers l'application Line pour modifier et envoyer votre message.";
 /* The message for the don't forget part of the instructions for lineworks */
 "outreach.instructions.dont-forget.message.lineworks" = "Vous allez être redirigé vers l'application Line Works pour modifier et envoyer votre message.";
+/* The message for the don't forget part of the instructions for outlook */
+"outreach.instructions.dont-forget.message.outlook" = "Vous allez maintenant être redirigé(e) vers l'application Outlook afin de poursuivre l'opération et d'envoyer votre message.";
 /* The message for the don't forget part of the instructions for sms */
 "outreach.instructions.dont-forget.message.sms" = "Vous allez être redirigé vers l'application SMS pour modifier et envoyer votre message.";
 /* The message for the don't forget part of the instructions for wechat */
@@ -718,6 +804,8 @@
 "outreach.instructions.title.line" = "Instructions pour Line";
 /* The outreach instructions title for lineworks */
 "outreach.instructions.title.lineworks" = "Instructions pour Line Works";
+/* The outreach instructions title for outlook */
+"outreach.instructions.title.outlook" = "Instructions Outlook";
 /* The outreach instructions title for sms */
 "outreach.instructions.title.sms" = "Instructions pour les SMS";
 /* The outreach instructions title for wechat */
@@ -922,6 +1010,8 @@
 "product-details.attributes.value-no-items.title" = "N/A";
 /* Title of close button in navigation bar */
 "product-details.navigation-bar.close.title" = "Fermer";
+/* The title of navigation bar in product details screen. The placeholder is the product name. */
+"product-details.navigation-bar.title" = "%@";
 /* A text to appear in a toast message when a user copies the product SKU */
 "product-details.product-info.sku-copied.title" = "UGS du produit copié";
 /* The title of the similar products button */

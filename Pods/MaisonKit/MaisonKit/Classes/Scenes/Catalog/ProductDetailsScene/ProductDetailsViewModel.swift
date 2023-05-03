@@ -53,10 +53,12 @@ final class ProductDetailsViewModel: ObservableObject {
                 self?.fetchProductDetails(attributes: newAttributes)
             }.store(in: &self.cancellables)
 
-        self.curatorAdaper.getProductsPublisher()
-            .receive(on: DispatchQueue.main)
-            .compactMap { [weak self] _ in return self?.detailsDisplayable.value?.actions() }
-            .assign(to: &self.$availableActions)
+        if Features.manager.isEnabled(.productCurator) {
+            self.curatorAdaper.getProductsPublisher()
+                .receive(on: DispatchQueue.main)
+                .compactMap { [weak self] _ in return self?.detailsDisplayable.value?.actions() }
+                .assign(to: &self.$availableActions)
+        }
 
         self.$detailsDisplayable
             .compactMap { $0.value?.actions() }

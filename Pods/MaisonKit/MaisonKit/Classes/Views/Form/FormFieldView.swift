@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 public struct FormFieldView<Title: View>: View {
 
@@ -55,8 +56,7 @@ public struct FormFieldView<Title: View>: View {
                     .style("subtitle")
                     .padding(.bottom, self.styleType == .normal ? 10 : 6)
                 if self.isRequired {
-                    MaisonKitImage(source: .styledImage(identifier: "icon-required"))
-                        .frame(width: 12, height: 12)
+                    RequiredFieldIndicator()
                         .padding(.leading, 5)
                 }
                 if let tag = self.tag {

@@ -196,41 +196,7 @@ public struct HeroCarouselItems {
 }
 
 /// The data for the product detail's information; usually presented in an accordion in the product detail's screen.
-public struct ProductInformationItem {
-
-    /// The content type for the product information item.
-    /// The two options are plain-text and HTML.
-    /// Depending on this type, the view that presents this will either be a webview or a regular text view.
-    public enum ContentType {
-        /// A text content type, with the text as the associated value
-        case text(String)
-        /// An HTML content type, with the HTML content as the associated value
-        case html(String)
-    }
-
-    /// An ID so this object can be iterated over by SwiftUI
-    let id: UUID
-
-    /// The title for the item
-    public let title: String
-
-    /// The content for the item. If presented in an accordion this will be collapsible.
-    public let content: ContentType
-
-    /// Creates a new `ProductInformationItem`.
-    /// - Parameters:
-    ///   - title: The title for the item.
-    ///   - content: The string content for the item. If presented in an accordion, this will be collapsible.
-    public init(title: String, content: ContentType) {
-        self.init(id: UUID(), title: title, content: content)
-    }
-
-    init(id: UUID, title: String, content: ContentType) {
-        self.id = id
-        self.title = title
-        self.content = content
-    }
-}
+public typealias ProductInformationItem = AccordionItem
 
 /// The type of stock information to show.
 public enum StockInformationType {

@@ -9,6 +9,8 @@ final class ProductDetailsViewController: StylableViewController<ProductDetailsV
     private enum Labels {
         static let closeButtonTitle = MKLocalizedString("product-details.navigation-bar.close.title",
                                                         comment: "Title of close button in navigation bar")
+        static let navigationBarTitle = MKLocalizedString("product-details.navigation-bar.title",
+                                                          comment: "The title of navigation bar in product details screen. The placeholder is the product name.")
     }
 
     var viewModel: ProductDetailsViewModel! {
@@ -29,6 +31,7 @@ final class ProductDetailsViewController: StylableViewController<ProductDetailsV
     override func viewDidLoad() {
         super.viewDidLoad()
         self.viewModel.$title
+            .map { String(format: Labels.navigationBarTitle, $0 ?? "") }
             .weakAssign(to: \.title, on: self)
             .store(in: &self.cancellables)
 

@@ -10,6 +10,18 @@
 		371B181D6AB7ECB8FAD11C79 /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 637EBD6A91A31C142520AA4D /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework */; };
 		AF0002731CE1B20179D94E0C /* Pods_tiffany_clienteling_iosTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 245BA2BCF9889FFDB89C5894 /* Pods_tiffany_clienteling_iosTests.framework */; };
 		EE61907984B00BF68733AF53 /* Pods_tiffany_clienteling_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C4D80A143137FA28C3D4CDA /* Pods_tiffany_clienteling_ios.framework */; };
+		F221EBAC2A02878A005355F6 /* GoogleService-Info-Prod.plist in Resources */ = {isa = PBXBuildFile; fileRef = F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */; };
+		F221EBB42A028EB2005355F6 /* GoogleService-Info-Dev.plist in Resources */ = {isa = PBXBuildFile; fileRef = F221EBB32A028EB2005355F6 /* GoogleService-Info-Dev.plist */; };
+		F221EBC22A029017005355F6 /* ClientMemberDisplayable+Examples.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBB82A029017005355F6 /* ClientMemberDisplayable+Examples.swift */; };
+		F221EBC32A029017005355F6 /* MockClientsAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBB92A029017005355F6 /* MockClientsAdapter.swift */; };
+		F221EBC42A029017005355F6 /* MockClient360Adapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBA2A029017005355F6 /* MockClient360Adapter.swift */; };
+		F221EBC52A029017005355F6 /* MockClientListAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBB2A029017005355F6 /* MockClientListAdapter.swift */; };
+		F221EBC62A029017005355F6 /* MockTransactionAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBC2A029017005355F6 /* MockTransactionAdapter.swift */; };
+		F221EBC72A029017005355F6 /* clients.json in Resources */ = {isa = PBXBuildFile; fileRef = F221EBBD2A029017005355F6 /* clients.json */; };
+		F221EBC82A029017005355F6 /* ClientDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBE2A029017005355F6 /* ClientDTO.swift */; };
+		F221EBC92A029017005355F6 /* MockTimelineClientEventAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBF2A029017005355F6 /* MockTimelineClientEventAdapter.swift */; };
+		F221EBCC2A029494005355F6 /* MockEditClientAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBCA2A029494005355F6 /* MockEditClientAdapter.swift */; };
+		F221EBCD2A029494005355F6 /* MockClientCreateAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBCB2A029494005355F6 /* MockClientCreateAdapter.swift */; };
 		F28F375929FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F375829FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift */; };
 		F28F376329FACE4E00CF9D78 /* tiffany_clienteling_iosUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F376229FACE4E00CF9D78 /* tiffany_clienteling_iosUITests.swift */; };
 		F28F376529FACE4E00CF9D78 /* tiffany_clienteling_iosUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F376429FACE4E00CF9D78 /* tiffany_clienteling_iosUITestsLaunchTests.swift */; };
@@ -672,13 +684,10 @@
 		F28F42CC29FAD61E00CF9D78 /* SceneDelegate+DeepLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F402429FAD61C00CF9D78 /* SceneDelegate+DeepLinks.swift */; };
 		F28F42CD29FAD61E00CF9D78 /* SceneDelegate+Tabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F402529FAD61C00CF9D78 /* SceneDelegate+Tabs.swift */; };
 		F28F42CE29FAD61E00CF9D78 /* ConfigProd.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = F28F402829FAD61C00CF9D78 /* ConfigProd.xcconfig */; };
-		F28F42CF29FAD61E00CF9D78 /* GoogleService-Info-Prod.plist in Resources */ = {isa = PBXBuildFile; fileRef = F28F402929FAD61C00CF9D78 /* GoogleService-Info-Prod.plist */; };
 		F28F42D029FAD61E00CF9D78 /* ConfigStaging.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = F28F402B29FAD61C00CF9D78 /* ConfigStaging.xcconfig */; };
-		F28F42D129FAD61E00CF9D78 /* GoogleService-Info-Staging.plist in Resources */ = {isa = PBXBuildFile; fileRef = F28F402C29FAD61C00CF9D78 /* GoogleService-Info-Staging.plist */; };
 		F28F42D229FAD61E00CF9D78 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F402D29FAD61C00CF9D78 /* Config.swift */; };
 		F28F42D329FAD61E00CF9D78 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F28F402E29FAD61C00CF9D78 /* Images.xcassets */; };
 		F28F42D429FAD61E00CF9D78 /* ConfigDev.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = F28F403029FAD61C00CF9D78 /* ConfigDev.xcconfig */; };
-		F28F42D529FAD61E00CF9D78 /* GoogleService-Info-Dev.plist in Resources */ = {isa = PBXBuildFile; fileRef = F28F403129FAD61C00CF9D78 /* GoogleService-Info-Dev.plist */; };
 		F28F42D729FAD61E00CF9D78 /* SceneDelegate+Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F403329FAD61C00CF9D78 /* SceneDelegate+Tests.swift */; };
 		F28F42D829FAD61E00CF9D78 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F403429FAD61C00CF9D78 /* AppDelegate.swift */; };
 		F28F42D929FAD61E00CF9D78 /* SceneDelegate+Authentication.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F403529FAD61C00CF9D78 /* SceneDelegate+Authentication.swift */; };
@@ -707,15 +716,33 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0C6DB0345B08116A4B6C6E41 /* Pods-tiffany-clienteling-iosTests.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.dev.xcconfig"; sourceTree = "<group>"; };
 		10DFE766B859D18B49D4A03C /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.debug.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		1609CD0C43B145322B4F4B55 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.staging.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.staging.xcconfig"; sourceTree = "<group>"; };
 		245BA2BCF9889FFDB89C5894 /* Pods_tiffany_clienteling_iosTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_tiffany_clienteling_iosTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5C4D80A143137FA28C3D4CDA /* Pods_tiffany_clienteling_ios.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_tiffany_clienteling_ios.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		637EBD6A91A31C142520AA4D /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		6CE298D8EDE00FB032891BEA /* Pods-tiffany-clienteling-iosTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.debug.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.debug.xcconfig"; sourceTree = "<group>"; };
 		78ACCFFE402DDF6D5079F32E /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.release.xcconfig"; sourceTree = "<group>"; };
 		792271C58EB0E8467FED2BA9 /* Pods-tiffany-clienteling-ios.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.debug.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.debug.xcconfig"; sourceTree = "<group>"; };
+		8401523D8F102FF4EBE91525 /* Pods-tiffany-clienteling-ios.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.dev.xcconfig"; sourceTree = "<group>"; };
+		861D721386413DC8D229E8F2 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig"; sourceTree = "<group>"; };
 		8E060B622BCC06A63F2E3212 /* Pods-tiffany-clienteling-ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.release.xcconfig"; sourceTree = "<group>"; };
 		B04609D5FB69B68A9C13EABA /* Pods-tiffany-clienteling-iosTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.release.xcconfig"; sourceTree = "<group>"; };
+		B75E9E21B4A84F60B825BAF2 /* Pods-tiffany-clienteling-ios.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.staging.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.staging.xcconfig"; sourceTree = "<group>"; };
+		BEBEBE7D8F08BFC692534FBA /* Pods-tiffany-clienteling-iosTests.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.staging.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.staging.xcconfig"; sourceTree = "<group>"; };
+		F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Prod.plist"; sourceTree = "<group>"; };
+		F221EBB32A028EB2005355F6 /* GoogleService-Info-Dev.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Dev.plist"; sourceTree = "<group>"; };
+		F221EBB82A029017005355F6 /* ClientMemberDisplayable+Examples.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "ClientMemberDisplayable+Examples.swift"; sourceTree = "<group>"; };
+		F221EBB92A029017005355F6 /* MockClientsAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockClientsAdapter.swift; sourceTree = "<group>"; };
+		F221EBBA2A029017005355F6 /* MockClient360Adapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockClient360Adapter.swift; sourceTree = "<group>"; };
+		F221EBBB2A029017005355F6 /* MockClientListAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockClientListAdapter.swift; sourceTree = "<group>"; };
+		F221EBBC2A029017005355F6 /* MockTransactionAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockTransactionAdapter.swift; sourceTree = "<group>"; };
+		F221EBBD2A029017005355F6 /* clients.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = clients.json; sourceTree = "<group>"; };
+		F221EBBE2A029017005355F6 /* ClientDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ClientDTO.swift; sourceTree = "<group>"; };
+		F221EBBF2A029017005355F6 /* MockTimelineClientEventAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockTimelineClientEventAdapter.swift; sourceTree = "<group>"; };
+		F221EBCA2A029494005355F6 /* MockEditClientAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockEditClientAdapter.swift; sourceTree = "<group>"; };
+		F221EBCB2A029494005355F6 /* MockClientCreateAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockClientCreateAdapter.swift; sourceTree = "<group>"; };
 		F28F373E29FACE4C00CF9D78 /* tiffany-clienteling-ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "tiffany-clienteling-ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F28F375429FACE4E00CF9D78 /* tiffany-clienteling-iosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "tiffany-clienteling-iosTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F28F375829FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tiffany_clienteling_iosTests.swift; sourceTree = "<group>"; };
@@ -1409,13 +1436,10 @@
 		F28F402429FAD61C00CF9D78 /* SceneDelegate+DeepLinks.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "SceneDelegate+DeepLinks.swift"; sourceTree = "<group>"; };
 		F28F402529FAD61C00CF9D78 /* SceneDelegate+Tabs.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "SceneDelegate+Tabs.swift"; sourceTree = "<group>"; };
 		F28F402829FAD61C00CF9D78 /* ConfigProd.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = ConfigProd.xcconfig; sourceTree = "<group>"; };
-		F28F402929FAD61C00CF9D78 /* GoogleService-Info-Prod.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Prod.plist"; sourceTree = "<group>"; };
 		F28F402B29FAD61C00CF9D78 /* ConfigStaging.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = ConfigStaging.xcconfig; sourceTree = "<group>"; };
-		F28F402C29FAD61C00CF9D78 /* GoogleService-Info-Staging.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Staging.plist"; sourceTree = "<group>"; };
 		F28F402D29FAD61C00CF9D78 /* Config.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		F28F402E29FAD61C00CF9D78 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		F28F403029FAD61C00CF9D78 /* ConfigDev.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = ConfigDev.xcconfig; sourceTree = "<group>"; };
-		F28F403129FAD61C00CF9D78 /* GoogleService-Info-Dev.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Dev.plist"; sourceTree = "<group>"; };
 		F28F403229FAD61C00CF9D78 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F28F403329FAD61C00CF9D78 /* SceneDelegate+Tests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "SceneDelegate+Tests.swift"; sourceTree = "<group>"; };
 		F28F403429FAD61C00CF9D78 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -1464,6 +1488,12 @@
 				78ACCFFE402DDF6D5079F32E /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.release.xcconfig */,
 				6CE298D8EDE00FB032891BEA /* Pods-tiffany-clienteling-iosTests.debug.xcconfig */,
 				B04609D5FB69B68A9C13EABA /* Pods-tiffany-clienteling-iosTests.release.xcconfig */,
+				8401523D8F102FF4EBE91525 /* Pods-tiffany-clienteling-ios.dev.xcconfig */,
+				B75E9E21B4A84F60B825BAF2 /* Pods-tiffany-clienteling-ios.staging.xcconfig */,
+				861D721386413DC8D229E8F2 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig */,
+				1609CD0C43B145322B4F4B55 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.staging.xcconfig */,
+				0C6DB0345B08116A4B6C6E41 /* Pods-tiffany-clienteling-iosTests.dev.xcconfig */,
+				BEBEBE7D8F08BFC692534FBA /* Pods-tiffany-clienteling-iosTests.staging.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -1476,6 +1506,23 @@
 				245BA2BCF9889FFDB89C5894 /* Pods_tiffany_clienteling_iosTests.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F221EBB52A029017005355F6 /* MockAdapters */ = {
+			isa = PBXGroup;
+			children = (
+				F221EBCB2A029494005355F6 /* MockClientCreateAdapter.swift */,
+				F221EBCA2A029494005355F6 /* MockEditClientAdapter.swift */,
+				F221EBB82A029017005355F6 /* ClientMemberDisplayable+Examples.swift */,
+				F221EBB92A029017005355F6 /* MockClientsAdapter.swift */,
+				F221EBBA2A029017005355F6 /* MockClient360Adapter.swift */,
+				F221EBBB2A029017005355F6 /* MockClientListAdapter.swift */,
+				F221EBBC2A029017005355F6 /* MockTransactionAdapter.swift */,
+				F221EBBD2A029017005355F6 /* clients.json */,
+				F221EBBE2A029017005355F6 /* ClientDTO.swift */,
+				F221EBBF2A029017005355F6 /* MockTimelineClientEventAdapter.swift */,
+			);
+			path = MockAdapters;
 			sourceTree = "<group>";
 		};
 		F28F373529FACE4C00CF9D78 = {
@@ -2261,6 +2308,7 @@
 		F28F3FBD29FAD61C00CF9D78 /* NetworkAdapter */ = {
 			isa = PBXGroup;
 			children = (
+				F221EBB52A029017005355F6 /* MockAdapters */,
 				F28F3FBE29FAD61C00CF9D78 /* Clients */,
 				F28F3FCF29FAD61C00CF9D78 /* UserAdapter */,
 				F28F3FD129FAD61C00CF9D78 /* SettingsAdapter.swift */,
@@ -2471,7 +2519,7 @@
 			isa = PBXGroup;
 			children = (
 				F28F402829FAD61C00CF9D78 /* ConfigProd.xcconfig */,
-				F28F402929FAD61C00CF9D78 /* GoogleService-Info-Prod.plist */,
+				F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */,
 			);
 			path = Prod;
 			sourceTree = "<group>";
@@ -2480,7 +2528,6 @@
 			isa = PBXGroup;
 			children = (
 				F28F402B29FAD61C00CF9D78 /* ConfigStaging.xcconfig */,
-				F28F402C29FAD61C00CF9D78 /* GoogleService-Info-Staging.plist */,
 			);
 			path = Staging;
 			sourceTree = "<group>";
@@ -2489,7 +2536,7 @@
 			isa = PBXGroup;
 			children = (
 				F28F403029FAD61C00CF9D78 /* ConfigDev.xcconfig */,
-				F28F403129FAD61C00CF9D78 /* GoogleService-Info-Dev.plist */,
+				F221EBB32A028EB2005355F6 /* GoogleService-Info-Dev.plist */,
 			);
 			path = Dev;
 			sourceTree = "<group>";
@@ -2524,6 +2571,8 @@
 				F28F373B29FACE4C00CF9D78 /* Frameworks */,
 				F28F373C29FACE4C00CF9D78 /* Resources */,
 				3EEEB26325B7884ED0197AA5 /* [CP] Embed Pods Frameworks */,
+				F221EBAE2A02884D005355F6 /* Copy Firebase plist */,
+				F221EBAD2A02883C005355F6 /* Crashlytics */,
 			);
 			buildRules = (
 			);
@@ -2639,19 +2688,19 @@
 				F28F42C929FAD61E00CF9D78 /* Localizable.stringsdict in Resources */,
 				F28F403F29FAD61C00CF9D78 /* SF-Pro-Display-Medium.otf in Resources */,
 				F28F403C29FAD61C00CF9D78 /* Assets.xcassets in Resources */,
-				F28F42CF29FAD61E00CF9D78 /* GoogleService-Info-Prod.plist in Resources */,
 				F28F42D329FAD61E00CF9D78 /* Images.xcassets in Resources */,
-				F28F42D529FAD61E00CF9D78 /* GoogleService-Info-Dev.plist in Resources */,
 				F28F42D429FAD61E00CF9D78 /* ConfigDev.xcconfig in Resources */,
 				F28F42CE29FAD61E00CF9D78 /* ConfigProd.xcconfig in Resources */,
 				F28F404929FAD61C00CF9D78 /* LaunchScreen.xib in Resources */,
 				F28F404029FAD61C00CF9D78 /* SF-Pro-Display-Semibold.otf in Resources */,
+				F221EBB42A028EB2005355F6 /* GoogleService-Info-Dev.plist in Resources */,
+				F221EBC72A029017005355F6 /* clients.json in Resources */,
 				F28F404229FAD61C00CF9D78 /* Avenir Next Regular.ttf in Resources */,
 				F28F403E29FAD61C00CF9D78 /* SF-Pro-Display-Regular.otf in Resources */,
-				F28F42D129FAD61E00CF9D78 /* GoogleService-Info-Staging.plist in Resources */,
 				F28F404129FAD61C00CF9D78 /* AvenirNext-UltraLight.ttf in Resources */,
 				F28F404629FAD61C00CF9D78 /* dark-sketch.css in Resources */,
 				F28F42D029FAD61E00CF9D78 /* ConfigStaging.xcconfig in Resources */,
+				F221EBAC2A02878A005355F6 /* GoogleService-Info-Prod.plist in Resources */,
 				F28F403D29FAD61C00CF9D78 /* Avenir Next Demi Bold.ttf in Resources */,
 				F28F404329FAD61C00CF9D78 /* Avenir Next Medium.ttf in Resources */,
 			);
@@ -2772,6 +2821,46 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		F221EBAD2A02883C005355F6 /* Crashlytics */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${TARGET_NAME}",
+				"$(SRCROOT)/$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = Crashlytics;
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/FirebaseCrashlytics/run\"\n";
+		};
+		F221EBAE2A02884D005355F6 /* Copy Firebase plist */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Firebase plist";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\necho ${CONFIGURATION}\nif [ \"${CONFIGURATION}\" == \"Dev\" ]; then\ncp -r \"${PROJECT_DIR}/${PRODUCT_NAME}/Config/Dev/GoogleService-Info-Dev.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelif [ \"${CONFIGURATION}\" == \"Staging\" ] || [ \"${CONFIGURATION}\" == \"Staging Release\" ]; then\ncp -r \"${PROJECT_DIR}/${PRODUCT_NAME}/Config/Staging/GoogleService-Info-Staging.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelse\ncp -r \"${PROJECT_DIR}/${PRODUCT_NAME}/Config/Prod/GoogleService-Info-Prod.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nfi\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -2951,6 +3040,7 @@
 				F28F425229FAD61D00CF9D78 /* GetOrdersV1OrdersOrderId.swift in Sources */,
 				F28F421F29FAD61D00CF9D78 /* DeleteConsultationV1ConsultationVideoToken.swift in Sources */,
 				F28F42D729FAD61E00CF9D78 /* SceneDelegate+Tests.swift in Sources */,
+				F221EBC52A029017005355F6 /* MockClientListAdapter.swift in Sources */,
 				F28F429A29FAD61E00CF9D78 /* Array+FormSchemaSection.swift in Sources */,
 				F28F41EB29FAD61D00CF9D78 /* CreateClientList.swift in Sources */,
 				F28F406629FAD61C00CF9D78 /* CreateInteractionV3.swift in Sources */,
@@ -2980,6 +3070,7 @@
 				F28F404D29FAD61C00CF9D78 /* PathFormatter.swift in Sources */,
 				F28F404B29FAD61C00CF9D78 /* DateFormatter+ISO8601.swift in Sources */,
 				F28F427E29FAD61D00CF9D78 /* TransactionsControllerFindAllV2.swift in Sources */,
+				F221EBC42A029017005355F6 /* MockClient360Adapter.swift in Sources */,
 				F28F418E29FAD61D00CF9D78 /* AddProductsBody.swift in Sources */,
 				F28F42C629FAD61E00CF9D78 /* LocalizationAdapter.swift in Sources */,
 				F28F428729FAD61D00CF9D78 /* EmptyJSON.swift in Sources */,
@@ -3032,6 +3123,7 @@
 				F28F41F029FAD61D00CF9D78 /* ProductStockDetailsCurrentStore.swift in Sources */,
 				F28F426629FAD61D00CF9D78 /* CurationControllerFindOne.swift in Sources */,
 				F28F417429FAD61D00CF9D78 /* GetNotificationsRegistrationsTokensResponse.swift in Sources */,
+				F221EBC22A029017005355F6 /* ClientMemberDisplayable+Examples.swift in Sources */,
 				F28F40C929FAD61D00CF9D78 /* ClientsControllerGetFormSchemaOperationResponse.swift in Sources */,
 				F28F41C729FAD61D00CF9D78 /* ClientListsJSendSuccess.swift in Sources */,
 				F28F42CD29FAD61E00CF9D78 /* SceneDelegate+Tabs.swift in Sources */,
@@ -3060,6 +3152,7 @@
 				F28F423029FAD61D00CF9D78 /* PatchAppointmentsV1AppointmentsAppointmentId.swift in Sources */,
 				F28F410829FAD61D00CF9D78 /* DashboardCircularStatCircularValue.swift in Sources */,
 				F28F41D629FAD61D00CF9D78 /* CategoriesReduceResult.swift in Sources */,
+				F221EBCD2A029494005355F6 /* MockClientCreateAdapter.swift in Sources */,
 				F28F405A29FAD61C00CF9D78 /* ProductCategoryNextItemType.swift in Sources */,
 				F28F42A429FAD61E00CF9D78 /* UserAdapter.swift in Sources */,
 				F28F416029FAD61D00CF9D78 /* SourceEventInstore.swift in Sources */,
@@ -3146,6 +3239,7 @@
 				F28F423829FAD61D00CF9D78 /* InteractionsControllerDeleteV3.swift in Sources */,
 				F28F40B829FAD61D00CF9D78 /* TransactionsControllerFindAllV2OperationResponse.swift in Sources */,
 				F28F413B29FAD61D00CF9D78 /* UpdateManualDateInteraction.swift in Sources */,
+				F221EBC82A029017005355F6 /* ClientDTO.swift in Sources */,
 				F28F40F929FAD61D00CF9D78 /* ClientTimelineActionsJSendSuccessPluginResponse.swift in Sources */,
 				F28F421C29FAD61D00CF9D78 /* JSON.swift in Sources */,
 				F28F42CC29FAD61E00CF9D78 /* SceneDelegate+DeepLinks.swift in Sources */,
@@ -3176,6 +3270,7 @@
 				F28F427C29FAD61D00CF9D78 /* DashboardsControllerFindAll.swift in Sources */,
 				F28F41BB29FAD61D00CF9D78 /* EmptyJSONJSendSuccess.swift in Sources */,
 				F28F41C929FAD61D00CF9D78 /* CreateInteraction.swift in Sources */,
+				F221EBCC2A029494005355F6 /* MockEditClientAdapter.swift in Sources */,
 				F28F41B529FAD61D00CF9D78 /* ClientNotesJSendSuccessPluginResponse.swift in Sources */,
 				F28F424A29FAD61D00CF9D78 /* InteractionsControllerGetInteractionByIdV3.swift in Sources */,
 				F28F40A129FAD61D00CF9D78 /* GetAppointmentsV1AppointmentsTerritoriesTimeslotsOperationResponse.swift in Sources */,
@@ -3298,6 +3393,7 @@
 				F28F412C29FAD61D00CF9D78 /* ColorAttributeHexCode.swift in Sources */,
 				F28F410929FAD61D00CF9D78 /* JSendError.swift in Sources */,
 				F28F416129FAD61D00CF9D78 /* OrderCreationBody.swift in Sources */,
+				F221EBC92A029017005355F6 /* MockTimelineClientEventAdapter.swift in Sources */,
 				F28F42C129FAD61E00CF9D78 /* ITypedValue.swift in Sources */,
 				F28F411729FAD61D00CF9D78 /* FilterImage.swift in Sources */,
 				F28F411A29FAD61D00CF9D78 /* AttributesValuesAdditional.swift in Sources */,
@@ -3323,6 +3419,7 @@
 				F28F40E329FAD61D00CF9D78 /* Amount.swift in Sources */,
 				F28F423529FAD61D00CF9D78 /* ClientsControllerFindAll.swift in Sources */,
 				F28F421B29FAD61D00CF9D78 /* JSONDecoder+Date.swift in Sources */,
+				F221EBC62A029017005355F6 /* MockTransactionAdapter.swift in Sources */,
 				F28F417829FAD61D00CF9D78 /* PaymentNotificationWebhookBody.swift in Sources */,
 				F28F41C129FAD61D00CF9D78 /* NpsFeedbacks.swift in Sources */,
 				F28F41F629FAD61D00CF9D78 /* ClientListJSendSuccessPluginResponseCommonQueryResultClientListWithPagination.swift in Sources */,
@@ -3396,6 +3493,7 @@
 				F28F422A29FAD61D00CF9D78 /* CurationControllerDelete.swift in Sources */,
 				F28F41E829FAD61D00CF9D78 /* UpdateInteractionStatus.swift in Sources */,
 				F28F40B729FAD61D00CF9D78 /* ClientsControllerFindTimelineActionsOneV2OperationResponse.swift in Sources */,
+				F221EBC32A029017005355F6 /* MockClientsAdapter.swift in Sources */,
 				F28F411029FAD61D00CF9D78 /* OutreachTemplates.swift in Sources */,
 				F28F40A429FAD61D00CF9D78 /* RegisterToNotificationsOperationResponse.swift in Sources */,
 				F28F407729FAD61C00CF9D78 /* TransactionStatus.swift in Sources */,
@@ -3530,8 +3628,9 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		F28F376629FACE4E00CF9D78 /* Debug */ = {
+		F221EBAF2A0289FB005355F6 /* Staging */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F28F402B29FAD61C00CF9D78 /* ConfigStaging.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -3588,10 +3687,150 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
-			name = Debug;
+			name = Staging;
+		};
+		F221EBB02A0289FB005355F6 /* Staging */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B75E9E21B4A84F60B825BAF2 /* Pods-tiffany-clienteling-ios.staging.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W8ZYKW4UT7;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "MaisonKit Dev";
+				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Video Consultation requires access to your microphone";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "The app needs this access to add photos into your library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This app needs access to view your photos to share them via Virtual Consultation";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios.staging";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Staging;
+		};
+		F221EBB12A0289FB005355F6 /* Staging */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BEBEBE7D8F08BFC692534FBA /* Pods-tiffany-clienteling-iosTests.staging.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W8ZYKW4UT7;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tiffany-clienteling-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tiffany-clienteling-ios";
+			};
+			name = Staging;
+		};
+		F221EBB22A0289FB005355F6 /* Staging */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1609CD0C43B145322B4F4B55 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.staging.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W8ZYKW4UT7;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "tiffany-clienteling-ios";
+			};
+			name = Staging;
+		};
+		F28F376629FACE4E00CF9D78 /* Dev */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F28F403029FAD61C00CF9D78 /* ConfigDev.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Dev;
 		};
 		F28F376729FACE4E00CF9D78 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F28F402829FAD61C00CF9D78 /* ConfigProd.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -3644,9 +3883,9 @@
 			};
 			name = Release;
 		};
-		F28F376929FACE4E00CF9D78 /* Debug */ = {
+		F28F376929FACE4E00CF9D78 /* Dev */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 792271C58EB0E8467FED2BA9 /* Pods-tiffany-clienteling-ios.debug.xcconfig */;
+			baseConfigurationReference = 8401523D8F102FF4EBE91525 /* Pods-tiffany-clienteling-ios.dev.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -3656,9 +3895,16 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "MaisonKit Dev";
+				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Video Consultation requires access to your microphone";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "The app needs this access to add photos into your library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This app needs access to view your photos to share them via Virtual Consultation";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -3666,14 +3912,14 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios.dev";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = Debug;
+			name = Dev;
 		};
 		F28F376A29FACE4E00CF9D78 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -3687,9 +3933,16 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "MaisonKit Dev";
+				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Video Consultation requires access to your microphone";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "The app needs this access to add photos into your library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This app needs access to view your photos to share them via Virtual Consultation";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -3705,9 +3958,9 @@
 			};
 			name = Release;
 		};
-		F28F376C29FACE4E00CF9D78 /* Debug */ = {
+		F28F376C29FACE4E00CF9D78 /* Dev */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6CE298D8EDE00FB032891BEA /* Pods-tiffany-clienteling-iosTests.debug.xcconfig */;
+			baseConfigurationReference = 0C6DB0345B08116A4B6C6E41 /* Pods-tiffany-clienteling-iosTests.dev.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -3724,7 +3977,7 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tiffany-clienteling-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tiffany-clienteling-ios";
 			};
-			name = Debug;
+			name = Dev;
 		};
 		F28F376D29FACE4E00CF9D78 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -3747,9 +4000,9 @@
 			};
 			name = Release;
 		};
-		F28F376F29FACE4E00CF9D78 /* Debug */ = {
+		F28F376F29FACE4E00CF9D78 /* Dev */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 10DFE766B859D18B49D4A03C /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.debug.xcconfig */;
+			baseConfigurationReference = 861D721386413DC8D229E8F2 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
@@ -3764,7 +4017,7 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = "tiffany-clienteling-ios";
 			};
-			name = Debug;
+			name = Dev;
 		};
 		F28F377029FACE4E00CF9D78 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -3791,7 +4044,8 @@
 		F28F373929FACE4C00CF9D78 /* Build configuration list for PBXProject "tiffany-clienteling-ios" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F28F376629FACE4E00CF9D78 /* Debug */,
+				F28F376629FACE4E00CF9D78 /* Dev */,
+				F221EBAF2A0289FB005355F6 /* Staging */,
 				F28F376729FACE4E00CF9D78 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -3800,7 +4054,8 @@
 		F28F376829FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "tiffany-clienteling-ios" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F28F376929FACE4E00CF9D78 /* Debug */,
+				F28F376929FACE4E00CF9D78 /* Dev */,
+				F221EBB02A0289FB005355F6 /* Staging */,
 				F28F376A29FACE4E00CF9D78 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -3809,7 +4064,8 @@
 		F28F376B29FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "tiffany-clienteling-iosTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F28F376C29FACE4E00CF9D78 /* Debug */,
+				F28F376C29FACE4E00CF9D78 /* Dev */,
+				F221EBB12A0289FB005355F6 /* Staging */,
 				F28F376D29FACE4E00CF9D78 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -3818,7 +4074,8 @@
 		F28F376E29FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "tiffany-clienteling-iosUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F28F376F29FACE4E00CF9D78 /* Debug */,
+				F28F376F29FACE4E00CF9D78 /* Dev */,
+				F221EBB22A0289FB005355F6 /* Staging */,
 				F28F377029FACE4E00CF9D78 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;

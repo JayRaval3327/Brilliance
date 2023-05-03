@@ -242,6 +242,8 @@
 "client360.contact.button-disabled.title" = "연락 채널이 없습니다";
 /* Title for the contact button in Client 360 view */
 "client360.contact.button.title" = "연락";
+/* The success toast message to show in client details screen ufter editing the client profile. */
+"client360.details.edit-profile.success-toast-message" = "클라이언트 프로필 수정됨";
 /* The title of the button to start editing a client's profile */
 "client360.details.navigation-bar.trailing.edit" = "편집";
 /* Title for the client 360 details subview navigation bar */
@@ -362,6 +364,32 @@
 "client360.transactions.sections.pay-by-link.status.title" = "결제 상태";
 /* Title for the transactions screen */
 "client360.transactions.title" = "거래";
+/* The cancel button title when canceling edit/create client process */
+"clients.client-form.cancel-alert.buttons.cancel.title" = "예, 취소합니다";
+/* The continue button title when canceling edit/create client process */
+"clients.client-form.cancel-alert.buttons.continue.title" = "계속 수정하기";
+/* The cancel alert message when canceling edit/create client process */
+"clients.client-form.cancel-alert.message" = "취소하면 업데이트가 저장되지 않습니다.";
+/* The cancel alert title when canceling edit/create client process */
+"clients.client-form.cancel-alert.title" = "정말로 취소하시겠습니까?";
+/* The reason to show on the passcode authentication when closing client creation scene */
+"clients.create-client.device-authentication.reason.close-create-client" = "앱으로 돌아가기";
+/* The reason to show on the passcode authentication before creating a client */
+"clients.create-client.device-authentication.reason.open-create-client" = "새 고객 생성";
+/* The title for the 'I agree' button in create client */
+"clients.create-client.navigation-bar.trailing.title" = "동의합니다";
+/* Message for alert shown when creating a new client. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.create-client.save.error.message" = "양식을 저장하지 못했습니다. 다시 시도하십시오.";
+/* Title for alert shown when creating a new client */
+"clients.create-client.save.error.title" = "저장 실패";
+/* Message for alert shown when validation has failed in client creation process. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.create-client.validation.error.message" = "페이지 유효성 검사에 실패했습니다. 다시 시도해 주세요.";
+/* The instruction in edit client thank screen. The placeholder is the user name. */
+"clients.edit-client-thank-you.instruction" = "장치를 %1$@에게 다시 전해주십시오.";
+/* The subtitle for thank the client after editing its card. The placeholder is the client name. */
+"clients.edit-client-thank-you.subtitle" = "카드를 업데이트해 주셔서 감사합니다.";
+/* The title for thank the client after editing its card. The placeholder is the client name. */
+"clients.edit-client-thank-you.title" = "%1$@ 님, 안녕하세요!";
 /* The subtitle of the button to confirm changes to a client's record. This explains the action tapping on the button will have. */
 "clients.edit-client.confirmation.confirm-button.subtitle" = "고객에게 알림이 전송됩니다";
 /* The title of the button to confirm changes to a client's record */
@@ -370,12 +398,22 @@
 "clients.edit-client.confirmation.navigation-bar.title" = "변경 사항 확인하기";
 /* The title for the section that shows the updates that will be applied to the client's profile */
 "clients.edit-client.confirmation.section.title" = "업데이트";
+/* The reason to show on the passcode authentication when closing edit client scene */
+"clients.edit-client.device-authentication.reason.close-edit-client" = "앱으로 돌아가기";
+/* The reason to show on the passcode authentication before editing a client */
+"clients.edit-client.device-authentication.reason.open-edit-client" = "클라이언트 편집";
 /* The title of the cancel editing a client's profile */
 "clients.edit-client.navigation-bar.leading.cancel" = "취소";
 /* The title of the screen to edit a client */
 "clients.edit-client.navigation-bar.title" = "고객 편집하기";
 /* The title of the save button when editing a client's profile */
 "clients.edit-client.navigation-bar.trailing.next" = "다음";
+/* Message for alert shown when editing a client. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.edit-client.save.error.message" = "양식을 저장하지 못했습니다. 다시 시도하십시오.";
+/* Title for alert shown when editing a client */
+"clients.edit-client.save.error.title" = "저장 실패";
+/* Message for alert shown when validation has failed in edit client process. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.edit-client.validation.error.message" = "페이지 유효성 검사에 실패했습니다. 다시 시도해 주세요.";
 /* The create client button title for in client search */
 "clients.search.create-client-button.title" = "새 고객 생성";
 /* Empty view subtitle when there are no clients */
@@ -402,6 +440,14 @@
 "clients.search.recently-searched.help.body" = "이름이나 성, 이메일, 전화번호나 고객 ID로 고객을 검색할 수 있습니다.";
 /* The placeholder for the searchbar in client search */
 "clients.search.searchBar.placeholder" = "고객 검색";
+/* The instruction in welcome client screen. The placeholder is the user name. */
+"clients.welcome-client.instruction" = "장치를 %1$@에게 다시 전해주십시오.";
+/* The close navigation bar button title ion welcome client screen after creating a client */
+"clients.welcome-client.navigation-bar.close.title" = "닫기";
+/* The subtitle for welcome the new client. The placeholder is the client name. */
+"clients.welcome-client.welcome.subtitle" = "%1$@과 함께해 주셔서 감사합니다. 귀하는 이제 저희 메종의 일원이 되셨습니다.";
+/* The title for welcome the new client. The placeholder is the client name. */
+"clients.welcome-client.welcome.title" = "%1$@ 님, 환영합니다!";
 /* The title for the button in the instructions to confirm an appointment */
 "confirm-appointment.button.title" = "예약 확인 및 발송";
 /* The format for the instructions in the appointment. The first placeholder is the date of an appointment, the second placeholder is the time of the appointment and the third placeholder is a theme for the appointment. For example, in English: '12th June at 13:00\nCustomer Care'. */
@@ -434,8 +480,6 @@
 "device-authentication.error.description" = "이 동작을 수행하려면 기기 인증을 사용해야 합니다.";
 /* The error title to present when the device authentication has failed */
 "device-authentication.error.title" = "기기 인증 실패";
-/* The reason to show on the passcode authentication before creating a client */
-"device-authentication.reason.create-client" = "새 고객 생성";
 /* Title for delete appointment button in edit appointment screen */
 "edit-appointment.delete-button.title" = "약속 삭제";
 /* Title for edit appointment navigation bar */
@@ -486,6 +530,14 @@
 "general.not-available" = "해당 없음";
 /* A default message to show in a toast view when a value is copied to the pasteboard */
 "general.value-copied.success.title" = "값 복사됨";
+/* The default placeholder for the birthday field in generic form */
+"generic-form.birthday.default-placeholder" = "날짜를 선택하세요";
+/* The default error message to show if the birthday field failed local validation */
+"generic-form.birthday.validation.error.message" = "생일을 확인할 수 없습니다.";
+/* The default placeholder for the date field in generic form */
+"generic-form.date.default-placeholder" = "날짜를 선택하세요";
+/* The default error message to show if the date field failed local validation */
+"generic-form.date.validation.error.message" = "잘못된 날짜";
 /* The title to show instead of the value when the selected value is invalid for birthday field in generic form */
 "generic-form.field.birthday.invalid-selection.title" = "잘못된 날짜";
 /* The default placeholder for birthday field in generic form */
@@ -510,10 +562,38 @@
 "generic-form.field.textarea.characters-count.title" = "%1$li/%2$li";
 /* The default placeholder for time field in generic form */
 "generic-form.field.time.placeholder" = "시간 선택하기";
+/* The title for the clear button in the signature component. Tapping this will remove the signature. */
+"generic-form.fields.signature.clear-button.title" = "서명 지우기";
+/* The default error message to display when validation fails locally. */
+"generic-form.fields.signature.error.message" = "서명이 필요합니다.";
+/* The subtitle for the signature component */
+"generic-form.fields.signature.subtitle" = "위 내용에 동의하시면 여기에 서명하세요";
+/* The title for the signature component */
+"generic-form.fields.signature.title" = "서명";
+/* The default title for a picklist when there are no selected values */
+"generic-form.picklist.default-title" = "선택";
+/* The default message for a picklist when validation failed */
+"generic-form.picklist.validation-failed.message" = "유효성 검사에 실패했습니다.";
 /* Message for alert shown when saving a generic form */
 "generic-form.save.error.message" = "양식을 저장하지 못했습니다. 다시 시도하십시오.";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "저장 실패";
+/* The default error message to show on a toggle form field when validation fails */
+"generic-form.text.validation.error.message" = "유효하지 않은 값";
+/* The default placeholder for the time field in generic form */
+"generic-form.time.default-placeholder" = "시간 선택";
+/* The default error message to show on a toggle form field when validation fails */
+"generic-form.toggle.validation.error.message" = "유효하지 않은 값";
+/* Title for alert shown when a general form validation error has happened */
+"generic-form.validation.error.title" = "페이지 유효성 검사에 실패했습니다.";
+/* The cancel button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.cancel" = "취소";
+/* The done button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.done" = "완료";
+/* The next button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.next" = "다음";
+/* The title for the navigation bar in a form wizard. The first parameter is the page number and the second is the total number of pages. */
+"generic-form.wizard.navigation-bar.title" = "%2$li 단계 중 %1$li";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
 "labeled-value.label.format" = "%1$@:";
 /* Title of the delete list button */
@@ -648,6 +728,8 @@
 "outreach-selection.item.line" = "Line";
 /* The name of the app LineWorks */
 "outreach-selection.item.lineworks" = "LineWorks";
+/* The name of the app Outlook */
+"outreach-selection.item.outlook" = "Outlook";
 /* The title for the label to show to allow the user to call a client */
 "outreach-selection.item.phone.label.title" = "전화";
 /* The name of the app SMS */
@@ -678,6 +760,8 @@
 "outreach.instructions.continue-button.title.line" = "라인에서 계속";
 /* The title for the button that sends the user to lineworks */
 "outreach.instructions.continue-button.title.lineworks" = "Line Works 앱에서 계속";
+/* The title for the button that sends the user to the third party app for outlook */
+"outreach.instructions.continue-button.title.outlook" = "OUTLOOK 앱으로 계속하기";
 /* The title for the button that sends the user to the third party app for sms */
 "outreach.instructions.continue-button.title.sms" = "메시지 앱에서 계속";
 /* The title for the button that sends the user to wechat */
@@ -692,6 +776,8 @@
 "outreach.instructions.dont-forget.message.line" = "이제 계속해서 메시지를 보낼 수있는 Line 앱으로 연결됩니다.";
 /* The message for the don't forget part of the instructions for lineworks */
 "outreach.instructions.dont-forget.message.lineworks" = "이제 계속해서 메시지를 보낼 수있는 Line Works 앱으로 연결됩니다.";
+/* The message for the don't forget part of the instructions for outlook */
+"outreach.instructions.dont-forget.message.outlook" = "이제 Outlook 앱으로 리디렉션되며, 계속해서 진행하고 메시지를 보낼 수 있습니다.";
 /* The message for the don't forget part of the instructions for sms */
 "outreach.instructions.dont-forget.message.sms" = "이제 계속 진행하여 메시지를 보낼 수 있는 SMS 앱으로 연결됩니다.";
 /* The message for the don't forget part of the instructions for wechat */
@@ -718,6 +804,8 @@
 "outreach.instructions.title.line" = "Line 지시";
 /* The outreach instructions title for lineworks */
 "outreach.instructions.title.lineworks" = "Line Works 지시";
+/* The outreach instructions title for outlook */
+"outreach.instructions.title.outlook" = "Outlook 지침";
 /* The outreach instructions title for sms */
 "outreach.instructions.title.sms" = "메시지 지시";
 /* The outreach instructions title for wechat */
@@ -922,6 +1010,8 @@
 "product-details.attributes.value-no-items.title" = "해당 없음";
 /* Title of close button in navigation bar */
 "product-details.navigation-bar.close.title" = "닫기";
+/* The title of navigation bar in product details screen. The placeholder is the product name. */
+"product-details.navigation-bar.title" = "%@";
 /* A text to appear in a toast message when a user copies the product SKU */
 "product-details.product-info.sku-copied.title" = "제품 SKU 복사됨";
 /* The title of the similar products button */

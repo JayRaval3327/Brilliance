@@ -23,7 +23,7 @@ open class Router<ViewController: UIViewController>: RouterProtocol {
     }
 
     public func push(_ controllerToPush: UIViewController, animated: Bool = true) {
-        if let navController = self.controller?.navigationController {
+        if let navController = self.controller?.navigationController ?? self.controller as? UINavigationController {
             navController.pushViewController(controllerToPush, animated: animated)
         } else {
             // Usually will be in use in case of pushing via a search controller.

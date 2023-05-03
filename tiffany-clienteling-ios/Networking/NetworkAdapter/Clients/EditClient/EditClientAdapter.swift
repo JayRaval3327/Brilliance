@@ -3,8 +3,9 @@
 import Foundation
 import MaisonKit
 import Combine
+import MaisonKitUI
 
-extension NetworkAdapter: ClientEditAdapter {
+extension NetworkAdapter: EditClientAdapter {
 
     static let defaultBirthdayYear = 1901
 

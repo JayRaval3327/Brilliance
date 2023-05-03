@@ -1,6 +1,7 @@
 // Copyright © 2022 LVMH. All rights reserved.
 
 import SwiftUI
+import MaisonKitUI
 
 public extension GFField {
     /// Creates generic form birthday field. The birthday picker support only the Gregorian calendar.

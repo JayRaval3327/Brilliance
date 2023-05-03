@@ -25,11 +25,36 @@ public extension InstructionItemDisplayable {
     }
 }
 
-/// OutreachInstructionsDisplayable holds the instructions related to an outreach
+struct DefaultInstructionItemDisplayable: InstructionItemDisplayable {
+
+    private let icon: StylistIdentifier
+    private let title: String
+    private let subtitle: String?
+
+    init(icon: StylistIdentifier, title: String, subtitle: String? = nil) {
+        self.icon = icon
+        self.title = title
+        self.subtitle = subtitle
+    }
+
+    func getIcon() -> StylistIdentifier {
+        self.icon
+    }
+
+    func getTitle() -> String {
+        self.title
+    }
+
+    func getSubtitle() -> String? {
+        self.subtitle
+    }
+}
+
+/// InstructionsDisplayable holds the related instruction items
 public struct InstructionsDisplayable {
 
     /// The title related to an outreach type
-    public let title: String
+    public let title: String?
 
     /// The different instructions related to a specific outreach
     public let instructions: [InstructionItemDisplayable]
@@ -38,7 +63,7 @@ public struct InstructionsDisplayable {
     /// - Parameters:
     ///   - title: Title of the instructions box
     ///   - instructions: Array of instuctions to be displayed
-    public init(title: String, instructions: [InstructionItemDisplayable]) {
+    public init(title: String? = nil, instructions: [InstructionItemDisplayable]) {
         self.title = title
         self.instructions = instructions
     }

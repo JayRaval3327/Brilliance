@@ -29,13 +29,6 @@ then change directory to the `Example` directory and run
 bundle exec pod install
 ```
 
-## Authors
-
-- Thomas Carton, thomas.carton.ext@lvmh.com
-- Nehora Sharabi, nehoras@balink.net
-- Shlomo Ariel, shlomoa@balink.net
-- Kerr Marin Miller, kerr.miller.ext@lvmh.com
-
 ## Development
 
 To get started developing for MaisonKit, visit [our getting started guide](https://lvmh-clienteling.github.io/maisonkit-docs/master/getting-started.html)
