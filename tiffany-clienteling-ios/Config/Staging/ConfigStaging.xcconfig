@@ -8,5 +8,5 @@ CLIENT_ID=0oa298xevnvQtWKzX417
 AUTH_URL=https:/$()/lvmh-sandbox.okta.com/oauth2/aus2isblqsfYN0BSm417/v1/authorize
 TOKEN_URL=https:/$()/lvmh-sandbox.okta.com/oauth2/aus2isblqsfYN0BSm417/v1/token
 RETURN_URL=lvmh:/$()/login-success
-BUNDLE_DISPLAY_NAME=MaisonKit Staging
+BUNDLE_DISPLAY_NAME=Tiffany Clienteling Staging
 ENVIRONMENT=staging

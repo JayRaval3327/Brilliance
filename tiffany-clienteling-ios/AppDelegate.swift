@@ -38,13 +38,13 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module(scope: .singleton) { MockClientsAdapter() as ClientsAdapter }
         Module(scope: .singleton) { MockClientListAdapter() as ClientListAdapter }
         Module(scope: .singleton) { MockClient360Adapter() as Client360Adapter }
-//        Module(scope: .singleton) { MockEditClientAdapter() as any EditClientAdapter }
+        Module(scope: .singleton) { MockEditClientAdapter() as any EditClientAdapter }
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
 //        Module(scope: .singleton) { MockOutreachAdapter() as OutreachAdapter }
         Module(scope: .singleton) { MockTransactionAdapter() as TransactionAdapter }
 //        Module(scope: .singleton) { MockNPSAdapter() as NPSAdapter }
         Module(scope: .singleton) { MockTimelineClientEventAdapter() as TimelineClientEventAdapter }
-//        Module(scope: .singleton) { MockCreateClientAdapter() as CreateClientAdapter }
+        Module(scope: .singleton) { MockCreateClientAdapter() as CreateClientAdapter }
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
         Module(scope: .singleton) { DefaultNotificationsAdapter() as NotificationsAdapter }
     }
