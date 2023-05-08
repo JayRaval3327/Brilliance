@@ -1995,7 +1995,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "badge/background") {
             $0
-                .background(Color(red: 0.51, green: 0.85, blue: 0.82, opacity: 1))
+                .background(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .clipShape(RoundedRectangle(cornerRadius: 25))
         }
         stylist.addStyle(identifier: "badge/title") {
@@ -2011,26 +2011,77 @@ extension Stylist {
                 .frame(alignment: .center)
                 .withTextCase(.uppercase)
         }
+        stylist.addStyle(identifier: "banners-customized/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+        }
+        stylist.addStyle(identifier: "banners-customized/subtitle") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.167142857142857)
+                }
+                .font(Font.custom("SantralW01-Light", size: 13))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
+                .lineSpacing(1)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "banners-customized/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.167142857142857)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 13))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
+                .lineSpacing(1)
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "banners/background") {
             $0
-                .background(Color(red: 0.87, green: 0.92, blue: 1, opacity: 1))
+                .background(Color(red: 0.98, green: 0.98, blue: 0.98, opacity: 1))
         }
         stylist.addStyle(identifier: "banners/divider/background") {
             $0
-                .background(Color(red: 0.87, green: 0.92, blue: 1, opacity: 1))
+                .background(Color(red: 0.98, green: 0.98, blue: 0.98, opacity: 1))
         }
         stylist.addStyle(identifier: "banners/title") {
             $0
                 .styleText { text in
                     text
-                        .tracking(0.1)
+                        .tracking(0.08666666666666667)
                 }
-                .font(Font.custom("SFProDisplay-Regular", size: 15))
-                .foregroundColor(Color(red: 0.13, green: 0.15, blue: 0.23, opacity: 1))
-                .lineSpacing(-1)
+                .font(Font.custom("SantralW01-Regular", size: 13))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(1)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
                 .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "banners[alert]/background") {
+            $0
+                .background(Color(red: 1, green: 0.92, blue: 0.92, opacity: 1))
+        }
+        stylist.addStyle(identifier: "banners[alert]/divider[full]/background") {
+            $0
+                .background(Color(red: 1, green: 0.92, blue: 0.92, opacity: 1))
+        }
+        stylist.addStyle(identifier: "banners[alert]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.08666666666666667)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 13))
+                .foregroundColor(Color(red: 0.93, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(1)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "bio/filters/background") {
+            $0
+                .background(Color(red: 0.95, green: 0.95, blue: 0.95, opacity: 1))
         }
         stylist.addStyle(identifier: "block-stats/background") {
             $0
@@ -2216,7 +2267,7 @@ extension Stylist {
                         .tracking(0.1333333333333333)
                 }
                 .font(Font.custom("SantralW01-Regular", size: 20))
-                .foregroundColor(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1))
+                .foregroundColor(Color(red: 0.93, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(5)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
@@ -2284,20 +2335,21 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "button-alert/background") {
             $0
-                .background(Color(red: 1, green: 0.92, blue: 0.92, opacity: 1))
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
         }
         stylist.addStyle(identifier: "button-alert/title") {
             $0
                 .styleText { text in
                     text
-                        .tracking(0.2)
+                        .tracking(0.2285714285714286)
                 }
-                .font(Font.custom("SantralW01-Regular", size: 14))
+                .font(Font.custom("SantralW01-Bold", size: 16))
                 .foregroundColor(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1))
-                .lineSpacing(4)
+                .lineSpacing(5)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
-                .withTextCase(.uppercase)
+                .withTextCase(.none)
         }
         stylist.addStyle(identifier: "button-filters-avatar/background") {
             $0
@@ -2360,7 +2412,7 @@ extension Stylist {
         stylist.addStyle(identifier: "button-filters-multi[selected]/title") {
             $0
                 .font(Font.custom("SantralW01-Regular", size: 12))
-                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(3)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
@@ -2374,9 +2426,9 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "button-filters/title") {
             $0
-                .font(Font.custom("SantralW01-Regular", size: 12))
+                .font(Font.custom("SantralW01-Regular", size: 14))
                 .foregroundColor(Color(red: 0.12, green: 0.14, blue: 0.23, opacity: 1))
-                .lineSpacing(3)
+                .lineSpacing(1)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
                 .withTextCase(.none)
@@ -2388,9 +2440,9 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "button-filters[selected]/title") {
             $0
-                .font(Font.custom("SantralW01-Regular", size: 12))
-                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
-                .lineSpacing(3)
+                .font(Font.custom("SantralW01-Regular", size: 14))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(1)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
                 .withTextCase(.none)
@@ -2429,13 +2481,9 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "button-icon-left/title") {
             $0
-                .styleText { text in
-                    text
-                        .tracking(0.2)
-                }
-                .font(Font.custom("SFProDisplay-Medium", size: 17))
+                .font(Font.custom("SantralW01-Regular", size: 16))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
-                .lineSpacing(3)
+                .lineSpacing(4)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.none)
@@ -2451,26 +2499,18 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "button-icon-right/title") {
             $0
-                .styleText { text in
-                    text
-                        .tracking(0.2)
-                }
-                .font(Font.custom("SFProDisplay-Medium", size: 17))
+                .font(Font.custom("SantralW01-Regular", size: 16))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
-                .lineSpacing(3)
+                .lineSpacing(4)
                 .multilineTextAlignment(.trailing)
                 .frame(alignment: .trailing)
                 .withTextCase(.none)
         }
         stylist.addStyle(identifier: "button-icon-right[disabled]/title") {
             $0
-                .styleText { text in
-                    text
-                        .tracking(0.2)
-                }
-                .font(Font.custom("SFProDisplay-Medium", size: 17))
-                .foregroundColor(Color(red: 0.39, green: 0.4, blue: 0.46, opacity: 1))
-                .lineSpacing(3)
+                .font(Font.custom("SantralW01-Regular", size: 16))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
+                .lineSpacing(4)
                 .multilineTextAlignment(.trailing)
                 .frame(alignment: .trailing)
                 .withTextCase(.none)
@@ -2548,9 +2588,17 @@ extension Stylist {
                 .frame(alignment: .center)
                 .withTextCase(.uppercase)
         }
+        stylist.addStyle(identifier: "button-swipe/background") {
+            $0
+                .background(Color(red: 0.24, green: 0.4, blue: 0.81, opacity: 1))
+        }
+        stylist.addStyle(identifier: "button-swipe[alert]/background") {
+            $0
+                .background(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1))
+        }
         stylist.addStyle(identifier: "button-tabbar/badge/background") {
             $0
-                .background(Color(red: 0.51, green: 0.85, blue: 0.82, opacity: 1))
+                .background(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .clipShape(RoundedRectangle(cornerRadius: 25))
         }
         stylist.addStyle(identifier: "button-tabbar/title") {
@@ -2647,16 +2695,16 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "button-tabswitch/background") {
             $0
-                .background(Color(red: 0.93, green: 0.92, blue: 0.91, opacity: 1))
+                .background(Color(red: 0.96, green: 0.95, blue: 0.95, opacity: 1))
                 .clipShape(RoundedRectangle(cornerRadius: 4))
         }
         stylist.addStyle(identifier: "button-tabswitch/title") {
             $0
                 .styleText { text in
                     text
-                        .tracking(0.2)
+                        .tracking(0.25)
                 }
-                .font(Font.custom("SantralW01-Regular", size: 12))
+                .font(Font.custom("SantralW01-Regular", size: 15))
                 .foregroundColor(Color(red: 0.04, green: 0.08, blue: 0.2, opacity: 1))
                 .lineSpacing(2)
                 .multilineTextAlignment(.center)
@@ -2672,10 +2720,10 @@ extension Stylist {
             $0
                 .styleText { text in
                     text
-                        .tracking(0.2)
+                        .tracking(0.25)
                 }
-                .font(Font.custom("SantralW01-Regular", size: 12))
-                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .font(Font.custom("SantralW01-Regular", size: 15))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(2)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
@@ -2701,8 +2749,8 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "button-tertiary[highlighted]/background") {
             $0
-                .background(Color(red: 0.98, green: 1, blue: 0.95, opacity: 1))
-                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.63, green: 0.71, blue: 0.48, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+                .background(Color(red: 0.18, green: 0.73, blue: 0.74, opacity: 0.1))
+                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.18, green: 0.73, blue: 0.74, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
         }
         stylist.addStyle(identifier: "button-tertiary[highlighted]/title") {
             $0
@@ -2711,7 +2759,7 @@ extension Stylist {
                         .tracking(0.2166666666666667)
                 }
                 .font(Font.custom("SantralW01-SemiBold", size: 13))
-                .foregroundColor(Color(red: 0.22, green: 0.65, blue: 0.66, opacity: 1))
+                .foregroundColor(Color(red: 0.18, green: 0.73, blue: 0.74, opacity: 1))
                 .lineSpacing(3)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
@@ -2749,7 +2797,7 @@ extension Stylist {
                 .lineSpacing(4)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
-                .withTextCase(.uppercase)
+                .withTextCase(.none)
         }
         stylist.addStyle(identifier: "calendar-day/background") {
             $0
@@ -2763,7 +2811,7 @@ extension Stylist {
                         .tracking(0.2)
                 }
                 .font(Font.custom("SFProDisplay-Medium", size: 16))
-                .foregroundColor(Color(red: 0.04, green: 0.08, blue: 0.2, opacity: 1))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(3)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
@@ -2776,7 +2824,25 @@ extension Stylist {
                         .tracking(0.2)
                 }
                 .font(Font.custom("SFProDisplay-Medium", size: 16))
-                .foregroundColor(Color(red: 0.65, green: 0.67, blue: 0.74, opacity: 1))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.uppercase)
+        }
+        stylist.addStyle(identifier: "calendar-day[highlighted]/background") {
+            $0
+                .background(Color(red: 0.9, green: 0.95, blue: 0.94, opacity: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 25))
+        }
+        stylist.addStyle(identifier: "calendar-day[highlighted]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Medium", size: 16))
+                .foregroundColor(Color(red: 0.18, green: 0.73, blue: 0.74, opacity: 1))
                 .lineSpacing(3)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
@@ -2784,7 +2850,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "calendar-day[selected]/background") {
             $0
-                .background(Color(red: 0.24, green: 0.4, blue: 0.81, opacity: 1))
+                .background(Color(red: 0.18, green: 0.73, blue: 0.74, opacity: 1))
                 .clipShape(RoundedRectangle(cornerRadius: 25))
         }
         stylist.addStyle(identifier: "calendar-day[selected]/title") {
@@ -2832,7 +2898,7 @@ extension Stylist {
                         .tracking(0.2)
                 }
                 .font(Font.custom("SantralW01-Regular", size: 15))
-                .foregroundColor(Color(red: 0.51, green: 0.85, blue: 0.82, opacity: 1))
+                .foregroundColor(Color(red: 0.18, green: 0.73, blue: 0.74, opacity: 1))
                 .lineSpacing(2)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
@@ -2841,6 +2907,72 @@ extension Stylist {
         stylist.addStyle(identifier: "carousel/heading/divider/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+        }
+        stylist.addStyle(identifier: "client-row-custom/info/subtitle") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 14))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
+                .lineSpacing(3)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "client-row-custom/info/title") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 14))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(3)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "client-row-custom/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 17))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "client-row-custom[highlighted]/info/subtitle") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 14))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
+                .lineSpacing(3)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "client-row-custom[highlighted]/info/title") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 14))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(3)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "client-row-custom[highlighted]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 17))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "client-row/info/subtitle") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 14))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
+                .lineSpacing(3)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "client-row/info/title") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 14))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(3)
+                .withTextCase(.none)
         }
         stylist.addStyle(identifier: "client-row/title") {
             $0
@@ -2880,11 +3012,11 @@ extension Stylist {
             $0
                 .styleText { text in
                     text
-                        .tracking(0.2)
+                        .tracking(0.1866666666666667)
                 }
-                .font(Font.custom("SantralW01-Regular", size: 15))
-                .foregroundColor(Color(red: 0.32, green: 0.34, blue: 0.44, opacity: 1))
-                .lineSpacing(4)
+                .font(Font.custom("SantralW01-Regular", size: 14))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(5)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.none)
@@ -2940,6 +3072,13 @@ extension Stylist {
                 .frame(alignment: .center)
                 .withTextCase(.uppercase)
         }
+        stylist.addStyle(identifier: "expandible/title") {
+            $0
+                .font(Font.custom("SantralW01-SemiBold", size: 14))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(4)
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "fab/background") {
             $0
                 .background(LinearGradient(gradient: Gradient(stops:[.init(color: Color(red: 1, green: 1, blue: 1, opacity: 0), location: 0),.init(color: Color(red: 1, green: 1, blue: 1, opacity: 1), location: 1)]), startPoint: UnitPoint(x: 0.5, y: 0), endPoint: UnitPoint(x: 0.5, y: 0.55)))
@@ -2968,7 +3107,7 @@ extension Stylist {
         stylist.addStyle(identifier: "filters/button-filters[selected]/title") {
             $0
                 .font(Font.custom("SantralW01-Regular", size: 12))
-                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(3)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
@@ -3054,7 +3193,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "heading[error]/divider/background") {
             $0
-                .background(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1))
+                .background(Color(red: 0.93, green: 0, blue: 0, opacity: 1))
         }
         stylist.addStyle(identifier: "heading[error]/title") {
             $0
@@ -3063,7 +3202,7 @@ extension Stylist {
                         .tracking(0.2)
                 }
                 .font(Font.custom("SantralW01-Regular", size: 19))
-                .foregroundColor(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1))
+                .foregroundColor(Color(red: 0.93, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(-2)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
@@ -3082,7 +3221,15 @@ extension Stylist {
                 .frame(alignment: .center)
                 .withTextCase(.none)
         }
+        stylist.addStyle(identifier: "home-indicator/background") {
+            $0
+                .background(Color(red: 0, green: 0, blue: 0, opacity: 1))
+        }
         stylist.addStyle(identifier: "image/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 1).overlay(Image("d1dfb56cf342436cb051370564838256ff90c98b", bundle: nil).resizable().aspectRatio(contentMode: .fit)))
+        }
+        stylist.addStyle(identifier: "image[disabled]/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1).overlay(Image("d1dfb56cf342436cb051370564838256ff90c98b", bundle: nil).resizable().aspectRatio(contentMode: .fit)))
         }
@@ -3098,7 +3245,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "image[loading]/background") {
             $0
-                .background(Color(red: 0.9, green: 0.95, blue: 0.94, opacity: 1).overlay(Image("60b9ab26b14d4cd565c01b852ee291e6e10367ac", bundle: nil).resizable().aspectRatio(contentMode: .fit)))
+                .background(Color(red: 0.9, green: 0.95, blue: 0.94, opacity: 1).overlay(Color(red: 0.94, green: 0.94, blue: 0.94, opacity: 1)).overlay(Image("c80a0f85526b77a2b51e37b4a5724b134ab2762c", bundle: nil).resizable().aspectRatio(contentMode: .fill)))
         }
         stylist.addStyle(identifier: "indicator/background") {
             $0
@@ -3237,7 +3384,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "input[error]/divider/background") {
             $0
-                .background(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1))
+                .background(Color(red: 0.93, green: 0, blue: 0, opacity: 1))
         }
         stylist.addStyle(identifier: "input[error]/title") {
             $0
@@ -3246,7 +3393,7 @@ extension Stylist {
                         .tracking(0.2)
                 }
                 .font(Font.custom("SFProDisplay-Regular", size: 17))
-                .foregroundColor(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1))
+                .foregroundColor(Color(red: 0.93, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(5)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
@@ -3267,7 +3414,6 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "input[tag]/tag-secondary/background") {
             $0
-                .background(Color(red: 0.9, green: 0.95, blue: 0.94, opacity: 1))
         }
         stylist.addStyle(identifier: "input[tag]/tag-secondary/title") {
             $0
@@ -3276,7 +3422,7 @@ extension Stylist {
                         .tracking(0.2)
                 }
                 .font(Font.custom("SantralW01-Bold", size: 11))
-                .foregroundColor(Color(red: 0.22, green: 0.65, blue: 0.66, opacity: 1))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(-1)
                 .withTextCase(.none)
         }
@@ -3288,11 +3434,11 @@ extension Stylist {
             $0
                 .styleText { text in
                     text
-                        .tracking(0.2)
+                        .tracking(0.2125)
                 }
-                .font(Font.custom("SFProDisplay-Regular", size: 16))
-                .foregroundColor(Color(red: 0.65, green: 0.66, blue: 0.7, opacity: 1))
-                .lineSpacing(1)
+                .font(Font.custom("SantralW01-Regular", size: 17))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
+                .lineSpacing(5)
                 .multilineTextAlignment(.trailing)
                 .frame(alignment: .trailing)
                 .withTextCase(.none)
@@ -3301,11 +3447,11 @@ extension Stylist {
             $0
                 .styleText { text in
                     text
-                        .tracking(0.2)
+                        .tracking(0.1555555555555556)
                 }
-                .font(Font.custom("SFProDisplay-Regular", size: 18))
-                .foregroundColor(Color(red: 0.39, green: 0.4, blue: 0.46, opacity: 1))
-                .lineSpacing(-1)
+                .font(Font.custom("SantralW01-Regular", size: 14))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(3)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.none)
@@ -3340,11 +3486,11 @@ extension Stylist {
             $0
                 .styleText { text in
                     text
-                        .tracking(0.2)
+                        .tracking(0.2125)
                 }
-                .font(Font.custom("SFProDisplay-Regular", size: 16))
-                .foregroundColor(Color(red: 0.65, green: 0.66, blue: 0.7, opacity: 1))
-                .lineSpacing(1)
+                .font(Font.custom("SantralW01-Regular", size: 17))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
+                .lineSpacing(5)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.none)
@@ -3421,41 +3567,37 @@ extension Stylist {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
         }
+        stylist.addStyle(identifier: "modal/banner/background") {
+            $0
+                .background(Color(red: 0.9, green: 0.95, blue: 0.94, opacity: 1))
+        }
+        stylist.addStyle(identifier: "modal/banner/divider/background") {
+            $0
+                .background(Color(red: 0.9, green: 0.95, blue: 0.94, opacity: 1))
+        }
         stylist.addStyle(identifier: "modal/button-icon-left/title") {
             $0
-                .styleText { text in
-                    text
-                        .tracking(0.2)
-                }
-                .font(Font.custom("SFProDisplay-Medium", size: 17))
+                .font(Font.custom("SantralW01-Regular", size: 16))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
-                .lineSpacing(3)
+                .lineSpacing(4)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.none)
         }
         stylist.addStyle(identifier: "modal/button-icon-right/title") {
             $0
-                .styleText { text in
-                    text
-                        .tracking(0.2)
-                }
-                .font(Font.custom("SFProDisplay-Medium", size: 17))
+                .font(Font.custom("SantralW01-Regular", size: 16))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
-                .lineSpacing(3)
+                .lineSpacing(4)
                 .multilineTextAlignment(.trailing)
                 .frame(alignment: .trailing)
                 .withTextCase(.none)
         }
         stylist.addStyle(identifier: "modal/button-icon-right[disabled]/title") {
             $0
-                .styleText { text in
-                    text
-                        .tracking(0.2)
-                }
-                .font(Font.custom("SFProDisplay-Medium", size: 17))
+                .font(Font.custom("SantralW01-Regular", size: 16))
                 .foregroundColor(Color(red: 0.65, green: 0.66, blue: 0.7, opacity: 1))
-                .lineSpacing(3)
+                .lineSpacing(4)
                 .multilineTextAlignment(.trailing)
                 .frame(alignment: .trailing)
                 .withTextCase(.none)
@@ -3470,16 +3612,18 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "modal/navbar/button-icon-left/title") {
             $0
-                .font(Font.custom("SFProDisplay-Medium", size: 17))
+                .font(Font.custom("SantralW01-Regular", size: 16))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
-                .lineSpacing(3)
+                .lineSpacing(4)
                 .withTextCase(.none)
         }
         stylist.addStyle(identifier: "modal/navbar/button-icon-right/title") {
             $0
-                .font(Font.custom("SFProDisplay-Medium", size: 17))
+                .font(Font.custom("SantralW01-Regular", size: 16))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
-                .lineSpacing(3)
+                .lineSpacing(4)
+                .multilineTextAlignment(.trailing)
+                .frame(alignment: .trailing)
                 .withTextCase(.none)
         }
         stylist.addStyle(identifier: "modal/navbar/divider/background") {
@@ -3492,7 +3636,7 @@ extension Stylist {
                     text
                         .tracking(0.2)
                 }
-                .font(Font.custom("SantralW01-Regular", size: 18))
+                .font(Font.custom("SantralW01-SemiBold", size: 18))
                 .foregroundColor(Color(red: 0.12, green: 0.14, blue: 0.23, opacity: 1))
                 .lineSpacing(4)
                 .multilineTextAlignment(.center)
@@ -3533,6 +3677,61 @@ extension Stylist {
         stylist.addStyle(identifier: "modal/status-bar/background") {
             $0
                 .background(Color(red: 0.85, green: 0.85, blue: 0.85, opacity: 1))
+        }
+        stylist.addStyle(identifier: "navbar-customized/background") {
+            $0
+                .background(Image("853732577995ec08625706620b0235b0184b90e8", bundle: nil).resizable().aspectRatio(contentMode: .fill))
+        }
+        stylist.addStyle(identifier: "navbar-customized/button-left/title") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 16))
+                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .lineSpacing(4)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "navbar-customized/overlay") {
+            $0
+                .background(Color(red: 0, green: 0, blue: 0, opacity: 0.3).overlay(LinearGradient(gradient: Gradient(stops:[.init(color: Color(red: 0, green: 0, blue: 0, opacity: 0.5), location: 0),.init(color: Color(red: 0, green: 0, blue: 0, opacity: 0), location: 1)]), startPoint: UnitPoint(x: 0.5, y: 0), endPoint: UnitPoint(x: 0.5, y: 1))))
+        }
+        stylist.addStyle(identifier: "navbar-customized/search/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 0.2))
+                .clipShape(RoundedRectangle(cornerRadius: 25))
+        }
+        stylist.addStyle(identifier: "navbar-customized/search/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 16))
+                .foregroundColor(Color(red: 0.94, green: 0.94, blue: 0.94, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "navbar-customized/search[highlighted]/title") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 16))
+                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .lineSpacing(3)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "navbar-customized/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SantralW01-SemiBold", size: 18))
+                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .lineSpacing(4)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
         }
         stylist.addStyle(identifier: "navbar-list/background") {
             $0
@@ -3755,11 +3954,46 @@ extension Stylist {
                     text
                         .tracking(0.2)
                 }
-                .font(Font.custom("SantralW01-Regular", size: 18))
+                .font(Font.custom("SantralW01-SemiBold", size: 18))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(4)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "navbar[image-search]/button-icon-right/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.1882352941176471)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 16))
+                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .lineSpacing(4)
+                .multilineTextAlignment(.trailing)
+                .frame(alignment: .trailing)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "navbar[image-search]/searchbar/background") {
+            $0
+        }
+        stylist.addStyle(identifier: "navbar[image-search]/searchbar/search/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 0.2))
+                .clipShape(RoundedRectangle(cornerRadius: 25))
+        }
+        stylist.addStyle(identifier: "navbar[image-search]/searchbar/search/title") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 16))
+                .foregroundColor(Color(red: 0.94, green: 0.94, blue: 0.94, opacity: 1))
+                .lineSpacing(3)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "navbar[image-search]/searchbar/search[highlighted]/title") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 16))
+                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .lineSpacing(3)
                 .withTextCase(.none)
         }
         stylist.addStyle(identifier: "note-info/background") {
@@ -3814,11 +4048,11 @@ extension Stylist {
             $0
                 .styleText { text in
                     text
-                        .tracking(0.2)
+                        .tracking(0.16)
                 }
-                .font(Font.custom("SFProDisplay-Regular", size: 15))
-                .foregroundColor(Color(red: 0.39, green: 0.4, blue: 0.46, opacity: 1))
-                .lineSpacing(4)
+                .font(Font.custom("SantralW01-Light", size: 12))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(10)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.none)
@@ -3830,8 +4064,8 @@ extension Stylist {
                         .tracking(0.2)
                 }
                 .font(Font.custom("SantralW01-Regular", size: 15))
-                .foregroundColor(Color(red: 0.12, green: 0.14, blue: 0.23, opacity: 1))
-                .lineSpacing(2)
+                .foregroundColor(Color(red: 0.33, green: 0.33, blue: 0.33, opacity: 1))
+                .lineSpacing(5)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.none)
@@ -3843,7 +4077,7 @@ extension Stylist {
                         .tracking(0.2)
                 }
                 .font(Font.custom("SFProDisplay-Regular", size: 15))
-                .foregroundColor(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1))
+                .foregroundColor(Color(red: 0.93, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(4)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
@@ -3856,7 +4090,7 @@ extension Stylist {
                         .tracking(0.2)
                 }
                 .font(Font.custom("SantralW01-Regular", size: 14))
-                .foregroundColor(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1))
+                .foregroundColor(Color(red: 0.93, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(3)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
@@ -3912,6 +4146,20 @@ extension Stylist {
                 .frame(alignment: .leading)
                 .withTextCase(.none)
         }
+        stylist.addStyle(identifier: "product/info/subtitle") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 13))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
+                .lineSpacing(4)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "product/info/title") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 13))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(4)
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "product/subtitle") {
             $0
                 .styleText { text in
@@ -3925,12 +4173,26 @@ extension Stylist {
                 .frame(alignment: .leading)
                 .withTextCase(.uppercase)
         }
+        stylist.addStyle(identifier: "product/tag-primary/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 1).overlay(Color(red: 0.51, green: 0.85, blue: 0.82, opacity: 0.2)))
+        }
+        stylist.addStyle(identifier: "product/tag-primary/title") {
+            $0
+                .font(Font.custom("SantralW01-Bold", size: 14))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(-4)
+                .withTextCase(.uppercase)
+        }
         stylist.addStyle(identifier: "product/tag-primary[highlighted]/title") {
             $0
                 .font(Font.custom("SantralW01-Bold", size: 14))
                 .foregroundColor(Color(red: 0.18, green: 0.73, blue: 0.74, opacity: 1))
-                .lineSpacing(5)
-                .withTextCase(.none)
+                .lineSpacing(-4)
+                .withTextCase(.uppercase)
+        }
+        stylist.addStyle(identifier: "product/tag-secondary/background") {
+            $0
         }
         stylist.addStyle(identifier: "product/tag-secondary/title") {
             $0
@@ -3938,7 +4200,7 @@ extension Stylist {
                     text
                         .tracking(0.2333333333333333)
                 }
-                .font(Font.custom("SantralW01-Bold", size: 14))
+                .font(Font.custom("SantralW01-SemiBold", size: 14))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(-4)
                 .multilineTextAlignment(.center)
@@ -4067,7 +4329,7 @@ extension Stylist {
                         .tracking(0.2)
                 }
                 .font(Font.custom("SantralW01-Regular", size: 16))
-                .foregroundColor(Color(red: 0.49, green: 0.57, blue: 0.66, opacity: 1))
+                .foregroundColor(Color(red: 0.46, green: 0.46, blue: 0.46, opacity: 1))
                 .lineSpacing(3)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
@@ -4144,11 +4406,11 @@ extension Stylist {
                 .lineSpacing(2)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
-                .withTextCase(.uppercase)
+                .withTextCase(.none)
         }
         stylist.addStyle(identifier: "subheading[error]/divider/background") {
             $0
-                .background(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1))
+                .background(Color(red: 0.93, green: 0, blue: 0, opacity: 1))
         }
         stylist.addStyle(identifier: "subheading[error]/title") {
             $0
@@ -4157,7 +4419,7 @@ extension Stylist {
                         .tracking(0.2)
                 }
                 .font(Font.custom("SantralW01-Regular", size: 15))
-                .foregroundColor(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1))
+                .foregroundColor(Color(red: 0.93, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(2)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
@@ -4186,12 +4448,12 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "tabswitch/background") {
             $0
-                .background(Color(red: 0.91, green: 0.91, blue: 0.92, opacity: 1))
+                .background(Color(red: 0.96, green: 0.95, blue: 0.95, opacity: 1))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
         }
         stylist.addStyle(identifier: "tag-primary-icon/background") {
             $0
-                .background(Color(red: 0.12, green: 0.14, blue: 0.23, opacity: 1))
+                .background(Color(red: 0.22, green: 0.65, blue: 0.66, opacity: 1))
         }
         stylist.addStyle(identifier: "tag-primary/background") {
             $0
@@ -4271,6 +4533,17 @@ extension Stylist {
                 .frame(alignment: .leading)
                 .withTextCase(.none)
         }
+        stylist.addStyle(identifier: "tile/tag-primary/background") {
+            $0
+                .background(Color(red: 0, green: 0, blue: 0, opacity: 0.5))
+                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.76, green: 0.76, blue: 0.76, opacity: 0.5), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+        }
+        stylist.addStyle(identifier: "tile/tag-primary/title") {
+            $0
+                .font(Font.custom("SantralW01-SemiBold", size: 11))
+                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "tile/title") {
             $0
                 .styleText { text in
@@ -4279,6 +4552,19 @@ extension Stylist {
                 }
                 .font(Font.custom("SantralW01-Regular", size: 15))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(2)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "tile[disabled]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.1764705882352941)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 15))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
                 .lineSpacing(2)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
@@ -4312,6 +4598,32 @@ extension Stylist {
             $0
                 .background(Color(red: 0.98, green: 0.98, blue: 0.98, opacity: 1))
         }
+        stylist.addStyle(identifier: "timeline-row/info/subtitle") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.1846153846153847)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 12))
+                .foregroundColor(Color(red: 0.46, green: 0.46, blue: 0.46, opacity: 1))
+                .lineSpacing(5)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "timeline-row/info/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.1846153846153847)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 12))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(5)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "timeline-row/info[label]/subtitle") {
             $0
                 .styleText { text in
@@ -4338,15 +4650,28 @@ extension Stylist {
                 .font(Font.custom("SFProDisplay-Regular", size: 11))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(3)
-                .multilineTextAlignment(.center)
-                .frame(alignment: .center)
+                .multilineTextAlignment(.trailing)
+                .frame(alignment: .trailing)
                 .withTextCase(.none)
         }
         stylist.addStyle(identifier: "timeline-row/tag-status/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
         }
-        stylist.addStyle(identifier: "timeline-row/title") {
+        stylist.addStyle(identifier: "timeline-row/timeline-date/subtitle") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.1692307692307693)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 11))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.uppercase)
+        }
+        stylist.addStyle(identifier: "timeline-row/timeline-date/title") {
             $0
                 .styleText { text in
                     text
@@ -4357,6 +4682,19 @@ extension Stylist {
                 .lineSpacing(5)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "timeline-row/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.1764705882352941)
+                }
+                .font(Font.custom("SantralW01-Bold", size: 15))
+                .foregroundColor(Color(red: 0.12, green: 0.14, blue: 0.23, opacity: 1))
+                .lineSpacing(5)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
                 .withTextCase(.none)
         }
         stylist.addStyle(identifier: "timeline-row[future]/background") {
@@ -4390,7 +4728,7 @@ extension Stylist {
                     text
                         .tracking(0.15)
                 }
-                .font(Font.custom("SFProDisplay-Regular", size: 16))
+                .font(Font.custom("SantralW01-Regular", size: 16))
                 .foregroundColor(Color(red: 0.32, green: 0.34, blue: 0.44, opacity: 1))
                 .lineSpacing(2)
                 .multilineTextAlignment(.center)
@@ -4400,7 +4738,7 @@ extension Stylist {
         stylist.addStyle(identifier: "toast[fail]/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
-                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.93, green: 0, blue: 0, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
                 .clipShape(RoundedRectangle(cornerRadius: 25))
                 .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.2), radius: 20, x: 0, y: 10)
         }
@@ -4410,8 +4748,8 @@ extension Stylist {
                     text
                         .tracking(0.15)
                 }
-                .font(Font.custom("SFProDisplay-Regular", size: 16))
-                .foregroundColor(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1))
+                .font(Font.custom("SantralW01-Regular", size: 16))
+                .foregroundColor(Color(red: 0.93, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(2)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
@@ -4420,7 +4758,7 @@ extension Stylist {
         stylist.addStyle(identifier: "toast[success]/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
-                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.42, green: 0.6, blue: 0.04, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.18, green: 0.73, blue: 0.74, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
                 .clipShape(RoundedRectangle(cornerRadius: 25))
                 .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.2), radius: 20, x: 0, y: 10)
         }
@@ -4430,8 +4768,8 @@ extension Stylist {
                     text
                         .tracking(0.15)
                 }
-                .font(Font.custom("SFProDisplay-Regular", size: 16))
-                .foregroundColor(Color(red: 0.42, green: 0.6, blue: 0.04, opacity: 1))
+                .font(Font.custom("SantralW01-Regular", size: 16))
+                .foregroundColor(Color(red: 0.18, green: 0.73, blue: 0.74, opacity: 1))
                 .lineSpacing(2)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
@@ -4439,7 +4777,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "toggle/background") {
             $0
-                .background(Color(red: 0.18, green: 0.73, blue: 0.74, opacity: 1))
+                .background(Color(red: 0.51, green: 0.85, blue: 0.82, opacity: 1))
         }
         stylist.addStyle(identifier: "toggle[off]/background") {
             $0
@@ -4477,16 +4815,10 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "toolbar/title") {
             $0
-                .styleText { text in
-                    text
-                        .tracking(0.2)
-                }
-                .font(Font.custom("SFProDisplay-Medium", size: 14))
-                .foregroundColor(Color(red: 0.39, green: 0.4, blue: 0.46, opacity: 1))
+                .font(Font.custom("SantralW01-Regular", size: 14))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(-3)
-                .multilineTextAlignment(.leading)
-                .frame(alignment: .leading)
-                .withTextCase(.uppercase)
+                .withTextCase(.none)
         }
         stylist.addStyle(identifier: "toolbar[search]/background") {
             $0
@@ -6066,7 +6398,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "badge/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.5058823529411764, green: 0.8470588235294118, blue: 0.8156862745098039, alpha: 1))
+                            .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "badge/title") {
@@ -6077,22 +6409,66 @@ extension UIKitStyleContainer {
                             .kerning(-0.4545454545454545)
                     ]
                 }
+                container.addProperty(identifier: "banners-customized/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "banners-customized/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Light", size: 13)!),
+                            .textCase(.none),
+                            .kerning(0.167142857142857)
+                    ]
+                }
+                container.addProperty(identifier: "banners-customized/title") {
+                    return [
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 13)!),
+                            .textCase(.none),
+                            .kerning(0.167142857142857)
+                    ]
+                }
                 container.addProperty(identifier: "banners/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.8661045432090758, green: 0.921637237071991, blue: 0.9998796582221985, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.9764705882352941, green: 0.9764705882352941, blue: 0.9764705882352941, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "banners/divider/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.8661045432090758, green: 0.921637237071991, blue: 0.9998796582221985, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.9764705882352941, green: 0.9764705882352941, blue: 0.9764705882352941, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "banners/title") {
                     return [
-                            .textColor(UIColor(red: 0.1254901960784314, green: 0.1450980392156863, blue: 0.2313725490196079, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Regular", size: 15)!),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 13)!),
                             .textCase(.none),
-                            .kerning(0.1)
+                            .kerning(0.08666666666666667)
+                    ]
+                }
+                container.addProperty(identifier: "banners[alert]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 0.9176470588235294, blue: 0.9176470588235294, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "banners[alert]/divider[full]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 0.9176470588235294, blue: 0.9176470588235294, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "banners[alert]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.9333333333333333, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 13)!),
+                            .textCase(.none),
+                            .kerning(0.08666666666666667)
+                    ]
+                }
+                container.addProperty(identifier: "bio/filters/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.9529411764705882, green: 0.9529411764705882, blue: 0.9529411764705882, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "block-stats/background") {
@@ -6225,7 +6601,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "block[out-of-stock]/title") {
                     return [
-                            .textColor(UIColor(red: 0.7333333333333333, green: 0.04705882352941176, blue: 0.04705882352941176, alpha: 1)),
+                            .textColor(UIColor(red: 0.9333333333333333, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 20)!),
                             .textCase(.none),
                             .kerning(0.1333333333333333)
@@ -6275,15 +6651,15 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "button-alert/background") {
                     return [
-                            .backgroundColor(UIColor(red: 1, green: 0.9166539634146341, blue: 0.9166539634146341, alpha: 1))
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "button-alert/title") {
                     return [
                             .textColor(UIColor(red: 0.7333333333333333, green: 0.04705882352941176, blue: 0.04705882352941176, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
-                            .textCase(.uppercase),
-                            .kerning(0.2)
+                            .font(UIFont(name: "SantralW01-Bold", size: 16)!),
+                            .textCase(.none),
+                            .kerning(0.2285714285714286)
                     ]
                 }
                 container.addProperty(identifier: "button-filters-avatar/background") {
@@ -6333,7 +6709,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "button-filters-multi[selected]/title") {
                     return [
-                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 12)!),
                             .textCase(.none)
                     ]
@@ -6346,7 +6722,7 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "button-filters/title") {
                     return [
                             .textColor(UIColor(red: 0.1235505566000938, green: 0.1434680819511414, blue: 0.2327242195606232, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-Regular", size: 12)!),
+                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
                             .textCase(.none)
                     ]
                 }
@@ -6357,8 +6733,8 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "button-filters[selected]/title") {
                     return [
-                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-Regular", size: 12)!),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
                             .textCase(.none)
                     ]
                 }
@@ -6391,9 +6767,8 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "button-icon-left/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Medium", size: 17)!),
-                            .textCase(.none),
-                            .kerning(0.2)
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
+                            .textCase(.none)
                     ]
                 }
                 container.addProperty(identifier: "button-icon-right/background") {
@@ -6409,17 +6784,15 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "button-icon-right/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Medium", size: 17)!),
-                            .textCase(.none),
-                            .kerning(0.2)
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
+                            .textCase(.none)
                     ]
                 }
                 container.addProperty(identifier: "button-icon-right[disabled]/title") {
                     return [
-                            .textColor(UIColor(red: 0.387256532907486, green: 0.399604320526123, blue: 0.4638417959213257, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Medium", size: 17)!),
-                            .textCase(.none),
-                            .kerning(0.2)
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
+                            .textCase(.none)
                     ]
                 }
                 container.addProperty(identifier: "button-primary/background") {
@@ -6489,9 +6862,19 @@ extension UIKitStyleContainer {
                             .textCase(.uppercase)
                     ]
                 }
+                container.addProperty(identifier: "button-swipe/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.2431372549019608, green: 0.396078431372549, blue: 0.8117647058823529, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "button-swipe[alert]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.7333333333333333, green: 0.04705882352941176, blue: 0.04705882352941176, alpha: 1))
+                    ]
+                }
                 container.addProperty(identifier: "button-tabbar/badge/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.5058823529411764, green: 0.8470588235294118, blue: 0.8156862745098039, alpha: 1))
+                            .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "button-tabbar/title") {
@@ -6564,15 +6947,15 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "button-tabswitch/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.9333333333333333, green: 0.9176470588235294, blue: 0.9137254901960784, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.9568627450980391, green: 0.9529411764705882, blue: 0.9529411764705882, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "button-tabswitch/title") {
                     return [
                             .textColor(UIColor(red: 0.0392156862745098, green: 0.08235294117647059, blue: 0.196078431372549, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-Regular", size: 12)!),
+                            .font(UIFont(name: "SantralW01-Regular", size: 15)!),
                             .textCase(.none),
-                            .kerning(0.2)
+                            .kerning(0.25)
                     ]
                 }
                 container.addProperty(identifier: "button-tabswitch[selected]/background") {
@@ -6582,10 +6965,10 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "button-tabswitch[selected]/title") {
                     return [
-                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-Regular", size: 12)!),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 15)!),
                             .textCase(.none),
-                            .kerning(0.2)
+                            .kerning(0.25)
                     ]
                 }
                 container.addProperty(identifier: "button-tertiary/background") {
@@ -6603,12 +6986,12 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "button-tertiary[highlighted]/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.984313725490196, green: 1, blue: 0.9529411764705882, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.1764705882352941, green: 0.7333333333333333, blue: 0.7372549019607844, alpha: 0.1))
                     ]
                 }
                 container.addProperty(identifier: "button-tertiary[highlighted]/title") {
                     return [
-                            .textColor(UIColor(red: 0.2156862745098039, green: 0.6549019607843137, blue: 0.6588235294117647, alpha: 1)),
+                            .textColor(UIColor(red: 0.1764705882352941, green: 0.7333333333333333, blue: 0.7372549019607844, alpha: 1)),
                             .font(UIFont(name: "SantralW01-SemiBold", size: 13)!),
                             .textCase(.none),
                             .kerning(0.2166666666666667)
@@ -6636,7 +7019,7 @@ extension UIKitStyleContainer {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SantralW01-SemiBold", size: 14)!),
-                            .textCase(.uppercase),
+                            .textCase(.none),
                             .kerning(0.2)
                     ]
                 }
@@ -6647,7 +7030,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "calendar-day/title") {
                     return [
-                            .textColor(UIColor(red: 0.0392156862745098, green: 0.0823529411764706, blue: 0.196078431372549, alpha: 1)),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SFProDisplay-Medium", size: 16)!),
                             .textCase(.uppercase),
                             .kerning(0.2)
@@ -6655,7 +7038,20 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "calendar-day[disabled]/title") {
                     return [
-                            .textColor(UIColor(red: 0.6451665204757091, green: 0.6704461349535847, blue: 0.7370923913043478, alpha: 1)),
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Medium", size: 16)!),
+                            .textCase(.uppercase),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "calendar-day[highlighted]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.9019607843137255, green: 0.9490196078431372, blue: 0.9411764705882353, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "calendar-day[highlighted]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.1764705882352941, green: 0.7333333333333333, blue: 0.7372549019607844, alpha: 1)),
                             .font(UIFont(name: "SFProDisplay-Medium", size: 16)!),
                             .textCase(.uppercase),
                             .kerning(0.2)
@@ -6663,7 +7059,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "calendar-day[selected]/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.2416911423206329, green: 0.3955334424972533, blue: 0.8134821057319641, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.1764705882352941, green: 0.7333333333333333, blue: 0.7372549019607844, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "calendar-day[selected]/title") {
@@ -6699,7 +7095,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "calendar/title") {
                     return [
-                            .textColor(UIColor(red: 0.5058823529411764, green: 0.8470588235294118, blue: 0.8156862745098039, alpha: 1)),
+                            .textColor(UIColor(red: 0.1764705882352941, green: 0.7333333333333333, blue: 0.7372549019607844, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 15)!),
                             .textCase(.uppercase),
                             .kerning(0.2)
@@ -6708,6 +7104,64 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "carousel/heading/divider/background") {
                     return [
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "client-row-custom/info/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
+                            .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "client-row-custom/info/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
+                            .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "client-row-custom/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 17)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "client-row-custom[highlighted]/info/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
+                            .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "client-row-custom[highlighted]/info/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
+                            .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "client-row-custom[highlighted]/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 17)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "client-row/info/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
+                            .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "client-row/info/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
+                            .textCase(.none)
                     ]
                 }
                 container.addProperty(identifier: "client-row/title") {
@@ -6738,10 +7192,10 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "dashboard/subheading/title") {
                     return [
-                            .textColor(UIColor(red: 0.3158311964556201, green: 0.3359064695705046, blue: 0.4362828351449275, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-Regular", size: 15)!),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
                             .textCase(.none),
-                            .kerning(0.2)
+                            .kerning(0.1866666666666667)
                     ]
                 }
                 container.addProperty(identifier: "date/background") {
@@ -6783,6 +7237,13 @@ extension UIKitStyleContainer {
                             .kerning(1.2)
                     ]
                 }
+                container.addProperty(identifier: "expandible/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-SemiBold", size: 14)!),
+                            .textCase(.none)
+                    ]
+                }
                 container.addProperty(identifier: "fab/divider/background") {
                     return [
                             .backgroundColor(UIColor(red: 0.9529411764705882, green: 0.9529411764705882, blue: 0.9529411764705882, alpha: 0))
@@ -6803,7 +7264,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "filters/button-filters[selected]/title") {
                     return [
-                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 12)!),
                             .textCase(.none)
                     ]
@@ -6883,12 +7344,12 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "heading[error]/divider/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.7333333333333333, green: 0.04705882352941176, blue: 0.04705882352941176, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.9333333333333333, green: 0, blue: 0, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "heading[error]/title") {
                     return [
-                            .textColor(UIColor(red: 0.7333333333333333, green: 0.04705882352941176, blue: 0.04705882352941176, alpha: 1)),
+                            .textColor(UIColor(red: 0.9333333333333333, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 19)!),
                             .textCase(.none),
                             .kerning(0.2)
@@ -6902,7 +7363,17 @@ extension UIKitStyleContainer {
                             .kerning(0.2)
                     ]
                 }
+                container.addProperty(identifier: "home-indicator/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1))
+                    ]
+                }
                 container.addProperty(identifier: "image/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "image[disabled]/background") {
                     return [
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
                     ]
@@ -6919,7 +7390,8 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "image[loading]/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.9019607843137255, green: 0.9490196078431372, blue: 0.9411764705882353, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.9019607843137255, green: 0.9490196078431372, blue: 0.9411764705882353, alpha: 1)),
+                            .backgroundColor(UIColor(red: 0.9411764705882353, green: 0.9411764705882353, blue: 0.9411764705882353, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "indicator/background") {
@@ -7016,12 +7488,12 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "input[error]/divider/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.7333333333333333, green: 0.04705882352941176, blue: 0.04705882352941176, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.9333333333333333, green: 0, blue: 0, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "input[error]/title") {
                     return [
-                            .textColor(UIColor(red: 0.7333333333333333, green: 0.04705882352941176, blue: 0.04705882352941176, alpha: 1)),
+                            .textColor(UIColor(red: 0.9333333333333333, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SFProDisplay-Regular", size: 17)!),
                             .textCase(.none),
                             .kerning(0.2)
@@ -7035,14 +7507,9 @@ extension UIKitStyleContainer {
                             .kerning(0.2)
                     ]
                 }
-                container.addProperty(identifier: "input[tag]/tag-secondary/background") {
-                    return [
-                            .backgroundColor(UIColor(red: 0.9019607843137255, green: 0.9490196078431372, blue: 0.9411764705882353, alpha: 1))
-                    ]
-                }
                 container.addProperty(identifier: "input[tag]/tag-secondary/title") {
                     return [
-                            .textColor(UIColor(red: 0.2156862745098039, green: 0.6549019607843137, blue: 0.6588235294117647, alpha: 1)),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Bold", size: 11)!),
                             .textCase(.none),
                             .kerning(0.2)
@@ -7050,18 +7517,18 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "list-row/body") {
                     return [
-                            .textColor(UIColor(red: 0.6510528922080994, green: 0.6585400104522705, blue: 0.6951061487197876, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Regular", size: 16)!),
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 17)!),
                             .textCase(.none),
-                            .kerning(0.2)
+                            .kerning(0.2125)
                     ]
                 }
                 container.addProperty(identifier: "list-row/title") {
                     return [
-                            .textColor(UIColor(red: 0.387256532907486, green: 0.399604320526123, blue: 0.4638417959213257, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Regular", size: 18)!),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
                             .textCase(.none),
-                            .kerning(0.2)
+                            .kerning(0.1555555555555556)
                     ]
                 }
                 container.addProperty(identifier: "list-row[double-edit]/body") {
@@ -7082,10 +7549,10 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "list-row[stacked]/body") {
                     return [
-                            .textColor(UIColor(red: 0.6510528922080994, green: 0.6585400104522705, blue: 0.6951061487197876, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Regular", size: 16)!),
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 17)!),
                             .textCase(.none),
-                            .kerning(0.2)
+                            .kerning(0.2125)
                     ]
                 }
                 container.addProperty(identifier: "login/subtitle") {
@@ -7135,28 +7602,35 @@ extension UIKitStyleContainer {
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
                     ]
                 }
+                container.addProperty(identifier: "modal/banner/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.9019607843137255, green: 0.9490196078431372, blue: 0.9411764705882353, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "modal/banner/divider/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.9019607843137255, green: 0.9490196078431372, blue: 0.9411764705882353, alpha: 1))
+                    ]
+                }
                 container.addProperty(identifier: "modal/button-icon-left/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Medium", size: 17)!),
-                            .textCase(.none),
-                            .kerning(0.2)
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
+                            .textCase(.none)
                     ]
                 }
                 container.addProperty(identifier: "modal/button-icon-right/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Medium", size: 17)!),
-                            .textCase(.none),
-                            .kerning(0.2)
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
+                            .textCase(.none)
                     ]
                 }
                 container.addProperty(identifier: "modal/button-icon-right[disabled]/title") {
                     return [
                             .textColor(UIColor(red: 0.6510528922080994, green: 0.6585400104522705, blue: 0.6951061487197876, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Medium", size: 17)!),
-                            .textCase(.none),
-                            .kerning(0.2)
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
+                            .textCase(.none)
                     ]
                 }
                 container.addProperty(identifier: "modal/heading/background") {
@@ -7172,14 +7646,14 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "modal/navbar/button-icon-left/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Medium", size: 17)!),
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
                             .textCase(.none)
                     ]
                 }
                 container.addProperty(identifier: "modal/navbar/button-icon-right/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Medium", size: 17)!),
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
                             .textCase(.none)
                     ]
                 }
@@ -7191,7 +7665,7 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "modal/navbar/title") {
                     return [
                             .textColor(UIColor(red: 0.1235505566000938, green: 0.1434680819511414, blue: 0.2327242195606232, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-Regular", size: 18)!),
+                            .font(UIFont(name: "SantralW01-SemiBold", size: 18)!),
                             .textCase(.none),
                             .kerning(0.2)
                     ]
@@ -7227,6 +7701,46 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "modal/status-bar/background") {
                     return [
                             .backgroundColor(UIColor(red: 0.847, green: 0.847, blue: 0.847, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "navbar-customized/button-left/title") {
+                    return [
+                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
+                            .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "navbar-customized/overlay") {
+                    return [
+                            .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 0.3))
+                    ]
+                }
+                container.addProperty(identifier: "navbar-customized/search/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 0.2))
+                    ]
+                }
+                container.addProperty(identifier: "navbar-customized/search/title") {
+                    return [
+                            .textColor(UIColor(red: 0.9411764705882353, green: 0.9411764705882353, blue: 0.9411764705882353, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "navbar-customized/search[highlighted]/title") {
+                    return [
+                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
+                            .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "navbar-customized/title") {
+                    return [
+                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-SemiBold", size: 18)!),
+                            .textCase(.none),
+                            .kerning(0.2)
                     ]
                 }
                 container.addProperty(identifier: "navbar-list/background") {
@@ -7395,9 +7909,36 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "navbar/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-Regular", size: 18)!),
+                            .font(UIFont(name: "SantralW01-SemiBold", size: 18)!),
                             .textCase(.none),
                             .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "navbar[image-search]/button-icon-right/title") {
+                    return [
+                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
+                            .textCase(.none),
+                            .kerning(0.1882352941176471)
+                    ]
+                }
+                container.addProperty(identifier: "navbar[image-search]/searchbar/search/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 0.2))
+                    ]
+                }
+                container.addProperty(identifier: "navbar[image-search]/searchbar/search/title") {
+                    return [
+                            .textColor(UIColor(red: 0.9411764705882353, green: 0.9411764705882353, blue: 0.9411764705882353, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
+                            .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "navbar[image-search]/searchbar/search[highlighted]/title") {
+                    return [
+                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
+                            .textCase(.none)
                     ]
                 }
                 container.addProperty(identifier: "note-info/background") {
@@ -7436,15 +7977,15 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "note/body") {
                     return [
-                            .textColor(UIColor(red: 0.387256532907486, green: 0.399604320526123, blue: 0.4638417959213257, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Regular", size: 15)!),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Light", size: 12)!),
                             .textCase(.none),
-                            .kerning(0.2)
+                            .kerning(0.16)
                     ]
                 }
                 container.addProperty(identifier: "note/title") {
                     return [
-                            .textColor(UIColor(red: 0.1235505566000938, green: 0.1434680819511414, blue: 0.2327242195606232, alpha: 1)),
+                            .textColor(UIColor(red: 0.3333333333333333, green: 0.3333333333333333, blue: 0.3333333333333333, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 15)!),
                             .textCase(.none),
                             .kerning(0.2)
@@ -7452,7 +7993,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "note[alert]/body") {
                     return [
-                            .textColor(UIColor(red: 0.7333333333333333, green: 0.04705882352941176, blue: 0.04705882352941176, alpha: 1)),
+                            .textColor(UIColor(red: 0.9333333333333333, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SFProDisplay-Regular", size: 15)!),
                             .textCase(.none),
                             .kerning(0.2)
@@ -7460,7 +8001,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "note[alert]/title") {
                     return [
-                            .textColor(UIColor(red: 0.7333333333333333, green: 0.04705882352941176, blue: 0.04705882352941176, alpha: 1)),
+                            .textColor(UIColor(red: 0.9333333333333333, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 14)!),
                             .textCase(.uppercase),
                             .kerning(0.2)
@@ -7507,6 +8048,20 @@ extension UIKitStyleContainer {
                             .kerning(0.2)
                     ]
                 }
+                container.addProperty(identifier: "product/info/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 13)!),
+                            .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "product/info/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 13)!),
+                            .textCase(.none)
+                    ]
+                }
                 container.addProperty(identifier: "product/subtitle") {
                     return [
                             .textColor(UIColor(red: 0.6510528922080994, green: 0.6585400104522705, blue: 0.6951061487197876, alpha: 1)),
@@ -7515,17 +8070,30 @@ extension UIKitStyleContainer {
                             .kerning(0.2)
                     ]
                 }
+                container.addProperty(identifier: "product/tag-primary/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .backgroundColor(UIColor(red: 0.5058823529411764, green: 0.8470588235294118, blue: 0.8156862745098039, alpha: 0.2))
+                    ]
+                }
+                container.addProperty(identifier: "product/tag-primary/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Bold", size: 14)!),
+                            .textCase(.uppercase)
+                    ]
+                }
                 container.addProperty(identifier: "product/tag-primary[highlighted]/title") {
                     return [
                             .textColor(UIColor(red: 0.1764705882352942, green: 0.7333333333333334, blue: 0.7372549019607844, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Bold", size: 14)!),
-                            .textCase(.none)
+                            .textCase(.uppercase)
                     ]
                 }
                 container.addProperty(identifier: "product/tag-secondary/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-Bold", size: 14)!),
+                            .font(UIFont(name: "SantralW01-SemiBold", size: 14)!),
                             .textCase(.uppercase),
                             .kerning(0.2333333333333333)
                     ]
@@ -7617,7 +8185,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "search/title") {
                     return [
-                            .textColor(UIColor(red: 0.4862745098039216, green: 0.5686274509803921, blue: 0.6588235294117647, alpha: 1)),
+                            .textColor(UIColor(red: 0.4627450980392157, green: 0.4627450980392157, blue: 0.4627450980392157, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 16)!),
                             .textCase(.none),
                             .kerning(0.2)
@@ -7679,18 +8247,18 @@ extension UIKitStyleContainer {
                     return [
                             .textColor(UIColor(red: 0.5647058823529412, green: 0.5764705882352941, blue: 0.6352941176470588, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 15)!),
-                            .textCase(.uppercase),
+                            .textCase(.none),
                             .kerning(0.2)
                     ]
                 }
                 container.addProperty(identifier: "subheading[error]/divider/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.7333333333333333, green: 0.04705882352941176, blue: 0.04705882352941176, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.9333333333333333, green: 0, blue: 0, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "subheading[error]/title") {
                     return [
-                            .textColor(UIColor(red: 0.7333333333333333, green: 0.04705882352941176, blue: 0.04705882352941176, alpha: 1)),
+                            .textColor(UIColor(red: 0.9333333333333333, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 15)!),
                             .textCase(.uppercase),
                             .kerning(0.2)
@@ -7716,12 +8284,12 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "tabswitch/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.9146190881729126, green: 0.9147508144378662, blue: 0.9214738011360168, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.9568627450980391, green: 0.9529411764705882, blue: 0.9529411764705882, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "tag-primary-icon/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.1235505566000938, green: 0.1434680819511414, blue: 0.2327242195606232, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.2156862745098039, green: 0.6549019607843137, blue: 0.6588235294117647, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "tag-primary/background") {
@@ -7781,9 +8349,29 @@ extension UIKitStyleContainer {
                             .kerning(0.2)
                     ]
                 }
+                container.addProperty(identifier: "tile/tag-primary/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 0.5))
+                    ]
+                }
+                container.addProperty(identifier: "tile/tag-primary/title") {
+                    return [
+                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-SemiBold", size: 11)!),
+                            .textCase(.none)
+                    ]
+                }
                 container.addProperty(identifier: "tile/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 15)!),
+                            .textCase(.none),
+                            .kerning(0.1764705882352941)
+                    ]
+                }
+                container.addProperty(identifier: "tile[disabled]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 15)!),
                             .textCase(.none),
                             .kerning(0.1764705882352941)
@@ -7814,6 +8402,22 @@ extension UIKitStyleContainer {
                             .backgroundColor(UIColor(red: 0.9803921568627451, green: 0.9803921568627451, blue: 0.9803921568627451, alpha: 1))
                     ]
                 }
+                container.addProperty(identifier: "timeline-row/info/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0.4627450980392157, green: 0.4627450980392157, blue: 0.4627450980392157, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 12)!),
+                            .textCase(.none),
+                            .kerning(0.1846153846153847)
+                    ]
+                }
+                container.addProperty(identifier: "timeline-row/info/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 12)!),
+                            .textCase(.none),
+                            .kerning(0.1846153846153847)
+                    ]
+                }
                 container.addProperty(identifier: "timeline-row/info[label]/subtitle") {
                     return [
                             .textColor(UIColor(red: 0.4627450980392157, green: 0.4627450980392157, blue: 0.4627450980392157, alpha: 1)),
@@ -7833,6 +8437,22 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "timeline-row/tag-status/background") {
                     return [
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "timeline-row/timeline-date/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 11)!),
+                            .textCase(.uppercase),
+                            .kerning(0.1692307692307693)
+                    ]
+                }
+                container.addProperty(identifier: "timeline-row/timeline-date/title") {
+                    return [
+                            .textColor(UIColor(red: 0.1235505566000938, green: 0.1434680819511414, blue: 0.2327242195606232, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Bold", size: 15)!),
+                            .textCase(.none),
+                            .kerning(0.1764705882352941)
                     ]
                 }
                 container.addProperty(identifier: "timeline-row/title") {
@@ -7864,7 +8484,7 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "toast/title") {
                     return [
                             .textColor(UIColor(red: 0.3158311964556201, green: 0.3359064695705046, blue: 0.4362828351449275, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Regular", size: 16)!),
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
                             .textCase(.none),
                             .kerning(0.15)
                     ]
@@ -7876,8 +8496,8 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "toast[fail]/title") {
                     return [
-                            .textColor(UIColor(red: 0.7333333333333333, green: 0.04705882352941176, blue: 0.04705882352941176, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Regular", size: 16)!),
+                            .textColor(UIColor(red: 0.9333333333333333, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
                             .textCase(.none),
                             .kerning(0.15)
                     ]
@@ -7889,15 +8509,15 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "toast[success]/title") {
                     return [
-                            .textColor(UIColor(red: 0.4156862745098039, green: 0.6039215686274509, blue: 0.04313725490196076, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Regular", size: 16)!),
+                            .textColor(UIColor(red: 0.1764705882352941, green: 0.7333333333333333, blue: 0.7372549019607844, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 16)!),
                             .textCase(.none),
                             .kerning(0.15)
                     ]
                 }
                 container.addProperty(identifier: "toggle/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.1764705882352941, green: 0.7333333333333333, blue: 0.7372549019607844, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.5058823529411764, green: 0.8470588235294118, blue: 0.8156862745098039, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "toggle[off]/background") {
@@ -7928,10 +8548,9 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "toolbar/title") {
                     return [
-                            .textColor(UIColor(red: 0.387256532907486, green: 0.399604320526123, blue: 0.4638417959213257, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Medium", size: 14)!),
-                            .textCase(.uppercase),
-                            .kerning(0.2)
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
+                            .textCase(.none)
                     ]
                 }
                 container.addProperty(identifier: "toolbar[search]/background") {
