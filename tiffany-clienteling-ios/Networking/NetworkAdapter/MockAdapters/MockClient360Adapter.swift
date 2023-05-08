@@ -13,7 +13,8 @@ struct MockClient360Adapter: Client360Adapter {
     func getClientNavigationActions(clientId: String) -> AnyPublisher<[MenuAction], Never> {
         return Just([
             .additionalInformationAction(clientId: clientId, clientName: nil),
-            .notesAndPreferencesAction(clientId: clientId)
+            .notesAndPreferencesAction(clientId: clientId),
+            .jewelryBoxAction(clientId: clientId)
         ]).eraseToAnyPublisher()
     }
 

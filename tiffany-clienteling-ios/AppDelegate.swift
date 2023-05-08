@@ -16,7 +16,6 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 
     private lazy var dependencies = DependencyResolver {
 //        Module { self.networkAdapter as ClientsAdapter }
-//        Module { self.networkAdapter as ClientEditAdapter }
 //        Module { self.networkAdapter as UserAdapter }
 //        Module { self.networkAdapter as CatalogDetailsAdapter }
 //        Module { self.networkAdapter as OutreachAdapter }
@@ -42,7 +41,6 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
 //        Module(scope: .singleton) { MockOutreachAdapter() as OutreachAdapter }
         Module(scope: .singleton) { MockTransactionAdapter() as TransactionAdapter }
-//        Module(scope: .singleton) { MockNPSAdapter() as NPSAdapter }
         Module(scope: .singleton) { MockTimelineClientEventAdapter() as TimelineClientEventAdapter }
         Module(scope: .singleton) { MockCreateClientAdapter() as CreateClientAdapter }
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }

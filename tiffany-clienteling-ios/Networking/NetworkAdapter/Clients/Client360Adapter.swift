@@ -84,7 +84,8 @@ extension NetworkAdapter: Client360Adapter {
     func getClientNavigationActions(clientId: String) -> AnyPublisher<[MenuAction], Never> {
         var actions: [MenuAction] = [
             .additionalInformationAction(clientId: clientId, clientName: nil),
-            .notesAndPreferencesAction(clientId: clientId)
+            .notesAndPreferencesAction(clientId: clientId),
+            .jewelryBoxAction(clientId: clientId)
         ]
         if Features.manager.isEnabled(.bookAnAppointment) {
             actions.append(.bookAppointmentAction(clientId: clientId))
@@ -134,6 +135,14 @@ extension Client360Displayable.Header {
                 TypedField(from: $0)
             } ?? [],
             isMyCustomer: clientHeaderModel.advisorId == MaisonKitUser.currentLoggedInUser?.id)
+    }
+}
+
+extension MenuAction {
+    static func jewelryBoxAction(clientId: String) -> MenuAction {
+        return MenuAction(localizedTitle: "Jewelry Box") { _ in
+            return JewelryBoxRouteDescriptor(clientId: clientId)
+        }
     }
 }
 
