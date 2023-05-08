@@ -19,18 +19,18 @@ def default_pods
   pod 'LVMHMoyaPlugins'
 end
 
-target 'brilliance-ios' do
+target 'tiffany-clienteling-ios' do
   # Comment the next line if you don't want to use dynamic frameworks
   use_frameworks!
 
-  # Pods for Brilliance
+  # Pods for tiffany-clienteling-ios
   default_pods
-  target 'brilliance-iosTests' do
+  target 'tiffany-clienteling-iosTests' do
     inherit! :search_paths
     # Pods for testing
   end
 
-  target 'brilliance-iosUITests' do
+  target 'tiffany-clienteling-iosUITests' do
     # Pods for testing
   end
 
