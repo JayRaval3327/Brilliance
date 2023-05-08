@@ -7,9 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		371B181D6AB7ECB8FAD11C79 /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 637EBD6A91A31C142520AA4D /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework */; };
-		AF0002731CE1B20179D94E0C /* Pods_tiffany_clienteling_iosTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 245BA2BCF9889FFDB89C5894 /* Pods_tiffany_clienteling_iosTests.framework */; };
-		EE61907984B00BF68733AF53 /* Pods_tiffany_clienteling_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C4D80A143137FA28C3D4CDA /* Pods_tiffany_clienteling_ios.framework */; };
+		0B1F552C8179D6AA3FE2F521 /* Pods_brilliance_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D1649C8FAB17436A81747FDB /* Pods_brilliance_ios.framework */; };
+		495C9DFAE07C88E40C1360ED /* Pods_brilliance_ios_brilliance_iosUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3F2015396346C80E12CC8088 /* Pods_brilliance_ios_brilliance_iosUITests.framework */; };
+		7F0BA121BDA5717FC46C8C21 /* Pods_brilliance_iosTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DA1107A003D743C304E7334 /* Pods_brilliance_iosTests.framework */; };
 		F2004B6C2A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2004B692A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift */; };
 		F2004B6D2A02A20C00FAA5B2 /* PagedClientListsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2004B6A2A02A20C00FAA5B2 /* PagedClientListsView.swift */; };
 		F2004B6E2A02A20C00FAA5B2 /* PageIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2004B6B2A02A20C00FAA5B2 /* PageIndicatorView.swift */; };
@@ -35,9 +35,9 @@
 		F286E9ED2A08E8280027F965 /* Publisher+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E92A08E8280027F965 /* Publisher+Extensions.swift */; };
 		F286E9EE2A08E8280027F965 /* Publisher+Async.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9EA2A08E8280027F965 /* Publisher+Async.swift */; };
 		F286E9EF2A08E8280027F965 /* Collection+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9EB2A08E8280027F965 /* Collection+Extensions.swift */; };
-		F28F375929FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F375829FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift */; };
-		F28F376329FACE4E00CF9D78 /* tiffany_clienteling_iosUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F376229FACE4E00CF9D78 /* tiffany_clienteling_iosUITests.swift */; };
-		F28F376529FACE4E00CF9D78 /* tiffany_clienteling_iosUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F376429FACE4E00CF9D78 /* tiffany_clienteling_iosUITestsLaunchTests.swift */; };
+		F28F375929FACE4E00CF9D78 /* brilliance-iosTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F375829FACE4E00CF9D78 /* brilliance-iosTests.swift */; };
+		F28F376329FACE4E00CF9D78 /* brilliance-iosUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F376229FACE4E00CF9D78 /* brilliance-iosUITests.swift */; };
+		F28F376529FACE4E00CF9D78 /* brilliance-iosUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F376429FACE4E00CF9D78 /* brilliance-iosUITestsLaunchTests.swift */; };
 		F28F404529FAD61C00CF9D78 /* is-css.css in Resources */ = {isa = PBXBuildFile; fileRef = F28F3D6229FAD61B00CF9D78 /* is-css.css */; };
 		F28F404629FAD61C00CF9D78 /* dark-sketch.css in Resources */ = {isa = PBXBuildFile; fileRef = F28F3D6329FAD61B00CF9D78 /* dark-sketch.css */; };
 		F28F404729FAD61C00CF9D78 /* sketch.css in Resources */ = {isa = PBXBuildFile; fileRef = F28F3D6429FAD61B00CF9D78 /* sketch.css */; };
@@ -734,18 +734,27 @@
 		0C6DB0345B08116A4B6C6E41 /* Pods-tiffany-clienteling-iosTests.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.dev.xcconfig"; sourceTree = "<group>"; };
 		10DFE766B859D18B49D4A03C /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.debug.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.debug.xcconfig"; sourceTree = "<group>"; };
 		1609CD0C43B145322B4F4B55 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.staging.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.staging.xcconfig"; sourceTree = "<group>"; };
-		245BA2BCF9889FFDB89C5894 /* Pods_tiffany_clienteling_iosTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_tiffany_clienteling_iosTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		5C4D80A143137FA28C3D4CDA /* Pods_tiffany_clienteling_ios.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_tiffany_clienteling_ios.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		637EBD6A91A31C142520AA4D /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		2DA1107A003D743C304E7334 /* Pods_brilliance_iosTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_brilliance_iosTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		3360203DE6611933BCE8C9F4 /* Pods-brilliance-iosTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-brilliance-iosTests.release.xcconfig"; path = "Target Support Files/Pods-brilliance-iosTests/Pods-brilliance-iosTests.release.xcconfig"; sourceTree = "<group>"; };
+		3F2015396346C80E12CC8088 /* Pods_brilliance_ios_brilliance_iosUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_brilliance_ios_brilliance_iosUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		4EFC0DD2A45C30D93D8A2611 /* Pods-brilliance-ios-brilliance-iosUITests.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-brilliance-ios-brilliance-iosUITests.staging.xcconfig"; path = "Target Support Files/Pods-brilliance-ios-brilliance-iosUITests/Pods-brilliance-ios-brilliance-iosUITests.staging.xcconfig"; sourceTree = "<group>"; };
+		5FCE34442031E43572D52B91 /* Pods-brilliance-ios.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-brilliance-ios.dev.xcconfig"; path = "Target Support Files/Pods-brilliance-ios/Pods-brilliance-ios.dev.xcconfig"; sourceTree = "<group>"; };
+		60FC73D7C65EA97CD7895333 /* Pods-brilliance-iosTests.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-brilliance-iosTests.staging.xcconfig"; path = "Target Support Files/Pods-brilliance-iosTests/Pods-brilliance-iosTests.staging.xcconfig"; sourceTree = "<group>"; };
 		6CE298D8EDE00FB032891BEA /* Pods-tiffany-clienteling-iosTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.debug.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.debug.xcconfig"; sourceTree = "<group>"; };
+		7533CDD235F9C0409286CA12 /* Pods-brilliance-ios-brilliance-iosUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-brilliance-ios-brilliance-iosUITests.release.xcconfig"; path = "Target Support Files/Pods-brilliance-ios-brilliance-iosUITests/Pods-brilliance-ios-brilliance-iosUITests.release.xcconfig"; sourceTree = "<group>"; };
 		78ACCFFE402DDF6D5079F32E /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.release.xcconfig"; sourceTree = "<group>"; };
 		792271C58EB0E8467FED2BA9 /* Pods-tiffany-clienteling-ios.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.debug.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.debug.xcconfig"; sourceTree = "<group>"; };
 		8401523D8F102FF4EBE91525 /* Pods-tiffany-clienteling-ios.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.dev.xcconfig"; sourceTree = "<group>"; };
 		861D721386413DC8D229E8F2 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig"; sourceTree = "<group>"; };
 		8E060B622BCC06A63F2E3212 /* Pods-tiffany-clienteling-ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.release.xcconfig"; sourceTree = "<group>"; };
+		9FCC5D1115B2961F356AF0CE /* Pods-brilliance-ios.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-brilliance-ios.staging.xcconfig"; path = "Target Support Files/Pods-brilliance-ios/Pods-brilliance-ios.staging.xcconfig"; sourceTree = "<group>"; };
 		B04609D5FB69B68A9C13EABA /* Pods-tiffany-clienteling-iosTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.release.xcconfig"; sourceTree = "<group>"; };
 		B75E9E21B4A84F60B825BAF2 /* Pods-tiffany-clienteling-ios.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.staging.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.staging.xcconfig"; sourceTree = "<group>"; };
+		BB6F909E1A5F8E125CBDA898 /* Pods-brilliance-ios-brilliance-iosUITests.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-brilliance-ios-brilliance-iosUITests.dev.xcconfig"; path = "Target Support Files/Pods-brilliance-ios-brilliance-iosUITests/Pods-brilliance-ios-brilliance-iosUITests.dev.xcconfig"; sourceTree = "<group>"; };
 		BEBEBE7D8F08BFC692534FBA /* Pods-tiffany-clienteling-iosTests.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.staging.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.staging.xcconfig"; sourceTree = "<group>"; };
+		C19957375956926D0524A6B9 /* Pods-brilliance-ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-brilliance-ios.release.xcconfig"; path = "Target Support Files/Pods-brilliance-ios/Pods-brilliance-ios.release.xcconfig"; sourceTree = "<group>"; };
+		C5DAAE45EC0801C2100C6C36 /* Pods-brilliance-iosTests.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-brilliance-iosTests.dev.xcconfig"; path = "Target Support Files/Pods-brilliance-iosTests/Pods-brilliance-iosTests.dev.xcconfig"; sourceTree = "<group>"; };
+		D1649C8FAB17436A81747FDB /* Pods_brilliance_ios.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_brilliance_ios.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		F2004B692A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift"; sourceTree = "<group>"; };
 		F2004B6A2A02A20C00FAA5B2 /* PagedClientListsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PagedClientListsView.swift; sourceTree = "<group>"; };
 		F2004B6B2A02A20C00FAA5B2 /* PageIndicatorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PageIndicatorView.swift; sourceTree = "<group>"; };
@@ -773,10 +782,10 @@
 		F286E9EB2A08E8280027F965 /* Collection+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Collection+Extensions.swift"; sourceTree = "<group>"; };
 		F28F373E29FACE4C00CF9D78 /* brilliance-ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "brilliance-ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F28F375429FACE4E00CF9D78 /* brilliance-iosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "brilliance-iosTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		F28F375829FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tiffany_clienteling_iosTests.swift; sourceTree = "<group>"; };
+		F28F375829FACE4E00CF9D78 /* brilliance-iosTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "brilliance-iosTests.swift"; sourceTree = "<group>"; };
 		F28F375E29FACE4E00CF9D78 /* brilliance-iosUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "brilliance-iosUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		F28F376229FACE4E00CF9D78 /* tiffany_clienteling_iosUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tiffany_clienteling_iosUITests.swift; sourceTree = "<group>"; };
-		F28F376429FACE4E00CF9D78 /* tiffany_clienteling_iosUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tiffany_clienteling_iosUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		F28F376229FACE4E00CF9D78 /* brilliance-iosUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "brilliance-iosUITests.swift"; sourceTree = "<group>"; };
+		F28F376429FACE4E00CF9D78 /* brilliance-iosUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "brilliance-iosUITestsLaunchTests.swift"; sourceTree = "<group>"; };
 		F28F3D5329FAD61B00CF9D78 /* MaisonKit ExampleDev.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; path = "MaisonKit ExampleDev.entitlements"; sourceTree = "<group>"; };
 		F28F3D6229FAD61B00CF9D78 /* is-css.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; path = "is-css.css"; sourceTree = "<group>"; };
 		F28F3D6329FAD61B00CF9D78 /* dark-sketch.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; path = "dark-sketch.css"; sourceTree = "<group>"; };
@@ -1486,7 +1495,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				EE61907984B00BF68733AF53 /* Pods_tiffany_clienteling_ios.framework in Frameworks */,
+				0B1F552C8179D6AA3FE2F521 /* Pods_brilliance_ios.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1494,7 +1503,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AF0002731CE1B20179D94E0C /* Pods_tiffany_clienteling_iosTests.framework in Frameworks */,
+				7F0BA121BDA5717FC46C8C21 /* Pods_brilliance_iosTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1502,7 +1511,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				371B181D6AB7ECB8FAD11C79 /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework in Frameworks */,
+				495C9DFAE07C88E40C1360ED /* Pods_brilliance_ios_brilliance_iosUITests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1524,6 +1533,15 @@
 				1609CD0C43B145322B4F4B55 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.staging.xcconfig */,
 				0C6DB0345B08116A4B6C6E41 /* Pods-tiffany-clienteling-iosTests.dev.xcconfig */,
 				BEBEBE7D8F08BFC692534FBA /* Pods-tiffany-clienteling-iosTests.staging.xcconfig */,
+				5FCE34442031E43572D52B91 /* Pods-brilliance-ios.dev.xcconfig */,
+				9FCC5D1115B2961F356AF0CE /* Pods-brilliance-ios.staging.xcconfig */,
+				C19957375956926D0524A6B9 /* Pods-brilliance-ios.release.xcconfig */,
+				BB6F909E1A5F8E125CBDA898 /* Pods-brilliance-ios-brilliance-iosUITests.dev.xcconfig */,
+				4EFC0DD2A45C30D93D8A2611 /* Pods-brilliance-ios-brilliance-iosUITests.staging.xcconfig */,
+				7533CDD235F9C0409286CA12 /* Pods-brilliance-ios-brilliance-iosUITests.release.xcconfig */,
+				C5DAAE45EC0801C2100C6C36 /* Pods-brilliance-iosTests.dev.xcconfig */,
+				60FC73D7C65EA97CD7895333 /* Pods-brilliance-iosTests.staging.xcconfig */,
+				3360203DE6611933BCE8C9F4 /* Pods-brilliance-iosTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -1531,9 +1549,9 @@
 		7D212B7D4EE2590773443CD2 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				5C4D80A143137FA28C3D4CDA /* Pods_tiffany_clienteling_ios.framework */,
-				637EBD6A91A31C142520AA4D /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework */,
-				245BA2BCF9889FFDB89C5894 /* Pods_tiffany_clienteling_iosTests.framework */,
+				D1649C8FAB17436A81747FDB /* Pods_brilliance_ios.framework */,
+				3F2015396346C80E12CC8088 /* Pods_brilliance_ios_brilliance_iosUITests.framework */,
+				2DA1107A003D743C304E7334 /* Pods_brilliance_iosTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1607,8 +1625,8 @@
 			isa = PBXGroup;
 			children = (
 				F28F374029FACE4C00CF9D78 /* brilliance-ios */,
-				F28F375729FACE4E00CF9D78 /* tiffany-clienteling-iosTests */,
-				F28F376129FACE4E00CF9D78 /* tiffany-clienteling-iosUITests */,
+				F28F375729FACE4E00CF9D78 /* brilliance-iosTests */,
+				F28F376129FACE4E00CF9D78 /* brilliance-ios-iosUITests */,
 				F28F373F29FACE4C00CF9D78 /* Products */,
 				5516A75A04BABB1273B16090 /* Pods */,
 				7D212B7D4EE2590773443CD2 /* Frameworks */,
@@ -1645,21 +1663,21 @@
 			path = "brilliance-ios";
 			sourceTree = "<group>";
 		};
-		F28F375729FACE4E00CF9D78 /* tiffany-clienteling-iosTests */ = {
+		F28F375729FACE4E00CF9D78 /* brilliance-iosTests */ = {
 			isa = PBXGroup;
 			children = (
-				F28F375829FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift */,
+				F28F375829FACE4E00CF9D78 /* brilliance-iosTests.swift */,
 			);
-			path = "tiffany-clienteling-iosTests";
+			path = "brilliance-iosTests";
 			sourceTree = "<group>";
 		};
-		F28F376129FACE4E00CF9D78 /* tiffany-clienteling-iosUITests */ = {
+		F28F376129FACE4E00CF9D78 /* brilliance-ios-iosUITests */ = {
 			isa = PBXGroup;
 			children = (
-				F28F376229FACE4E00CF9D78 /* tiffany_clienteling_iosUITests.swift */,
-				F28F376429FACE4E00CF9D78 /* tiffany_clienteling_iosUITestsLaunchTests.swift */,
+				F28F376229FACE4E00CF9D78 /* brilliance-iosUITests.swift */,
+				F28F376429FACE4E00CF9D78 /* brilliance-iosUITestsLaunchTests.swift */,
 			);
-			path = "tiffany-clienteling-iosUITests";
+			path = "brilliance-ios-iosUITests";
 			sourceTree = "<group>";
 		};
 		F28F3D5429FAD61B00CF9D78 /* GeneratedStylist */ = {
@@ -2808,15 +2826,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-brilliance-ios-brilliance-iosUITests/Pods-brilliance-ios-brilliance-iosUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-brilliance-ios-brilliance-iosUITests/Pods-brilliance-ios-brilliance-iosUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-brilliance-ios-brilliance-iosUITests/Pods-brilliance-ios-brilliance-iosUITests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		3EEEB26325B7884ED0197AA5 /* [CP] Embed Pods Frameworks */ = {
@@ -2825,15 +2843,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-brilliance-ios/Pods-brilliance-ios-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-brilliance-ios/Pods-brilliance-ios-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-brilliance-ios/Pods-brilliance-ios-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		8F1EC0C3ED87488CAA0122B9 /* [CP] Check Pods Manifest.lock */ = {
@@ -2851,7 +2869,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-tiffany-clienteling-iosTests-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-brilliance-iosTests-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2873,7 +2891,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-tiffany-clienteling-ios-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-brilliance-ios-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2895,7 +2913,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-brilliance-ios-brilliance-iosUITests-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -3629,7 +3647,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F28F375929FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift in Sources */,
+				F28F375929FACE4E00CF9D78 /* brilliance-iosTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3637,8 +3655,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F28F376329FACE4E00CF9D78 /* tiffany_clienteling_iosUITests.swift in Sources */,
-				F28F376529FACE4E00CF9D78 /* tiffany_clienteling_iosUITestsLaunchTests.swift in Sources */,
+				F28F376329FACE4E00CF9D78 /* brilliance-iosUITests.swift in Sources */,
+				F28F376529FACE4E00CF9D78 /* brilliance-iosUITestsLaunchTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3783,7 +3801,7 @@
 		};
 		F221EBB02A0289FB005355F6 /* Staging */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B75E9E21B4A84F60B825BAF2 /* Pods-tiffany-clienteling-ios.staging.xcconfig */;
+			baseConfigurationReference = 9FCC5D1115B2961F356AF0CE /* Pods-brilliance-ios.staging.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -3792,7 +3810,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
+				INFOPLIST_FILE = "brilliance-ios/Config/Info.plist";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Video Consultation requires access to your microphone";
@@ -3820,7 +3838,7 @@
 		};
 		F221EBB12A0289FB005355F6 /* Staging */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BEBEBE7D8F08BFC692534FBA /* Pods-tiffany-clienteling-iosTests.staging.xcconfig */;
+			baseConfigurationReference = 60FC73D7C65EA97CD7895333 /* Pods-brilliance-iosTests.staging.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -3841,7 +3859,7 @@
 		};
 		F221EBB22A0289FB005355F6 /* Staging */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 1609CD0C43B145322B4F4B55 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.staging.xcconfig */;
+			baseConfigurationReference = 4EFC0DD2A45C30D93D8A2611 /* Pods-brilliance-ios-brilliance-iosUITests.staging.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
@@ -3976,7 +3994,7 @@
 		};
 		F28F376929FACE4E00CF9D78 /* Dev */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8401523D8F102FF4EBE91525 /* Pods-tiffany-clienteling-ios.dev.xcconfig */;
+			baseConfigurationReference = 5FCE34442031E43572D52B91 /* Pods-brilliance-ios.dev.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -3985,7 +4003,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
+				INFOPLIST_FILE = "brilliance-ios/Config/Info.plist";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Video Consultation requires access to your microphone";
@@ -4013,7 +4031,7 @@
 		};
 		F28F376A29FACE4E00CF9D78 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8E060B622BCC06A63F2E3212 /* Pods-tiffany-clienteling-ios.release.xcconfig */;
+			baseConfigurationReference = C19957375956926D0524A6B9 /* Pods-brilliance-ios.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -4022,7 +4040,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
+				INFOPLIST_FILE = "brilliance-ios/Config/Info.plist";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Video Consultation requires access to your microphone";
@@ -4049,7 +4067,7 @@
 		};
 		F28F376C29FACE4E00CF9D78 /* Dev */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0C6DB0345B08116A4B6C6E41 /* Pods-tiffany-clienteling-iosTests.dev.xcconfig */;
+			baseConfigurationReference = C5DAAE45EC0801C2100C6C36 /* Pods-brilliance-iosTests.dev.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -4070,7 +4088,7 @@
 		};
 		F28F376D29FACE4E00CF9D78 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B04609D5FB69B68A9C13EABA /* Pods-tiffany-clienteling-iosTests.release.xcconfig */;
+			baseConfigurationReference = 3360203DE6611933BCE8C9F4 /* Pods-brilliance-iosTests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -4091,7 +4109,7 @@
 		};
 		F28F376F29FACE4E00CF9D78 /* Dev */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 861D721386413DC8D229E8F2 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig */;
+			baseConfigurationReference = BB6F909E1A5F8E125CBDA898 /* Pods-brilliance-ios-brilliance-iosUITests.dev.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
@@ -4110,7 +4128,7 @@
 		};
 		F28F377029FACE4E00CF9D78 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 78ACCFFE402DDF6D5079F32E /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.release.xcconfig */;
+			baseConfigurationReference = 7533CDD235F9C0409286CA12 /* Pods-brilliance-ios-brilliance-iosUITests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;

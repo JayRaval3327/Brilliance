@@ -1,6 +1,0 @@
-framework module Pods_tiffany_clienteling_iosTests {
-  umbrella header "Pods-tiffany-clienteling-iosTests-umbrella.h"
-
-  export *
-  module * { export * }
-}

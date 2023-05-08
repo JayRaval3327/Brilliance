@@ -134,17 +134,17 @@
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.xcscheme</key>
+		<key>Pods-brilliance-ios-brilliance-iosUITests.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-tiffany-clienteling-ios.xcscheme</key>
+		<key>Pods-brilliance-ios.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-tiffany-clienteling-iosTests.xcscheme</key>
+		<key>Pods-brilliance-iosTests.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
