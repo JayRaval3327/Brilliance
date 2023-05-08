@@ -2,7 +2,7 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "group:tiffany-clienteling-ios.xcodeproj">
+      location = "group:/Users/yonaharel/Desktop/Development/tiffany-clienteling-ios/brilliance-ios.xcodeproj">
    </FileRef>
    <FileRef
       location = "group:Pods/Pods.xcodeproj">

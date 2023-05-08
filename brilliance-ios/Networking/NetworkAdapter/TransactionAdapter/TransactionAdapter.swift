@@ -101,7 +101,7 @@ private extension OrderSectionField {
 }
 
 extension MaisonKit.TransactionStatus {
-    init(orderStatus: tiffany_clienteling_ios.TransactionStatus) {
+    init(orderStatus: brilliance_ios.TransactionStatus) {
         switch orderStatus {
         case .activated, .draft:
             self = .pending

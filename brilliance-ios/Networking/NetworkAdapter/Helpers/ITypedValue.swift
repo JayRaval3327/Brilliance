@@ -2,4 +2,4 @@
 
 import Foundation
 
-typealias ITypedValue = tiffany_clienteling_ios.TypedValue
+typealias ITypedValue = brilliance_ios.TypedValue

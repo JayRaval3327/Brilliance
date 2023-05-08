@@ -771,10 +771,10 @@
 		F286E9E92A08E8280027F965 /* Publisher+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Publisher+Extensions.swift"; sourceTree = "<group>"; };
 		F286E9EA2A08E8280027F965 /* Publisher+Async.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Publisher+Async.swift"; sourceTree = "<group>"; };
 		F286E9EB2A08E8280027F965 /* Collection+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Collection+Extensions.swift"; sourceTree = "<group>"; };
-		F28F373E29FACE4C00CF9D78 /* tiffany-clienteling-ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "tiffany-clienteling-ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		F28F375429FACE4E00CF9D78 /* tiffany-clienteling-iosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "tiffany-clienteling-iosTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F28F373E29FACE4C00CF9D78 /* brilliance-ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "brilliance-ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F28F375429FACE4E00CF9D78 /* brilliance-iosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "brilliance-iosTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F28F375829FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tiffany_clienteling_iosTests.swift; sourceTree = "<group>"; };
-		F28F375E29FACE4E00CF9D78 /* tiffany-clienteling-iosUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "tiffany-clienteling-iosUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F28F375E29FACE4E00CF9D78 /* brilliance-iosUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "brilliance-iosUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F28F376229FACE4E00CF9D78 /* tiffany_clienteling_iosUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tiffany_clienteling_iosUITests.swift; sourceTree = "<group>"; };
 		F28F376429FACE4E00CF9D78 /* tiffany_clienteling_iosUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tiffany_clienteling_iosUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		F28F3D5329FAD61B00CF9D78 /* MaisonKit ExampleDev.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; path = "MaisonKit ExampleDev.entitlements"; sourceTree = "<group>"; };
@@ -1606,7 +1606,7 @@
 		F28F373529FACE4C00CF9D78 = {
 			isa = PBXGroup;
 			children = (
-				F28F374029FACE4C00CF9D78 /* tiffany-clienteling-ios */,
+				F28F374029FACE4C00CF9D78 /* brilliance-ios */,
 				F28F375729FACE4E00CF9D78 /* tiffany-clienteling-iosTests */,
 				F28F376129FACE4E00CF9D78 /* tiffany-clienteling-iosUITests */,
 				F28F373F29FACE4C00CF9D78 /* Products */,
@@ -1618,14 +1618,14 @@
 		F28F373F29FACE4C00CF9D78 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F28F373E29FACE4C00CF9D78 /* tiffany-clienteling-ios.app */,
-				F28F375429FACE4E00CF9D78 /* tiffany-clienteling-iosTests.xctest */,
-				F28F375E29FACE4E00CF9D78 /* tiffany-clienteling-iosUITests.xctest */,
+				F28F373E29FACE4C00CF9D78 /* brilliance-ios.app */,
+				F28F375429FACE4E00CF9D78 /* brilliance-iosTests.xctest */,
+				F28F375E29FACE4E00CF9D78 /* brilliance-iosUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		F28F374029FACE4C00CF9D78 /* tiffany-clienteling-ios */ = {
+		F28F374029FACE4C00CF9D78 /* brilliance-ios */ = {
 			isa = PBXGroup;
 			children = (
 				F28F403429FAD61C00CF9D78 /* AppDelegate.swift */,
@@ -1642,7 +1642,7 @@
 				F28F400029FAD61C00CF9D78 /* Supporting Files */,
 				F28F403829FAD61C00CF9D78 /* Utils */,
 			);
-			path = "tiffany-clienteling-ios";
+			path = "brilliance-ios";
 			sourceTree = "<group>";
 		};
 		F28F375729FACE4E00CF9D78 /* tiffany-clienteling-iosTests */ = {
@@ -2639,9 +2639,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		F28F373D29FACE4C00CF9D78 /* tiffany-clienteling-ios */ = {
+		F28F373D29FACE4C00CF9D78 /* brilliance-ios */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F28F376829FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "tiffany-clienteling-ios" */;
+			buildConfigurationList = F28F376829FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "brilliance-ios" */;
 			buildPhases = (
 				9AAB826F745AD738A074D3DF /* [CP] Check Pods Manifest.lock */,
 				F28F373A29FACE4C00CF9D78 /* Sources */,
@@ -2655,14 +2655,14 @@
 			);
 			dependencies = (
 			);
-			name = "tiffany-clienteling-ios";
+			name = "brilliance-ios";
 			productName = "tiffany-clienteling-ios";
-			productReference = F28F373E29FACE4C00CF9D78 /* tiffany-clienteling-ios.app */;
+			productReference = F28F373E29FACE4C00CF9D78 /* brilliance-ios.app */;
 			productType = "com.apple.product-type.application";
 		};
-		F28F375329FACE4E00CF9D78 /* tiffany-clienteling-iosTests */ = {
+		F28F375329FACE4E00CF9D78 /* brilliance-iosTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F28F376B29FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "tiffany-clienteling-iosTests" */;
+			buildConfigurationList = F28F376B29FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "brilliance-iosTests" */;
 			buildPhases = (
 				8F1EC0C3ED87488CAA0122B9 /* [CP] Check Pods Manifest.lock */,
 				F28F375029FACE4E00CF9D78 /* Sources */,
@@ -2674,14 +2674,14 @@
 			dependencies = (
 				F28F375629FACE4E00CF9D78 /* PBXTargetDependency */,
 			);
-			name = "tiffany-clienteling-iosTests";
+			name = "brilliance-iosTests";
 			productName = "tiffany-clienteling-iosTests";
-			productReference = F28F375429FACE4E00CF9D78 /* tiffany-clienteling-iosTests.xctest */;
+			productReference = F28F375429FACE4E00CF9D78 /* brilliance-iosTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		F28F375D29FACE4E00CF9D78 /* tiffany-clienteling-iosUITests */ = {
+		F28F375D29FACE4E00CF9D78 /* brilliance-iosUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F28F376E29FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "tiffany-clienteling-iosUITests" */;
+			buildConfigurationList = F28F376E29FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "brilliance-iosUITests" */;
 			buildPhases = (
 				9E6A08B52293850B69AF99DB /* [CP] Check Pods Manifest.lock */,
 				F28F375A29FACE4E00CF9D78 /* Sources */,
@@ -2694,9 +2694,9 @@
 			dependencies = (
 				F28F376029FACE4E00CF9D78 /* PBXTargetDependency */,
 			);
-			name = "tiffany-clienteling-iosUITests";
+			name = "brilliance-iosUITests";
 			productName = "tiffany-clienteling-iosUITests";
-			productReference = F28F375E29FACE4E00CF9D78 /* tiffany-clienteling-iosUITests.xctest */;
+			productReference = F28F375E29FACE4E00CF9D78 /* brilliance-iosUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -2723,7 +2723,7 @@
 					};
 				};
 			};
-			buildConfigurationList = F28F373929FACE4C00CF9D78 /* Build configuration list for PBXProject "tiffany-clienteling-ios" */;
+			buildConfigurationList = F28F373929FACE4C00CF9D78 /* Build configuration list for PBXProject "brilliance-ios" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -2745,9 +2745,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				F28F373D29FACE4C00CF9D78 /* tiffany-clienteling-ios */,
-				F28F375329FACE4E00CF9D78 /* tiffany-clienteling-iosTests */,
-				F28F375D29FACE4E00CF9D78 /* tiffany-clienteling-iosUITests */,
+				F28F373D29FACE4C00CF9D78 /* brilliance-ios */,
+				F28F375329FACE4E00CF9D78 /* brilliance-iosTests */,
+				F28F375D29FACE4E00CF9D78 /* brilliance-iosUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -3647,12 +3647,12 @@
 /* Begin PBXTargetDependency section */
 		F28F375629FACE4E00CF9D78 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = F28F373D29FACE4C00CF9D78 /* tiffany-clienteling-ios */;
+			target = F28F373D29FACE4C00CF9D78 /* brilliance-ios */;
 			targetProxy = F28F375529FACE4E00CF9D78 /* PBXContainerItemProxy */;
 		};
 		F28F376029FACE4E00CF9D78 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = F28F373D29FACE4C00CF9D78 /* tiffany-clienteling-ios */;
+			target = F28F373D29FACE4C00CF9D78 /* brilliance-ios */;
 			targetProxy = F28F375F29FACE4E00CF9D78 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -3835,7 +3835,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tiffany-clienteling-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tiffany-clienteling-ios";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/brilliance-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/brilliance-ios";
 			};
 			name = Staging;
 		};
@@ -4064,7 +4064,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tiffany-clienteling-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tiffany-clienteling-ios";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/brilliance-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/brilliance-ios";
 			};
 			name = Dev;
 		};
@@ -4085,7 +4085,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tiffany-clienteling-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tiffany-clienteling-ios";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/brilliance-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/brilliance-ios";
 			};
 			name = Release;
 		};
@@ -4130,7 +4130,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		F28F373929FACE4C00CF9D78 /* Build configuration list for PBXProject "tiffany-clienteling-ios" */ = {
+		F28F373929FACE4C00CF9D78 /* Build configuration list for PBXProject "brilliance-ios" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F28F376629FACE4E00CF9D78 /* Dev */,
@@ -4140,7 +4140,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F28F376829FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "tiffany-clienteling-ios" */ = {
+		F28F376829FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "brilliance-ios" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F28F376929FACE4E00CF9D78 /* Dev */,
@@ -4150,7 +4150,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F28F376B29FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "tiffany-clienteling-iosTests" */ = {
+		F28F376B29FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "brilliance-iosTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F28F376C29FACE4E00CF9D78 /* Dev */,
@@ -4160,7 +4160,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F28F376E29FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "tiffany-clienteling-iosUITests" */ = {
+		F28F376E29FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "brilliance-iosUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F28F376F29FACE4E00CF9D78 /* Dev */,
