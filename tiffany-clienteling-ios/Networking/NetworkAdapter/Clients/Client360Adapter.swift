@@ -91,6 +91,7 @@ extension NetworkAdapter: Client360Adapter {
             actions.append(.bookAppointmentAction(clientId: clientId))
         }
 
+        updateClientHeader(for: clientId)
         return Just(actions).eraseToAnyPublisher()
     }
 
@@ -140,8 +141,8 @@ extension Client360Displayable.Header {
 
 extension MenuAction {
     static func jewelryBoxAction(clientId: String) -> MenuAction {
-        return MenuAction(localizedTitle: "Jewelry Box") { _ in
-            return JewelryBoxRouteDescriptor(clientId: clientId)
+        return MenuAction(localizedTitle: "Jewelry Box", imageIdentifier: "icon-jewelry-box") { _ in
+            return JewelryBoxScene(clientId: clientId)
         }
     }
 }

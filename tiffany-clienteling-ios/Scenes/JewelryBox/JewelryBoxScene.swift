@@ -15,7 +15,8 @@ struct JewelryBoxScene: Scene {
 
     func configure(controller: JewelryBoxViewController,
                    using factory: SceneFactory) {
-        let viewModel = JewelryBoxViewModel()
+        let router = DefaultJewelryBoxRouter(controller: controller, factory: factory)
+        let viewModel = JewelryBoxViewModel(clientId: self.clientId, router: router)
         controller.viewModel = viewModel
     }
 }

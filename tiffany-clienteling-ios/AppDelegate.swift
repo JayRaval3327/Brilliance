@@ -34,6 +34,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 //        Module { self.networkAdapter as AppointmentsAdapter }
 //        Module { self.networkAdapter as NPSAdapter }
 //        Module { self.networkAdapter as NotificationCenterAdapter }
+        Module { self.networkAdapter as ClientPurchasesAdapter }
         Module(scope: .singleton) { MockClientsAdapter() as ClientsAdapter }
         Module(scope: .singleton) { MockClientListAdapter() as ClientListAdapter }
         Module(scope: .singleton) { MockClient360Adapter() as Client360Adapter }

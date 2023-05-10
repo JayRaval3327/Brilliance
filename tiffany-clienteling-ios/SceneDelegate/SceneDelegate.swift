@@ -39,10 +39,6 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let styleContainer = UIKitStyleContainer.create(with: stylist)
         let webstylist = self.setupWebStylist(with: stylist)
         
-        registry.registerScene { (descriptor: JewelryBoxRouteDescriptor) in
-            return JewelryBoxScene(clientId: descriptor.clientId)
-        }
-        
         let factory = SceneFactory(stylist: stylist, styleContainer: styleContainer, webStylist: webstylist, registry: registry)
 
         let createMainController: () -> UIViewController = {

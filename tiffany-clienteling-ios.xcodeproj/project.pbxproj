@@ -13,7 +13,6 @@
 		F2004B6C2A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2004B692A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift */; };
 		F2004B6D2A02A20C00FAA5B2 /* PagedClientListsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2004B6A2A02A20C00FAA5B2 /* PagedClientListsView.swift */; };
 		F2004B6E2A02A20C00FAA5B2 /* PageIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2004B6B2A02A20C00FAA5B2 /* PageIndicatorView.swift */; };
-		F2124D1F2A03E928005A39DE /* JewelryBoxRouteDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2124D1A2A03E928005A39DE /* JewelryBoxRouteDescriptor.swift */; };
 		F2124D202A03E928005A39DE /* JewelryBoxViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2124D1B2A03E928005A39DE /* JewelryBoxViewController.swift */; };
 		F2124D212A03E928005A39DE /* JewelryBoxScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2124D1C2A03E928005A39DE /* JewelryBoxScene.swift */; };
 		F2124D222A03E928005A39DE /* JewelryBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2124D1D2A03E928005A39DE /* JewelryBoxView.swift */; };
@@ -700,6 +699,13 @@
 		F28F42DC29FAD61E00CF9D78 /* InboundItemIdentifier+Init.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F403A29FAD61C00CF9D78 /* InboundItemIdentifier+Init.swift */; };
 		F28F42DD29FAD61E00CF9D78 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F403B29FAD61C00CF9D78 /* AppGroup.swift */; };
 		F28F42DF29FAD6D500CF9D78 /* CuratorTemplateParsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F42DE29FAD6D500CF9D78 /* CuratorTemplateParsing.swift */; };
+		F29354DB2A0A6B7500406C9E /* ClientPurchasesAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29354DA2A0A6B7500406C9E /* ClientPurchasesAdapter.swift */; };
+		F29354DD2A0A6F6200406C9E /* ClientPurchaseDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29354DC2A0A6F6200406C9E /* ClientPurchaseDisplayable.swift */; };
+		F2A8828B2A0A919D00EDCC5F /* JewelryBoxRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A8828A2A0A919D00EDCC5F /* JewelryBoxRouter.swift */; };
+		F2A882922A0B8F8700EDCC5F /* FiltersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882912A0B8F8700EDCC5F /* FiltersView.swift */; };
+		F2A882962A0B91F000EDCC5F /* SearchToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882952A0B91F000EDCC5F /* SearchToolbarView.swift */; };
+		F2A882982A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882972A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift */; };
+		F2A8829A2A0B93AF00EDCC5F /* CategoriesStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882992A0B93AF00EDCC5F /* CategoriesStatView.swift */; };
 		F2CF0D6F2A02A0A60067F2AF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F2CF0D632A02A0A50067F2AF /* Assets.xcassets */; };
 		F2CF0D702A02A0A60067F2AF /* SF-Pro-Display-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = F2CF0D652A02A0A50067F2AF /* SF-Pro-Display-Regular.otf */; };
 		F2CF0D712A02A0A60067F2AF /* SF-Pro-Display-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = F2CF0D662A02A0A50067F2AF /* SF-Pro-Display-Bold.otf */; };
@@ -749,7 +755,6 @@
 		F2004B692A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift"; sourceTree = "<group>"; };
 		F2004B6A2A02A20C00FAA5B2 /* PagedClientListsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PagedClientListsView.swift; sourceTree = "<group>"; };
 		F2004B6B2A02A20C00FAA5B2 /* PageIndicatorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PageIndicatorView.swift; sourceTree = "<group>"; };
-		F2124D1A2A03E928005A39DE /* JewelryBoxRouteDescriptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxRouteDescriptor.swift; sourceTree = "<group>"; };
 		F2124D1B2A03E928005A39DE /* JewelryBoxViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxViewController.swift; sourceTree = "<group>"; };
 		F2124D1C2A03E928005A39DE /* JewelryBoxScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxScene.swift; sourceTree = "<group>"; };
 		F2124D1D2A03E928005A39DE /* JewelryBoxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxView.swift; sourceTree = "<group>"; };
@@ -1468,6 +1473,13 @@
 		F28F403A29FAD61C00CF9D78 /* InboundItemIdentifier+Init.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "InboundItemIdentifier+Init.swift"; sourceTree = "<group>"; };
 		F28F403B29FAD61C00CF9D78 /* AppGroup.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
 		F28F42DE29FAD6D500CF9D78 /* CuratorTemplateParsing.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CuratorTemplateParsing.swift; sourceTree = "<group>"; };
+		F29354DA2A0A6B7500406C9E /* ClientPurchasesAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientPurchasesAdapter.swift; sourceTree = "<group>"; };
+		F29354DC2A0A6F6200406C9E /* ClientPurchaseDisplayable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientPurchaseDisplayable.swift; sourceTree = "<group>"; };
+		F2A8828A2A0A919D00EDCC5F /* JewelryBoxRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxRouter.swift; sourceTree = "<group>"; };
+		F2A882912A0B8F8700EDCC5F /* FiltersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiltersView.swift; sourceTree = "<group>"; };
+		F2A882952A0B91F000EDCC5F /* SearchToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchToolbarView.swift; sourceTree = "<group>"; };
+		F2A882972A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleValueAndSubtitleStatView.swift; sourceTree = "<group>"; };
+		F2A882992A0B93AF00EDCC5F /* CategoriesStatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesStatView.swift; sourceTree = "<group>"; };
 		F2CF0D632A02A0A50067F2AF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F2CF0D652A02A0A50067F2AF /* SF-Pro-Display-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Regular.otf"; sourceTree = "<group>"; };
 		F2CF0D662A02A0A50067F2AF /* SF-Pro-Display-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Bold.otf"; sourceTree = "<group>"; };
@@ -1565,12 +1577,12 @@
 		F2124D242A03E968005A39DE /* JewelryBox */ = {
 			isa = PBXGroup;
 			children = (
-				F286E9E52A08E7810027F965 /* GaugeView.swift */,
-				F2124D1A2A03E928005A39DE /* JewelryBoxRouteDescriptor.swift */,
+				F29354DE2A0A6F6A00406C9E /* Model */,
+				F2A882932A0B901600EDCC5F /* View */,
+				F2A882942A0B901C00EDCC5F /* ViewModel */,
 				F2124D1B2A03E928005A39DE /* JewelryBoxViewController.swift */,
 				F2124D1C2A03E928005A39DE /* JewelryBoxScene.swift */,
-				F2124D1D2A03E928005A39DE /* JewelryBoxView.swift */,
-				F2124D1E2A03E928005A39DE /* JewelryBoxViewModel.swift */,
+				F2A8828A2A0A919D00EDCC5F /* JewelryBoxRouter.swift */,
 			);
 			path = JewelryBox;
 			sourceTree = "<group>";
@@ -2368,6 +2380,7 @@
 				F28F3FF629FAD61C00CF9D78 /* OutreachAdapter */,
 				F28F3FF829FAD61C00CF9D78 /* Helpers */,
 				F28F3FFE29FAD61C00CF9D78 /* Localization */,
+				F29354DA2A0A6B7500406C9E /* ClientPurchasesAdapter.swift */,
 			);
 			path = NetworkAdapter;
 			sourceTree = "<group>";
@@ -2600,6 +2613,35 @@
 				F28F403B29FAD61C00CF9D78 /* AppGroup.swift */,
 			);
 			path = Utils;
+			sourceTree = "<group>";
+		};
+		F29354DE2A0A6F6A00406C9E /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				F29354DC2A0A6F6200406C9E /* ClientPurchaseDisplayable.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		F2A882932A0B901600EDCC5F /* View */ = {
+			isa = PBXGroup;
+			children = (
+				F286E9E52A08E7810027F965 /* GaugeView.swift */,
+				F2124D1D2A03E928005A39DE /* JewelryBoxView.swift */,
+				F2A882912A0B8F8700EDCC5F /* FiltersView.swift */,
+				F2A882952A0B91F000EDCC5F /* SearchToolbarView.swift */,
+				F2A882972A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift */,
+				F2A882992A0B93AF00EDCC5F /* CategoriesStatView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		F2A882942A0B901C00EDCC5F /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				F2124D1E2A03E928005A39DE /* JewelryBoxViewModel.swift */,
+			);
+			path = ViewModel;
 			sourceTree = "<group>";
 		};
 		F2CF0D432A02A07A0067F2AF /* Native */ = {
@@ -3000,6 +3042,7 @@
 				F28F416B29FAD61D00CF9D78 /* ProductStockDetailsShop.swift in Sources */,
 				F28F41C029FAD61D00CF9D78 /* Dashboards.swift in Sources */,
 				F28F418929FAD61D00CF9D78 /* Translations.swift in Sources */,
+				F29354DB2A0A6B7500406C9E /* ClientPurchasesAdapter.swift in Sources */,
 				F28F410629FAD61D00CF9D78 /* InteractionOutreachMetadata.swift in Sources */,
 				F28F410229FAD61D00CF9D78 /* ClientNotesJSendSuccess.swift in Sources */,
 				F28F410729FAD61D00CF9D78 /* PaginationResponseProperties.swift in Sources */,
@@ -3063,12 +3106,14 @@
 				F28F40ED29FAD61D00CF9D78 /* MediaAsset.swift in Sources */,
 				F28F41D829FAD61D00CF9D78 /* PluginResponse.swift in Sources */,
 				F28F407E29FAD61C00CF9D78 /* FiltersControllerFindAllOperationResponse.swift in Sources */,
+				F2A882982A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift in Sources */,
 				F286E9ED2A08E8280027F965 /* Publisher+Extensions.swift in Sources */,
 				F28F41EE29FAD61D00CF9D78 /* TransactionV1.swift in Sources */,
 				F28F413A29FAD61D00CF9D78 /* DashboardMultiValueCircular.swift in Sources */,
 				F28F41D529FAD61D00CF9D78 /* ClientNote.swift in Sources */,
 				F28F41DD29FAD61D00CF9D78 /* OutreachTemplatesContent.swift in Sources */,
 				F28F40DA29FAD61D00CF9D78 /* Moya.Response+mkMap.swift in Sources */,
+				F2A8829A2A0B93AF00EDCC5F /* CategoriesStatView.swift in Sources */,
 				F28F40D929FAD61D00CF9D78 /* CurationControllerRemoveProductOperationResponse.swift in Sources */,
 				F28F404E29FAD61C00CF9D78 /* OptionalDecodeObject.swift in Sources */,
 				F28F406329FAD61C00CF9D78 /* ManualDateInteractionMetadata.swift in Sources */,
@@ -3133,6 +3178,7 @@
 				F28F413829FAD61D00CF9D78 /* InteractionProductShareMetadata.swift in Sources */,
 				F28F421329FAD61D00CF9D78 /* ProductDetailAttributes.swift in Sources */,
 				F28F421129FAD61D00CF9D78 /* ClientTimelineV1JSendSuccess.swift in Sources */,
+				F2A8828B2A0A919D00EDCC5F /* JewelryBoxRouter.swift in Sources */,
 				F28F427329FAD61D00CF9D78 /* ClientsControllerGetFormSchema.swift in Sources */,
 				F28F422429FAD61D00CF9D78 /* SubscriptionControllerPatch.swift in Sources */,
 				F28F41B129FAD61D00CF9D78 /* ClientListPaginationResponseProperties.swift in Sources */,
@@ -3147,7 +3193,6 @@
 				F28F42BB29FAD61E00CF9D78 /* NPSAdapter.swift in Sources */,
 				F28F40A029FAD61D00CF9D78 /* ClientsControllerFindTimelineActionsOneOperationResponse.swift in Sources */,
 				F28F40B629FAD61D00CF9D78 /* InteractionsControllerCreateOperationResponse.swift in Sources */,
-				F2124D1F2A03E928005A39DE /* JewelryBoxRouteDescriptor.swift in Sources */,
 				F28F41D929FAD61D00CF9D78 /* DashboardMultiValueBarBars.swift in Sources */,
 				F28F404D29FAD61C00CF9D78 /* PathFormatter.swift in Sources */,
 				F28F404B29FAD61C00CF9D78 /* DateFormatter+ISO8601.swift in Sources */,
@@ -3191,6 +3236,7 @@
 				F28F416329FAD61D00CF9D78 /* User.swift in Sources */,
 				F28F409429FAD61D00CF9D78 /* InteractionsControllerFindAllV1OperationResponse.swift in Sources */,
 				F28F425829FAD61D00CF9D78 /* CurationControllerCreate.swift in Sources */,
+				F29354DD2A0A6F6200406C9E /* ClientPurchaseDisplayable.swift in Sources */,
 				F28F40CB29FAD61D00CF9D78 /* GetProductsV1StocksProductIdOperationResponse.swift in Sources */,
 				F28F42BD29FAD61E00CF9D78 /* AppointmentsAdapter.swift in Sources */,
 				F28F418329FAD61D00CF9D78 /* TypedValuePicklist.swift in Sources */,
@@ -3259,6 +3305,7 @@
 				F28F42B029FAD61E00CF9D78 /* ImageSource+FromString.swift in Sources */,
 				F28F428929FAD61D00CF9D78 /* ISO8601DateTimeString.swift in Sources */,
 				F28F41E729FAD61D00CF9D78 /* OutreachTemplatesJSendSuccess.swift in Sources */,
+				F2A882922A0B8F8700EDCC5F /* FiltersView.swift in Sources */,
 				F28F416229FAD61D00CF9D78 /* ClientKPI.swift in Sources */,
 				F28F429629FAD61D00CF9D78 /* ClientsAdapter.swift in Sources */,
 				F28F408F29FAD61D00CF9D78 /* GetAppointmentsV1AppointmentsUnassignedOperationResponse.swift in Sources */,
@@ -3288,6 +3335,7 @@
 				F28F42C229FAD61E00CF9D78 /* TypedField+Extension.swift in Sources */,
 				F28F425D29FAD61D00CF9D78 /* GetAppointmentsV1AppointmentsTopics.swift in Sources */,
 				F28F408429FAD61D00CF9D78 /* TransactionsControllerFindAllOperationResponse.swift in Sources */,
+				F2A882962A0B91F000EDCC5F /* SearchToolbarView.swift in Sources */,
 				F28F427F29FAD61D00CF9D78 /* ClientsControllerUpdateClient.swift in Sources */,
 				F286E9EF2A08E8280027F965 /* Collection+Extensions.swift in Sources */,
 				F28F413429FAD61D00CF9D78 /* AppointmentDetail.swift in Sources */,
@@ -3808,6 +3856,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MACH_O_TYPE = mh_execute;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios.staging";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -4001,6 +4050,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MACH_O_TYPE = mh_execute;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios.dev";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -4038,6 +4088,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MACH_O_TYPE = mh_execute;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios";
 				PRODUCT_NAME = "$(TARGET_NAME)";
