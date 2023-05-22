@@ -32,6 +32,34 @@ public extension GenericForm.Field {
         }
     }
 
+    /// Creates a generic form tabged single selection field with the given items.
+    /// - Parameters:
+    ///   - id: the stable identifier for the field. This is used to compare it with errors retrived when validating and showing the correct state.
+    ///   - title: The field title; displayed above the content.
+    ///   - items: The picklist options to show when tapping on the field
+    ///   - validator: An optional validation to know whether the field is valid
+    ///   - showDivider: Whether to show a divider.
+    ///   - keyPath: The data object key path the field value should be taken from
+    /// - Returns: a `GenericForm.Field` configured for an inline single selection.
+    static func tabbedSingleSelection(id: FieldID,
+                                      title: String? = nil,
+                                      items: [SelectionListItem],
+                                      validator: Validation<SelectionListItem?>? = nil,
+                                      showDivider: Bool = false,
+                                      keyPath: WritableKeyPath<Object, SelectionListItem?>) -> GenericForm.Field<Object> {
+        let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, _, error in
+            return TabSwitchPicklistFormField(fieldID: id,
+                                              title: title,
+                                              subject: subject,
+                                              items: items,
+                                              validator: validator,
+                                              keyPath: keyPath,
+                                              error: error,
+                                              showDivider: showDivider)
+        }
+    }
+
     /// Creates a generic form nested single selection field with the given items.
     /// - Parameters:
     ///   - id: the stable identifier for the field. This is used to compare it with errors retrived when validating and showing the correct state.

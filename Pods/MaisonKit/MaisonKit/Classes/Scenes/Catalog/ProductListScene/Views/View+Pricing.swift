@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 extension View {
     @ViewBuilder
@@ -11,13 +12,12 @@ extension View {
         } else {
             HStack(spacing: 5) {
                 if let primaryPrice = self.getPrimaryPrice(price: price, salePrice: salePrice) {
-                    BadgeView(title: primaryPrice)
-                        .badgeViewStyle(PrimaryBadgeViewStyle(variant: salePrice == nil ? nil : "highlighted",
-                                                              verticalPadding: 4))
+                    Tag(title: primaryPrice, padded: true, variant: salePrice == nil ? nil : .highlighted)
+                        .tagStyle(.primary)
                 }
                 if let secondaryPrice = self.getSecondaryPrice(price: price, salePrice: salePrice) {
-                    BadgeView(title: secondaryPrice)
-                        .badgeViewStyle(SecondaryBadgeViewStyle(verticalPadding: 8))
+                    Tag(title: secondaryPrice)
+                        .tagStyle(.secondary)
                 }
             }
         }

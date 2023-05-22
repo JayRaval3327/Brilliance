@@ -61,7 +61,7 @@ public extension GenericForm.Field {
     static func dateTime(id: FieldID,
                          title: String?,
                          timeZone: TimeZone = .autoupdatingCurrent,
-                         formatter: DateFormatter = .medium,
+                         formatter: DateFormatter = .dateAndTime(dateFormatter: .medium),
                          isExpanded: Bool = false,
                          validator: Validation<Date?>? = nil,
                          keyPath: WritableKeyPath<Object, DateContext?>) -> GenericForm.Field<Object> {

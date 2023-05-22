@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct OutreachSelectionItemView: View {
 
@@ -17,8 +18,8 @@ struct OutreachSelectionItemView: View {
     @ViewBuilder
     private var tag: some View {
         if let tag = self.item.tag {
-            BadgeView(title: tag, icon: nil)
-                .badgeViewStyle(SecondaryBadgeViewStyle())
+            Tag(title: tag)
+                .tagStyle(.secondary)
         }
     }
 

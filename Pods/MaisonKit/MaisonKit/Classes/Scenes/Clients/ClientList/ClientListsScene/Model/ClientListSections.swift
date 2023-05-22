@@ -3,10 +3,16 @@
 import Foundation
 
 /// An amalgamation of sections to be shown on the client lists screen.
+/// `ClientListSection` was the previouse name of `ClientListSections` but has the same meaning.
+/// This typealias defined to avoid a breaking change.
+@available(*, deprecated, message: "Deprecated on version 0.26.0. `ClientListSection` has been deprecated in favor of `ClientListSections`.")
+public typealias ClientListSection = ClientListSections
+
+/// An amalgamation of sections to be shown on the client lists screen.
 /// Currently contains:
 ///  - Personal lists: lists that are created and managed by the CA
 ///  - All Sections: other list sections
-public struct ClientListSection {
+public struct ClientListSections {
     /// The section holding all lists but personal
     public var allSections: [ClientListSectionDisplayable]
     /// The section holding all personal lists
@@ -22,7 +28,7 @@ public struct ClientListSection {
     }
 }
 
-public extension ClientListSection {
+public extension ClientListSections {
     /// Creates a new `ClientListSection` with the given featured and personal lists
     /// - Parameter featured: the container for all featured lists to be displayed
     /// - Parameter personal: the container for all personal lists to be displayed, note that the `presenter` is not being used with personal lists

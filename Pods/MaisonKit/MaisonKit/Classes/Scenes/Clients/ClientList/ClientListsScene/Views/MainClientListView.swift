@@ -21,7 +21,7 @@ public struct MainClientListView: View {
     private func buildMainView() -> some View {
         ResultStateViewBuilder(result: self.viewModel.clientLists)
             .setLoadingView {
-                self.buildLists(with: ClientListSection.loadingStateDisplayable)
+                self.buildLists(with: ClientListSections.loadingStateDisplayable)
             }
             .buildContent { section in
                 self.buildLists(with: section)
@@ -29,7 +29,7 @@ public struct MainClientListView: View {
     }
 
     // Builds both sections in the screen: the "carousel" and the "list".
-    private func buildLists(with section: ClientListSection) -> some View {
+    private func buildLists(with section: ClientListSections) -> some View {
         MKList {
             ForEach(section.allSections.filter { !$0.clientLists.isEmpty }) { section in
                 SectionHeaderView(title: section.title) {

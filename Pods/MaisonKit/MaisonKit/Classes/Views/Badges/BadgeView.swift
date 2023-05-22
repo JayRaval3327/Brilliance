@@ -4,6 +4,7 @@ import SwiftUI
 import StylableSwiftUI
 
 /// A label usually used to as a tag to categorize customers, show pricing etc.
+@available(*, deprecated, message: "Deprecated on version 0.26.0. `BadgeView` has been deprecated in favor of `MaisonKitUI.Tag` and `MaisonKitUI.Badge`.")
 public struct BadgeView: View {
 
     enum Constants {

@@ -5,9 +5,8 @@ import StylableSwiftUI
 
 struct MemberRowView: View {
     private let title: String
-    private let tags: [String]
+    private let tags: [TagFactory]
     private let subtitle: AnyView?
-    private let isMyCustomer: Bool
 
     @Environment(\.editMode) private var editMode
 
@@ -16,11 +15,10 @@ struct MemberRowView: View {
         return isEditing
     }
 
-    init<Subtitle: View>(title: String, subtitle: Subtitle, tags: [String], isMyCustomer: Bool) {
+    init<Subtitle: View>(title: String, subtitle: Subtitle, tags: [TagFactory]) {
         self.title = title
         self.subtitle = subtitle.eraseToAnyView()
         self.tags = tags
-        self.isMyCustomer = isMyCustomer
     }
 
     var body: some View {
@@ -51,13 +49,8 @@ struct MemberRowView: View {
 
     private func buildTags() -> some View {
         HStack(spacing: 5) {
-            ForEach(self.tags, id: \.self) { tag in
-                BadgeView(title: tag)
-                    .badgeViewStyle(SecondaryBadgeViewStyle())
-            }
-            if self.isMyCustomer {
-                BadgeView(icon: "icon-mine")
-                    .badgeViewStyle(IconBadgeViewStyle())
+            ForEach(self.tags) { tag in
+                tag.makeView().eraseToAnyView()
             }
         }
     }
@@ -67,7 +60,6 @@ extension MemberRowView {
     init(client: MemberRowDisplayable) {
         self.title = client.title
         self.tags = client.tags
-        self.isMyCustomer = client.isMyCustomer
         self.subtitle = client.subtitles.isEmpty ? nil : LabeledValueView(values: client.subtitles).eraseToAnyView()
     }
 }

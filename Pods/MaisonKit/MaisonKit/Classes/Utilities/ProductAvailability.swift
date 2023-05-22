@@ -68,3 +68,9 @@ public struct ProductAvailability {
         self.stockLevelVariant = stockLevelVariant
     }
 }
+
+extension String {
+    func toAvailabilityVariant() -> AvailabilityVariant {
+        AvailabilityVariant(self)
+    }
+}

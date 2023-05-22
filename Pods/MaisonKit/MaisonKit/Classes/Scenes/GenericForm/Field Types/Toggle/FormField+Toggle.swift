@@ -91,7 +91,6 @@ private struct ToggleFormField<Object>: View {
     var body: some View {
         FormField(title: nil,
                   showRequiredIndicator: self.validator?.showIndicator ?? false,
-                  tag: nil,
                   state: FormFieldState(error: self.error, value: self.value, isEnabled: self.isEnabled),
                   message: self.error?.message,
                   content: {

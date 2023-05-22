@@ -8,7 +8,7 @@
 import SwiftUI
 import MaisonKit
 import StylableSwiftUI
-//import MaisonKitUI
+import MaisonKitUI
 
 final class PreviewManager {
     static var isRunningPreviews: Bool {
@@ -29,45 +29,60 @@ struct JewelryBoxView: View {
     }
 
     var body: some View {
-        self.buildFoundContent(purchases: .preview)
+        self.buildMainView()
     }
     
-    private func buildFoundContent(purchases: JewelryBoxDisplayable) -> some View {
+    private func buildMainView() -> some View {
         MKList {
             VStack {
                 self.buildStatsView()
-                self.buildPurchaseList(purchases: purchases)
+                self.buildPurchaseList()
                 Spacer()
             }
+        }
+        .task {
+            _ = await [self.viewModel.fetchStats(),
+                       self.viewModel.fetchPurchases()]
         }
     }
     
     @ViewBuilder
-    private func buildPurchaseList(purchases: JewelryBoxDisplayable) -> some View {
-        VStack {
-            SearchToolbarView(title: "Client Purchases") {
-                HStack {
-                    Button(action: self.viewModel.openSortScreen) {
-                        MaisonKitImage(source: .styledImage(identifier: "icon-sort"))
-                            .frame(width: 20, height: 20)
-                        Text(Labels.sortTitle)
+    private func buildPurchaseList() -> some View {
+        ResultStateViewBuilder(result: viewModel.purchases)
+            .setLoadingView {
+                LazyVGrid(columns: [GridItem(), GridItem()]) {
+                    ForEach(0..<10) { index in
+                        self.buildPurchaseCard()
+                            .redacted(reason: .placeholder)
                     }
-                    .buttonStyle(.plain)
+                }
+                .padding()
+            }
+            .buildContent { purchases in
+                VStack {
+                    SearchToolbarView(title: "Client Purchases") {
+                        HStack {
+                            Button(action: self.viewModel.openSortScreen) {
+                                MaisonKitImage(source: .styledImage(identifier: "icon-sort"))
+                                    .frame(width: 20, height: 20)
+                                Text(Labels.sortTitle)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    FiltersView(filters: purchases.filters,
+                                didTapFilter: self.viewModel.didTapFilter,
+                                selectedFilters: self.$viewModel.selectedFilters)
+                    let columns = [GridItem(), GridItem()]
+                    LazyVGrid(columns: columns) {
+                        ForEach(0..<10) { index in
+                            self.buildPurchaseCard()
+                        }
+                    }
+                    .padding()
+                    
                 }
             }
-//            self.buildFilters(filters: purchases.filters)
-            FiltersView(filters: purchases.filters,
-                        didTapFilter: self.viewModel.didTapFilter,
-                        selectedFilters: self.$viewModel.selectedFilters)
-            let columns = [GridItem(), GridItem()]
-            LazyVGrid(columns: columns) {
-                ForEach(0..<10) { index in
-                    self.buildPurchaseCard()
-                }
-            }
-            .padding()
-            
-        }
     }
     
     @ViewBuilder
@@ -81,29 +96,30 @@ struct JewelryBoxView: View {
     
     @ViewBuilder
     private func buildStatsView() -> some View {
-        VStack(spacing: 0) {
-            TabView(selection: self.$selection) {
-                ForEach(0 ..< 3, id: \.self) { index in
-                    self.buildCard()
+        ResultStateViewBuilder(result: viewModel.stats)
+            .buildContent { items in
+                VStack(spacing: 0) {
+                    TabView(selection: self.$selection) {
+                        ForEach(0 ..< 3, id: \.self) { index in
+                            self.buildCard(items: items)
+                        }
+                    }
+                    .tabViewStyle(.page(indexDisplayMode: .never))
+                    .frame(height: 232)
+                    PageIndicatorView(total: 3, currentIndex: self.$selection)
                 }
             }
-            .tabViewStyle(.page(indexDisplayMode: .never))
-            .frame(height: 232)
-            PageIndicatorView(total: 3, currentIndex: self.$selection)
-        }
     }
     
-    private func buildCard() -> some View {
+    private func buildCard(items: [SpendingBreakdownItem]) -> some View {
         StylableGroup("block-stat") {
             VStack {
                 GaugeView(data: GaugeView.Data(title: "",
                                                value: "12",
                                                subtitle: "Items Purchased",
-                                               categories: [
-                                                .init(value: 47, color: .orange, title: "Rings", subtitle: "47%"),
-                                                .init(value: 21, color: .blue, title: "Necklaces", subtitle: "21%"),
-                                                .init(value: 21, color: .green, title: "asdasd", subtitle: "21%")
-                                               ]),
+                                               categories: zip(items, [.red, .blue, .green, .yellow]).map { item, color in
+                        .init(value: item.totalAmount, color: color, title: item.familyDescription, subtitle: "\(item.amountPercent)")
+                }),
                           lineWidth: 20)
             }
             .padding()

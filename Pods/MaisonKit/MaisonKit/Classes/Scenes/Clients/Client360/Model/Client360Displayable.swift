@@ -1,6 +1,7 @@
 // Copyright © 2020 LVMH. All rights reserved.
 
 import Foundation
+import MaisonKitUI
 
 /// The main displayable for Client360 data
 public struct Client360Displayable { }
@@ -45,12 +46,10 @@ extension Client360Displayable {
         let clientName: String
         /// The client's local name
         let clientLocalName: String?
-        /// The array of segments a user belongs to
-        let segments: [Client360Displayable.HeaderTag]
         /// The array of additional information the client has
         let additionalInformation: [TypedField]
-        /// Whether this client is my client or not
-        let isMyCustomer: Bool
+        /// A set of tags to show for the client. This is usually indicators like for example whether the client is a VIP.
+        let tags: [TagFactory]
 
         /// Creates a new Header to be used in the timeline part in Client360 screen
         /// - Parameters:
@@ -69,9 +68,38 @@ extension Client360Displayable {
             self.clientId = clientId
             self.clientName = clientName
             self.clientLocalName = clientLocalName?.isEmpty == true ? nil : clientLocalName
-            self.segments = segments
             self.additionalInformation = additionalInformation
-            self.isMyCustomer = isMyCustomer
+            var tags = segments.map {
+                switch $0.variant {
+                case .primary:
+                    return TagFactory(title: $0.title, style: .primary)
+                case .secondary:
+                    return TagFactory(title: $0.title, style: .secondary)
+                }
+            }
+            if isMyCustomer {
+                tags.append(TagFactory(makeView: { Tag.mine }))
+            }
+            self.tags = tags
+        }
+
+        /// Creates a new Header to be used in the timeline part in Client360 screen
+        /// - Parameters:
+        ///   - clientId: The client's ID to present
+        ///   - clientName: The client's name
+        ///   - clientLocalName: The client's local name. In some localities, such as Japan, the client might have a Local Name that can be useful to display for the CA.
+        ///   - tags: A set of tags to show for the client. This is usually indicators like for example whether the client is a VIP.
+        ///   - additionalInformation: The array of additional information the client has
+        public init(clientId: String? = nil,
+                    clientName: String,
+                    clientLocalName: String? = nil,
+                    tags: [TagFactory] = [],
+                    additionalInformation: [TypedField] = []) {
+            self.clientId = clientId
+            self.clientName = clientName
+            self.clientLocalName = clientLocalName?.isEmpty == true ? nil : clientLocalName
+            self.tags = tags
+            self.additionalInformation = additionalInformation
         }
     }
 }

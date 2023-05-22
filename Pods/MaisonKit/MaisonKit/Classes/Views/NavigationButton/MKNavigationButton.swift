@@ -3,6 +3,7 @@
 import Foundation
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 /// A fully-styled navigation button with several different configuration options.
 public struct MKNavigationButton<Label: View>: View {
@@ -39,9 +40,7 @@ public struct MKNavigationButton<Label: View>: View {
                             .aspectRatio(contentMode: .fit)
                             .style("background")
                         if let title = self.badgeTitle {
-                            BadgeView(title: title)
-                                .badgeViewStyle(SimpleBadgeViewStyle())
-                                .clipShape(Capsule())
+                            Badge(value: title)
                                 .offset(x: 10, y: -10)
                         }
                     }

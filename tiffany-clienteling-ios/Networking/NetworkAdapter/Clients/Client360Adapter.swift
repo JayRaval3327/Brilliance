@@ -10,13 +10,15 @@ extension NetworkAdapter: Client360Adapter {
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
         let publisher = self.updateClientHeader(for: clientId)
 
-        return publisher.mapToResultViewModel(responseMap: { response in
-                switch response {
-                case .success(let header):
-                    return Client360Displayable.Header(header)
-                case .failure(let error): throw error
-                }
-            })
+        return publisher
+            .mapToResultViewModel { response in
+            switch response {
+            case .success(let header):
+                return Client360Displayable.Header(header)
+            case .failure(let error):
+                throw error
+            }
+        }
     }
 
     func getClientDetails(clientId: String) -> AnyPublisher<Result<Client360Displayable.Details, ErrorDisplayable>, Error> {

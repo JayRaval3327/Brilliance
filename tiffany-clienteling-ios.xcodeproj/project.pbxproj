@@ -29,6 +29,9 @@
 		F221EBC92A029017005355F6 /* MockTimelineClientEventAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBF2A029017005355F6 /* MockTimelineClientEventAdapter.swift */; };
 		F221EBCC2A029494005355F6 /* MockEditClientAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBCA2A029494005355F6 /* MockEditClientAdapter.swift */; };
 		F221EBCD2A029494005355F6 /* MockClientCreateAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBCB2A029494005355F6 /* MockClientCreateAdapter.swift */; };
+		F23C7DB32A1A3CA900EF22C5 /* SMSComposerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */; };
+		F23C7DB42A1A3CA900EF22C5 /* SMSComposerScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */; };
+		F23C7DB62A1A3CA900EF22C5 /* SMSComposerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */; };
 		F286E9E62A08E7810027F965 /* GaugeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E52A08E7810027F965 /* GaugeView.swift */; };
 		F286E9EC2A08E8280027F965 /* Weakifiable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E82A08E8280027F965 /* Weakifiable.swift */; };
 		F286E9ED2A08E8280027F965 /* Publisher+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E92A08E8280027F965 /* Publisher+Extensions.swift */; };
@@ -771,6 +774,9 @@
 		F221EBBF2A029017005355F6 /* MockTimelineClientEventAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockTimelineClientEventAdapter.swift; sourceTree = "<group>"; };
 		F221EBCA2A029494005355F6 /* MockEditClientAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockEditClientAdapter.swift; sourceTree = "<group>"; };
 		F221EBCB2A029494005355F6 /* MockClientCreateAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockClientCreateAdapter.swift; sourceTree = "<group>"; };
+		F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewController.swift; sourceTree = "<group>"; };
+		F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerScene.swift; sourceTree = "<group>"; };
+		F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewModel.swift; sourceTree = "<group>"; };
 		F286E9E52A08E7810027F965 /* GaugeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GaugeView.swift; sourceTree = "<group>"; };
 		F286E9E82A08E8280027F965 /* Weakifiable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Weakifiable.swift; sourceTree = "<group>"; };
 		F286E9E92A08E8280027F965 /* Publisher+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Publisher+Extensions.swift"; sourceTree = "<group>"; };
@@ -1604,6 +1610,16 @@
 			path = MockAdapters;
 			sourceTree = "<group>";
 		};
+		F23C7DAA2A1A3C8A00EF22C5 /* SMSComposer */ = {
+			isa = PBXGroup;
+			children = (
+				F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */,
+				F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */,
+				F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */,
+			);
+			path = SMSComposer;
+			sourceTree = "<group>";
+		};
 		F286E9E72A08E8280027F965 /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
@@ -1704,6 +1720,7 @@
 		F28F3D6929FAD61B00CF9D78 /* Scenes */ = {
 			isa = PBXGroup;
 			children = (
+				F23C7DAA2A1A3C8A00EF22C5 /* SMSComposer */,
 				F28F3D6A29FAD61B00CF9D78 /* EmptyScene.swift */,
 				F2124D242A03E968005A39DE /* JewelryBox */,
 			);
@@ -3206,6 +3223,7 @@
 				F28F415F29FAD61D00CF9D78 /* BaseList.swift in Sources */,
 				F28F41E229FAD61D00CF9D78 /* EventFilters.swift in Sources */,
 				F28F416F29FAD61D00CF9D78 /* TypedValueNumber.swift in Sources */,
+				F23C7DB32A1A3CA900EF22C5 /* SMSComposerViewController.swift in Sources */,
 				F28F42AB29FAD61E00CF9D78 /* PayByLinkData+ProductsDetailsResultProducts.swift in Sources */,
 				F28F41DB29FAD61D00CF9D78 /* DashboardSingleValueBarProgressValue.swift in Sources */,
 				F28F40CC29FAD61D00CF9D78 /* CurationControllerCreateOperationResponse.swift in Sources */,
@@ -3222,6 +3240,7 @@
 				F28F406229FAD61C00CF9D78 /* ManualDateInteractionType.swift in Sources */,
 				F28F41B929FAD61D00CF9D78 /* ManualDateInteraction.swift in Sources */,
 				F28F406A29FAD61C00CF9D78 /* TypedValue.swift in Sources */,
+				F23C7DB42A1A3CA900EF22C5 /* SMSComposerScene.swift in Sources */,
 				F28F41EF29FAD61D00CF9D78 /* ProductCurationItem.swift in Sources */,
 				F28F41B629FAD61D00CF9D78 /* ClientKPIJSendSuccess.swift in Sources */,
 				F28F425329FAD61D00CF9D78 /* CurationControllerDuplicate.swift in Sources */,
@@ -3429,6 +3448,7 @@
 				F28F406929FAD61C00CF9D78 /* NpsEventSource.swift in Sources */,
 				F28F40DD29FAD61D00CF9D78 /* TransactionItemAttributesItem.swift in Sources */,
 				F2124D202A03E928005A39DE /* JewelryBoxViewController.swift in Sources */,
+				F23C7DB62A1A3CA900EF22C5 /* SMSComposerViewModel.swift in Sources */,
 				F28F40C129FAD61D00CF9D78 /* GetConsultationV1ConsultationVideoTokenOperationResponse.swift in Sources */,
 				F28F416E29FAD61D00CF9D78 /* ClientPreferencesJSendSuccess.swift in Sources */,
 				F28F428829FAD61D00CF9D78 /* AttributesValues.swift in Sources */,

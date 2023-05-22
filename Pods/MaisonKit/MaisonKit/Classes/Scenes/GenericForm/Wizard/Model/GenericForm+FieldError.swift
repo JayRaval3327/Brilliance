@@ -15,7 +15,7 @@ public extension GenericForm {
         /// Whether or not this error should block continuing to the next page
         public let blocksNextPage: Bool
 
-        /// Creates a new `WizardStepError`
+        /// Creates a new `GenericForm.FieldError`
         /// - Parameters:
         ///   - fieldID: The ID of the field that the error is reflecting. This is used to match up the error with the field and display it correctly.
         ///   - variant: A variant to use for this error. MaisonKit ships with `error` and `warning`.

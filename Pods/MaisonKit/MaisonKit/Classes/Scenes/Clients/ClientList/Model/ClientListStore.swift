@@ -12,12 +12,12 @@ public typealias ClientListDisplayableResultPublisher = AnyPublisher<Result<Clie
 public protocol ClientListStoring {
 
     /// A publisher that holds the current client lists.
-    var clientListsPublisher: AnyPublisher<ClientListSection?, Never> { get }
+    var clientListsPublisher: AnyPublisher<ClientListSections?, Never> { get }
 
     /// Fetches the client lists available
     /// Implement this function to return the available sections in a client list-of-lists scene.
     /// - Returns: A publisher that, when resolved, will return a `Result` of either `ClientListSection` or an `ErrorDisplayable`.
-    func fetchClientLists() -> AnyPublisher<Result<ClientListSection, ErrorDisplayable>, Error>
+    func fetchClientLists() -> AnyPublisher<Result<ClientListSections, ErrorDisplayable>, Error>
 
     /// Delete the client list with the given list ID.
     /// - Parameter listId: the ID of the list we want to delete.
@@ -51,17 +51,22 @@ public protocol ClientListStoring {
     /// Update or create a client list with the given name and client IDs. If the listId is also given, the list should be updated.
     /// - Parameters:
     ///   - listId: optional. the list ID to update.
-    ///   - listName: the name to set the list to
-    ///   - clientIds: an array of client IDs. These IDs should replace whatever is in the current list, they should not be appended to the list.
+    ///   - context: creation context of the client list: Criteria or Static
     /// - Returns: A publisher that, when resolved, will return a `Result` of either `ClientListDisplayable` or `ErrorDisplayable` in case of an error
-    func upsertClientList(listId: ListID?, listName: String, clientIds: [String]) -> ClientListDisplayableResultPublisher
+    func upsertClientList(listId: ListID?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher
+
+    /// When the client list is dynamic, this function returns a publisher of the data
+    /// - Parameters:
+    ///   - listId: optional. the list ID to get the form from.
+    /// - Returns: listId: A publisher that, when resolved, will return a `Result` of either `ClientListFormDisplayable` or `ErrorDisplayable` in case of an error
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<ClientListFormDisplayable, ErrorDisplayable>, Error>
 }
 
 public final class ClientListStore: ObservableObject {
 
     public static let shared = ClientListStore()
 
-    @Published private var clientLists: ClientListSection?
+    @Published private var clientLists: ClientListSections?
 
     @Inject private var clientListAdapter: ClientListAdapter
     private var cancellables = Set<AnyCancellable>()
@@ -71,12 +76,16 @@ public final class ClientListStore: ObservableObject {
 
 extension ClientListStore: ClientListStoring {
 
-    public var clientListsPublisher: AnyPublisher<ClientListSection?, Never> {
+    public func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<ClientListFormDisplayable, ErrorDisplayable>, Error> {
+        self.clientListAdapter.getDynamicClientListFormFields(listId: listId)
+    }
+
+    public var clientListsPublisher: AnyPublisher<ClientListSections?, Never> {
         return self.$clientLists.eraseToAnyPublisher()
     }
 
     // Fetches  the latest client lists and, on success, updates the client lists in this store
-    public func fetchClientLists() -> AnyPublisher<Result<ClientListSection, ErrorDisplayable>, Error> {
+    public func fetchClientLists() -> AnyPublisher<Result<ClientListSections, ErrorDisplayable>, Error> {
         let publisher = self.clientListAdapter.getClientLists()
             .share().eraseToAnyPublisher()
         publisher
@@ -139,8 +148,8 @@ extension ClientListStore: ClientListStoring {
         return publisher
     }
 
-    public func upsertClientList(listId: ListID?, listName: String, clientIds: [String]) -> ClientListDisplayableResultPublisher {
-        return self.clientListAdapter.upsertClientList(listId: listId, listName: listName, listMemberIds: clientIds)
+    public func upsertClientList(listId: ListID?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
+        return self.clientListAdapter.upsertClientList(listId: listId, context: context)
             .handleEvents(receiveOutput: { [weak self] in
                 guard let self = self else { return }
                 switch $0 {
@@ -159,7 +168,7 @@ private enum ReversibleOperation {
     case deleteList(index: Int, list: ClientListDisplayable)
 }
 
-private extension ClientListSection {
+private extension ClientListSections {
     mutating func deleteMember(listId: ListID, memberId: String) -> ReversibleOperation? {
         let index = self.personal.clientLists.firstIndex { list in
             return list.id == listId

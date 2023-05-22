@@ -5,6 +5,7 @@ import SwiftUI
 import StylableSwiftUI
 
 /// A style or `BadgeView`s that only shows the icon.
+@available(*, deprecated, message: "Deprecated on version 0.26.0. `IconBadgeViewStyle` has been deprecated in favor of `MaisonKitUI.PrimaryIconTagStyle` while using `MaisonKitUI.Tag`.")
 public struct IconBadgeViewStyle: BadgeViewStyle {
 
     @ViewBuilder

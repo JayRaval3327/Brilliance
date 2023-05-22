@@ -68,6 +68,7 @@ Sed ut perspiciatis, unde omnis iste natus error sit voluptatem accusantium dolo
 """,
                    expandButtonTitle: "more")
         .inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)
+        // swiftlint:enable line_length
     }
 }
 #endif

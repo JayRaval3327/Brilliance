@@ -34,7 +34,7 @@ public struct FormTypeTitle: View {
     ///   - onTap: Optional. A closure to invoke when this element is tapped.
     public init(title: String,
                 subtitle: String? = nil,
-                icon: () -> any View,
+                icon: () -> (any View),
                 onTap: (() -> Void)? = nil) {
         self.title = title
         self.subtitle = subtitle

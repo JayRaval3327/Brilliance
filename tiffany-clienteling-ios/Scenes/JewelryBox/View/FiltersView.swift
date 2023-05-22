@@ -7,6 +7,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 protocol Filterable: Identifiable & Hashable {
     var name: String { get }
@@ -24,34 +25,17 @@ struct FiltersView<Filter: Filterable>: View {
     
     @ViewBuilder
     private func buildFilters(filters: [Filter]) -> some View {
-        StylableGroup("filters") {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 5) {
-                    ForEach(filters, id: \.self) { filter in
-                        Button {
-                           didTapFilter(filter)
-                        } label: {
-                           buildFilter(filter: filter)
-                        }
-                    }
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 5) {
+                ForEach(filters, id: \.self) { filter in
+                    FormTypeButton(title: filter.name,
+                                   isSelected: self.selectedFilters.contains(filter),
+                                   badge: nil,
+                                   onTap: { self.didTapFilter(filter) })
                 }
-                .padding(.horizontal)
-                .padding(.vertical, 11)
             }
-            .style("background")
-        }
-    }
-    
-    
-    private func buildFilter(filter: Filter) -> some View {
-        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "button-filters",
-                                                            variant: self.selectedFilters.contains(filter) ? "selected" : nil)) {
-            HStack(spacing: 2) {
-                Text(filter.name)
-                    .style("title")
-            }
-            .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
-            .style("background")
+            .padding(.horizontal)
+            .padding(.vertical, 11)
         }
     }
 }

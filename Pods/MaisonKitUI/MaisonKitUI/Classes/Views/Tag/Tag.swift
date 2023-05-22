@@ -61,6 +61,32 @@ struct Tag_Previews: PreviewProvider {
                 Tag(title: "Pad + High", padded: true, variant: .highlighted).tagStyle(.secondary)
             }
             HStack {
+                Tag(title: "Tertiary").tagStyle(.tertiary)
+                Tag(title: "highlighted", variant: .highlighted).tagStyle(.tertiary)
+                Tag(title: "Padded", padded: true).tagStyle(.tertiary)
+                Tag(title: "Pad + High", padded: true, variant: .highlighted).tagStyle(.tertiary)
+            }
+            HStack {
+                Tag(title: "Quaternary").tagStyle(.quaternary)
+                Tag(title: "highlighted", variant: .highlighted).tagStyle(.quaternary)
+                Tag(title: "Padded", padded: true).tagStyle(.quaternary)
+                Tag(title: "Pad + High", padded: true, variant: .highlighted).tagStyle(.quaternary)
+            }
+            HStack {
+                Tag(title: "Available", variant: "available")
+                    .tagStyle(.status())
+                Tag(title: "On Demand", variant: "on-demand")
+                    .tagStyle(.status())
+                Tag(title: "Out Of Stock", variant: "out-of-stock")
+                    .tagStyle(.status())
+            }
+            HStack {
+                Tag(title: "Pink")
+                    .tagStyle(.status(indicatorColor: .pink))
+                Tag(title: "Variant and color", variant: "out-of-stock")
+                    .tagStyle(.status(indicatorColor: .pink))
+            }
+            HStack {
                 Tag(icon: .system(name: "globe.europe.africa")).tagStyle(.primaryIcon)
                     .foregroundColor(.white)
                 Tag.mine

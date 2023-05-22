@@ -1,0 +1,27 @@
+// 
+//  SMSComposerViewController.swift
+//  tiffany-clienteling-ios
+//
+//  Created by Yona Harel on 21/05/2023.
+//
+
+import UIKit
+import MaisonKit
+import MessageUI
+
+final class SMSComposerViewController: MFMessageComposeViewController, MFMessageComposeViewControllerDelegate, UINavigationControllerDelegate {
+
+    var viewModel: SMSComposerViewModel!
+
+    // For some reason, setting the delegate in `viewDidLoad` gets reset at some point.
+    // Set it here and the delegate methods work.
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        self.messageComposeDelegate = self
+    }
+
+    func messageComposeViewController(_ controller: MFMessageComposeViewController, didFinishWith result: MessageComposeResult) {
+        self.viewModel.didFinish(with: result, for: controller)
+    }
+}
+

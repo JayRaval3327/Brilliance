@@ -44,7 +44,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [x] Badge
 - [x] Banners
 - [x] Block
-- [ ] Block Stats
+- [x] Block Stats
 - [ ] Button Action Row
 - [x] Button Alert
 - [x] Button Badge
@@ -84,7 +84,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [ ] Note
 - [ ] Note Info
 - [ ] Note Instructions
-- [ ] Notification
+- [x] Notification
 - [ ] Product
 - [x] Progress
 - [ ] QR Code
@@ -96,10 +96,10 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [x] Tag Primary
 - [x] Tag Primary Icon
 - [x] Tag Secondary
-- [ ] Tag Status
+- [x] Tag Status
 - [ ] Tile
 - [ ] Timeline
-- [ ] Toast
+- [x] Toast
 - [ ] Toggle
 - [ ] Toolbar
 - [ ] Totals

@@ -5,6 +5,7 @@ import SwiftUI
 import StylableSwiftUI
 
 /// A style for `BadgeView` that only shows the title with a `tag-primary` stylable group
+@available(*, deprecated, message: "Deprecated on version 0.26.0. `PrimaryBadgeViewStyle` has been deprecated in favor of `MaisonKitUI.PrimaryTagStyle` while using `MaisonKitUI.Tag`.")
 public struct PrimaryBadgeViewStyle: BadgeViewStyle {
 
     /// A variant to apply to the badge
@@ -33,6 +34,7 @@ public struct PrimaryBadgeViewStyle: BadgeViewStyle {
 }
 
 /// A style for `BadgeView` that only shows the title with a `tag-secondary` stylable group
+@available(*, deprecated, message: "Deprecated on version 0.26.0. `SecondaryBadgeViewStyle` has been deprecated in favor of `MaisonKitUI.SecondaryTagStyle` while using `MaisonKitUI.Tag`.")
 public struct SecondaryBadgeViewStyle: BadgeViewStyle {
 
     /// A variant to apply to the badge

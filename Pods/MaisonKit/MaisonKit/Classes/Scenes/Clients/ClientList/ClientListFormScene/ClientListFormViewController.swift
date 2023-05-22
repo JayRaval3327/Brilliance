@@ -40,7 +40,7 @@ final class ClientListFormViewController: StylableViewController<ClientListFormV
     }
 
     private func createSaveButton() {
-        self.viewModel.$isValidForm.sink { [weak self] isValid in
+        self.viewModel.$isValidClientForm.sink { [weak self] isValid in
             guard let self = self else { return }
             self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarSaveButtonTitle), isEnabled: isValid, action: self.viewModel.saveList))
         }.store(in: &self.cancellables)

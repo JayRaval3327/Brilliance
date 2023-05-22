@@ -5,17 +5,17 @@ import StylableSwiftUI
 
 /// A control to switch between different tabs in a screen. Allows the user to change the interface between two
 /// related contents without navigating to a new screen.
-struct TabSwitch: View {
+struct TabSwitch<T: Tabbed>: View {
 
-    @Binding private var selectedTabID: Tab.ID
+    @Binding private var selectedTabID: T.ID
 
-    private let tabs: [Tab]
+    private let tabs: [T]
 
     /// Creates a new `TabSwitch`.
     /// - Parameters:
     ///   - selectedTabID: the binding to the selected tab. This tab must be in the array of tabs. If it is not, behaviour is undefined.
     ///   - tabs: the array of tabs to display
-    init(selectedTabID: Binding<Tab.ID>, tabs: [Tab]) {
+    init(selectedTabID: Binding<T.ID>, tabs: [T]) {
         self._selectedTabID = selectedTabID
         self.tabs = tabs
     }

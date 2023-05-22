@@ -420,8 +420,6 @@
 "clients.search.empty.subtitle" = "Unfortunately we could not find any clients matching the criteria.";
 /* Empty view title when there are no clients */
 "clients.search.empty.title" = "No matches found";
-/* Title for the client search navigation bar when accessed from the client list form */
-"clients.search.form.navigationBar.title" = "Select Clients";
 /* Title for the navigation bar button that cancel the client search */
 "clients.search.navigationBar.leading.cancel" = "Cancel";
 /* Placeholder for the search bar while searching for clients */
@@ -512,6 +510,8 @@
 "form.signature.title" = "Signature";
 /* The format to use when creating a date and slot string. The first placeholder is the date and the second placeholder is the time interval. */
 "formatters.date-and-slot.format" = "%1$@ at %2$@";
+/* The full date and time format. The first placeholder is the date and the second placeholder is the time. */
+"formatters.full-date-time.format" = "%1$@, %2$@";
 /* The full date format to use for past date format. The first placeholder is the date and the second placeholder is the time. */
 "formatters.past-date.full-date-time.format" = "%1$@, %2$@";
 /* The format to use for past date format when the date is in the past 59 seconds */
@@ -578,6 +578,8 @@
 "generic-form.save.error.message" = "Saving form failed. Please try again.";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "Saving failed";
+/* The default error message to show on a selectedClients form field when validation fails */
+"generic-form.select-clients.validation.error.message" = "Invalid value";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "Invalid value";
 /* The default placeholder for the time field in generic form */

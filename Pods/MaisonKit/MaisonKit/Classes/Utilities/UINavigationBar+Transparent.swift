@@ -16,16 +16,6 @@ extension UIViewController {
         self.navigationItem.scrollEdgeAppearance = appearance
     }
 
-    func changeBackButtonImage(to image: UIImage) {
-        let appearance = self.getAppearance()
-
-        appearance.setBackIndicatorImage(image, transitionMaskImage: image)
-
-        self.navigationItem.standardAppearance = appearance
-        self.navigationItem.compactAppearance = appearance
-        self.navigationItem.scrollEdgeAppearance = appearance
-    }
-
     func setBackButtonTitleAttributes(_ attributes: [NSAttributedString.Key: Any]) {
         let appearance = self.getAppearance()
         appearance.backButtonAppearance.normal.titleTextAttributes = attributes

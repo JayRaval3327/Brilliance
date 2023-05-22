@@ -20,7 +20,7 @@ public final class MainClientListViewModel: ObservableObject {
                                                                                 comment: "Message to show on an alert when deleting a client list fails")
     }
 
-    @Published private(set) var clientLists: ResultState<ClientListSection, ErrorDisplayable> = .waiting
+    @Published private(set) var clientLists: ResultState<ClientListSections, ErrorDisplayable> = .waiting
     @Published var alertContext: AlertContext?
     @Published var isEditingPersonalLists: Bool = false
 

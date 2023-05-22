@@ -11,7 +11,7 @@ public protocol LoadableClientListStoring {
     /// - Returns: A publisher that, when resolved, will return a `ResultState` of either `ClientListSection` or an `ErrorDisplayable`.
     /// This return value allows the implementer to control when a loading state is shown for the view
     /// This publisher cannot fail; failures should be mapped to the `ErrorDisplayable` state of the `Result`
-    func fetchClientLists() -> AnyPublisher<ResultState<ClientListSection, ErrorDisplayable>, Never>
+    func fetchClientLists() -> AnyPublisher<ResultState<ClientListSections, ErrorDisplayable>, Never>
 
     /// Delete a client list with the given list ID
     /// - Parameter listId: the list ID to delete.
@@ -50,13 +50,18 @@ public protocol LoadableClientListStoring {
     /// This publisher cannot fail; failures should be mapped to the `ErrorDisplayable` state of the `Result`
     func deleteClientListMember(listId: ListID, memberId: String) -> AnyPublisher<Result<Void, ErrorDisplayable>, Never>
 
-    /// Update or create a client list with the given name and client IDs. If the listId is also given, the list should be updated.
+    /// Update or create a client list with the given context. If the listId is also given, the list should be updated.
     /// - Parameters:
     ///   - listId: optional. the list ID to update.
-    ///   - listName: the name to set the list to
-    ///   - clientIds: an array of client IDs. These IDs should replace whatever is in the current list, they should not be appended to the list.
+    ///   - context: The client list creation/edit context (static or otherwise)
     /// - Returns: a publisher whose output is a `Result` which contains the state of the client list after the upsert, or an error.
-    func upsertClientList(listId: ListID?, listName: String, clientIds: [String]) -> ClientListDisplayableResultPublisher
+    func upsertClientList(listId: ListID?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher
+
+    /// Get the  cration form for a client list. If the listId is also given, the data should be filled as well.
+    /// - Parameters:
+    ///   - listId: optional. the list ID to get the form from.
+    /// - Returns: a publisher whose output is a `Result` which contains a `ClientListFormDisplayable`, or an error.
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<ResultState<ClientListFormDisplayable, ErrorDisplayable>, Never>
 }
 
 public final class LoadableClientListStore: LoadableClientListStoring {
@@ -67,12 +72,19 @@ public final class LoadableClientListStore: LoadableClientListStoring {
         self.store = store
     }
 
-    public func fetchClientLists() -> AnyPublisher<ResultState<ClientListSection, ErrorDisplayable>, Never> {
+    public func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<ResultState<ClientListFormDisplayable, ErrorDisplayable>, Never> {
+        self.store.getDynamicClientListFormFields(listId: listId)
+            .catch { Just(.failure(ErrorDisplayable($0))) }
+            .map(ResultState.fromResult)
+            .eraseToAnyPublisher()
+    }
+
+    public func fetchClientLists() -> AnyPublisher<ResultState<ClientListSections, ErrorDisplayable>, Never> {
         // We don't need success, because we're going to
         // listen to the store's values.
         let request = self.store.fetchClientLists()
             .filter { !$0.isSuccess }
-            .map { result -> ResultState<ClientListSection, ErrorDisplayable> in
+            .map { result -> ResultState<ClientListSections, ErrorDisplayable> in
                 switch result {
                 case .failure(let error):
                     return .failed(error)
@@ -85,7 +97,7 @@ public final class LoadableClientListStore: LoadableClientListStoring {
 
         let storeValue = self.store.clientListsPublisher
             .compactMap { $0 }
-            .map { items -> ResultState<ClientListSection, ErrorDisplayable> in
+            .map { items -> ResultState<ClientListSections, ErrorDisplayable> in
                 return .found(items)
             }
 
@@ -163,12 +175,12 @@ public final class LoadableClientListStore: LoadableClientListStoring {
         }.eraseToAnyPublisher()
     }
 
-    public func upsertClientList(listId: ListID?, listName: String, clientIds: [String]) -> ClientListDisplayableResultPublisher {
-        return self.store.upsertClientList(listId: listId, listName: listName, clientIds: clientIds)
+    public func upsertClientList(listId: ListID?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
+        return self.store.upsertClientList(listId: listId, context: context)
     }
 }
 
-private extension ClientListSection {
+private extension ClientListSections {
     func getList(id: ListID) -> ClientListDisplayable? {
         return (self.allSections.flatMap(\.clientLists) + self.personal.clientLists).first(where: { $0.id == id })
     }

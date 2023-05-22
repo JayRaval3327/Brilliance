@@ -8,21 +8,24 @@ public struct Indicator: View {
 
     @Environment(\.isLoading) private var isLoading
 
-    private let contentType: IndicatorContentType
+    private let contentType: IndicatorContentType?
+    private let size: CGFloat
 
     /// Creates a new `Indicator` instance
-    /// - Parameter contentType: The content type to apply to this view.
-    public init(contentType: IndicatorContentType) {
+    /// - Parameter contentType: Optional. The content type to apply to this view.
+    /// - Parameter size: The indicator size
+    public init(contentType: IndicatorContentType? = nil, size: CGFloat = 10) {
         self.contentType = contentType
+        self.size = size
     }
 
     public var body: some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(
             for: "indicator",
-            variant: self.isLoading ? "no-stock" : self.contentType.variant)) {
+            variant: self.isLoading ? "no-stock" : self.contentType?.variant)) {
                 Rectangle()
-                    .foregroundColor(self.isLoading ? .clear : (self.contentType.color ?? .clear))
-                    .frame(width: 10, height: 10)
+                    .foregroundColor(self.isLoading ? .clear : (self.contentType?.color ?? .clear))
+                    .frame(width: self.size, height: self.size)
                     .shimmer(if: self.isLoading)
                 .style("background")
         }
