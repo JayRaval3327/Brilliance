@@ -5,8 +5,16 @@ import MaisonKit
 import Combine
 import Moya
 
-extension NetworkAdapter: OutreachAdapter {
+extension NetworkAdapter: OutreachAdapter, CustomOutreachAdapter {
 
+    func getAssetLibrary() -> AnyPublisher<Result<[ImageSource], ErrorDisplayable>, Error> {
+        let urls = (0...10).map { URL(string: "https://picsum.photos/seed/\($0)/200")! }
+        return Just(.success(urls.map { .url($0) }))
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
+            
+    }
+    
     func getClientOutreachChannels(clientID: String) -> AnyPublisher<Result<OutreachSelectionDisplayable, ErrorDisplayable>, Error> {
         return self.getClientOutreachChannels(clientID: clientID, channelTypes: [.text, .voice])
     }

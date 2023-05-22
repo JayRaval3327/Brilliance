@@ -24,7 +24,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 //        Module { self.networkAdapter as ClientListAdapter }
 //        Module { self.networkAdapter as DashboardAdapter }
 //        Module { self.networkAdapter as Client360Adapter }
-//        Module { self.networkAdapter as OutreachAdapter }
+        Module { self.networkAdapter as CustomOutreachAdapter }
 //        Module { self.networkAdapter as TransactionAdapter }
 //        Module { self.networkAdapter as TimelineClientEventAdapter }
 //        Module { self.networkAdapter as ProductShareAdapter }
@@ -40,7 +40,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module(scope: .singleton) { MockClient360Adapter() as Client360Adapter }
         Module(scope: .singleton) { MockEditClientAdapter() as any EditClientAdapter }
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
-//        Module(scope: .singleton) { MockOutreachAdapter() as OutreachAdapter }
+        Module(scope: .singleton) { MockOutreachAdapter() as OutreachAdapter }
         Module(scope: .singleton) { MockTransactionAdapter() as TransactionAdapter }
         Module(scope: .singleton) { MockTimelineClientEventAdapter() as TimelineClientEventAdapter }
         Module(scope: .singleton) { MockCreateClientAdapter() as CreateClientAdapter }

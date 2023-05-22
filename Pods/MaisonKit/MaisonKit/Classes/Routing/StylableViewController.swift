@@ -16,7 +16,7 @@ open class StylableViewController<ChildView: View>: UIViewController, Stylable, 
     /// The child view this controller will display
     public var childView: ChildView?
     /// The stylist section for this view controller
-    public var stylistSection: String? { return nil }
+    open var stylistSection: String? { return nil }
 
     private var notificationObserver: NSObjectProtocol?
 

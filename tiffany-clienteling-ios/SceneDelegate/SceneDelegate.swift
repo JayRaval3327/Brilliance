@@ -41,6 +41,14 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         
         let factory = SceneFactory(stylist: stylist, styleContainer: styleContainer, webStylist: webstylist, registry: registry)
 
+        registry.registerScene { (descriptor: TemplateSelectionRouteDescriptor) in
+            return TemplateSelectionScene(outreachFlowItem: descriptor.outreachFlowItem,
+                                          assetURLs: descriptor.assetURLs,
+                                          getTemplates: descriptor.getTemplates,
+                                          onDone: descriptor.onDone,
+                                          onCancel: descriptor.onCancel)
+        }
+        MaisonKitUser.currentLoggedInUser = MaisonKit.User(id: UUID().uuidString, email: "", name: "", role: nil, store: nil, contact: nil, displayFields: [])
         let createMainController: () -> UIViewController = {
             let controller = self.createMainController(factory: factory, styleContainer: styleContainer)
             // Configure the InboundItemHandler to handle notifications when the user is logged in only
