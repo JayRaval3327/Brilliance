@@ -16,8 +16,10 @@ final class OutreachAssetSelectionViewModel: ObservableObject {
     
     @Published var assetsToggledOff: Bool = false
     @Published private(set) var assets: ResultState<ChooseAssetsDisplayable, ErrorDisplayable> = .waiting
-    @Published var selectedAssetIds: [ChooseAssetsItemID] = []
-
+    @Published var selectedAssetId: ChooseAssetsItemID?
+    
+    private var offSwitchCanellable: AnyCancellable?
+    
     private enum Labels {
         static let outreachHeaderTitle = "Add Asset"
         static let outreachHederSubtitle = "Add some optional imagery to your message "
@@ -29,18 +31,16 @@ final class OutreachAssetSelectionViewModel: ObservableObject {
     }
     
     private func listenToChanges() {
-        self.$assetsToggledOff
-            .compactMap { isOff in
-                guard isOff else { return nil }
-                return []
+        self.offSwitchCanellable = self.$assetsToggledOff
+            .sink { [weak self] isOff in
+                if isOff {
+                    self?.selectedAssetId = nil
+                }
             }
-            .assign(to: &self.$selectedAssetIds)
         
-        self.$selectedAssetIds
-            .map(\.isEmpty)
-            .compactMap { isEmpty in
-                guard isEmpty else { return nil }
-                return false
+        self.$selectedAssetId
+            .compactMap { id in
+                return id.map { _ in false } ?? nil
             }
             .assign(to: &self.$assetsToggledOff)
     }
@@ -54,11 +54,7 @@ final class OutreachAssetSelectionViewModel: ObservableObject {
     }
     
     func didSelect(item: ChooseAssetsItem) {
-        if let selectedIndex = self.selectedAssetIds.firstIndex(of: item.id) {
-            self.selectedAssetIds.remove(at: selectedIndex)
-        } else {
-            self.selectedAssetIds.append(item.id)
-        }
+        self.selectedAssetId = item.id
     }
     
     var headerViewModel: OutreachHeaderViewModel {
@@ -83,7 +79,7 @@ final class OutreachAssetSelectionViewModel: ObservableObject {
     }
     
     func isItemSelected(_ item: ChooseAssetsItem) -> Bool {
-        return self.selectedAssetIds.contains(item.id)
+        return self.selectedAssetId == item.id
     }
 }
 
