@@ -75,6 +75,7 @@ struct OutreachMessageFormView: View {
                 Text(verbatim: self.viewModel.subject)
             }
         }
+        .styleInputContent()
         .styleAsInputRow(isBlurred: self.viewModel.subject.isEmpty, includeDivider: true)
     }
 
