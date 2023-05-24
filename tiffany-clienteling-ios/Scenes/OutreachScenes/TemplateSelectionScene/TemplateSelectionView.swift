@@ -24,11 +24,14 @@ struct TemplateSelectionView: View {
     }
 
     var body: some View {
-        self.buildView()
-            .environment(\.editMode, .constant(.active))
-            .edgesIgnoringSafeArea(.bottom)
+        VStack {
+            OutreachHeaderView(viewModel: self.viewModel.headerViewModel)
+            self.buildView()
+                .environment(\.editMode, .constant(.active))
+                .edgesIgnoringSafeArea(.bottom)
+        }
     }
-
+    
     @ViewBuilder
     private func buildView() -> some View {
         ResultStateViewBuilder(result: self.viewModel.templateData)
@@ -99,6 +102,7 @@ struct TemplateSelectionView: View {
                         .frame(width: 20, height: 20)
                 }.contentShape(Rectangle()) // To allow the whole row to be tapped
             }
+            .styleInputContent()
         }
         .styleAsInputRow(includeDivider: true)
         .buttonStyle(.plain)// To enable tapping when in a list
@@ -139,5 +143,14 @@ private extension TemplateSelectionData {
             TemplateLanguage(code: "fr", name: "French")
         ],
         selectedLanguage: TemplateLanguage(code: "en", name: "English"))
+    }
+}
+
+extension View {
+    @ViewBuilder
+    func styleInputContent(edges: Edge.Set = [.top, .bottom, .horizontal]) -> some View {
+        self.padding(.top, edges.contains(.top) ? 17 : 0)
+            .padding(.bottom, edges.contains(.bottom) ? 15 : 0)
+            .padding(.horizontal, edges.contains(.horizontal) ? 12 : 0)
     }
 }

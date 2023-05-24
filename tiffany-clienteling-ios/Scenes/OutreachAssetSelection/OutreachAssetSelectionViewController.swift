@@ -27,8 +27,11 @@ final class OutreachAssetSelectionViewController: StylableViewController<Outreac
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        self.title = Labels.navigationBarTitle
+        self.navigationItem.leftBarButtonItem?.title = Labels.navigationBarCancelButtonTitle
         self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarNextButtonTitle),
                                                     action: { [weak self] in self?.viewModel.didTapNext() }))
+        self.viewModel.fetchAssets()
     }
                                                     
 }

@@ -25,8 +25,11 @@ struct OutreachMessageFormView: View {
     }
 
     var body: some View {
-        self.buildForm()
-            .padToAvoidKeyboardIfNeeded()
+        VStack {
+            OutreachHeaderView(viewModel: self.viewModel.headerViewModel)
+            self.buildForm()
+                .padToAvoidKeyboardIfNeeded()
+        }
     }
 
     @ViewBuilder
@@ -179,104 +182,3 @@ extension View {
     }
 }
 
-/// A multi-line text editor.
-struct MultilineTextField: View {
-
-    private let placeholder: String
-    private let minimumHeight: Double
-
-    @Binding private var text: String
-
-    init (_ placeholder: String = "", minimumHeight: Double = 0, text: Binding<String>) {
-        self.placeholder = placeholder
-        self.minimumHeight = minimumHeight
-        self._text = text
-    }
-
-    var body: some View {
-        ZStack(alignment: .topLeading) {
-            self.placeholderView
-            TextEditor(text: self.$text)
-                .padding(.top, 4)
-                .frame(minHeight: self.minimumHeight)
-                .clearScrollBackground()
-        }
-        // Remove default padding to match other views
-        .padding(.leading, -4)
-        .padding(.top, -12)
-    }
-
-    @ViewBuilder
-    private var placeholderView: some View {
-        if self.text.isEmpty {
-            Text(verbatim: self.placeholder)
-                // Fix to align the placeholder view
-                .padding(.leading, 4)
-                .padding(.top, 12)
-                .disabled(true)
-        }
-    }
-}
-// Copyright © 2021 LVMH. All rights reserved.
-
-import SwiftUI
-import Combine
-import StylableSwiftUI
-
-struct KeyboardAdaptive: ViewModifier {
-    @State private var keyboardHeight: CGFloat = 0
-
-    func body(content: Content) -> some View {
-        content
-            .offset(y: -keyboardHeight)
-            .onReceive(Publishers.keyboardHeight) { self.keyboardHeight = $0 }
-            .animation(.easeOut, value: self.keyboardHeight)
-    }
-}
-
-extension View {
-    func keyboardAdaptive() -> some View {
-        ModifiedContent(content: self, modifier: KeyboardAdaptive())
-    }
-}
-
-extension Publishers {
-    static var keyboardHeight: AnyPublisher<CGFloat, Never> {
-        let willShow = NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)
-            .map { $0.keyboardHeight }
-
-        let willHide = NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)
-            .map { _ in CGFloat(0) }
-
-        return MergeMany(willShow, willHide)
-            .eraseToAnyPublisher()
-    }
-}
-
-extension Foundation.Notification {
-    var keyboardHeight: CGFloat {
-        return (userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect)?.height ?? 0
-    }
-}
-// Copyright © 2022 LVMH. All rights reserved.
-
-import Foundation
-import SwiftUI
-
-private struct BackgroundScrollViewModifier: ViewModifier {
-
-    @ViewBuilder
-    func body(content: Content) -> some View {
-        if #available(iOS 16, *) {
-            content.scrollContentBackground(.hidden)
-        } else {
-            content
-        }
-    }
-}
-
-extension View {
-    func clearScrollBackground() -> some View {
-        self.modifier(BackgroundScrollViewModifier())
-    }
-}

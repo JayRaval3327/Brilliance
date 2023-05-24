@@ -58,6 +58,12 @@
 		F23C7E582A1BDDBE00EF22C5 /* TemplateSelectionScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7E532A1BDDBE00EF22C5 /* TemplateSelectionScene.swift */; };
 		F23C7E592A1BDDBE00EF22C5 /* TemplateSelectionRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7E542A1BDDBE00EF22C5 /* TemplateSelectionRouter.swift */; };
 		F23C7E5A2A1BDDBE00EF22C5 /* TemplateSelectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7E552A1BDDBE00EF22C5 /* TemplateSelectionViewModel.swift */; };
+		F23C7E602A1E0F1900EF22C5 /* MediaTypeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7E5F2A1E0F1900EF22C5 /* MediaTypeView.swift */; };
+		F23C7E622A1E190B00EF22C5 /* OutreachHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7E612A1E190B00EF22C5 /* OutreachHeaderView.swift */; };
+		F23C7E642A1E191B00EF22C5 /* OutreachHeaderViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7E632A1E191B00EF22C5 /* OutreachHeaderViewModel.swift */; };
+		F23C7E662A1E1D2700EF22C5 /* KeyboardAdaptive.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7E652A1E1D2700EF22C5 /* KeyboardAdaptive.swift */; };
+		F23C7E682A1E1D6200EF22C5 /* BackgroundScrollViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7E672A1E1D6200EF22C5 /* BackgroundScrollViewModifier.swift */; };
+		F23C7E6A2A1E1D8600EF22C5 /* MultilineTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7E692A1E1D8600EF22C5 /* MultilineTextField.swift */; };
 		F286E9E62A08E7810027F965 /* GaugeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E52A08E7810027F965 /* GaugeView.swift */; };
 		F286E9EC2A08E8280027F965 /* Weakifiable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E82A08E8280027F965 /* Weakifiable.swift */; };
 		F286E9ED2A08E8280027F965 /* Publisher+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E92A08E8280027F965 /* Publisher+Extensions.swift */; };
@@ -829,6 +835,12 @@
 		F23C7E532A1BDDBE00EF22C5 /* TemplateSelectionScene.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TemplateSelectionScene.swift; sourceTree = "<group>"; };
 		F23C7E542A1BDDBE00EF22C5 /* TemplateSelectionRouter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TemplateSelectionRouter.swift; sourceTree = "<group>"; };
 		F23C7E552A1BDDBE00EF22C5 /* TemplateSelectionViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TemplateSelectionViewModel.swift; sourceTree = "<group>"; };
+		F23C7E5F2A1E0F1900EF22C5 /* MediaTypeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MediaTypeView.swift; sourceTree = "<group>"; };
+		F23C7E612A1E190B00EF22C5 /* OutreachHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachHeaderView.swift; sourceTree = "<group>"; };
+		F23C7E632A1E191B00EF22C5 /* OutreachHeaderViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachHeaderViewModel.swift; sourceTree = "<group>"; };
+		F23C7E652A1E1D2700EF22C5 /* KeyboardAdaptive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardAdaptive.swift; sourceTree = "<group>"; };
+		F23C7E672A1E1D6200EF22C5 /* BackgroundScrollViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundScrollViewModifier.swift; sourceTree = "<group>"; };
+		F23C7E692A1E1D8600EF22C5 /* MultilineTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultilineTextField.swift; sourceTree = "<group>"; };
 		F286E9E52A08E7810027F965 /* GaugeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GaugeView.swift; sourceTree = "<group>"; };
 		F286E9E82A08E8280027F965 /* Weakifiable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Weakifiable.swift; sourceTree = "<group>"; };
 		F286E9E92A08E8280027F965 /* Publisher+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Publisher+Extensions.swift"; sourceTree = "<group>"; };
@@ -1663,7 +1675,7 @@
 			path = MockAdapters;
 			sourceTree = "<group>";
 		};
-		F23C7DEA2A1BB2BA00EF22C5 /* OutreachSelection */ = {
+		F23C7DEA2A1BB2BA00EF22C5 /* OutreachAssetSelection */ = {
 			isa = PBXGroup;
 			children = (
 				F23C7DE02A1BB2A900EF22C5 /* OutreachAssetSelectionRouteDescriptor.swift */,
@@ -1671,9 +1683,12 @@
 				F23C7DE22A1BB2A900EF22C5 /* OutreachAssetSelectionScene.swift */,
 				F23C7DE32A1BB2A900EF22C5 /* OutreachAssetSelectionView.swift */,
 				F23C7E4E2A1BD10C00EF22C5 /* AssetView.swift */,
+				F23C7E5F2A1E0F1900EF22C5 /* MediaTypeView.swift */,
 				F23C7DE42A1BB2A900EF22C5 /* OutreachAssetSelectionViewModel.swift */,
+				F23C7E612A1E190B00EF22C5 /* OutreachHeaderView.swift */,
+				F23C7E632A1E191B00EF22C5 /* OutreachHeaderViewModel.swift */,
 			);
-			path = OutreachSelection;
+			path = OutreachAssetSelection;
 			sourceTree = "<group>";
 		};
 		F23C7DED2A1BB61E00EF22C5 /* OutreachScenes */ = {
@@ -1703,6 +1718,9 @@
 			children = (
 				F23C7DF42A1BB6D800EF22C5 /* OutreachMessageFormView.swift */,
 				F23C7E4C2A1BB92900EF22C5 /* WebView.swift */,
+				F23C7E652A1E1D2700EF22C5 /* KeyboardAdaptive.swift */,
+				F23C7E672A1E1D6200EF22C5 /* BackgroundScrollViewModifier.swift */,
+				F23C7E692A1E1D8600EF22C5 /* MultilineTextField.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1857,7 +1875,7 @@
 				F23C7DED2A1BB61E00EF22C5 /* OutreachScenes */,
 				F28F3D6A29FAD61B00CF9D78 /* EmptyScene.swift */,
 				F2124D242A03E968005A39DE /* JewelryBox */,
-				F23C7DEA2A1BB2BA00EF22C5 /* OutreachSelection */,
+				F23C7DEA2A1BB2BA00EF22C5 /* OutreachAssetSelection */,
 			);
 			path = Scenes;
 			sourceTree = "<group>";
@@ -3296,6 +3314,7 @@
 				F28F41FA29FAD61D00CF9D78 /* FormSchemaSection.swift in Sources */,
 				F28F419829FAD61D00CF9D78 /* OrderCreationResponse.swift in Sources */,
 				F28F42B629FAD61E00CF9D78 /* CatalogAdapter.swift in Sources */,
+				F23C7E682A1E1D6200EF22C5 /* BackgroundScrollViewModifier.swift in Sources */,
 				F28F42B829FAD61E00CF9D78 /* TransactionAdapter.swift in Sources */,
 				F23C7E432A1BB83700EF22C5 /* WechatOutreachAction.swift in Sources */,
 				F28F415329FAD61D00CF9D78 /* RecordUpdateOrCreationInternalServerError.swift in Sources */,
@@ -3311,6 +3330,7 @@
 				F28F425B29FAD61D00CF9D78 /* CurationControllerAddProduct.swift in Sources */,
 				F28F418D29FAD61D00CF9D78 /* ClientOutreachJSendSuccessPluginResponse.swift in Sources */,
 				F28F424F29FAD61D00CF9D78 /* GetNotificationsRegistrationsTokens.swift in Sources */,
+				F23C7E662A1E1D2700EF22C5 /* KeyboardAdaptive.swift in Sources */,
 				F28F406F29FAD61C00CF9D78 /* PaymentStatus.swift in Sources */,
 				F28F41A429FAD61D00CF9D78 /* ProductsDetailsResult.swift in Sources */,
 				F28F40DC29FAD61D00CF9D78 /* CommonQueryResult.swift in Sources */,
@@ -3326,6 +3346,7 @@
 				F23C7E592A1BDDBE00EF22C5 /* TemplateSelectionRouter.swift in Sources */,
 				F28F425229FAD61D00CF9D78 /* GetOrdersV1OrdersOrderId.swift in Sources */,
 				F28F421F29FAD61D00CF9D78 /* DeleteConsultationV1ConsultationVideoToken.swift in Sources */,
+				F23C7E642A1E191B00EF22C5 /* OutreachHeaderViewModel.swift in Sources */,
 				F28F42D729FAD61E00CF9D78 /* SceneDelegate+Tests.swift in Sources */,
 				F221EBC52A029017005355F6 /* MockClientListAdapter.swift in Sources */,
 				F28F429A29FAD61E00CF9D78 /* Array+FormSchemaSection.swift in Sources */,
@@ -3345,6 +3366,7 @@
 				F28F41B129FAD61D00CF9D78 /* ClientListPaginationResponseProperties.swift in Sources */,
 				F28F41A829FAD61D00CF9D78 /* CreateConnectLinkBody.swift in Sources */,
 				F28F41FD29FAD61D00CF9D78 /* TimelineNpsEntry.swift in Sources */,
+				F23C7E622A1E190B00EF22C5 /* OutreachHeaderView.swift in Sources */,
 				F28F40F329FAD61D00CF9D78 /* PatchNotificationBody.swift in Sources */,
 				F28F419E29FAD61D00CF9D78 /* NewslettersV1.swift in Sources */,
 				F28F41BE29FAD61D00CF9D78 /* Store.swift in Sources */,
@@ -3495,6 +3517,7 @@
 				F28F405429FAD61C00CF9D78 /* ListType.swift in Sources */,
 				F28F428629FAD61D00CF9D78 /* UploadAssetResponse.swift in Sources */,
 				F23C7E412A1BB83700EF22C5 /* MyOutreachAdapter.swift in Sources */,
+				F23C7E602A1E0F1900EF22C5 /* MediaTypeView.swift in Sources */,
 				F28F429B29FAD61E00CF9D78 /* AnyFormData+Number.swift in Sources */,
 				F28F41CD29FAD61D00CF9D78 /* MasterDetails.swift in Sources */,
 				F28F427029FAD61D00CF9D78 /* CurationControllerRemoveProduct.swift in Sources */,
@@ -3603,6 +3626,7 @@
 				F28F40E629FAD61D00CF9D78 /* CreateManualDateTimeInteraction.swift in Sources */,
 				F28F406929FAD61C00CF9D78 /* NpsEventSource.swift in Sources */,
 				F28F40DD29FAD61D00CF9D78 /* TransactionItemAttributesItem.swift in Sources */,
+				F23C7E6A2A1E1D8600EF22C5 /* MultilineTextField.swift in Sources */,
 				F2124D202A03E928005A39DE /* JewelryBoxViewController.swift in Sources */,
 				F28F40C129FAD61D00CF9D78 /* GetConsultationV1ConsultationVideoTokenOperationResponse.swift in Sources */,
 				F23C7E4F2A1BD10C00EF22C5 /* AssetView.swift in Sources */,
