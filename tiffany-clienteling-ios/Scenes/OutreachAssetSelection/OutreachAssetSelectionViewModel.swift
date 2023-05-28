@@ -9,6 +9,19 @@ import Combine
 import MaisonKit
 import Biodag
 
+extension ChooseAssetsItem {
+    var assetURL: URL? {
+        switch asset {
+        case .video(.url(let url), _):
+            return url
+        case .image(.url(let url)):
+            return url
+        default:
+            return nil
+        }
+    }
+}
+
 final class OutreachAssetSelectionViewModel: ObservableObject {
 
     @Inject private var adapter: CustomOutreachAdapter
@@ -63,19 +76,11 @@ final class OutreachAssetSelectionViewModel: ObservableObject {
     }
     
     func didTapNext() {
-        let assets = self.assets.value?.assets.filter(self.isItemSelected) ?? []
-        let urls = assets
-            .compactMap { item in
-                switch item.asset {
-                case let .image(.url(url)):
-                    return url
-                case let .video(.url(url), _):
-                    return url
-                default:
-                    return nil
-                }
-            }
-        self.onDone(urls)
+        guard let displayable = self.assets.value,
+              let selectedAssetURL = displayable.assets.first(where: self.isItemSelected)?.assetURL else {
+            return self.onDone([])
+        }
+        self.onDone([selectedAssetURL])
     }
     
     func isItemSelected(_ item: ChooseAssetsItem) -> Bool {

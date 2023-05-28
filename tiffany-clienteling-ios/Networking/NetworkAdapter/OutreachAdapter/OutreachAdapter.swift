@@ -7,10 +7,9 @@ import Moya
 
 extension NetworkAdapter: OutreachAdapter, CustomOutreachAdapter {
 
-//    func getAssetLibrary() -> AnyPublisher<Result<[ImageSource], ErrorDisplayable>, Error> {
     func getAssetLibrary() -> AnyPublisher<Result<ChooseAssetsDisplayable, ErrorDisplayable>, Error> {
-    let urls = (1...11).map { URL(string: "https://picsum.photos/seed/\($0)/200")! }
-        return Just(.success(ChooseAssetsDisplayable(assets: urls.map { .init(id: $0.absoluteString, asset: .image(source: .url($0))) },
+        let urls = (1...11).map { URL(string: "https://picsum.photos/seed/\($0)/200")! } + [URL(string: "https://pasteboard.co/39Rgz1hhXGvO.webp")!]
+        return Just(.success(ChooseAssetsDisplayable(assets: urls.map { ChooseAssetsItem(id: $0.absoluteString, asset: .image(source: .url($0))) },
                                                      selectedAssetsIds: [])))
             .setFailureType(to: Error.self)
             .delay(for: .seconds(1), scheduler: DispatchQueue.main)
