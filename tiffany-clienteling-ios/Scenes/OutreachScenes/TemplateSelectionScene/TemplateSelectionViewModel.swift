@@ -143,10 +143,6 @@ final class TemplateSelectionViewModel: ObservableObject {
                                                validator: OutreachValidator(),
                                                onDone: self.onDone)
     }
-    
-    var headerViewModel: OutreachHeaderViewModel {
-        return OutreachHeaderViewModel(title: "Select Template", subtitle: "Using a template is optional")
-    }
 }
 
 extension TemplateSelectionViewModel {

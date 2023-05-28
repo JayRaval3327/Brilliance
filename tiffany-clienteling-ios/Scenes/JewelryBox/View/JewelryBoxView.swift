@@ -10,6 +10,17 @@ import MaisonKit
 import StylableSwiftUI
 import MaisonKitUI
 
+extension NumberFormatter {
+    static var percentFormatter: NumberFormatter {
+        let formatter = NumberFormatter()
+        formatter.maximumFractionDigits = 1
+        formatter.minimumFractionDigits = 1
+        formatter.numberStyle = .percent
+        formatter.multiplier = 1
+        return formatter
+    }
+}
+
 final class PreviewManager {
     static var isRunningPreviews: Bool {
         ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
@@ -21,7 +32,8 @@ struct JewelryBoxView: View {
     @State private var selection: Int = 0
     
     private enum Labels {
-        static let sortTitle = "Sort"
+        static let sortTitle = MKLocalizedString("jewelry-box.toolbar.sort.title", comment: "The text to show on the sort button in jewelry box")
+        static let toolbarTitle = MKLocalizedString("jewelry-box.toolbar.title", comment: "The title of the jewelry box toolbar")
     }
     
     init(viewModel: JewelryBoxViewModel) {
@@ -49,48 +61,67 @@ struct JewelryBoxView: View {
     @ViewBuilder
     private func buildPurchaseList() -> some View {
         ResultStateViewBuilder(result: viewModel.purchases)
-            .setLoadingView {
+            .setWaitingView {
                 LazyVGrid(columns: [GridItem(), GridItem()]) {
                     ForEach(0..<10) { index in
-                        self.buildPurchaseCard()
+                        self.buildPurchaseCard(source: .styledImage(identifier: "logo"))
                             .redacted(reason: .placeholder)
+                            .frame(height: 175)
                     }
                 }
                 .padding()
             }
             .buildContent { purchases in
                 VStack {
-                    SearchToolbarView(title: "Client Purchases") {
-                        HStack {
-                            Button(action: self.viewModel.openSortScreen) {
-                                MaisonKitImage(source: .styledImage(identifier: "icon-sort"))
-                                    .frame(width: 20, height: 20)
-                                Text(Labels.sortTitle)
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
+                    self.buildToolbar()
                     FiltersView(filters: purchases.filters,
                                 didTapFilter: self.viewModel.didTapFilter,
                                 selectedFilters: self.$viewModel.selectedFilters)
-                    let columns = [GridItem(), GridItem()]
-                    LazyVGrid(columns: columns) {
-                        ForEach(0..<10) { index in
-                            self.buildPurchaseCard()
-                        }
-                    }
-                    .padding()
-                    
+                    self.buildImageGrid()
                 }
             }
     }
+
+    @ViewBuilder
+    private func buildImageGrid() -> some View {
+        let columns = [GridItem(), GridItem()]
+        LazyVGrid(columns: columns) {
+            ForEach(MockData.getMockImages(), id: \.self) { url in
+                self.buildPurchaseCard(source: .url(url))
+            }
+        }
+        .padding(.horizontal)
+    }
     
     @ViewBuilder
-    private func buildPurchaseCard() -> some View {
-        VStack(alignment: .leading) {
-            MaisonKitImage(source: .url(URL(string: "https://placekitten.com/200/200")!))
-            Text("Lynn Pendant")
-                .style("title")
+    private func buildToolbar() -> some View {
+        HStack {
+            StylableGroup("heading") {
+                Text(Labels.toolbarTitle)
+                    .style("title")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Button(action: self.viewModel.openSortScreen) {
+                MaisonKitImage(source: .styledImage(identifier: "icon-sort"))
+                    .frame(width: 20, height: 20)
+                Text(Labels.sortTitle)
+            }
+            .buttonStyle(.plain)
+            .style("button-toolbar/title")
+        }
+        .padding(.horizontal)
+    }
+    
+    @ViewBuilder
+    private func buildPurchaseCard(source: ImageSource) -> some View {
+        StylableGroup("box-purchase-thumbnail") {
+            VStack(alignment: .leading) {
+                MaisonKitImage(source: source)
+                    .frame(height: 175)
+                    .asImageBackground()
+                Text("Lynn Pendant")
+                    .style("title")
+            }
         }
     }
     
@@ -98,31 +129,26 @@ struct JewelryBoxView: View {
     private func buildStatsView() -> some View {
         ResultStateViewBuilder(result: viewModel.stats)
             .buildContent { items in
-                VStack(spacing: 0) {
-                    TabView(selection: self.$selection) {
-                        ForEach(0 ..< 3, id: \.self) { index in
-                            self.buildCard(items: items)
-                        }
-                    }
-                    .tabViewStyle(.page(indexDisplayMode: .never))
-                    .frame(height: 232)
-                    PageIndicatorView(total: 3, currentIndex: self.$selection)
+                StylableGroup("jewelry-box") {
+                    self.buildCard(items: items)
+                        .padding()
                 }
             }
     }
     
     private func buildCard(items: [SpendingBreakdownItem]) -> some View {
         StylableGroup("block-stat") {
-            VStack {
-                GaugeView(data: GaugeView.Data(title: "",
-                                               value: "12",
-                                               subtitle: "Items Purchased",
-                                               categories: zip(items, [.red, .blue, .green, .yellow]).map { item, color in
-                        .init(value: item.totalAmount, color: color, title: item.familyDescription, subtitle: "\(item.amountPercent)")
-                }),
-                          lineWidth: 20)
+            let categories = zip(items, [.red, .blue, .green, .yellow]).map { item, color in
+                GaugeView.Value(value: item.totalAmount,
+                                color: color,
+                                title: item.familyDescription,
+                                subtitle: NumberFormatter.percentFormatter.string(for: item.amountPercent)!)
             }
-            .padding()
+            GaugeView(data: GaugeView.Data(title: "",
+                                           value: "US",
+                                           subtitle: "Main Country",
+                                           categories: categories),
+                      lineWidth: 10)
         }
     }
     

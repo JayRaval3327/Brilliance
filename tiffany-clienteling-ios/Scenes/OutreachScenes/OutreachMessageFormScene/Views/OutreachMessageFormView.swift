@@ -16,6 +16,8 @@ struct OutreachMessageFormView: View {
                                                                         comment: "Title for message input field in outreach")
         static let outreachMessageInputMessagePlaceholder = MKLocalizedString("outreach.message.input.message.placeholder",
                                                                               comment: "Placeholder for message line when editing a message in outreach")
+        static let headerTitle = MKLocalizedString("outreach.message.heading.title", comment: "The heading title to show above the message form view")
+        static let headerSubtitle = MKLocalizedString("outreach.message.heading.subtitle", comment: "The heading title to show above the message form view")
     }
 
     @ObservedObject var viewModel: OutreachMessageViewModel
@@ -26,7 +28,7 @@ struct OutreachMessageFormView: View {
 
     var body: some View {
         VStack {
-            OutreachHeaderView(viewModel: self.viewModel.headerViewModel)
+            OutreachHeaderView(title: Labels.headerTitle, subtitle: Labels.headerSubtitle)
             self.buildForm()
                 .padToAvoidKeyboardIfNeeded()
         }

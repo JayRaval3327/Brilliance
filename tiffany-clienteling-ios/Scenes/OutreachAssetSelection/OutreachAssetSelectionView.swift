@@ -19,7 +19,7 @@ struct OutreachAssetSelectionView: View {
     }
     
     private enum Constants {
-        static let itemsSpacing: CGFloat = 5
+        static let itemsSpacing: CGFloat = 10
         static let checkBoxIdentifier = "icon-radio"
     }
 
@@ -31,8 +31,8 @@ struct OutreachAssetSelectionView: View {
     }
     
     var body: some View {
-        VStack {
-            OutreachHeaderView(viewModel: self.viewModel.headerViewModel)
+        VStack(spacing: 0) {
+            OutreachHeaderView(title: Labels.headerTitle, subtitle: Labels.headerSubtitle)
             self.buildAssetToggle()
             self.buildAssetSelection()
         }
@@ -68,11 +68,9 @@ struct OutreachAssetSelectionView: View {
             GeometryReader { proxy in
                 ScrollView(showsIndicators: false) {
                     let smallItemWidth = (proxy.size.width-Constants.itemsSpacing*2)/2
-                    let smallItemHeight = smallItemWidth
-                    let smallAssetSize = CGSize(width: smallItemWidth, height: smallItemHeight)
+                    let smallAssetSize = CGSize(width: smallItemWidth, height: 130)
                     self.buildSmallAssetsSection(smallAssets: displayable.assets,
                                                  smallAssetSize: smallAssetSize)
-                        .padding(.vertical)
                 }
             }
         }

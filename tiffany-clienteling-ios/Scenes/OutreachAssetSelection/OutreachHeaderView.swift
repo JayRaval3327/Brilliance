@@ -10,18 +10,20 @@ import StylableSwiftUI
 
 struct OutreachHeaderView: View {
     
-    private let viewModel: OutreachHeaderViewModel
+    let title: String
+    let subtitle: String
     
-    init(viewModel: OutreachHeaderViewModel) {
-        self.viewModel = viewModel
+    init(title: String, subtitle: String) {
+        self.title = title
+        self.subtitle = subtitle
     }
     
     var body: some View {
         StylableGroup("heading") {
             VStack {
-                Text(self.viewModel.title)
+                Text(self.title)
                     .style("title")
-                Text(self.viewModel.subtitle)
+                Text(self.subtitle)
                     .style("subtitle")
             }
             .padding()
@@ -31,8 +33,8 @@ struct OutreachHeaderView: View {
 
 struct OutreachHeaderView_Previews: PreviewProvider {
     static var previews: some View {
-        let viewModel = OutreachAssetSelectionViewModel(onDone: {_ in}).headerViewModel
-        OutreachHeaderView(viewModel: viewModel)
+        OutreachHeaderView(title: "Hello", subtitle: "World")
+            .frame(maxHeight: .infinity, alignment: .top)
             .environmentObject(Stylist.create())
     }
 }

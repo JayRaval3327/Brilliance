@@ -38,9 +38,9 @@ struct TemplateSelectionScene: Scene {
         controller.viewModel = viewModel
 
         // If we have an onCancel closure, call it.
-        if let onCancel = self.onCancel {
+        if let onCancel {
             controller.onCancel = { [weak controller] in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 onCancel(controller)
             }
         }

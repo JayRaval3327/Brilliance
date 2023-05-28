@@ -12,6 +12,8 @@ struct TemplateSelectionView: View {
                                                             comment: "The heading to show above the template selection UI in singular")
         static let languagesFormTitle = MKLocalizedString("outreach.template-selection.languages.form.title",
                                                           comment: "The title for the form field in language selection")
+        static let headingTitle = MKLocalizedString("outreach.template-selection.heading.title", comment: "The heading title to show above the page")
+        static let headingSubtitle = MKLocalizedString("outreach.template-selection.heading.subtitle", comment: "The heading subtitle to show above the page")
     }
 
     /// This view's view model
@@ -25,7 +27,7 @@ struct TemplateSelectionView: View {
 
     var body: some View {
         VStack {
-            OutreachHeaderView(viewModel: self.viewModel.headerViewModel)
+            OutreachHeaderView(title: Labels.headingTitle, subtitle: Labels.headingSubtitle)
             self.buildView()
                 .environment(\.editMode, .constant(.active))
                 .edgesIgnoringSafeArea(.bottom)

@@ -55,7 +55,7 @@ struct GaugeView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             BodyStatView(text: data.value ?? "")
-            SubtitleStatView(text: data.subtitle)
+            TitleStatView(text: data.subtitle)
             HStack(alignment: .center, spacing: 46) {
                 CategoriesStatView(items: self.data.categories.map(\.category))
                 CircularProgressView(style: .multiValue(self.data.categories.map(\.circularProgressValue)), data: .init(lineWidth: self.lineWidth))

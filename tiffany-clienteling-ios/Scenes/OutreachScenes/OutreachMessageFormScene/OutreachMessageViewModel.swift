@@ -108,10 +108,6 @@ final class OutreachMessageViewModel: ObservableObject {
         return self.templateContentType == .html
     }
     
-    var headerViewModel: OutreachHeaderViewModel {
-        return OutreachHeaderViewModel(title: "Write your message", subtitle: "Please ensure your message is polite")
-    }
-    
     public init(outreachType: OutreachType,
                 assetURLs: [URL],
                 clientId: String,

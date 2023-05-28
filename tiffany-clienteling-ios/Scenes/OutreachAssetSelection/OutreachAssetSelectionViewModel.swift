@@ -33,11 +33,6 @@ final class OutreachAssetSelectionViewModel: ObservableObject {
     
     private var offSwitchCanellable: AnyCancellable?
     
-    private enum Labels {
-        static let outreachHeaderTitle = "Add Asset"
-        static let outreachHederSubtitle = "Add some optional imagery to your message "
-    }
-    
     init(onDone: @escaping ([URL]) -> Void) {
         self.onDone = onDone
         self.listenToChanges()
@@ -68,11 +63,6 @@ final class OutreachAssetSelectionViewModel: ObservableObject {
     
     func didSelect(item: ChooseAssetsItem) {
         self.selectedAssetId = item.id
-    }
-    
-    var headerViewModel: OutreachHeaderViewModel {
-        return OutreachHeaderViewModel(title: Labels.outreachHeaderTitle,
-                                       subtitle: Labels.outreachHederSubtitle)
     }
     
     func didTapNext() {

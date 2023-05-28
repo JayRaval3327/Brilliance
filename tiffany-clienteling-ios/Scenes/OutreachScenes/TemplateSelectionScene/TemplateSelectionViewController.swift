@@ -38,18 +38,20 @@ final class TemplateSelectionViewController: StylableViewController<TemplateSele
     }
 
     private func addNavigationItems() {
-        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarNextButtonTitle), isEnabled: false, action: self.viewModel.didTapNext))
+        self.setNextNavigationButton()
         self.viewModel.$templateData.sink { [weak self] result in
-            guard let self = self else { return }
-            let isEnabled = result.isSuccess
-            self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarNextButtonTitle),
-                                                        isEnabled: isEnabled,
-                                                        action: self.viewModel.didTapNext))
+            self?.setNextNavigationButton(isEnabled: result.isSuccess)
         }.store(in: &self.cancellables)
 
         if let onCancel = self.onCancel {
             self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.navigationBarCancelButtonTitle),
                                                        action: onCancel))
         }
+    }
+    
+    private func setNextNavigationButton(isEnabled: Bool = false) {
+        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarNextButtonTitle),
+                                                    isEnabled: isEnabled,
+                                                    action: self.viewModel.didTapNext))
     }
 }

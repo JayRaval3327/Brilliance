@@ -40,9 +40,9 @@ struct AssetView: View {
     }
 
     var body: some View {
-        Button(action: self.onTap, label: {
+        Button(action: self.onTap) {
             self.mainBody
-        })
+        }
         .buttonStyle(.plain)
         .background(self.backgroundMedia)
     }

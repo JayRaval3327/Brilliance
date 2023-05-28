@@ -32,6 +32,7 @@ final class JewelryBoxViewModel: ObservableObject {
         self.router = router
     }
     
+    @MainActor
     func fetchPurchases() async {
         do {
             try await Task.sleep(for: .seconds(1))
@@ -41,6 +42,7 @@ final class JewelryBoxViewModel: ObservableObject {
         }
     }
     
+    @MainActor
     func fetchStats() async {
         do {
             try await Task.sleep(for: .milliseconds(500))

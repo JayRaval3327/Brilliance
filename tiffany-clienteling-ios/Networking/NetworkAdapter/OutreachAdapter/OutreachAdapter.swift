@@ -5,10 +5,49 @@ import MaisonKit
 import Combine
 import Moya
 
+final class MockData {
+    static func getMockImages() -> [URL] {
+        return [
+            "https://i.postimg.cc/gjR5gS5B/Rectangle-14.png",
+            "https://i.postimg.cc/hjXNdP0n/Rectangle-15.png",
+            "https://i.postimg.cc/Sxq0v4mL/Rectangle-16.png",
+            "https://i.postimg.cc/nLcyn1jC/Rectangle-17.png",
+            "https://i.postimg.cc/YSnJ0mY8/Rectangle-18.png",
+            "https://i.postimg.cc/w38239ww/Rectangle-19.png",
+            "https://i.postimg.cc/50DTqdPC/Rectangle-20.png",
+            "https://i.postimg.cc/sgcFFL2k/Rectangle-21.png",
+            "https://i.postimg.cc/vH5FhTwH/Rectangle-22.png",
+            "https://i.postimg.cc/ryB25WbP/Rectangle-23.png",
+            "https://i.postimg.cc/59YMHpPz/Rectangle-24.png",
+            "https://i.postimg.cc/hv7MSX1J/Rectangle-25.png"
+        ]
+            .map { URL(string: $0)! }
+    }
+    
+    static func getMockAssets() -> [URL] {
+        return [
+            "https://i.postimg.cc/Pr2DJm2B/Rectangle-14.png",
+            "https://i.postimg.cc/XvTd34Qq/Rectangle-15.png",
+            "https://i.postimg.cc/SRGMW8qY/Rectangle-16.png",
+            "https://i.postimg.cc/6QG4MFtX/Rectangle-17.png",
+            "https://i.postimg.cc/Hsp5TS4w/Rectangle-18.png",
+            "https://i.postimg.cc/nhhvGdXF/Rectangle-19.png",
+            "https://i.postimg.cc/d1rdVpxB/Rectangle-20.png",
+            "https://i.postimg.cc/K8ptqnTn/Rectangle-21.png",
+            "https://i.postimg.cc/Vvwtr4yc/Rectangle-22.png",
+            "https://i.postimg.cc/y6hc4q96/Rectangle-23.png",
+            "https://i.postimg.cc/HLJXfV0F/Rectangle-24.png",
+            "https://i.postimg.cc/ZKZPCYZy/Rectangle-25.png"
+
+        ]
+            .map { URL(string: $0)! }
+    }
+}
+
 extension NetworkAdapter: OutreachAdapter, CustomOutreachAdapter {
 
     func getAssetLibrary() -> AnyPublisher<Result<ChooseAssetsDisplayable, ErrorDisplayable>, Error> {
-        let urls = (1...11).map { URL(string: "https://picsum.photos/seed/\($0)/200")! } + [URL(string: "https://pasteboard.co/39Rgz1hhXGvO.webp")!]
+        let urls = MockData.getMockAssets()
         return Just(.success(ChooseAssetsDisplayable(assets: urls.map { ChooseAssetsItem(id: $0.absoluteString, asset: .image(source: .url($0))) },
                                                      selectedAssetsIds: [])))
             .setFailureType(to: Error.self)
