@@ -61,7 +61,8 @@ public struct GFFieldView<Content: View, Accessory: View>: View {
             }
             if self.axis == .vertical, let tag {
                 Spacer()
-                BadgeView(title: tag.title).badgeViewStyle(SecondaryBadgeViewStyle(variant: tag.variant))
+                Tag(title: tag.title, variant: tag.variant.map { .init(stringLiteral: $0) })
+                    .tagStyle(.secondary)
             }
         }
         self.buildContentAndAccessory()

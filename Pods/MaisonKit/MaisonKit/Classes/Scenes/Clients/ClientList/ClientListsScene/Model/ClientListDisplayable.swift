@@ -90,25 +90,29 @@ public struct ClientListDisplayable: Identifiable {
         public let tag: String?
         /// Whether the list is editable or not
         public let isEditable: Bool
+        /// A context to determine if the client list is dynamic or static
+        public let context: ClientListFormContext
         /// An image to show as the background in the navigation bar
         public let backgroundImage: ImageSource?
-
         /// Creates a new `ListInfo` with the given properties of a list
         /// - Parameter title: The title of this list.
         /// - Parameter subtitle: The subtitle of this list.
         /// - Parameter backgroundImage: optional. If the background should be an image pass in an image source here.
         ///     If this is `nil` the background will be a the color of the theme.
+        /// - Parameter context: the context of the client list (Dynamic or Static)
         /// - Parameter tag: optional. The tag to display on this list.
         /// - Parameter isEditable: whether the list is editable or not. Defaults to `false`.
         public init(title: String,
                     subtitle: String?,
                     backgroundImage: ImageSource?,
+                    context: ClientListFormContext = .static,
                     tag: String?,
                     isEditable: Bool = false) {
             self.title = title
             self.subtitle = subtitle
             self.isEditable = isEditable
             self.tag = tag
+            self.context = context
             self.backgroundImage = backgroundImage
         }
     }

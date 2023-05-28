@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct TransactionDetailsItemView: View {
 
@@ -48,8 +49,8 @@ struct TransactionDetailsItemView: View {
                         }
                         if let tag = self.transactionDetails.tag {
                             Spacer()
-                            BadgeView(title: tag)
-                                .badgeViewStyle(PrimaryBadgeViewStyle(verticalPadding: 4))
+                            Tag(title: tag, padded: true)
+                                .tagStyle(.primary)
                                 .padding(.bottom, 4)
                         }
                     }

@@ -5,6 +5,7 @@ import SwiftUI
 import StylableSwiftUI
 
 /// A style that can be applied to any BadgeView to customise the way the badge is displayed
+@available(*, deprecated, message: "Deprecated on version 0.26.0. `BadgeView` has been deprecated in favor of `MaisonKitUI.Tag` and `MaisonKitUI.Badge`.")
 public protocol BadgeViewStyle {
     /// The configuration that has the views that are available for placing and styling within a `BadgeView`.
     typealias Configuration = BadgeViewStyleConfiguration
@@ -20,6 +21,7 @@ public protocol BadgeViewStyle {
 
 /// The configuration for a given badge view's style.
 /// This configuration object holds the views that are available for any given `BadgeViewStyle` to work with.
+@available(*, deprecated, message: "Deprecated on version 0.26.0. `BadgeView` has been deprecated in favor of `MaisonKitUI.Tag` and `MaisonKitUI.Badge`.")
 public struct BadgeViewStyleConfiguration {
 
     /// The title shown in a badge view

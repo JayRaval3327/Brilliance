@@ -3,6 +3,7 @@
 import Foundation
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct FilterItemTotalItemsView: View {
 
@@ -14,7 +15,6 @@ struct FilterItemTotalItemsView: View {
     let totalItems: Int
 
     var body: some View {
-        BadgeView(title: String(format: Labels.filterItemTotalItems, self.totalItems))
-            .badgeViewStyle(SimpleBadgeViewStyle())
+        Badge(value: String(format: Labels.filterItemTotalItems, self.totalItems))
     }
 }

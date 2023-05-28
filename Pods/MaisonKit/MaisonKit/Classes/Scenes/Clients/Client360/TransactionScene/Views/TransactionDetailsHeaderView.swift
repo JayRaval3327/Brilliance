@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct TransactionDetailsHeaderView: View {
 
@@ -49,8 +50,9 @@ struct TransactionDetailsHeaderView: View {
                                   icon: "icon-cart")
                 }
                 if let status = self.header.status {
-                    BadgeView(title: status.text)
-                        .badgeViewStyle(StockBadgeViewStyle(variant: AvailabilityVariant(status.variant!)))
+                    Tag(title: status.text,
+                        variant: status.variant?.toAvailabilityVariant().stylistVariant.map { .init(rawValue: $0) } ?? nil)
+                    .tagStyle(.status(indicatorColor: status.variant?.toAvailabilityVariant().color))
                 }
             }
             .padding(.bottom, 8)

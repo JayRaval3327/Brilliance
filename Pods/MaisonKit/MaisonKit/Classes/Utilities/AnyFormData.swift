@@ -31,8 +31,8 @@ import Foundation
         set { self.updateValue(newValue, forKey: member) }
     }
 
-    public subscript(dynamicMember member: String) -> [SelectionListItem] {
-        get { self.data[member] as? [SelectionListItem] ?? [] }
+    public subscript<T: Equatable>(dynamicMember member: String) -> [T] {
+        get { self.data[member] as? [T] ?? [] }
         set { self.updateValue(newValue, forKey: member) }
     }
 

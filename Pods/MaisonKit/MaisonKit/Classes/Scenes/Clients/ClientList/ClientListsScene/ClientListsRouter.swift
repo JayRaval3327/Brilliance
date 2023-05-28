@@ -29,7 +29,7 @@ final class DefaultClientListsRouter: Router<ClientListsViewController>, ClientL
     }
 
     func presentCreateNewList() {
-        let scene = self.factory.retrieveScene(with: CreateClientListsRouteDescriptor(onDone: { controller in
+        let scene = self.factory.retrieveScene(with: CreateClientListsRouteDescriptor(context: .static, onDone: { controller in
             controller.dismiss(animated: true, completion: nil)
         }))
         let controller = self.factory.createViewController(scene)

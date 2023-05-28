@@ -18,6 +18,7 @@ public struct PulldownMenu<Option: Identifiable, Label: View>: View {
     ///   - titleForOption: A closure that will return the title for the row that the given option is in
     ///   - iconForOption: Optional. A closure that will return the image source for the row that the given option is in. Defaults to `nil`.
     ///   - onSelectedOption: A closure to invoke when an option is selected.
+    ///   - label: A closure to create the title for the pulldown menu
     public init(options: [Option],
                 titleForOption: @escaping (Option) -> String,
                 iconForOption: ((Option) -> ImageSource?)? = nil,

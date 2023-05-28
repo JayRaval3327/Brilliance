@@ -56,6 +56,17 @@ public enum ClientListMemberState {
         }
     }
 
+    var context: ClientListFormContext {
+        switch self {
+        case .error(let listInfo, _):
+            return listInfo.context
+        case .partial(let listInfo):
+            return listInfo.context
+        case .total(let clientListDisplayable):
+            return clientListDisplayable.listInfo.context
+        }
+    }
+
     var hasMembers: Bool {
         switch self.mode {
         case .tabbed(let tabs):

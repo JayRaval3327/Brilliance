@@ -48,8 +48,9 @@ struct PicklistFormField<Object>: View {
     var body: some View {
         FormField(title: self.title,
                   showRequiredIndicator: self.validator?.showIndicator ?? false,
-                  tag: nil,
-                  state: FormFieldState(error: self.error, value: self.selection, isEnabled: self.isEnabled),
+                  state: FormFieldState(error: self.error,
+                                        value: self.selection?.id.isEmpty == true ? nil : self.selection,
+                                        isEnabled: self.isEnabled),
                   message: self.error?.message,
                   content: {
             FormTypePicklist(selection: self.$selection,

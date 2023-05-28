@@ -16,7 +16,7 @@ open class StylableViewController<ChildView: View>: UIViewController, Stylable, 
     /// The child view this controller will display
     public var childView: ChildView?
     /// The stylist section for this view controller
-    public var stylistSection: String? { return nil }
+    open var stylistSection: String? { return nil }
 
     private var notificationObserver: NSObjectProtocol?
 
@@ -56,12 +56,11 @@ open class StylableViewController<ChildView: View>: UIViewController, Stylable, 
         }
     }
 
-    private func styleNavigationBar() {
-
-        let backgroundIdentifier = StylistIdentifier("navbar/background").within(self.stylistPath)
-        let titleIdentifier = StylistIdentifier("navbar/title").within(self.stylistPath)
-        let leftButtonTitleIdentifier = StylistIdentifier("navbar/button-icon-left/title").within(self.stylistPath)
-        let leftButtonIconIdentifier = StylistIdentifier("navbar/button-icon-left/icon-left").within(self.stylistPath)
+    func styleNavigationBar(path: StylistIdentifier.Path = "navbar") {
+        let backgroundIdentifier = StylistIdentifier("background").within(path).within(self.stylistPath)
+        let titleIdentifier = StylistIdentifier("title").within(path).within(self.stylistPath)
+        let leftButtonTitleIdentifier = StylistIdentifier("button-icon-left/title").within(path).within(self.stylistPath)
+        let leftButtonIconIdentifier = StylistIdentifier("button-icon-left/icon-left").within(path).within(self.stylistPath)
 
         let navBarAppearance = UINavigationBarAppearance(styleContainer: self.styleContainer,
                                                          shadowColorIdentifier: backgroundIdentifier,

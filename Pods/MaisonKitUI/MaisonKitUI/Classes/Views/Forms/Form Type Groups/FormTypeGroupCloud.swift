@@ -24,7 +24,7 @@ public struct FormTypeGroupCloud: View {
     public init(numberOfItems: Int,
                 edgeInsets: EdgeInsets? = nil,
                 variant: FormTypeGroupSelectionVariant? = nil,
-                itemBuilder: @escaping (Int) -> any View) {
+                itemBuilder: @escaping (Int) -> (any View)) {
         self.numberOfItems = numberOfItems
         self.itemBuilder = itemBuilder
         self.edgeInsets = edgeInsets

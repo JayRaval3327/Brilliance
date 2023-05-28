@@ -1,6 +1,7 @@
 // Copyright © 2020 LVMH. All rights reserved.
 
 import SwiftUI
+import MaisonKitUI
 import StylableSwiftUI
 
 public struct DashboardView: View {
@@ -52,10 +53,10 @@ public struct DashboardView: View {
     }
 
     @ViewBuilder
-    private func buildDashboardView(dashboardItems: [any StatItemDisplayView]) -> some View {
+    private func buildDashboardView(dashboardItems: [DashboardDisplayable.Section]) -> some View {
         MKList {
             VStack(spacing: 15) {
-                self.buildRows(from: dashboardItems)
+                self.buildSections(from: dashboardItems)
             }
             .padding(.horizontal)
             .padding(.bottom, 20)
@@ -66,36 +67,51 @@ public struct DashboardView: View {
         }
     }
 
-    private func buildRows(from items: [any StatItemDisplayView]) -> some View {
+    private func buildSections(from sections: [DashboardDisplayable.Section]) -> some View {
         var views = [any View]()
-        var index = 0
-        while index < items.count {
-            if items[index].isSmallItem && items[safe: index + 1]?.isSmallItem == true {
-                views.append(StatRowView(
-                    items[index].makeBody().eraseToAnyView(),
-                    items[index + 1].makeBody().eraseToAnyView()
-                ))
-                index += 2
-            } else {
-                views.append(items[index].makeBody())
-                index += 1
-            }
+
+        sections.forEach { section in
+            views.append(Heading(title: section.title))
+            views.append(contentsOf: buildRows(from: section.items))
         }
+
         return ForEach(0 ..< views.count, id: \.self) { index in
             views[index].eraseToAnyView()
         }
     }
+
+    private func buildRows(from items: [any StatItemDisplayView]) -> [any View] {
+        var views = [any View]()
+        var rowIndex = 0
+
+        while rowIndex < items.count {
+            if items[rowIndex].isSmallItem && items[safe: rowIndex + 1]?.isSmallItem == true {
+                views.append(StatRowView(
+                    items[rowIndex].makeBody().eraseToAnyView(),
+                    items[rowIndex + 1].makeBody().eraseToAnyView()
+                ))
+                rowIndex += 2
+            } else {
+                views.append(items[rowIndex].makeBody())
+                rowIndex += 1
+            }
+        }
+
+        return views
+    }
 }
 
-private extension Array where Element == any StatItemDisplayView {
-    static func buildLoadingItems() -> [any StatItemDisplayView] {
+private extension Array where Element == DashboardDisplayable.Section {
+    static func buildLoadingItems() -> [DashboardDisplayable.Section] {
         return [
-            self.buildCoupleRow(),
-            [self.buildSingleRow()],
-            self.buildCoupleRow(),
-            [self.buildSingleRow()],
-            self.buildCoupleRow()
-        ].flatMap { $0 }
+            DashboardDisplayable.Section(title: "", items: [
+                self.buildCoupleRow(),
+                [self.buildSingleRow()],
+                self.buildCoupleRow(),
+                [self.buildSingleRow()],
+                self.buildCoupleRow()
+            ].flatMap { $0 })
+        ]
     }
 
     private static func buildCoupleRow() -> [any StatItemDisplayView] {

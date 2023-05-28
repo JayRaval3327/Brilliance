@@ -62,6 +62,26 @@
         <string>%li элементов</string>
       </dict>
     </dict>
+    <key>generic-form.select-clients.value.number-of-clients</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@clients@</string>
+      <key>clients</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>1 клиент</string>
+        <key>few</key>
+        <string>%li клиента</string>
+        <key>many</key>
+        <string>%li клиентов</string>
+        <key>other</key>
+        <string>%li клиента</string>
+      </dict>
+    </dict>
     <key>list.form-field.selected-clients.number-of-clients</key>
     <dict>
       <key>NSStringLocalizedFormatKey</key>

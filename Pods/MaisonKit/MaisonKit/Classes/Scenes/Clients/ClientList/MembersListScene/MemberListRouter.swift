@@ -9,9 +9,13 @@ public protocol MemberListRouter: ActionScenePresenterRouter {
     /// - Parameters:
     ///   - listId: the list ID to present the edit flow for
     ///   - listName: the list name to present the edit flow for
+    ///   - context: The context of the form to view
     ///   - onDone: a closure to invoke when the list is closed. Received a boolean indicating whether the editing was closed because the user is deleting the list.
     ///     `true` if the list is being deleted, `false` otherwise.
-    func presentEditList(listId: String, listName: String, onDone: @escaping (Bool) -> Void)
+    func presentEditList(listId: String,
+                         listName: String,
+                         context: ClientListFormContext,
+                         onDone: @escaping (Bool) -> Void)
 
     /// Pushes the client360 scene onto the navigation stack
     /// - Parameter clientId: the client ID to present the details for
@@ -40,14 +44,16 @@ final class DefaultMemberListRouter: Router<MemberListViewController>, MemberLis
 
     func presentEditList(listId: String,
                          listName: String,
+                         context: ClientListFormContext,
                          onDone: @escaping (Bool) -> Void) {
         let scene = self.factory.retrieveScene(with: EditClientListsRouteDescriptor(listId: listId,
-                                                                                             listName: listName,
-                                                                                             onDone: { controller, isBeingDeleted in
-                                                                                                controller.dismiss(animated: true, completion: {
-                                                                                                    onDone(isBeingDeleted)
-                                                                                                })
-                                                                                             }))
+                                                                                    listName: listName,
+                                                                                    context: context,
+                                                                                    onDone: { controller, isBeingDeleted in
+            controller.dismiss(animated: true, completion: {
+                onDone(isBeingDeleted)
+            })
+        }))
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller)
     }

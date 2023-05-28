@@ -61,8 +61,8 @@ public struct FormFieldView<Title: View>: View {
                 }
                 if let tag = self.tag {
                     Spacer()
-                    BadgeView(title: tag)
-                        .badgeViewStyle(SecondaryBadgeViewStyle())
+                    Tag(title: tag)
+                        .tagStyle(.secondary)
                 }
             }
             self.title
@@ -80,8 +80,8 @@ public struct FormFieldView<Title: View>: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let tag = self.tag {
                 Spacer()
-                BadgeView(title: tag)
-                    .badgeViewStyle(SecondaryBadgeViewStyle())
+                Tag(title: tag)
+                    .tagStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

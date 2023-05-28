@@ -167,23 +167,7 @@ struct MockClient360Adapter: Client360Adapter {
     }
 
     func getAvailableTimelineActions(clientId: String) -> AnyPublisher<Result<[ContextualAction], ErrorDisplayable>, Error> {
-        let simpleAction = ContextualAction(localizedTitle: "Some event", action: {
-            // Do something and refresh the timeline after that
-        })
-        let emptySceneAction = MenuAction(localizedTitle: "Open any screen",
-                                          preferredPresentationStyle: .modal,
-                                          sceneFactory: { _ in
-            return EmptyScene()
-        })
-        let actions: [MenuAction] = [
-            .createTimelineClientEventAction(clientID: clientId,
-                                             eventType: TimelineClientEventType(id: "post", title: "Contacted by Post")),
-            .createTimelineClientEventAction(clientID: clientId,
-                                             eventType: TimelineClientEventType(id: "visit", title: "Store Visit")),
-            simpleAction,
-            emptySceneAction
-        ]
-        return Just(.success(actions))
+        return Just(.success([]))
             .setFailureType(to: Error.self)
             .delay(for: 0.2, scheduler: DispatchQueue.main)
             .eraseToAnyPublisher()

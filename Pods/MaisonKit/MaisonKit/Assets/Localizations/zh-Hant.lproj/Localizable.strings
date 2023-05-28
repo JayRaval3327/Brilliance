@@ -158,8 +158,12 @@
 "choose-assets.save.error.message" = "儲存資產失敗。請重試。";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "儲存失敗";
+/* Title of the create dynamic list button */
+"client-list.create-dynamic-list.button.title" = "建立動態清單";
 /* Title of the create list button */
 "client-list.create-list.button.title" = "建立清單";
+/* Title of the create static list button */
+"client-list.create-static-list.button.title" = "建立靜態清單";
 /* Title for alert button to show confirmation of removing a client from a list */
 "client-list.delete-confirmation.button.title" = "移除客戶";
 /* Message for alert to show confirmation of removing a client from a list including the client name */
@@ -512,6 +516,8 @@
 "form.signature.title" = "簽名";
 /* The format to use when creating a date and slot string. The first placeholder is the date and the second placeholder is the time interval. */
 "formatters.date-and-slot.format" = "%2$@ 於 %1$@";
+/* The full date and time format. The first placeholder is the date and the second placeholder is the time. */
+"formatters.full-date-time.format" = "%1$@, %2$@";
 /* The full date format to use for past date format. The first placeholder is the date and the second placeholder is the time. */
 "formatters.past-date.full-date-time.format" = "%1$@, %2$@";
 /* The format to use for past date format when the date is in the past 59 seconds */
@@ -574,10 +580,16 @@
 "generic-form.picklist.default-title" = "選擇";
 /* The default message for a picklist when validation failed */
 "generic-form.picklist.validation-failed.message" = "驗證失敗";
+/* The title for false value in a boolean generic form field */
+"generic-form.readonly.bool.value.false.title" = "否";
+/* The title for true value in a boolean generic form field */
+"generic-form.readonly.bool.value.true.title" = "是的";
 /* Message for alert shown when saving a generic form */
 "generic-form.save.error.message" = "儲存表格失敗。請重試。";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "儲存失敗";
+/* The default error message to show on a selectedClients form field when validation fails */
+"generic-form.select-clients.validation.error.message" = "無效值";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "無效值";
 /* The default placeholder for the time field in generic form */
@@ -1024,8 +1036,6 @@
 "product-details.stock-information.caption.show" = "點擊以顯示庫存";
 /* The title to show on the stock details button */
 "product-details.stock-information.details-button.title" = "查看庫存詳細資訊";
-/* The format to use when too many colors are available and we have to show a number instead of the colors. */
-"product-list.cell.additional-colors.format" = "+%1$@";
 /* The text to show for the filter done button in product lists */
 "product-list.filter.done.title" = "完成";
 /* The text to show for the sort done button in product lists */

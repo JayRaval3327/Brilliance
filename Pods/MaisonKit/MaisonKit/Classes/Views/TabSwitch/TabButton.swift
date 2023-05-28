@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct TabButton: View {
 
@@ -23,8 +24,7 @@ struct TabButton: View {
             Text(self.title)
                 .style("title")
             if let badge {
-                BadgeView(title: badge)
-                    .badgeViewStyle(SimpleBadgeViewStyle())
+                Badge(value: badge)
             }
         }
         .padding(.vertical, 6)

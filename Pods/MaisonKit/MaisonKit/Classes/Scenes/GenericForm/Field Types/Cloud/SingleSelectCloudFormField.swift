@@ -1,0 +1,69 @@
+// Copyright © 2023 LVMH. All rights reserved.
+
+import SwiftUI
+import MaisonKitUI
+import Combine
+
+struct SingleSelectCloudFormField<Object>: View {
+    private let fieldID: FieldID
+    private let title: String?
+    private let subject: CurrentValueSubject<Object, Never>
+    private let items: [SelectionListItem]
+    private let validator: Validation<SelectionListItem?>?
+    private let keyPath: WritableKeyPath<Object, SelectionListItem?>
+
+    @Binding private var error: GenericForm.FieldError?
+    @State private var selection: SelectionListItem?
+    @Environment(\.isEnabled) private var isEnabled
+
+    init(fieldID: FieldID,
+         title: String?,
+         subject: CurrentValueSubject<Object, Never>,
+         items: [SelectionListItem],
+         validator: Validation<SelectionListItem?>?,
+         keyPath: WritableKeyPath<Object, SelectionListItem?>,
+         error: Binding<GenericForm.FieldError?>) {
+        self.fieldID = fieldID
+        self.title = title
+        self.subject = subject
+        self.items = items
+        self.validator = validator
+        self.keyPath = keyPath
+        self._error = error
+    }
+
+    var body: some View {
+        FormField(title: self.title,
+                  showRequiredIndicator: self.validator?.showIndicator ?? false,
+                  message: self.error?.message) {
+            FormTypeGroupCloud(items: self.items.map { item in
+                FormTypeButton(title: item.title,
+                               isSelected: self.selection == item,
+                               badge: nil,
+                               onTap: { self.selection = item })
+            })
+            .padding(.vertical, 6)
+        }
+        .onReceive(self.subject) { object in
+            self.selection = object[keyPath: self.keyPath]
+            self.error = nil
+        }
+        .onChange(of: self.selection, perform: { newValue in
+            if let validator {
+                let isValid = validator.closure(newValue)
+                if isValid {
+                    self.subject.value[keyPath: self.keyPath] = newValue
+                } else {
+                    self.selection = nil
+                    self.error = GenericForm.FieldError(fieldID: self.fieldID,
+                                                        variant: .error,
+                                                        icon: nil,
+                                                        message: PicklistFormFieldLabels.validationFailedErrorMessage,
+                                                        blocksNextPage: true)
+                }
+            } else {
+                self.subject.value[keyPath: self.keyPath] = newValue
+            }
+        })
+    }
+}
