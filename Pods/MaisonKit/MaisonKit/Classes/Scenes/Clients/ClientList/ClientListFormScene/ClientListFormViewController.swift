@@ -50,7 +50,7 @@ final class ClientListFormViewController: StylableViewController<ClientListFormV
                 self.setRightBarButtonItem(.loading)
             } else {
                 self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarSaveButtonTitle),
-                                                            isEnabled: self.viewModel.isValidForm,
+                                                            isEnabled: self.viewModel.isValidClientForm,
                                                             action: self.viewModel.saveList))
             }
         }.store(in: &self.cancellables)

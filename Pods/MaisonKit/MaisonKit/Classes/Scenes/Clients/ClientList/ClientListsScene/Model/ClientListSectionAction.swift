@@ -1,6 +1,11 @@
 // Copyright © 2023 LVMH. All rights reserved.
 
-import Foundation
+import StylableSwiftUI
 
-/// A `ContextualAction` used in Client List sections
-public typealias ClientListSectionAction = ContextualAction
+/// An action to used in Client List sections
+public enum ClientListSectionAction {
+    /// A simple action
+    case action(ContextualAction)
+    /// A list of actions to show inside a menu
+    case menuActions(localizedTitle: String, imageIdentifier: StylistIdentifier?, actions: [ContextualAction])
+}

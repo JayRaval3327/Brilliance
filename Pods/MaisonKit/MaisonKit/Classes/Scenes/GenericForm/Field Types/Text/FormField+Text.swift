@@ -27,17 +27,21 @@ public extension GenericForm.Field {
                      textInputAutocapitalization: TextInputAutocapitalization? = nil,
                      keyPath: WritableKeyPath<Object, String>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
-        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, _, error in
-            return TextFormField(fieldID: id,
-                                 subject: subject,
-                                 title: title,
-                                 validator: validator,
-                                 placeholder: placeHolder,
-                                 keyboardType: keyboardType,
-                                 textInputAutocapitalization: textInputAutocapitalization,
-                                 keyPath: keyPath,
-                                 isMultiline: false,
-                                 error: error)
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
+            if isReadOnly {
+                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath])
+            } else {
+                TextFormField(fieldID: id,
+                              subject: subject,
+                              title: title,
+                              validator: validator,
+                              placeholder: placeHolder,
+                              keyboardType: keyboardType,
+                              textInputAutocapitalization: textInputAutocapitalization,
+                              keyPath: keyPath,
+                              isMultiline: false,
+                              error: error)
+            }
         }
     }
 
@@ -61,17 +65,21 @@ public extension GenericForm.Field {
                          textInputAutocapitalization: TextInputAutocapitalization? = nil,
                          keyPath: WritableKeyPath<Object, String>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
-        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, _, error in
-            return TextFormField(fieldID: id,
-                                 subject: subject,
-                                 title: title,
-                                 validator: validator,
-                                 placeholder: placeHolder,
-                                 keyboardType: keyboardType,
-                                 textInputAutocapitalization: textInputAutocapitalization,
-                                 keyPath: keyPath,
-                                 isMultiline: true,
-                                 error: error)
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
+            if isReadOnly {
+                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath])
+            } else {
+                TextFormField(fieldID: id,
+                              subject: subject,
+                              title: title,
+                              validator: validator,
+                              placeholder: placeHolder,
+                              keyboardType: keyboardType,
+                              textInputAutocapitalization: textInputAutocapitalization,
+                              keyPath: keyPath,
+                              isMultiline: true,
+                              error: error)
+            }
         }
     }
 }

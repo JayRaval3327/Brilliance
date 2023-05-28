@@ -4,11 +4,17 @@ import Foundation
 
 extension ClientListSections {
     static let loadingStateDisplayable: ClientListSections = {
-        return ClientListSections(featured: ClientListSectionDisplayable(title: "Featured lists",
-                                                                         listTypeIdentifier: "identifier",
-                                                                         clientLists: (0...5).map { _ in ClientListDisplayable.featuredListLoadingStateDisplayable }),
-                                  personal: ClientListSectionDisplayable(title: "Personal lists",
-                                                                         listTypeIdentifier: "identifier2",
-                                                                         clientLists: (0...5).map { _ in ClientListDisplayable.personalListLoadingStateDisplayable }))
+        let featured = ClientListSectionDisplayable(title: "Featured lists",
+                                                    listTypeIdentifier: "identifier",
+                                                    clientLists: (0...5).map { _ in
+            return ClientListDisplayable.featuredListLoadingStateDisplayable
+        })
+        let personal = ClientListSectionDisplayable(title: "Personal lists",
+                                                    listTypeIdentifier: "identifier2",
+                                                    clientLists: (0...5).map { _ in
+            return ClientListDisplayable.personalListLoadingStateDisplayable
+        })
+        return ClientListSections(featured: featured,
+                                  personal: personal)
     }()
 }

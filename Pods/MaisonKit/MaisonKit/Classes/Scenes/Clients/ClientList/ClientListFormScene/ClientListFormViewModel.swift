@@ -35,8 +35,8 @@ final class ClientListFormViewModel: GenericForm.ViewModel<AnyFormData> {
 
         // form
         static let listNameFieldTitle = MKLocalizedString("list.form-field.list-name.title", comment: "Title for the name field in the form")
-        static let selectedClientsFieldTitle = MKLocalizedString("list.form-field.selected-clients.title", comment: "Title for the selected clients field in the form")
         static let listNamePlaceholder = MKLocalizedString("list.form-field.list-name.placeholder", comment: "Placeholder for title for creating a new list")
+        static let selectedClientsFieldTitle = MKLocalizedString("list.form-field.selected-clients.title", comment: "Title for the selected clients field in the form")
     }
 
     @Inject private var store: LoadableClientListStoring
@@ -61,6 +61,8 @@ final class ClientListFormViewModel: GenericForm.ViewModel<AnyFormData> {
         self.listId == nil ? Labels.createListTitle : Labels.editListTitle
     }
 
+    // This initializer is used when we are creating a new list, so there is no boolean needed to decide if this
+    // list is being deleted or not.
     /// Creates a new `ClientListFormViewModel`
     /// - Parameter router: the router for this viewmodel. Will be used to present client search.
     /// - Parameter context: The context of the form to create
@@ -79,7 +81,7 @@ final class ClientListFormViewModel: GenericForm.ViewModel<AnyFormData> {
         self.context = context
         super.init(page: GenericForm.Page(id: UUID().uuidString,
                                           sections: []),
-                   data: CurrentValueSubject(.init(data: [:])),
+                   data: CurrentValueSubject(AnyFormData(data: [:])),
                    rules: [:],
                    router: router)
 
@@ -132,12 +134,10 @@ final class ClientListFormViewModel: GenericForm.ViewModel<AnyFormData> {
 
     private func fetchDynamicForm() {
         self.store.getDynamicClientListFormFields(listId: self.listId)
-            .map { [weak self] in
-                $0.map { form in
-                    self?.data.value = form.data
-                    self?.rules = form.rules
-                    return form.page
-                }
+            .mapResultState { [weak self] form in
+                self?.data.value = form.data
+                self?.rules = form.rules
+                return form.page
             }
             .assign(to: &self.$page)
     }
@@ -148,7 +148,7 @@ final class ClientListFormViewModel: GenericForm.ViewModel<AnyFormData> {
                                     GenericForm.Section(fields: [
                                         .text(id: "listName", title: Labels.listNameFieldTitle,
                                               placeHolder: Labels.listNamePlaceholder,
-                                              validator: .init(closure: { _ in true }, showIndicator: true),
+                                              validator: .required,
                                               keyPath: \AnyFormData.listName),
                                         .selectClients(id: "clients",
                                                        title: Labels.selectedClientsFieldTitle,

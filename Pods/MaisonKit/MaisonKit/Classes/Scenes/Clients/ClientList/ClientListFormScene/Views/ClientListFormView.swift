@@ -20,23 +20,17 @@ struct ClientListFormView: View {
     }
 
     var body: some View {
-        self.buildForm()
+        GenericForm.FormView(viewModel: self.viewModel)
+            .withFloatingActionView(fabContent: {
+                if self.viewModel.listId != nil {
+                    self.buildDeleteButton()
+                        .keyboardAdaptive()
+                }
+            })
             .alert(alertContext: self.$viewModel.alertContext)
             .style("background")
             .edgesIgnoringSafeArea(.bottom)
             .resignKeyboardOnTapGesture()
-    }
-
-    @ViewBuilder
-    private func buildForm() -> some View {
-        VStack(spacing: 0) {
-            GenericForm.FormView(viewModel: self.viewModel)
-            Spacer()
-            if self.viewModel.listId != nil {
-                self.buildDeleteButton()
-                    .keyboardAdaptive()
-            }
-        }
     }
 
     @ViewBuilder

@@ -10,11 +10,6 @@ struct ClientSelectionFormField<Object>: View {
     private enum Labels {
         static var validationErrorMessage: String { MKLocalizedString("generic-form.select-clients.validation.error.message",
                                                                       comment: "The default error message to show on a selectedClients form field when validation fails") }
-        static var selectedClientsFieldTitle: String { MKLocalizedString("list.form-field.selected-clients.title", comment: "Title for the selected clients field in the form") }
-        static var selectedClientsValue: String { MKLocalizedString("list.form-field.selected-clients.number-of-clients",
-                                                            comment: "Text to show the number of selected clients in singular") }
-        static var emptyClientsValue: String { MKLocalizedString("list.form-field.selected-clients.no-clients-selected",
-                                                                 comment: "Text to show when there are no clients selected") }
     }
 
     private let fieldID: FieldID
@@ -24,7 +19,7 @@ struct ClientSelectionFormField<Object>: View {
     private let keyPath: WritableKeyPath<Object, [String]>
     private let onTap: (ActionType) -> Void
     @Binding private var error: GenericForm.FieldError?
-    @State private var value: Set<String> = []
+    @State private var selectedClientIDs: Set<String> = []
     @Environment(\.isEnabled) private var isEnabled
 
     init(fieldID: FieldID,
@@ -46,27 +41,26 @@ struct ClientSelectionFormField<Object>: View {
     var body: some View {
         FormField(title: self.title,
                   showRequiredIndicator: self.validator?.showIndicator ?? false,
-                  state: FormFieldState(error: self.error, value: self.value, isEnabled: self.isEnabled),
+                  state: FormFieldState(error: self.error, value: self.selectedClientIDs, isEnabled: self.isEnabled),
                   message: self.error?.message,
                   content: {
-            Button {
-                self.onTap(self.openClientSelection())
-            } label: {
-                MaisonKitUI.FormTypeText(value: .constant(self.selectedClientsText))
-                    .padding(.horizontal, 8)
-            }
-            .buttonStyle(.plain)
+            FormTypeValue(title: self.selectedClientsText, icon: .styledImage(identifier: "icon-right"))
+                .padding(.horizontal, 10)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    self.onTap(self.getClientSelectionAction())
+                }
         })
         .onReceive(self.subject) { object in
-            self.value = Set(object[keyPath: self.keyPath])
+            self.selectedClientIDs = Set(object[keyPath: self.keyPath])
             self.error = nil
-        }.onChange(of: self.value, perform: { newValue in
+        }.onChange(of: self.selectedClientIDs, perform: { newValue in
             if let validator {
                 let isValid = validator.closure(Array(newValue))
                 if isValid {
                     self.subject.value[keyPath: self.keyPath] = Array(newValue)
                 } else {
-                    self.value = newValue
+                    self.selectedClientIDs = newValue
                     self.error = GenericForm.FieldError(fieldID: self.fieldID,
                                                         variant: .error,
                                                         message: Labels.validationErrorMessage,
@@ -78,21 +72,18 @@ struct ClientSelectionFormField<Object>: View {
         })
     }
 
-    private func openClientSelection() -> ActionType {
+    private func getClientSelectionAction() -> ActionType {
         return .routeDescriptorProvider(routeDescriptorFactory: { onDone in
-            SearchEditableClientListRouteDescriptor(initialSelectedClientIds: value, title: self.title) {
-                $0.dismiss(animated: true)
-            } onDone: { controller, selectedClients in
-                self.value = selectedClients
+            SearchEditableClientListRouteDescriptor(initialSelectedClientIds: self.selectedClientIDs, title: self.title) {
+                onDone?($0)
+            } onDone: { controller, selectedClientIDs in
+                self.selectedClientIDs = selectedClientIDs
                 onDone?(controller)
             }
         }, preferredPresentationStyle: .modal)
     }
 
     private var selectedClientsText: String {
-        if self.value.isEmpty {
-            return Labels.emptyClientsValue
-        }
-        return String(format: Labels.selectedClientsValue, self.value.count)
+        String(format: ClientSelectionFormFieldLabels.selectedClients, self.selectedClientIDs.count)
     }
 }

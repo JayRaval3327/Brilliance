@@ -203,19 +203,19 @@ private extension ClientListSections {
             for enumeration in sections.enumerated() {
                 var section = enumeration.element
                 let index = enumeration.offset
-                if let row = section.clientLists.firstIndex(where: { $0.id == clientList.id }) {
+                if let row = section.clientListSectionDisplayable.clientLists.firstIndex(where: { $0.id == clientList.id }) {
                     // If we are being asked to merge the current list with the given list
                     if merge {
                         // We just merge the members, so get the members from the list & possibly tab too
                         let members = clientList.mode.getAllMembers(tabID: tabID)
                         // Add the members to the list we found
-                        section.clientLists[row].addMembersToList(members, tabID: tabID)
+                        section.clientListSectionDisplayable.clientLists[row].addMembersToList(members, tabID: tabID)
                     } else {
                         // We are not merging so just replace the whole list
-                        section.clientLists[row] = clientList
+                        section.clientListSectionDisplayable.clientLists[row] = clientList
                     }
                     // Update the cursor for whatever mode we are in
-                    section.clientLists[row].updateCursorIfNecessary(clientList: clientList, tabID: tabID)
+                    section.clientListSectionDisplayable.clientLists[row].updateCursorIfNecessary(clientList: clientList, tabID: tabID)
                     sections[index] = section
                 }
             }

@@ -13,6 +13,8 @@ extension GenericForm {
         @Published public var rules: FieldRuleDictionary<Object> = [:]
         /// The data object that is to be applied to the fields in the page.
         public let data: CurrentValueSubject<Object, Never>
+        /// Whether the form should be only for read or if it's editable
+        public let isReadOnly: Bool
 
         private let router: GenericFormRouter
 
@@ -29,15 +31,18 @@ extension GenericForm {
         ///   - page: the page to display on this step
         ///   - data: The data object that is to be applied to the fields in the page
         ///   - rules: The set of rules that should apply to the fields in the form
+        ///   - isReadOnly: Whether the form should be only for read or if it's editable
         ///   - router: The generic form router to present details of a specific form field
         public init(page: GenericForm.Page<Object>,
                     data: CurrentValueSubject<Object, Never>,
-                    rules: FieldRuleDictionary<Object>,
+                    rules: FieldRuleDictionary<Object> = [:],
+                    isReadOnly: Bool = false,
                     router: GenericFormRouter) {
             self.data = data
             self.router = router
             self.rules = rules
             self.page = .found(page)
+            self.isReadOnly = isReadOnly
 
             self.setupValidationSubscription()
         }

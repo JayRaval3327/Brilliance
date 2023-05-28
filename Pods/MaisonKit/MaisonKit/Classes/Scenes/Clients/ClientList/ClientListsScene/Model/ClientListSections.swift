@@ -14,7 +14,7 @@ public typealias ClientListSection = ClientListSections
 ///  - All Sections: other list sections
 public struct ClientListSections {
     /// The section holding all lists but personal
-    public var allSections: [ClientListSectionDisplayable]
+    public var allSections: [ClientListSectionPresentable]
     /// The section holding all personal lists
     public var personal: ClientListSectionDisplayable
 
@@ -22,7 +22,7 @@ public struct ClientListSections {
     /// - Parameter personal: the container for all personal lists to be displayed, note that the `presenter` is not being used with personal lists
     /// - Parameter allSections: the collection of all containers for global and featured lists to be displayed
     public init(personal: ClientListSectionDisplayable,
-                allSections: [ClientListSectionDisplayable]) {
+                allSections: [ClientListSectionPresentable]) {
         self.allSections = allSections
         self.personal = personal
     }
@@ -33,6 +33,7 @@ public extension ClientListSections {
     /// - Parameter featured: the container for all featured lists to be displayed
     /// - Parameter personal: the container for all personal lists to be displayed, note that the `presenter` is not being used with personal lists
     init(featured: ClientListSectionDisplayable, personal: ClientListSectionDisplayable) {
-        self.init(personal: personal, allSections: [featured])
+        self.init(personal: personal,
+                  allSections: [ClientListSectionPresentable(clientListSectionDisplayable: featured, builder: .featured)])
     }
 }

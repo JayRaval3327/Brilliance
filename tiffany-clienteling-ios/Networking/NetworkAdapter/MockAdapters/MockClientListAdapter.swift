@@ -74,20 +74,18 @@ struct MockClientListAdapter: ClientListAdapter {
             createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false),
             createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false)
         ]
-        let featured = ClientListSectionDisplayable(title: "Featured lists",
-                                                           listTypeIdentifier: "identifier",
-                                                           clientLists: featuredLists)
         let personal = ClientListSectionDisplayable(title: "Personal lists",
-                                                           listTypeIdentifier: "identifier2",
-                                                           clientLists: personalLists)
-        let global = ClientListSectionDisplayable(title: "Global lists",
-                                                  actions: [.createClientListAction(context: .dynamic),
-                                                            .createClientListAction(context: .static)],
-                                                  listTypeIdentifier: "identifier3",
-                                                  clientLists: featuredLists + personalLists,
-                                                  presenter: .paged())
+                                                    listTypeIdentifier: "identifier2",
+                                                    clientLists: personalLists)
+        let storeSection = ClientListSectionDisplayable(title: "Store lists",
+                                                    actions: [.createStaticAndDynamicListsMenuAction()],
+                                                    listTypeIdentifier: "identifier",
+                                                    clientLists: featuredLists)
+        let store = ClientListSectionPresentable(clientListSectionDisplayable: storeSection, builder: .featured)
+        let globalSection = ClientListSectionDisplayable(title: "Global Lists", listTypeIdentifier: "identifier3", clientLists: featuredLists + personalLists)
+        let global = ClientListSectionPresentable(clientListSectionDisplayable: globalSection, builder: .paged())
         return Just(.success(ClientListSections(personal: personal,
-                                                allSections: [global, featured])))
+                                                allSections: [global, store])))
         .setFailureType(to: Error.self)
         .delay(for: 0.2, scheduler: DispatchQueue.main)
         .eraseToAnyPublisher()

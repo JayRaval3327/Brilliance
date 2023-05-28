@@ -10,7 +10,6 @@ extension GenericForm {
 
     public struct FormView<Object>: View {
         @ObservedObject private var viewModel: ViewModel<Object>
-        @State private var heightForSection: [Int: CGFloat] = [:]
 
         /// Creates a new GenericFormView
         /// - Parameters:
@@ -66,45 +65,40 @@ extension GenericForm {
             ForEach(Array(0..<page.sections.count), id: \.self) { index in
                 FormGroup {
                     VStack(spacing: 0) {
-                        if self.shouldShowSection(at: index), let title = page.sections[index].title {
-                            FormField {
+                        if let title = page.sections[index].title {
+                            FormField(content: {
                                 FormTypeTitle(title: title)
                                     .padding(.horizontal, 10)
-                            }
+                            })
                         }
                         if page.sections[index].fields.isEmpty {
                             AuxiliaryView(viewModel: AuxiliaryViewModel(displayableError: .emptyResult))
                         } else {
-                            self.buildFields(page.sections[index].fields, sectionIndex: index)
+                            self.buildFields(page.sections[index].fields)
                         }
                     }.style("background")
-                }.padding(.bottom, self.shouldShowSection(at: index) ? nil : 0)
+                }.padding(.bottom)
             }.padding(.horizontal)
         }
 
         @ViewBuilder
-        private func buildFields(_ fields: [GenericForm.Field<Object>], sectionIndex: Int) -> some View {
+        private func buildFields(_ fields: [GenericForm.Field<Object>]) -> some View {
             ForEach(fields) { field in
                 let error = self.viewModel.bindingForErrorField(fieldID: field.id)
-                let view = field.makeBody(self.viewModel.data, false, error, { actionType in
+                let view = field.makeBody(self.viewModel.data, self.viewModel.isReadOnly, error, { actionType in
                     self.viewModel.handleActionType(action: actionType)
                 })
                 self.applyRulesToView(view, fieldID: field.id).eraseToAnyView()
             }
-            .readSize {
-                self.heightForSection[sectionIndex] = $0.height
-            }
-        }
-
-        private func shouldShowSection(at index: Int) -> Bool {
-            return self.heightForSection[index] != 0
         }
 
         private func applyRulesToView(_ view: any View, fieldID: FieldID) -> any View {
             var viewToReturn = view
             guard let rules = self.viewModel.rules[fieldID] else { return viewToReturn }
-            for rule in rules where rule.condition(self.viewModel.data.value) {
-                viewToReturn = rule.action(viewToReturn)
+            for rule in rules {
+                if rule.condition(self.viewModel.data.value) {
+                    viewToReturn = rule.action(viewToReturn)
+                }
             }
             return viewToReturn
         }
@@ -126,22 +120,5 @@ private extension GenericForm.FormView {
                                        isMultiline: false,
                                        error: .constant(nil))
         }
-    }
-}
-
-struct SizePreferenceKey: PreferenceKey {
-    static var defaultValue: CGSize = .zero
-    static func reduce(value: inout CGSize, nextValue: () -> CGSize) { }
-}
-
-extension View {
-    func readSize(onChange: @escaping (CGSize) -> Void) -> some View {
-        self.background(
-            GeometryReader { geometryProxy in
-                Color.clear
-                    .preference(key: SizePreferenceKey.self, value: geometryProxy.size)
-            }
-        )
-        .onPreferenceChange(SizePreferenceKey.self, perform: onChange)
     }
 }

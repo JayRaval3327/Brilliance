@@ -182,6 +182,6 @@ public final class LoadableClientListStore: LoadableClientListStoring {
 
 private extension ClientListSections {
     func getList(id: ListID) -> ClientListDisplayable? {
-        return (self.allSections.flatMap(\.clientLists) + self.personal.clientLists).first(where: { $0.id == id })
+        return (self.allSections.flatMap(\.clientListSectionDisplayable.clientLists) + self.personal.clientLists).first(where: { $0.id == id })
     }
 }

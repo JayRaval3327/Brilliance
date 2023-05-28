@@ -32,36 +32,43 @@ public extension GenericForm.Field {
                                                                             valueMap: valueMap,
                                                                             itemDictionary: itemDictionary,
                                                                             keyPath: keyPath)
-        return GenericForm.Field(id: id, validationClosure: validator == nil ? nil : validationClosure) { subject, _, error, actionHandler in
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error, actionHandler in
             let items = subject.value[keyPath: observedKeyPath].map {
                 return itemDictionary[valueMap($0)] ?? []
             } ?? []
-            return NestedPicklistFormField(fieldID: id,
-                                           title: title,
-                                           subject: subject,
-                                           items: items,
-                                           validator: validator,
-                                           keyPath: keyPath,
-                                           actionHandler: actionHandler,
-                                           error: error)
-            .onChange(of: subject.value[keyPath: observedKeyPath], perform: { _ in
-                // When the observed value changes we clear the current selected item
-                subject.value[keyPath: keyPath] = SelectionListItem.dependentListNoItemSelected
-            })
-            .onChange(of: subject.value[keyPath: keyPath], perform: { value in
-                if value == nil {
+            if isReadOnly {
+                let selectedItem = subject.value[keyPath: keyPath]
+                ReadTextFormField(title: title, value: selectedItem?.id.isEmpty == true ? nil : selectedItem?.title)
+                    .frame(height: items.isEmpty ? 0 : nil)
+                    .clipped()
+            } else {
+                NestedPicklistFormField(fieldID: id,
+                                        title: title,
+                                        subject: subject,
+                                        items: items,
+                                        validator: validator,
+                                        keyPath: keyPath,
+                                        actionHandler: actionHandler,
+                                        error: error)
+                .onChange(of: subject.value[keyPath: observedKeyPath], perform: { _ in
+                    // When the observed value changes we clear the current selected item
                     subject.value[keyPath: keyPath] = SelectionListItem.dependentListNoItemSelected
+                })
+                .onChange(of: subject.value[keyPath: keyPath], perform: { value in
+                    if value == nil {
+                        subject.value[keyPath: keyPath] = SelectionListItem.dependentListNoItemSelected
+                    }
+                })
+                .onAppear {
+                    // When this control is created, if there is no value for the keypath we set to the default
+                    if subject.value[keyPath: keyPath] == nil {
+                        subject.value[keyPath: keyPath] = SelectionListItem.dependentListNoItemSelected
+                    }
                 }
-            })
-            .onAppear {
-                // When this control is created, if there is no value for the keypath we set to the default
-                if subject.value[keyPath: keyPath] == nil {
-                    subject.value[keyPath: keyPath] = SelectionListItem.dependentListNoItemSelected
-                }
+                .disabled(items.isEmpty)
+                .frame(height: items.isEmpty ? 0 : nil)
+                .clipped()
             }
-            .disabled(items.isEmpty)
-            .frame(height: items.isEmpty ? 0 : nil)
-            .clipped()
         }
     }
 
@@ -89,25 +96,32 @@ public extension GenericForm.Field {
                                                                             valueMap: valueMap,
                                                                             itemDictionary: itemDictionary,
                                                                             keyPath: keyPath)
-        return GenericForm.Field(id: id, validationClosure: validator == nil ? nil : validationClosure) { subject, _, error, actionHandler in
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error, actionHandler in
             let items = subject.value[keyPath: observedKeyPath].map {
                 return itemDictionary[valueMap($0)] ?? []
             } ?? []
-            return NestedMultiPicklistFormField(fieldID: id,
-                                                title: title,
-                                                subject: subject,
-                                                items: items,
-                                                validator: validator,
-                                                keyPath: keyPath,
-                                                actionHandler: actionHandler,
-                                                error: error)
-            .onChange(of: subject.value[keyPath: observedKeyPath], perform: { _ in
-                // When the observed value changes we clear the current selected item
-                subject.value[keyPath: keyPath] = []
-            })
-            .disabled(items.isEmpty)
-            .frame(height: items.isEmpty ? 0 : nil)
-            .clipped()
+            if isReadOnly {
+                ReadTextFormField(title: title,
+                                  value: subject.value[keyPath: keyPath].map { $0.title }.joined(separator: ", "))
+                .frame(height: items.isEmpty ? 0 : nil)
+                .clipped()
+            } else {
+                NestedMultiPicklistFormField(fieldID: id,
+                                             title: title,
+                                             subject: subject,
+                                             items: items,
+                                             validator: validator,
+                                             keyPath: keyPath,
+                                             actionHandler: actionHandler,
+                                             error: error)
+                .onChange(of: subject.value[keyPath: observedKeyPath], perform: { _ in
+                    // When the observed value changes we clear the current selected item
+                    subject.value[keyPath: keyPath] = []
+                })
+                .disabled(items.isEmpty)
+                .frame(height: items.isEmpty ? 0 : nil)
+                .clipped()
+            }
         }
     }
     // swiftlint:enable function_parameter_count
