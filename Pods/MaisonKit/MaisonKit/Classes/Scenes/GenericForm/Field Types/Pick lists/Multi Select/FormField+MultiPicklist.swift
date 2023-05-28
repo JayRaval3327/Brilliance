@@ -21,14 +21,19 @@ public extension GenericForm.Field {
                                         validator: Validation<[SelectionListItem]>? = nil,
                                         keyPath: WritableKeyPath<Object, [SelectionListItem]>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
-        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, _, error in
-            return MultiPicklistFormField(fieldID: id,
-                                          title: title,
-                                          subject: subject,
-                                          items: items,
-                                          validator: validator,
-                                          keyPath: keyPath,
-                                          error: error)
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
+            if isReadOnly {
+                ReadTextFormField(title: title,
+                                  value: subject.value[keyPath: keyPath].map { $0.title }.joined(separator: ", "))
+            } else {
+                MultiPicklistFormField(fieldID: id,
+                                       title: title,
+                                       subject: subject,
+                                       items: items,
+                                       validator: validator,
+                                       keyPath: keyPath,
+                                       error: error)
+            }
         }
     }
 
@@ -46,15 +51,20 @@ public extension GenericForm.Field {
                                         validator: Validation<[SelectionListItem]>? = nil,
                                         keyPath: WritableKeyPath<Object, [SelectionListItem]>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
-        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, _, error, actionHandler in
-            return NestedMultiPicklistFormField(fieldID: id,
-                                                title: title,
-                                                subject: subject,
-                                                items: items,
-                                                validator: validator,
-                                                keyPath: keyPath,
-                                                actionHandler: actionHandler,
-                                                error: error)
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error, actionHandler in
+            if isReadOnly {
+                ReadTextFormField(title: title,
+                                  value: subject.value[keyPath: keyPath].map { $0.title }.joined(separator: ", "))
+            } else {
+                NestedMultiPicklistFormField(fieldID: id,
+                                             title: title,
+                                             subject: subject,
+                                             items: items,
+                                             validator: validator,
+                                             keyPath: keyPath,
+                                             actionHandler: actionHandler,
+                                             error: error)
+            }
         }
     }
 

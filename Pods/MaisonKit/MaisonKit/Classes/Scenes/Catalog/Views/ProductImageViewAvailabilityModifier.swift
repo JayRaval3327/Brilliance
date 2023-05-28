@@ -1,6 +1,7 @@
 // Copyright © 2021 LVMH. All rights reserved.
 
 import SwiftUI
+import MaisonKitUI
 
 public struct ProductImageViewAvailabilityModifier: ViewModifier {
 
@@ -10,8 +11,9 @@ public struct ProductImageViewAvailabilityModifier: ViewModifier {
         ZStack(alignment: .topLeading) {
             content
             if let availability = availability {
-                BadgeView(title: availability.displayName)
-                    .badgeViewStyle(StockBadgeViewStyle(variant: availability.stockLevelVariant))
+                Tag(title: availability.displayName,
+                    variant: availability.stockLevelVariant.stylistVariant.map { .init(rawValue: $0) } ?? nil)
+                        .tagStyle(.status(indicatorColor: availability.stockLevelVariant.color))
                     .padding(.leading, 10)
                     .padding(.top, 10)
             }

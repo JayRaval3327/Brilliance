@@ -5,6 +5,49 @@ import Combine
 import MaisonKit
 
 extension NetworkAdapter: ClientListAdapter {
+
+    func upsertClientList(listId: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
+        let createListInterface = {
+            switch context {
+            case .static(let listName, let listMembersIds):
+                return CreateClientList(listType: .personal, memberIds: listMembersIds, name: listName)
+            case .dynamic(let data):
+                return CreateClientList(criteria: JSON(data), listType: .campaign, name: data.listName)
+            }
+        }()
+        
+        if let listId = listId {
+            return self.networking.clientListsControllerPut(listId: listId, body: createListInterface)
+                .flatMap { [networking] _ in
+                    // Refresh the whole list
+                    return networking.clientListsControllerFindOne(listId: listId,
+                                                                   pageSize: createListInterface.memberIds?.count ?? 0,
+                                                                   cursor: nil,
+                                                                   sort: nil,
+                                                                   viewType: nil,
+                                                                   tabId: nil)
+                }
+                .unwrapDefaultSuccessResponse()
+                .mapToResultViewModel { list in
+                    return ClientListDisplayable(list.data.result)
+                }
+        }
+        return self.networking.clientListsControllerCreate(body: createListInterface)
+            .unwrapDefaultSuccessResponse()
+            .flatMap { [networking] list in
+                return networking.clientListsControllerFindOne(listId: list.data.result.id,
+                                                               pageSize: nil,
+                                                               cursor: nil,
+                                                               sort: nil,
+                                                               viewType: nil,
+                                                               tabId: nil)
+                .unwrapDefaultSuccessResponse()
+            }
+            .mapToResultViewModel { list in
+                return ClientListDisplayable(list.data.result)
+            }
+    }
+
     func upsertClientList(listId: String?, listName: String, listMemberIds: [String]) -> ClientListDisplayableResultPublisher {
         let createListInterface = CreateClientList(listType: .personal, memberIds: listMemberIds, name: listName)
         if let listId = listId {
@@ -68,11 +111,11 @@ extension NetworkAdapter: ClientListAdapter {
         }
     }
 
-    func getClientLists() -> AnyPublisher<Result<ClientListSection, ErrorDisplayable>, Error> {
+    func getClientLists() -> AnyPublisher<Result<ClientListSections, ErrorDisplayable>, Error> {
         self.networking.clientListsControllerFindAll()
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { client in
-                return ClientListSection(from: client.data.result)
+                return ClientListSections(from: client.data.result)
         }
     }
 
@@ -86,6 +129,23 @@ extension NetworkAdapter: ClientListAdapter {
         self.networking.clientListsMembersControllerDelete(memberId: memberId)
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { _ in }
+    }
+    
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<ClientListFormDisplayable, ErrorDisplayable>, Error> {
+        let form = ClientListFormDisplayable(page: GenericForm.Page(id: UUID().uuidString, sections: [
+            GenericForm.Section(fields: [
+                .multiSelectCarousel(id: "segment", title: "Segments", items: [
+                    .init(id: "vip", content: .string("VIP"), subtitle: "", badge: nil),
+                    .init(id: "VIC", content: .string("VIC"), subtitle: "", badge: nil),
+                    .init(id: "Sleeper", content: .string("Sleeper"), subtitle: "", badge: nil),
+                ], keyPath: \.segments)
+            ])
+        ]),
+                                             data: .init(data: [:]))
+        
+        return Just(.success(form))
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
     }
 }
 

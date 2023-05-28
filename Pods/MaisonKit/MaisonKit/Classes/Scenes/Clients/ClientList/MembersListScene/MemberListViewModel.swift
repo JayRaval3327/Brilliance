@@ -237,6 +237,7 @@ extension MemberListViewModel {
     func presentEditScreen() {
         self.router.presentEditList(listId: self.listId,
                                     listName: self.listName,
+                                    context: self.dataSource.value?.context ?? .static,
                                     onDone: { [weak self] isBeingDeleted in
                                         if isBeingDeleted {
                                             self?.onDeleted?()

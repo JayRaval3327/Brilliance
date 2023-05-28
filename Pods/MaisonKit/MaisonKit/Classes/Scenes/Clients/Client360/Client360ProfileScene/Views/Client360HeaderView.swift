@@ -31,7 +31,7 @@ struct Client360HeaderView: View {
     private func buildMainView(header: Client360Displayable.Header) -> some View {
         VStack(spacing: 0) {
             VStack(spacing: 24) {
-                self.buildHeader(clientId: header.clientId, clientLocalName: header.clientLocalName, tags: header.segments)
+                self.buildHeader(clientId: header.clientId, clientLocalName: header.clientLocalName, tags: header.tags)
                 self.buildAdditionalInformationViews(additionalInformation: header.additionalInformation)
             }
             .padding(.top, 8)
@@ -41,7 +41,7 @@ struct Client360HeaderView: View {
     }
 
     @ViewBuilder
-    private func buildHeader(clientId: String?, clientLocalName: String?, tags: [Client360Displayable.HeaderTag]) -> some View {
+    private func buildHeader(clientId: String?, clientLocalName: String?, tags: [TagFactory]) -> some View {
         VStack(alignment: .center, spacing: 8) {
             if let clientLocalName {
                 Text(verbatim: clientLocalName).style("title")
@@ -61,26 +61,11 @@ struct Client360HeaderView: View {
     }
 
     @ViewBuilder
-    private func buildTagsView(tags: [Client360Displayable.HeaderTag]) -> some View {
-        HStack(spacing: 4) {
-            ForEach(tags, id: \.self) { tag in
-                self.createBadgeView(for: tag)
+    private func buildTagsView(tags: [TagFactory]) -> some View {
+        HStack(spacing: 5) {
+            ForEach(tags) { tag in
+                tag.makeView().eraseToAnyView()
             }
-            if self.headerInfo.value?.isMyCustomer == true {
-                BadgeView(icon: "icon-mine").badgeViewStyle(IconBadgeViewStyle())
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func createBadgeView(for tag: Client360Displayable.HeaderTag) -> some View {
-        switch tag.variant {
-        case .primary:
-            BadgeView(title: tag.title)
-                .badgeViewStyle(PrimaryBadgeViewStyle())
-        case .secondary:
-            BadgeView(title: tag.title)
-                .badgeViewStyle(SecondaryBadgeViewStyle())
         }
     }
 }

@@ -5,8 +5,13 @@ import Combine
 import SwiftUI
 import Biodag
 
+public enum ClientListFormContext {
+    case `static`
+    case dynamic
+}
+
 /// ClientListFormViewModel holds and manages the information needed to create a client list
-class ClientListFormViewModel: ObservableObject {
+final class ClientListFormViewModel: GenericForm.ViewModel<AnyFormData> {
 
     private enum Labels {
         static let createListTitle = MKLocalizedString("client-list.form.create-list.title",
@@ -27,11 +32,11 @@ class ClientListFormViewModel: ObservableObject {
                                                                       comment: "Message for the alert when deleting a list")
         static let toastClientDeletionErrorTitleFormat = MKLocalizedString("client-list.form.toast.error.title",
                                                                            comment: "Title for the toast shown when deleting a client list fails")
-    }
 
-    private enum ClientCreationError: Error {
-        case listNameEmpty
-        case editingListUnchanged
+        // form
+        static let listNameFieldTitle = MKLocalizedString("list.form-field.list-name.title", comment: "Title for the name field in the form")
+        static let listNamePlaceholder = MKLocalizedString("list.form-field.list-name.placeholder", comment: "Placeholder for title for creating a new list")
+        static let selectedClientsFieldTitle = MKLocalizedString("list.form-field.selected-clients.title", comment: "Title for the selected clients field in the form")
     }
 
     @Inject private var store: LoadableClientListStoring
@@ -41,36 +46,45 @@ class ClientListFormViewModel: ObservableObject {
     @Published private(set) var originalClients = Set<String>()
     /// If we must show an error alert, set the value of this
     @Published private(set) var isSavingList = false
-    @Published private(set) var isValidForm = false
-    @Published private(set) var state = ResultState<Set<String>, ErrorDisplayable>.waiting
-    @Published var alertContext: AlertContext?
+    @Published private(set) var isValidClientForm = false
 
+    @Published var alertContext: AlertContext?
     /// What to do when we're done creating or editing a list (either saving or cancelling)
     /// The boolean indicates whether or not the editing is finished because this list is being deleted
     private let onDone: ((Bool) -> Void)?
     private let originalListName: String
-    private let router: ClientListFormRouter
+    private let context: ClientListFormContext
 
     let listId: String?
-    @Published var listName: String = ""
 
     var title: String {
         self.listId == nil ? Labels.createListTitle : Labels.editListTitle
     }
 
+    // This initializer is used when we are creating a new list, so there is no boolean needed to decide if this
+    // list is being deleted or not.
     /// Creates a new `ClientListFormViewModel`
     /// - Parameter router: the router for this viewmodel. Will be used to present client search.
+    /// - Parameter context: The context of the form to create
     /// - Parameter onDone: a callback for when a user is done editing or creating a list (whether that be by cancelling or saving the list)
-    init(router: ClientListFormRouter,
+    init(router: any GenericFormRouter,
+         context: ClientListFormContext,
          onDone: (() -> Void)? = nil) {
         // This initializer is used when we are creating a new list, so there is no boolean needed to decide if this
         // list is being deleted or not.
+
         self.onDone = onDone.map { closure in
             return { _ in closure() }
         }
-        self.router = router
         self.listId = nil
         self.originalListName = ""
+        self.context = context
+        super.init(page: GenericForm.Page(id: UUID().uuidString,
+                                          sections: []),
+                   data: CurrentValueSubject(AnyFormData(data: [:])),
+                   rules: [:],
+                   router: router)
+
         self.setupValidationSubscription()
     }
 
@@ -78,80 +92,146 @@ class ClientListFormViewModel: ObservableObject {
     /// - Parameters:
     ///   - clientListId: the ID of the client list we're editing
     ///   - listName: the name of the list we're editing
+    ///   - context: The context of the form to create
     ///   - router: the router for this viewmodel. Will be used to present client search.
     ///   - onDone: a closure for when a user is done editing or creating a list (whether that be by cancelling, saving the list, or deleting it)
     init(clientListId: String,
          listName: String,
-         router: ClientListFormRouter,
+         context: ClientListFormContext,
+         router: any GenericFormRouter,
          onDone: ((Bool) -> Void)? = nil) {
         self.listId = clientListId
-        self.listName = listName
-        self.router = router
         self.onDone = onDone
         self.originalListName = listName
+        self.context = context
+
+        super.init(page: GenericForm.Page(id: UUID().uuidString,
+                                          sections: []),
+                   data: CurrentValueSubject(AnyFormData(data: ["listName": listName])),
+                   rules: [:],
+                   router: router)
         self.setupValidationSubscription()
     }
 
     private func setupValidationSubscription() {
-        self.$listName
-            .map { $0.trimmingCharacters(in: .whitespaces) }
-            .removeDuplicates()
-            .combineLatest(self.$originalClients.removeDuplicates(),
-                           self.$state.compactMap { $0.value }.removeDuplicates())
-            .flatMap { [weak self] listName, originalClients, selectedClients in
-                Just(())
-                    .tryMap {
-                        try self?.validate(listName: listName,
-                                           selectedClients: selectedClients,
-                                           originalClients: originalClients)
-                        return true
-                    }.catch { _ in
-                        return Just(false)
-                    }
-            }.assign(to: &self.$isValidForm)
+        self.data
+            .removeDuplicates {
+                guard self.context == .static else { return false }
+                let newClientIds = Set($0.clients as [String])
+                let currentClientIds = Set($1.clients as [String])
+                return ($0.listName as String) == $1.listName && newClientIds == currentClientIds
+            }
+            .combineLatest(self.$originalClients.removeDuplicates())
+            .map { [unowned self] data, originalClients in
+                guard self.context == .static else {
+                    return self.isValidForm
+                }
+                return self.validate(listName: data.listName,
+                                     selectedClients: Set(data.clients),
+                                     originalClients: originalClients)
+            }.assign(to: &self.$isValidClientForm)
+    }
+
+    private func fetchDynamicForm() {
+        self.store.getDynamicClientListFormFields(listId: self.listId)
+            .mapResultState { [weak self] form in
+                self?.data.value = form.data
+                self?.rules = form.rules
+                return form.page
+            }
+            .assign(to: &self.$page)
+    }
+
+    private var staticClientListFormPage: GenericForm.Page<AnyFormData> {
+        return GenericForm.Page(id: "static",
+                                sections: [
+                                    GenericForm.Section(fields: [
+                                        .text(id: "listName", title: Labels.listNameFieldTitle,
+                                              placeHolder: Labels.listNamePlaceholder,
+                                              validator: .required,
+                                              keyPath: \AnyFormData.listName),
+                                        .selectClients(id: "clients",
+                                                       title: Labels.selectedClientsFieldTitle,
+                                                       keyPath: \AnyFormData.clients)
+                                    ])
+                                ])
     }
 
     // A list is not valid if:
     // - It doesn't have a name OR
     // - We are not in "creation mode" and the list of clients is different than the original list
-    private func validate(listName: String, selectedClients: Set<String>, originalClients: Set<String>) throws {
+    private func validate(listName: String, selectedClients: Set<String>, originalClients: Set<String>) -> Bool {
         if listName.trimmingCharacters(in: .whitespaces).isEmpty {
-            throw ClientCreationError.listNameEmpty
+            return false
         }
 
         if self.listId != nil
             && selectedClients == originalClients
             && listName == self.originalListName {
-            throw ClientCreationError.editingListUnchanged
+            return false
         }
+
+        return true
     }
 
-    func fetchListContentIfNecessary() {
+    private func setLoadingState() {
+        self.page = .loading({
+            switch context {
+            case .static:
+                return self.staticClientListFormPage
+            case .dynamic:
+                return nil
+            }
+        }())
+    }
+
+    private func fetchStaticListContentIfNecessary() {
         guard let listId else {
-            self.state = .found([])
+            self.page = .found(self.staticClientListFormPage)
             return
         }
-
-        self.state = .loading(nil)
         self.store.fetchAllClientListMembers(clientListId: listId)
             .compactMap { $0.value }
             .sink { [weak self] allMembers in
-                let clientIDs = Set(allMembers.map { $0.cellProvider.clientID })
-                self?.originalClients = clientIDs
-                self?.state = .found(clientIDs)
+                let clientIDs = Set(allMembers.map(\.cellProvider.clientID))
+                guard let self else { return }
+                self.originalClients = clientIDs
+                self.data.value.clients = Array(clientIDs)
+                self.page = .found(self.staticClientListFormPage)
             }.store(in: &self.cancellables)
+    }
+
+    func fetchListContentIfNecessary() {
+        self.setLoadingState()
+        switch context {
+        case .static:
+            self.fetchStaticListContentIfNecessary()
+        case .dynamic:
+            self.fetchDynamicForm()
+        }
     }
 
     func saveList() {
         // TODO: Should we have two different data sources for the selected clients?
         // Because we're setting the clients in a list in a particular order, but using
         // a Set... that doesn't seem to make sense.
+        let data = self.data.value
+
+        let context: ClientListCreationContext = {
+            switch self.context {
+            case .static:
+                return .static(listName: data.listName, listMembersIds: data.clients)
+            case .dynamic:
+                return .dynamic(data: data)
+            }
+        }()
+
         self.store.upsertClientList(listId: self.listId,
-                                    listName: self.listName,
-                                    clientIds: Array(self.state.value ?? []))
+                                    context: context)
             .handleEvents(receiveSubscription: { [weak self] _ in
                 self?.isSavingList = true
-            }).sink(receiveCompletion: { [weak self] completion in
+            })
+            .sink(receiveCompletion: { [weak self] completion in
                 self?.isSavingList = false
                 switch completion {
                 case .failure(let error):
@@ -206,11 +286,5 @@ class ClientListFormViewModel: ObservableObject {
 
     func didTapClose() {
         self.onDone?(false)
-    }
-
-    func presentSearch() {
-        self.router.presentClientSearch(initialSelectedClientIds: self.state.value ?? []) { [weak self] selectedClients in
-            self?.state = .found(selectedClients)
-        }
     }
 }

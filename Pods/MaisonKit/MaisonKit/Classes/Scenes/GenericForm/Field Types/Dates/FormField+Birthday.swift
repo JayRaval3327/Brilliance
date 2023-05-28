@@ -16,13 +16,17 @@ public extension GenericForm.Field {
                          validator: Validation<Birthday?>? = nil,
                          keyPath: WritableKeyPath<Object, Birthday?>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
-        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, _, error in
-            return BirthdayFormField(fieldID: id,
-                                     subject: subject,
-                                     title: title,
-                                     validator: validator,
-                                     keyPath: keyPath,
-                                     error: error)
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
+            if isReadOnly {
+                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath]?.toString())
+            } else {
+                BirthdayFormField(fieldID: id,
+                                  subject: subject,
+                                  title: title,
+                                  validator: validator,
+                                  keyPath: keyPath,
+                                  error: error)
+            }
         }
     }
 }

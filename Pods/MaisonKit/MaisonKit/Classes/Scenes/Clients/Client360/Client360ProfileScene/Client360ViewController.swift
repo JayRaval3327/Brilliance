@@ -37,12 +37,8 @@ final class Client360ViewController: StylableViewController<Client360View> {
         }.store(in: &self.cancellables)
         // END TODO
 
+        self.styleNavigationBar(path: "navbar-profile")
         self.buildRightBarButtonItems()
-        self.configureBackButton()
-
-        if let image = self.stylist.uiImage(for: "navbar-profile/button-icon-left/icon-left") {
-            self.changeBackButtonImage(to: image)
-        }
 
         self.viewModel.fetchClientData()
         self.viewModel.logViewAnalytics()
@@ -52,9 +48,7 @@ final class Client360ViewController: StylableViewController<Client360View> {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] title in
                 guard let self = self else { return }
-                self.navigationItem.setCustomViewNavigationBarTitle(title,
-                                                                    stylistGroup: "navbar-profile",
-                                                                    stylist: self.stylist)
+                self.title = title
             }.store(in: &self.cancellables)
 
         // We have a closure to invoke so we add a close button
@@ -78,10 +72,5 @@ final class Client360ViewController: StylableViewController<Client360View> {
                                                    imageIdentifier: "navbar-profile/icon-more",
                                                    handleActionTypeAction: self.viewModel.handleActionTypeAction)
         }.store(in: &self.cancellables)
-    }
-
-    private func configureBackButton() {
-        let attributes = MaisonKitAppearance.getTextAttributes(for: "navbar-profile/button-icon-left/title", in: self.styleContainer)
-        self.setBackButtonTitleAttributes(attributes)
     }
 }

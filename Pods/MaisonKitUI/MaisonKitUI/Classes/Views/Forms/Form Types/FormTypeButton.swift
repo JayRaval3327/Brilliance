@@ -35,7 +35,7 @@ public struct FormTypeButton: View {
 
     /// Creates a new `FormTypeButton` instance for multiple selection item
     /// - Parameters:
-    ///   - multiSelectTitle: the multiple selection button title
+    ///   - title: the multiple selection button title
     ///   - isSelected: whether the button is selected or not
     ///   - badge: optional. a badge to show next to the title
     ///   - onTap: a closure to invoke when this button is tapped

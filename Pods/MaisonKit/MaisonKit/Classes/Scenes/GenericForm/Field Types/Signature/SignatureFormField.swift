@@ -51,11 +51,10 @@ struct SignatureFormField<Object>: View {
     var body: some View {
         FormField {
             FormTypeSignature(title: Labels.title,
-                              subtitle: Labels.subtitle,
+                              subtitle: self.isEnabled ? Labels.subtitle : nil,
                               showRequiredIndicator: self.validator?.showIndicator ?? false,
                               clearButtonTitle: Labels.clearButtonTitle,
                               signatureImage: self.$signature)
-            .disabled(false)
         }.onReceive(self.subject) { object in
             self.signature = object[keyPath: self.keyPath].map { UIImage(data: $0) } ?? nil
             self.error = nil

@@ -173,7 +173,7 @@ final class OutreachMessageViewModel: ObservableObject {
                                                                      isBodyHtml: self.isBodyHTML),
                                                 onDone: onDoneClosure)
             case .sms(let message):
-                self.router.presentSMSComposer(messageData: MessageData(recipients: [message.recipient],
+                self.router.presentSMSComposer(messageData: MaisonKit.MessageData(recipients: [message.recipient],
                                                                         content: message.message),
                                                onDone: onDoneClosure)
             }

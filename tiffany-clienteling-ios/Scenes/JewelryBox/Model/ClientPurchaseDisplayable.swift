@@ -8,23 +8,31 @@
 import Foundation
 import MaisonKit
 
-struct ClientPurchaseDisplayable: Identifiable {
-    let id = UUID()
-}
-
 struct JewelryBoxDisplayable {
    
-    let clientPurchases: [ClientPurchaseDisplayable]
     let filters: [Filter]
+    let purchases: [Purchase]
     
-    init(clientPurchases: [ClientPurchaseDisplayable] = [],
-         filters: [Filter] = []) {
-        self.clientPurchases = clientPurchases
-        self.filters = filters
+    struct Purchase: Identifiable {
+        let id = UUID()
+        let orderNumber: String
+        let sku: String
+        let productDescription: String
+        let productImage: ImageSource
+        let productDepartment: String
+        let discountUSD: Int
+        let discountLocal: Int
+        let unitPriceUSD: Double
     }
 }
 
- extension JewelryBoxDisplayable {
+struct SpendingBreakdownItem {
+    let familyDescription: String
+    let totalAmount: Double
+    let amountPercent: Double
+}
+
+extension JewelryBoxDisplayable {
     /// Model used for holding and displaying a filter related to the client timeline
     struct Filter: Filterable {
 

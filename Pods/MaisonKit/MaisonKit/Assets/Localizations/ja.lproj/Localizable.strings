@@ -158,8 +158,12 @@
 "choose-assets.save.error.message" = "アセットの保存に失敗しました。もう一度やり直してください。";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "保存に失敗しました";
+/* Title of the create dynamic list button */
+"client-list.create-dynamic-list.button.title" = "動的リストを作成";
 /* Title of the create list button */
 "client-list.create-list.button.title" = "リストを作成";
+/* Title of the create static list button */
+"client-list.create-static-list.button.title" = "静的リストを作成";
 /* Title for alert button to show confirmation of removing a client from a list */
 "client-list.delete-confirmation.button.title" = "クライアントを削除";
 /* Message for alert to show confirmation of removing a client from a list including the client name */
@@ -512,6 +516,8 @@
 "form.signature.title" = "署名";
 /* The format to use when creating a date and slot string. The first placeholder is the date and the second placeholder is the time interval. */
 "formatters.date-and-slot.format" = "%1$@（%2$@）";
+/* The full date and time format. The first placeholder is the date and the second placeholder is the time. */
+"formatters.full-date-time.format" = "%1$@、%2$@";
 /* The full date format to use for past date format. The first placeholder is the date and the second placeholder is the time. */
 "formatters.past-date.full-date-time.format" = "%1$@、%2$@";
 /* The format to use for past date format when the date is in the past 59 seconds */
@@ -574,10 +580,16 @@
 "generic-form.picklist.default-title" = "選択する";
 /* The default message for a picklist when validation failed */
 "generic-form.picklist.validation-failed.message" = "検証に失敗しました";
+/* The title for false value in a boolean generic form field */
+"generic-form.readonly.bool.value.false.title" = "いいえ";
+/* The title for true value in a boolean generic form field */
+"generic-form.readonly.bool.value.true.title" = "はい";
 /* Message for alert shown when saving a generic form */
 "generic-form.save.error.message" = "フォームの保存に失敗しました。もう一度やり直してください。";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "保存に失敗しました";
+/* The default error message to show on a selectedClients form field when validation fails */
+"generic-form.select-clients.validation.error.message" = "無効な値";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "無効な値";
 /* The default placeholder for the time field in generic form */
@@ -1024,8 +1036,6 @@
 "product-details.stock-information.caption.show" = "タップすると在庫値が表示されます";
 /* The title to show on the stock details button */
 "product-details.stock-information.details-button.title" = "在庫詳細を確認";
-/* The format to use when too many colors are available and we have to show a number instead of the colors. */
-"product-list.cell.additional-colors.format" = "+%1$@";
 /* The text to show for the filter done button in product lists */
 "product-list.filter.done.title" = "完了";
 /* The text to show for the sort done button in product lists */

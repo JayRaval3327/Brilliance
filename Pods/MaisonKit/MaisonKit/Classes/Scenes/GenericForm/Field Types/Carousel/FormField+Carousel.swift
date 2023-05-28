@@ -18,14 +18,18 @@ public extension GenericForm.Field {
                          validator: Validation<ImageCarouselData?>? = nil,
                          keyPath: WritableKeyPath<Object, ImageCarouselData?>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
-        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, _, error in
-            return ImageCarouselFormField(fieldID: id,
-                                          title: title,
-                                          subject: subject,
-                                          items: items,
-                                          validator: validator,
-                                          keyPath: keyPath,
-                                          error: error)
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
+            if isReadOnly {
+                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath]?.subtitle)
+            } else {
+                ImageCarouselFormField(fieldID: id,
+                                       title: title,
+                                       subject: subject,
+                                       items: items,
+                                       validator: validator,
+                                       keyPath: keyPath,
+                                       error: error)
+            }
         }
     }
 
@@ -43,14 +47,19 @@ public extension GenericForm.Field {
                                     validator: Validation<[ImageCarouselData]>? = nil,
                                     keyPath: WritableKeyPath<Object, [ImageCarouselData]>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
-        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, _, error in
-            return MultiSelectImageCarouselFormField(fieldID: id,
-                                                     title: title,
-                                                     subject: subject,
-                                                     items: items,
-                                                     validator: validator,
-                                                     keyPath: keyPath,
-                                                     error: error)
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
+            if isReadOnly {
+                ReadTextFormField(title: title,
+                                  value: subject.value[keyPath: keyPath].map { $0.subtitle }.joined(separator: ", "))
+            } else {
+                MultiSelectImageCarouselFormField(fieldID: id,
+                                                  title: title,
+                                                  subject: subject,
+                                                  items: items,
+                                                  validator: validator,
+                                                  keyPath: keyPath,
+                                                  error: error)
+            }
         }
     }
 }

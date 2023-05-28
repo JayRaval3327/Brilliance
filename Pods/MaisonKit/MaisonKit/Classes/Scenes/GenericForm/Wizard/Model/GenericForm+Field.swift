@@ -36,10 +36,10 @@ public extension GenericForm {
         ///   The fourth parameter is a closure that will be called if the field wants to present a new scene or perform an action
         public init<ViewType: View>(id: FieldID,
                                     validationClosure: ((Object) -> Bool)? = nil,
-                                    makeBody: @escaping (_ data: CurrentValueSubject<Object, Never>,
-                                                         _ isReadOnly: Bool,
-                                                         _ error: Binding<GenericForm.FieldError?>,
-                                                         _ onTap: @escaping (ActionType) -> Void) -> ViewType) {
+                                    @ViewBuilder makeBody: @escaping (_ data: CurrentValueSubject<Object, Never>,
+                                                                      _ isReadOnly: Bool,
+                                                                      _ error: Binding<GenericForm.FieldError?>,
+                                                                      _ onTap: @escaping (ActionType) -> Void) -> ViewType) {
             self.id = id
             self.makeBody = { subject, isReadOnly, error, closure in
                 let wrappedClosure: (ActionType) -> Void = { (actionType: ActionType) in
@@ -65,10 +65,10 @@ public extension GenericForm.Field {
     ///   The fourth parameter is a closure that will be called if the field wants to present a new scene
     init<ViewType: View, SceneType: Scene>(id: FieldID,
                                            validationClosure: ((Object) -> Bool)? = nil,
-                                           makeBody: @escaping (_ data: CurrentValueSubject<Object, Never>,
-                                                                _ isReadOnly: Bool,
-                                                                _ error: Binding<GenericForm.FieldError?>,
-                                                                _ onTap: @escaping (SceneType) -> Void) -> ViewType) {
+                                           @ViewBuilder makeBody: @escaping (_ data: CurrentValueSubject<Object, Never>,
+                                                                             _ isReadOnly: Bool,
+                                                                             _ error: Binding<GenericForm.FieldError?>,
+                                                                             _ onTap: @escaping (SceneType) -> Void) -> ViewType) {
         self.id = id
         self.makeBody = { subject, isReadOnly, error, closure in
             let wrappedClosure: (SceneType) -> Void = { (scene: SceneType) in
@@ -91,9 +91,9 @@ public extension GenericForm.Field {
     ///   The third parameter (optional) is an error to be displayed in the field
     init<ViewType: View>(id: FieldID,
                          validationClosure: ((Object) -> Bool)? = nil,
-                         makeBody: @escaping (_ data: CurrentValueSubject<Object, Never>,
-                                              _ isReadOnly: Bool,
-                                              _ error: Binding<GenericForm.FieldError?>) -> ViewType) {
+                         @ViewBuilder makeBody: @escaping (_ data: CurrentValueSubject<Object, Never>,
+                                                           _ isReadOnly: Bool,
+                                                           _ error: Binding<GenericForm.FieldError?>) -> ViewType) {
         self.id = id
         self.makeBody = { subject, isReadOnly, error, _ in
             return makeBody(subject, isReadOnly, error)

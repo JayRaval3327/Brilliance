@@ -11,15 +11,16 @@ import Biodag
 
 extension JewelryBoxDisplayable {
     static var preview: Self {
-        let filters = ["All", "Necklaces", "Earrings", "Rings"].map { JewelryBoxDisplayable.Filter(id: $0, name: $0) }
-        return .init(filters: filters)
+        let categories = ["All", "Necklaces", "Earrings", "Rings"].map { JewelryBoxDisplayable.Filter(id: $0, name: $0) }
+        return .init(filters: categories, purchases: [])
     }
 }
 
 final class JewelryBoxViewModel: ObservableObject {
     
     @Inject private var purchasesAdapter: ClientPurchasesAdapter
-    private(set) var purchases = ResultState<JewelryBoxDisplayable, ErrorDisplayable>.waiting
+    @Published private(set) var purchases = ResultState<JewelryBoxDisplayable, ErrorDisplayable>.waiting
+    @Published private(set) var stats = ResultState<[SpendingBreakdownItem], ErrorDisplayable>.waiting
     @Published var selectedFilters: Set<JewelryBoxDisplayable.Filter> = []
     @Published private(set) var selectedSort: String?
 
@@ -37,6 +38,16 @@ final class JewelryBoxViewModel: ObservableObject {
             self.purchases = .found(.preview)
         } catch {
             self.purchases = .failed(ErrorDisplayable(error))
+        }
+    }
+    
+    func fetchStats() async {
+        do {
+            try await Task.sleep(for: .milliseconds(500))
+            let items = try await self.purchasesAdapter.getStatsForClient(clientId: self.clientId)
+            self.stats = .found(items)
+        } catch {
+            self.stats = .failed(ErrorDisplayable(error))
         }
     }
     

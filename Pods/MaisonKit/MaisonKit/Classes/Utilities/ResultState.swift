@@ -1,6 +1,7 @@
 // Copyright © 2020 LVMH. All rights reserved.
 
 import Foundation
+import Combine
 
 /// An structure used to model the loading/error/success states of a view that loads its data from a remote instance.
 public enum ResultState<T, E: Error> {
@@ -131,5 +132,13 @@ extension ResultState {
         case .waiting:
             return .waiting
         }
+    }
+}
+
+extension Publisher {
+    func mapResultState<Before, After>(
+        map: @escaping (Before) -> After
+    ) -> Publishers.Map<Self, ResultState<After, ErrorDisplayable>> where Output == ResultState<Before, ErrorDisplayable> {
+        self.map { $0.map(map) }
     }
 }

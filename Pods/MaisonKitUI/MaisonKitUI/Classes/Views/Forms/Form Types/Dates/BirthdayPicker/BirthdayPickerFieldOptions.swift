@@ -46,7 +46,7 @@ struct BirthdayPickerFieldOptions {
 private extension Array {
     func repeated(count: Int) -> [Element] {
         assert(count > 0, "count must be greater than 0")
-        // swiftlint:disable syntactic_sugar
+        // swiftlint:disable:next syntactic_sugar
         return Array<[Element]>(repeating: self, count: count).flatMap { $0 }
     }
 }

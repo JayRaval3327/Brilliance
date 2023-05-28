@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 private struct BaseOrderProductsView<Label: View>: View {
 
@@ -60,8 +61,8 @@ struct OrderProductsView: View {
                             Text("\(self.productData[index].quantity)").style("title")
                         }
                         if let price = self.productData[index].price {
-                            BadgeView(title: price)
-                                .badgeViewStyle(PrimaryBadgeViewStyle(verticalPadding: 4))
+                            Tag(title: price, padded: true)
+                                .tagStyle(.primary)
                         }
                     }
                     .padding(10)

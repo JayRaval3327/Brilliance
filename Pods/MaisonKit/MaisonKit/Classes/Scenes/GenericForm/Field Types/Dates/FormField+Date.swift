@@ -38,30 +38,34 @@ public extension GenericForm.Field {
                 return validator.closure(object[keyPath: keyPath]?.date)
             }
         }()
-        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, _, error in
-            DateFormField(fieldID: id,
-                          subject: subject,
-                          title: title,
-                          timeZone: TimeZone(identifier: "UTC")!,
-                          dateComponents: .date,
-                          isExpanded: isExpanded,
-                          titleForValue: { date in
-                guard let date else {
-                    return Labels.defaultDatePlaceholder
-                }
-                return formatter.string(from: date)
-            },
-                          validator: validator,
-                          isDateOnly: true,
-                          keyPath: keyPath,
-                          error: error)
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
+            if isReadOnly {
+                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath]?.date.toString(with: formatter))
+            } else {
+                DateFormField(fieldID: id,
+                              subject: subject,
+                              title: title,
+                              timeZone: TimeZone(identifier: "UTC")!,
+                              dateComponents: .date,
+                              isExpanded: isExpanded,
+                              titleForValue: { date in
+                    guard let date else {
+                        return Labels.defaultDatePlaceholder
+                    }
+                    return formatter.string(from: date)
+                },
+                              validator: validator,
+                              isDateOnly: true,
+                              keyPath: keyPath,
+                              error: error)
+            }
         }
     }
 
     static func dateTime(id: FieldID,
                          title: String?,
                          timeZone: TimeZone = .autoupdatingCurrent,
-                         formatter: DateFormatter = .medium,
+                         formatter: DateFormatter = .dateAndTime(dateFormatter: .medium),
                          isExpanded: Bool = false,
                          validator: Validation<Date?>? = nil,
                          keyPath: WritableKeyPath<Object, DateContext?>) -> GenericForm.Field<Object> {
@@ -71,23 +75,27 @@ public extension GenericForm.Field {
                 return validator.closure(object[keyPath: keyPath]?.date)
             }
         }()
-        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, _, error in
-            DateFormField(fieldID: id,
-                          subject: subject,
-                          title: title,
-                          timeZone: timeZone,
-                          dateComponents: [.date, .hourAndMinute],
-                          isExpanded: isExpanded,
-                          titleForValue: { date in
-                guard let date else {
-                    return Labels.defaultDatePlaceholder
-                }
-                return formatter.string(from: date)
-            },
-                          validator: validator,
-                          isDateOnly: false,
-                          keyPath: keyPath,
-                          error: error)
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
+            if isReadOnly {
+                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath]?.date.toString(with: formatter))
+            } else {
+                DateFormField(fieldID: id,
+                              subject: subject,
+                              title: title,
+                              timeZone: timeZone,
+                              dateComponents: [.date, .hourAndMinute],
+                              isExpanded: isExpanded,
+                              titleForValue: { date in
+                    guard let date else {
+                        return Labels.defaultDatePlaceholder
+                    }
+                    return formatter.string(from: date)
+                },
+                              validator: validator,
+                              isDateOnly: false,
+                              keyPath: keyPath,
+                              error: error)
+            }
         }
     }
 
@@ -114,22 +122,26 @@ public extension GenericForm.Field {
                 return validator.closure(object[keyPath: keyPath]?.date)
             }
         }()
-        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, _, error in
-            DateFormField(fieldID: id,
-                          subject: subject,
-                          title: title,
-                          timeZone: timeZone,
-                          dateComponents: .hourAndMinute,
-                          isExpanded: isExpanded,
-                          titleForValue: { date in
-                guard let date else {
-                    return Labels.defaultTimePlaceholder
-                }
-                return formatter.string(from: date)
-            },
-                          validator: validator,
-                          keyPath: keyPath,
-                          error: error)
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
+            if isReadOnly {
+                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath]?.date.toString(with: formatter))
+            } else {
+                DateFormField(fieldID: id,
+                              subject: subject,
+                              title: title,
+                              timeZone: timeZone,
+                              dateComponents: .hourAndMinute,
+                              isExpanded: isExpanded,
+                              titleForValue: { date in
+                    guard let date else {
+                        return Labels.defaultTimePlaceholder
+                    }
+                    return formatter.string(from: date)
+                },
+                              validator: validator,
+                              keyPath: keyPath,
+                              error: error)
+            }
         }
     }
 }

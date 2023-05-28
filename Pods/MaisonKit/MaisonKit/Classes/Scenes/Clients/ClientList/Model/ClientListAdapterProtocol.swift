@@ -9,7 +9,7 @@ public typealias ClientListAdapter = ClientListRetriever & ClientListDeleter & C
 public protocol ClientListRetriever {
     /// Retrieves all client lists for the currently logged-in user
     /// - Returns: a publisher that will resolve to a result object with either an error or a section of client lists
-    func getClientLists() -> AnyPublisher<Result<ClientListSection, ErrorDisplayable>, Error>
+    func getClientLists() -> AnyPublisher<Result<ClientListSections, ErrorDisplayable>, Error>
 
     /// Retrieves members for the client list with the given ID, a tab ID if the list is in tabs and a cursor for pagination.
     /// - Parameters:
@@ -52,8 +52,36 @@ public protocol ClientListCreator {
     /// Creates a new client list and returns the new list's information when it's created
     /// - Parameters:
     ///   - listId: Optional. A list ID to use to update instead of creating a new list.
+    ///   - context: The context of the list
+    /// - Returns: a publisher whose output is the result that with success/failure and in the case of success the new client list.
+    func upsertClientList(listId: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher
+
+    /// Creates a new client list and returns the new list's information when it's created
+    /// - Parameters:
+    ///   - listId: Optional. A list ID to use to update instead of creating a new list.
     ///   - listName: the name of the list to be created
     ///   - listMemberIds: the list of members that will be added to the newly created list
     /// - Returns: a publisher whose output is the result that with success/failure and in the case of success the new client list.
     func upsertClientList(listId: String?, listName: String, listMemberIds: [String]) -> ClientListDisplayableResultPublisher
+
+    /// Requests the data to be shown in the form to create a new client list
+    /// This form will be presented to the user in a wizard-like style by default.
+    /// - Parameter listId: optional, if given, the form will be provided with an existing data
+    /// - Returns: A publisher, which should ideally only create one value, holding the result of retrieving the form details.
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<ClientListFormDisplayable, ErrorDisplayable>, Error>
+}
+
+public extension ClientListCreator {
+    func upsertClientList(listId: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
+        switch context {
+        case .static(let listName, let listMembersIds):
+            return self.upsertClientList(listId: listId, listName: listName, listMemberIds: listMembersIds)
+        case .dynamic:
+            return Fail(error: NotImplementedError()).eraseToAnyPublisher()
+        }
+    }
+
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<MaisonKit.ClientListFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
+    }
 }

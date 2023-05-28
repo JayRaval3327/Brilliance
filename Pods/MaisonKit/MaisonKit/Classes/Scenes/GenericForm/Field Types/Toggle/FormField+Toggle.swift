@@ -7,6 +7,13 @@ import Combine
 
 public extension GenericForm.Field {
 
+    private enum Labels {
+        static var trueValue: String { MKLocalizedString("generic-form.readonly.bool.value.true.title",
+                                                         comment: "The title for true value in a boolean generic form field") }
+        static var falseValue: String { MKLocalizedString("generic-form.readonly.bool.value.false.title",
+                                                         comment: "The title for false value in a boolean generic form field") }
+    }
+
     /// Creates a generic form toggle with an interface of the default iOS toggle
     /// - Parameters:
     ///   - id: the stable identifier for the field. This is used to compare it with errors retrived when validating and showing the correct state.
@@ -19,13 +26,17 @@ public extension GenericForm.Field {
                        validator: Validation<Bool>? = nil,
                        keyPath: WritableKeyPath<Object, Bool>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
-        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, _, error in
-            return ToggleFormField(fieldID: id,
-                                   subject: subject,
-                                   title: title,
-                                   validator: validator,
-                                   error: error,
-                                   keyPath: keyPath)
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
+            if isReadOnly {
+                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath] == true ? Labels.trueValue : Labels.falseValue)
+            } else {
+                ToggleFormField(fieldID: id,
+                                subject: subject,
+                                title: title,
+                                validator: validator,
+                                error: error,
+                                keyPath: keyPath)
+            }
         }
     }
 
@@ -41,14 +52,18 @@ public extension GenericForm.Field {
                          validator: Validation<Bool>? = nil,
                          keyPath: WritableKeyPath<Object, Bool>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
-        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, _, error in
-            return ToggleFormField(fieldID: id,
-                                   subject: subject,
-                                   title: title,
-                                   validator: validator,
-                                   error: error,
-                                   keyPath: keyPath)
-            .formTypeToggleStyle(.checkbox)
+        return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
+            if isReadOnly {
+                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath] == true ? Labels.trueValue : Labels.falseValue)
+            } else {
+                ToggleFormField(fieldID: id,
+                                subject: subject,
+                                title: title,
+                                validator: validator,
+                                error: error,
+                                keyPath: keyPath)
+                .formTypeToggleStyle(.checkbox)
+            }
         }
     }
 }
@@ -91,7 +106,6 @@ private struct ToggleFormField<Object>: View {
     var body: some View {
         FormField(title: nil,
                   showRequiredIndicator: self.validator?.showIndicator ?? false,
-                  tag: nil,
                   state: FormFieldState(error: self.error, value: self.value, isEnabled: self.isEnabled),
                   message: self.error?.message,
                   content: {

@@ -23,7 +23,7 @@ public extension Accordion {
         ///   - maxHeight: Optional. The item maximum height. In case the height should be higher there will be a scroll.
         ///   - body: The view that represents the content in the accordion item. Usually this view will be hidden to start with and will
         /// appear when the title is tapped.
-        public init(id: String = UUID().uuidString, title: String, maxHeight: CGFloat? = nil, body: any View) {
+        public init(id: String = UUID().uuidString, title: String, maxHeight: CGFloat? = nil, body: (any View)) {
             self.id = id
             self.title = title
             self.maxHeight = maxHeight
@@ -37,7 +37,7 @@ public extension Accordion {
         ///   - maxHeight: Optional. The item maximum height. In case the height should be higher there will be a scroll.
         ///   - body: The view that represents the content in the accordion item. Usually this view will be hidden to start with and will
         /// appear when the title is tapped.
-        public init(id: String = UUID().uuidString, title: String, maxHeight: CGFloat? = nil, body: () -> any View) {
+        public init(id: String = UUID().uuidString, title: String, maxHeight: CGFloat? = nil, body: () -> (any View)) {
             self.id = id
             self.title = title
             self.maxHeight = maxHeight

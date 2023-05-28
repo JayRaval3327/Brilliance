@@ -74,6 +74,13 @@ public extension DateFormatter {
         return formatter
     }()
 
+    /// Date and time formatter
+    /// - Parameter dateFormatter: the date formatter
+    /// - Returns: A formatted string that concats the date and the time formatters
+    static func dateAndTime(dateFormatter: DateFormatter) -> DateFormatter {
+        return DateAndTimeFormatter(dateFormatter: dateFormatter)
+    }
+
     /// A formatter for time ranges
     /// Formats dates typically numeric only with just the time: "5.00 - 6.00".
     static let shortTimeRangeFormatter: DateIntervalFormatter = {
@@ -95,5 +102,31 @@ public extension DateFormatter {
         let formatter = DateFormatter.buildDateFormatter(style: style)
         formatter.timeZone = TimeZone(abbreviation: "UTC")
         return formatter
+    }
+}
+
+private final class DateAndTimeFormatter: DateFormatter {
+
+    enum Labels {
+        static let fullDateAndTime = MKLocalizedString("formatters.full-date-time.format",
+                                                       comment: "The full date and time format. The first placeholder is the date and the second placeholder is the time.")
+    }
+
+    private let dateFormatter: DateFormatter
+
+    init(dateFormatter: DateFormatter) {
+        self.dateFormatter = dateFormatter
+        super.init()
+    }
+
+    required init?(coder: NSCoder) {
+        self.dateFormatter = .medium
+        super.init()
+    }
+
+    override func string(from date: Date) -> String {
+        return String(format: Labels.fullDateAndTime,
+                      self.dateFormatter.string(from: date),
+                      DateFormatter.timeOnlyFormatter.string(from: date))
     }
 }

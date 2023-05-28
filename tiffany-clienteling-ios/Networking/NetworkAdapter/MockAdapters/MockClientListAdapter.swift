@@ -7,6 +7,40 @@ import SwiftUI
 import StylableSwiftUI
 
 struct MockClientListAdapter: ClientListAdapter {
+    
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<ClientListFormDisplayable, ErrorDisplayable>, Error> {
+        let form = ClientListFormDisplayable(
+            page: GenericForm.Page(
+                id: UUID().uuidString,
+                sections: [
+                    GenericForm.Section(title: "General", fields: [
+                        .text(id: "listName", title: "ListName", validator: .required,  keyPath: \.listName),
+                        .toggle(id: "liveUpdated", title: "Live Updated", keyPath: \.liveUpdated)
+                        
+                    ]),
+                    GenericForm.Section(title: "10K Segmnet", fields: [
+                        .multiSelectionCloudFormField(id: "segment",
+                                                      title: nil,
+                                                      items: (0...20).map { SelectionListItem(id: "\($0)", title: "Item \($0)")},
+                                                      keyPath: \.segments)
+                    ]),
+                    GenericForm.Section(title: "Contactable", fields: [
+                        .singleSelectionCloudFormField(id: "contactable", title: nil, items: [
+                            .init(id: "Yes", title: "Yes"),
+                            .init(id: "no", title: "No")
+                        ], keyPath: \.contactable),
+                        .toggle(id: "transactedWith", title: "Clients I transacted with", keyPath: \.transactedWith)
+                    ])
+                ]),
+            data: AnyFormData(data: ["liveUpdated": true,
+                                     "transactedWith": true])
+        )
+        
+        return Just(.success(form))
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
+    }
+    
     func getAllClientListMembers(listID: String) -> AnyPublisher<Result<[ClientMemberDisplayable], MaisonKit.ErrorDisplayable>, Error> {
         return Just(.success(ClientMemberDisplayable.fromClientsJSONExample(isFeatured: false, cursor: nil, sortBy: nil, fetchAll: true).0))
             .setFailureType(to: Error.self)
@@ -28,7 +62,7 @@ struct MockClientListAdapter: ClientListAdapter {
             .eraseToAnyPublisher()
     }
     
-    func getClientLists() -> AnyPublisher<Result<ClientListSection, ErrorDisplayable>, Error> {
+    func getClientLists() -> AnyPublisher<Result<ClientListSections, ErrorDisplayable>, Error> {
         let featuredLists: [ClientListDisplayable] = [
             createClassicFeaturedList(cursor: nil, includeMembers: false), createTabbedFeaturedList(cursor: nil, includeMembers: false)
         ]
@@ -40,19 +74,18 @@ struct MockClientListAdapter: ClientListAdapter {
             createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false),
             createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false)
         ]
-        let featured = ClientListSectionDisplayable(title: "Featured lists",
-                                                           listTypeIdentifier: "identifier",
-                                                           clientLists: featuredLists)
         let personal = ClientListSectionDisplayable(title: "Personal lists",
-                                                           listTypeIdentifier: "identifier2",
-                                                           clientLists: personalLists)
-        let global = ClientListSectionDisplayable(title: "Global lists",
-                                                  actions: [.createClientListAction()],
-                                                  listTypeIdentifier: "identifier3",
-                                                  clientLists: featuredLists + personalLists,
-                                                  presenter: .paged())
-        return Just(.success(ClientListSection(personal: personal,
-                                               allSections: [global, featured])))
+                                                    listTypeIdentifier: "identifier2",
+                                                    clientLists: personalLists)
+        let storeSection = ClientListSectionDisplayable(title: "Store lists",
+                                                    actions: [.createStaticAndDynamicListsMenuAction()],
+                                                    listTypeIdentifier: "identifier",
+                                                    clientLists: featuredLists)
+        let store = ClientListSectionPresentable(clientListSectionDisplayable: storeSection, builder: .featured)
+        let globalSection = ClientListSectionDisplayable(title: "Global Lists", listTypeIdentifier: "identifier3", clientLists: featuredLists + personalLists)
+        let global = ClientListSectionPresentable(clientListSectionDisplayable: globalSection, builder: .paged())
+        return Just(.success(ClientListSections(personal: personal,
+                                                allSections: [global, store])))
         .setFailureType(to: Error.self)
         .delay(for: 0.2, scheduler: DispatchQueue.main)
         .eraseToAnyPublisher()

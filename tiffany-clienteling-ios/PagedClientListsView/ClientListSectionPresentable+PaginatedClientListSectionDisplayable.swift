@@ -5,7 +5,7 @@ import SwiftUI
 import MaisonKit
 
 /// A paged client list section presenter
-public struct PaginatedClientListSection: ClientListSectionPresentable {
+public struct PaginatedClientListSection: ClientListSectionBuilder {
 
     private let numberOfItemsPerPage: Int
 
@@ -21,18 +21,16 @@ public struct PaginatedClientListSection: ClientListSectionPresentable {
     ///   - clientLists: The client lists of the section
     ///   - didTapClientList: closure to perform when a client list gets selected
     /// - Returns: a new `View` for the client lists
-    public func makeBody(clientLists: [ClientListDisplayable], didTapClientList: @escaping (ListID) -> Void) -> any View {
-        PagedClientListsView(clientLists: clientLists,
-                             numberOfItemsInGroup: self.numberOfItemsPerPage,
-                             presentMemberListScene: didTapClientList)
+    public func makeBody(clientLists: [ClientListDisplayable], didTapClientList: @escaping (ListID) -> Void) -> some View {
+        PagedClientListsView(clientLists: clientLists, numberOfItemsInGroup: self.numberOfItemsPerPage, presentMemberListScene: didTapClientList)
     }
 }
 
-public extension ClientListSectionPresentable where Self == PaginatedClientListSection {
+public extension ClientListSectionBuilder where Self == PaginatedClientListSection {
     /// Creates a paginated client list section with a title and a number of lists per page
     /// - Parameters:
     ///   - numberOfItemsPerPage: the number of items to display for each page, the default is 4
-    static func paged(numberOfItemsPerPage: Int = 4) -> ClientListSectionPresentable {
+    static func paged(numberOfItemsPerPage: Int = 4) -> any ClientListSectionBuilder {
         PaginatedClientListSection(numberOfItemsPerPage: numberOfItemsPerPage)
     }
 }

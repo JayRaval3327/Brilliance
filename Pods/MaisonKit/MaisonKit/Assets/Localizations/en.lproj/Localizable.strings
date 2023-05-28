@@ -158,8 +158,12 @@
 "choose-assets.save.error.message" = "Saving assets failed. Please try again.";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "Saving failed";
+/* Title of the create dynamic list button */
+"client-list.create-dynamic-list.button.title" = "Create dynamic list";
 /* Title of the create list button */
 "client-list.create-list.button.title" = "Create list";
+/* Title of the create static list button */
+"client-list.create-static-list.button.title" = "Create static list";
 /* Title for alert button to show confirmation of removing a client from a list */
 "client-list.delete-confirmation.button.title" = "Remove client";
 /* Message for alert to show confirmation of removing a client from a list including the client name */
@@ -420,8 +424,6 @@
 "clients.search.empty.subtitle" = "Unfortunately we could not find any clients matching the criteria.";
 /* Empty view title when there are no clients */
 "clients.search.empty.title" = "No matches found";
-/* Title for the client search navigation bar when accessed from the client list form */
-"clients.search.form.navigationBar.title" = "Select Clients";
 /* Title for the navigation bar button that cancel the client search */
 "clients.search.navigationBar.leading.cancel" = "Cancel";
 /* Placeholder for the search bar while searching for clients */
@@ -512,6 +514,8 @@
 "form.signature.title" = "Signature";
 /* The format to use when creating a date and slot string. The first placeholder is the date and the second placeholder is the time interval. */
 "formatters.date-and-slot.format" = "%1$@ at %2$@";
+/* The full date and time format. The first placeholder is the date and the second placeholder is the time. */
+"formatters.full-date-time.format" = "%1$@, %2$@";
 /* The full date format to use for past date format. The first placeholder is the date and the second placeholder is the time. */
 "formatters.past-date.full-date-time.format" = "%1$@, %2$@";
 /* The format to use for past date format when the date is in the past 59 seconds */
@@ -574,10 +578,16 @@
 "generic-form.picklist.default-title" = "Select";
 /* The default message for a picklist when validation failed */
 "generic-form.picklist.validation-failed.message" = "Validation failed";
+/* The title for false value in a boolean generic form field */
+"generic-form.readonly.bool.value.false.title" = "No";
+/* The title for true value in a boolean generic form field */
+"generic-form.readonly.bool.value.true.title" = "Yes";
 /* Message for alert shown when saving a generic form */
 "generic-form.save.error.message" = "Saving form failed. Please try again.";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "Saving failed";
+/* The default error message to show on a selectedClients form field when validation fails */
+"generic-form.select-clients.validation.error.message" = "Invalid value";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "Invalid value";
 /* The default placeholder for the time field in generic form */
@@ -602,8 +612,6 @@
 "list.form-field.list-name.placeholder" = "Name your new list";
 /* Title for the name field in the form */
 "list.form-field.list-name.title" = "List name";
-/* Text to show when there are no clients selected */
-"list.form-field.selected-clients.no-clients-selected" = "No clients selected";
 /* Title for the selected clients field in the form */
 "list.form-field.selected-clients.title" = "Select clients";
 /* The title of the login button in the login screen */
@@ -1024,8 +1032,6 @@
 "product-details.stock-information.caption.show" = "Tap to show stock values";
 /* The title to show on the stock details button */
 "product-details.stock-information.details-button.title" = "Check Stock Details";
-/* The format to use when too many colors are available and we have to show a number instead of the colors. */
-"product-list.cell.additional-colors.format" = "+%1$@";
 /* The text to show for the filter done button in product lists */
 "product-list.filter.done.title" = "Done";
 /* The text to show for the sort done button in product lists */

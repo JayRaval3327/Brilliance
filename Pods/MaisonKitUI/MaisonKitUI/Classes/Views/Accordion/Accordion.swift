@@ -13,7 +13,7 @@ public struct Accordion: View {
     /// and each of the items in the `initiallyExpandedItemIDs` will be shown as expanded to start with.
     /// - Parameters:
     ///   - items: The items in the accordion. Each item will have a title and a body.
-    ///   - initiallyExpandedItems: A set of initially-expanded item IDs
+    ///   - initiallyExpandedItemIDs: A set of initially-expanded item IDs
     public init(items: [Accordion.Item], initiallyExpandedItemIDs: Set<Accordion.Item.ID> = []) {
         self.items = items
         self.expandedItemIDs = initiallyExpandedItemIDs
@@ -106,4 +106,5 @@ struct Accordion_Previews: PreviewProvider {
         .inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)
     }
 }
+// swiftlint:enable line_length
 #endif

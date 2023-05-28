@@ -2,17 +2,9 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 public struct ProductListCellView: View {
-
-    private enum Constants {
-        static let numberOfColorsToDisplay = 5
-    }
-
-    private enum Labels {
-        static let additionalColorsFormat = MKLocalizedString("product-list.cell.additional-colors.format",
-                                                              comment: "The format to use when too many colors are available and we have to show a number instead of the colors.")
-    }
 
     public let cellDisplayable: ProductListCellDisplayable
 
@@ -31,10 +23,10 @@ public struct ProductListCellView: View {
                             .style("body")
                     }
                     self.buildInfoTableSection()
-                    Spacer()
                     if !self.cellDisplayable.availableColors.isEmpty {
                         self.buildColorSection()
                     }
+                    Spacer()
                     self.buildPricingSection(price: self.cellDisplayable.price, salePrice: self.cellDisplayable.salePrice)
                 }
                 Spacer(minLength: 0)
@@ -44,31 +36,7 @@ public struct ProductListCellView: View {
 
     @ViewBuilder
     private func buildColorSection() -> some View {
-        StylableGroup("color") {
-            HStack(alignment: .top, spacing: 5) {
-                ForEach(0..<self.cellDisplayable.availableColors.prefix(Constants.numberOfColorsToDisplay).count, id: \.self) { index in
-                    self.buildAvailableColorView(at: index)
-                }
-                if self.cellDisplayable.availableColors.count > Constants.numberOfColorsToDisplay {
-                    StylableGroup("info") {
-                        Text(String(format: Labels.additionalColorsFormat,
-                                    "\(self.cellDisplayable.availableColors.count - Constants.numberOfColorsToDisplay)"))
-                            .style("title")
-                    }
-                }
-                Spacer()
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func buildAvailableColorView(at index: Int) -> some View {
-        StylableGroup("color-item") {
-            self.cellDisplayable.availableColors[index].makeBody()
-                .frame(width: 16, height: 16)
-                .style("background")
-                .eraseToAnyView()
-        }
+        ColorRange(items: self.cellDisplayable.availableColors, additionalItemsFormat: "+%@")
     }
 
     @ViewBuilder

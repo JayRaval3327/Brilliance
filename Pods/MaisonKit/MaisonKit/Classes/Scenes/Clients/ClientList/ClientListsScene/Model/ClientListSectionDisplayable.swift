@@ -13,8 +13,6 @@ public struct ClientListSectionDisplayable: Identifiable {
     public var clientLists: [ClientListDisplayable]
     /// The type of list this is. This is a human-readable value, usually used for reporting and analytics.
     public let listTypeIdentifier: String
-    /// Client List section protocol for building the section in the main client lists page.
-    public let presenter: any ClientListSectionPresentable
 
     /// creates a new `ClientListSectionDisplayable` with given client lists and with a presenter
     /// - Parameters:
@@ -22,16 +20,13 @@ public struct ClientListSectionDisplayable: Identifiable {
     ///   - actions: Available actions related to this section
     ///   - listTypeIdentifier: The type of list this is. This is a human-readable value, usually used for reporting and analytics.
     ///   - clientLists: the array of client lists that will be shown in this client list
-    ///   - presenter: Client List section protocol for building the section in the main client lists page.
     public init(title: String,
                 actions: [ClientListSectionAction] = [],
                 listTypeIdentifier: String,
-                clientLists: [ClientListDisplayable],
-                presenter: any ClientListSectionPresentable = .featured) {
+                clientLists: [ClientListDisplayable]) {
         self.title = title
         self.actions = actions
         self.clientLists = clientLists
         self.listTypeIdentifier = listTypeIdentifier
-        self.presenter = presenter
     }
 }

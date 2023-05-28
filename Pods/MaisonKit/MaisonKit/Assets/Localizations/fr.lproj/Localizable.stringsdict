@@ -50,6 +50,22 @@
         <string>%li produits</string>
       </dict>
     </dict>
+    <key>generic-form.select-clients.value.number-of-clients</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@clients@</string>
+      <key>clients</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>1 client</string>
+        <key>other</key>
+        <string>%li clients</string>
+      </dict>
+    </dict>
     <key>list.form-field.selected-clients.number-of-clients</key>
     <dict>
       <key>NSStringLocalizedFormatKey</key>

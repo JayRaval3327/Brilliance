@@ -62,6 +62,7 @@ public struct FormTypePicklistStyleConfiguration {
         private let source: ImageSource
 
         /// Creates a new `Icon` for the picklist
+        /// - Parameter source: The source of the image
         public init(source: ImageSource) {
             self.source = source
         }

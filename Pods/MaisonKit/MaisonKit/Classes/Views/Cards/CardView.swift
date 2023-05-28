@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 /// A view resembling a "card" with a background image, a text view at the top
 /// and two text views at the bottom.
@@ -81,8 +82,8 @@ public struct CardView: View {
     private func tag(text: String) -> some View {
         VStack {
             HStack {
-                BadgeView(title: text)
-                    .badgeViewStyle(SecondaryBadgeViewStyle())
+                Tag(title: text)
+                    .tagStyle(.secondary)
                     .padding(10)
                 Spacer()
             }

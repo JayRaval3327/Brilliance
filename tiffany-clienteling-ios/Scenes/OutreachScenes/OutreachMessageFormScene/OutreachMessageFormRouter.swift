@@ -3,7 +3,7 @@
 import Foundation
 import MaisonKit
 /// The router for the outreach message form scene
-public protocol OutreachMessageFormRouter {
+protocol OutreachMessageFormRouter {
 
     /// Presents the instructions scene
     /// - Parameter instructionsData: Bunch of data needed by the scene
@@ -13,7 +13,7 @@ public protocol OutreachMessageFormRouter {
     /// - Parameters:
     ///   - messageData: the data to populate the message with
     ///   - onDone: a closure to invoke when the message has been sent
-    func presentSMSComposer(messageData: MessageData, onDone: @escaping (CancellableResult) -> Void)
+    func presentSMSComposer(messageData: MaisonKit.MessageData, onDone: @escaping (CancellableResult) -> Void)
 
     /// Presents the mail composer screen
     /// - Parameters:
@@ -35,7 +35,7 @@ final class DefaultOutreachMessageFormRouter: Router<OutreachMessageFormViewCont
         self.push(controller)
     }
 
-    func presentSMSComposer(messageData: MessageData, onDone: @escaping (CancellableResult) -> Void) {
+    func presentSMSComposer(messageData: MaisonKit.MessageData, onDone: @escaping (CancellableResult) -> Void) {
         let descriptor = SMSComposerRouteDescriptor(messageData: messageData) { [weak self] controller, result in
             self?.dismissControllerIfNeeded(controller, result: result)
             onDone(result)
