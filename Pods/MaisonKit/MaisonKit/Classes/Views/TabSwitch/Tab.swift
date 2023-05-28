@@ -2,17 +2,8 @@
 
 import Foundation
 
-protocol Tabbed: Identifiable {
-    var title: String { get }
-    var badge: String? { get }
-}
-
-extension SelectionListItem: Tabbed {
-    var badge: String? { nil }
-}
-
 /// The representation of a single tab in a `TabSwitch`.
-struct Tab: Tabbed {
+struct Tab: Identifiable {
 
     /// The stable identity of the entity associated with this instance.
     let id: String

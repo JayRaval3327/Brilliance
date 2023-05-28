@@ -2433,7 +2433,7 @@ extension Stylist {
         stylist.addStyle(identifier: "button-filters/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
-                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.8, green: 0.8, blue: 0.8, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.91, green: 0.91, blue: 0.92, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
                 .clipShape(RoundedRectangle(cornerRadius: 25))
         }
         stylist.addStyle(identifier: "button-filters/title") {
@@ -3189,6 +3189,65 @@ extension Stylist {
                 .frame(alignment: .center)
                 .withTextCase(.none)
         }
+        stylist.addStyle(identifier: "form-type-button/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.91, green: 0.91, blue: 0.92, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+        }
+        stylist.addStyle(identifier: "form-type-button/badge/title") {
+            $0
+                .font(Font.custom("SantralW01-Light", size: 12))
+                .foregroundColor(Color(red: 0.12, green: 0.14, blue: 0.23, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "form-type-button/info/title") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 12))
+                .foregroundColor(Color(red: 0.12, green: 0.14, blue: 0.23, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "form-type-button[disabled]/background") {
+            $0
+                .background(Color(red: 0.91, green: 0.91, blue: 0.92, opacity: 1).overlay(Color(red: 1, green: 1, blue: 1, opacity: 0.5)))
+                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.91, green: 0.91, blue: 0.92, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+        }
+        stylist.addStyle(identifier: "form-type-button[disabled]/badge/title") {
+            $0
+                .font(Font.custom("SantralW01-Light", size: 12))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "form-type-button[disabled]/info/title") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 12))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "form-type-button[selected]/background") {
+            $0
+                .background(Color(red: 0.51, green: 0.85, blue: 0.82, opacity: 1))
+        }
+        stylist.addStyle(identifier: "form-type-button[selected]/title") {
+            $0
+                .font(Font.custom("SantralW01-Regular", size: 12))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "graph-item/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
@@ -3449,11 +3508,11 @@ extension Stylist {
             $0
                 .styleText { text in
                     text
-                        .tracking(0.2000000000000001)
+                        .tracking(0.1764705882352942)
                 }
-                .font(Font.custom("SFProDisplay-Regular", size: 17))
+                .font(Font.custom("SantralW01-Regular", size: 15))
                 .foregroundColor(Color(red: 0.65, green: 0.66, blue: 0.7, opacity: 1))
-                .lineSpacing(5)
+                .lineSpacing(7)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.none)
@@ -7481,6 +7540,57 @@ extension UIKitStyleContainer {
                             .textCase(.none)
                     ]
                 }
+                container.addProperty(identifier: "form-type-button/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "form-type-button/badge/title") {
+                    return [
+                            .textColor(UIColor(red: 0.1235505566000938, green: 0.1434680819511414, blue: 0.2327242195606232, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Light", size: 12)!),
+                            .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "form-type-button/info/title") {
+                    return [
+                            .textColor(UIColor(red: 0.1235505566000938, green: 0.1434680819511414, blue: 0.2327242195606232, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 12)!),
+                            .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "form-type-button[disabled]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.9137254901960784, green: 0.9137254901960784, blue: 0.9215686274509803, alpha: 1)),
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 0.5))
+                    ]
+                }
+                container.addProperty(identifier: "form-type-button[disabled]/badge/title") {
+                    return [
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Light", size: 12)!),
+                            .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "form-type-button[disabled]/info/title") {
+                    return [
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 12)!),
+                            .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "form-type-button[selected]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.5058823529411764, green: 0.8470588235294118, blue: 0.8156862745098039, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "form-type-button[selected]/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 12)!),
+                            .textCase(.none)
+                    ]
+                }
                 container.addProperty(identifier: "graph-item/background") {
                     return [
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
@@ -7693,9 +7803,9 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "input[disabled]/title") {
                     return [
                             .textColor(UIColor(red: 0.6510528922080994, green: 0.6585400104522705, blue: 0.6951061487197876, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Regular", size: 17)!),
+                            .font(UIFont(name: "SantralW01-Regular", size: 15)!),
                             .textCase(.none),
-                            .kerning(0.2000000000000001)
+                            .kerning(0.1764705882352942)
                     ]
                 }
                 container.addProperty(identifier: "input[error]/divider/background") {
