@@ -7,6 +7,7 @@
 
 import UIKit
 import MaisonKit
+import Combine
 
 final class OutreachAssetSelectionViewController: StylableViewController<OutreachAssetSelectionView> {
     
@@ -16,7 +17,9 @@ final class OutreachAssetSelectionViewController: StylableViewController<Outreac
         static let navigationBarCancelButtonTitle = MKLocalizedString("outreach.asset-selection.navigationBar.leading.title",
                                                                     comment: "Title for the navigation bar button that cancel the asset selection")
         static let navigationBarNextButtonTitle = MKLocalizedString("outreach.asset-selection.navigationBar.trailing.title",
-                                                                    comment: "Title for the navigation bar button that moves from template editing to as")
+                                                                    comment: "Title for the navigation bar button that moves from asset selection to instructions page")
+        static let navigationBarFinishButtonTitle = MKLocalizedString("outreach.asset-selection.navigationBar.trailing.title.finish",
+                                                                      comment: "Title for the navigation bar button that moves from asset selection to sending a message")
     }
     
     var viewModel: OutreachAssetSelectionViewModel! {
@@ -24,6 +27,8 @@ final class OutreachAssetSelectionViewController: StylableViewController<Outreac
             self.childView = OutreachAssetSelectionView(viewModel: viewModel)
         }
     }
+
+    private var cancellable: AnyCancellable?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -33,6 +38,12 @@ final class OutreachAssetSelectionViewController: StylableViewController<Outreac
 //                                                   action: { self.navigationController?.popViewController(animated: true) }))
         self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarNextButtonTitle),
                                                     action: { [weak self] in self?.viewModel.didTapNext() }))
+        
+        self.cancellable = self.viewModel.$selectedAssetId.sink { item in
+            self.setRightBarButtonItem(NavigationButton(title: .text(item != nil ? Labels.navigationBarNextButtonTitle : Labels.navigationBarFinishButtonTitle),
+                                                        action: { [weak self] in self?.viewModel.didTapNext() }))
+        }
+        
         self.viewModel.fetchAssets()
     }
                                                     

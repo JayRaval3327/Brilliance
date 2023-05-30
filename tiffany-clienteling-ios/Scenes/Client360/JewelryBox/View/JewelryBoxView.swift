@@ -29,7 +29,6 @@ final class PreviewManager {
 
 struct JewelryBoxView: View {
     @ObservedObject private var viewModel: JewelryBoxViewModel
-    @State private var selection: Int = 0
     
     private enum Labels {
         static let sortTitle = MKLocalizedString("jewelry-box.toolbar.sort.title", comment: "The text to show on the sort button in jewelry box")
@@ -150,26 +149,6 @@ struct JewelryBoxView: View {
                                            categories: categories),
                       lineWidth: 10)
         }
-    }
-    
-    private func buildMultiValueBar() -> some View {
-        let data = MultiValueBarStat(
-            data: .init(
-                title: "Purchases",
-                value: "25.170$",
-                subtitle: "in 6 categories",
-                categoriesSection: .init(
-                    numberOfColumns: 2,
-                    items: [
-                        .init(value: 33, color: .blue, title: "Rings", subtitle: "33%"),
-                        .init(value: 29, color: .green, title: "Bracelets", subtitle: "33%"),
-                        .init(value: 15, color: .yellow, title: "Earrings", subtitle: "33%")
-                        
-                    ]
-                )
-            )
-        )
-        return data.makeBody()
     }
 }
 

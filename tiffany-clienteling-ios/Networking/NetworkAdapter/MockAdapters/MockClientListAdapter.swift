@@ -32,8 +32,7 @@ struct MockClientListAdapter: ClientListAdapter {
                         .toggle(id: "transactedWith", title: "Clients I transacted with", keyPath: \.transactedWith)
                     ])
                 ]),
-            data: AnyFormData(data: ["liveUpdated": true,
-                                     "transactedWith": true])
+            data: AnyFormData(data: [:])
         )
         
         return Just(.success(form))
@@ -116,7 +115,13 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
     }
 
     private func createClassicFeaturedList(cursor: String?, sortBy: SelectedSortValue? = nil, includeMembers: Bool = true) -> ClientListDisplayable {
-        let backgroundImage = ImageSource.url(URL(string: "https://source.unsplash.com/random")!)
+//        let backgroundImage = ImageSource.url(URL(string: "https://source.unsplash.com/random")!)
+        let backgroundImage: ImageSource = {
+            if let randomUrl = MockData.getMockAssets().randomElement() {
+                return .url(randomUrl)
+            }
+            return .url(URL(string: "https://picsum.photos/200")!)
+        }()
         var (members, newCursor) = ClientMemberDisplayable.fromClientsJSONExample(isFeatured: true, cursor: cursor, sortBy: sortBy)
 
         // Initial load, so we add the two examples at the top
@@ -137,7 +142,7 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
     }
 
     private func createTabbedFeaturedList(cursor: String?, sortBy: SelectedSortValue? = nil, includeMembers: Bool = true) -> ClientListDisplayable {
-        let backgroundImage = ImageSource.url(URL(string: "https://source.unsplash.com/random")!)
+        let backgroundImage: ImageSource = .url(MockData.getMockAssets().randomElement()!)
         var (members, newCursor) = ClientMemberDisplayable.fromClientsJSONExample(isFeatured: true, cursor: cursor, sortBy: sortBy)
 
         // Initial load, so we add the two examples at the top
@@ -160,6 +165,12 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
                                            cursor: String?,
                                            sortBy: SelectedSortValue? = nil,
                                            includeMembers: Bool = true) -> ClientListDisplayable {
+        let backgroundImage: ImageSource = {
+            if let randomUrl = MockData.getMockAssets().randomElement() {
+                return .url(randomUrl)
+            }
+            return .url(URL(string: "https://picsum.photos/200")!)
+        }()
         var (members, newCursor) = ClientMemberDisplayable.fromClientsJSONExample(isFeatured: false, cursor: cursor, sortBy: sortBy)
 
         // Initial load, so we add the two examples at the top
@@ -170,9 +181,10 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
         return ClientListDisplayable(id: listID ?? "classic-personal",
                                      listInfo: ClientListDisplayable.ListInfo(title: listName ?? "Classic personal",
                                                                               subtitle: nil,
-                                                                              backgroundImage: nil,
+                                                                              backgroundImage: backgroundImage,
                                                                               tag: nil,
                                                                               isEditable: true),
+                                     
                                      members: includeMembers ? members : nil,
                                      totalNumberOfClients: 68,
                                      sortItems: .alphabetic,
@@ -182,6 +194,7 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
 
     private func createTabbedPersonalList(cursor: String?, sortBy: SelectedSortValue? = nil, includeMembers: Bool = true) -> ClientListDisplayable {
         var (members, newCursor) = ClientMemberDisplayable.fromClientsJSONExample(isFeatured: false, cursor: cursor, sortBy: sortBy)
+        let backgroundImage: ImageSource = .url(MockData.getMockAssets().randomElement()!)
 
         // Initial load, so we add the two examples at the top
         if cursor == nil {
@@ -191,7 +204,7 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
         return ClientListDisplayable(id: "tabbed-personal",
                                      listInfo: ClientListDisplayable.ListInfo(title: "Tabbed personal",
                                                                               subtitle: nil,
-                                                                              backgroundImage: nil,
+                                                                              backgroundImage: backgroundImage,
                                                                               tag: nil,
                                                                               isEditable: true),
                                      tabs: includeMembers ? .tabsDisplayable(members: members, newCursor: newCursor) : nil,

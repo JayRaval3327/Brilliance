@@ -1,0 +1,23 @@
+// 
+//  NotesAndPreferencesScene.swift
+//  tiffany-clienteling-ios
+//
+//  Created by Yona Harel on 29/05/2023.
+//
+import MaisonKit
+
+struct NotesAndPreferencesScene: Scene {
+
+    init() {}
+
+    func createViewController() -> NotesAndPreferencesViewController {
+        return NotesAndPreferencesViewController()
+    }
+
+    func configure(controller: NotesAndPreferencesViewController,
+                   using factory: SceneFactory) {
+        let router = DefaultNotesAndPreferencesRouter(controller: controller, factory: factory)
+        let viewModel = NotesAndPreferencesViewModel(router: router)
+        controller.viewModel = viewModel
+    }
+}

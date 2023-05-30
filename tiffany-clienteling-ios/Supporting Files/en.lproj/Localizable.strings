@@ -92,8 +92,10 @@
 "outreach.asset-selection.navigationBar.leading.title" = "Cancel";
 /* Title for the screen where the user selects assets */
 "outreach.asset-selection.navigationBar.title" = "3 of 3";
-/* Title for the navigation bar button that moves from template editing to as */
+/* Title for the navigation bar button that moves from asset selection to instructions page */
 "outreach.asset-selection.navigationBar.trailing.title" = "Next";
+/* Title for the navigation bar button that moves from asset selection to sending a message */
+"outreach.asset-selection.navigationBar.trailing.title.finish" = "Send";
 /* Title for the outreach message form scene */
 "outreach.message.form.navigationBar.title" = "2 of 3";
 /* The heading title to show above the message form view */
