@@ -56,7 +56,6 @@
 		F2124D222A03E928005A39DE /* JewelryBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2124D1D2A03E928005A39DE /* JewelryBoxView.swift */; };
 		F2124D232A03E928005A39DE /* JewelryBoxViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2124D1E2A03E928005A39DE /* JewelryBoxViewModel.swift */; };
 		F221EBAC2A02878A005355F6 /* GoogleService-Info-Prod.plist in Resources */ = {isa = PBXBuildFile; fileRef = F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */; };
-		F221EBB42A028EB2005355F6 /* GoogleService-Info-Dev.plist in Resources */ = {isa = PBXBuildFile; fileRef = F221EBB32A028EB2005355F6 /* GoogleService-Info-Dev.plist */; };
 		F221EBC22A029017005355F6 /* ClientMemberDisplayable+Examples.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBB82A029017005355F6 /* ClientMemberDisplayable+Examples.swift */; };
 		F221EBC32A029017005355F6 /* MockClientsAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBB92A029017005355F6 /* MockClientsAdapter.swift */; };
 		F221EBC42A029017005355F6 /* MockClient360Adapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBA2A029017005355F6 /* MockClient360Adapter.swift */; };
@@ -764,6 +763,7 @@
 		F29F85672A24DA8F007F8938 /* NotesAndPreferencesTabFormScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85612A24DA8F007F8938 /* NotesAndPreferencesTabFormScene.swift */; };
 		F29F85682A24DA8F007F8938 /* NotesAndPreferencesTabFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85622A24DA8F007F8938 /* NotesAndPreferencesTabFormView.swift */; };
 		F29F85692A24DA8F007F8938 /* NotesAndPreferencesTabFormViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85632A24DA8F007F8938 /* NotesAndPreferencesTabFormViewModel.swift */; };
+		F29F856C2A2658BC007F8938 /* GoogleService-Info-Dev.plist in Resources */ = {isa = PBXBuildFile; fileRef = F29F856B2A2658BC007F8938 /* GoogleService-Info-Dev.plist */; };
 		F2A8828B2A0A919D00EDCC5F /* JewelryBoxRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A8828A2A0A919D00EDCC5F /* JewelryBoxRouter.swift */; };
 		F2A882922A0B8F8700EDCC5F /* FiltersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882912A0B8F8700EDCC5F /* FiltersView.swift */; };
 		F2A882962A0B91F000EDCC5F /* SearchToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882952A0B91F000EDCC5F /* SearchToolbarView.swift */; };
@@ -850,7 +850,6 @@
 		F2124D1D2A03E928005A39DE /* JewelryBoxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxView.swift; sourceTree = "<group>"; };
 		F2124D1E2A03E928005A39DE /* JewelryBoxViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxViewModel.swift; sourceTree = "<group>"; };
 		F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Prod.plist"; sourceTree = "<group>"; };
-		F221EBB32A028EB2005355F6 /* GoogleService-Info-Dev.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Dev.plist"; sourceTree = "<group>"; };
 		F221EBB82A029017005355F6 /* ClientMemberDisplayable+Examples.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "ClientMemberDisplayable+Examples.swift"; sourceTree = "<group>"; };
 		F221EBB92A029017005355F6 /* MockClientsAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockClientsAdapter.swift; sourceTree = "<group>"; };
 		F221EBBA2A029017005355F6 /* MockClient360Adapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockClient360Adapter.swift; sourceTree = "<group>"; };
@@ -1590,6 +1589,7 @@
 		F29F85612A24DA8F007F8938 /* NotesAndPreferencesTabFormScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesTabFormScene.swift; sourceTree = "<group>"; };
 		F29F85622A24DA8F007F8938 /* NotesAndPreferencesTabFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesTabFormView.swift; sourceTree = "<group>"; };
 		F29F85632A24DA8F007F8938 /* NotesAndPreferencesTabFormViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesTabFormViewModel.swift; sourceTree = "<group>"; };
+		F29F856B2A2658BC007F8938 /* GoogleService-Info-Dev.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Dev.plist"; sourceTree = "<group>"; };
 		F2A8828A2A0A919D00EDCC5F /* JewelryBoxRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxRouter.swift; sourceTree = "<group>"; };
 		F2A882912A0B8F8700EDCC5F /* FiltersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiltersView.swift; sourceTree = "<group>"; };
 		F2A882952A0B91F000EDCC5F /* SearchToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchToolbarView.swift; sourceTree = "<group>"; };
@@ -2824,8 +2824,8 @@
 		F28F402F29FAD61C00CF9D78 /* Dev */ = {
 			isa = PBXGroup;
 			children = (
+				F29F856B2A2658BC007F8938 /* GoogleService-Info-Dev.plist */,
 				F28F403029FAD61C00CF9D78 /* ConfigDev.xcconfig */,
-				F221EBB32A028EB2005355F6 /* GoogleService-Info-Dev.plist */,
 			);
 			path = Dev;
 			sourceTree = "<group>";
@@ -3082,7 +3082,6 @@
 				F28F42CE29FAD61E00CF9D78 /* ConfigProd.xcconfig in Resources */,
 				F29F85492A2383B9007F8938 /* SF-Pro-Display-Medium.otf in Resources */,
 				F28F404929FAD61C00CF9D78 /* LaunchScreen.xib in Resources */,
-				F221EBB42A028EB2005355F6 /* GoogleService-Info-Dev.plist in Resources */,
 				F221EBC72A029017005355F6 /* clients.json in Resources */,
 				F29F854F2A2383B9007F8938 /* Santral-SemiBold.ttf in Resources */,
 				F28F404629FAD61C00CF9D78 /* dark-sketch.css in Resources */,
@@ -3092,6 +3091,7 @@
 				F29F85462A2383B9007F8938 /* Assets.xcassets in Resources */,
 				F29F85472A2383B9007F8938 /* SF-Pro-Display-Regular.otf in Resources */,
 				F221EBAC2A02878A005355F6 /* GoogleService-Info-Prod.plist in Resources */,
+				F29F856C2A2658BC007F8938 /* GoogleService-Info-Dev.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4351,9 +4351,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = W8ZYKW4UT7;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "$(BUNDLE_DISPLAY_NAME)";
@@ -4374,8 +4377,10 @@
 				);
 				MACH_O_TYPE = mh_execute;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios.dev";
+				PRODUCT_BUNDLE_IDENTIFIER = com.balink.brilliance.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Tiffany Brilliance Development";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;

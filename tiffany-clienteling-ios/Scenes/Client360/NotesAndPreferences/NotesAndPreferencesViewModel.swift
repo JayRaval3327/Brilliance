@@ -7,6 +7,7 @@
 
 import Combine
 import MaisonKit
+
 final class NotesAndPreferencesViewModel: ObservableObject {
 
     private let router: NotesAndPreferencesRouter
