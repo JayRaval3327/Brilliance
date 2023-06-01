@@ -7,11 +7,13 @@
 
 import Combine
 import MaisonKit
+import Biodag
 
 final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormData> {
-
+    
     private let recordTypeId: String
     private let preferenceId: String?
+    @Inject private var adapter: Client360Adapter
     
     init(router: GenericFormRouter, recordTypeId: String, preferenceId: String? = nil) {
         self.recordTypeId = recordTypeId

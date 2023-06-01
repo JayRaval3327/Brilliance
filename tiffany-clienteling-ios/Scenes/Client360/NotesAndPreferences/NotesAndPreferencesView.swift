@@ -8,6 +8,12 @@
 import SwiftUI
 import MaisonKitUI
 import StylableSwiftUI
+import MaisonKit
+
+struct NotesAndPreferencesTabItem: Identifiable {
+    let id: String
+    let title: String
+}
 
 struct NotesAndPreferencesView: View {
 
@@ -18,13 +24,48 @@ struct NotesAndPreferencesView: View {
     }
 
     var body: some View {
-        Text("NotesAndPreferencesView")
+        ScrollableTabView(items: self.viewModel.items,
+                          viewForItem: self.buildViewForItem,
+                          onItemSelected: self.viewModel.didSelectItem)
+        Spacer()
+    }
+    
+    @ViewBuilder
+    private func buildViewForItem(item: NotesAndPreferencesTabItem) -> some View {
+        Text(item.title)
     }
 }
 
-
-//struct NotesAndPreferencesView_Preview: PreviewProvider {
-//    static var previews: some View {
-//
-//    }
-//}
+struct ScrollableTabView<Item: Identifiable, Content: View>: View {
+    private let items: [Item]
+    private let showIndicators: Bool
+    @ViewBuilder private let viewForItem: (Item) -> Content
+    private let onItemSelected: (Item) -> Void
+    
+    init(items: [Item],
+         showIndicators: Bool = false,
+         viewForItem: @escaping (Item) -> Content,
+         onItemSelected: @escaping (Item) -> Void) {
+        self.items = items
+        self.showIndicators = showIndicators
+        self.viewForItem = viewForItem
+        self.onItemSelected = onItemSelected
+    }
+    
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: self.showIndicators) {
+            StylableGroup("button_tabs") {
+                HStack {
+                    ForEach(self.items) { item in
+                        Button {
+                            self.onItemSelected(item)
+                        } label: {
+                            self.viewForItem(item)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+    }
+}

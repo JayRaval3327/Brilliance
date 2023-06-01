@@ -1135,6 +1135,9 @@
         "description": "create a client.",
         "parameters": [
           {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
             "name": "validationOnly",
             "description": "Will only validate client changes if set to true (and not save data in CRM).",
             "in": "query",
@@ -1147,7 +1150,7 @@
             "description": "Id of the form page to validate. This parameter is to use with validateOnly.",
             "in": "query",
             "schema": {
-              "type": "number"
+              "type": "integer"
             }
           }
         ],
@@ -1223,6 +1226,9 @@
         "description": "Get the client form schema.\n",
         "parameters": [
           {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
             "name": "CRMFieldName",
             "description": "CRM field name used to populated the corresponding form field.",
             "in": "query",
@@ -1272,6 +1278,9 @@
         "description": "Get the client form schema by its id.\n",
         "parameters": [
           {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
             "name": "clientId",
             "description": "The client ID to get details of",
             "required": true,
@@ -1297,6 +1306,9 @@
           },
           "401": {
             "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -1357,6 +1369,9 @@
         "description": "Update some client fields.",
         "parameters": [
           {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
             "name": "clientId",
             "description": "The client ID to update",
             "required": true,
@@ -1364,12 +1379,41 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "validationOnly",
+            "description": "Will only validate client changes if set to true (and not save data in CRM).",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "pageId",
+            "description": "Id of the form page to validate. This parameter is to use with validateOnly.",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "requestBody": {
           "$ref": "#/components/requestBodies/PatchOrPostClient"
         },
         "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordUpdateOrCreationIssue"
+                  }
+                }
+              }
+            }
+          },
           "204": {
             "$ref": "#/components/responses/NoContentResponse"
           },
@@ -1521,88 +1565,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EmptyJSONJSendSuccess"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/JSendBadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/JSendNotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/JSendInternalServerError"
-          }
-        },
-        "tags": [
-          "Clients"
-        ]
-      }
-    },
-    "/clients/v1/dcm/url": {
-      "post": {
-        "operationId": "UrlController_buildUniqueUrl",
-        "summary": "Generate a new unique link for current advisor.",
-        "description": "Generate a new unique link for current advisor.",
-        "responses": {
-          "201": {
-            "description": "Successful resource creation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CreateLinkResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/JSendBadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/JSendNotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/JSendInternalServerError"
-          }
-        },
-        "tags": [
-          "Clients"
-        ]
-      }
-    },
-    "/clients/v1/dcm": {
-      "get": {
-        "operationId": "UrlController_redirect",
-        "summary": "Redirect to the full link from given link id.",
-        "description": "Redirect to the full link from given link id.",
-        "parameters": [
-          {
-            "name": "q",
-            "description": "Unique link Id",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "7IUrI4Vn7jSF"
-            }
-          }
-        ],
-        "responses": {
-          "302": {
-            "description": "302 Found",
-            "headers": {
-              "Location": {
-                "description": "URI to redirect to.",
-                "schema": {
-                  "type": "string",
-                  "format": "uri"
                 }
               }
             }
@@ -2307,6 +2269,88 @@
         ]
       }
     },
+    "/dcm/v1/link/url": {
+      "post": {
+        "operationId": "LinkController_buildUniqueUrl",
+        "summary": "Generate a new unique link for current advisor.",
+        "description": "Generate a new unique link for current advisor.",
+        "responses": {
+          "201": {
+            "description": "Successful resource creation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateLinkResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "DCM"
+        ]
+      }
+    },
+    "/dcm/v1/link": {
+      "get": {
+        "operationId": "LinkController_redirect",
+        "summary": "Redirect to the full link from given link id.",
+        "description": "Redirect to the full link from given link id.",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Unique link Id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "7IUrI4Vn7jSF"
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "302 Found",
+            "headers": {
+              "Location": {
+                "description": "URI to redirect to.",
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "DCM"
+        ]
+      }
+    },
     "/events/v1/events": {
       "get": {
         "operationId": "EventsController_findAll",
@@ -2595,6 +2639,31 @@
           "Notifications"
         ]
       },
+      "delete": {
+        "operationId": "SubscriptionController_deleteUserSubscriptions",
+        "summary": "Unsubscribe the current user.",
+        "description": "Unsubscribe the current user.",
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContentResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Notifications"
+        ]
+      },
       "patch": {
         "operationId": "SubscriptionController_patch",
         "summary": "Update some fields of current user subscription.",
@@ -2682,7 +2751,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/NpsFeedbackDetails"
+                  "$ref": "#/components/schemas/NpsFeedbackDetails1"
                 }
               }
             }
@@ -2763,7 +2832,14 @@
             "$ref": "#/components/responses/NotFoundError"
           },
           "500": {
-            "$ref": "#/components/responses/InternalServerError"
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -2835,7 +2911,7 @@
           }
         },
         "tags": [
-          "Orders"
+          "Pay by link"
         ]
       }
     },
@@ -2872,7 +2948,7 @@
           }
         },
         "tags": [
-          "Orders"
+          "Pay by link"
         ]
       }
     },
@@ -2890,7 +2966,7 @@
         },
         "responses": {
           "201": {
-            "description": "Successful resource creation",
+            "description": "OK",
             "content": {
               "text/plain": {
                 "schema": {
@@ -2918,7 +2994,7 @@
           }
         },
         "tags": [
-          "Orders"
+          "Pay by link"
         ]
       }
     },
@@ -3608,7 +3684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProductsDetailsResult"
+                  "$ref": "#/components/schemas/ProductsDetailsResult1"
                 }
               }
             }
@@ -4153,7 +4229,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful request",
+            "description": "2XX Response",
             "content": {
               "application/json": {
                 "schema": {
@@ -4183,6 +4259,15 @@
         "summary": "Get a transaction by id.",
         "parameters": [
           {
+            "name": "clientId",
+            "description": "Client ID to filter the results by.",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "transactionId",
             "description": "Transcation ID to get details of",
             "required": true,
@@ -4190,20 +4275,11 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "externalImages",
-            "description": "Determines if the images of the items in the result will be the ones from the response, or should they be fetched from an external site.",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "boolean"
-            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Successful request",
+            "description": "2XX Response",
             "content": {
               "application/json": {
                 "schema": {
@@ -4255,11 +4331,11 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful request",
+            "description": "2XX Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TransactionsV2"
+                  "$ref": "#/components/schemas/TransactionsV24"
                 }
               }
             }
@@ -4299,11 +4375,145 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful request",
+            "description": "2XX Response",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TransactionV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/transactions/v2/transactions/jewellery-box/{ecmId}/spending-breakdown": {
+      "get": {
+        "operationId": "TransactionsController_jewellery-box_spending-breakdown",
+        "summary": "Get jewellery-box spending breakdown by ECM id",
+        "parameters": [
+          {
+            "name": "ecmId",
+            "description": "User ECM id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "2XX Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JewelleryBoxSpendingBreakdown"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/transactions/v2/transactions/jewellery-box/{ecmId}/order-line": {
+      "get": {
+        "operationId": "TransactionsController_jewellery-box_order-line",
+        "summary": "Get jewellery-box order-line by ECM id",
+        "parameters": [
+          {
+            "name": "ecmId",
+            "description": "User ECM id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageIndex",
+            "description": "The index of the page to query. Counting starts from 0",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "pageSize",
+            "description": "The amount of result to receive in one query.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 200,
+              "default": 0
+            }
+          },
+          {
+            "name": "sort",
+            "description": "Sort object",
+            "in": "query",
+            "style": "deepObject",
+            "explode": true,
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "order": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "2XX Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JewelleryBoxOrderline"
                 }
               }
             }
@@ -4792,53 +5002,6 @@
         "required": [
           "url",
           "contentType"
-        ]
-      },
-      "RecordUpdateOrCreationIssueEnum": {
-        "type": "string",
-        "enum": [
-          "error",
-          "warning"
-        ]
-      },
-      "RecordUpdateOrCreationIssueBase": {
-        "description": "Record update/creation bad request error",
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/RecordUpdateOrCreationIssueEnum"
-          },
-          "translationKey": {
-            "type": "string",
-            "description": "Translation key representing a validation error/warning message"
-          }
-        },
-        "required": [
-          "type",
-          "translationKey"
-        ]
-      },
-      "RecordUpdateOrCreationIssue": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/RecordUpdateOrCreationIssueBase"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "field": {
-                "type": "string",
-                "description": "Record field that is concerned by the error/warning"
-              }
-            }
-          }
-        ]
-      },
-      "RecordUpdateOrCreationInternalServerError": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/RecordUpdateOrCreationIssueBase"
-          }
         ]
       },
       "AppointmentTerritory": {
@@ -5719,28 +5882,6 @@
           }
         }
       },
-      "ClientLabel": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "enum": [
-              "primary",
-              "secondary",
-              "tertiary"
-            ],
-            "type": "string",
-            "example": "primary"
-          },
-          "value": {
-            "type": "string",
-            "example": "VIP"
-          }
-        },
-        "required": [
-          "type",
-          "value"
-        ]
-      },
       "ClientHeader": {
         "type": "object",
         "properties": {
@@ -6231,6 +6372,38 @@
           "datetime",
           "status",
           "owner"
+        ]
+      },
+      "ClientLabel": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "primary",
+              "secondary",
+              "tertiary",
+              "quarternary"
+            ],
+            "type": "string",
+            "description": "Indicates the category/level of the label (tag)",
+            "example": "primary"
+          },
+          "value": {
+            "type": "string",
+            "deprecated": true,
+            "description": "The display value of the label. This field is now deprecated and you should use the `translationKey` provided to get the exact value in the current language of the user, and display it in the app.",
+            "example": "VIP"
+          },
+          "translationKey": {
+            "type": "string",
+            "description": "The translation key of the label that should be displayed",
+            "example": "client.label.my-client"
+          }
+        },
+        "required": [
+          "type",
+          "value",
+          "translationKey"
         ]
       },
       "NpsFeedbacks": {
@@ -7803,7 +7976,7 @@
             ]
           },
           "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
+            "$ref": "#/components/schemas/ProductAvailabilityTag4"
           },
           "tax": {
             "type": "object",
@@ -8113,12 +8286,19 @@
             "example": "aZx0edda54771z"
           },
           "segments": {
+            "deprecated": true,
             "example": [
               "10K"
             ],
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientLabel"
             }
           },
           "subtitle": {
@@ -8142,7 +8322,8 @@
         },
         "required": [
           "clientId",
-          "segments"
+          "segments",
+          "labels"
         ]
       },
       "ClientListMember": {
@@ -8504,34 +8685,6 @@
           }
         }
       },
-      "ClientChanges": {
-        "type": "object",
-        "properties": {
-          "fieldId": {
-            "type": "string",
-            "description": "ID of the field to update",
-            "example": "clientFirstName"
-          },
-          "value": {
-            "description": "Value of the property to update",
-            "example": "John",
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "number"
-              },
-              {
-                "type": "boolean"
-              }
-            ]
-          }
-        },
-        "required": [
-          "fieldId"
-        ]
-      },
       "InterpretedSearchValue": {
         "type": "object",
         "properties": {
@@ -8579,6 +8732,10 @@
           "pageSubtitle": {
             "type": "string",
             "description": "Translation key representing the form page subtitle"
+          },
+          "skippable": {
+            "type": "boolean",
+            "description": "Inform if a page is skippable, meaning that all the fields on this page are optional or already pre-populated."
           },
           "sections": {
             "type": "array",
@@ -8630,22 +8787,332 @@
             "type": "boolean",
             "description": "True if the field is required"
           },
-          "fieldType": {
-            "$ref": "#/components/schemas/FieldType"
+          "translationKey": {
+            "type": "string",
+            "example": "client.mailing-state"
           },
-          "value": {
-            "$ref": "#/components/schemas/TypedValue"
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FormFieldRule"
+            }
           },
           "validation": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/FormSchemaFieldValidation"
             }
+          },
+          "value": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FormFieldBooleanValue"
+              },
+              {
+                "$ref": "#/components/schemas/FormFieldTextValue"
+              },
+              {
+                "$ref": "#/components/schemas/FormFieldDateValue"
+              },
+              {
+                "$ref": "#/components/schemas/FormFieldDateTimeValue"
+              },
+              {
+                "$ref": "#/components/schemas/FormFieldBirthdayDateValue"
+              },
+              {
+                "$ref": "#/components/schemas/FormFieldSinglePicklistValue"
+              },
+              {
+                "$ref": "#/components/schemas/FormFieldMultiPicklistValue"
+              },
+              {
+                "$ref": "#/components/schemas/FormFieldDependentSinglePicklistValue"
+              },
+              {
+                "$ref": "#/components/schemas/FormFieldDependentMultiPicklistValue"
+              },
+              {
+                "$ref": "#/components/schemas/FormFieldCollapsableElementValue"
+              },
+              {
+                "$ref": "#/components/schemas/FormFieldSignatureValue"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "boolean": "#/components/schemas/FormFieldBooleanValue",
+                "text": "#/components/schemas/FormFieldTextValue",
+                "date": "#/components/schemas/FormFieldDateValue",
+                "datetime": "#/components/schemas/FormFieldDateValue",
+                "birthdayDate": "#/components/schemas/FormFieldBirthdayDateValue",
+                "singlePicklist": "#/components/schemas/FormFieldSinglePicklistValue",
+                "multiPicklist": "#/components/schemas/FormFieldMultiPicklistValue",
+                "dependentSinglePicklist": "#/components/schemas/FormFieldDependentSinglePicklistValue",
+                "dependentMultiPicklist": "#/components/schemas/FormFieldDependentMultiPicklistValue",
+                "collapsableElement": "#/components/schemas/FormFieldCollapsableElementValue",
+                "signature": "#/components/schemas/FormFieldSignatureValue"
+              }
+            }
           }
         },
         "required": [
           "fieldId",
-          "isEditable"
+          "isEditable",
+          "isRequired",
+          "value"
+        ]
+      },
+      "FormFieldRule": {
+        "type": "object",
+        "properties": {
+          "condition": {
+            "$ref": "#/components/schemas/FormFieldOperationCondition"
+          },
+          "action": {
+            "$ref": "#/components/schemas/FormFieldAction"
+          }
+        },
+        "required": [
+          "condition",
+          "action"
+        ]
+      },
+      "FormFieldOperationCondition": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FormFieldTestOperator"
+          },
+          {
+            "$ref": "#/components/schemas/FormFieldAndOperator"
+          },
+          {
+            "$ref": "#/components/schemas/FormFieldOrOperator"
+          },
+          {
+            "$ref": "#/components/schemas/FormFieldNotOperator"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "operator",
+          "mapping": {
+            "test": "#/components/schemas/FormFieldTestOperator",
+            "and": "#/components/schemas/FormFieldAndOperator",
+            "or": "#/components/schemas/FormFieldOrOperator",
+            "not": "#/components/schemas/FormFieldNotOperator"
+          }
+        }
+      },
+      "FormFieldTestOperator": {
+        "type": "object",
+        "properties": {
+          "operator": {
+            "type": "string",
+            "enum": [
+              "test"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "description": "The ID of the field on which the condition will be applied"
+          },
+          "test": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FormFieldConditionTestEmpty"
+              },
+              {
+                "$ref": "#/components/schemas/FormFieldConditionTestMatchStringValues"
+              },
+              {
+                "$ref": "#/components/schemas/FormFieldConditionTestMatchBooleanValue"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "empty": "#/components/schemas/FormFieldConditionTestEmpty",
+                "matchStrings": "#/components/schemas/FormFieldConditionTestMatchStringValues",
+                "matchBoolean": "#/components/schemas/FormFieldConditionTestMatchBooleanValue"
+              }
+            }
+          }
+        },
+        "required": [
+          "operator",
+          "target",
+          "test"
+        ]
+      },
+      "FormFieldAndOperator": {
+        "type": "object",
+        "properties": {
+          "operator": {
+            "type": "string",
+            "enum": [
+              "and"
+            ]
+          },
+          "operandA": {
+            "$ref": "#/components/schemas/FormFieldOperationCondition"
+          },
+          "operandB": {
+            "$ref": "#/components/schemas/FormFieldOperationCondition"
+          }
+        },
+        "required": [
+          "operator",
+          "operandA",
+          "operandB"
+        ]
+      },
+      "FormFieldOrOperator": {
+        "type": "object",
+        "properties": {
+          "operator": {
+            "type": "string",
+            "enum": [
+              "or"
+            ]
+          },
+          "operandA": {
+            "$ref": "#/components/schemas/FormFieldOperationCondition"
+          },
+          "operandB": {
+            "$ref": "#/components/schemas/FormFieldOperationCondition"
+          }
+        },
+        "required": [
+          "operator",
+          "operandA",
+          "operandB"
+        ]
+      },
+      "FormFieldNotOperator": {
+        "type": "object",
+        "properties": {
+          "operator": {
+            "type": "string",
+            "enum": [
+              "not"
+            ]
+          },
+          "operand": {
+            "$ref": "#/components/schemas/FormFieldOperationCondition"
+          }
+        },
+        "required": [
+          "operator",
+          "operand"
+        ]
+      },
+      "FormFieldConditionTestEmpty": {
+        "description": "Tells whether or not the target value is empty.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "description": "The type of the condition."
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "FormFieldConditionTestMatchStringValues": {
+        "description": "Tells whether or not the target value is a part of the given values (array of strings).",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "matchStrings"
+            ],
+            "description": "The type of the condition."
+          },
+          "valuesToMatch": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The values where the target value would match at least on the values (array of strings)."
+          }
+        },
+        "required": [
+          "type",
+          "valuesToMatch"
+        ]
+      },
+      "FormFieldConditionTestMatchBooleanValue": {
+        "description": "Tells whether or not the target value match the given value (single boolean value).",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "matchBoolean"
+            ],
+            "description": "The type of the condition."
+          },
+          "valueToMatch": {
+            "type": "boolean",
+            "description": "The value to match"
+          }
+        },
+        "required": [
+          "type",
+          "valueToMatch"
+        ]
+      },
+      "FormFieldAction": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FormFieldHideAction"
+          },
+          {
+            "$ref": "#/components/schemas/FormFieldDisableAction"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "hide": "#/components/schemas/FormFieldHideAction",
+            "disable": "#/components/schemas/FormFieldDisableAction"
+          }
+        }
+      },
+      "FormFieldHideAction": {
+        "type": "object",
+        "description": "Action to hide the field",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "hide"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "FormFieldDisableAction": {
+        "type": "object",
+        "description": "Action to disable the field",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "disable"
+            ]
+          }
+        },
+        "required": [
+          "type"
         ]
       },
       "FormSchemaFieldValidation": {
@@ -8674,6 +9141,7 @@
           }
         },
         "required": [
+          "type",
           "validator"
         ]
       },
@@ -8696,33 +9164,574 @@
           "value"
         ]
       },
-      "FieldType": {
+      "FormFieldTextValue": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "text"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "example": "value"
+          },
+          "uiVariation": {
+            "type": "string",
+            "enum": [
+              "default",
+              "email",
+              "phone",
+              "url",
+              "textarea"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "uiVariation"
+        ]
+      },
+      "FormFieldBooleanValue": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "boolean"
+            ]
+          },
+          "value": {
+            "type": "boolean",
+            "example": true
+          },
+          "uiVariation": {
+            "type": "string",
+            "enum": [
+              "toggle",
+              "checkbox"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "uiVariation"
+        ]
+      },
+      "FormFieldDateValue": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "date"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "format": "date",
+            "example": "2020-07-23"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "FormFieldBirthdayDateValue": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "birthdayDate"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "description": "Birthday date that matches the ISO date standard but the year is optional (\"yyyy-MM-dd\" or \"MM-dd\")",
+            "example": "03-21"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "FormFieldDateTimeValue": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "datetime"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-07-23T07:11:26+00:00"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "PicklistOption": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "0"
+          },
+          "label": {
+            "type": "string",
+            "example": "Art"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ]
+      },
+      "ImagePicklistValueImageURL": {
+        "type": "object",
+        "description": "Graphical representation using an image URL",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "imageURL"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://link-to-my-image.com/myImage.png"
+          }
+        },
+        "required": [
+          "type",
+          "value"
+        ]
+      },
+      "ImagePicklistValueIcon": {
+        "type": "object",
+        "description": "Graphical representation using an icon name",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "icon"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "example": "heart"
+          }
+        },
+        "required": [
+          "type",
+          "value"
+        ]
+      },
+      "ImagePicklistValueHexCode": {
+        "type": "object",
+        "description": "Graphical representation using a hexadecimal code",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "hexCode"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "example": "#0091AD"
+          }
+        },
+        "required": [
+          "type",
+          "value"
+        ]
+      },
+      "ImagePicklistValueRepresentation": {
+        "description": "Graphical representation that could be an image URL, an icon name or a hexadecimal code",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ImagePicklistValueImageURL"
+          },
+          {
+            "$ref": "#/components/schemas/ImagePicklistValueIcon"
+          },
+          {
+            "$ref": "#/components/schemas/ImagePicklistValueHexCode"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "imageURL": "#/components/schemas/ImagePicklistValueImageURL",
+            "icon": "#/components/schemas/ImagePicklistValueIcon",
+            "hexCode": "#/components/schemas/ImagePicklistValueHexCode"
+          }
+        }
+      },
+      "ImagePicklistOption": {
+        "type": "object",
+        "description": "Represent an ImagePicklist value with a graphic representation and a label",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "representation": {
+            "$ref": "#/components/schemas/ImagePicklistValueRepresentation"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "value",
+          "representation"
+        ]
+      },
+      "FormFieldSinglePicklistBaseValue": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "value"
+          }
+        }
+      },
+      "FormFieldMultiPicklistBaseValue": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "travel",
+              "food",
+              "sport"
+            ]
+          }
+        }
+      },
+      "PicklistTextOptions": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "text"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PicklistOption"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "options"
+        ]
+      },
+      "PicklistImageOptions": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "image"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImagePicklistOption"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "options"
+        ]
+      },
+      "FormFieldSinglePicklistValue": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FormFieldSinglePicklistBaseValue"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "singlePicklist"
+                ]
+              },
+              "picklistOptions": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/PicklistTextOptions"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PicklistImageOptions"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "text": "#/components/schemas/PicklistTextOptions",
+                    "image": "#/components/schemas/PicklistImageOptions"
+                  }
+                }
+              }
+            },
+            "required": [
+              "type",
+              "picklistOptions"
+            ]
+          }
+        ]
+      },
+      "FormFieldMultiPicklistValue": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FormFieldMultiPicklistBaseValue"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "multiPicklist"
+                ]
+              },
+              "picklistOptions": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/PicklistTextOptions"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PicklistImageOptions"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "text": "#/components/schemas/PicklistTextOptions",
+                    "image": "#/components/schemas/PicklistImageOptions"
+                  }
+                }
+              }
+            },
+            "required": [
+              "type",
+              "picklistOptions"
+            ]
+          }
+        ]
+      },
+      "DependentPicklistDataSource": {
+        "type": "object",
+        "description": "The key of the object is the values of the parent field. Value of this object will be values to load in the current field.",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PicklistOption"
+          }
+        }
+      },
+      "FormFieldDependentSinglePicklistValue": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FormFieldSinglePicklistBaseValue"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "dependentSinglePicklist"
+                ]
+              },
+              "dataSource": {
+                "$ref": "#/components/schemas/DependentPicklistDataSource"
+              },
+              "dependsOn": {
+                "type": "string",
+                "description": "Field id of the parent field"
+              }
+            },
+            "required": [
+              "type",
+              "dependsOn",
+              "dataSource"
+            ]
+          }
+        ]
+      },
+      "FormFieldDependentMultiPicklistValue": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FormFieldMultiPicklistBaseValue"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "dependentMultiPicklist"
+                ]
+              },
+              "dataSource": {
+                "$ref": "#/components/schemas/DependentPicklistDataSource"
+              },
+              "dependsOn": {
+                "type": "string",
+                "description": "Field id of the parent field"
+              }
+            },
+            "required": [
+              "type",
+              "dependsOn",
+              "dataSource"
+            ]
+          }
+        ]
+      },
+      "FormFieldCollapsableElementValue": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "collapsableElement"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "description": "Specific value to send back when creating/updating a resource"
+          },
+          "content": {
+            "type": "string",
+            "description": "Text to display"
+          }
+        },
+        "required": [
+          "type",
+          "content"
+        ]
+      },
+      "FormFieldSignatureValue": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "signature"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "RecordUpdateOrCreationIssueEnum": {
         "type": "string",
         "enum": [
-          "email",
-          "phone",
-          "birthdayDate",
-          "url",
-          "address"
+          "error",
+          "warning"
+        ]
+      },
+      "RecordUpdateOrCreationIssueBase": {
+        "description": "Record update/creation bad request error",
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/RecordUpdateOrCreationIssueEnum"
+          },
+          "translationKey": {
+            "type": "string",
+            "description": "Translation key representing a validation error/warning message"
+          }
+        },
+        "required": [
+          "type",
+          "translationKey"
+        ]
+      },
+      "RecordUpdateOrCreationIssue": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RecordUpdateOrCreationIssueBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "description": "Record field that is concerned by the error/warning"
+              }
+            }
+          }
+        ]
+      },
+      "RecordUpdateOrCreationInternalServerError": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RecordUpdateOrCreationIssueBase"
+          }
+        ]
+      },
+      "ResourceFieldChange": {
+        "type": "object",
+        "properties": {
+          "fieldId": {
+            "type": "string",
+            "description": "ID of the field to update",
+            "example": "clientFirstName"
+          },
+          "value": {
+            "description": "Value of the property to update",
+            "example": "John",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "fieldId"
         ]
       },
       "EmptyJSON": {
         "type": "object",
         "properties": {}
-      },
-      "CreateLinkResponse": {
-        "type": "object",
-        "properties": {
-          "link": {
-            "type": "string",
-            "format": "uri",
-            "description": "Generated unique link",
-            "example": "https://apis.dev.lvmh.clienteling.lvmhda.com/clients/v1/dcm?q=7IUrI4Vn7jSF"
-          }
-        },
-        "required": [
-          "link"
-        ]
       },
       "RegistrationTokenResponse": {
         "title": "RegistrationTokenResponse",
@@ -9599,6 +10608,20 @@
           "isMultiSelect"
         ]
       },
+      "CreateLinkResponse": {
+        "type": "object",
+        "properties": {
+          "link": {
+            "type": "string",
+            "format": "uri",
+            "description": "Generated unique link",
+            "example": "https://apis.dev.lvmh.clienteling.lvmhda.com/dcm/v1/link?id=7IUrI4Vn7jSF"
+          }
+        },
+        "required": [
+          "link"
+        ]
+      },
       "Events": {
         "type": "object",
         "properties": {
@@ -9732,6 +10755,25 @@
         "required": [
           "key",
           "name"
+        ]
+      },
+      "ProductAvailabilityTag1": {
+        "type": "object",
+        "description": "A value representing a small set of information about the availability of a product\nincluding a title for display and a hex value to use as an accent color.\n",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Available"
+          },
+          "colorHexValue": {
+            "type": "string",
+            "example": "#12ab21",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "required": [
+          "title",
+          "colorHexValue"
         ]
       },
       "BaseNotification": {
@@ -10027,7 +11069,7 @@
             "$ref": "#/components/schemas/TransactionItemAttributes"
           },
           "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
+            "$ref": "#/components/schemas/ProductAvailabilityTag2"
           },
           "category": {
             "$ref": "#/components/schemas/Category"
@@ -10384,6 +11426,20 @@
           "payload"
         ]
       },
+      "TransactionsV21": {
+        "type": "object",
+        "properties": {
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransactionV2"
+            }
+          }
+        },
+        "required": [
+          "transactions"
+        ]
+      },
       "PatchNotificationBody": {
         "type": "object",
         "properties": {
@@ -10417,6 +11473,1491 @@
         "required": [
           "userDeviceToken",
           "notificationTypes"
+        ]
+      },
+      "NpsFeedbackDetails1": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "00U3M000001phBFUAL"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name associated to the feedback",
+            "example": "8/10 - Did you enjoy this swagger?"
+          },
+          "client": {
+            "$ref": "#/components/schemas/Client"
+          },
+          "datetime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "comment": {
+            "type": "string",
+            "description": "The comment left by the client when submitting the survey",
+            "example": "This experience was really impressive"
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NpsFeedbackAnswer"
+            }
+          },
+          "eventSource": {
+            "$ref": "#/components/schemas/NpsEventSource"
+          },
+          "order": {
+            "$ref": "#/components/schemas/TransactionV2"
+          },
+          "score": {
+            "$ref": "#/components/schemas/NpsFeedbackAnswerScore"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "datetime",
+          "answers",
+          "eventSource",
+          "score"
+        ]
+      },
+      "ProductAvailabilityTag2": {
+        "type": "object",
+        "description": "A value representing a small set of information about the availability of a product\nincluding a title for display and a hex value to use as an accent color.\n",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Available"
+          },
+          "colorHexValue": {
+            "type": "string",
+            "example": "#12ab21",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "required": [
+          "title",
+          "colorHexValue"
+        ]
+      },
+      "Order1": {
+        "type": "object",
+        "properties": {
+          "client": {
+            "$ref": "#/components/schemas/Client"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "delivery": {
+            "$ref": "#/components/schemas/Delivery"
+          },
+          "items": {
+            "type": "array",
+            "description": "Array of order items.",
+            "items": {
+              "$ref": "#/components/schemas/OrderItem"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Order Id.",
+            "example": "00000001"
+          },
+          "status": {
+            "type": "string",
+            "description": "Order current status.",
+            "enum": [
+              "draft",
+              "activated",
+              "cancelled",
+              "paid",
+              "deliveryInProgress",
+              "deliveredToStore",
+              "deliveredToClient"
+            ]
+          },
+          "subtotal": {
+            "type": "number",
+            "description": "Subtotal amount.",
+            "example": 0
+          },
+          "tax": {
+            "type": "number",
+            "description": "Total amount of taxes.",
+            "example": 0
+          },
+          "total": {
+            "type": "number",
+            "description": "Total amount including taxes.",
+            "example": 0
+          },
+          "paymentId": {
+            "type": "string",
+            "description": "ID of the payment if it exists",
+            "example": "00000001"
+          }
+        },
+        "required": [
+          "client",
+          "currency",
+          "delivery",
+          "items",
+          "id",
+          "status",
+          "subtotal",
+          "tax",
+          "total"
+        ]
+      },
+      "ProductDetailAttributes": {
+        "type": "object",
+        "deprecated": true,
+        "properties": {
+          "list": {
+            "$ref": "#/components/schemas/AttributesList"
+          },
+          "values": {
+            "$ref": "#/components/schemas/AttributesValues"
+          }
+        },
+        "required": [
+          "list",
+          "values"
+        ]
+      },
+      "AttributeValues": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AttributeValue"
+        }
+      },
+      "AttributeValue": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "color"
+          },
+          "translationKey": {
+            "type": "string",
+            "description": "The translation key used to display the translated attribute name.",
+            "example": "product.attribute.color"
+          },
+          "shouldDisplayInStockView": {
+            "type": "boolean",
+            "description": "Defines whether the attribute should be displayed in the stock details view or not.",
+            "example": false
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttributeValueItem"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "translationKey",
+          "shouldDisplayInStockView",
+          "items"
+        ]
+      },
+      "AttributeValueItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AttributeValueItemHexColor"
+          },
+          {
+            "$ref": "#/components/schemas/AttributeValueItemImageUrl"
+          },
+          {
+            "$ref": "#/components/schemas/AttributeValueItemStringValue"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "hexCode": "#/components/schemas/AttributeValueItemHexColor",
+            "imageUrl": "#/components/schemas/AttributeValueItemImageUrl",
+            "string": "#/components/schemas/AttributeValueItemStringValue"
+          }
+        }
+      },
+      "AttributeValueItemHexColor": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "hexCode"
+            ]
+          },
+          "value": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name that needs to be used by the FE in the query parameter selection.",
+            "example": "red"
+          },
+          "isSelected": {
+            "type": "boolean",
+            "description": "Defines whether the attribute has been selected or not",
+            "example": false
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+          }
+        },
+        "required": [
+          "type",
+          "value",
+          "name",
+          "isSelected",
+          "availability"
+        ]
+      },
+      "AttributeValueItemImageUrl": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "imageUrl"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "format": "uri"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name that needs to be used by the FE in the query parameter selection.",
+            "example": "red"
+          },
+          "isSelected": {
+            "type": "boolean",
+            "description": "Defines whether the attribute has been selected or not",
+            "example": false
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+          }
+        },
+        "required": [
+          "type",
+          "value",
+          "name",
+          "isSelected",
+          "availability"
+        ]
+      },
+      "AttributeValueItemStringValue": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The type which will help the FE team to parse and display the value.",
+            "enum": [
+              "string"
+            ]
+          },
+          "value": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name that needs to be used by the FE in the query parameter selection.",
+            "example": "red"
+          },
+          "isSelected": {
+            "type": "boolean",
+            "description": "Defines whether the attribute has been selected or not",
+            "example": false
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+          }
+        },
+        "required": [
+          "type",
+          "value",
+          "name",
+          "isSelected",
+          "availability"
+        ]
+      },
+      "ColorHexOrURL": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ColorAttributeHexCode"
+          },
+          {
+            "$ref": "#/components/schemas/ColorAttributeImageUrl"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "hexCode": "#/components/schemas/ColorAttributeHexCode",
+            "url": "#/components/schemas/ColorAttributeImageUrl"
+          }
+        }
+      },
+      "ColorAttribute": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ColorHexOrURL"
+        }
+      },
+      "ColorAttributeImageUrl": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "url"
+            ]
+          },
+          "imageUrl": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "type",
+          "imageUrl"
+        ]
+      },
+      "ColorAttributeHexCode": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "hexCode"
+            ]
+          },
+          "hexCode": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "hexCode"
+        ]
+      },
+      "AttributesListItem": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "name"
+        ]
+      },
+      "AttributesList": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AttributesListItem"
+        },
+        "example": [
+          {
+            "displayName": "Color",
+            "name": "color"
+          },
+          {
+            "displayName": "Material",
+            "name": "material"
+          }
+        ]
+      },
+      "AttributesValuesAdditional": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "display",
+          "value"
+        ]
+      },
+      "AttributesValues": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/AttributesValuesAdditional"
+        },
+        "example": {
+          "color": {
+            "display": "Blue",
+            "value": "blue_code",
+            "isSelected": false
+          },
+          "material": {
+            "display": "Gold",
+            "value": "gold_code",
+            "isSelected": true
+          }
+        }
+      },
+      "AttributeMultipleValuesAdditional": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string",
+            "description": "a string representation of the attribute for display purposes"
+          },
+          "attributeValueItem": {
+            "$ref": "#/components/schemas/AttributeValueItem"
+          }
+        },
+        "required": [
+          "display",
+          "value",
+          "attributeValueItem"
+        ]
+      },
+      "AttributeMultipleValues": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AttributeMultipleValuesAdditional"
+          }
+        },
+        "example": {
+          "color": [
+            {
+              "display": "Blue",
+              "value": "blue_code"
+            },
+            {
+              "display": "Green",
+              "value": "green_code"
+            }
+          ],
+          "material": [
+            {
+              "display": "Gold",
+              "value": "gold_code"
+            },
+            {
+              "display": "Silver",
+              "value": "silver_code"
+            }
+          ]
+        }
+      },
+      "Information": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "description"
+          },
+          "type": {
+            "type": "string",
+            "example": "image"
+          },
+          "value": {
+            "type": "string",
+            "example": "this product is ..."
+          }
+        },
+        "required": [
+          "name",
+          "type",
+          "value"
+        ]
+      },
+      "ProductVideo": {
+        "type": "object",
+        "description": "An object that holds the product video",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "The URL of the product video",
+            "format": "uri",
+            "example": "https://www.example.com/video.mp4"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "A custom thumbnail to use for the product video",
+            "format": "uri",
+            "example": "https://www.example.com/thumbnail.jpeg"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "ProductDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "product"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "example": "A12G564"
+          },
+          "masterId": {
+            "type": "string",
+            "example": "E9TGH67"
+          },
+          "name": {
+            "type": "string",
+            "example": "A product name"
+          },
+          "sku": {
+            "type": "string",
+            "example": "E9TGH67-123"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "http://example.com/image1.jpg"
+            }
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price"
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ProductDetailAttributes"
+          },
+          "attributeValues": {
+            "$ref": "#/components/schemas/AttributeValues1"
+          },
+          "information": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Information"
+            }
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+          },
+          "hasSimilarProducts": {
+            "type": "boolean",
+            "description": "A boolean that indicates whether or not the current product has similar products.",
+            "example": true
+          },
+          "video": {
+            "$ref": "#/components/schemas/ProductVideo"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "name",
+          "sku",
+          "images",
+          "category",
+          "information"
+        ]
+      },
+      "MasterDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "master"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "example": "E9TGH67"
+          },
+          "name": {
+            "type": "string",
+            "example": "A product name"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "http://example.com/image1.jpg"
+            }
+          },
+          "priceRange": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "$ref": "#/components/schemas/Price"
+              },
+              "max": {
+                "$ref": "#/components/schemas/Price"
+              }
+            },
+            "required": [
+              "min",
+              "max"
+            ]
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ProductDetailAttributes"
+          },
+          "attributeValues": {
+            "$ref": "#/components/schemas/AttributeValues1"
+          },
+          "information": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Information"
+            }
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+          },
+          "hasSimilarProducts": {
+            "type": "boolean",
+            "description": "A boolean that indicates whether or not the current product has similar products.",
+            "example": true
+          },
+          "video": {
+            "$ref": "#/components/schemas/ProductVideo"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "name",
+          "images",
+          "category",
+          "attributes",
+          "information"
+        ]
+      },
+      "SummaryTypes": {
+        "type": "string",
+        "enum": [
+          "master",
+          "product"
+        ]
+      },
+      "ProductSummary": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SummaryTypes"
+          },
+          "id": {
+            "type": "string",
+            "example": "A12G564"
+          },
+          "masterId": {
+            "type": "string",
+            "example": "E9TGH67"
+          },
+          "name": {
+            "type": "string",
+            "example": "A product name"
+          },
+          "sku": {
+            "type": "string",
+            "example": "E9TGH67-123"
+          },
+          "image": {
+            "type": "string",
+            "example": "http://example.com/image1.jpg",
+            "format": "uri"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price"
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "displayName": {
+                  "type": "string"
+                },
+                "displayValue": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "displayName",
+                "displayValue"
+              ]
+            }
+          },
+          "colorAttribute": {
+            "$ref": "#/components/schemas/ColorAttribute"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+          },
+          "shortDescription": {
+            "type": "string",
+            "example": "A short description about the product"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "name",
+          "sku",
+          "image",
+          "category"
+        ]
+      },
+      "MasterSummary": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SummaryTypes"
+          },
+          "id": {
+            "type": "string",
+            "example": "E9TGH67"
+          },
+          "name": {
+            "type": "string",
+            "example": "A product name"
+          },
+          "image": {
+            "type": "string",
+            "example": "http://example.com/image1.jpg",
+            "format": "uri"
+          },
+          "priceRange": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "$ref": "#/components/schemas/Price"
+              },
+              "max": {
+                "$ref": "#/components/schemas/Price"
+              }
+            },
+            "required": [
+              "min",
+              "max"
+            ]
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "displayName": {
+                  "type": "string"
+                },
+                "displayValues": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "displayName",
+                "displayValues"
+              ]
+            }
+          },
+          "colorAttribute": {
+            "$ref": "#/components/schemas/ColorAttribute"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+          },
+          "shortDescription": {
+            "type": "string",
+            "example": "A short description about the product"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "name",
+          "image",
+          "category",
+          "attributes"
+        ]
+      },
+      "ProductCategoryNextItemType": {
+        "type": "string",
+        "enum": [
+          "category",
+          "product"
+        ],
+        "example": "category"
+      },
+      "TextItem": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "string"
+          },
+          "categoryName": {
+            "type": "string"
+          },
+          "next": {
+            "$ref": "#/components/schemas/ProductCategoryNextItemType"
+          }
+        },
+        "required": [
+          "categoryId",
+          "categoryName",
+          "next"
+        ]
+      },
+      "CardItem": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "string"
+          },
+          "categoryName": {
+            "type": "string"
+          },
+          "next": {
+            "$ref": "#/components/schemas/ProductCategoryNextItemType"
+          },
+          "image": {
+            "type": "string",
+            "example": "https://example.com/Women.jpg"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ]
+          }
+        },
+        "required": [
+          "categoryId",
+          "categoryName",
+          "next",
+          "image",
+          "size"
+        ]
+      },
+      "TextItems": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string",
+            "enum": [
+              "text"
+            ]
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TextItem"
+            }
+          }
+        },
+        "required": [
+          "display",
+          "list"
+        ]
+      },
+      "CardItems": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string",
+            "enum": [
+              "card"
+            ]
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CardItem"
+            }
+          }
+        },
+        "required": [
+          "display",
+          "list"
+        ]
+      },
+      "CategoriesReduceResult": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "string",
+            "example": "customizable"
+          },
+          "categoryName": {
+            "type": "string",
+            "example": "Customizable"
+          },
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TextItems"
+              },
+              {
+                "$ref": "#/components/schemas/CardItems"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "display",
+              "mapping": {
+                "text": "#/components/schemas/TextItems",
+                "card": "#/components/schemas/CardItems"
+              }
+            }
+          }
+        },
+        "required": [
+          "categoryId",
+          "categoryName",
+          "items"
+        ]
+      },
+      "ProductStockDetailsShop": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "type": "integer",
+            "example": 2
+          },
+          "name": {
+            "type": "string",
+            "example": "Boutique des Champs-Élysées"
+          },
+          "address": {
+            "type": "string",
+            "example": "68 avenue des Champs-Élysées, Paris"
+          }
+        },
+        "required": [
+          "quantity",
+          "name",
+          "address"
+        ]
+      },
+      "ProductStockDetails": {
+        "type": "object",
+        "properties": {
+          "currentStore": {
+            "$ref": "#/components/schemas/ProductStockDetailsCurrentStore"
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductStockDetailsRegions"
+            }
+          }
+        },
+        "required": [
+          "currentStore"
+        ]
+      },
+      "ProductStockDetailsCurrentStore": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "My Store"
+          },
+          "quantityLabel": {
+            "type": "string",
+            "example": "100+"
+          },
+          "isAvailable": {
+            "type": "boolean",
+            "example": false,
+            "description": "Defines whether this stock item is available or not in the associated region.\nIn privacy-aware situations, a user might want to show a more generic version of\navailability instead of a concrete number of items. This value enables the\ndisplay of an in-stock/out-of-stock interface.\n"
+          },
+          "lastUpdated": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-07-23T07:11:26.000+00:00Z"
+          },
+          "quantity": {
+            "type": "integer",
+            "example": 1
+          }
+        },
+        "required": [
+          "name",
+          "quantityLabel",
+          "isAvailable",
+          "quantity"
+        ]
+      },
+      "ProductStockDetailsRegions": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "My Store"
+          },
+          "quantityLabel": {
+            "type": "string",
+            "example": "100+"
+          },
+          "isAvailable": {
+            "type": "boolean",
+            "example": false,
+            "description": "Defines whether this stock item is available or not in the associated region.\nIn privacy-aware situations, a user might want to show a more generic version of\navailability instead of a concrete number of items. This value enables the\ndisplay of an in-stock/out-of-stock interface.\n"
+          },
+          "lastUpdated": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-07-23T07:11:26.000+00:00Z"
+          },
+          "shops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductStockDetailsShop"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "quantityLabel",
+          "isAvailable",
+          "shops"
+        ]
+      },
+      "ProductStockResult": {
+        "type": "object",
+        "properties": {
+          "stocks": {
+            "$ref": "#/components/schemas/ProductStockDetails"
+          }
+        },
+        "required": [
+          "stocks"
+        ]
+      },
+      "ProductFilterRequestConstraint": {
+        "type": "object",
+        "description": "A constraint placed on a filter. Constraints can either be \"in\" (an array) or \"equals\" (to a value).\n",
+        "properties": {
+          "operator": {
+            "type": "string",
+            "enum": [
+              "in",
+              "eq"
+            ]
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "operator",
+          "value"
+        ]
+      },
+      "ProductFilterRequestQueryParameter": {
+        "type": "object",
+        "description": "A set of constraints placed on filters, keyed by the filter name, and containg an operator and an array of values.\n",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/ProductFilterRequestConstraint"
+        },
+        "example": {
+          "color": {
+            "operator": "eq",
+            "value": [
+              "blue_code"
+            ]
+          },
+          "material": {
+            "operator": "in",
+            "value": [
+              "gold_code",
+              "blue_code"
+            ]
+          }
+        }
+      },
+      "ProductsDetailsResult": {
+        "title": "ProductsDetailsResult",
+        "description": "A response when requesting for an array of product ids.",
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ProductDetails"
+                },
+                {
+                  "$ref": "#/components/schemas/MasterDetails"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "product": "#/components/schemas/ProductDetails",
+                  "master": "#/components/schemas/MasterDetails"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "products"
+        ]
+      },
+      "ProductsSearchResult": {
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/MasterSummary"
+                },
+                {
+                  "$ref": "#/components/schemas/ProductSummary"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "master": "#/components/schemas/MasterSummary",
+                  "product": "#/components/schemas/ProductSummary"
+                }
+              }
+            }
+          },
+          "filters": {
+            "$ref": "#/components/schemas/Filters"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/Sorts"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "required": [
+          "products",
+          "filters",
+          "pagination"
+        ]
+      },
+      "AttributesSearchResult": {
+        "type": "object",
+        "properties": {
+          "masterId": {
+            "type": "string",
+            "example": "E9TGH67"
+          },
+          "productId": {
+            "type": "string",
+            "example": "E9TGH67-123"
+          },
+          "attributePossibleValues": {
+            "$ref": "#/components/schemas/AttributeMultipleValues"
+          }
+        },
+        "required": [
+          "masterId",
+          "attributePossibleValues"
+        ]
+      },
+      "SelectedFilters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "color"
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "eq",
+              "in"
+            ],
+            "example": "eq"
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SelectedFilterItem"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "operator",
+          "value"
+        ]
+      },
+      "AvailableFilters": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FilterText"
+          },
+          {
+            "$ref": "#/components/schemas/FilterImage"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "text": "#/components/schemas/FilterText",
+            "images": "#/components/schemas/FilterImage"
+          }
+        }
+      },
+      "Filters": {
+        "type": "object",
+        "properties": {
+          "availableFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableFilters"
+            }
+          },
+          "selectedFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SelectedFilters"
+            }
+          }
+        },
+        "required": [
+          "availableFilters",
+          "selectedFilters"
+        ]
+      },
+      "SelectedFilterItem": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "example": "White"
+          },
+          "value": {
+            "type": "string",
+            "example": "white"
+          }
+        },
+        "required": [
+          "displayName",
+          "value"
+        ]
+      },
+      "FilterItemDefault": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "example": "White"
+          },
+          "value": {
+            "type": "string",
+            "example": "white"
+          },
+          "count": {
+            "type": "integer",
+            "example": 100
+          }
+        },
+        "required": [
+          "displayName",
+          "value",
+          "count"
+        ]
+      },
+      "FilterText": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "text"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FilterItemDefault"
+            }
+          },
+          "isRequired": {
+            "type": "boolean"
+          },
+          "isMultiSelect": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "displayName",
+          "value",
+          "isRequired",
+          "isMultiSelect"
+        ]
+      },
+      "FilterImage": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "images"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FilterItemImage"
+            }
+          },
+          "isRequired": {
+            "type": "boolean"
+          },
+          "isMultiSelect": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "displayName",
+          "value",
+          "isRequired",
+          "isMultiSelect"
+        ]
+      },
+      "FilterItemImage": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "imageURL": {
+            "type": "string",
+            "format": "uri"
+          },
+          "count": {
+            "type": "integer",
+            "example": 100
+          }
+        },
+        "required": [
+          "displayName",
+          "value",
+          "imageURL",
+          "count"
+        ]
+      },
+      "Sorts": {
+        "type": "object",
+        "properties": {
+          "availableSorts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableSort"
+            }
+          },
+          "selectedSortKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "availableSorts",
+          "selectedSortKey"
+        ]
+      },
+      "Pagination": {
+        "type": "object",
+        "properties": {
+          "actualPageIndex": {
+            "type": "integer"
+          },
+          "totalPageCount": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "actualPageIndex",
+          "totalPageCount",
+          "pageSize",
+          "totalCount"
+        ]
+      },
+      "TransactionsV22": {
+        "type": "object",
+        "properties": {
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransactionV2"
+            }
+          }
+        },
+        "required": [
+          "transactions"
         ]
       },
       "OrderCreationBody": {
@@ -10499,6 +13040,20 @@
             }
           }
         }
+      },
+      "TransactionsV23": {
+        "type": "object",
+        "properties": {
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransactionV2"
+            }
+          }
+        },
+        "required": [
+          "transactions"
+        ]
       },
       "CreateInteraction": {
         "type": "object",
@@ -10991,1007 +13546,32 @@
           "storeCode"
         ]
       },
-      "ProductDetailAttributes": {
+      "ProductAvailabilityTag3": {
         "type": "object",
-        "deprecated": true,
+        "description": "A value representing a small set of information about the availability of a product\nincluding a title for display and a hex value to use as an accent color.\n",
         "properties": {
-          "list": {
-            "$ref": "#/components/schemas/AttributesList"
+          "title": {
+            "type": "string",
+            "example": "Available"
           },
-          "values": {
-            "$ref": "#/components/schemas/AttributesValues"
+          "colorHexValue": {
+            "type": "string",
+            "example": "#12ab21",
+            "pattern": "^#[0-9a-fA-F]{6}$"
           }
         },
         "required": [
-          "list",
-          "values"
+          "title",
+          "colorHexValue"
         ]
       },
-      "AttributeValues": {
+      "AttributeValues1": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/AttributeValue"
         }
       },
-      "AttributeValue": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "color"
-          },
-          "translationKey": {
-            "type": "string",
-            "description": "The translation key used to display the translated attribute name.",
-            "example": "product.attribute.color"
-          },
-          "shouldDisplayInStockView": {
-            "type": "boolean",
-            "description": "Defines whether the attribute should be displayed in the stock details view or not.",
-            "example": false
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AttributeValueItem"
-            }
-          }
-        },
-        "required": [
-          "name",
-          "translationKey",
-          "shouldDisplayInStockView",
-          "items"
-        ]
-      },
-      "AttributeValueItem": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/AttributeValueItemHexColor"
-          },
-          {
-            "$ref": "#/components/schemas/AttributeValueItemImageUrl"
-          },
-          {
-            "$ref": "#/components/schemas/AttributeValueItemStringValue"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "hexCode": "#/components/schemas/AttributeValueItemHexColor",
-            "imageUrl": "#/components/schemas/AttributeValueItemImageUrl",
-            "string": "#/components/schemas/AttributeValueItemStringValue"
-          }
-        }
-      },
-      "AttributeValueItemHexColor": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "hexCode"
-            ]
-          },
-          "value": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name that needs to be used by the FE in the query parameter selection.",
-            "example": "red"
-          },
-          "isSelected": {
-            "type": "boolean",
-            "description": "Defines whether the attribute has been selected or not",
-            "example": false
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          }
-        },
-        "required": [
-          "type",
-          "value",
-          "name",
-          "isSelected",
-          "availability"
-        ]
-      },
-      "AttributeValueItemImageUrl": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "imageUrl"
-            ]
-          },
-          "value": {
-            "type": "string",
-            "format": "uri"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name that needs to be used by the FE in the query parameter selection.",
-            "example": "red"
-          },
-          "isSelected": {
-            "type": "boolean",
-            "description": "Defines whether the attribute has been selected or not",
-            "example": false
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          }
-        },
-        "required": [
-          "type",
-          "value",
-          "name",
-          "isSelected",
-          "availability"
-        ]
-      },
-      "AttributeValueItemStringValue": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "description": "The type which will help the FE team to parse and display the value.",
-            "enum": [
-              "string"
-            ]
-          },
-          "value": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name that needs to be used by the FE in the query parameter selection.",
-            "example": "red"
-          },
-          "isSelected": {
-            "type": "boolean",
-            "description": "Defines whether the attribute has been selected or not",
-            "example": false
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          }
-        },
-        "required": [
-          "type",
-          "value",
-          "name",
-          "isSelected",
-          "availability"
-        ]
-      },
-      "ColorHexOrURL": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/ColorAttributeHexCode"
-          },
-          {
-            "$ref": "#/components/schemas/ColorAttributeImageUrl"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "hexCode": "#/components/schemas/ColorAttributeHexCode",
-            "url": "#/components/schemas/ColorAttributeImageUrl"
-          }
-        }
-      },
-      "ColorAttribute": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/ColorHexOrURL"
-        }
-      },
-      "ColorAttributeImageUrl": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "url"
-            ]
-          },
-          "imageUrl": {
-            "type": "string",
-            "format": "uri"
-          }
-        },
-        "required": [
-          "type",
-          "imageUrl"
-        ]
-      },
-      "ColorAttributeHexCode": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "hexCode"
-            ]
-          },
-          "hexCode": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "hexCode"
-        ]
-      },
-      "AttributesListItem": {
-        "type": "object",
-        "properties": {
-          "displayName": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "displayName",
-          "name"
-        ]
-      },
-      "AttributesList": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/AttributesListItem"
-        },
-        "example": [
-          {
-            "displayName": "Color",
-            "name": "color"
-          },
-          {
-            "displayName": "Material",
-            "name": "material"
-          }
-        ]
-      },
-      "AttributesValuesAdditional": {
-        "type": "object",
-        "properties": {
-          "display": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "display",
-          "value"
-        ]
-      },
-      "AttributesValues": {
-        "type": "object",
-        "additionalProperties": {
-          "$ref": "#/components/schemas/AttributesValuesAdditional"
-        },
-        "example": {
-          "color": {
-            "display": "Blue",
-            "value": "blue_code",
-            "isSelected": false
-          },
-          "material": {
-            "display": "Gold",
-            "value": "gold_code",
-            "isSelected": true
-          }
-        }
-      },
-      "AttributeMultipleValuesAdditional": {
-        "type": "object",
-        "properties": {
-          "display": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string",
-            "description": "a string representation of the attribute for display purposes"
-          },
-          "attributeValueItem": {
-            "$ref": "#/components/schemas/AttributeValueItem"
-          }
-        },
-        "required": [
-          "display",
-          "value",
-          "attributeValueItem"
-        ]
-      },
-      "AttributeMultipleValues": {
-        "type": "object",
-        "additionalProperties": {
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/AttributeMultipleValuesAdditional"
-          }
-        },
-        "example": {
-          "color": [
-            {
-              "display": "Blue",
-              "value": "blue_code"
-            },
-            {
-              "display": "Green",
-              "value": "green_code"
-            }
-          ],
-          "material": [
-            {
-              "display": "Gold",
-              "value": "gold_code"
-            },
-            {
-              "display": "Silver",
-              "value": "silver_code"
-            }
-          ]
-        }
-      },
-      "Information": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "description"
-          },
-          "type": {
-            "type": "string",
-            "example": "image"
-          },
-          "value": {
-            "type": "string",
-            "example": "this product is ..."
-          }
-        },
-        "required": [
-          "name",
-          "type",
-          "value"
-        ]
-      },
-      "ProductVideo": {
-        "type": "object",
-        "description": "An object that holds the product video",
-        "properties": {
-          "url": {
-            "type": "string",
-            "description": "The URL of the product video",
-            "format": "uri",
-            "example": "https://www.example.com/video.mp4"
-          },
-          "thumbnail": {
-            "type": "string",
-            "description": "A custom thumbnail to use for the product video",
-            "format": "uri",
-            "example": "https://www.example.com/thumbnail.jpeg"
-          }
-        },
-        "required": [
-          "url"
-        ]
-      },
-      "ProductDetails": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "product"
-            ]
-          },
-          "id": {
-            "type": "string",
-            "example": "A12G564"
-          },
-          "masterId": {
-            "type": "string",
-            "example": "E9TGH67"
-          },
-          "name": {
-            "type": "string",
-            "example": "A product name"
-          },
-          "sku": {
-            "type": "string",
-            "example": "E9TGH67-123"
-          },
-          "images": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "example": "http://example.com/image1.jpg"
-            }
-          },
-          "price": {
-            "$ref": "#/components/schemas/Price"
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/ProductDetailAttributes"
-          },
-          "attributeValues": {
-            "$ref": "#/components/schemas/AttributeValues"
-          },
-          "information": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Information"
-            }
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          },
-          "hasSimilarProducts": {
-            "type": "boolean",
-            "description": "A boolean that indicates whether or not the current product has similar products.",
-            "example": true
-          },
-          "video": {
-            "$ref": "#/components/schemas/ProductVideo"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "name",
-          "sku",
-          "images",
-          "category",
-          "information"
-        ]
-      },
-      "MasterDetails": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "master"
-            ]
-          },
-          "id": {
-            "type": "string",
-            "example": "E9TGH67"
-          },
-          "name": {
-            "type": "string",
-            "example": "A product name"
-          },
-          "images": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "example": "http://example.com/image1.jpg"
-            }
-          },
-          "priceRange": {
-            "type": "object",
-            "properties": {
-              "min": {
-                "$ref": "#/components/schemas/Price"
-              },
-              "max": {
-                "$ref": "#/components/schemas/Price"
-              }
-            },
-            "required": [
-              "min",
-              "max"
-            ]
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/ProductDetailAttributes"
-          },
-          "attributeValues": {
-            "$ref": "#/components/schemas/AttributeValues"
-          },
-          "information": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Information"
-            }
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          },
-          "hasSimilarProducts": {
-            "type": "boolean",
-            "description": "A boolean that indicates whether or not the current product has similar products.",
-            "example": true
-          },
-          "video": {
-            "$ref": "#/components/schemas/ProductVideo"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "name",
-          "images",
-          "category",
-          "attributes",
-          "information"
-        ]
-      },
-      "SummaryTypes": {
-        "type": "string",
-        "enum": [
-          "master",
-          "product"
-        ]
-      },
-      "ProductSummary": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/SummaryTypes"
-          },
-          "id": {
-            "type": "string",
-            "example": "A12G564"
-          },
-          "masterId": {
-            "type": "string",
-            "example": "E9TGH67"
-          },
-          "name": {
-            "type": "string",
-            "example": "A product name"
-          },
-          "sku": {
-            "type": "string",
-            "example": "E9TGH67-123"
-          },
-          "image": {
-            "type": "string",
-            "example": "http://example.com/image1.jpg",
-            "format": "uri"
-          },
-          "price": {
-            "$ref": "#/components/schemas/Price"
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "attributes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "displayName": {
-                  "type": "string"
-                },
-                "displayValue": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "displayName",
-                "displayValue"
-              ]
-            }
-          },
-          "colorAttribute": {
-            "$ref": "#/components/schemas/ColorAttribute"
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          },
-          "shortDescription": {
-            "type": "string",
-            "example": "A short description about the product"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "name",
-          "sku",
-          "image",
-          "category"
-        ]
-      },
-      "MasterSummary": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/SummaryTypes"
-          },
-          "id": {
-            "type": "string",
-            "example": "E9TGH67"
-          },
-          "name": {
-            "type": "string",
-            "example": "A product name"
-          },
-          "image": {
-            "type": "string",
-            "example": "http://example.com/image1.jpg",
-            "format": "uri"
-          },
-          "priceRange": {
-            "type": "object",
-            "properties": {
-              "min": {
-                "$ref": "#/components/schemas/Price"
-              },
-              "max": {
-                "$ref": "#/components/schemas/Price"
-              }
-            },
-            "required": [
-              "min",
-              "max"
-            ]
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "attributes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "displayName": {
-                  "type": "string"
-                },
-                "displayValues": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              },
-              "required": [
-                "displayName",
-                "displayValues"
-              ]
-            }
-          },
-          "colorAttribute": {
-            "$ref": "#/components/schemas/ColorAttribute"
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          },
-          "shortDescription": {
-            "type": "string",
-            "example": "A short description about the product"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "name",
-          "image",
-          "category",
-          "attributes"
-        ]
-      },
-      "ProductCategoryNextItemType": {
-        "type": "string",
-        "enum": [
-          "category",
-          "product"
-        ],
-        "example": "category"
-      },
-      "TextItem": {
-        "type": "object",
-        "properties": {
-          "categoryId": {
-            "type": "string"
-          },
-          "categoryName": {
-            "type": "string"
-          },
-          "next": {
-            "$ref": "#/components/schemas/ProductCategoryNextItemType"
-          }
-        },
-        "required": [
-          "categoryId",
-          "categoryName",
-          "next"
-        ]
-      },
-      "CardItem": {
-        "type": "object",
-        "properties": {
-          "categoryId": {
-            "type": "string"
-          },
-          "categoryName": {
-            "type": "string"
-          },
-          "next": {
-            "$ref": "#/components/schemas/ProductCategoryNextItemType"
-          },
-          "image": {
-            "type": "string",
-            "example": "https://example.com/Women.jpg"
-          },
-          "size": {
-            "type": "string",
-            "enum": [
-              "small",
-              "medium",
-              "large"
-            ]
-          }
-        },
-        "required": [
-          "categoryId",
-          "categoryName",
-          "next",
-          "image",
-          "size"
-        ]
-      },
-      "TextItems": {
-        "type": "object",
-        "properties": {
-          "display": {
-            "type": "string",
-            "enum": [
-              "text"
-            ]
-          },
-          "list": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TextItem"
-            }
-          }
-        },
-        "required": [
-          "display",
-          "list"
-        ]
-      },
-      "CardItems": {
-        "type": "object",
-        "properties": {
-          "display": {
-            "type": "string",
-            "enum": [
-              "card"
-            ]
-          },
-          "list": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CardItem"
-            }
-          }
-        },
-        "required": [
-          "display",
-          "list"
-        ]
-      },
-      "CategoriesReduceResult": {
-        "type": "object",
-        "properties": {
-          "categoryId": {
-            "type": "string",
-            "example": "customizable"
-          },
-          "categoryName": {
-            "type": "string",
-            "example": "Customizable"
-          },
-          "items": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/TextItems"
-              },
-              {
-                "$ref": "#/components/schemas/CardItems"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "display",
-              "mapping": {
-                "text": "#/components/schemas/TextItems",
-                "card": "#/components/schemas/CardItems"
-              }
-            }
-          }
-        },
-        "required": [
-          "categoryId",
-          "categoryName",
-          "items"
-        ]
-      },
-      "ProductStockDetailsShop": {
-        "type": "object",
-        "properties": {
-          "quantity": {
-            "type": "integer",
-            "example": 2
-          },
-          "name": {
-            "type": "string",
-            "example": "Boutique des Champs-Élysées"
-          },
-          "address": {
-            "type": "string",
-            "example": "68 avenue des Champs-Élysées, Paris"
-          }
-        },
-        "required": [
-          "quantity",
-          "name",
-          "address"
-        ]
-      },
-      "ProductStockDetails": {
-        "type": "object",
-        "properties": {
-          "currentStore": {
-            "$ref": "#/components/schemas/ProductStockDetailsCurrentStore"
-          },
-          "regions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ProductStockDetailsRegions"
-            }
-          }
-        },
-        "required": [
-          "currentStore"
-        ]
-      },
-      "ProductStockDetailsCurrentStore": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "My Store"
-          },
-          "quantityLabel": {
-            "type": "string",
-            "example": "100+"
-          },
-          "isAvailable": {
-            "type": "boolean",
-            "example": false,
-            "description": "Defines whether this stock item is available or not in the associated region.\nIn privacy-aware situations, a user might want to show a more generic version of\navailability instead of a concrete number of items. This value enables the\ndisplay of an in-stock/out-of-stock interface.\n"
-          },
-          "lastUpdated": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2020-07-23T07:11:26.000+00:00Z"
-          },
-          "quantity": {
-            "type": "integer",
-            "example": 1
-          }
-        },
-        "required": [
-          "name",
-          "quantityLabel",
-          "isAvailable",
-          "quantity"
-        ]
-      },
-      "ProductStockDetailsRegions": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "My Store"
-          },
-          "quantityLabel": {
-            "type": "string",
-            "example": "100+"
-          },
-          "isAvailable": {
-            "type": "boolean",
-            "example": false,
-            "description": "Defines whether this stock item is available or not in the associated region.\nIn privacy-aware situations, a user might want to show a more generic version of\navailability instead of a concrete number of items. This value enables the\ndisplay of an in-stock/out-of-stock interface.\n"
-          },
-          "lastUpdated": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2020-07-23T07:11:26.000+00:00Z"
-          },
-          "shops": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ProductStockDetailsShop"
-            }
-          }
-        },
-        "required": [
-          "name",
-          "quantityLabel",
-          "isAvailable",
-          "shops"
-        ]
-      },
-      "ProductStockResult": {
-        "type": "object",
-        "properties": {
-          "stocks": {
-            "$ref": "#/components/schemas/ProductStockDetails"
-          }
-        },
-        "required": [
-          "stocks"
-        ]
-      },
-      "ProductFilterRequestConstraint": {
-        "type": "object",
-        "description": "A constraint placed on a filter. Constraints can either be \"in\" (an array) or \"equals\" (to a value).\n",
-        "properties": {
-          "operator": {
-            "type": "string",
-            "enum": [
-              "in",
-              "eq"
-            ]
-          },
-          "value": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "operator",
-          "value"
-        ]
-      },
-      "ProductFilterRequestQueryParameter": {
-        "type": "object",
-        "description": "A set of constraints placed on filters, keyed by the filter name, and containg an operator and an array of values.\n",
-        "additionalProperties": {
-          "$ref": "#/components/schemas/ProductFilterRequestConstraint"
-        },
-        "example": {
-          "color": {
-            "operator": "eq",
-            "value": [
-              "blue_code"
-            ]
-          },
-          "material": {
-            "operator": "in",
-            "value": [
-              "gold_code",
-              "blue_code"
-            ]
-          }
-        }
-      },
-      "ProductsDetailsResult": {
+      "ProductsDetailsResult1": {
         "title": "ProductsDetailsResult",
         "description": "A response when requesting for an array of product ids.",
         "type": "object",
@@ -12021,318 +13601,282 @@
           "products"
         ]
       },
-      "ProductsSearchResult": {
+      "ProductAvailabilityTag4": {
         "type": "object",
+        "description": "A value representing a small set of information about the availability of a product\nincluding a title for display and a hex value to use as an accent color.\n",
         "properties": {
-          "products": {
-            "type": "array",
-            "items": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/MasterSummary"
-                },
-                {
-                  "$ref": "#/components/schemas/ProductSummary"
-                }
-              ],
-              "discriminator": {
-                "propertyName": "type",
-                "mapping": {
-                  "master": "#/components/schemas/MasterSummary",
-                  "product": "#/components/schemas/ProductSummary"
-                }
-              }
-            }
+          "title": {
+            "type": "string",
+            "example": "Available"
           },
-          "filters": {
-            "$ref": "#/components/schemas/Filters"
-          },
-          "sort": {
-            "$ref": "#/components/schemas/Sorts"
-          },
-          "pagination": {
-            "$ref": "#/components/schemas/Pagination"
+          "colorHexValue": {
+            "type": "string",
+            "example": "#12ab21",
+            "pattern": "^#[0-9a-fA-F]{6}$"
           }
         },
         "required": [
-          "products",
-          "filters",
-          "pagination"
+          "title",
+          "colorHexValue"
         ]
       },
-      "AttributesSearchResult": {
+      "TransactionsV24": {
         "type": "object",
         "properties": {
-          "masterId": {
-            "type": "string",
-            "example": "E9TGH67"
-          },
-          "productId": {
-            "type": "string",
-            "example": "E9TGH67-123"
-          },
-          "attributePossibleValues": {
-            "$ref": "#/components/schemas/AttributeMultipleValues"
-          },
-          "attributesToDisplayInStockView": {
-            "description": "The list of attributes to display in the stock details view.",
+          "transactions": {
             "type": "array",
             "items": {
-              "type": "string",
-              "example": "size"
+              "$ref": "#/components/schemas/TransactionV2"
             }
           }
         },
         "required": [
-          "masterId",
-          "attributePossibleValues",
-          "attributesToDisplayInStockView"
+          "transactions"
         ]
       },
-      "SelectedFilters": {
+      "SpendingBreakdown": {
         "type": "object",
         "properties": {
-          "name": {
+          "familyDescription": {
             "type": "string",
-            "example": "color"
+            "example": "Earrings"
           },
-          "operator": {
-            "type": "string",
-            "enum": [
-              "eq",
-              "in"
-            ],
-            "example": "eq"
+          "totalAmount": {
+            "type": "number",
+            "example": 4542.52
           },
-          "value": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SelectedFilterItem"
-            }
-          }
-        },
-        "required": [
-          "name",
-          "operator",
-          "value"
-        ]
-      },
-      "AvailableFilters": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/FilterText"
-          },
-          {
-            "$ref": "#/components/schemas/FilterImage"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "text": "#/components/schemas/FilterText",
-            "images": "#/components/schemas/FilterImage"
+          "amountPercent": {
+            "type": "number",
+            "example": 48.02
           }
         }
       },
-      "Filters": {
+      "CountryShopped": {
         "type": "object",
         "properties": {
-          "availableFilters": {
+          "countryName": {
+            "type": "string",
+            "example": "Australia"
+          },
+          "iso2CountryCode": {
+            "type": "string",
+            "example": "AU"
+          }
+        }
+      },
+      "JewelleryBoxSpendingBreakdown": {
+        "type": "object",
+        "properties": {
+          "ecmId": {
+            "type": "string",
+            "description": "User ECM Id",
+            "example": 12458186
+          },
+          "countryShopped": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/AvailableFilters"
+              "$ref": "#/components/schemas/CountryShopped"
             }
           },
-          "selectedFilters": {
+          "spendingBreakdown": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/SelectedFilters"
+              "$ref": "#/components/schemas/SpendingBreakdown"
             }
           }
-        },
-        "required": [
-          "availableFilters",
-          "selectedFilters"
-        ]
+        }
       },
-      "SelectedFilterItem": {
+      "JewelleryBoxBreakdown": {
         "type": "object",
         "properties": {
-          "displayName": {
-            "type": "string",
-            "example": "White"
-          },
-          "value": {
-            "type": "string",
-            "example": "white"
+          "spendingBreakdown": {
+            "$ref": "#/components/schemas/JewelleryBoxSpendingBreakdown"
           }
-        },
-        "required": [
-          "displayName",
-          "value"
-        ]
+        }
       },
-      "FilterItemDefault": {
+      "OrderLine": {
         "type": "object",
         "properties": {
-          "displayName": {
+          "orderNumber": {
             "type": "string",
-            "example": "White"
+            "example": "01234567SK-1234567"
           },
-          "value": {
+          "orderLineKey": {
             "type": "string",
-            "example": "white"
+            "example": "01234567SK179552411000"
           },
-          "count": {
+          "derivedFromOrderLineKey": {
+            "type": "string",
+            "example": "01234567SK179552411000"
+          },
+          "orderLineStatus": {
+            "type": "string",
+            "example": "Closed"
+          },
+          "customerMessageStatus": {
+            "type": "string",
+            "example": "Closed"
+          },
+          "sku": {
+            "type": "string",
+            "example": 17955241
+          },
+          "productDescription": {
+            "type": "string",
+            "example": "AA FRAME 5X7"
+          },
+          "productImageURL": {
+            "type": "string",
+            "example": "http://media.example.com/is/image/stage/17955241_123456_ED?wid=250&amp;hei=250&amp;defaultImage=NoImageAvailable"
+          },
+          "productDepartment": {
+            "type": "string",
+            "example": "EARRINGS"
+          },
+          "discountUSD": {
+            "type": "number",
+            "example": 0
+          },
+          "discountLocal": {
+            "type": "number",
+            "example": 0
+          },
+          "unitPriceUSD": {
+            "type": "number",
+            "example": 0
+          },
+          "unitPriceLocal": {
+            "type": "number",
+            "example": 0
+          },
+          "quantity": {
             "type": "integer",
-            "example": 100
+            "example": 0
+          },
+          "extnPriceLocal": {
+            "type": "number",
+            "example": 0
+          },
+          "extnPriceUSD": {
+            "type": "number",
+            "example": 0
+          },
+          "discountPercentage": {
+            "type": "string",
+            "example": "0.00%"
+          },
+          "groupName": {
+            "type": "string",
+            "example": "EARRINGS"
+          },
+          "groupDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2010-10-10T00:00:00.000Z"
+          },
+          "invoiceDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2010-10-10T00:00:00.000Z"
+          },
+          "derivedFromOrder": {
+            "type": "string",
+            "example": null
+          },
+          "shipmentLine": {
+            "type": "string",
+            "example": null
+          },
+          "repairCharge": {
+            "type": "string",
+            "example": null
+          },
+          "accommodationFee": {
+            "type": "string",
+            "example": null
+          },
+          "engravingFee": {
+            "type": "string",
+            "example": null
+          },
+          "valuationFee": {
+            "type": "string",
+            "example": null
+          },
+          "salesTax": {
+            "type": "string",
+            "example": null
+          },
+          "shippingFee": {
+            "type": "string",
+            "example": null
+          },
+          "transactionNumber": {
+            "type": "string",
+            "example": null
+          },
+          "requestLine": {
+            "type": "string",
+            "example": null
+          },
+          "closingTransactionDate": {
+            "type": "string",
+            "example": null
+          },
+          "statusDate": {
+            "type": "string",
+            "example": null
+          },
+          "creditType": {
+            "type": "string",
+            "example": null
+          },
+          "expectedCompletionDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2010-10-10T00:00:00.000Z"
+          },
+          "deliveryCode": {
+            "type": "string",
+            "example": null
+          },
+          "deliveryDesc": {
+            "type": "string",
+            "example": "Delivered"
+          },
+          "correspondenceCode": {
+            "type": "string",
+            "example": null
+          },
+          "correspondenceDesc": {
+            "type": "string",
+            "example": null
+          },
+          "priorityCode": {
+            "type": "string",
+            "example": null
+          },
+          "priorityDescription": {
+            "type": "string",
+            "example": ""
           }
-        },
-        "required": [
-          "displayName",
-          "value",
-          "count"
-        ]
+        }
       },
-      "FilterText": {
+      "JewelleryBoxOrderline": {
         "type": "object",
         "properties": {
-          "type": {
+          "ecmId": {
             "type": "string",
-            "enum": [
-              "text"
-            ]
+            "description": "User ECM Id",
+            "example": 12458186
           },
-          "name": {
-            "type": "string"
-          },
-          "displayName": {
-            "type": "string"
-          },
-          "value": {
+          "orderline": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/FilterItemDefault"
+              "$ref": "#/components/schemas/OrderLine"
             }
-          },
-          "isRequired": {
-            "type": "boolean"
-          },
-          "isMultiSelect": {
-            "type": "boolean"
           }
-        },
-        "required": [
-          "type",
-          "name",
-          "displayName",
-          "value",
-          "isRequired",
-          "isMultiSelect"
-        ]
-      },
-      "FilterImage": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "images"
-            ]
-          },
-          "name": {
-            "type": "string"
-          },
-          "displayName": {
-            "type": "string"
-          },
-          "value": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FilterItemImage"
-            }
-          },
-          "isRequired": {
-            "type": "boolean"
-          },
-          "isMultiSelect": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "type",
-          "name",
-          "displayName",
-          "value",
-          "isRequired",
-          "isMultiSelect"
-        ]
-      },
-      "FilterItemImage": {
-        "type": "object",
-        "properties": {
-          "displayName": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "imageURL": {
-            "type": "string",
-            "format": "uri"
-          },
-          "count": {
-            "type": "integer",
-            "example": 100
-          }
-        },
-        "required": [
-          "displayName",
-          "value",
-          "imageURL",
-          "count"
-        ]
-      },
-      "Sorts": {
-        "type": "object",
-        "properties": {
-          "availableSorts": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AvailableSort"
-            }
-          },
-          "selectedSortKey": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "availableSorts",
-          "selectedSortKey"
-        ]
-      },
-      "Pagination": {
-        "type": "object",
-        "properties": {
-          "actualPageIndex": {
-            "type": "integer"
-          },
-          "totalPageCount": {
-            "type": "integer"
-          },
-          "pageSize": {
-            "type": "integer"
-          },
-          "totalCount": {
-            "type": "integer"
-          }
-        },
-        "required": [
-          "actualPageIndex",
-          "totalPageCount",
-          "pageSize",
-          "totalCount"
-        ]
+        }
       },
       "TranslationItem": {
         "type": "object",
@@ -13440,7 +14984,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/Order"
+              "$ref": "#/components/schemas/Order1"
             }
           }
         }
@@ -13771,7 +15315,7 @@
             "schema": {
               "type": "array",
               "items": {
-                "$ref": "#/components/schemas/ClientChanges"
+                "$ref": "#/components/schemas/ResourceFieldChange"
               }
             }
           }
