@@ -163,6 +163,8 @@
 /* The title of time field in timeline client event */
 "timeline-client-event.fields.time.title" = "Time";
 
+"opportunities.title" = "Opportunities";
+
 /* Mark: Translations that are retrieved as part of the translations endpoint */
 "client.details.personal.sectionTitle" = "Personal";
 "client.details.contact.sectionTitle" = "Contact";

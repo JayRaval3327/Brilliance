@@ -14,6 +14,7 @@ struct MockClient360Adapter: Client360Adapter {
         return Just([
             .additionalInformationAction(clientId: clientId, clientName: nil),
             .notesAndPreferencesAction(clientId: clientId),
+            .opportunitiesAction(clientId: clientId),
             .jewelryBoxAction(clientId: clientId)
         ]).eraseToAnyPublisher()
     }
@@ -340,5 +341,13 @@ private func getNPSTimelineItems() -> [TimelineItemDisplayable] {
                  date: Date(),
                  score: NPSScore(value: $0, maximumValue: 10, identifierVariant: "\($0)"),
                  source: .postWebDelivery)
+    }
+}
+
+extension MenuAction {
+    static func opportunitiesAction(clientId: String) -> MenuAction {
+        return MenuAction(localizedTitle: "Opportunities", imageIdentifier: "icon-opportunity") { _ in
+            return OpportunitiesScene(clientId: clientId)
+        }
     }
 }
