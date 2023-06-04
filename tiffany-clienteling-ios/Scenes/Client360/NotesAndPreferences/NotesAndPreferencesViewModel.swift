@@ -16,6 +16,13 @@ final class NotesAndPreferencesViewModel: ObservableObject {
     @Published private(set) var notesAndPreferences = ResultState<NotesAndPreferencesDisplayable, ErrorDisplayable>.waiting
     @Published private(set) var selectedTabId: String?
     
+    var selectedTab: NotesAndPreferencesDisplayable.Tab? {
+        if let selectedTabId, let tabs = self.notesAndPreferences.value?.tabs {
+            return tabs.first { $0.id == selectedTabId }
+        }
+        return nil
+    }
+    
     init(router: NotesAndPreferencesRouter, clientId: String) {
         self.router = router
         self.clientId = clientId
@@ -23,20 +30,16 @@ final class NotesAndPreferencesViewModel: ObservableObject {
     
     func didSelectTab(_ tabId: String) {
         self.selectedTabId = tabId
-        print("selected tab:", tabId)
     }
     
     func didTapCreateNew(recordTypeId: String) {
         self.router.presentCreateNewEntry(recordTypeId: recordTypeId)
     }
     
-    func getSelectedTab() -> NotesAndPreferencesDisplayable.Tab? {
-        if let selectedTabId, let tabs = self.notesAndPreferences.value?.tabs {
-            return tabs.first { $0.id == selectedTabId }
-        }
-        return nil
+    func didTapEditPreference(recordTypeId: String, preferenceId: String) {
+        self.router.presentEditNewEntry(recordTypeId: recordTypeId, referenceId: preferenceId)
     }
-    
+ 
     func isItemSelected(tabID: String) -> Bool {
         self.selectedTabId == tabID
     }
@@ -44,9 +47,13 @@ final class NotesAndPreferencesViewModel: ObservableObject {
     func fetchItems() {
         self.notesAndPreferences = .found(NotesAndPreferencesDisplayable(tabs: [
             .init(id: UUID().uuidString, title: "Tab1", section: [
-                .init(id: "123", title: "", subtitle: nil, records: [
-                    .init(id: "asda", title: "Ring", values: [
-                        "hello"
+                .init(id: "123", title: "Special Dates", subtitle: "the dates that are important to your special client", records: [
+                    .init(id: "asda", title: "Birthday", values: [
+                        "Jan 26, 1884"
+                    ]),
+                    .init(id: "124", title: "Other", values: [
+                        "Jan 26, 1884",
+                        "Cousins Birthday"
                     ])
                 ])
             ]),

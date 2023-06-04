@@ -23,7 +23,7 @@ struct NotesAndPreferencesView: View {
             ResultStateViewBuilder(result: self.viewModel.notesAndPreferences)
                 .buildContent { notesAndPreferences in
                     self.buildTabs(notesAndPreferences.tabs)
-                    if let tab = self.viewModel.getSelectedTab() {
+                    if let tab = self.viewModel.selectedTab {
                         self.buildTabView(tab: tab)
                     }
                 }
@@ -37,17 +37,60 @@ struct NotesAndPreferencesView: View {
     
     @ViewBuilder
     private func buildTabView(tab: NotesAndPreferencesDisplayable.Tab) -> some View {
-        VStack {
+        MKList {
             ForEach(tab.section) { section in
-                TertiaryButton(buttonData: ButtonData(label: "Add New",
-                                                      icon: "icon-add",
-                                                      action: {
-                    self.viewModel.didTapCreateNew(recordTypeId: section.id)
-                }))
+                SectionHeaderView(title: section.title) {
+                    TertiaryButton(buttonData: ButtonData(label: "Add New",
+                                                          icon: "icon-add",
+                                                          action: {
+                        self.viewModel.didTapCreateNew(recordTypeId: section.id)
+                    }))
+                }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .addStyledRowDivider(if: !section.title.isEmpty, dividerVariant: nil)
                 .padding(.horizontal)
+                if let subtitle = section.subtitle {
+                    Text(subtitle.capitalized)
+                        .multilineTextAlignment(.leading)
+                        .style("subtitle")
+                        .padding()
+                }
+                self.buildRecords(section: section)
+                    .padding(.horizontal)
             }
         }
+    }
+    
+    private func buildRecords(section: NotesAndPreferencesDisplayable.Section) -> some View {
+        ForEach(section.records) { record in
+            Button {
+                self.viewModel.didTapEditPreference(recordTypeId: section.id, preferenceId: record.id)
+            } label: {
+                self.buildRecordItemView(record: record)
+            }
+        }
+    }
+    
+    private func buildRecordItemView(record: NotesAndPreferencesDisplayable.Record) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(record.title)
+                .style("subtitle")
+            HStack {
+                VStack(alignment: .leading) {
+                    ForEach(record.values, id: \.self) { value in
+                        Text(value)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                 
+                }
+                MaisonKitImage(source: .styledImage(identifier: "icon-right"))
+                    .frame(width: 20, height: 20)
+            }
+            .style("title")
+        }
+        .padding(.bottom, 13)
+        .styleAsInputRow(includeDivider: true)
+        .padding(.top)
     }
     
     private func buildTabs(_ tabs: [NotesAndPreferencesDisplayable.Tab]) -> some View {
@@ -62,9 +105,8 @@ struct NotesAndPreferencesView: View {
     
     @ViewBuilder
     private func buildViewForItem(_ item: NotesAndPreferencesDisplayable.Tab) -> some View {
-        let isSelected = self.viewModel.isItemSelected(tabID: item.id)
         VStack(spacing: 19) {
-            StylableGroup(StylistIdentifier.buildFullIdentifier(for: "button-tabs", variant: isSelected ? "selected" : nil)) {
+            StylableGroup(self.buildTabIdentifier(for: item.id)) {
                 Text(item.title)
                     .style("title")
                     .padding(.horizontal)
@@ -72,6 +114,11 @@ struct NotesAndPreferencesView: View {
             }
             .animation(.easeInOut, value: item.id)
         }
+    }
+    
+    private func buildTabIdentifier(for tabId: String) -> String {
+        let isSelected = self.viewModel.isItemSelected(tabID: tabId)
+        return StylistIdentifier.buildFullIdentifier(for: "button-tabs", variant: isSelected ? "selected" : nil)
     }
 }
 
