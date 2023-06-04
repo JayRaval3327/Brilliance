@@ -17,28 +17,33 @@ struct NotesAndPreferencesView: View {
     init(viewModel: NotesAndPreferencesViewModel) {
         self.viewModel = viewModel
     }
+    
 
     var body: some View {
-        VStack {
-            ResultStateViewBuilder(result: self.viewModel.notesAndPreferences)
-                .buildContent { notesAndPreferences in
+        mainView
+            .onAppear {
+                self.viewModel.fetchItems()
+            }
+    }
+    
+    var mainView: some View {
+        ResultStateViewBuilder(result: self.viewModel.notesAndPreferences)
+            .buildContent { notesAndPreferences in
+                VStack(spacing: 0) {
                     self.buildTabs(notesAndPreferences.tabs)
                     if let tab = self.viewModel.selectedTab {
                         self.buildTabView(tab: tab)
                     }
+                    Spacer()
                 }
-                .padding(.top)
-            Spacer()
-        }
-        .onAppear {
-            self.viewModel.fetchItems()
-        }
+            }
+            .padding(.top)
     }
     
     @ViewBuilder
     private func buildTabView(tab: NotesAndPreferencesDisplayable.Tab) -> some View {
         MKList {
-            ForEach(tab.section) { section in
+            ForEach(tab.sections) { section in
                 SectionHeaderView(title: section.title) {
                     TertiaryButton(buttonData: ButtonData(label: "Add New",
                                                           icon: "icon-add",
@@ -50,7 +55,7 @@ struct NotesAndPreferencesView: View {
                 .addStyledRowDivider(if: !section.title.isEmpty, dividerVariant: nil)
                 .padding(.horizontal)
                 if let subtitle = section.subtitle {
-                    Text(subtitle.capitalized)
+                    Text(subtitle)
                         .multilineTextAlignment(.leading)
                         .style("subtitle")
                         .padding()
@@ -81,7 +86,6 @@ struct NotesAndPreferencesView: View {
                         Text(value)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                 
                 }
                 MaisonKitImage(source: .styledImage(identifier: "icon-right"))
                     .frame(width: 20, height: 20)
@@ -126,7 +130,7 @@ struct NotesAndPreferencesView: View {
 struct NotesAndPreferencesView_Previews: PreviewProvider {
 
     static var previews: some View {
-        NotesAndPreferencesView(viewModel:NotesAndPreferencesViewModel(router: PreviewRouter(), clientId: ""))
+        NotesAndPreferencesView(viewModel: NotesAndPreferencesViewModel(router: PreviewRouter(), clientId: ""))
         .environmentObject(Stylist.create())
     }
 

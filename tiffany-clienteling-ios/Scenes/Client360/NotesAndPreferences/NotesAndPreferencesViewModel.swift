@@ -46,8 +46,8 @@ final class NotesAndPreferencesViewModel: ObservableObject {
     
     func fetchItems() {
         self.notesAndPreferences = .found(NotesAndPreferencesDisplayable(tabs: [
-            .init(id: UUID().uuidString, title: "Tab1", section: [
-                .init(id: "123", title: "Special Dates", subtitle: "the dates that are important to your special client", records: [
+            .init(id: UUID().uuidString, title: "Tab1", sections: [
+                .init(id: "123", title: "Special Dates", subtitle: "The dates that are important to your special client", records: [
                     .init(id: "asda", title: "Birthday", values: [
                         "Jan 26, 1884"
                     ]),
@@ -57,9 +57,9 @@ final class NotesAndPreferencesViewModel: ObservableObject {
                     ])
                 ])
             ]),
-            .init(id: UUID().uuidString, title: "Tab2", section: []),
-            .init(id: UUID().uuidString, title: "Tab3", section: []),
-            .init(id: UUID().uuidString, title: "Tab4", section: [])
+            .init(id: UUID().uuidString, title: "Tab2", sections: []),
+            .init(id: UUID().uuidString, title: "Tab3", sections: []),
+            .init(id: UUID().uuidString, title: "Tab4", sections: [])
         ]))
         self.selectedTabId = self.notesAndPreferences.value?.tabs.first?.id
     }

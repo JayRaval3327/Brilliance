@@ -41,9 +41,7 @@ struct ScrollableTabView<Item: Identifiable, Content: View>: View {
                         .frame(maxWidth: .infinity)
                         .buttonStyle(.plain)
                     }
-                    
                 }
-                
             }
         }
         .background {

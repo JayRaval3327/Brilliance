@@ -25,7 +25,7 @@ struct NotesAndPreferencesDisplayable {
     struct Tab: Identifiable {
         let id: String
         let title: String
-        let section: [Section]
+        let sections: [Section]
     }
     
     let tabs: [Tab]
