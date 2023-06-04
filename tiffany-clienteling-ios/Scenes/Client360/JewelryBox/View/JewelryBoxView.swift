@@ -153,14 +153,14 @@ struct JewelryBoxView: View {
 }
 
 struct JewelryBoxView_Previews: PreviewProvider {
-    static var stylist = Stylist.create()
+    
+    struct PreviewRouter: JewelryBoxRouter {
+        func presentPurchaseSort(sortItems: [MaisonKit.SortItem], selectedSortValue: MaisonKit.SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
+    }
+    
     static var previews: some View {
-        let factory = SceneFactory(stylist: self.stylist,
-                                   styleContainer: .create(with: self.stylist),
-                                   registry: .init())
-        let router = DefaultJewelryBoxRouter(controller: JewelryBoxViewController(),
-                                             factory: factory)
-        JewelryBoxView(viewModel: JewelryBoxViewModel(clientId: "", router: router))
+        let router = PreviewRouter()
+        JewelryBoxView(viewModel: JewelryBoxViewModel(clientId: "", router: PreviewRouter()))
             .environmentObject(Stylist.create())
     }
 }

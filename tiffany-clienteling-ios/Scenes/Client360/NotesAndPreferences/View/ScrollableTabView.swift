@@ -1,70 +1,55 @@
-// 
-//  NotesAndPreferencesView.swift
+//
+//  ScrollableTabView.swift
 //  tiffany-clienteling-ios
 //
-//  Created by Yona Harel on 29/05/2023.
+//  Created by Yona Harel on 04/06/2023.
 //
 
 import SwiftUI
-import MaisonKitUI
 import StylableSwiftUI
-import MaisonKit
-
-struct NotesAndPreferencesTabItem: Identifiable {
-    let id: String
-    let title: String
-}
-
-struct NotesAndPreferencesView: View {
-
-    @ObservedObject private var viewModel: NotesAndPreferencesViewModel
-
-    init(viewModel: NotesAndPreferencesViewModel) {
-        self.viewModel = viewModel
-    }
-
-    var body: some View {
-        ScrollableTabView(items: self.viewModel.items,
-                          viewForItem: self.buildViewForItem,
-                          onItemSelected: self.viewModel.didSelectItem)
-        Spacer()
-    }
-    
-    @ViewBuilder
-    private func buildViewForItem(item: NotesAndPreferencesTabItem) -> some View {
-        Text(item.title)
-    }
-}
+import MaisonKitUI
 
 struct ScrollableTabView<Item: Identifiable, Content: View>: View {
     private let items: [Item]
     private let showIndicators: Bool
     @ViewBuilder private let viewForItem: (Item) -> Content
     private let onItemSelected: (Item) -> Void
+    private let showDivider: Bool
     
     init(items: [Item],
          showIndicators: Bool = false,
+         showDivider: Bool = false,
          viewForItem: @escaping (Item) -> Content,
          onItemSelected: @escaping (Item) -> Void) {
         self.items = items
         self.showIndicators = showIndicators
+        self.showDivider = showDivider
         self.viewForItem = viewForItem
         self.onItemSelected = onItemSelected
     }
     
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: self.showIndicators) {
-            StylableGroup("button_tabs") {
-                HStack {
+        VStack {
+            ScrollView(.horizontal, showsIndicators: self.showIndicators) {
+                HStack(spacing: 0) {
                     ForEach(self.items) { item in
                         Button {
                             self.onItemSelected(item)
                         } label: {
                             self.viewForItem(item)
                         }
+                        .frame(maxWidth: .infinity)
                         .buttonStyle(.plain)
                     }
+                    
                 }
+                
+            }
+        }
+        .background {
+            VStack(spacing: 0) {
+                Spacer()
+                Divider(variant: nil)
             }
         }
     }
