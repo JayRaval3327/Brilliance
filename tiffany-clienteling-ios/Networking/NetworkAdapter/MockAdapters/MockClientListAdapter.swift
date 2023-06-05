@@ -36,6 +36,7 @@ struct MockClientListAdapter: ClientListAdapter {
         )
         
         return Just(.success(form))
+            .delay(for: .seconds(1), scheduler: DispatchQueue.main)
             .setFailureType(to: Error.self)
             .eraseToAnyPublisher()
     }
@@ -63,26 +64,36 @@ struct MockClientListAdapter: ClientListAdapter {
     
     func getClientLists() -> AnyPublisher<Result<ClientListSections, ErrorDisplayable>, Error> {
         let featuredLists: [ClientListDisplayable] = [
-            createClassicFeaturedList(cursor: nil, includeMembers: false), createTabbedFeaturedList(cursor: nil, includeMembers: false)
+            createClassicFeaturedList(cursor: nil, includeMembers: false),
+            createTabbedFeaturedList(cursor: nil, includeMembers: false)
         ]
         let personalLists: [ClientListDisplayable] = [
-            createClassicPersonalList(cursor: nil, includeMembers: false), createTabbedPersonalList(cursor: nil, includeMembers: false),
+            createClassicPersonalList(cursor: nil, includeMembers: false),
+            createTabbedPersonalList(cursor: nil, includeMembers: false),
             createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false),
             createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false),
             createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false),
             createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false),
             createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false)
         ]
+        
+        let storeLists: [ClientListDisplayable] = [
+            self.createClassicFeaturedList(cursor: nil, isEditable: true, includeMembers: false),
+            self.createTabbedFeaturedList(cursor: nil, isEditable: true, includeMembers: false)
+        ]
+        
         let personal = ClientListSectionDisplayable(title: "Personal lists",
                                                     listTypeIdentifier: "identifier2",
                                                     clientLists: personalLists)
         let storeSection = ClientListSectionDisplayable(title: "Store lists",
                                                     actions: [.createStaticAndDynamicListsMenuAction()],
                                                     listTypeIdentifier: "identifier",
-                                                    clientLists: featuredLists)
+                                                    clientLists: storeLists)
         let store = ClientListSectionPresentable(clientListSectionDisplayable: storeSection, builder: .featured)
-        let globalSection = ClientListSectionDisplayable(title: "Global Lists", listTypeIdentifier: "identifier3", clientLists: featuredLists + personalLists)
+
+        let globalSection = ClientListSectionDisplayable(title: "Global Lists", listTypeIdentifier: "identifier3", clientLists: featuredLists)
         let global = ClientListSectionPresentable(clientListSectionDisplayable: globalSection, builder: .paged())
+        
         return Just(.success(ClientListSections(personal: personal,
                                                 allSections: [global, store])))
         .setFailureType(to: Error.self)
@@ -114,8 +125,7 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
 """
     }
 
-    private func createClassicFeaturedList(cursor: String?, sortBy: SelectedSortValue? = nil, includeMembers: Bool = true) -> ClientListDisplayable {
-//        let backgroundImage = ImageSource.url(URL(string: "https://source.unsplash.com/random")!)
+    private func createClassicFeaturedList(id: String? = nil, cursor: String?, sortBy: SelectedSortValue? = nil, isEditable: Bool = false, includeMembers: Bool = true) -> ClientListDisplayable {
         let backgroundImage: ImageSource = {
             if let randomUrl = MockData.getMockAssets().randomElement() {
                 return .url(randomUrl)
@@ -128,12 +138,12 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
         if cursor == nil {
             members = [ .defaultExample, .custom ] + members
         }
-
-        return ClientListDisplayable(id: "classic-featured",
+        return ClientListDisplayable(id: "classic-featured" + (id ?? ""),
                                      listInfo: ClientListDisplayable.ListInfo(title: "Classic featured",
                                                                               subtitle: subtitle,
                                                                               backgroundImage: backgroundImage,
-                                                                              tag: nil),
+                                                                              tag: nil,
+                                                                              isEditable: isEditable),
                                      members: includeMembers ? members : nil,
                                      totalNumberOfClients: 68,
                                      sortItems: .alphabetic,
@@ -141,7 +151,7 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
                                      currentListCursor: newCursor)
     }
 
-    private func createTabbedFeaturedList(cursor: String?, sortBy: SelectedSortValue? = nil, includeMembers: Bool = true) -> ClientListDisplayable {
+    private func createTabbedFeaturedList(cursor: String?, isEditable: Bool = false, sortBy: SelectedSortValue? = nil, includeMembers: Bool = true) -> ClientListDisplayable {
         let backgroundImage: ImageSource = .url(MockData.getMockAssets().randomElement()!)
         var (members, newCursor) = ClientMemberDisplayable.fromClientsJSONExample(isFeatured: true, cursor: cursor, sortBy: sortBy)
 
@@ -154,7 +164,8 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
                                      listInfo: ClientListDisplayable.ListInfo(title: "Tabbed featured",
                                                                               subtitle: subtitle,
                                                                               backgroundImage: backgroundImage,
-                                                                              tag: nil),
+                                                                              tag: nil,
+                                                                              isEditable: isEditable),
                                      tabs: includeMembers ? .tabsDisplayable(members: members, newCursor: newCursor) : nil,
                                      sortItems: .alphabetic,
                                      selectedSortValue: sortBy)
@@ -165,12 +176,6 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
                                            cursor: String?,
                                            sortBy: SelectedSortValue? = nil,
                                            includeMembers: Bool = true) -> ClientListDisplayable {
-        let backgroundImage: ImageSource = {
-            if let randomUrl = MockData.getMockAssets().randomElement() {
-                return .url(randomUrl)
-            }
-            return .url(URL(string: "https://picsum.photos/200")!)
-        }()
         var (members, newCursor) = ClientMemberDisplayable.fromClientsJSONExample(isFeatured: false, cursor: cursor, sortBy: sortBy)
 
         // Initial load, so we add the two examples at the top
@@ -181,7 +186,7 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
         return ClientListDisplayable(id: listID ?? "classic-personal",
                                      listInfo: ClientListDisplayable.ListInfo(title: listName ?? "Classic personal",
                                                                               subtitle: nil,
-                                                                              backgroundImage: backgroundImage,
+                                                                              backgroundImage: nil,
                                                                               tag: nil,
                                                                               isEditable: true),
                                      
@@ -194,8 +199,6 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
 
     private func createTabbedPersonalList(cursor: String?, sortBy: SelectedSortValue? = nil, includeMembers: Bool = true) -> ClientListDisplayable {
         var (members, newCursor) = ClientMemberDisplayable.fromClientsJSONExample(isFeatured: false, cursor: cursor, sortBy: sortBy)
-        let backgroundImage: ImageSource = .url(MockData.getMockAssets().randomElement()!)
-
         // Initial load, so we add the two examples at the top
         if cursor == nil {
             members = [ .defaultExample, .custom ] + members
@@ -204,7 +207,7 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
         return ClientListDisplayable(id: "tabbed-personal",
                                      listInfo: ClientListDisplayable.ListInfo(title: "Tabbed personal",
                                                                               subtitle: nil,
-                                                                              backgroundImage: backgroundImage,
+                                                                              backgroundImage: nil,
                                                                               tag: nil,
                                                                               isEditable: true),
                                      tabs: includeMembers ? .tabsDisplayable(members: members, newCursor: newCursor) : nil,

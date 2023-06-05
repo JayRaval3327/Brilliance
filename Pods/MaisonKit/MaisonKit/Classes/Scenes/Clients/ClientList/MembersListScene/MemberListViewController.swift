@@ -99,12 +99,15 @@ final class MemberListViewController: StylableViewController<ClientListMembersVi
     private func buildRightBarButtonItems() {
         self.viewModel.$isEditable
             .filter { $0 }
-            .sink { [weak self] _ in
+            .sink { [weak self] isEditable in
                 guard let self = self else { return }
                 self.setRightBarButtonItems([
                     NavigationButton(title: .image(.styledImage(identifier: "navbar-list/icon-edit")),
                                      action: self.viewModel.presentEditScreen)
                 ])
+                if isEditable {
+                    self.styleNavigationBar()
+                }
         }.store(in: &self.cancellables)
     }
 
