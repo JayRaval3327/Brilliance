@@ -22,7 +22,9 @@ struct NotesAndPreferencesView: View {
     var body: some View {
         mainView
             .onAppear {
-                self.viewModel.fetchItems()
+                if PreviewManager.isRunningPreviews {
+                    self.viewModel.fetchItems()
+                }
             }
     }
     
@@ -116,7 +118,6 @@ struct NotesAndPreferencesView: View {
                     .padding(.horizontal)
                 Divider(variant: nil)
             }
-            .animation(.easeInOut, value: item.id)
         }
     }
     
