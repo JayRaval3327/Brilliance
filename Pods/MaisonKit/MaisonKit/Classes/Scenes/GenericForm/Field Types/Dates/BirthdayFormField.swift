@@ -22,6 +22,7 @@ struct BirthdayFormField<Object>: View {
     private let fieldID: FieldID
     private let subject: CurrentValueSubject<Object, Never>
     private let title: String?
+    private let placeholder: String
     private let validator: Validation<Birthday?>?
     private let keyPath: WritableKeyPath<Object, Birthday?>
 
@@ -32,12 +33,14 @@ struct BirthdayFormField<Object>: View {
     init(fieldID: FieldID,
          subject: CurrentValueSubject<Object, Never>,
          title: String?,
+         placeholder: String?,
          validator: Validation<Birthday?>?,
          keyPath: WritableKeyPath<Object, Birthday?>,
          error: Binding<GenericForm.FieldError?>) {
         self.fieldID = fieldID
         self.subject = subject
         self.title = title
+        self.placeholder = placeholder ?? Labels.defaultBirthdayPlaceholder
         self.validator = validator
         self.keyPath = keyPath
         self._error = error
@@ -50,27 +53,18 @@ struct BirthdayFormField<Object>: View {
                   message: self.error?.message,
                   content: {
             FormTypeBirthdayPicker(birthday: self.$birthday, titleForValue: { birthday in
-                return birthday?.toString() ?? Labels.defaultBirthdayPlaceholder
+                return birthday?.toString() ?? self.placeholder
             }).padding(.horizontal, 8)
         })
         .onReceive(self.subject) { object in
             self.birthday = object[keyPath: self.keyPath]
-            self.error = nil
-        }.onChange(of: self.birthday, perform: { [birthday] newValue in
-            if let validator {
-                let isValid = validator.closure(newValue)
-                if isValid {
-                    self.subject.value[keyPath: self.keyPath] = newValue
-                } else {
-                    self.birthday = birthday
-                    self.error = GenericForm.FieldError(fieldID: self.fieldID,
-                                                        variant: .error,
-                                                        message: Labels.validationFailedErrorMessage,
-                                                        blocksNextPage: true)
-                }
-            } else {
-                self.subject.value[keyPath: self.keyPath] = newValue
-            }
-        })
+        }.onChange(of: self.birthday, perform: { newValue in
+            self.subject.value[keyPath: self.keyPath] = newValue
+            guard let validator else { return }
+            let isValid = validator.closure(newValue)
+            self.error = isValid ? nil : GenericForm.FieldError(fieldID: self.fieldID,
+                                                                variant: .error,
+                                                                message: Labels.validationFailedErrorMessage,
+                                                                blocksNextPage: true)        })
     }
 }

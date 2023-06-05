@@ -104,6 +104,10 @@
 "calendar.todayButton.title" = "Today";
 /* An error to show when the device we are using does not have a camera but we are trying to show the camera feed */
 "camera.error.no-available-sources.title" = "There is no camera available on this device, tap anywhere to close this screen.";
+/* the title in a contextual menu to save all media when tapped */
+"catalog.contextual.menu.save.all.title" = "Save all the media";
+/* the title in a contextual menu to save only one media when tapped */
+"catalog.contextual.menu.save.one.title" = "Save this media";
 /* Title for the 'Filter all' button in the catalog view for showing the product list with the catalog products */
 "catalog.filter-all.button.title" = "Filter all";
 /* The title for the catalog heading */
@@ -134,6 +138,12 @@
 "catalog.search.recently-searched.help.body" = "You can search a product using its name or its SKU.";
 /* The navigation bar title on the global catalog search */
 "catalog.search.title" = "Products";
+/* Message to show on a toast view when a the pictures download has failed */
+"catalog.toast.error.pictures-download.title" = "Failed to save the media";
+/* The title for the toast when a user has denied access to his photo library but the user change his mind and wants to open settings */
+"catalog.toast.instructions.settings.title" = "Access to the photo library denied, tap to open settings";
+/* The title for the toast to tell the user saving is complete */
+"catalog.toast.saving.success.title" = "Media saved with success";
 /* Title for the 'View all' button in the catalog view for showing the product list based on the selected category */
 "catalog.view-all.button.title" = "View all";
 /* The action for the alert when a user has denied access to his photo but still want to save some in it */
@@ -538,6 +548,8 @@
 "generic-form.birthday.default-placeholder" = "Select a date";
 /* The default error message to show if the birthday field failed local validation */
 "generic-form.birthday.validation.error.message" = "Couldn't validate birthday";
+/* The default placeholder for the date and slot field in generic form */
+"generic-form.date-and-slot.default-placeholder" = "Select";
 /* The default placeholder for the date field in generic form */
 "generic-form.date.default-placeholder" = "Select a date";
 /* The default error message to show if the date field failed local validation */
@@ -586,6 +598,8 @@
 "generic-form.save.error.message" = "Saving form failed. Please try again.";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "Saving failed";
+/* The placeholder to show in select clients field when there are no clients selected */
+"generic-form.select-clients.no-clients-selected" = "No clients selected";
 /* The default error message to show on a selectedClients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "Invalid value";
 /* The default error message to show on a toggle form field when validation fails */
@@ -1020,8 +1034,8 @@
 "product-details.navigation-bar.close.title" = "Close";
 /* The title of navigation bar in product details screen. The placeholder is the product name. */
 "product-details.navigation-bar.title" = "%@";
-/* A text to appear in a toast message when a user copies the product SKU */
-"product-details.product-info.sku-copied.title" = "Product SKU copied";
+/* A text to appear in a toast message when a user copies the product product code */
+"product-details.product-info.product-code-copied.title" = "Product code copied";
 /* The title of the similar products button */
 "product-details.similar-products.button.title" = "Similar Products";
 /* The label to show in the product details screen when stock information is displayed */
@@ -1032,6 +1046,8 @@
 "product-details.stock-information.caption.show" = "Tap to show stock values";
 /* The title to show on the stock details button */
 "product-details.stock-information.details-button.title" = "Check Stock Details";
+/* The format to use when too many colors are available and we have to show a number instead of the colors. */
+"product-list.cell.additional-colors.format" = "+%1$@";
 /* The text to show for the filter done button in product lists */
 "product-list.filter.done.title" = "Done";
 /* The text to show for the sort done button in product lists */
@@ -1047,7 +1063,7 @@
 /* The title of the product share navigation bar */
 "product-share.navigationBar.title" = "Share Product";
 /* The subtitle of the product stock empty view */
-"product-stock.empty-view.subtitle" = "Unfortunatley, this product is not available nearby";
+"product-stock.empty-view.subtitle" = "Unfortunately, this product is not available nearby";
 /* The title of the product stock empty view */
 "product-stock.empty-view.title" = "Out of stock";
 /* The product stock last updated title */

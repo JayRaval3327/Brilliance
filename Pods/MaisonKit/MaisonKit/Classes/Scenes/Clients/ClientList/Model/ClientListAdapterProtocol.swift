@@ -68,7 +68,7 @@ public protocol ClientListCreator {
     /// This form will be presented to the user in a wizard-like style by default.
     /// - Parameter listId: optional, if given, the form will be provided with an existing data
     /// - Returns: A publisher, which should ideally only create one value, holding the result of retrieving the form details.
-    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<ClientListFormDisplayable, ErrorDisplayable>, Error>
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<DynamicClientListFormDisplayable, ErrorDisplayable>, Error>
 }
 
 public extension ClientListCreator {
@@ -76,12 +76,12 @@ public extension ClientListCreator {
         switch context {
         case .static(let listName, let listMembersIds):
             return self.upsertClientList(listId: listId, listName: listName, listMemberIds: listMembersIds)
-        case .dynamic:
+        default:
             return Fail(error: NotImplementedError()).eraseToAnyPublisher()
         }
     }
 
-    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<MaisonKit.ClientListFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<MaisonKit.DynamicClientListFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         return Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }
 }

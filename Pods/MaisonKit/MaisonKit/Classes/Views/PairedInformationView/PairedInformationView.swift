@@ -8,9 +8,11 @@ struct PairedInformationView: View {
     @Environment(\.pairedInformationStyle) private var style
 
     let pairs: [Pair<TypedField>]
+    let alignment: HorizontalAlignment?
 
-    init(pairs: [Pair<TypedField>]) {
+    init(pairs: [Pair<TypedField>], alignment: HorizontalAlignment? = nil) {
         self.pairs = pairs
+        self.alignment = alignment
     }
 
     var body: some View {
@@ -27,7 +29,7 @@ struct PairedInformationView: View {
     }
 
     private func buildInformationCell(with field: TypedField) -> some View {
-        self.style.makeBody(configuration: PairedInformationViewStyleConfiguration(field: field))
+        self.style.makeBody(configuration: PairedInformationViewStyleConfiguration(field: field, alignment: self.alignment))
     }
 }
 

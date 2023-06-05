@@ -6,6 +6,11 @@ import MaisonKitUI
 
 public struct ProductListCellView: View {
 
+    private enum Labels {
+        static let additionalItemsFormat = MKLocalizedString("product-list.cell.additional-colors.format",
+                                                             comment: "The format to use when too many colors are available and we have to show a number instead of the colors.")
+    }
+
     public let cellDisplayable: ProductListCellDisplayable
 
     public init(cellDisplayable: ProductListCellDisplayable) {
@@ -36,7 +41,7 @@ public struct ProductListCellView: View {
 
     @ViewBuilder
     private func buildColorSection() -> some View {
-        ColorRange(items: self.cellDisplayable.availableColors, additionalItemsFormat: "+%@")
+        ColorRange(items: self.cellDisplayable.availableColors, additionalItemsFormat: Labels.additionalItemsFormat)
     }
 
     @ViewBuilder

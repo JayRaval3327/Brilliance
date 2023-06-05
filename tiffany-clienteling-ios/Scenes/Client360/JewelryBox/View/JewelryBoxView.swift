@@ -144,8 +144,8 @@ struct JewelryBoxView: View {
                                 subtitle: NumberFormatter.percentFormatter.string(for: item.amountPercent)!)
             }
             GaugeView(data: GaugeView.Data(title: "",
-                                           value: "US",
-                                           subtitle: "Main Country",
+                                           value: "All Categories",
+                                           subtitle: "",
                                            categories: categories),
                       lineWidth: 10)
         }

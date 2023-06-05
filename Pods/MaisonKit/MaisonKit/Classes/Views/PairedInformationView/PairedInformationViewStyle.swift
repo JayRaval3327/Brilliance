@@ -13,4 +13,5 @@ protocol PairedInformationViewStyle {
 
 struct PairedInformationViewStyleConfiguration {
     let field: TypedField
+    let alignment: HorizontalAlignment?
 }

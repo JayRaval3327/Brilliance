@@ -71,19 +71,19 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [x] Expandable
 - [ ] FAB
 - [ ] Filters
-- [ ] Graph
+- [x] Graph
 - [ ] Graph Item
-- [ ] Heading
+- [x] Heading
 - [x] Image
 - [ ] Indicator
-- [ ] Info
+- [x] Info
 - [ ] Input
 - [ ] List
 - [ ] List Row
 - [ ] Message View
 - [ ] Note
 - [ ] Note Info
-- [ ] Note Instructions
+- [x] Note Instructions
 - [x] Notification
 - [ ] Product
 - [x] Progress
@@ -91,7 +91,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [ ] Rating Details
 - [ ] Stat Item
 - [ ] Stepper
-- [ ] Subheading
+- [x] Subheading
 - [x] Tabswitch
 - [x] Tag Primary
 - [x] Tag Primary Icon
@@ -103,6 +103,6 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [ ] Toggle
 - [ ] Toolbar
 - [ ] Totals
-- [ ] Transaction Details
+- [x] Transaction Details
 - [ ] Tray
 - [ ] Widget

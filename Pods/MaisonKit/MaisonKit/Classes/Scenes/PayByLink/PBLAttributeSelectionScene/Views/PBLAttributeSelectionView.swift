@@ -1,6 +1,7 @@
 // Copyright © 2022 LVMH. All rights reserved.
 
 import SwiftUI
+import MaisonKitUI
 
 struct PBLAttributeSelectionView: View {
 
@@ -66,9 +67,6 @@ struct PBLAttributeSelectionView: View {
 
     @ViewBuilder
     private func buildProductInfoView(displayable: PBLProductInformationDisplayable) -> some View {
-        ProductInfoView(title: displayable.productName,
-                        subtitle: nil,
-                        price: displayable.price,
-                        productId: nil)
+        ProductInfo(productName: displayable.productName, price: displayable.price)
     }
 }

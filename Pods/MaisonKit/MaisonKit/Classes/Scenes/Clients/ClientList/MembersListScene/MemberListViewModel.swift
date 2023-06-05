@@ -41,6 +41,7 @@ public final class MemberListViewModel: ObservableObject {
 
     @Published private(set) var dataSource: ResultState<ClientListMemberState, ErrorDisplayable> = .waiting
     @Published private(set) var isEditable = false
+    @Published private(set) var variant: String?
     @Published private(set) var listName = ""
     @Published var alertContext: AlertContext?
     @Published var selectedTabID = ""
@@ -105,6 +106,14 @@ public final class MemberListViewModel: ObservableObject {
                 case .tabbed(let tabs):
                     guard let firstTab = tabs?.first, self.selectedTabID.isEmpty else { return }
                     self.selectedTabID = firstTab.id
+                }
+                switch value {
+                case .total:
+                    print("***TOTAL")
+                case .partial:
+                    print("***PARTIAL")
+                default:
+                    break
                 }
             })
             .assign(to: &self.$dataSource)
@@ -235,9 +244,10 @@ public final class MemberListViewModel: ObservableObject {
 
 extension MemberListViewModel {
     func presentEditScreen() {
+        guard let context = self.dataSource.value?.context else { return }
         self.router.presentEditList(listId: self.listId,
                                     listName: self.listName,
-                                    context: self.dataSource.value?.context ?? .static,
+                                    context: context,
                                     onDone: { [weak self] isBeingDeleted in
                                         if isBeingDeleted {
                                             self?.onDeleted?()

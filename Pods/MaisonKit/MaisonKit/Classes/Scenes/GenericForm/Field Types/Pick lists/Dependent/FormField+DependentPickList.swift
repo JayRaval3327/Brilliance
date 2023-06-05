@@ -15,6 +15,7 @@ public extension GenericForm.Field {
     ///   - title: The title to display above the field in the form
     ///   - itemDictionary: A dictionary of `Key` to `[SelectionListItem]`. `Key` can be any `Hashable` value.
     ///   You use the `valueMap` parameter to map an observed value to a new `Key`.
+    ///   - placeholder: The placeholder to show
     ///   - validator: A validation object to locally validate this field before sending to the adapter.
     ///   - observedKeyPath: The key path to observe for changes. Changes to this keypath will modify the data source for the picklist this component creates.
     ///   - valueMap: A closure to transform the value that is observed to a key in the `itemDictionary`.
@@ -23,6 +24,7 @@ public extension GenericForm.Field {
     static func dependentSingleSelection<Value: Equatable, Key: Hashable>(id: FieldID,
                                                                           title: String?,
                                                                           itemDictionary: [Key: [SelectionListItem]],
+                                                                          placeholder: String? = nil,
                                                                           validator: Validation<SelectionListItem?>? = nil,
                                                                           observedKeyPath: KeyPath<Object, Value?>,
                                                                           valueMap: @escaping ((Value) -> Key),
@@ -46,6 +48,7 @@ public extension GenericForm.Field {
                                         title: title,
                                         subject: subject,
                                         items: items,
+                                        placeholder: placeholder,
                                         validator: validator,
                                         keyPath: keyPath,
                                         actionHandler: actionHandler,
@@ -79,6 +82,7 @@ public extension GenericForm.Field {
     ///   - title: The title to display above the field in the form
     ///   - itemDictionary: A dictionary of `Key` to `[SelectionListItem]`. `Key` can be any `Hashable` value.
     ///   You use the `valueMap` parameter to map an observed value to a new `Key`.
+    ///   - placeholder: The placeholder to show
     ///   - validator: A validation object to locally validate this field before sending to the adapter.
     ///   - observedKeyPath: The key path to observe for changes. Changes to this keypath will modify the data source for the picklist this component creates.
     ///   - valueMap: A closure to transform the value that is observed to a key in the `itemDictionary`.
@@ -87,6 +91,7 @@ public extension GenericForm.Field {
     static func dependentMultiSelection<Value: Equatable, Key: Hashable>(id: FieldID,
                                                                          title: String?,
                                                                          itemDictionary: [Key: [SelectionListItem]],
+                                                                         placeholder: String? = nil,
                                                                          validator: Validation<[SelectionListItem]>? = nil,
                                                                          observedKeyPath: KeyPath<Object, Value?>,
                                                                          valueMap: @escaping ((Value) -> Key),
@@ -110,6 +115,7 @@ public extension GenericForm.Field {
                                              title: title,
                                              subject: subject,
                                              items: items,
+                                             placeholder: placeholder,
                                              validator: validator,
                                              keyPath: keyPath,
                                              actionHandler: actionHandler,
@@ -136,6 +142,7 @@ public extension GenericForm.Field {
     ///   - title: The title to display above the field in the form
     ///   - itemDictionary: A dictionary of `Key` to `[SelectionListItem]`. `Key` can be any `Hashable` value.
     ///   You use the `valueMap` parameter to map an observed value to a new `Key`.
+    ///   - placeholder: The placeholder to show
     ///   - validator: A validation object to locally validate this field before sending to the adapter.
     ///   - observedKeyPath: The key path to observe for changes. Changes to this keypath will modify the data source for the picklist this component creates.
     ///   - keyPath: The keypath where we store the selected `[SelectionListItem]`
@@ -143,12 +150,14 @@ public extension GenericForm.Field {
     static func dependentSingleSelection(id: FieldID,
                                          title: String?,
                                          itemDictionary: [String: [SelectionListItem]],
+                                         placeholder: String? = nil,
                                          validator: Validation<SelectionListItem?>? = nil,
                                          observedKeyPath: KeyPath<Object, SelectionListItem?>,
                                          keyPath: WritableKeyPath<Object, SelectionListItem?>) -> GenericForm.Field<Object> {
         return self.dependentSingleSelection(id: id,
                                              title: title,
                                              itemDictionary: itemDictionary,
+                                             placeholder: placeholder,
                                              validator: validator,
                                              observedKeyPath: observedKeyPath,
                                              valueMap: { $0.id },
@@ -161,6 +170,7 @@ public extension GenericForm.Field {
     ///   - id: A stable identifier for this field
     ///   - title: The title to display above the field in the form
     ///   - itemDictionary: A dictionary of `String` to `[SelectionListItem]`.
+    ///   - placeholder: The placeholder to show
     ///   - validator: A validation object to locally validate this field before sending to the adapter.
     ///   - observedKeyPath: The key path to observe for changes. Changes to this keypath will modify the data source for the picklist this component creates.
     ///   - keyPath: The keypath where we store the selected `[SelectionListItem]`
@@ -168,12 +178,14 @@ public extension GenericForm.Field {
     static func dependentMultiSelection(id: FieldID,
                                         title: String?,
                                         itemDictionary: [String: [SelectionListItem]],
+                                        placeholder: String? = nil,
                                         validator: Validation<[SelectionListItem]>? = nil,
                                         observedKeyPath: KeyPath<Object, SelectionListItem?>,
                                         keyPath: WritableKeyPath<Object, [SelectionListItem]>) -> GenericForm.Field<Object> {
         return self.dependentMultiSelection(id: id,
                                             title: title,
                                             itemDictionary: itemDictionary,
+                                            placeholder: placeholder,
                                             validator: validator,
                                             observedKeyPath: observedKeyPath,
                                             valueMap: { $0.id },

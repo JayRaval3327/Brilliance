@@ -118,22 +118,14 @@ private struct ToggleFormField<Object>: View {
             .padding(.horizontal, 10)
         }).onReceive(self.subject) { object in
             self.value = object[keyPath: self.keyPath]
-            self.error = nil
         }.onChange(of: self.value, perform: { newValue in
-            if let validator {
-                let isValid = validator.closure(newValue)
-                if isValid {
-                    self.subject.value[keyPath: self.keyPath] = newValue
-                } else {
-                    self.value = newValue
-                    self.error = GenericForm.FieldError(fieldID: self.fieldID,
-                                                        variant: .error,
-                                                        message: Labels.validationErrorMessage,
-                                                        blocksNextPage: true)
-                }
-            } else {
-                self.subject.value[keyPath: self.keyPath] = newValue
-            }
+            self.subject.value[keyPath: self.keyPath] = newValue
+            guard let validator else { return }
+            let isValid = validator.closure(newValue)
+            self.error = isValid ? nil : GenericForm.FieldError(fieldID: self.fieldID,
+                                                                variant: .error,
+                                                                message: Labels.validationErrorMessage,
+                                                                blocksNextPage: true)
         })
     }
 }

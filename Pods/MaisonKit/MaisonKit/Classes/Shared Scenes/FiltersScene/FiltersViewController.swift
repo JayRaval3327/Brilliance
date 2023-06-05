@@ -16,6 +16,10 @@ public final class FiltersViewController: StylableViewController<FiltersSceneVie
         }
     }
 
+    public override var stylistSection: String? {
+        "\(self.viewModel.stylistHostingPath.map { $0 + "/" } ?? "")filters"
+    }
+
     override public func viewDidLoad() {
         super.viewDidLoad()
         self.title = self.viewModel.title
