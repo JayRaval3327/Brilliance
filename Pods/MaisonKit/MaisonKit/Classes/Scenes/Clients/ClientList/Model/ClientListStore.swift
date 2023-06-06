@@ -59,7 +59,7 @@ public protocol ClientListStoring {
     /// - Parameters:
     ///   - listId: optional. the list ID to get the form from.
     /// - Returns: listId: A publisher that, when resolved, will return a `Result` of either `ClientListFormDisplayable` or `ErrorDisplayable` in case of an error
-    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<ClientListFormDisplayable, ErrorDisplayable>, Error>
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<DynamicClientListFormDisplayable, ErrorDisplayable>, Error>
 }
 
 public final class ClientListStore: ObservableObject {
@@ -76,7 +76,7 @@ public final class ClientListStore: ObservableObject {
 
 extension ClientListStore: ClientListStoring {
 
-    public func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<ClientListFormDisplayable, ErrorDisplayable>, Error> {
+    public func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<DynamicClientListFormDisplayable, ErrorDisplayable>, Error> {
         self.clientListAdapter.getDynamicClientListFormFields(listId: listId)
     }
 

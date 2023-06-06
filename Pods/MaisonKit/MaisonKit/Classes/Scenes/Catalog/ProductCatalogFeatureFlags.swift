@@ -9,4 +9,6 @@ public extension FlagName {
     static let scanBarcode: FlagName = "scanBarcode"
     /// The flag to enable display all button
     static let displayAllProductsButton: FlagName = "displayAllProductsButton"
+    /// The flag to enable contextual actions to save images on product details page
+    static let saveImagesOnPDP: FlagName = "saveImagesOnPDP"
 }

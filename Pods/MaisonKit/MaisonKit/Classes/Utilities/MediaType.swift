@@ -19,4 +19,24 @@ extension MediaType {
             return preview
         }
     }
+
+    /// `Optional`. Return the `URL` if any contained in the `ImageSource` or `VideoSource`
+    var url: URL? {
+        switch self {
+        case .image(let source):
+            switch source {
+                case .url(let url):
+                    return url
+                default:
+                    return nil
+            }
+        case .video(let source, _):
+            switch source {
+                case .url(let url):
+                    return url
+                default:
+                    return nil
+            }
+        }
+    }
 }

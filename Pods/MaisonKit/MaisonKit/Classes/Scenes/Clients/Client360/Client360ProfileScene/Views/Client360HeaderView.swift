@@ -32,7 +32,7 @@ struct Client360HeaderView: View {
         VStack(spacing: 0) {
             VStack(spacing: 24) {
                 self.buildHeader(clientId: header.clientId, clientLocalName: header.clientLocalName, tags: header.tags)
-                self.buildAdditionalInformationViews(additionalInformation: header.additionalInformation)
+                header.additionalInfoFactory.makeView().eraseToAnyView()
             }
             .padding(.top, 8)
             .padding(.bottom, 30)
@@ -53,11 +53,6 @@ struct Client360HeaderView: View {
                 TertiaryButton.copyableText(textToCopy: clientId, toastMessage: Labels.clientIDCopiedMessage)
             }
         }.frame(maxWidth: .infinity)
-    }
-
-    private func buildAdditionalInformationViews(additionalInformation: [TypedField]) -> some View {
-        let itemsInPairs = Array(additionalInformation.pairs)
-        return PairedInformationView(pairs: itemsInPairs).pairedInformationViewStyle(.block)
     }
 
     @ViewBuilder

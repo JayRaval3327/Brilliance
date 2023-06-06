@@ -20,7 +20,9 @@ public struct Heading: View {
     ///   - title: Should be styled with `title` style.
     ///   - buttons: The buttons to be added to the view. These buttons will be styled as `.tertiary`
     ///   - variant: Optional. MaisonKit ships with a default `.error` variant but you can create your own.
-    public init<T: View>(title: String, buttons: [T], variant: HeadingVariant? = nil) {
+    public init<T: View>(title: String,
+                         buttons: [T],
+                         variant: HeadingVariant? = nil) {
         self.title = title
         self.variant = variant
         self.accessory = {
@@ -37,7 +39,9 @@ public struct Heading: View {
     ///   - title: Should be styled with `title` style.
     ///   - accessory: Accessory to display any type of views not only tertiary buttons
     ///   - variant: Optional. MaisonKit ships with a default `.error` variant but you can create your own.
-    public init<T: View>(title: String, accessory: () -> T, variant: HeadingVariant? = nil) {
+    public init<T: View>(title: String,
+                         accessory: () -> T,
+                         variant: HeadingVariant? = nil) {
         self.title = title
         self.variant = variant
         self.accessory = accessory()
@@ -47,7 +51,8 @@ public struct Heading: View {
     /// - Parameters:
     ///   - title: Should be styled with `title` style.
     ///   - variant: Optional. MaisonKit ships with a default `.error`
-    public init(title: String, variant: HeadingVariant? = nil) {
+    public init(title: String,
+                variant: HeadingVariant? = nil) {
         self.title = title
         self.variant = variant
         self.accessory = nil
@@ -56,9 +61,10 @@ public struct Heading: View {
     public var body: some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "heading", variant: self.variant)) {
             VStack(alignment: .leading) {
-                HStack(alignment: .top) {
+                HStack {
                     Text(self.title)
                         .style("title")
+                        .padding(.vertical, 13)
                         .frame(maxHeight: .infinity)
                     if let accessory {
                         accessory.eraseToAnyView()

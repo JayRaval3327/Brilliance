@@ -131,8 +131,8 @@ extension NetworkAdapter: ClientListAdapter {
             .mapToResultViewModel { _ in }
     }
     
-    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<ClientListFormDisplayable, ErrorDisplayable>, Error> {
-        let form = ClientListFormDisplayable(page: GenericForm.Page(id: UUID().uuidString, sections: [
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<DynamicClientListFormDisplayable, ErrorDisplayable>, Error> {
+        let form = DynamicClientListFormDisplayable(page: GenericForm.Page(id: UUID().uuidString, sections: [
             GenericForm.Section(fields: [
                 .multiSelectCarousel(id: "segment", title: "Segments", items: [
                     .init(id: "vip", content: .string("VIP"), subtitle: "", badge: nil),

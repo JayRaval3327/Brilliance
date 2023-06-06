@@ -28,6 +28,7 @@ private extension DashboardRoutes {
                                 onDismiss: descriptor.onDismiss,
                                 doneButtonTitle: descriptor.doneButtonTitle,
                                 shouldShowToolbar: descriptor.shouldShowToolbar,
+                                stylistHostingPath: "dashboard",
                                 onDone: descriptor.onDone)
         }
     }

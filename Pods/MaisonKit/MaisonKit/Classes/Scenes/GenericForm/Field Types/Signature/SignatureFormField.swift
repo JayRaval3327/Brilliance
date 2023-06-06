@@ -57,23 +57,25 @@ struct SignatureFormField<Object>: View {
                               signatureImage: self.$signature)
         }.onReceive(self.subject) { object in
             self.signature = object[keyPath: self.keyPath].map { UIImage(data: $0) } ?? nil
-            self.error = nil
         }.onChange(of: self.signature, perform: { [signature] newValue in
-            let data = newValue?.pngData()
-            if let validator {
-                let isValid = validator.closure(data)
-                if isValid {
-                    self.subject.value[keyPath: self.keyPath] = data
-                } else {
-                    self.signature = signature
-                    self.error = GenericForm.FieldError(fieldID: self.fieldID,
-                                                        variant: .error,
-                                                        message: Labels.validationErrorMessage,
-                                                        blocksNextPage: true)
-                }
-            } else {
-                self.subject.value[keyPath: self.keyPath] = data
+            // Check the field is enabled and value really changed
+            // Otherwise the onChange is called in the infinite loop
+            // The reason is, that when the data is set on "signature" field, the system
+            // compares the UIImage using "==" function, which is not implemented and always returns "false"
+            if !self.isEnabled {
+                return
             }
+            let data = newValue?.pngData()
+            if let oldData = signature?.pngData(), oldData == data {
+                return
+            }
+            self.subject.value[keyPath: self.keyPath] = data
+            guard let validator else { return }
+            let isValid = validator.closure(data)
+            self.error = isValid ? nil : GenericForm.FieldError(fieldID: self.fieldID,
+                                                                variant: .error,
+                                                                message: Labels.validationErrorMessage,
+                                                                blocksNextPage: true)
         })
     }
 }

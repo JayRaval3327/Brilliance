@@ -20,7 +20,7 @@ final class JewelryBoxViewModel: ObservableObject {
     
     @Inject private var purchasesAdapter: ClientPurchasesAdapter
     @Published private(set) var purchases = ResultState<JewelryBoxDisplayable, ErrorDisplayable>.waiting
-    @Published private(set) var stats = ResultState<[SpendingBreakdownItem], ErrorDisplayable>.waiting
+    @Published private(set) var stats = ResultState<JewelryBoxBreakdonDisplayable, ErrorDisplayable>.waiting
     @Published var selectedFilters: Set<JewelryBoxDisplayable.Filter> = []
     @Published private(set) var selectedSort: String?
 
@@ -45,9 +45,9 @@ final class JewelryBoxViewModel: ObservableObject {
     @MainActor
     func fetchStats() async {
         do {
-            try await Task.sleep(for: .milliseconds(500))
-            let items = try await self.purchasesAdapter.getStatsForClient(clientId: self.clientId)
-            self.stats = .found(items)
+//            try await Task.sleep(for: .milliseconds(500))
+            let breakdown = try await self.purchasesAdapter.getStatsForClient(clientId: self.clientId)
+            self.stats = .found(breakdown)
         } catch {
             self.stats = .failed(ErrorDisplayable(error))
         }

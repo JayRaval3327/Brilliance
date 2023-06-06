@@ -69,23 +69,15 @@ struct DateFormField<Object>: View {
         })
         .onReceive(self.subject) { object in
             self.date = object[keyPath: self.keyPath]?.date
-            self.error = nil
-        }.onChange(of: self.date, perform: { [date] newValue in
+        }.onChange(of: self.date, perform: { newValue in
             let newDateTime = newValue.map { DateContext(date: $0, isDateOnly: self.isDateOnly) }
-            if let validator {
-                let isValid = validator.closure(newValue)
-                if isValid {
-                    self.subject.value[keyPath: self.keyPath] = newDateTime
-                } else {
-                    self.date = date
-                    self.error = GenericForm.FieldError(fieldID: self.fieldID,
-                                                        variant: .error,
-                                                        message: Labels.validationFailedErrorMessage,
-                                                        blocksNextPage: true)
-                }
-            } else {
-                self.subject.value[keyPath: self.keyPath] = newDateTime
-            }
+            self.subject.value[keyPath: self.keyPath] = newDateTime
+            guard let validator else { return }
+            let isValid = validator.closure(newValue)
+            self.error = isValid ? nil : GenericForm.FieldError(fieldID: self.fieldID,
+                                                                variant: .error,
+                                                                message: Labels.validationFailedErrorMessage,
+                                                                blocksNextPage: true)
         })
     }
 }

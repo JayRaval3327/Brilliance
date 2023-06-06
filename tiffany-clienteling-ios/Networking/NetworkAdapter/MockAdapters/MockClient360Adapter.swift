@@ -3,6 +3,7 @@
 import Foundation
 import Combine
 import MaisonKit
+import MaisonKitUI
 import StylableSwiftUI
 
 struct MockClient360Adapter: Client360Adapter {
@@ -22,29 +23,26 @@ struct MockClient360Adapter: Client360Adapter {
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
         let header = Client360Displayable.Header(
             clientId: UUID().uuidString,
-            clientName: "Jessy Pinkman",
-            clientLocalName: "Local Jessy Pinkman",
-            segments: [Client360Displayable.HeaderTag(title: "Segment", variant: .secondary)],
+            clientName: "Mrs. Sarah Matarazzo",
+            tags: [.init(makeView: { Tag.rombo }),
+                   .init(title: "primary", style: .primary),
+                   .init(title: "Secondary", style: .secondary),
+                   .init(title: "secondary", style: .secondary)],
             additionalInformation: [
-                TypedField(id: UUID().uuidString, title: "Title", value: .datetime(Date(), .medium), icon: "icon-cart"),
-                TypedField(id: UUID().uuidString, title: "Currency",
-                           value: .currency(CurrencyConvertable(fractionalUnitAmount: 30000,
-                                                                numberOfFractionalUnitsInMonetaryUnit: 100,
-                                                                currencyCode: "EUR"),
-                                            .currencyFormatter(locale: .autoupdatingCurrent, currencyCode: "EUR")),
-                           icon: "icon-cart"),
-                TypedField(id: UUID().uuidString, title: "Short Currency",
-                           value: .currency(CurrencyConvertable(fractionalUnitAmount: 30000000,
-                                                                numberOfFractionalUnitsInMonetaryUnit: 100,
-                                                                currencyCode: "USD"),
-                                            .shortCurrencyFormatter(locale: .autoupdatingCurrent, currencyCode: "USD")),
-                           icon: "icon-cart"),
-                TypedField(id: UUID().uuidString, title: "Title", value: .text(lines: ["Value over", "Multiple lines", "As an array"]), icon: "icon-cart"),
                 TypedField(id: UUID().uuidString,
-                           title: "Title",
-                           value: .text(lines: ["Value over multiple lines because it's long and doesn't fit on one line"]),
-                           icon: "icon-cart")],
-            isMyCustomer: true)
+                           title: "Advisor",
+                           value: .text(lines: ["Julie Maniscalco"])),
+                TypedField(id: UUID().uuidString,
+                           title: "Last Contact",
+                           value: .text(lines: ["February 14, 2020"])),
+                TypedField(id: UUID().uuidString,
+                           title: "Last Purchase",
+                           value: .text(lines: ["February 28, 2020"])),
+                TypedField(id: UUID().uuidString,
+                           title: "Main Store",
+                           value: .text(lines: ["Av. Montaigne"]))
+            ]
+        )
         return Just(.success(header))
             .setFailureType(to: Error.self)
             .delay(for: 0.2, scheduler: DispatchQueue.main)
@@ -119,25 +117,11 @@ struct MockClient360Adapter: Client360Adapter {
     func getTimeline(clientId: String) -> AnyPublisher<Result<TimelineDisplayable, ErrorDisplayable>, Error> {
         let sections = [
             TimelineDisplayable.Section(title: "Transaction items", items: getTransactionTimelineItems()),
-            TimelineDisplayable.Section(title: "Other items", items: getOtherTimelineItems()),
             TimelineDisplayable.Section(title: "Manual event items", items: getManualTimlineItems()),
-            TimelineDisplayable.Section(title: "Some section title", items: (0..<4).map { _ in
-                return TimelineItemDisplayable(id: UUID().uuidString,
-                                               filterId: "mock",
-                                               date: Date(),
-                                               title: "Some title")
-            }),
-            TimelineDisplayable.Section(title: "NPS items", items: getNPSTimelineItems())
         ]
         let filters = [
             TimelineDisplayable.Filter.outreach,
-            TimelineDisplayable.Filter.consultation,
             TimelineDisplayable.Filter.transaction,
-            TimelineDisplayable.Filter.nps,
-            TimelineDisplayable.Filter.newsletter,
-            TimelineDisplayable.Filter.importantDate,
-            TimelineDisplayable.Filter(id: "123-456", name: "Example"),
-            TimelineDisplayable.Filter(id: "654-321", name: "Mock")
         ]
         return Just(.success(TimelineDisplayable(sections: sections, filters: filters)))
             .setFailureType(to: Error.self)
@@ -204,15 +188,9 @@ private func getTransactionTimelineItems() -> [TimelineItemDisplayable] {
                                 totalAmount: CurrencyConvertable(fractionalUnitAmount: 20000,
                                                                  numberOfFractionalUnitsInMonetaryUnit: 100,
                                                                  currencyCode: "EUR"),
-                                productImages: [.system(name: "star"), .system(name: "star"), .system(name: "star")]),
-        .payByLinkTransactionItem(id: UUID().uuidString,
-                                  date: Date(),
-                                  totalAmount: CurrencyConvertable(fractionalUnitAmount: 30000,
-                                                                   numberOfFractionalUnitsInMonetaryUnit: 100,
-                                                                   currencyCode: "EUR"),
-                                  advisorName: "The adviser name",
-                                  storeName: "The store name",
-                                  productImages: [.system(name: "star"), .system(name: "star"), .system(name: "star")])
+                                productImages: (0...2).map({ _ in
+                                        .url(MockData.getMockImages().randomElement()!)
+                                }))
     ]
 }
 
@@ -231,23 +209,7 @@ private func getManualTimlineItems() -> [TimelineItemDisplayable] {
                               eventType: TimelineClientEventType(id: "pickup", title: "Store pick-up"),
                               attributes: [TypedField(value: .text(lines: ["The notes"]), icon: "icon-template")],
                               advisorName: "The adviser name",
-                              storeName: "The store name"),
-        .consultationEventItem(id: UUID().uuidString,
-                               date: Date(),
-                               showTime: true,
-                               eventType: TimelineClientEventType(id: "storeVisit", title: "Store Visit"),
-                               attributes: [TypedField(value: .text(lines: ["The notes"]), icon: "icon-template")],
-                               advisorName: "The adviser name",
-                               storeName: "The store name"),
-        .manualEventItem(id: UUID().uuidString,
-                         filterID: "Other",
-                         title: "Other manual event",
-                         date: Date(),
-                         showTime: true,
-                         eventType: TimelineClientEventType(id: "storeVisit", title: "Store Visit"),
-                         attributes: [TypedField(value: .text(lines: ["The notes"]), icon: "icon-template")],
-                         advisorName: "The adviser name",
-                         storeName: "The store name")
+                              storeName: "The store name")
     ]
 }
 
