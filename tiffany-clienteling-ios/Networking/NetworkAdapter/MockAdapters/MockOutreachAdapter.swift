@@ -34,39 +34,12 @@ struct MockOutreachAdapter: OutreachAdapter {
 
         return Just(.success(OutreachSelectionDisplayable(entries: [
             .email(recipients: ["kerr.miller.ext@lvmh.com"], isPreferred: true),
-            .outlook(recipients: ["yonah@balink.net"]),
             .sms(recipients: ["+447464078726", "+34123123123"]),
             .call(recipients: ["+447464078726"]),
-            .facetime(recipients: ["+447464078726"]),
             .line(),
-            .lineWorks(),
             .whatsapp(recipients: ["+447464078726", "+34657123321"]),
             .wechat(),
-            .kakao(),
-            .customAction(item: OutreachSelectionItemDisplayable(icon: .styledImage(identifier: "icon-copy"),
-                                                                 title: "Custom action",
-                                                                 tag: nil,
-                                                                 body: nil,
-                                                                 trailingIcon: nil),
-                          action: .actionExecutor(action: { print("Custom action tapped")})
-            ),
-            .customAction(item: OutreachSelectionItemDisplayable(icon: .styledImage(identifier: "icon-copy"),
-                                                                 title: "Present scene",
-                                                                 tag: nil,
-                                                                 body: nil,
-                                                                 trailingIcon: nil),
-                          action: .sceneProvider(sceneFactory: { _ in
-                              return AnyScene(scene: EmptyScene())
-                          })),
-            .customAction(item: OutreachSelectionItemDisplayable(icon: .styledImage(identifier: "icon-copy"),
-                                                                 title: "Present route",
-                                                                 tag: nil,
-                                                                 body: nil,
-                                                                 trailingIcon: nil),
-                          action: .routeDescriptorProvider(routeDescriptorFactory: { _ in
-                              return EmptyRouteDescriptor()
-                          })),
-            .expandableItem(actions)
+            .kakao()
         ])))
         .setFailureType(to: Error.self)
         .eraseToAnyPublisher()

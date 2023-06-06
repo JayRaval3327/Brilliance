@@ -32,15 +32,9 @@ struct PlainTagStyle: TagStyle {
 extension ClientMemberDisplayable {
     
     static var tags: [TagFactory] {
-//        let icon = [
-//            "icon-rombo-empty",
-//            "icon-rombo",
-//            "icon-rombo-half"
-//        ].randomElement()!
-//        let stylable = StylistIdentifier(icon)
-        let tags = [TagFactory(makeView: { Tag.mine }),
-                    TagFactory(makeView: { Tag.rombo})
-//                    TagFactory(icon: .primary)
+        let tags = [
+            TagFactory(makeView: { Tag.mine }),
+            TagFactory(makeView: { Tag.rombo })
         ]
         return tags
     }

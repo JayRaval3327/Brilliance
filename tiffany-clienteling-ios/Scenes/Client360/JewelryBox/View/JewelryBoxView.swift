@@ -144,7 +144,6 @@ struct JewelryBoxView: View {
                                         .eraseToAnyView()
                                 }
                             }
-                           
                         }
                         .indexViewStyle(.page(backgroundDisplayMode: .never))
                         .tabViewStyle(.page(indexDisplayMode: .never))
@@ -168,7 +167,7 @@ struct JewelryBoxView: View {
                           subtitle: "",
                           style: .leading)
             })
-        }.wrappedInStatView(variant: .circle)
+        }.wrappedInStatView(variant: nil)
     }
     
     private func buildGraphCard(_ graph: JewelryBoxBreakdonDisplayable.GraphCard) -> some View {
@@ -183,7 +182,8 @@ struct JewelryBoxView: View {
                                            value: graph.title,
                                            subtitle: graph.subtitle ?? "",
                                            categories: categories),
-                      lineWidth: 10)
+                      lineWidth: 10,
+                      bottomPadding: 20)
         }
     }
 }

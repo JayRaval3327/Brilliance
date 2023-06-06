@@ -189,17 +189,7 @@ private func getTransactionTimelineItems() -> [TimelineItemDisplayable] {
                                                                  currencyCode: "EUR"),
                                 productImages: (0...2).map({ _ in
                                         .url(MockData.getMockImages().randomElement()!)
-                                })),
-        .payByLinkTransactionItem(id: UUID().uuidString,
-                                  date: Date(),
-                                  totalAmount: CurrencyConvertable(fractionalUnitAmount: 30000,
-                                                                   numberOfFractionalUnitsInMonetaryUnit: 100,
-                                                                   currencyCode: "EUR"),
-                                  advisorName: "The adviser name",
-                                  storeName: "The store name",
-                                  productImages: (0...2).map({ _ in
-                                          .url(MockData.getMockImages().randomElement()!)
-                                  }))
+                                }))
     ]
 }
 
@@ -218,23 +208,7 @@ private func getManualTimlineItems() -> [TimelineItemDisplayable] {
                               eventType: TimelineClientEventType(id: "pickup", title: "Store pick-up"),
                               attributes: [TypedField(value: .text(lines: ["The notes"]), icon: "icon-template")],
                               advisorName: "The adviser name",
-                              storeName: "The store name"),
-        .consultationEventItem(id: UUID().uuidString,
-                               date: Date(),
-                               showTime: true,
-                               eventType: TimelineClientEventType(id: "storeVisit", title: "Store Visit"),
-                               attributes: [TypedField(value: .text(lines: ["The notes"]), icon: "icon-template")],
-                               advisorName: "The adviser name",
-                               storeName: "The store name"),
-        .manualEventItem(id: UUID().uuidString,
-                         filterID: "Other",
-                         title: "Other manual event",
-                         date: Date(),
-                         showTime: true,
-                         eventType: TimelineClientEventType(id: "storeVisit", title: "Store Visit"),
-                         attributes: [TypedField(value: .text(lines: ["The notes"]), icon: "icon-template")],
-                         advisorName: "The adviser name",
-                         storeName: "The store name")
+                              storeName: "The store name")
     ]
 }
 
