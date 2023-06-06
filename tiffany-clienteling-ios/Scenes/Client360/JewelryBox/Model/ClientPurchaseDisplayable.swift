@@ -7,6 +7,7 @@
 
 import Foundation
 import MaisonKit
+import SwiftUI
 
 struct JewelryBoxDisplayable {
    
@@ -26,11 +27,55 @@ struct JewelryBoxDisplayable {
     }
 }
 
-struct SpendingBreakdownItem {
-    let familyDescription: String
-    let totalAmount: Double
-    let amountPercent: Double
+
+
+struct JewelryBoxBreakdonDisplayable {
+    
+    let cards: [CardDisplayable]
+    
+    enum CardDisplayable: Identifiable {
+        case graph(GraphCard)
+        case list(ListCard)
+        case custom(CustomCard)
+        
+        var id: String {
+            switch self {
+            case .graph(let graph):
+                return graph.id
+            case .list(let list):
+                return list.id
+            case .custom(let custom):
+                return custom.id
+            }
+        }
+    }
+
+    struct GraphCard {
+        let id: String
+        let title: String
+        let subtitle: String?
+        let items: [GraphItem]
+    }
+    
+    struct ListCard {
+        let id: String
+        let title: String
+        let subtitle: String?
+        let items: [SelectionListItem]
+    }
+    
+    struct GraphItem {
+        let title: String
+        let subtitle: String?
+        let value: Double
+    }
+    
+    struct CustomCard {
+        let id: String
+        let content: () -> any View
+    }
 }
+
 
 extension JewelryBoxDisplayable {
     /// Model used for holding and displaying a filter related to the client timeline
