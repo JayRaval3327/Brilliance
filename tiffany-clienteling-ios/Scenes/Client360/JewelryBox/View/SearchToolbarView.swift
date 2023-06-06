@@ -51,14 +51,6 @@ extension SearchToolbarView where TitleView == Text {
     }
 }
 
-extension View {
-    func eraseToAnyView() -> AnyView {
-        if let anySelf = self as? AnyView {
-            return anySelf
-        }
-        return AnyView(self)
-    }
-}
 
 struct SearchToolbarView_Previews: PreviewProvider {
     static var previews: some View {

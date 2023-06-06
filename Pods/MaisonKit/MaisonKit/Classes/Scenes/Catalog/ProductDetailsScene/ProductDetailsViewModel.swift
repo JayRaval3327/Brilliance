@@ -3,6 +3,7 @@
 import Foundation
 import Combine
 import Biodag
+import SwiftUI
 
 /// The view model used in the product details screen.
 /// This view model Is responsible for retrieving the product details
@@ -31,6 +32,16 @@ final class ProductDetailsViewModel: ObservableObject {
     private var context: ProductDetailsInitialisationContext
 
     private let router: ProductDetailsRouter
+
+    let isSaveImageOnPDPEnabled = Features.manager.isEnabled(.saveImagesOnPDP)
+
+    func generateMenuActionsWith(for selectedImageIndex: Binding<Int>, with displayable: ProductDetailsDisplayable) -> [MenuAction] {
+        let selectedImage: URL? = displayable.context.mediaItems.carouselItems[selectedImageIndex.wrappedValue].url
+        let carouselUrls: [URL] = displayable.context.mediaItems.carouselItems.compactMap { $0.url }
+        return [selectedImage != nil ? .saveMediaToGalleryMenuAction(mediaURL: selectedImage!) : nil,
+                !carouselUrls.isEmpty ? .saveAllMediasToGalleryMenuAction(mediasURL: carouselUrls) : nil
+        ].compactMap {$0}
+    }
 
     fileprivate init(context: ProductDetailsInitialisationContext, router: ProductDetailsRouter) {
         self.context = context

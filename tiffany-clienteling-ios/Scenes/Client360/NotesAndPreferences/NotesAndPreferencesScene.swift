@@ -8,8 +8,12 @@ import MaisonKit
 
 struct NotesAndPreferencesScene: Scene {
 
-    init() {}
-
+    private let clientId: String
+    
+    init(clientId: String) {
+        self.clientId = clientId
+    }
+    
     func createViewController() -> NotesAndPreferencesViewController {
         return NotesAndPreferencesViewController()
     }
@@ -17,7 +21,7 @@ struct NotesAndPreferencesScene: Scene {
     func configure(controller: NotesAndPreferencesViewController,
                    using factory: SceneFactory) {
         let router = DefaultNotesAndPreferencesRouter(controller: controller, factory: factory)
-        let viewModel = NotesAndPreferencesViewModel(router: router)
+        let viewModel = NotesAndPreferencesViewModel(router: router, clientId: self.clientId)
         controller.viewModel = viewModel
     }
 }

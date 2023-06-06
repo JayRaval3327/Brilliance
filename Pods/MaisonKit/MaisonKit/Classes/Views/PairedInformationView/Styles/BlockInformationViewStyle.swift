@@ -8,9 +8,10 @@ struct BlockInformationViewStyle: PairedInformationViewStyle {
 
     @ViewBuilder
     public func makeBody(configuration: Configuration) -> some View {
-        StylableGroup("block[center]") {
+        StylableGroup("block") {
             TextBlockView(title: configuration.field.value.toString(),
-                          subtitle: configuration.field.title)
+                          subtitle: configuration.field.title,
+                          alignment: configuration.alignment)
         }
     }
 }

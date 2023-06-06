@@ -11,6 +11,10 @@ import MaisonKit
 
 final class NotesAndPreferencesViewController: StylableViewController<NotesAndPreferencesView> {
 
+    private enum Lables {
+        static let title = MKLocalizedString("Notes And Preferences", comment: "")
+    }
+    
     var viewModel: NotesAndPreferencesViewModel! {
         didSet {
             self.childView = NotesAndPreferencesView(viewModel: viewModel)
@@ -19,5 +23,7 @@ final class NotesAndPreferencesViewController: StylableViewController<NotesAndPr
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        self.title = Lables.title
+        self.viewModel.fetchItems()
     }
 }

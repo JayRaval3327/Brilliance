@@ -46,10 +46,14 @@ struct GaugeView: View {
     
     let data: Data
     let lineWidth: CGFloat
+    let bottomPadding: CGFloat
     
-    init(data: Data, lineWidth: CGFloat = 10) {
+    init(data: Data,
+         lineWidth: CGFloat = 10,
+         bottomPadding: CGFloat = 10) {
         self.data = data
         self.lineWidth = lineWidth
+        self.bottomPadding = bottomPadding
     }
     
     var body: some View {
@@ -62,6 +66,7 @@ struct GaugeView: View {
                     .frame(width: 129, height: 129)
             }
             .padding(.horizontal)
+            .padding(.bottom, self.bottomPadding)
         }.wrappedInStatView(variant: .circle)
         
     }

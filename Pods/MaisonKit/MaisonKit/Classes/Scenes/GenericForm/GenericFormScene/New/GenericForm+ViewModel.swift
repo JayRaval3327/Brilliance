@@ -51,9 +51,10 @@ extension GenericForm {
             self.data.map { [weak self] data in
                 self?.hasValidated = false
                 guard let page = self?.page.value else { return false }
-                return page.sections.flatMap { $0.fields }
+                let isValid = page.sections.flatMap { $0.fields }
                     .map { $0.validationClosure?(data) }
                     .filter { $0 == false }.isEmpty
+                return isValid
             }.assign(to: &self.$isValidForm)
         }
 

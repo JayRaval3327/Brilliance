@@ -11,11 +11,13 @@ public extension GenericForm.Field {
     /// - Parameters:
     ///   - id: the stable identifier for the field. This is used to compare it with errors retrived when validating and showing the correct state.
     ///   - title: The field title
+    ///   - placeholder: The placeholder to show
     ///   - validator: An optional validation to know whether the field is valid
     ///   - keyPath: The data object key path the field value should be taken from
     /// - Returns: a `GenericForm.Field` configured for a client selection field
     static func selectClients(id: FieldID,
                               title: String,
+                              placeholder: String? = nil,
                               validator: Validation<[String]>? = nil,
                               keyPath: WritableKeyPath<Object, [String]>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
@@ -27,6 +29,7 @@ public extension GenericForm.Field {
                 ClientSelectionFormField(fieldID: id,
                                          subject: subject,
                                          title: title,
+                                         placeholder: placeholder,
                                          validator: validator,
                                          error: error,
                                          onTap: onTap,

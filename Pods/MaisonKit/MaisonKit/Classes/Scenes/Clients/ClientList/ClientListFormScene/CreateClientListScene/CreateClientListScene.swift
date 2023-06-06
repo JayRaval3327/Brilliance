@@ -23,8 +23,8 @@ struct CreateClientListsScene: Scene {
     func configure(controller: ClientListFormViewController,
                    using factory: SceneFactory) {
         let router = DefaultGenericFormRouter(controller: controller, factory: factory)
-        let viewModel = ClientListFormViewModel(router: router, context: context, onDone: { [weak controller, onDone] in
-            guard let controller = controller else { return }
+        let viewModel = ClientListFormViewModel(router: router, context: self.context, onDone: { [weak controller, onDone] in
+            guard let controller else { return }
             onDone(controller)
         })
         controller.viewModel = viewModel

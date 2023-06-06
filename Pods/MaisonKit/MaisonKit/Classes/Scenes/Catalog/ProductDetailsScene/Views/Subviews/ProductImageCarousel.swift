@@ -16,21 +16,38 @@ struct ProductImageCarousel: View {
 
     let imageDisplayable: HeroCarouselItems
     let availability: ProductAvailability?
+    let menuActions: ((Binding<Int>) -> [MenuAction])?
+    let handleActionType: ((ActionType) -> Void)?
     @State private var selectedImageIndex: Int
 
-    init(imageDisplayable: HeroCarouselItems, availability: ProductAvailability?) {
+    init(imageDisplayable: HeroCarouselItems,
+         availability: ProductAvailability?,
+         menuActions: ((Binding<Int>) -> [MenuAction])? = nil,
+         handleActionType: ((ActionType) -> Void)? = nil) {
         self.imageDisplayable = imageDisplayable
         self.availability = availability
+        self.menuActions = menuActions
+        self.handleActionType = handleActionType
         self._selectedImageIndex = State(wrappedValue: imageDisplayable.heroImageIndex)
     }
 
     var body: some View {
-        self.heroMedia(source: self.imageDisplayable.carouselItems[safe: self.selectedImageIndex])
-            .setProductAvailability(availability)
+        self.heroMediaView
             .padding()
         if self.imageDisplayable.carouselItems.count > 1 {
             CarouselView(carouselItems: self.imageDisplayable.carouselItems,
                          onItemSelected: { self.selectedImageIndex = $0 })
+        }
+    }
+
+    @ViewBuilder
+    private var heroMediaView: some View {
+        let heroMediaView = self.heroMedia(source: self.imageDisplayable.carouselItems[safe: self.selectedImageIndex])
+            .setProductAvailability(self.availability)
+        if let menuActions, let handleActionType {
+            heroMediaView.contextMenu(actions: menuActions(self.$selectedImageIndex), performActionType: handleActionType)
+        } else {
+            heroMediaView
         }
     }
 

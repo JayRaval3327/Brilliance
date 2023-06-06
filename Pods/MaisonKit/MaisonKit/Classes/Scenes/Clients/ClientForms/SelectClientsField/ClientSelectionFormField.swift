@@ -9,12 +9,15 @@ struct ClientSelectionFormField<Object>: View {
 
     private enum Labels {
         static var validationErrorMessage: String { MKLocalizedString("generic-form.select-clients.validation.error.message",
-                                                                      comment: "The default error message to show on a selectedClients form field when validation fails") }
+                                                                      comment: "The default error message to show on a selected clients form field when validation fails") }
+        static var emptyClientsValue: String { MKLocalizedString("generic-form.select-clients.no-clients-selected",
+                                                                 comment: "The placeholder to show in select clients field when there are no clients selected") }
     }
 
     private let fieldID: FieldID
     private let subject: CurrentValueSubject<Object, Never>
     private let title: String
+    private let placeholder: String
     private let validator: Validation<[String]>?
     private let keyPath: WritableKeyPath<Object, [String]>
     private let onTap: (ActionType) -> Void
@@ -25,6 +28,7 @@ struct ClientSelectionFormField<Object>: View {
     init(fieldID: FieldID,
          subject: CurrentValueSubject<Object, Never>,
          title: String,
+         placeholder: String?,
          validator: Validation<[String]>?,
          error: Binding<GenericForm.FieldError?>,
          onTap: @escaping (ActionType) -> Void,
@@ -32,10 +36,18 @@ struct ClientSelectionFormField<Object>: View {
         self.fieldID = fieldID
         self.subject = subject
         self.title = title
+        self.placeholder = placeholder ?? Labels.emptyClientsValue
         self.validator = validator
         self._error = error
         self.keyPath = keyPath
         self.onTap = onTap
+    }
+
+    private var selectionTitle: String {
+        if self.selectedClientIDs.isEmpty {
+            return self.placeholder
+        }
+        return String(format: ClientSelectionFormFieldLabels.selectedClients, self.selectedClientIDs.count)
     }
 
     var body: some View {
@@ -44,8 +56,9 @@ struct ClientSelectionFormField<Object>: View {
                   state: FormFieldState(error: self.error, value: self.selectedClientIDs, isEnabled: self.isEnabled),
                   message: self.error?.message,
                   content: {
-            FormTypeValue(title: self.selectedClientsText, icon: .styledImage(identifier: "icon-right"))
-                .padding(.horizontal, 10)
+            FormTypeText(value: .constant(self.selectionTitle), icon: .styledImage(identifier: "icon-right"))
+                .disabled(true)
+                .padding(.horizontal, 8)
                 .contentShape(Rectangle())
                 .onTapGesture {
                     self.onTap(self.getClientSelectionAction())
@@ -53,22 +66,14 @@ struct ClientSelectionFormField<Object>: View {
         })
         .onReceive(self.subject) { object in
             self.selectedClientIDs = Set(object[keyPath: self.keyPath])
-            self.error = nil
         }.onChange(of: self.selectedClientIDs, perform: { newValue in
-            if let validator {
-                let isValid = validator.closure(Array(newValue))
-                if isValid {
-                    self.subject.value[keyPath: self.keyPath] = Array(newValue)
-                } else {
-                    self.selectedClientIDs = newValue
-                    self.error = GenericForm.FieldError(fieldID: self.fieldID,
-                                                        variant: .error,
-                                                        message: Labels.validationErrorMessage,
-                                                        blocksNextPage: true)
-                }
-            } else {
-                self.subject.value[keyPath: self.keyPath] = Array(newValue)
-            }
+            self.subject.value[keyPath: self.keyPath] = Array(newValue)
+            guard let validator else { return }
+            let isValid = validator.closure(Array(newValue))
+            self.error = isValid ? nil : GenericForm.FieldError(fieldID: self.fieldID,
+                                                                variant: .error,
+                                                                message: Labels.validationErrorMessage,
+                                                                blocksNextPage: true)
         })
     }
 
@@ -83,7 +88,4 @@ struct ClientSelectionFormField<Object>: View {
         }, preferredPresentationStyle: .modal)
     }
 
-    private var selectedClientsText: String {
-        String(format: ClientSelectionFormFieldLabels.selectedClients, self.selectedClientIDs.count)
-    }
 }

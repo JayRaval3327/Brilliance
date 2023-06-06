@@ -7,7 +7,13 @@ import MaisonKitUI
 
 struct TextFormField<Object>: View {
 
+    private enum Constants {
+        static var displayedTail: Int { 50 }
+    }
+
     private enum Labels {
+        static var charactersCount: String { MKLocalizedString("generic-form.field.textarea.characters-count.title",
+                                                               comment: "The title for count of characters in textarea generic form field. First placeholder is the current characters count and second is the maximum allowed characters.") }
         static var validationErrorMessage: String { MKLocalizedString("generic-form.text.validation.error.message",
                                                                       comment: "The default error message to show on a toggle form field when validation fails") }
     }
@@ -21,6 +27,7 @@ struct TextFormField<Object>: View {
     private let keyPath: WritableKeyPath<Object, String>
     private let isMultiline: Bool
     private let textInputAutocapitalization: TextInputAutocapitalization?
+    private let maximumCharacters: Int?
 
     @Binding private var error: GenericForm.FieldError?
     @State private var value: String = ""
@@ -33,6 +40,7 @@ struct TextFormField<Object>: View {
          placeholder: String?,
          keyboardType: UIKeyboardType,
          textInputAutocapitalization: TextInputAutocapitalization?,
+         maximumCharacters: Int? = nil,
          keyPath: WritableKeyPath<Object, String>,
          isMultiline: Bool,
          error: Binding<GenericForm.FieldError?>) {
@@ -43,14 +51,26 @@ struct TextFormField<Object>: View {
         self.placeholder = placeholder
         self.keyboardType = keyboardType
         self.textInputAutocapitalization = textInputAutocapitalization
+        self.maximumCharacters = maximumCharacters
         self.keyPath = keyPath
         self.isMultiline = isMultiline
         self._error = error
     }
 
+    private var tagView: (any View)? {
+        let currentLength = self.value.count
+        guard let maximumCharacters, (maximumCharacters - currentLength) <= Constants.displayedTail else {
+            return nil
+        }
+
+        let tagText = String(format: Labels.charactersCount, currentLength, maximumCharacters)
+        return Tag(title: tagText, variant: currentLength > maximumCharacters ? .alert : nil).tagStyle(.secondary)
+    }
+    
     var body: some View {
         FormField(title: self.title,
                   showRequiredIndicator: self.validator?.showIndicator ?? false,
+                  trailingView: self.tagView,
                   state: FormFieldState(error: self.error, value: self.value, isEnabled: self.isEnabled),
                   message: self.error?.message,
                   content: {
@@ -64,22 +84,20 @@ struct TextFormField<Object>: View {
             .textInputAutocapitalization(self.textInputAutocapitalization)
         }).onReceive(self.subject) { object in
             self.value = object[keyPath: self.keyPath]
-            self.error = nil
         }.onChange(of: self.value, perform: { newValue in
-            if let validator {
-                let isValid = validator.closure(newValue)
-                if isValid {
-                    self.subject.value[keyPath: self.keyPath] = newValue
-                } else {
-                    self.value = newValue
-                    self.error = GenericForm.FieldError(fieldID: self.fieldID,
-                                                        variant: .error,
-                                                        message: Labels.validationErrorMessage,
-                                                        blocksNextPage: true)
-                }
-            } else {
-                self.subject.value[keyPath: self.keyPath] = newValue
-            }
+            self.subject.value[keyPath: self.keyPath] = newValue
+            guard let validator else { return }
+            let isValid = validator.closure(newValue)
+            self.error = isValid ? nil : GenericForm.FieldError(fieldID: self.fieldID,
+                                                                variant: .error,
+                                                                message: Labels.validationErrorMessage,
+                                                                blocksNextPage: true)
         })
     }
+}
+
+public extension TagVariant {
+    
+    /// The `alert` type variant. Use this to indicate that the `Tag` is in alert state.
+    static let alert: TagVariant = "alert"
 }

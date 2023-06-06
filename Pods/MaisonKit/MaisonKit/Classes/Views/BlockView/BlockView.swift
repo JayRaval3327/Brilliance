@@ -8,19 +8,21 @@ struct BlockView<TitleView: View>: View {
 
     let titleView: TitleView
     let subtitle: String?
+    let alignment: HorizontalAlignment
 
-    init(titleView: () -> TitleView, subtitle: String?) {
+    init(titleView: () -> TitleView, subtitle: String?, alignment: HorizontalAlignment = .center) {
         self.titleView = titleView()
         self.subtitle = subtitle
+        self.alignment = alignment
     }
 
     var body: some View {
-        VStack(spacing: 5) {
+        VStack(alignment: self.alignment, spacing: 5) {
             self.titleView
                 .frame(maxHeight: .infinity)
             if let subtitle = subtitle {
                 Text(verbatim: subtitle)
-                    .frame(maxWidth: .infinity, alignment: .bottom)
+                    .frame(alignment: .bottom)
                     .style("subtitle")
             }
         }

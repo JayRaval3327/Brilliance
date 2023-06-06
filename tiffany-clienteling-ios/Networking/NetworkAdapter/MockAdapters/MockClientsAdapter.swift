@@ -14,9 +14,9 @@ struct MockClientsAdapter: ClientsAdapter {
                 // Two ways to create cells for clients.
                 // The first one is with the in-built view
                 ClientSearchRowDisplayable(id: UUID().uuidString,
-                                           clientName: "Jessy Pinkman",
+                                           clientName: "Mrs. Sarah Matarazzo",
                                            client: MemberRowDisplayable(id: UUID().uuidString,
-                                                                        title: "Jessy Pinkman",
+                                                                        title: "Sarah Matarazzo",
                                                                         subtitles: [
                                                                            LabeledValue(label: "Last contacted date", value: "1 March 2022"),
                                                                            LabeledValue(label: "Last purchase", value: "1 August 2022"),
@@ -27,7 +27,7 @@ struct MockClientsAdapter: ClientsAdapter {
                                           quickActions: createMockQuickActions()),
                 // The second one is with a custom view for the cell
                 ClientSearchRowDisplayable(cellProvider: ClientCellProvider(clientID: UUID().uuidString,
-                                                                            clientName: "Walter White",
+                                                                            clientName: "Leonetta Lloyd",
                                                                             cellCreation: {
                                                                                 HStack {
                                                                                     MaisonKitImage(source: .styledImage(identifier: "icon-associate"))

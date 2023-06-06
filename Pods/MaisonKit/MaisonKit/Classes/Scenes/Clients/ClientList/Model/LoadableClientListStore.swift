@@ -61,7 +61,7 @@ public protocol LoadableClientListStoring {
     /// - Parameters:
     ///   - listId: optional. the list ID to get the form from.
     /// - Returns: a publisher whose output is a `Result` which contains a `ClientListFormDisplayable`, or an error.
-    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<ResultState<ClientListFormDisplayable, ErrorDisplayable>, Never>
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<ResultState<DynamicClientListFormDisplayable, ErrorDisplayable>, Never>
 }
 
 public final class LoadableClientListStore: LoadableClientListStoring {
@@ -72,7 +72,7 @@ public final class LoadableClientListStore: LoadableClientListStoring {
         self.store = store
     }
 
-    public func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<ResultState<ClientListFormDisplayable, ErrorDisplayable>, Never> {
+    public func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<ResultState<DynamicClientListFormDisplayable, ErrorDisplayable>, Never> {
         self.store.getDynamicClientListFormFields(listId: listId)
             .catch { Just(.failure(ErrorDisplayable($0))) }
             .map(ResultState.fromResult)

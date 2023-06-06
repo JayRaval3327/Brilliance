@@ -47,23 +47,14 @@ struct MultiSelectImageCarouselFormField<Object>: View {
             }.padding(.vertical, 6)
         }.onReceive(self.subject) { object in
             self.selection = object[keyPath: self.keyPath]
-            self.error = nil
-        }.onChange(of: self.selection, perform: { [selection] newValue in
-            if let validator {
-                let isValid = validator.closure(newValue)
-                if isValid {
-                    self.subject.value[keyPath: self.keyPath] = newValue
-                } else {
-                    self.selection = selection
-                    self.error = GenericForm.FieldError(fieldID: self.fieldID,
-                                                        variant: .error,
-                                                        icon: nil,
-                                                        message: PicklistFormFieldLabels.validationFailedErrorMessage,
-                                                        blocksNextPage: true)
-                }
-            } else {
-                self.subject.value[keyPath: self.keyPath] = newValue
-            }
+        }.onChange(of: self.selection, perform: { newValue in
+            self.subject.value[keyPath: self.keyPath] = newValue
+            guard let validator else { return }
+            let isValid = validator.closure(newValue)
+            self.error = isValid ? nil : GenericForm.FieldError(fieldID: self.fieldID,
+                                                                variant: .error,
+                                                                message: PicklistFormFieldLabels.validationFailedErrorMessage,
+                                                                blocksNextPage: true)
         })
     }
 

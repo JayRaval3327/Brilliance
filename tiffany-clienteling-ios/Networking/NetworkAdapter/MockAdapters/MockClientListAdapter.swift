@@ -8,34 +8,19 @@ import StylableSwiftUI
 
 struct MockClientListAdapter: ClientListAdapter {
     
-    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<ClientListFormDisplayable, ErrorDisplayable>, Error> {
-        let form = ClientListFormDisplayable(
-            page: GenericForm.Page(
-                id: UUID().uuidString,
-                sections: [
-                    GenericForm.Section(title: "General", fields: [
-                        .text(id: "listName", title: "ListName", validator: .required,  keyPath: \.listName),
-                        .toggle(id: "liveUpdated", title: "Live Updated", keyPath: \.liveUpdated)
-                        
-                    ]),
-                    GenericForm.Section(title: "10K Segmnet", fields: [
-                        .multiSelectionCloudFormField(id: "segment",
-                                                      title: nil,
-                                                      items: (0...20).map { SelectionListItem(id: "\($0)", title: "Item \($0)")},
-                                                      keyPath: \.segments)
-                    ]),
-                    GenericForm.Section(title: "Contactable", fields: [
-                        .singleSelectionCloudFormField(id: "contactable", title: nil, items: [
-                            .init(id: "Yes", title: "Yes"),
-                            .init(id: "no", title: "No")
-                        ], keyPath: \.contactable),
-                        .toggle(id: "transactedWith", title: "Clients I transacted with", keyPath: \.transactedWith)
-                    ])
-                ]),
-            data: AnyFormData(data: [:])
+    static var clientLists = [ClientListDisplayable]()
+    
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<DynamicClientListFormDisplayable, ErrorDisplayable>, Error> {
+        var data = AnyFormData(data: [:])
+        if let listId, let clientList = Self.clientLists.first(where: { $0.id == listId }) {
+            data.listName = clientList.listInfo.title
+        }
+        let form = DynamicClientListFormDisplayable(
+            page: self.getFormPage(),
+            data: data
         )
-        
         return Just(.success(form))
+            .delay(for: .milliseconds(10), scheduler: DispatchQueue.main)
             .setFailureType(to: Error.self)
             .eraseToAnyPublisher()
     }
@@ -63,26 +48,51 @@ struct MockClientListAdapter: ClientListAdapter {
     
     func getClientLists() -> AnyPublisher<Result<ClientListSections, ErrorDisplayable>, Error> {
         let featuredLists: [ClientListDisplayable] = [
-            createClassicFeaturedList(cursor: nil, includeMembers: false), createTabbedFeaturedList(cursor: nil, includeMembers: false)
+            createClassicFeaturedList(id: UUID().uuidString, cursor: nil, includeMembers: true),
+            createClassicFeaturedList(id: UUID().uuidString, cursor: nil, includeMembers: true),
+            createClassicFeaturedList(id: UUID().uuidString, cursor: nil, includeMembers: true),
+            createClassicFeaturedList(id: UUID().uuidString, cursor: nil, includeMembers: true),
+            createClassicFeaturedList(id: UUID().uuidString, cursor: nil, includeMembers: true)
         ]
         let personalLists: [ClientListDisplayable] = [
-            createClassicPersonalList(cursor: nil, includeMembers: false), createTabbedPersonalList(cursor: nil, includeMembers: false),
-            createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false),
-            createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false),
-            createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false),
-            createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false),
-            createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil, includeMembers: false)
+            createClassicPersonalList(cursor: nil),
+            createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil),
+            createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil),
+            createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil),
+            createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil),
+            createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil)
         ]
+        
+        let storeLists: [ClientListDisplayable] = [
+            self.createClassicFeaturedList(id: UUID().uuidString,
+                                           cursor: nil,
+                                           context: .dynamic,
+                                           isEditable: true,
+                                           includeMembers: true),
+            self.createClassicFeaturedList(id: UUID().uuidString,
+                                           cursor: nil,
+                                           context: .dynamic,
+                                           isEditable: true,
+                                           includeMembers: true),
+            self.createClassicFeaturedList(id: UUID().uuidString,
+                                           cursor: nil,
+                                           context: .dynamic,
+                                           isEditable: true,
+                                           includeMembers: true),
+        ]
+        
         let personal = ClientListSectionDisplayable(title: "Personal lists",
                                                     listTypeIdentifier: "identifier2",
                                                     clientLists: personalLists)
         let storeSection = ClientListSectionDisplayable(title: "Store lists",
                                                     actions: [.createStaticAndDynamicListsMenuAction()],
                                                     listTypeIdentifier: "identifier",
-                                                    clientLists: featuredLists)
+                                                    clientLists: storeLists)
         let store = ClientListSectionPresentable(clientListSectionDisplayable: storeSection, builder: .featured)
-        let globalSection = ClientListSectionDisplayable(title: "Global Lists", listTypeIdentifier: "identifier3", clientLists: featuredLists + personalLists)
+
+        let globalSection = ClientListSectionDisplayable(title: "Global Lists", listTypeIdentifier: "identifier3", clientLists: featuredLists)
         let global = ClientListSectionPresentable(clientListSectionDisplayable: globalSection, builder: .paged())
+        Self.clientLists = personalLists + storeLists + featuredLists
         return Just(.success(ClientListSections(personal: personal,
                                                 allSections: [global, store])))
         .setFailureType(to: Error.self)
@@ -107,63 +117,12 @@ struct MockClientListAdapter: ClientListAdapter {
 
 extension MockClientListAdapter {
 
-    private var subtitle: String {
-        return """
-Ed ut perspiciatis, unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam eaque ipsa,
-quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, explicabo.
-"""
-    }
-
-    private func createClassicFeaturedList(cursor: String?, sortBy: SelectedSortValue? = nil, includeMembers: Bool = true) -> ClientListDisplayable {
-//        let backgroundImage = ImageSource.url(URL(string: "https://source.unsplash.com/random")!)
-        let backgroundImage: ImageSource = {
-            if let randomUrl = MockData.getMockAssets().randomElement() {
-                return .url(randomUrl)
-            }
-            return .url(URL(string: "https://picsum.photos/200")!)
-        }()
-        var (members, newCursor) = ClientMemberDisplayable.fromClientsJSONExample(isFeatured: true, cursor: cursor, sortBy: sortBy)
-
-        // Initial load, so we add the two examples at the top
-        if cursor == nil {
-            members = [ .defaultExample, .custom ] + members
-        }
-
-        return ClientListDisplayable(id: "classic-featured",
-                                     listInfo: ClientListDisplayable.ListInfo(title: "Classic featured",
-                                                                              subtitle: subtitle,
-                                                                              backgroundImage: backgroundImage,
-                                                                              tag: nil),
-                                     members: includeMembers ? members : nil,
-                                     totalNumberOfClients: 68,
-                                     sortItems: .alphabetic,
-                                     selectedSortValue: sortBy,
-                                     currentListCursor: newCursor)
-    }
-
-    private func createTabbedFeaturedList(cursor: String?, sortBy: SelectedSortValue? = nil, includeMembers: Bool = true) -> ClientListDisplayable {
-        let backgroundImage: ImageSource = .url(MockData.getMockAssets().randomElement()!)
-        var (members, newCursor) = ClientMemberDisplayable.fromClientsJSONExample(isFeatured: true, cursor: cursor, sortBy: sortBy)
-
-        // Initial load, so we add the two examples at the top
-        if cursor == nil {
-            members = [ .defaultExample, .custom ] + members
-        }
-
-        return ClientListDisplayable(id: "tabbed-featured",
-                                     listInfo: ClientListDisplayable.ListInfo(title: "Tabbed featured",
-                                                                              subtitle: subtitle,
-                                                                              backgroundImage: backgroundImage,
-                                                                              tag: nil),
-                                     tabs: includeMembers ? .tabsDisplayable(members: members, newCursor: newCursor) : nil,
-                                     sortItems: .alphabetic,
-                                     selectedSortValue: sortBy)
-    }
-
-    private func createClassicPersonalList(listID: String? = nil,
-                                           listName: String? = nil,
+    private func createClassicFeaturedList(id: String? = nil,
                                            cursor: String?,
+                                           context: ClientListFormContext = .static,
+                                           tag: String = "featured",
                                            sortBy: SelectedSortValue? = nil,
+                                           isEditable: Bool = false,
                                            includeMembers: Bool = true) -> ClientListDisplayable {
         let backgroundImage: ImageSource = {
             if let randomUrl = MockData.getMockAssets().randomElement() {
@@ -171,74 +130,149 @@ quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, ex
             }
             return .url(URL(string: "https://picsum.photos/200")!)
         }()
-        var (members, newCursor) = ClientMemberDisplayable.fromClientsJSONExample(isFeatured: false, cursor: cursor, sortBy: sortBy)
+        var (members, newCursor) = ClientMemberDisplayable.fromClientsJSONExample(isFeatured: true, cursor: cursor, sortBy: sortBy)
 
         // Initial load, so we add the two examples at the top
         if cursor == nil {
             members = [ .defaultExample, .custom ] + members
         }
-
-        return ClientListDisplayable(id: listID ?? "classic-personal",
-                                     listInfo: ClientListDisplayable.ListInfo(title: listName ?? "Classic personal",
+        return ClientListDisplayable(id: "classic-featured" + (id ?? ""),
+                                     listInfo: ClientListDisplayable.ListInfo(title: "Classic featured",
                                                                               subtitle: nil,
                                                                               backgroundImage: backgroundImage,
-                                                                              tag: nil,
-                                                                              isEditable: true),
-                                     
+                                                                              context: context,
+                                                                              tag: tag,
+                                                                              isEditable: isEditable),
                                      members: includeMembers ? members : nil,
                                      totalNumberOfClients: 68,
                                      sortItems: .alphabetic,
                                      selectedSortValue: sortBy,
                                      currentListCursor: newCursor)
     }
-
-    private func createTabbedPersonalList(cursor: String?, sortBy: SelectedSortValue? = nil, includeMembers: Bool = true) -> ClientListDisplayable {
+    
+    private func createClassicPersonalList(listID: String? = nil,
+                                           listName: String? = nil,
+                                           tag: String = "mylist",
+                                           cursor: String?,
+                                           sortBy: SelectedSortValue? = nil) -> ClientListDisplayable {
         var (members, newCursor) = ClientMemberDisplayable.fromClientsJSONExample(isFeatured: false, cursor: cursor, sortBy: sortBy)
-        let backgroundImage: ImageSource = .url(MockData.getMockAssets().randomElement()!)
 
         // Initial load, so we add the two examples at the top
         if cursor == nil {
             members = [ .defaultExample, .custom ] + members
         }
 
-        return ClientListDisplayable(id: "tabbed-personal",
-                                     listInfo: ClientListDisplayable.ListInfo(title: "Tabbed personal",
+        return ClientListDisplayable(id: "classic-personal" + (listID ?? ""),
+                                     listInfo: ClientListDisplayable.ListInfo(title: listName ?? "Classic personal",
                                                                               subtitle: nil,
-                                                                              backgroundImage: backgroundImage,
-                                                                              tag: nil,
+                                                                              backgroundImage: nil,
+                                                                              tag: tag,
                                                                               isEditable: true),
-                                     tabs: includeMembers ? .tabsDisplayable(members: members, newCursor: newCursor) : nil,
+                                     
+                                     members: members,
+                                     totalNumberOfClients: 68,
                                      sortItems: .alphabetic,
-                                     selectedSortValue: sortBy)
+                                     selectedSortValue: sortBy,
+                                     currentListCursor: newCursor)
     }
 
     private func getClientListMembers(listID: String, tabID: String?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayable {
-        switch listID {
-        case "classic-featured":
-            return self.createClassicFeaturedList(cursor: cursor, sortBy: sortBy)
-        case "tabbed-featured":
-            return self.createTabbedFeaturedList(cursor: cursor, sortBy: sortBy)
-        case "classic-personal":
-            return createClassicPersonalList(cursor: cursor, sortBy: sortBy)
-        default: // "tabbed-personal"
-            return createTabbedPersonalList(cursor: cursor, sortBy: sortBy)
+        let clientList = {
+            if listID.contains("classic-featured") {
+                return self.createClassicFeaturedList(id: listID, cursor: cursor, sortBy: sortBy)
+            } else {
+                return self.createClassicPersonalList(listID: listID, cursor: cursor, sortBy: sortBy)
+            }
+        }()
+        
+        if let savedClientList = Self.clientLists.first(where: { $0.id == listID }) {
+            return ClientListDisplayable(id: listID,
+                                         listInfo: savedClientList.listInfo,
+                                         members: clientList.members,
+                                         totalNumberOfClients: clientList.total,
+                                         sortItems: clientList.sortItems,
+                                         selectedSortValue: sortBy,
+                                         summaryDisplayable: clientList.summaryDisplayable,
+                                         currentListCursor: cursor)
         }
+        return clientList
     }
+    
+    private func getFormPage() -> GenericForm.Page<AnyFormData> {
+        GenericForm.Page(
+            id: UUID().uuidString,
+            sections: [
+                GenericForm.Section(title: "General", fields: [
+                    .text(id: "listName", title: "List Name", validator: .required,  keyPath: \AnyFormData.listName),
+                    .toggle(id: "liveUpdated", title: "Live Updated", keyPath: \.liveUpdated)
+                    
+                ]),
+                GenericForm.Section(title: "10K Segment", fields: [
+                    .multiSelectionCloudFormField(id: "segment",
+                                                  title: nil,
+                                                  items: ["CY", "PY", "Potential"].map { SelectionListItem(id: $0, title: $0) },
+                                                  keyPath: \.segments)
+                ]),
+                
+                GenericForm.Section(title: "Transactional", fields: [
+                    .toggle(id: "transactedWith", title: "Clients I transacted with", keyPath: \.transactedWith)
+                ]),
+                GenericForm.Section(title: "Contactable", fields: [
+                    .singleSelectionCloudFormField(id: "contactable", title: nil, items: [
+                        .init(id: "Yes", title: "Yes"),
+                        .init(id: "no", title: "No")
+                    ], keyPath: \.contactable),
+                ]),
+                GenericForm.Section(title: "Purchase History", fields: [
+                    .date(id: "fromDate", title: "From Date", keyPath: \.fromDate),
+                    .date(id: "toDate", title: "To Date", keyPath: \.fromDate),
+                    .nestedSingleSelection(id: "department", title: "Department", items: [.init(id: "abc", title: "abc")], keyPath: \.department),
+                    .text(id: "fromAmount", title: "From Amount ($)", placeHolder: "Enter amount", keyboardType: .numberPad, keyPath: \.fromAmount),
+                    .text(id: "toAmount", title: "To Amount ($)", placeHolder: "Enter amount", keyboardType: .numberPad, keyPath: \.toAmount),
+                ]),
+                GenericForm.Section(title: "Special Dates", fields: [
+                    .multiSelectionCloudFormField(id: "segment",
+                                                  title: "Select one or more values",
+                                                  items: ["Birhday",
+                                                          "Anniversary",
+                                                          "Spouce's Birthday",
+                                                          "Daughter's Birthday",
+                                                          "Son's Birthday",
+                                                          "Mother's Birthday",
+                                                          "Father's Birthday"].map { SelectionListItem(id: $0, title: $0) },
+                                                  keyPath: \.segments),
+                    .date(id: "fromDate", title: "From Date", placeholder: "Enter Date", keyPath: \.fromDate),
+                    .date(id: "toDate", title: "To Date", placeholder: "Enter Date", keyPath: \.fromDate),
+                ]),
+                GenericForm.Section(title: "Merchandise Preference", fields: [
+                    .nestedSingleSelection(id: "type", title: "Type", items: [.init(id: "abc", title: "abc")], keyPath: \.type),
+                    .nestedSingleSelection(id: "subType", title: "Sub Type", items: [.init(id: "abc", title: "abc")], keyPath: \.subType)
+                ]),
+                GenericForm.Section(title: "Location", fields: [
+                    .nestedSingleSelection(id: "country", title: "Country", items: [.init(id: "USA", title: "USA")], placeholder: "Select", keyPath: \.country),
+                    .text(id: "city", title: "City", placeHolder: "Enter City", keyPath: \.city),
+                ])
+            ])
+    }
+    
 }
 
-private extension Array where Element == ClientMemberListTab {
-    static func tabsDisplayable(members: [ClientMemberDisplayable], newCursor: String?) -> Self {
-        return [
-            ClientMemberListTab(id: "tab-1",
-                                name: "To contact",
-                                members: members,
-                                currentTabCursor: newCursor,
-                                totalNumberOfClients: 68),
-            ClientMemberListTab(id: "tab-2",
-                                name: "Contacted",
-                                members: [ .defaultExample, .custom],
-                                currentTabCursor: nil,
-                                totalNumberOfClients: 2)
-        ]
+extension ClientListDisplayable {
+    var members: [ClientMemberDisplayable]? {
+        switch mode {
+        case .classic(let members, _, _):
+            return members
+        default:
+            return nil
+        }
+    }
+    
+    var total: Int? {
+        switch mode {
+        case .classic(_, _, let total):
+            return total
+        default:
+            return nil
+        }
     }
 }

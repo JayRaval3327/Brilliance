@@ -8,6 +8,7 @@
 import SwiftUI
 import MaisonKitUI
 import MaisonKit
+import StylableSwiftUI
 
 struct NotesAndPreferencesTabFormView: View {
 
@@ -24,13 +25,13 @@ struct NotesAndPreferencesTabFormView: View {
 
 struct NotesAndPreferencesTabFormView_Preivew: PreviewProvider {
     static var previews: some View {
-        let factory = SceneFactory(stylist: .create(),
-                                   styleContainer: .create(with: .create()),
+        let stylist: Stylist = .create()
+        let factory = SceneFactory(stylist: stylist,
+                                   styleContainer: .create(with: stylist),
                                    webStylist: .unstyled,
                                    registry: .init())
-        NotesAndPreferencesTabFormView(viewModel: NotesAndPreferencesTabFormViewModel(
-            router: DefaultGenericFormRouter(controller: NotesAndPreferencesViewController(), factory: factory),
-            recordTypeId: "")
-        )
+        let router = DefaultGenericFormRouter(controller: .init(), factory: factory)
+        NotesAndPreferencesTabFormView(viewModel: .init(router: router, recordTypeId: ""))
+            .environmentObject(stylist)
     }
 }
