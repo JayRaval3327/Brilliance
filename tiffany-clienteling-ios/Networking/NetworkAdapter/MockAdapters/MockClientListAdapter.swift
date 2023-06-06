@@ -18,54 +18,7 @@ struct MockClientListAdapter: ClientListAdapter {
             return [:]
         }()
         let form = DynamicClientListFormDisplayable(
-            page: GenericForm.Page(
-                id: UUID().uuidString,
-                sections: [
-                    GenericForm.Section(title: "General", fields: [
-                        .text(id: "listName", title: "List Name", validator: .required,  keyPath: \AnyFormData.listName),
-                        .toggle(id: "liveUpdated", title: "Live Updated", keyPath: \.liveUpdated)
-                        
-                    ]),
-                    GenericForm.Section(title: "10K Segment", fields: [
-                        .multiSelectionCloudFormField(id: "segment",
-                                                      title: nil,
-                                                      items: ["CY", "PY", "Potential"].map { SelectionListItem(id: $0, title: $0) },
-                                                      keyPath: \.segments)
-                    ]),
-                    
-                    GenericForm.Section(title: "Transactional", fields: [
-                        .toggle(id: "transactedWith", title: "Clients I transacted with", keyPath: \.transactedWith)
-                    ]),
-                    GenericForm.Section(title: "Contactable", fields: [
-                        .singleSelectionCloudFormField(id: "contactable", title: nil, items: [
-                            .init(id: "Yes", title: "Yes"),
-                            .init(id: "no", title: "No")
-                        ], keyPath: \.contactable),
-                    ]),
-                    GenericForm.Section(title: "Purchase History", fields: [
-                        .date(id: "fromDate", title: "From Date", keyPath: \.fromDate),
-                        .date(id: "toDate", title: "To Date", keyPath: \.fromDate),
-                        .nestedSingleSelection(id: "department", title: "Department", items: [.init(id: "abc", title: "abc")], keyPath: \.department),
-                        .text(id: "fromAmount", title: "From Amount ($)", placeHolder: "Enter amount", keyboardType: .numberPad, keyPath: \.fromAmount),
-                        .text(id: "toAmount", title: "To Amount ($)", placeHolder: "Enter amount", keyboardType: .numberPad, keyPath: \.toAmount),
-                    ]),
-                    GenericForm.Section(title: "Special Dates", fields: [
-                        .multiSelectionCloudFormField(id: "segment",
-                                                      title: "Select one or more values",
-                                                      items: ["Birhday", "Anniversary", "Spouce's birthday", "Daughter's birthday", "Son's Birthday", "Mother's Birthday"].map { SelectionListItem(id: $0, title: $0) },
-                                                      keyPath: \.segments),
-                        .date(id: "fromDate", title: "From Date", placeholder: "Enter Date", keyPath: \.fromDate),
-                        .date(id: "toDate", title: "To Date", placeholder: "Enter Date", keyPath: \.fromDate),
-                    ]),
-                    GenericForm.Section(title: "Merchandise Preference", fields: [
-                        .nestedSingleSelection(id: "type", title: "Type", items: [.init(id: "abc", title: "abc")], keyPath: \.type),
-                        .nestedSingleSelection(id: "subType", title: "Sub Type", items: [.init(id: "abc", title: "abc")], keyPath: \.subType)
-                    ]),
-                    GenericForm.Section(title: "Location", fields: [
-                        .nestedSingleSelection(id: "country", title: "Country", items: [.init(id: "USA", title: "USA")], placeholder: "Select", keyPath: \.country),
-                        .text(id: "city", title: "City", placeHolder: "Enter City", keyPath: \.city),
-                    ])
-                ]),
+            page: self.getFormPage(),
             data: AnyFormData(data: data)
         )
         
@@ -247,6 +200,58 @@ extension MockClientListAdapter {
         }
         return clientList
     }
+    
+    private func getFormPage() -> GenericForm.Page<AnyFormData> {
+        GenericForm.Page(
+            id: UUID().uuidString,
+            sections: [
+                GenericForm.Section(title: "General", fields: [
+                    .text(id: "listName", title: "List Name", validator: .required,  keyPath: \AnyFormData.listName),
+                    .toggle(id: "liveUpdated", title: "Live Updated", keyPath: \.liveUpdated)
+                    
+                ]),
+                GenericForm.Section(title: "10K Segment", fields: [
+                    .multiSelectionCloudFormField(id: "segment",
+                                                  title: nil,
+                                                  items: ["CY", "PY", "Potential"].map { SelectionListItem(id: $0, title: $0) },
+                                                  keyPath: \.segments)
+                ]),
+                
+                GenericForm.Section(title: "Transactional", fields: [
+                    .toggle(id: "transactedWith", title: "Clients I transacted with", keyPath: \.transactedWith)
+                ]),
+                GenericForm.Section(title: "Contactable", fields: [
+                    .singleSelectionCloudFormField(id: "contactable", title: nil, items: [
+                        .init(id: "Yes", title: "Yes"),
+                        .init(id: "no", title: "No")
+                    ], keyPath: \.contactable),
+                ]),
+                GenericForm.Section(title: "Purchase History", fields: [
+                    .date(id: "fromDate", title: "From Date", keyPath: \.fromDate),
+                    .date(id: "toDate", title: "To Date", keyPath: \.fromDate),
+                    .nestedSingleSelection(id: "department", title: "Department", items: [.init(id: "abc", title: "abc")], keyPath: \.department),
+                    .text(id: "fromAmount", title: "From Amount ($)", placeHolder: "Enter amount", keyboardType: .numberPad, keyPath: \.fromAmount),
+                    .text(id: "toAmount", title: "To Amount ($)", placeHolder: "Enter amount", keyboardType: .numberPad, keyPath: \.toAmount),
+                ]),
+                GenericForm.Section(title: "Special Dates", fields: [
+                    .multiSelectionCloudFormField(id: "segment",
+                                                  title: "Select one or more values",
+                                                  items: ["Birhday", "Anniversary", "Spouce's birthday", "Daughter's birthday", "Son's Birthday", "Mother's Birthday"].map { SelectionListItem(id: $0, title: $0) },
+                                                  keyPath: \.segments),
+                    .date(id: "fromDate", title: "From Date", placeholder: "Enter Date", keyPath: \.fromDate),
+                    .date(id: "toDate", title: "To Date", placeholder: "Enter Date", keyPath: \.fromDate),
+                ]),
+                GenericForm.Section(title: "Merchandise Preference", fields: [
+                    .nestedSingleSelection(id: "type", title: "Type", items: [.init(id: "abc", title: "abc")], keyPath: \.type),
+                    .nestedSingleSelection(id: "subType", title: "Sub Type", items: [.init(id: "abc", title: "abc")], keyPath: \.subType)
+                ]),
+                GenericForm.Section(title: "Location", fields: [
+                    .nestedSingleSelection(id: "country", title: "Country", items: [.init(id: "USA", title: "USA")], placeholder: "Select", keyPath: \.country),
+                    .text(id: "city", title: "City", placeHolder: "Enter City", keyPath: \.city),
+                ])
+            ])
+    }
+    
 }
 
 extension ClientListDisplayable {
