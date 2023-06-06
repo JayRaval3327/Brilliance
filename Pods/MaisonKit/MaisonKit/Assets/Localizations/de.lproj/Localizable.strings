@@ -424,8 +424,6 @@
 "clients.search.empty.subtitle" = "Leider konnten wir keine Kunden passend zu den Kriterien finden.";
 /* Empty view title when there are no clients */
 "clients.search.empty.title" = "Keine Übereinstimmungen gefunden";
-/* Title for the client search navigation bar when accessed from the client list form */
-"clients.search.form.navigationBar.title" = "Kunden auswählen";
 /* Title for the navigation bar button that cancel the client search */
 "clients.search.navigationBar.leading.cancel" = "Abbrechen";
 /* Placeholder for the search bar while searching for clients */
@@ -540,6 +538,8 @@
 "generic-form.birthday.default-placeholder" = "Ein Datum auswählen";
 /* The default error message to show if the birthday field failed local validation */
 "generic-form.birthday.validation.error.message" = "Geburtstag konnte nicht validiert werden";
+/* The default placeholder for the date and slot field in generic form */
+"generic-form.date-and-slot.default-placeholder" = "Auswählen";
 /* The default placeholder for the date field in generic form */
 "generic-form.date.default-placeholder" = "Ein Datum auswählen";
 /* The default error message to show if the date field failed local validation */
@@ -588,6 +588,8 @@
 "generic-form.save.error.message" = "Speichern des Formulars fehlgeschlagen. Bitte versuchen Sie es erneut.";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "Speichern fehlgeschlagen";
+/* The placeholder to show in select clients field when there are no clients selected */
+"generic-form.select-clients.no-clients-selected" = "Keine Kunden ausgewählt";
 /* The default error message to show on a selectedClients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "Ungültiger Wert";
 /* The default error message to show on a toggle form field when validation fails */
@@ -614,8 +616,6 @@
 "list.form-field.list-name.placeholder" = "Name Ihrer neuen Liste";
 /* Title for the name field in the form */
 "list.form-field.list-name.title" = "Listenname";
-/* Text to show when there are no clients selected */
-"list.form-field.selected-clients.no-clients-selected" = "Keine Kunden ausgewählt";
 /* Title for the selected clients field in the form */
 "list.form-field.selected-clients.title" = "Kunden auswählen";
 /* The title of the login button in the login screen */
@@ -1024,8 +1024,8 @@
 "product-details.navigation-bar.close.title" = "Schließen";
 /* The title of navigation bar in product details screen. The placeholder is the product name. */
 "product-details.navigation-bar.title" = "%@";
-/* A text to appear in a toast message when a user copies the product SKU */
-"product-details.product-info.sku-copied.title" = "Produkt-SKU kopiert";
+/* A text to appear in a toast message when a user copies the product product code */
+"product-details.product-info.product-code-copied.title" = "Produktcode kopiert";
 /* The title of the similar products button */
 "product-details.similar-products.button.title" = "Ähnliche Produkte";
 /* The label to show in the product details screen when stock information is displayed */
@@ -1036,6 +1036,8 @@
 "product-details.stock-information.caption.show" = "Tippen, um Lagerwerte anzuzeigen";
 /* The title to show on the stock details button */
 "product-details.stock-information.details-button.title" = "Lagerbestand überprüfen";
+/* The format to use when too many colors are available and we have to show a number instead of the colors. */
+"product-list.cell.additional-colors.format" = "+%1$@";
 /* The text to show for the filter done button in product lists */
 "product-list.filter.done.title" = "Fertig";
 /* The text to show for the sort done button in product lists */

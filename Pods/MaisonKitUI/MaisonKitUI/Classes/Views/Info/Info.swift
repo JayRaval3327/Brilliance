@@ -18,7 +18,7 @@ public struct Info: View {
     private let value: String
     private let mode: Mode?
     private let variant: InfoVariant?
-    private let alignment: HorizontalAlignment
+    private let alignment: HorizontalAlignment?
 
     /// Creates a new `Info` view with a label and value.
     /// - Parameters:
@@ -26,7 +26,7 @@ public struct Info: View {
     ///   - value: The value to display on the trailign edge of the component.
     ///   - variant: Optional. A variant to use to style this component. MaisonKitUI ships with defaults of `error` and `highlighted`.
     ///   - alignment: The alignment that defines the position of the whitespace of the component. Defaults to `.trailing`.
-    public init(label: String, value: String, variant: InfoVariant? = nil, alignment: HorizontalAlignment = .trailing) {
+    public init(label: String, value: String, variant: InfoVariant? = nil, alignment: HorizontalAlignment? = nil) {
         self.mode = .label(label)
         self.value = value
         self.variant = variant
@@ -39,7 +39,7 @@ public struct Info: View {
     ///   - value: The value to display on the trailign edge of the component.
     ///   - variant: Optional. A variant to use to style this component. MaisonKitUI ships with defaults of `error` and `highlighted`.
     ///   - alignment: The alignment that defines the position of the whitespace of the component. Defaults to `.trailing`.
-    public init(icon: ImageSource, value: String, variant: InfoVariant? = nil, alignment: HorizontalAlignment = .trailing) {
+    public init(icon: ImageSource, value: String, variant: InfoVariant? = nil, alignment: HorizontalAlignment? = nil) {
         self.mode = .icon(icon)
         self.value = value
         self.variant = variant
@@ -83,19 +83,27 @@ public struct Info: View {
 
     @ViewBuilder
     private func content(view: (any View)?) -> some View {
-        switch self.alignment {
-        case .leading:
-            Spacer()
+        if let alignment {
+            switch alignment {
+            case .leading:
+                Spacer()
+                view?.eraseToAnyView()
+                self.title
+            case .center:
+                view?.eraseToAnyView()
+                Spacer()
+                self.title
+            case .trailing:
+                view?.eraseToAnyView()
+                self.title
+                Spacer()
+            default:
+                view?.eraseToAnyView()
+                self.title
+            }
+        } else {
             view?.eraseToAnyView()
             self.title
-        case .center:
-            view?.eraseToAnyView()
-            Spacer()
-            self.title
-        default:
-            view?.eraseToAnyView()
-            self.title
-            Spacer()
         }
     }
 
@@ -136,6 +144,17 @@ private extension Optional where Wrapped == Info.Mode {
 struct Info_Previews: PreviewProvider {
     static var previews: some View {
         ScrollView {
+            VStack {
+                Info(icon: .system(name: "star"), value: "Value", alignment: .trailing)
+                Info(icon: .system(name: "star"), value: "Value", variant: .error, alignment: .trailing)
+                Info(icon: .system(name: "star"), value: "Value", variant: .highlighted, alignment: .trailing)
+                Info(label: "Label", value: "Value", alignment: .trailing)
+                Info(label: "Label", value: "Value", variant: .error, alignment: .trailing)
+                Info(label: "Label", value: "Value", variant: .highlighted, alignment: .trailing)
+                Info(value: "Value", alignment: .trailing)
+                Info(value: "Value", variant: .error, alignment: .trailing)
+                Info(value: "Value", variant: .highlighted, alignment: .trailing)
+            }
             VStack {
                 Info(icon: .system(name: "star"), value: "Value")
                 Info(icon: .system(name: "star"), value: "Value", variant: .error)

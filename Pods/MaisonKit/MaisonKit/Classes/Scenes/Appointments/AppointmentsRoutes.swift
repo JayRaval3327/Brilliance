@@ -43,6 +43,7 @@ import Foundation
                                                          comment: "The title for the navigation bar in the filters screen for appointments"),
                                 doneButtonTitle: MKLocalizedString("appointments.filters.navigation-bar.done.title",
                                                                    comment: "The title for the done button in the navigation bar"),
+                                stylistHostingPath: "appointments",
                                 onDone: descriptor.onDone)
         }
     }

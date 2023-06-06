@@ -8,7 +8,7 @@
 import SwiftUI
 import MaisonKit
 import StylableSwiftUI
-import MaisonKitUI
+//import MaisonKitUI
 
 extension NumberFormatter {
     static var percentFormatter: NumberFormatter {
@@ -29,7 +29,7 @@ final class PreviewManager {
 
 struct JewelryBoxView: View {
     @ObservedObject private var viewModel: JewelryBoxViewModel
-    
+    @State private var selection: Int = 0
     private enum Labels {
         static let sortTitle = MKLocalizedString("jewelry-box.toolbar.sort.title", comment: "The text to show on the sort button in jewelry box")
         static let toolbarTitle = MKLocalizedString("jewelry-box.toolbar.title", comment: "The title of the jewelry box toolbar")
@@ -127,40 +127,76 @@ struct JewelryBoxView: View {
     @ViewBuilder
     private func buildStatsView() -> some View {
         ResultStateViewBuilder(result: viewModel.stats)
-            .buildContent { items in
+            .buildContent { breakdown in
                 StylableGroup("jewelry-box") {
-                    self.buildCard(items: items)
-                        .padding()
+                    VStack {
+                        TabView(selection: self.$selection) {
+                            ForEach(breakdown.cards) { card in
+                                switch card {
+                                case .graph(let graph):
+                                    self.buildGraphCard(graph)
+                                        .padding()
+                                case .list(let list):
+                                    self.buildListCard(list)
+                                        .padding()
+                                case .custom(let custom):
+                                    custom.content()
+                                        .eraseToAnyView()
+                                }
+                            }
+                        }
+                        .indexViewStyle(.page(backgroundDisplayMode: .never))
+                        .tabViewStyle(.page(indexDisplayMode: .never))
+                        .frame(height: 250)
+                        PageIndicatorView(total: breakdown.cards.count, currentIndex: self.$selection)
+                    }
                 }
             }
     }
     
-    private func buildCard(items: [SpendingBreakdownItem]) -> some View {
-        StylableGroup("block-stat") {
-            let categories = zip(items, [.red, .blue, .green, .yellow]).map { item, color in
-                GaugeView.Value(value: item.totalAmount,
-                                color: color,
-                                title: item.familyDescription,
-                                subtitle: NumberFormatter.percentFormatter.string(for: item.amountPercent)!)
+    private func buildListCard(_ data: JewelryBoxBreakdonDisplayable.ListCard) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            TitleStatView(text: data.title)
+            if let subtitle = data.subtitle {
+                BodyStatView(text: subtitle)
+                    .padding(.bottom)
             }
-            GaugeView(data: GaugeView.Data(title: "",
-                                           value: "US",
-                                           subtitle: "Main Country",
+            CategoriesStatView(items: zip(data.items, [.red, .blue, .green, .yellow]).map { item, color in
+                    .init(color: color,
+                          title: item.title,
+                          subtitle: "",
+                          style: .leading)
+            })
+        }.wrappedInStatView(variant: nil)
+    }
+    
+    private func buildGraphCard(_ graph: JewelryBoxBreakdonDisplayable.GraphCard) -> some View {
+        StylableGroup("block-stat") {
+            let categories = zip(graph.items, [.red, .blue, .green, .yellow]).map { item, color in
+                GaugeView.Value(value: item.value,
+                                color: color,
+                                title: item.title,
+                                subtitle: item.subtitle ?? "")
+            }
+            GaugeView(data: GaugeView.Data(title: graph.title,
+                                           value: graph.title,
+                                           subtitle: graph.subtitle ?? "",
                                            categories: categories),
-                      lineWidth: 10)
+                      lineWidth: 10,
+                      bottomPadding: 20)
         }
     }
 }
 
+#if DEBUG
 struct JewelryBoxView_Previews: PreviewProvider {
-    
-    struct PreviewRouter: JewelryBoxRouter {
-        func presentPurchaseSort(sortItems: [MaisonKit.SortItem], selectedSortValue: MaisonKit.SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
-    }
-    
     static var previews: some View {
-        let router = PreviewRouter()
-        JewelryBoxView(viewModel: JewelryBoxViewModel(clientId: "", router: PreviewRouter()))
+        JewelryBoxView(viewModel: JewelryBoxViewModel(clientId: "", router: RouterPreview()))
             .environmentObject(Stylist.create())
     }
+    
+    struct RouterPreview: JewelryBoxRouter {
+        func presentPurchaseSort(sortItems: [MaisonKit.SortItem], selectedSortValue: MaisonKit.SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
+    }
 }
+#endif

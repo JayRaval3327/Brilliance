@@ -3,12 +3,15 @@
 import SwiftUI
 import StylableSwiftUI
 import Combine
+import MaisonKitUI
 
 struct ProductDetailsView: View {
 
     private enum Labels {
         static let similarProductsButtonTitle = MKLocalizedString("product-details.similar-products.button.title",
                                                                   comment: "The title of the similar products button")
+        static let productCodeCopied = MKLocalizedString("product-details.product-info.product-code-copied.title",
+                                                         comment: "A text to appear in a toast message when a user copies the product product code")
     }
 
     @ObservedObject private var viewModel: ProductDetailsViewModel
@@ -42,12 +45,22 @@ struct ProductDetailsView: View {
                                accordionExpandedResolver: @escaping (Int) -> Binding<Bool>) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                ProductImageCarousel(imageDisplayable: displayable.context.mediaItems, availability: displayable.context.availability)
-                ProductInfoView(title: displayable.context.title,
-                                subtitle: displayable.context.subtitle,
-                                price: displayable.context.price,
-                                salePrice: displayable.context.salePrice,
-                                productId: displayable.context.id)
+                ProductImageCarousel(imageDisplayable: displayable.context.mediaItems,
+                                     availability: displayable.context.availability,
+                                     menuActions: self.viewModel.isSaveImageOnPDPEnabled ? { selectedImage in
+                                         return self.viewModel.generateMenuActionsWith(for: selectedImage, with: displayable)
+                                     } : nil,
+                                     handleActionType: self.viewModel.isSaveImageOnPDPEnabled ? self.viewModel.handleActionType : nil)
+                ProductInfo(productName: displayable.context.title,
+                            category: displayable.context.subtitle,
+                            copyButton: displayable.context.productCodeToCopy.map { ProductInfo.CopyButton(title: $0,
+                                                                                                           valueToCopy: $0,
+                                                                                                           onCopied: {
+                                ToastView.show(text: Labels.productCodeCopied, style: .success)
+                            })},
+                            price: displayable.context.price,
+                            salePrice: displayable.context.salePrice,
+                            icon: nil)
                 if let attributes = displayable.context.attributes {
                     ProductAttributesView(attributes: attributes.attributes,
                                           attributeRows: attributes.attributes.reduce([:], { acc, next in

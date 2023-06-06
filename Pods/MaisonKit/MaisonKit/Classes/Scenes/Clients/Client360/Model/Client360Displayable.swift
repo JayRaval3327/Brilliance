@@ -2,6 +2,7 @@
 
 import Foundation
 import MaisonKitUI
+import SwiftUI
 
 /// The main displayable for Client360 data
 public struct Client360Displayable { }
@@ -46,10 +47,10 @@ extension Client360Displayable {
         let clientName: String
         /// The client's local name
         let clientLocalName: String?
-        /// The array of additional information the client has
-        let additionalInformation: [TypedField]
         /// A set of tags to show for the client. This is usually indicators like for example whether the client is a VIP.
         let tags: [TagFactory]
+        /// The object that holds the additional information with it's alignment.
+        let additionalInfoFactory: AdditionalInformationFactory
 
         /// Creates a new Header to be used in the timeline part in Client360 screen
         /// - Parameters:
@@ -68,7 +69,7 @@ extension Client360Displayable {
             self.clientId = clientId
             self.clientName = clientName
             self.clientLocalName = clientLocalName?.isEmpty == true ? nil : clientLocalName
-            self.additionalInformation = additionalInformation
+            self.additionalInfoFactory = AdditionalInformationFactory(additionalInfos: additionalInformation)
             var tags = segments.map {
                 switch $0.variant {
                 case .primary:
@@ -82,7 +83,6 @@ extension Client360Displayable {
             }
             self.tags = tags
         }
-
         /// Creates a new Header to be used in the timeline part in Client360 screen
         /// - Parameters:
         ///   - clientId: The client's ID to present
@@ -99,7 +99,25 @@ extension Client360Displayable {
             self.clientName = clientName
             self.clientLocalName = clientLocalName?.isEmpty == true ? nil : clientLocalName
             self.tags = tags
-            self.additionalInformation = additionalInformation
+            self.additionalInfoFactory = AdditionalInformationFactory(additionalInfos: additionalInformation)
+        }
+        /// Creates a new Header to be used in the timeline part in Client360 screen
+        /// - Parameters:
+        ///   - clientId: The client's ID to present
+        ///   - clientName: The client's name
+        ///   - clientLocalName: The client's local name. In some localities, such as Japan, the client might have a Local Name that can be useful to display for the CA.
+        ///   - tags: A set of tags to show for the client. This is usually indicators like for example whether the client is a VIP.
+        ///   - additionalInfoFactory: The object that holds the additional information with it's alignment.
+        public init(clientId: String? = nil,
+                    clientName: String,
+                    clientLocalName: String? = nil,
+                    tags: [TagFactory] = [],
+                    additionalInfoFactory: AdditionalInformationFactory) {
+            self.clientId = clientId
+            self.clientName = clientName
+            self.clientLocalName = clientLocalName?.isEmpty == true ? nil : clientLocalName
+            self.tags = tags
+            self.additionalInfoFactory = additionalInfoFactory
         }
     }
 }
@@ -149,7 +167,8 @@ extension Client360Displayable {
         /// Creates a new Details to be used in `Client360DetailsView`
         /// - Parameters:
         ///   - items: List of various detailed sections regarding the client
-        @available(*, unavailable, message: "Deprecated on version 0.22.0. `FormView` has been deprecated in favor of `GenericFormView`. Use an array of `FormTypedFieldSection` rather than `FormView.DetailsSection`.")
+        @available(*, unavailable,
+                    message: "Deprecated on version 0.22.0. `FormView` has been deprecated in favor of `GenericFormView`. Use an array of `FormTypedFieldSection` rather than `FormView.DetailsSection`.")
         init(items: [FormView.DetailsSection]) {
             self.sections = items.map { FormTypedFieldSection(title: $0.title, fields: $0.fields) }
         }

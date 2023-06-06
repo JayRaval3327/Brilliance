@@ -13,6 +13,11 @@ public enum ClientListFormContext {
 /// ClientListFormViewModel holds and manages the information needed to create a client list
 final class ClientListFormViewModel: GenericForm.ViewModel<AnyFormData> {
 
+    private enum Constants {
+        static let listNameKey = "listName"
+        static let clientsKey = "clients"
+    }
+
     private enum Labels {
         static let createListTitle = MKLocalizedString("client-list.form.create-list.title",
                                                        comment: "Title for the form when we are creating a list")
@@ -46,7 +51,7 @@ final class ClientListFormViewModel: GenericForm.ViewModel<AnyFormData> {
     @Published private(set) var originalClients = Set<String>()
     /// If we must show an error alert, set the value of this
     @Published private(set) var isSavingList = false
-    @Published private(set) var isValidClientForm = false
+    @Published private(set) var isValidClientListForm = false
 
     @Published var alertContext: AlertContext?
     /// What to do when we're done creating or editing a list (either saving or cancelling)
@@ -98,16 +103,14 @@ final class ClientListFormViewModel: GenericForm.ViewModel<AnyFormData> {
     init(clientListId: String,
          listName: String,
          context: ClientListFormContext,
-         router: any GenericFormRouter,
+         router: (any GenericFormRouter),
          onDone: ((Bool) -> Void)? = nil) {
         self.listId = clientListId
         self.onDone = onDone
         self.originalListName = listName
         self.context = context
-
-        super.init(page: GenericForm.Page(id: UUID().uuidString,
-                                          sections: []),
-                   data: CurrentValueSubject(AnyFormData(data: ["listName": listName])),
+        super.init(page: GenericForm.Page(id: UUID().uuidString, sections: []),
+                   data: CurrentValueSubject(AnyFormData(data: [Constants.listNameKey: listName])),
                    rules: [:],
                    router: router)
         self.setupValidationSubscription()
@@ -129,7 +132,7 @@ final class ClientListFormViewModel: GenericForm.ViewModel<AnyFormData> {
                 return self.validate(listName: data.listName,
                                      selectedClients: Set(data.clients),
                                      originalClients: originalClients)
-            }.assign(to: &self.$isValidClientForm)
+            }.assign(to: &self.$isValidClientListForm)
     }
 
     private func fetchDynamicForm() {
@@ -143,18 +146,16 @@ final class ClientListFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
 
     private var staticClientListFormPage: GenericForm.Page<AnyFormData> {
-        return GenericForm.Page(id: "static",
-                                sections: [
-                                    GenericForm.Section(fields: [
-                                        .text(id: "listName", title: Labels.listNameFieldTitle,
-                                              placeHolder: Labels.listNamePlaceholder,
-                                              validator: .required,
-                                              keyPath: \AnyFormData.listName),
-                                        .selectClients(id: "clients",
-                                                       title: Labels.selectedClientsFieldTitle,
-                                                       keyPath: \AnyFormData.clients)
-                                    ])
-                                ])
+        let fields: [GenericForm.Field] = [
+            .text(id: Constants.listNameKey, title: Labels.listNameFieldTitle,
+                  placeHolder: Labels.listNamePlaceholder,
+                  validator: .required,
+                  keyPath: \AnyFormData.listName),
+            .selectClients(id: Constants.clientsKey,
+                           title: Labels.selectedClientsFieldTitle,
+                           keyPath: \AnyFormData.clients)
+        ]
+        return GenericForm.Page(id: "static", sections: [GenericForm.Section(fields: fields)])
     }
 
     // A list is not valid if:

@@ -11,6 +11,7 @@ struct NestedPicklistFormField<Object>: View {
     private let title: String?
     private let subject: CurrentValueSubject<Object, Never>
     private let items: [SelectionListItem]
+    private let placeholder: String?
     private let validator: Validation<SelectionListItem?>?
     private let keyPath: WritableKeyPath<Object, SelectionListItem?>
     private let actionHandler: (ActionType) -> Void
@@ -20,6 +21,7 @@ struct NestedPicklistFormField<Object>: View {
          title: String?,
          subject: CurrentValueSubject<Object, Never>,
          items: [SelectionListItem],
+         placeholder: String?,
          validator: Validation<SelectionListItem?>?,
          keyPath: WritableKeyPath<Object, SelectionListItem?>,
          actionHandler: @escaping (ActionType) -> Void,
@@ -28,6 +30,7 @@ struct NestedPicklistFormField<Object>: View {
         self.title = title
         self.subject = subject
         self.items = items
+        self.placeholder = placeholder
         self.validator = validator
         self.keyPath = keyPath
         self.actionHandler = actionHandler
@@ -39,6 +42,7 @@ struct NestedPicklistFormField<Object>: View {
                           title: self.title,
                           subject: self.subject,
                           items: self.items,
+                          placeholder: self.placeholder,
                           validator: self.validator,
                           keyPath: self.keyPath,
                           error: self.$error,

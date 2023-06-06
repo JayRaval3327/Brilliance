@@ -17,7 +17,7 @@ public struct MaisonKitButtonStyle: ButtonStyle {
     /// Creates a new `MaisonKitButtonStyle` with the given identifier.
     /// - Parameter identifier: the stylist identifier for the group that will wrap the button
     /// - Parameter padding: the padding to add around the label for this button
-    public init(identifier: String, padding: EdgeInsets = EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16)) {
+    public init(identifier: String, padding: EdgeInsets = EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16)) {
         self.identifier = identifier
         self.padding = padding
     }

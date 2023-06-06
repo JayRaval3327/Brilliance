@@ -23,6 +23,7 @@ public extension GenericForm.Field {
     ///   - title: The title for the field
     ///   - formatter: The formatter to use when displaying the selected date. Defaults to `DateFormatter.medium`
     ///   - isExpanded: Whether or not to show the view in expanded mode when it's first displayed.
+    ///   - placeholder: The placeholder to show   
     ///   - validator: The object to use for validating the value.
     ///   - keyPath: The data object key path the field value should be taken from
     /// - Returns: A new `GenericForm.Field` configured for displaying a date picker.
@@ -30,6 +31,7 @@ public extension GenericForm.Field {
                      title: String?,
                      formatter: DateFormatter = .mediumUTC,
                      isExpanded: Bool = false,
+                     placeholder: String? = nil,
                      validator: Validation<Date?>? = nil,
                      keyPath: WritableKeyPath<Object, DateContext?>) -> GenericForm.Field<Object> {
         let validationClosure: ((Object) -> Bool)? = {
@@ -50,7 +52,7 @@ public extension GenericForm.Field {
                               isExpanded: isExpanded,
                               titleForValue: { date in
                     guard let date else {
-                        return Labels.defaultDatePlaceholder
+                        return placeholder ?? Labels.defaultDatePlaceholder
                     }
                     return formatter.string(from: date)
                 },
@@ -62,11 +64,23 @@ public extension GenericForm.Field {
         }
     }
 
+    /// Creates generic form date and time field.
+    /// - Parameters:
+    ///   - id: The stable identifier for this field
+    ///   - title: The title for the field
+    ///   - timeZone: A timezone to use for the date. Defaults to `autoupdatingCurrent`
+    ///   - formatter: The formatter to use when displaying the selected date. Defaults to `DateFormatter.dateAndTime`
+    ///   - isExpanded: Whether or not to show the view in expanded mode when it's first displayed.
+    ///   - placeholder: The placeholder to show
+    ///   - validator: The object to use for validating the value.
+    ///   - keyPath: The data object key path the field value should be taken from
+    /// - Returns: A new `GenericForm.Field` configured for displaying a date and time picker.
     static func dateTime(id: FieldID,
                          title: String?,
                          timeZone: TimeZone = .autoupdatingCurrent,
                          formatter: DateFormatter = .dateAndTime(dateFormatter: .medium),
                          isExpanded: Bool = false,
+                         placeholder: String? = nil,
                          validator: Validation<Date?>? = nil,
                          keyPath: WritableKeyPath<Object, DateContext?>) -> GenericForm.Field<Object> {
         let validationClosure: ((Object) -> Bool)? = {
@@ -87,7 +101,7 @@ public extension GenericForm.Field {
                               isExpanded: isExpanded,
                               titleForValue: { date in
                     guard let date else {
-                        return Labels.defaultDatePlaceholder
+                        return placeholder ?? Labels.defaultDatePlaceholder
                     }
                     return formatter.string(from: date)
                 },
@@ -106,6 +120,7 @@ public extension GenericForm.Field {
     ///   - timeZone: A timezone to use for the date. Defaults to `autoupdatingCurrent`
     ///   - formatter: The formatter to use when displaying the selected date. Defaults to `DateFormatter.timeOnlyFormatter`
     ///   - isExpanded: Whether or not to show the view in expanded mode when it's first displayed.
+    ///   - placeholder: The placeholder to show
     ///   - validator: The object to use for validating the value.
     ///   - keyPath: The data object key path the field value should be taken from
     /// - Returns: A new `GenericForm.Field` configured for displaying a date picker.
@@ -114,6 +129,7 @@ public extension GenericForm.Field {
                      timeZone: TimeZone = .autoupdatingCurrent,
                      formatter: DateFormatter = .timeOnlyFormatter,
                      isExpanded: Bool = false,
+                     placeholder: String? = nil,
                      validator: Validation<Date?>? = nil,
                      keyPath: WritableKeyPath<Object, DateContext?>) -> GenericForm.Field<Object> {
         let validationClosure: ((Object) -> Bool)? = {
@@ -134,7 +150,7 @@ public extension GenericForm.Field {
                               isExpanded: isExpanded,
                               titleForValue: { date in
                     guard let date else {
-                        return Labels.defaultTimePlaceholder
+                        return placeholder ?? Labels.defaultTimePlaceholder
                     }
                     return formatter.string(from: date)
                 },

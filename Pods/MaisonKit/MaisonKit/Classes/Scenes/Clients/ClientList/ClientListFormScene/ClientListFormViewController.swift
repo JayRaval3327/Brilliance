@@ -24,7 +24,7 @@ final class ClientListFormViewController: StylableViewController<ClientListFormV
     }
 
     override var stylistSection: String? {
-        return StylistIdentifier.buildFullIdentifier(for: "clients", variant: "mylist")
+        return "clients/edit"
     }
 
     override func viewDidLoad() {
@@ -40,20 +40,17 @@ final class ClientListFormViewController: StylableViewController<ClientListFormV
     }
 
     private func createSaveButton() {
-        self.viewModel.$isValidClientForm.sink { [weak self] isValid in
-            guard let self = self else { return }
-            self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarSaveButtonTitle), isEnabled: isValid, action: self.viewModel.saveList))
-        }.store(in: &self.cancellables)
-        self.viewModel.$isSavingList.sink { [weak self] isSavingList in
-            guard let self = self else { return }
-            if isSavingList {
-                self.setRightBarButtonItem(.loading)
-            } else {
-                self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarSaveButtonTitle),
-                                                            isEnabled: self.viewModel.isValidClientForm,
-                                                            action: self.viewModel.saveList))
-            }
-        }.store(in: &self.cancellables)
+        Publishers.CombineLatest(self.viewModel.$isValidClientListForm, self.viewModel.$isSavingList)
+            .sink { [weak self] isValid, isSavingList in
+                guard let self = self else { return }
+                if isSavingList {
+                    self.setRightBarButtonItem(.loading)
+                } else {
+                    self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarSaveButtonTitle),
+                                                                isEnabled: isValid,
+                                                                action: self.viewModel.saveList))
+                }
+            }.store(in: &self.cancellables)
     }
 
     @objc private func didTapSaveButton() {
