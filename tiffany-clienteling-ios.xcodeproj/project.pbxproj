@@ -8,6 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		371B181D6AB7ECB8FAD11C79 /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 637EBD6A91A31C142520AA4D /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework */; };
+		937718E92A2E4E3200E80FB1 /* AddOpportunityRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937718E82A2E4E3200E80FB1 /* AddOpportunityRouter.swift */; };
+		937718EB2A2E4E4800E80FB1 /* AddOpportunityViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937718EA2A2E4E4800E80FB1 /* AddOpportunityViewController.swift */; };
+		937718ED2A2E4E6200E80FB1 /* AddOpportunityScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937718EC2A2E4E6200E80FB1 /* AddOpportunityScene.swift */; };
+		937718EF2A2E4E6D00E80FB1 /* AddOpportunityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937718EE2A2E4E6D00E80FB1 /* AddOpportunityView.swift */; };
+		937718F12A2E4E7800E80FB1 /* AddOpportunityViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937718F02A2E4E7800E80FB1 /* AddOpportunityViewModel.swift */; };
+		937718F32A2E4E8D00E80FB1 /* AddOpportunityAdaptProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937718F22A2E4E8D00E80FB1 /* AddOpportunityAdaptProtocol.swift */; };
+		937718F52A2E4EF600E80FB1 /* FormOpportunityDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937718F42A2E4EF600E80FB1 /* FormOpportunityDisplayable.swift */; };
+		937718F72A2E73B800E80FB1 /* AddOpportunityFormData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937718F62A2E73B800E80FB1 /* AddOpportunityFormData.swift */; };
 		AF0002731CE1B20179D94E0C /* Pods_tiffany_clienteling_iosTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 245BA2BCF9889FFDB89C5894 /* Pods_tiffany_clienteling_iosTests.framework */; };
 		EE61907984B00BF68733AF53 /* Pods_tiffany_clienteling_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C4D80A143137FA28C3D4CDA /* Pods_tiffany_clienteling_ios.framework */; };
 		F2004B6C2A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2004B692A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift */; };
@@ -809,6 +817,14 @@
 		8401523D8F102FF4EBE91525 /* Pods-tiffany-clienteling-ios.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.dev.xcconfig"; sourceTree = "<group>"; };
 		861D721386413DC8D229E8F2 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig"; sourceTree = "<group>"; };
 		8E060B622BCC06A63F2E3212 /* Pods-tiffany-clienteling-ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.release.xcconfig"; sourceTree = "<group>"; };
+		937718E82A2E4E3200E80FB1 /* AddOpportunityRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddOpportunityRouter.swift; sourceTree = "<group>"; };
+		937718EA2A2E4E4800E80FB1 /* AddOpportunityViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddOpportunityViewController.swift; sourceTree = "<group>"; };
+		937718EC2A2E4E6200E80FB1 /* AddOpportunityScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddOpportunityScene.swift; sourceTree = "<group>"; };
+		937718EE2A2E4E6D00E80FB1 /* AddOpportunityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddOpportunityView.swift; sourceTree = "<group>"; };
+		937718F02A2E4E7800E80FB1 /* AddOpportunityViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddOpportunityViewModel.swift; sourceTree = "<group>"; };
+		937718F22A2E4E8D00E80FB1 /* AddOpportunityAdaptProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddOpportunityAdaptProtocol.swift; sourceTree = "<group>"; };
+		937718F42A2E4EF600E80FB1 /* FormOpportunityDisplayable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormOpportunityDisplayable.swift; sourceTree = "<group>"; };
+		937718F62A2E73B800E80FB1 /* AddOpportunityFormData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddOpportunityFormData.swift; sourceTree = "<group>"; };
 		B04609D5FB69B68A9C13EABA /* Pods-tiffany-clienteling-iosTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.release.xcconfig"; sourceTree = "<group>"; };
 		B75E9E21B4A84F60B825BAF2 /* Pods-tiffany-clienteling-ios.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.staging.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.staging.xcconfig"; sourceTree = "<group>"; };
 		BEBEBE7D8F08BFC692534FBA /* Pods-tiffany-clienteling-iosTests.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.staging.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.staging.xcconfig"; sourceTree = "<group>"; };
@@ -1670,6 +1686,21 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		937718E72A2E4E0400E80FB1 /* AddOpportunity */ = {
+			isa = PBXGroup;
+			children = (
+				937718E82A2E4E3200E80FB1 /* AddOpportunityRouter.swift */,
+				937718EA2A2E4E4800E80FB1 /* AddOpportunityViewController.swift */,
+				937718EC2A2E4E6200E80FB1 /* AddOpportunityScene.swift */,
+				937718EE2A2E4E6D00E80FB1 /* AddOpportunityView.swift */,
+				937718F02A2E4E7800E80FB1 /* AddOpportunityViewModel.swift */,
+				937718F22A2E4E8D00E80FB1 /* AddOpportunityAdaptProtocol.swift */,
+				937718F42A2E4EF600E80FB1 /* FormOpportunityDisplayable.swift */,
+				937718F62A2E73B800E80FB1 /* AddOpportunityFormData.swift */,
+			);
+			path = AddOpportunity;
+			sourceTree = "<group>";
+		};
 		F2004B682A02A20C00FAA5B2 /* PagedClientListsView */ = {
 			isa = PBXGroup;
 			children = (
@@ -1951,6 +1982,7 @@
 		F28F3D6929FAD61B00CF9D78 /* Scenes */ = {
 			isa = PBXGroup;
 			children = (
+				937718E72A2E4E0400E80FB1 /* AddOpportunity */,
 				F29F856D2A28E72B007F8938 /* Opportunities */,
 				F202E9C02A2361AF0005C741 /* OutreachScenes */,
 				F23C7DAA2A1A3C8A00EF22C5 /* SMSComposer */,
@@ -3415,6 +3447,7 @@
 				F286E9ED2A08E8280027F965 /* Publisher+Extensions.swift in Sources */,
 				F28F41EE29FAD61D00CF9D78 /* TransactionV1.swift in Sources */,
 				F28F413A29FAD61D00CF9D78 /* DashboardMultiValueCircular.swift in Sources */,
+				937718EB2A2E4E4800E80FB1 /* AddOpportunityViewController.swift in Sources */,
 				F28F41D529FAD61D00CF9D78 /* ClientNote.swift in Sources */,
 				F28F41DD29FAD61D00CF9D78 /* OutreachTemplatesContent.swift in Sources */,
 				F28F40DA29FAD61D00CF9D78 /* Moya.Response+mkMap.swift in Sources */,
@@ -3446,6 +3479,7 @@
 				F28F419829FAD61D00CF9D78 /* OrderCreationResponse.swift in Sources */,
 				F202E9FD2A2361AF0005C741 /* TemplateSelectionViewModel.swift in Sources */,
 				F29F857F2A28EE0E007F8938 /* OpportunitiesAdapter.swift in Sources */,
+				937718EF2A2E4E6D00E80FB1 /* AddOpportunityView.swift in Sources */,
 				F28F42B629FAD61E00CF9D78 /* CatalogAdapter.swift in Sources */,
 				F28F42B829FAD61E00CF9D78 /* TransactionAdapter.swift in Sources */,
 				F28F415329FAD61D00CF9D78 /* RecordUpdateOrCreationInternalServerError.swift in Sources */,
@@ -3564,6 +3598,7 @@
 				F29354DD2A0A6F6200406C9E /* ClientPurchaseDisplayable.swift in Sources */,
 				F28F40CB29FAD61D00CF9D78 /* GetProductsV1StocksProductIdOperationResponse.swift in Sources */,
 				F28F42BD29FAD61E00CF9D78 /* AppointmentsAdapter.swift in Sources */,
+				937718ED2A2E4E6200E80FB1 /* AddOpportunityScene.swift in Sources */,
 				F28F418329FAD61D00CF9D78 /* TypedValuePicklist.swift in Sources */,
 				F28F409329FAD61D00CF9D78 /* TranslationsControllerFindAllOperationResponse.swift in Sources */,
 				F28F412029FAD61D00CF9D78 /* JSendSuccess.swift in Sources */,
@@ -3634,6 +3669,7 @@
 				F28F410A29FAD61D00CF9D78 /* GetAppointmentTopicsResponse.swift in Sources */,
 				F28F408A29FAD61D00CF9D78 /* ClientsControllerUpdateClientOperationResponse.swift in Sources */,
 				F28F420029FAD61D00CF9D78 /* AdditionalData.swift in Sources */,
+				937718F12A2E4E7800E80FB1 /* AddOpportunityViewModel.swift in Sources */,
 				F28F42B029FAD61E00CF9D78 /* ImageSource+FromString.swift in Sources */,
 				F28F428929FAD61D00CF9D78 /* ISO8601DateTimeString.swift in Sources */,
 				F202E9F62A2361AF0005C741 /* KeyboardAdaptive.swift in Sources */,
@@ -3651,6 +3687,7 @@
 				F28F404F29FAD61C00CF9D78 /* DateFormatter+DateOnly.swift in Sources */,
 				F28F41FC29FAD61D00CF9D78 /* Clients.swift in Sources */,
 				F28F426929FAD61D00CF9D78 /* NewslettersControllerFindAllV2.swift in Sources */,
+				937718F72A2E73B800E80FB1 /* AddOpportunityFormData.swift in Sources */,
 				F28F424529FAD61D00CF9D78 /* UrlControllerBuildUniqueUrl.swift in Sources */,
 				F28F41AA29FAD61D00CF9D78 /* Notification.swift in Sources */,
 				F28F411D29FAD61D00CF9D78 /* BaseCreateNotification.swift in Sources */,
@@ -3703,6 +3740,7 @@
 				F28F41D729FAD61D00CF9D78 /* ClientList.swift in Sources */,
 				F28F40F529FAD61D00CF9D78 /* FilterItemImage.swift in Sources */,
 				F202E9F92A2361AF0005C741 /* TemplateSelectionView.swift in Sources */,
+				937718F52A2E4EF600E80FB1 /* FormOpportunityDisplayable.swift in Sources */,
 				F202E9FF2A2361AF0005C741 /* LanguageSelectionScene.swift in Sources */,
 				F28F426C29FAD61D00CF9D78 /* TransactionsControllerFindAll.swift in Sources */,
 				F28F412D29FAD61D00CF9D78 /* RecordUpdateOrCreationIssue.swift in Sources */,
@@ -3907,6 +3945,7 @@
 				F286E9EE2A08E8280027F965 /* Publisher+Async.swift in Sources */,
 				F28F40B429FAD61D00CF9D78 /* CurationControllerEmptyCurationOperationResponse.swift in Sources */,
 				F28F42B729FAD61E00CF9D78 /* ProductShareAdapter.swift in Sources */,
+				937718E92A2E4E3200E80FB1 /* AddOpportunityRouter.swift in Sources */,
 				F28F40E329FAD61D00CF9D78 /* Amount.swift in Sources */,
 				F28F423529FAD61D00CF9D78 /* ClientsControllerFindAll.swift in Sources */,
 				F28F421B29FAD61D00CF9D78 /* JSONDecoder+Date.swift in Sources */,
@@ -3996,6 +4035,7 @@
 				F28F40A429FAD61D00CF9D78 /* RegisterToNotificationsOperationResponse.swift in Sources */,
 				F28F407729FAD61C00CF9D78 /* TransactionStatus.swift in Sources */,
 				F28F424229FAD61D00CF9D78 /* ClientsControllerFindOutreachOne.swift in Sources */,
+				937718F32A2E4E8D00E80FB1 /* AddOpportunityAdaptProtocol.swift in Sources */,
 				F28F417229FAD61D00CF9D78 /* Sorts.swift in Sources */,
 				F28F404A29FAD61C00CF9D78 /* EmptyScene.swift in Sources */,
 				F28F42A829FAD61E00CF9D78 /* Information+IsText.swift in Sources */,
@@ -4392,11 +4432,9 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = W8ZYKW4UT7;
+				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "$(BUNDLE_DISPLAY_NAME)";
@@ -4420,7 +4458,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.balink.brilliance.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Tiffany Brilliance Development";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;

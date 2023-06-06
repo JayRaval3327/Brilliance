@@ -13,7 +13,7 @@ public protocol OpportunitiesRouter {
 
 final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
     func presentNewOpportunityScreen() {
-        let scene = EmptyScene()
+        let scene = AddOpportunityScene(clientId: "")
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }
