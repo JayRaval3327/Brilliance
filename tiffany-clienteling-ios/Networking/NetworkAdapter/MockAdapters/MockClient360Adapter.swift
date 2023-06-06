@@ -187,7 +187,9 @@ private func getTransactionTimelineItems() -> [TimelineItemDisplayable] {
                                 totalAmount: CurrencyConvertable(fractionalUnitAmount: 20000,
                                                                  numberOfFractionalUnitsInMonetaryUnit: 100,
                                                                  currencyCode: "EUR"),
-                                productImages: [.system(name: "star"), .system(name: "star"), .system(name: "star")]),
+                                productImages: (0...2).map({ _ in
+                                        .url(MockData.getMockImages().randomElement()!)
+                                })),
         .payByLinkTransactionItem(id: UUID().uuidString,
                                   date: Date(),
                                   totalAmount: CurrencyConvertable(fractionalUnitAmount: 30000,
@@ -195,7 +197,9 @@ private func getTransactionTimelineItems() -> [TimelineItemDisplayable] {
                                                                    currencyCode: "EUR"),
                                   advisorName: "The adviser name",
                                   storeName: "The store name",
-                                  productImages: [.system(name: "star"), .system(name: "star"), .system(name: "star")])
+                                  productImages: (0...2).map({ _ in
+                                          .url(MockData.getMockImages().randomElement()!)
+                                  }))
     ]
 }
 

@@ -3250,10 +3250,24 @@ extension Stylist {
                 .frame(alignment: .center)
                 .withTextCase(.none)
         }
+        stylist.addStyle(identifier: "form-field/form-field-title/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.1785714285714285)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 12.5))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(4.5)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "form-type-button/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
-                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.91, green: 0.91, blue: 0.92, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.91, green: 0.91, blue: 0.92, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+                .clipShape(RoundedRectangle(cornerRadius: 25))
         }
         stylist.addStyle(identifier: "form-type-button/badge/title") {
             $0
@@ -3285,7 +3299,8 @@ extension Stylist {
         stylist.addStyle(identifier: "form-type-button[disabled]/background") {
             $0
                 .background(Color(red: 0.91, green: 0.91, blue: 0.92, opacity: 1).overlay(Color(red: 1, green: 1, blue: 1, opacity: 0.5)))
-                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.91, green: 0.91, blue: 0.92, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.91, green: 0.91, blue: 0.92, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+                .clipShape(RoundedRectangle(cornerRadius: 25))
         }
         stylist.addStyle(identifier: "form-type-button[disabled]/badge/title") {
             $0
@@ -3308,6 +3323,7 @@ extension Stylist {
         stylist.addStyle(identifier: "form-type-button[selected]/background") {
             $0
                 .background(Color(red: 0.51, green: 0.85, blue: 0.82, opacity: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 25))
         }
         stylist.addStyle(identifier: "form-type-button[selected]/title") {
             $0
@@ -3316,6 +3332,32 @@ extension Stylist {
                 .lineSpacing(3)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "form-type-picklist/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.1764705882352941)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 15))
+                .foregroundColor(Color(red: 0.46, green: 0.46, blue: 0.46, opacity: 1))
+                .lineSpacing(7)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "form-type-text/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.1764705882352941)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 15))
+                .foregroundColor(Color(red: 0.46, green: 0.46, blue: 0.46, opacity: 1))
+                .lineSpacing(7)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
                 .withTextCase(.none)
         }
         stylist.addStyle(identifier: "form-type-title/title") {
@@ -3327,6 +3369,19 @@ extension Stylist {
                 .font(Font.custom("SantralW01-SemiBold", size: 18))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(-1)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "form-type-toggle/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.1764705882352941)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 15))
+                .foregroundColor(Color(red: 0.46, green: 0.46, blue: 0.46, opacity: 1))
+                .lineSpacing(7)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.none)
@@ -7720,6 +7775,14 @@ extension UIKitStyleContainer {
                             .textCase(.none)
                     ]
                 }
+                container.addProperty(identifier: "form-field/form-field-title/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 12.5)!),
+                            .textCase(.none),
+                            .kerning(0.1785714285714285)
+                    ]
+                }
                 container.addProperty(identifier: "form-type-button/background") {
                     return [
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
@@ -7778,12 +7841,36 @@ extension UIKitStyleContainer {
                             .textCase(.none)
                     ]
                 }
+                container.addProperty(identifier: "form-type-picklist/title") {
+                    return [
+                            .textColor(UIColor(red: 0.4627450980392157, green: 0.4627450980392157, blue: 0.4627450980392157, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 15)!),
+                            .textCase(.none),
+                            .kerning(0.1764705882352941)
+                    ]
+                }
+                container.addProperty(identifier: "form-type-text/title") {
+                    return [
+                            .textColor(UIColor(red: 0.4627450980392157, green: 0.4627450980392157, blue: 0.4627450980392157, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 15)!),
+                            .textCase(.none),
+                            .kerning(0.1764705882352941)
+                    ]
+                }
                 container.addProperty(identifier: "form-type-title/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SantralW01-SemiBold", size: 18)!),
                             .textCase(.none),
                             .kerning(0.1894736842105263)
+                    ]
+                }
+                container.addProperty(identifier: "form-type-toggle/title") {
+                    return [
+                            .textColor(UIColor(red: 0.4627450980392157, green: 0.4627450980392157, blue: 0.4627450980392157, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 15)!),
+                            .textCase(.none),
+                            .kerning(0.1764705882352941)
                     ]
                 }
                 container.addProperty(identifier: "graph-item/background") {
