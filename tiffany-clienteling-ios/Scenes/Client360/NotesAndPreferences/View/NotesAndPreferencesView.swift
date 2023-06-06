@@ -103,9 +103,7 @@ struct NotesAndPreferencesView: View {
         ScrollableTabView(items: tabs, showDivider: true) { tab in
             self.buildViewForItem(tab)
         } onItemSelected: { tab in
-            withAnimation {
-                self.viewModel.didSelectTab(tab.id)
-            }
+            self.viewModel.didSelectTab(tab.id)
         }
     }
     
@@ -127,7 +125,7 @@ struct NotesAndPreferencesView: View {
     }
 }
 
-
+#if DEBUG
 struct NotesAndPreferencesView_Previews: PreviewProvider {
 
     static var previews: some View {
@@ -140,3 +138,4 @@ struct NotesAndPreferencesView_Previews: PreviewProvider {
         func presentEditNewEntry(recordTypeId: String, referenceId: String) {}
     }
 }
+#endif
