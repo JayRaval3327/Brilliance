@@ -5,6 +5,7 @@ import Combine
 import SwiftUI
 import Biodag
 
+// swiftlint:disable file_length
 /// The Client360 view model
 public final class Client360ViewModel: ObservableObject {
 
@@ -455,3 +456,4 @@ private extension Client360ViewModel {
         }
     }
 }
+// swiftlint:enable file_length

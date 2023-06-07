@@ -8,9 +8,13 @@ import Foundation
 
 struct DashboardSimpleStat: Codable, Equatable {
 
+    enum DashboardSimpleStatType: String, Codable, Equatable, CaseIterable {
+        case simpleStat = "simpleStat"
+    }
+
     let subtitle: String?
     let title: String
-    let type: DashboardType
+    let type: DashboardSimpleStatType
     let value: TypedValue
 
     enum CodingKeys: String, CodingKey {
@@ -20,7 +24,7 @@ struct DashboardSimpleStat: Codable, Equatable {
         case value = "value"
     }
 
-    init(subtitle: String? = nil, title: String, type: DashboardType, value: TypedValue) {
+    init(subtitle: String? = nil, title: String, type: DashboardSimpleStatType, value: TypedValue) {
         self.subtitle = subtitle
         self.title = title
         self.type = type
@@ -31,7 +35,7 @@ struct DashboardSimpleStat: Codable, Equatable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.subtitle = try container.mkDecodeIfPresent(String.self, forKey: .subtitle)
         self.title = try container.mkDecode(String.self, forKey: .title)
-        self.type = try container.mkDecode(DashboardType.self, forKey: .type)
+        self.type = try container.mkDecode(DashboardSimpleStatType.self, forKey: .type)
         self.value = try container.mkDecode(TypedValue.self, forKey: .value)
     }
 }

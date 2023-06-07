@@ -33,21 +33,10 @@ struct JewelryBoxBreakdonDisplayable {
     
     let cards: [CardDisplayable]
     
-    enum CardDisplayable: Identifiable {
+    enum CardDisplayable {
         case graph(GraphCard)
         case list(ListCard)
         case custom(CustomCard)
-        
-        var id: String {
-            switch self {
-            case .graph(let graph):
-                return graph.id
-            case .list(let list):
-                return list.id
-            case .custom(let custom):
-                return custom.id
-            }
-        }
     }
 
     struct GraphCard {

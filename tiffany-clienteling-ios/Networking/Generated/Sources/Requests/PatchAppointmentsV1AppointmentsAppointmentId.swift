@@ -12,15 +12,19 @@ import Moya
 struct PatchAppointmentsV1AppointmentsAppointmentId: TargetType {
     ///Appointment id.
     let appointmentId: String
+    let contentType: String
     let editAppointmentBody: EditAppointmentBody
 
-    init(appointmentId: String, editAppointmentBody: EditAppointmentBody) {
+    init(appointmentId: String, contentType: String = "application/json", editAppointmentBody: EditAppointmentBody) {
         self.appointmentId = appointmentId
+        self.contentType = contentType
         self.editAppointmentBody = editAppointmentBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

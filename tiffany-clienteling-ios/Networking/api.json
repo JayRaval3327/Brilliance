@@ -2223,6 +2223,7 @@
     },
     "/dashboards/v1/dashboards/{userId}": {
       "get": {
+        "deprecated": true,
         "operationId": "DashboardsController_findAll",
         "summary": "Return dashboard information, by user ID.",
         "description": "Get dashboards by user Id.",
@@ -2262,6 +2263,48 @@
           },
           "500": {
             "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Dashboards"
+        ]
+      }
+    },
+    "/dashboards/v1/dashboards": {
+      "get": {
+        "operationId": "DashboardsController_getDashboards",
+        "summary": "Return pre-configured dashboards",
+        "description": "Get pre-configured dashboards.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filtersQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardsV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
           }
         },
         "tags": [
@@ -2435,7 +2478,7 @@
           {
             "name": "eventType",
             "in": "query",
-            "description": "Filter to determine the filters that we should return.\n\nCurrently there's only one event type that is handled in SF: appointment.\nBecause we don't know when another event type will be added, we prefer to design\nthis endpoint like this so that we won't need to apply any change in the near future.\n\nThere're two options at the moment for this filter: Appointment and Standard.\n`Appointment` will return the filters that can be applied on events of type Appointment\nand `Standard` will return filters that can be applied on all kind of events\n\nThis filter is not required at the moment and will return the filters for the\neventType `Standard`, which is consider as the reference for this endpoint.\n",
+            "description": "Filter to determine the filters that we should return.\n\nCurrently there's only one event type that is handled in SF: appointment.\nBecause we don't know when another event type will be added, we prefer to design\nthis endpoint like this so that we won't need to apply any change in the near future.\n\nThere are two options at the moment for this filter: Appointment and Standard.\n`Appointment` will return the filters that can be applied on events of type Appointment\nand `Standard` will return filters that can be applied on all kind of events\n\nThis filter is not required at the moment and will return the filters for the\neventType `Standard`, which is consider as the reference for this endpoint.\n",
             "required": false,
             "schema": {
               "type": "string",
@@ -2693,6 +2736,38 @@
         ]
       }
     },
+    "/notifications/v1/subscriptions/token/{deviceToken}": {
+      "delete": {
+        "operationId": "SubscriptionController_deleteUserDeviceToken",
+        "summary": "Unsubscribe user from one device",
+        "description": "Unsubscribe user from one device.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/DeviceToken"
+          }
+        ],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContentResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
     "/nps/v1/nps": {
       "get": {
         "operationId": "NpsController_findAll",
@@ -2711,7 +2786,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful request",
+            "description": "2XX Response",
             "content": {
               "application/json": {
                 "schema": {
@@ -2747,11 +2822,11 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful request",
+            "description": "2XX Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/NpsFeedbackDetails1"
+                  "$ref": "#/components/schemas/NpsFeedbackDetails"
                 }
               }
             }
@@ -3684,7 +3759,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProductsDetailsResult1"
+                  "$ref": "#/components/schemas/ProductsDetailsResult"
                 }
               }
             }
@@ -4259,21 +4334,21 @@
         "summary": "Get a transaction by id.",
         "parameters": [
           {
-            "name": "clientId",
-            "description": "Client ID to filter the results by.",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "transactionId",
             "description": "Transcation ID to get details of",
             "required": true,
             "in": "path",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "externalImages",
+            "description": "Determines if the images of the items in the result will be the ones from the response, or should they be fetched from an external site.",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -4335,7 +4410,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TransactionsV24"
+                  "$ref": "#/components/schemas/TransactionsV2"
                 }
               }
             }
@@ -4380,140 +4455,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TransactionV2"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Transactions"
-        ]
-      }
-    },
-    "/transactions/v2/transactions/jewellery-box/{ecmId}/spending-breakdown": {
-      "get": {
-        "operationId": "TransactionsController_jewellery-box_spending-breakdown",
-        "summary": "Get jewellery-box spending breakdown by ECM id",
-        "parameters": [
-          {
-            "name": "ecmId",
-            "description": "User ECM id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "2XX Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/JewelleryBoxSpendingBreakdown"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Transactions"
-        ]
-      }
-    },
-    "/transactions/v2/transactions/jewellery-box/{ecmId}/order-line": {
-      "get": {
-        "operationId": "TransactionsController_jewellery-box_order-line",
-        "summary": "Get jewellery-box order-line by ECM id",
-        "parameters": [
-          {
-            "name": "ecmId",
-            "description": "User ECM id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "pageIndex",
-            "description": "The index of the page to query. Counting starts from 0",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 0
-            }
-          },
-          {
-            "name": "pageSize",
-            "description": "The amount of result to receive in one query.",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 200,
-              "default": 0
-            }
-          },
-          {
-            "name": "sort",
-            "description": "Sort object",
-            "in": "query",
-            "style": "deepObject",
-            "explode": true,
-            "required": false,
-            "schema": {
-              "type": "object",
-              "properties": {
-                "key": {
-                  "type": "string"
-                },
-                "order": {
-                  "type": "string",
-                  "enum": [
-                    "asc",
-                    "desc"
-                  ]
-                }
-              }
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "2XX Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/JewelleryBoxOrderline"
                 }
               }
             }
@@ -5004,6 +4945,184 @@
           "contentType"
         ]
       },
+      "GetAppointmentsResponseV1": {
+        "type": "object",
+        "properties": {
+          "appointments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppointmentV1"
+            }
+          }
+        },
+        "required": [
+          "appointments"
+        ]
+      },
+      "GetAppointmentsResponseV2": {
+        "type": "object",
+        "properties": {
+          "appointments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppointmentV2"
+            }
+          }
+        },
+        "required": [
+          "appointments"
+        ]
+      },
+      "GetUnassignedAppointmentsResponse": {
+        "type": "object",
+        "properties": {
+          "appointments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnassignedAppointment"
+            }
+          }
+        },
+        "required": [
+          "appointments"
+        ]
+      },
+      "AppointmentBody": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/ChannelKey"
+          },
+          "clientId": {
+            "type": "string",
+            "description": "Client id"
+          },
+          "comments": {
+            "type": "string",
+            "description": "Comments regarding the appointment"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "topicId": {
+            "type": "string",
+            "description": "Topic id"
+          }
+        }
+      },
+      "CreateAppointmentBody": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AppointmentBody"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "territoryId": {
+                "type": "string",
+                "description": "Territory id"
+              }
+            },
+            "required": [
+              "channel",
+              "clientId",
+              "endTime",
+              "startTime",
+              "territoryId",
+              "topicId"
+            ]
+          }
+        ]
+      },
+      "EditAppointmentBody": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AppointmentBody"
+          },
+          {
+            "type": "object",
+            "minProperties": 1
+          }
+        ]
+      },
+      "AssignAppointmentBody": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 1,
+        "properties": {
+          "advisorId": {
+            "type": "string",
+            "description": "The advisor id to which the appointment should be assigned"
+          },
+          "territoryId": {
+            "type": "string",
+            "description": "The territory id in which the appointment should take place"
+          }
+        }
+      },
+      "GetAppointmentTopicsResponse": {
+        "type": "object",
+        "properties": {
+          "topics": {
+            "type": "array",
+            "description": "An array of topics which includes topics of the same subject",
+            "items": {
+              "$ref": "#/components/schemas/TopicGroup"
+            }
+          }
+        },
+        "required": [
+          "topics"
+        ]
+      },
+      "GetAppointmentChannelsResponse": {
+        "type": "object",
+        "properties": {
+          "channels": {
+            "type": "array",
+            "description": "An array of available channels (communication means) for creating an appointment",
+            "items": {
+              "$ref": "#/components/schemas/Channel"
+            }
+          }
+        },
+        "required": [
+          "channels"
+        ]
+      },
+      "GetAppointmentTerritoriesResponse": {
+        "type": "object",
+        "properties": {
+          "territories": {
+            "type": "array",
+            "description": "An array of requested territories details",
+            "items": {
+              "$ref": "#/components/schemas/Territory"
+            }
+          }
+        },
+        "required": [
+          "territories"
+        ]
+      },
+      "GetAppointmentTimeSlotsResponse": {
+        "type": "object",
+        "properties": {
+          "timeslots": {
+            "type": "array",
+            "description": "An array of requested timeslot entries",
+            "items": {
+              "$ref": "#/components/schemas/TimeSlot"
+            }
+          }
+        },
+        "required": [
+          "timeslots"
+        ]
+      },
       "AppointmentTerritory": {
         "type": "object",
         "properties": {
@@ -5364,6 +5483,11 @@
           },
           "startTime": {
             "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "isAvailable": {
+            "type": "boolean",
+            "description": "Whether the timeSlot is available or not",
+            "example": true
           }
         },
         "required": [
@@ -5371,182 +5495,107 @@
           "startTime"
         ]
       },
-      "GetAppointmentsResponseV1": {
+      "RegistrationTokenResponse": {
+        "title": "RegistrationTokenResponse",
         "type": "object",
         "properties": {
-          "appointments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AppointmentV1"
-            }
-          }
-        },
-        "required": [
-          "appointments"
-        ]
-      },
-      "GetAppointmentsResponseV2": {
-        "type": "object",
-        "properties": {
-          "appointments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AppointmentV2"
-            }
-          }
-        },
-        "required": [
-          "appointments"
-        ]
-      },
-      "GetUnassignedAppointmentsResponse": {
-        "type": "object",
-        "properties": {
-          "appointments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UnassignedAppointment"
-            }
-          }
-        },
-        "required": [
-          "appointments"
-        ]
-      },
-      "AppointmentBody": {
-        "type": "object",
-        "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/ChannelKey"
-          },
-          "clientId": {
+          "token": {
             "type": "string",
-            "description": "Client id"
-          },
-          "comments": {
+            "example": "8278961f51f"
+          }
+        }
+      },
+      "GetConnectLinkByExternalId": {
+        "type": "object",
+        "properties": {
+          "connectLinkId": {
             "type": "string",
-            "description": "Comments regarding the appointment"
+            "description": "Connect link id"
           },
-          "endTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          "agentLink": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for agent to start one to one in a browser"
+          },
+          "clientLink": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for client to connect to one to one in a browser"
           },
           "startTime": {
             "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
-          "topicId": {
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "activeTime": {
+            "description": "Indicates at what time the users can connect to the consultation link",
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "externalId": {
             "type": "string",
-            "description": "Topic id"
+            "description": "Related id for which this link has been created."
+          },
+          "title": {
+            "type": "string",
+            "description": "Meeting title"
           }
+        },
+        "required": [
+          "connectLinkId",
+          "agentLink",
+          "clientLink",
+          "startTime",
+          "endTime",
+          "activeTime",
+          "externalId"
+        ]
+      },
+      "GetConnectLinkByExternalIdResponse": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GetConnectLinkByExternalId"
         }
       },
-      "CreateAppointmentBody": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/AppointmentBody"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "territoryId": {
-                "type": "string",
-                "description": "Territory id"
-              }
-            },
-            "required": [
-              "channel",
-              "clientId",
-              "endTime",
-              "startTime",
-              "territoryId",
-              "topicId"
-            ]
-          }
-        ]
-      },
-      "EditAppointmentBody": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/AppointmentBody"
-          },
-          {
-            "type": "object",
-            "minProperties": 1
-          }
-        ]
-      },
-      "AssignAppointmentBody": {
+      "CreateConnectLinkBody": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 1,
         "properties": {
-          "advisorId": {
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "externalId": {
             "type": "string",
-            "description": "The advisor id to which the appointment should be assigned"
+            "description": "Related id to create a link for. Can be either an interaction id, an appointment id, etc..."
           },
-          "territoryId": {
+          "title": {
             "type": "string",
-            "description": "The territory id in which the appointment should take place"
-          }
-        }
-      },
-      "GetAppointmentTopicsResponse": {
-        "type": "object",
-        "properties": {
-          "topics": {
-            "type": "array",
-            "description": "An array of topics which includes topics of the same subject",
-            "items": {
-              "$ref": "#/components/schemas/TopicGroup"
-            }
+            "description": "Meeting title"
           }
         },
         "required": [
-          "topics"
+          "externalId"
         ]
       },
-      "GetAppointmentChannelsResponse": {
+      "UpdateConnectLinkBody": {
         "type": "object",
         "properties": {
-          "channels": {
-            "type": "array",
-            "description": "An array of available channels (communication means) for creating an appointment",
-            "items": {
-              "$ref": "#/components/schemas/Channel"
-            }
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "title": {
+            "type": "string",
+            "description": "Meeting title"
           }
         },
         "required": [
-          "channels"
-        ]
-      },
-      "GetAppointmentTerritoriesResponse": {
-        "type": "object",
-        "properties": {
-          "territories": {
-            "type": "array",
-            "description": "An array of requested territories details",
-            "items": {
-              "$ref": "#/components/schemas/Territory"
-            }
-          }
-        },
-        "required": [
-          "territories"
-        ]
-      },
-      "GetAppointmentTimeSlotsResponse": {
-        "type": "object",
-        "properties": {
-          "timeslots": {
-            "type": "array",
-            "description": "An array of requested timeslot entries",
-            "items": {
-              "$ref": "#/components/schemas/TimeSlot"
-            }
-          }
-        },
-        "required": [
-          "timeslots"
+          "startTime",
+          "endTime"
         ]
       },
       "PicklistOptionsItem": {
@@ -5817,6 +5866,33 @@
           }
         ]
       },
+      "TypedValueBirthdayDate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/TypedValueBasicProperties"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "format": "date",
+                "example": "03-21",
+                "description": "Birthday date that matches the ISO date standard but the year is optional (\"yyyy-MM-dd\" or \"MM-dd\")"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "birthdayDate"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
       "TypedValueBasicProperties": {
         "type": "object",
         "properties": {
@@ -5858,6 +5934,9 @@
             "$ref": "#/components/schemas/TypedValueDatetime"
           },
           {
+            "$ref": "#/components/schemas/TypedValueBirthdayDate"
+          },
+          {
             "$ref": "#/components/schemas/TypedValueCurrency"
           },
           {
@@ -5875,6 +5954,7 @@
             "number": "#/components/schemas/TypedValueNumber",
             "boolean": "#/components/schemas/TypedValueBoolean",
             "datetime": "#/components/schemas/TypedValueDatetime",
+            "birthdayDate": "#/components/schemas/TypedValueBirthdayDate",
             "date": "#/components/schemas/TypedValueDate",
             "currency": "#/components/schemas/TypedValueCurrency",
             "multiPicklist": "#/components/schemas/TypedValueMultiPicklist",
@@ -6374,36 +6454,222 @@
           "owner"
         ]
       },
-      "ClientLabel": {
+      "ClientWithSubtitle": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "example": "aZx0c1a6857dac"
+          },
+          "clientName": {
+            "type": "string",
+            "example": "Foo Bar"
+          },
+          "advisorId": {
+            "type": "string",
+            "example": "aZx0edda54771z"
+          },
+          "segments": {
+            "deprecated": true,
+            "example": [
+              "10K"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientLabel"
+            }
+          },
+          "subtitle": {
+            "deprecated": true,
+            "description": "This field will be the first entry in detailsFields.",
+            "$ref": "#/components/schemas/TypedValue"
+          },
+          "detailsFields": {
+            "type": "array",
+            "description": "Additional fields depending on search.",
+            "items": {
+              "$ref": "#/components/schemas/TypedValue"
+            }
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clientId",
+          "segments",
+          "labels"
+        ]
+      },
+      "Clients": {
+        "allOf": [
+          {
+            "properties": {
+              "interpretedSearchValue": {
+                "$ref": "#/components/schemas/InterpretedSearchValue"
+              },
+              "clients": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ClientWithSubtitle"
+                }
+              }
+            },
+            "required": [
+              "clients"
+            ]
+          },
+          {
+            "$ref": "#/components/schemas/PaginationResponseProperties"
+          }
+        ],
+        "required": [
+          "clients"
+        ]
+      },
+      "ClientDetailsContent": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "clientDetails.personal"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypedValue"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ]
+      },
+      "ClientDetails": {
+        "type": "object",
+        "properties": {
+          "clientDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientDetailsContent"
+            }
+          }
+        },
+        "required": [
+          "clientDetails"
+        ]
+      },
+      "ClientNote": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "aX7652csa4132"
+          },
+          "content": {
+            "type": "string",
+            "example": "Shows interest in art galleries and such."
+          },
+          "datetime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-07-23T07:11:26+00:00"
+          },
+          "advisorName": {
+            "type": "string",
+            "example": "Foo Bar"
+          },
+          "storeName": {
+            "type": "string",
+            "example": "Example Store"
+          }
+        },
+        "required": [
+          "id",
+          "content",
+          "datetime",
+          "advisorName",
+          "storeName"
+        ]
+      },
+      "ClientNotes": {
+        "type": "object",
+        "properties": {
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientNote"
+            }
+          }
+        },
+        "required": [
+          "notes"
+        ]
+      },
+      "ClientPreferences": {
+        "type": "object",
+        "properties": {
+          "preferences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypedValue"
+            }
+          }
+        },
+        "required": [
+          "preferences"
+        ]
+      },
+      "SearchScope": {
+        "type": "string",
+        "enum": [
+          "assignedToMe",
+          "global"
+        ]
+      },
+      "PaginationResponseProperties": {
+        "type": "object",
+        "properties": {
+          "totalNumberOfPages": {
+            "type": "integer",
+            "description": "Total number of pages for the given result.",
+            "minimum": 0,
+            "example": 2
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "The `cursor` to be provided for fetching remaining results.",
+            "example": "01g5E00001Ned2tQAB"
+          }
+        }
+      },
+      "InterpretedSearchValue": {
         "type": "object",
         "properties": {
           "type": {
-            "enum": [
-              "primary",
-              "secondary",
-              "tertiary",
-              "quarternary"
-            ],
-            "type": "string",
-            "description": "Indicates the category/level of the label (tag)",
-            "example": "primary"
+            "type": "string"
+          },
+          "CRMFieldName": {
+            "type": "string"
           },
           "value": {
-            "type": "string",
-            "deprecated": true,
-            "description": "The display value of the label. This field is now deprecated and you should use the `translationKey` provided to get the exact value in the current language of the user, and display it in the app.",
-            "example": "VIP"
-          },
-          "translationKey": {
-            "type": "string",
-            "description": "The translation key of the label that should be displayed",
-            "example": "client.label.my-client"
+            "type": "string"
           }
         },
         "required": [
           "type",
-          "value",
-          "translationKey"
+          "CRMFieldName",
+          "value"
         ]
       },
       "NpsFeedbacks": {
@@ -7976,7 +8242,7 @@
             ]
           },
           "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag4"
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
           },
           "tax": {
             "type": "object",
@@ -8113,6 +8379,38 @@
           "paymentPending",
           "cancelled",
           "refunded"
+        ]
+      },
+      "ClientLabel": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "primary",
+              "secondary",
+              "tertiary",
+              "quarternary"
+            ],
+            "type": "string",
+            "description": "Indicates the category/level of the label (tag)",
+            "example": "primary"
+          },
+          "value": {
+            "type": "string",
+            "deprecated": true,
+            "description": "The display value of the label. This field is now deprecated and you should use the `translationKey` provided to get the exact value in the current language of the user, and display it in the app.",
+            "example": "VIP"
+          },
+          "translationKey": {
+            "type": "string",
+            "description": "The translation key of the label that should be displayed",
+            "example": "client.label.my-client"
+          }
+        },
+        "required": [
+          "type",
+          "value",
+          "translationKey"
         ]
       },
       "ListType": {
@@ -8268,62 +8566,6 @@
           "title",
           "listType",
           "membersType"
-        ]
-      },
-      "ClientWithSubtitle": {
-        "type": "object",
-        "properties": {
-          "clientId": {
-            "type": "string",
-            "example": "aZx0c1a6857dac"
-          },
-          "clientName": {
-            "type": "string",
-            "example": "Foo Bar"
-          },
-          "advisorId": {
-            "type": "string",
-            "example": "aZx0edda54771z"
-          },
-          "segments": {
-            "deprecated": true,
-            "example": [
-              "10K"
-            ],
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "labels": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientLabel"
-            }
-          },
-          "subtitle": {
-            "deprecated": true,
-            "description": "This field will be the first entry in detailsFields.",
-            "$ref": "#/components/schemas/TypedValue"
-          },
-          "detailsFields": {
-            "type": "array",
-            "description": "Additional fields depending on search.",
-            "items": {
-              "$ref": "#/components/schemas/TypedValue"
-            }
-          },
-          "email": {
-            "type": "string"
-          },
-          "phone": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "clientId",
-          "segments",
-          "labels"
         ]
       },
       "ClientListMember": {
@@ -8541,168 +8783,6 @@
             "example": "01g5E00001Ned2tQAB"
           }
         }
-      },
-      "Clients": {
-        "allOf": [
-          {
-            "properties": {
-              "interpretedSearchValue": {
-                "$ref": "#/components/schemas/InterpretedSearchValue"
-              },
-              "clients": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ClientWithSubtitle"
-                }
-              }
-            },
-            "required": [
-              "clients"
-            ]
-          },
-          {
-            "$ref": "#/components/schemas/PaginationResponseProperties"
-          }
-        ],
-        "required": [
-          "clients"
-        ]
-      },
-      "ClientDetailsContent": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "example": "clientDetails.personal"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TypedValue"
-            }
-          }
-        },
-        "required": [
-          "title",
-          "items"
-        ]
-      },
-      "ClientDetails": {
-        "type": "object",
-        "properties": {
-          "clientDetails": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientDetailsContent"
-            }
-          }
-        },
-        "required": [
-          "clientDetails"
-        ]
-      },
-      "ClientNote": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "aX7652csa4132"
-          },
-          "content": {
-            "type": "string",
-            "example": "Shows interest in art galleries and such."
-          },
-          "datetime": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2020-07-23T07:11:26+00:00"
-          },
-          "advisorName": {
-            "type": "string",
-            "example": "Foo Bar"
-          },
-          "storeName": {
-            "type": "string",
-            "example": "Example Store"
-          }
-        },
-        "required": [
-          "id",
-          "content",
-          "datetime",
-          "advisorName",
-          "storeName"
-        ]
-      },
-      "ClientNotes": {
-        "type": "object",
-        "properties": {
-          "notes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientNote"
-            }
-          }
-        },
-        "required": [
-          "notes"
-        ]
-      },
-      "ClientPreferences": {
-        "type": "object",
-        "properties": {
-          "preferences": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TypedValue"
-            }
-          }
-        },
-        "required": [
-          "preferences"
-        ]
-      },
-      "SearchScope": {
-        "type": "string",
-        "enum": [
-          "assignedToMe",
-          "global"
-        ]
-      },
-      "PaginationResponseProperties": {
-        "type": "object",
-        "properties": {
-          "totalNumberOfPages": {
-            "type": "integer",
-            "description": "Total number of pages for the given result.",
-            "minimum": 0,
-            "example": 2
-          },
-          "next_cursor": {
-            "type": "string",
-            "description": "The `cursor` to be provided for fetching remaining results.",
-            "example": "01g5E00001Ned2tQAB"
-          }
-        }
-      },
-      "InterpretedSearchValue": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string"
-          },
-          "CRMFieldName": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "CRMFieldName",
-          "value"
-        ]
       },
       "FormSchema": {
         "type": "object",
@@ -9733,109 +9813,6 @@
         "type": "object",
         "properties": {}
       },
-      "RegistrationTokenResponse": {
-        "title": "RegistrationTokenResponse",
-        "type": "object",
-        "properties": {
-          "token": {
-            "type": "string",
-            "example": "8278961f51f"
-          }
-        }
-      },
-      "GetConnectLinkByExternalId": {
-        "type": "object",
-        "properties": {
-          "connectLinkId": {
-            "type": "string",
-            "description": "Connect link id"
-          },
-          "agentLink": {
-            "type": "string",
-            "format": "uri",
-            "description": "URL for agent to start one to one in a browser"
-          },
-          "clientLink": {
-            "type": "string",
-            "format": "uri",
-            "description": "URL for client to connect to one to one in a browser"
-          },
-          "startTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "endTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "activeTime": {
-            "description": "Indicates at what time the users can connect to the consultation link",
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "externalId": {
-            "type": "string",
-            "description": "Related id for which this link has been created."
-          },
-          "title": {
-            "type": "string",
-            "description": "Meeting title"
-          }
-        },
-        "required": [
-          "connectLinkId",
-          "agentLink",
-          "clientLink",
-          "startTime",
-          "endTime",
-          "activeTime",
-          "externalId"
-        ]
-      },
-      "GetConnectLinkByExternalIdResponse": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/GetConnectLinkByExternalId"
-        }
-      },
-      "CreateConnectLinkBody": {
-        "type": "object",
-        "properties": {
-          "startTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "endTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "externalId": {
-            "type": "string",
-            "description": "Related id to create a link for. Can be either an interaction id, an appointment id, etc..."
-          },
-          "title": {
-            "type": "string",
-            "description": "Meeting title"
-          }
-        },
-        "required": [
-          "externalId"
-        ]
-      },
-      "UpdateConnectLinkBody": {
-        "type": "object",
-        "properties": {
-          "startTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "endTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "title": {
-            "type": "string",
-            "description": "Meeting title"
-          }
-        },
-        "required": [
-          "startTime",
-          "endTime"
-        ]
-      },
       "ProductCurationItem": {
         "type": "object",
         "properties": {
@@ -10010,1608 +9987,6 @@
           "readOnly"
         ]
       },
-      "CreateProductCurationItem": {
-        "type": "object",
-        "properties": {
-          "productId": {
-            "type": "string",
-            "example": "PRODUCTID001"
-          }
-        },
-        "required": [
-          "productId"
-        ]
-      },
-      "PatchProductCurationItem": {
-        "type": "object",
-        "properties": {
-          "productId": {
-            "type": "string",
-            "example": "PRODUCTID001"
-          },
-          "assets": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PatchAsset"
-            }
-          }
-        },
-        "required": [
-          "productId"
-        ]
-      },
-      "PatchAsset": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique asset id within the curations"
-          },
-          "isSelected": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "id",
-          "isSelected"
-        ]
-      },
-      "CreateOrUpdateCurationBody": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "Test curation"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CreateProductCurationItem"
-            }
-          }
-        },
-        "required": [
-          "name",
-          "items"
-        ]
-      },
-      "PatchCurationBody": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "Test curation"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PatchProductCurationItem"
-            }
-          }
-        }
-      },
-      "UploadAssetBody": {
-        "type": "object",
-        "properties": {
-          "assets": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "binary"
-            }
-          },
-          "productIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "assets",
-          "productIds"
-        ]
-      },
-      "UploadAssetResponse": {
-        "type": "array",
-        "items": {
-          "type": "string",
-          "example": "ksldfio39kekj883"
-        }
-      },
-      "AddProductsBody": {
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CreateProductCurationItem"
-            }
-          }
-        },
-        "required": [
-          "items"
-        ]
-      },
-      "DashboardType": {
-        "type": "string",
-        "enum": [
-          "multiValueBar",
-          "singleValueBar",
-          "simpleStat",
-          "circularStat",
-          "multiValueCircular"
-        ]
-      },
-      "Dashboards": {
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/DashboardMultiValueBar"
-                },
-                {
-                  "$ref": "#/components/schemas/DashboardSingleValueBar"
-                },
-                {
-                  "$ref": "#/components/schemas/DashboardSimpleStat"
-                },
-                {
-                  "$ref": "#/components/schemas/DashboardCircularStat"
-                },
-                {
-                  "$ref": "#/components/schemas/DashboardMultiValueCircular"
-                }
-              ],
-              "discriminator": {
-                "propertyName": "type",
-                "mapping": {
-                  "multiValueBar": "#/components/schemas/DashboardMultiValueBar",
-                  "singleValueBar": "#/components/schemas/DashboardSingleValueBar",
-                  "simpleStat": "#/components/schemas/DashboardSimpleStat",
-                  "circularStat": "#/components/schemas/DashboardCircularStat",
-                  "multiValueCircular": "#/components/schemas/DashboardMultiValueCircular"
-                }
-              }
-            }
-          },
-          "title": {
-            "type": "string"
-          },
-          "filters": {
-            "$ref": "#/components/schemas/DashboardFilters"
-          }
-        },
-        "required": [
-          "items",
-          "title",
-          "filters"
-        ]
-      },
-      "DashboardMultiValueBarBarsProgressValue": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "number"
-          },
-          "color": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "displayValue": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "value",
-          "color",
-          "name",
-          "displayValue"
-        ]
-      },
-      "DashboardMultiValueBarBars": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "progressBarValues": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DashboardMultiValueBarBarsProgressValue"
-            }
-          }
-        },
-        "required": [
-          "title",
-          "progressBarValues"
-        ]
-      },
-      "DashboardMultiValueBar": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "type": {
-            "$ref": "#/components/schemas/DashboardType",
-            "example": "multiValueBar"
-          },
-          "value": {
-            "$ref": "#/components/schemas/TypedValue"
-          },
-          "bars": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DashboardMultiValueBarBars"
-            }
-          }
-        },
-        "required": [
-          "title",
-          "type",
-          "value",
-          "bars"
-        ]
-      },
-      "DashboardSingleValueBarProgressValue": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "number",
-            "example": 0.55
-          }
-        },
-        "required": [
-          "value"
-        ]
-      },
-      "DashboardSingleValueBar": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "type": {
-            "$ref": "#/components/schemas/DashboardType",
-            "example": "singleValueBar"
-          },
-          "value": {
-            "$ref": "#/components/schemas/TypedValue"
-          },
-          "subtitle": {
-            "type": "string"
-          },
-          "progressBarValue": {
-            "$ref": "#/components/schemas/DashboardSingleValueBarProgressValue"
-          }
-        },
-        "required": [
-          "title",
-          "type",
-          "value",
-          "progressBarValue"
-        ]
-      },
-      "DashboardSimpleStat": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "type": {
-            "$ref": "#/components/schemas/DashboardType",
-            "example": "simpleStat"
-          },
-          "value": {
-            "$ref": "#/components/schemas/TypedValue"
-          },
-          "subtitle": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "title",
-          "type",
-          "value"
-        ]
-      },
-      "DashboardCircularStatCircularValue": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "number"
-          },
-          "color": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "displayValue": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "value",
-          "color",
-          "name",
-          "displayValue"
-        ]
-      },
-      "DashboardCircularStat": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "type": {
-            "$ref": "#/components/schemas/DashboardType",
-            "example": "circularStat"
-          },
-          "value": {
-            "$ref": "#/components/schemas/TypedValue"
-          },
-          "subtitle": {
-            "type": "string"
-          },
-          "circularBarValues": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DashboardCircularStatCircularValue"
-            }
-          }
-        },
-        "required": [
-          "title",
-          "type",
-          "value",
-          "subtitle",
-          "circularBarValues"
-        ]
-      },
-      "DashboardMultiValueCircularItem": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "number",
-            "example": 0.55
-          },
-          "icon": {
-            "type": "string"
-          },
-          "color": {
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          },
-          "subtitle": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "value",
-          "icon",
-          "color",
-          "title"
-        ]
-      },
-      "DashboardMultiValueCircular": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "type": {
-            "$ref": "#/components/schemas/DashboardType",
-            "example": "multiValueCircular"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DashboardMultiValueCircularItem"
-            }
-          }
-        },
-        "required": [
-          "title",
-          "type",
-          "items"
-        ]
-      },
-      "DashboardSelectedFilters": {
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string",
-            "example": "color"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DashboardFilterItemDefault"
-            }
-          }
-        },
-        "required": [
-          "key",
-          "items"
-        ]
-      },
-      "DashboardAvailableFilters": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/DashboardFilterText"
-          },
-          {
-            "$ref": "#/components/schemas/DashboardFilterImage"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "text": "#/components/schemas/DashboardFilterText",
-            "images": "#/components/schemas/DashboardFilterImage"
-          }
-        }
-      },
-      "DashboardFilters": {
-        "type": "object",
-        "properties": {
-          "availableFilters": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DashboardAvailableFilters"
-            }
-          },
-          "selectedFilters": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DashboardSelectedFilters"
-            }
-          }
-        },
-        "required": [
-          "availableFilters",
-          "selectedFilters"
-        ]
-      },
-      "DashboardFilterItemDefault": {
-        "type": "object",
-        "properties": {
-          "displayName": {
-            "type": "string",
-            "example": "White"
-          },
-          "value": {
-            "type": "string",
-            "example": "white"
-          }
-        },
-        "required": [
-          "displayName",
-          "value"
-        ]
-      },
-      "DashboardFilterText": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "text"
-            ]
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DashboardFilterItemDefault"
-            }
-          },
-          "key": {
-            "type": "string"
-          },
-          "apiName": {
-            "type": "string"
-          },
-          "translationKey": {
-            "type": "string"
-          },
-          "pluralTranslationKey": {
-            "type": "string"
-          },
-          "isRequired": {
-            "type": "boolean"
-          },
-          "isMultiSelect": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "type",
-          "items",
-          "key",
-          "apiName",
-          "translationKey",
-          "isRequired",
-          "isMultiSelect"
-        ]
-      },
-      "DashboardFilterItemImage": {
-        "type": "object",
-        "properties": {
-          "displayName": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "imageURL": {
-            "type": "string",
-            "format": "uri"
-          }
-        },
-        "required": [
-          "displayName",
-          "value",
-          "imageURL"
-        ]
-      },
-      "DashboardFilterImage": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "enum": [
-              "images"
-            ],
-            "type": "string",
-            "example": "images"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DashboardFilterItemImage"
-            }
-          },
-          "key": {
-            "type": "string"
-          },
-          "apiName": {
-            "type": "string"
-          },
-          "translationKey": {
-            "type": "string"
-          },
-          "pluralTranslationKey": {
-            "type": "string"
-          },
-          "isRequired": {
-            "type": "boolean"
-          },
-          "isMultiSelect": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "type",
-          "items",
-          "key",
-          "apiName",
-          "translationKey",
-          "isRequired",
-          "isMultiSelect"
-        ]
-      },
-      "CreateLinkResponse": {
-        "type": "object",
-        "properties": {
-          "link": {
-            "type": "string",
-            "format": "uri",
-            "description": "Generated unique link",
-            "example": "https://apis.dev.lvmh.clienteling.lvmhda.com/dcm/v1/link?id=7IUrI4Vn7jSF"
-          }
-        },
-        "required": [
-          "link"
-        ]
-      },
-      "Events": {
-        "type": "object",
-        "properties": {
-          "events": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Event"
-            }
-          }
-        },
-        "required": [
-          "events"
-        ]
-      },
-      "Event": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "00U3M000001phBFUAL"
-          },
-          "type": {
-            "type": "string",
-            "description": "Define which type of event it is",
-            "enum": [
-              "Appointment"
-            ],
-            "example": "Appointment"
-          },
-          "user": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "example": "0054K00000460WIQAX"
-              },
-              "name": {
-                "type": "string",
-                "example": "Julie Mascarpin"
-              }
-            },
-            "required": [
-              "id",
-              "name"
-            ]
-          },
-          "client": {
-            "$ref": "#/components/schemas/Client"
-          },
-          "subject": {
-            "type": "string",
-            "example": "Care & Repair"
-          },
-          "startTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "endTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "resourceId": {
-            "type": "string",
-            "description": "The id of the corresponding resource describe in the event type",
-            "example": "0054K00000460WIYSS"
-          }
-        },
-        "required": [
-          "id",
-          "type",
-          "user",
-          "client",
-          "subject",
-          "startTime",
-          "endTime",
-          "resourceId"
-        ]
-      },
-      "EventFilters": {
-        "type": "object",
-        "properties": {
-          "filters": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EventFilter"
-            }
-          }
-        },
-        "required": [
-          "filters"
-        ]
-      },
-      "EventFilter": {
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string",
-            "description": "The key of the filter",
-            "example": "appointmentChannel"
-          },
-          "name": {
-            "type": "string",
-            "description": "The localised display name of the filter",
-            "example": "Appointment Channel"
-          },
-          "values": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EventFilterValueItem"
-            }
-          }
-        },
-        "required": [
-          "key",
-          "name",
-          "values"
-        ]
-      },
-      "EventFilterValueItem": {
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string",
-            "description": "The key of the value. This will be returned with the filter key as its value",
-            "example": "Call"
-          },
-          "name": {
-            "type": "string",
-            "description": "The localised name of the value that will be displayed as filter option",
-            "example": "Virtual appointement"
-          }
-        },
-        "required": [
-          "key",
-          "name"
-        ]
-      },
-      "ProductAvailabilityTag1": {
-        "type": "object",
-        "description": "A value representing a small set of information about the availability of a product\nincluding a title for display and a hex value to use as an accent color.\n",
-        "properties": {
-          "title": {
-            "type": "string",
-            "example": "Available"
-          },
-          "colorHexValue": {
-            "type": "string",
-            "example": "#12ab21",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          }
-        },
-        "required": [
-          "title",
-          "colorHexValue"
-        ]
-      },
-      "BaseNotification": {
-        "type": "object",
-        "properties": {
-          "client": {
-            "$ref": "#/components/schemas/Client"
-          },
-          "userId": {
-            "type": "string",
-            "description": "Target user id (must be email when creating a notification)",
-            "example": "john.doe@lvmh.com"
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/NotificationMetadata"
-          }
-        },
-        "required": [
-          "userId",
-          "metadata"
-        ]
-      },
-      "BaseCreateNotification": {
-        "allOf": [
-          {
-            "properties": {
-              "userDeviceToken": {
-                "type": "string",
-                "description": "Target user device token. Takes precedence over token from user subscription"
-              },
-              "priority": {
-                "type": "boolean",
-                "description": "Mark this notification as high priority. This makes the notification bypasses the grouping process and be sent immediately to the CA device."
-              },
-              "source": {
-                "description": "Source from which this notification has been emitted",
-                "type": "string",
-                "example": "orders microservice"
-              },
-              "skipPersistence": {
-                "type": "boolean",
-                "description": "Set to true if you don't want to store this notification.",
-                "default": false
-              }
-            }
-          },
-          {
-            "$ref": "#/components/schemas/BaseNotification"
-          }
-        ]
-      },
-      "CreateNotificationBody": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/BaseCreateNotification"
-          }
-        ]
-      },
-      "NotificationType": {
-        "type": "string",
-        "description": "Notification type",
-        "example": "pblURLExpired",
-        "enum": [
-          "pblURLExpired",
-          "pblPaymentMade"
-        ]
-      },
-      "Notifications": {
-        "type": "object",
-        "properties": {
-          "notifications": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Notification"
-            }
-          }
-        },
-        "required": [
-          "notifications"
-        ]
-      },
-      "Notification": {
-        "allOf": [
-          {
-            "properties": {
-              "id": {
-                "type": "string",
-                "example": "61926f8b26e979a7a6e2c5d8"
-              },
-              "createdDate": {
-                "description": "Notification creation date",
-                "type": "string",
-                "format": "date-time",
-                "example": "2022-01-22T13:52:06.000Z"
-              },
-              "isRead": {
-                "type": "boolean",
-                "description": "Whether the notification has been read or not"
-              }
-            },
-            "required": [
-              "id",
-              "createdDate",
-              "isRead"
-            ]
-          },
-          {
-            "$ref": "#/components/schemas/BaseNotification"
-          }
-        ]
-      },
-      "NotificationMetadata": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/PblURLExpiredNotification"
-          },
-          {
-            "$ref": "#/components/schemas/PblPaymentMadeNotification"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "pblURLExpired": "#/components/schemas/PblURLExpiredNotification",
-            "pblPaymentMade": "#/components/schemas/PblPaymentMadeNotification"
-          }
-        }
-      },
-      "Subscription": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Subscription ID"
-          },
-          "userId": {
-            "type": "string",
-            "description": "User ID"
-          },
-          "userDeviceToken": {
-            "type": "string",
-            "description": "Device token that will be used to send notifications"
-          },
-          "createdDate": {
-            "description": "Subscription creation date",
-            "type": "string",
-            "format": "date-time",
-            "example": "2022-01-22T13:52:06.000Z"
-          },
-          "notificationTypes": {
-            "type": "array",
-            "description": "Notification types subscribed by the user",
-            "items": {
-              "type": "string",
-              "example": [
-                "info",
-                "appointment"
-              ]
-            }
-          }
-        },
-        "required": [
-          "id",
-          "userId",
-          "userDeviceToken",
-          "createdDate",
-          "notificationTypes"
-        ]
-      },
-      "Currency": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string",
-            "description": "A currency code in ISO-4217. 3 letters, uppercase.",
-            "pattern": "^[A-Z]{3}$",
-            "example": "EUR"
-          },
-          "divisor": {
-            "description": "The number of minor units in a major unit of the currency",
-            "type": "integer",
-            "example": 100
-          }
-        },
-        "required": [
-          "code",
-          "divisor"
-        ]
-      },
-      "DeliveryType": {
-        "title": "DeliveryType",
-        "type": "string",
-        "enum": [
-          "pickup",
-          "standard",
-          "express"
-        ]
-      },
-      "Order": {
-        "type": "object",
-        "properties": {
-          "client": {
-            "$ref": "#/components/schemas/Client"
-          },
-          "currency": {
-            "$ref": "#/components/schemas/Currency"
-          },
-          "delivery": {
-            "$ref": "#/components/schemas/Delivery"
-          },
-          "items": {
-            "type": "array",
-            "description": "Array of order items.",
-            "items": {
-              "$ref": "#/components/schemas/OrderItem"
-            }
-          },
-          "id": {
-            "type": "string",
-            "description": "Order Id.",
-            "example": "00000001"
-          },
-          "status": {
-            "type": "string",
-            "description": "Order current status.",
-            "enum": [
-              "draft",
-              "activated",
-              "cancelled",
-              "paid",
-              "deliveryInProgress",
-              "deliveredToStore",
-              "deliveredToClient"
-            ]
-          },
-          "subtotal": {
-            "type": "number",
-            "description": "Subtotal amount.",
-            "example": 0
-          },
-          "tax": {
-            "type": "number",
-            "description": "Total amount of taxes.",
-            "example": 0
-          },
-          "total": {
-            "type": "number",
-            "description": "Total amount including taxes.",
-            "example": 0
-          },
-          "paymentId": {
-            "type": "string",
-            "description": "ID of the payment if it exists",
-            "example": "00000001"
-          }
-        },
-        "required": [
-          "client",
-          "currency",
-          "delivery",
-          "items",
-          "id",
-          "status",
-          "subtotal",
-          "tax",
-          "total"
-        ]
-      },
-      "OrderItem": {
-        "title": "OrderItem",
-        "properties": {
-          "amount": {
-            "type": "object",
-            "properties": {
-              "excludingTax": {
-                "description": "Item amount excluding the tax, in minor units.",
-                "format": "int64",
-                "type": "integer"
-              },
-              "includingTax": {
-                "description": "Item amount including the tax, in minor units.",
-                "format": "int64",
-                "type": "integer"
-              }
-            },
-            "required": [
-              "excludingTax",
-              "includingTax"
-            ]
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/TransactionItemAttributes"
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag2"
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "id": {
-            "description": "ID of the item.",
-            "type": "string"
-          },
-          "name": {
-            "description": "Name of the item.",
-            "type": "string"
-          },
-          "quantity": {
-            "description": "Number of items.",
-            "format": "int32",
-            "type": "integer"
-          },
-          "image": {
-            "description": "Image of product.",
-            "type": "string",
-            "example": "http://example.com/image1.jpg"
-          },
-          "tax": {
-            "type": "object",
-            "properties": {
-              "amount": {
-                "description": "Tax amount, in minor units.",
-                "format": "int64",
-                "type": "integer"
-              },
-              "category": {
-                "description": "Required for AfterPay. Tax category: High, Low, None, Zero",
-                "enum": [
-                  "High",
-                  "Low",
-                  "None",
-                  "Zero"
-                ],
-                "type": "string"
-              },
-              "percentage": {
-                "description": "Tax percentage, in minor units.",
-                "format": "int64",
-                "type": "integer"
-              }
-            },
-            "required": [
-              "amount"
-            ]
-          }
-        },
-        "required": [
-          "amount",
-          "attributes",
-          "availability",
-          "category",
-          "id",
-          "name",
-          "quantity",
-          "tax",
-          "image"
-        ]
-      },
-      "NotificationRequestItem": {
-        "title": "NotificationRequestItem",
-        "type": "object",
-        "properties": {
-          "additionalData": {
-            "$ref": "#/components/schemas/AdditionalData"
-          },
-          "eventCode": {
-            "type": "string",
-            "description": "The type of event that triggered the notification. For a list of possible eventCode values, refer to https://docs.adyen.com/development-resources/webhooks/understand-notifications#event-codes.",
-            "enum": [
-              "AUTHORISATION",
-              "AUTHORISATION_ADJUSTMENT",
-              "CANCELLATION",
-              "CANCEL_OR_REFUND",
-              "CAPTURE",
-              "CAPTURE_FAILED",
-              "HANDLED_EXTERNALLY",
-              "ORDER_OPENED",
-              "ORDER_CLOSED",
-              "REFUND",
-              "REFUND_FAILED",
-              "REFUNDED_REVERSED",
-              "REFUND_WITH_DATA",
-              "REPORT_AVAILABLE",
-              "VOID_PENDING_REFUND"
-            ],
-            "example": "AUTHORISATION"
-          },
-          "eventDate": {
-            "format": "date-time",
-            "type": "string",
-            "description": "The time of the event. Format: ISO 8601 (http://www.w3.org/TR/NOTE-datetime); YYYY-MM-DDThh:mm:ssTZD\n",
-            "example": "2021-02-09T07:28:54+01:00"
-          },
-          "amount": {
-            "$ref": "#/components/schemas/Amount"
-          },
-          "merchantAccountCode": {
-            "type": "string",
-            "description": "The merchant account identifier for which the payment link is created.",
-            "example": "LVMHAccount"
-          },
-          "merchantReference": {
-            "type": "string",
-            "description": "This reference allows linking multiple transactions to each other for reporting purposes (for example, order auth-rate). The reference should be unique per billing cycle.",
-            "example": "8313842560770001"
-          },
-          "paymentMethod": {
-            "type": "string",
-            "description": "Payment method the shopper paid with.",
-            "example": "visa"
-          },
-          "pspReference": {
-            "type": "string",
-            "description": "Adyen's 16-character unique reference associated with the transaction/the request. This value is globally unique; quote it when communicating with us about this request.",
-            "example": "test_AUTHORISATION_4"
-          },
-          "reason": {
-            "type": "string",
-            "description": "In case of a failure, contains a short description of the problem",
-            "example": "REFUSED"
-          },
-          "success": {
-            "type": "string",
-            "description": "The outcome of the event, set to either \"true\" or \"false\".",
-            "enum": [
-              "true",
-              "false"
-            ],
-            "example": "false"
-          }
-        },
-        "required": [
-          "additionalData",
-          "eventCode",
-          "success",
-          "eventDate"
-        ]
-      },
-      "AdditionalData": {
-        "title": "AdditionalData",
-        "type": "object",
-        "description": "Additional information about the shopper or the transaction. For more information about the fields that you can receive in additionalData, refer to https://docs.adyen.com/development-resources/webhooks/additional-settings",
-        "properties": {
-          "expiryDate": {
-            "type": "string",
-            "example": "12/2012"
-          },
-          "NAME1": {
-            "type": "string",
-            "example": "VALUE1"
-          },
-          "authCode": {
-            "type": "string",
-            "example": 50683
-          },
-          "paymentLinkId": {
-            "type": "string",
-            "example": "PLCC2C2C4C02616294"
-          },
-          "cardSummary": {
-            "type": "string",
-            "example": 4305
-          },
-          "threeds2.cardEnrolled": {
-            "type": "string",
-            "example": "false"
-          },
-          "totalFraudScore": {
-            "type": "string",
-            "example": "10"
-          },
-          "hmacSignature": {
-            "type": "string",
-            "example": "aPWhvdRgjYcPL2XFJYowdo58p9njcjV84HuDZ/goAT0="
-          },
-          "NAME2": {
-            "type": "string",
-            "example": "VALUE2"
-          },
-          "fraudCheck-6-ShopperIpUsage": {
-            "type": "string",
-            "example": "10"
-          }
-        }
-      },
-      "Amount": {
-        "title": "Amount",
-        "type": "object",
-        "properties": {
-          "currency": {
-            "description": "The three-character [ISO currency code]",
-            "maxLength": 3,
-            "minLength": 3,
-            "type": "string"
-          },
-          "value": {
-            "description": "The amount of the transaction, in [minor units]",
-            "format": "int64",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "value",
-          "currency"
-        ]
-      },
-      "Delivery": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/DeliveryType"
-          },
-          "amount": {
-            "type": "integer",
-            "format": "int64",
-            "description": "The price of this delivery in [minor units]",
-            "example": 299
-          }
-        },
-        "required": [
-          "type",
-          "amount"
-        ]
-      },
-      "PaymentLink": {
-        "title": "PaymentLink",
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Payment link Id",
-            "example": "PL000000000000000"
-          },
-          "currency": {
-            "$ref": "#/components/schemas/Currency"
-          },
-          "amount": {
-            "type": "integer",
-            "description": "The amount of the transaction, in [minor units]",
-            "format": "int64"
-          },
-          "expiresAt": {
-            "type": "string",
-            "example": "2020-07-23T07:11:26.000+00:00Z",
-            "format": "date-time",
-            "description": "Expiration date of the payment"
-          },
-          "status": {
-            "$ref": "#/components/schemas/PaymentStatus"
-          },
-          "url": {
-            "description": "The URL at which the shopper can complete the payment.",
-            "example": "https://test.adyen.link/PL000000000000000",
-            "type": "string",
-            "format": "uri"
-          },
-          "orderId": {
-            "type": "string",
-            "description": "ID of the order this payment is linked to.",
-            "example": "00000001"
-          }
-        },
-        "required": [
-          "amount",
-          "currency",
-          "expiresAt",
-          "id",
-          "status",
-          "url"
-        ]
-      },
-      "PblURLExpiredNotification": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "pblURLExpired"
-            ]
-          },
-          "payload": {
-            "type": "object",
-            "properties": {
-              "interactionId": {
-                "type": "string",
-                "description": "ID of the Pay-by-Link interaction",
-                "example": "00T3M000005avLcUAI"
-              }
-            },
-            "required": [
-              "interactionId"
-            ]
-          }
-        },
-        "required": [
-          "type",
-          "payload"
-        ]
-      },
-      "PblPaymentMadeNotification": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "pblPaymentMade"
-            ]
-          },
-          "payload": {
-            "type": "object",
-            "properties": {
-              "transactionId": {
-                "type": "string",
-                "description": "ID of the transaction",
-                "example": "8013M000000Fr06QAC"
-              },
-              "currency": {
-                "type": "string",
-                "description": "A currency code in ISO-4217. 3 letters, uppercase.",
-                "pattern": "^[A-Z]{3}$",
-                "example": "EUR"
-              },
-              "divisor": {
-                "type": "integer",
-                "example": 100
-              },
-              "amount": {
-                "type": "number",
-                "description": "The amount of the transaction"
-              },
-              "paymentDate": {
-                "type": "string",
-                "format": "date-time",
-                "description": "Time and date of the order's payment",
-                "example": "2020-07-23T07:11:26+00:00"
-              }
-            },
-            "required": [
-              "transactionId",
-              "paymentDate",
-              "amount",
-              "divisor",
-              "currency"
-            ]
-          }
-        },
-        "required": [
-          "type",
-          "payload"
-        ]
-      },
-      "TransactionsV21": {
-        "type": "object",
-        "properties": {
-          "transactions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionV2"
-            }
-          }
-        },
-        "required": [
-          "transactions"
-        ]
-      },
-      "PatchNotificationBody": {
-        "type": "object",
-        "properties": {
-          "isRead": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "isRead"
-        ]
-      },
-      "PatchSubscriptionBody": {
-        "type": "object",
-        "properties": {
-          "userDeviceToken": {
-            "type": "string",
-            "description": "Device token that will be used to send notifications"
-          },
-          "notificationTypes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/NotificationType"
-            },
-            "description": "Notification types that will be subscribed to",
-            "example": [
-              "info",
-              "appointment"
-            ]
-          }
-        },
-        "required": [
-          "userDeviceToken",
-          "notificationTypes"
-        ]
-      },
-      "NpsFeedbackDetails1": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "00U3M000001phBFUAL"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name associated to the feedback",
-            "example": "8/10 - Did you enjoy this swagger?"
-          },
-          "client": {
-            "$ref": "#/components/schemas/Client"
-          },
-          "datetime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "comment": {
-            "type": "string",
-            "description": "The comment left by the client when submitting the survey",
-            "example": "This experience was really impressive"
-          },
-          "answers": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/NpsFeedbackAnswer"
-            }
-          },
-          "eventSource": {
-            "$ref": "#/components/schemas/NpsEventSource"
-          },
-          "order": {
-            "$ref": "#/components/schemas/TransactionV2"
-          },
-          "score": {
-            "$ref": "#/components/schemas/NpsFeedbackAnswerScore"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "datetime",
-          "answers",
-          "eventSource",
-          "score"
-        ]
-      },
-      "ProductAvailabilityTag2": {
-        "type": "object",
-        "description": "A value representing a small set of information about the availability of a product\nincluding a title for display and a hex value to use as an accent color.\n",
-        "properties": {
-          "title": {
-            "type": "string",
-            "example": "Available"
-          },
-          "colorHexValue": {
-            "type": "string",
-            "example": "#12ab21",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          }
-        },
-        "required": [
-          "title",
-          "colorHexValue"
-        ]
-      },
-      "Order1": {
-        "type": "object",
-        "properties": {
-          "client": {
-            "$ref": "#/components/schemas/Client"
-          },
-          "currency": {
-            "$ref": "#/components/schemas/Currency"
-          },
-          "delivery": {
-            "$ref": "#/components/schemas/Delivery"
-          },
-          "items": {
-            "type": "array",
-            "description": "Array of order items.",
-            "items": {
-              "$ref": "#/components/schemas/OrderItem"
-            }
-          },
-          "id": {
-            "type": "string",
-            "description": "Order Id.",
-            "example": "00000001"
-          },
-          "status": {
-            "type": "string",
-            "description": "Order current status.",
-            "enum": [
-              "draft",
-              "activated",
-              "cancelled",
-              "paid",
-              "deliveryInProgress",
-              "deliveredToStore",
-              "deliveredToClient"
-            ]
-          },
-          "subtotal": {
-            "type": "number",
-            "description": "Subtotal amount.",
-            "example": 0
-          },
-          "tax": {
-            "type": "number",
-            "description": "Total amount of taxes.",
-            "example": 0
-          },
-          "total": {
-            "type": "number",
-            "description": "Total amount including taxes.",
-            "example": 0
-          },
-          "paymentId": {
-            "type": "string",
-            "description": "ID of the payment if it exists",
-            "example": "00000001"
-          }
-        },
-        "required": [
-          "client",
-          "currency",
-          "delivery",
-          "items",
-          "id",
-          "status",
-          "subtotal",
-          "tax",
-          "total"
-        ]
-      },
       "ProductDetailAttributes": {
         "type": "object",
         "deprecated": true,
@@ -11709,7 +10084,7 @@
             "example": false
           },
           "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
           }
         },
         "required": [
@@ -11744,7 +10119,7 @@
             "example": false
           },
           "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
           }
         },
         "required": [
@@ -11779,7 +10154,7 @@
             "example": false
           },
           "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
           }
         },
         "required": [
@@ -12050,7 +10425,7 @@
             "$ref": "#/components/schemas/ProductDetailAttributes"
           },
           "attributeValues": {
-            "$ref": "#/components/schemas/AttributeValues1"
+            "$ref": "#/components/schemas/AttributeValues"
           },
           "information": {
             "type": "array",
@@ -12059,7 +10434,7 @@
             }
           },
           "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
           },
           "hasSimilarProducts": {
             "type": "boolean",
@@ -12126,7 +10501,7 @@
             "$ref": "#/components/schemas/ProductDetailAttributes"
           },
           "attributeValues": {
-            "$ref": "#/components/schemas/AttributeValues1"
+            "$ref": "#/components/schemas/AttributeValues"
           },
           "information": {
             "type": "array",
@@ -12135,7 +10510,7 @@
             }
           },
           "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
           },
           "hasSimilarProducts": {
             "type": "boolean",
@@ -12218,7 +10593,7 @@
             "$ref": "#/components/schemas/ColorAttribute"
           },
           "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
           },
           "shortDescription": {
             "type": "string",
@@ -12296,7 +10671,7 @@
             "$ref": "#/components/schemas/ColorAttribute"
           },
           "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag3"
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
           },
           "shortDescription": {
             "type": "string",
@@ -12946,18 +11321,1690 @@
           "totalCount"
         ]
       },
-      "TransactionsV22": {
+      "Token": {
+        "type": "string",
+        "description": "Firebase device token",
+        "example": "jNkq51OaxDg:APA91bFlxn5bV7tBnCmjw7sODw1Q6XJUhZtsku3iZRwHUVS3vKlev6y1fN-fKuR-0BYanFrpTKOGEZunCju2V5mmsAJTpuPngI0514VlhoP697q9f817wuEIXBUcnHQqtjfINwWSh4dH"
+      },
+      "User": {
+        "properties": {
+          "id": {
+            "example": "a0789DCZsdTU",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/UserRole"
+          },
+          "currencyCode": {
+            "example": "EUR",
+            "type": "string",
+            "description": "A currency code in ISO-4217. 3 letters, uppercase.",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "email": {
+            "example": "friend@example.com",
+            "type": "string",
+            "description": "The customer advisor's email"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "The customer first name",
+            "example": "John"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "The customer last name",
+            "example": "Doe"
+          }
+        },
+        "required": [
+          "id",
+          "currencyCode",
+          "email",
+          "lastName"
+        ],
+        "type": "object"
+      },
+      "UserInfo": {
+        "properties": {
+          "contact": {
+            "$ref": "#/components/schemas/UserInfoContact"
+          },
+          "displayFields": {
+            "items": {
+              "$ref": "#/components/schemas/TypedValue"
+            },
+            "type": "array"
+          },
+          "store": {
+            "$ref": "#/components/schemas/UserInfoStore"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          }
+        },
+        "required": [
+          "user",
+          "store",
+          "displayFields"
+        ],
+        "type": "object"
+      },
+      "UserInfoContact": {
+        "properties": {
+          "email": {
+            "example": "contact@crm.com",
+            "type": "string"
+          },
+          "information": {
+            "example": "If the information is not accurate, or changed, please contact your CRM team",
+            "type": "string"
+          }
+        },
+        "required": [
+          "information"
+        ],
+        "type": "object"
+      },
+      "UserInfoStore": {
+        "properties": {
+          "code": {
+            "example": "1234",
+            "type": "string"
+          },
+          "id": {
+            "example": "a0789DCZsdzX",
+            "type": "string"
+          },
+          "name": {
+            "example": "Example Store",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name"
+        ],
+        "type": "object"
+      },
+      "UserRole": {
+        "properties": {
+          "id": {
+            "example": "a0789DCZsdCV",
+            "type": "string"
+          },
+          "name": {
+            "example": "Developer",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "CreateProductCurationItem": {
         "type": "object",
         "properties": {
-          "transactions": {
+          "productId": {
+            "type": "string",
+            "example": "PRODUCTID001"
+          }
+        },
+        "required": [
+          "productId"
+        ]
+      },
+      "PatchProductCurationItem": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "example": "PRODUCTID001"
+          },
+          "assets": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/TransactionV2"
+              "$ref": "#/components/schemas/PatchAsset"
             }
           }
         },
         "required": [
-          "transactions"
+          "productId"
+        ]
+      },
+      "PatchAsset": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique asset id within the curations"
+          },
+          "isSelected": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "isSelected"
+        ]
+      },
+      "CreateOrUpdateCurationBody": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Test curation"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateProductCurationItem"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "items"
+        ]
+      },
+      "PatchCurationBody": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Test curation"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchProductCurationItem"
+            }
+          }
+        }
+      },
+      "UploadAssetBody": {
+        "type": "object",
+        "properties": {
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "binary"
+            }
+          },
+          "productIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "assets",
+          "productIds"
+        ]
+      },
+      "UploadAssetResponse": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "ksldfio39kekj883"
+        }
+      },
+      "AddProductsBody": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateProductCurationItem"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "DashboardType": {
+        "type": "string",
+        "enum": [
+          "multiValueBar",
+          "singleValueBar",
+          "simpleStat",
+          "circularStat",
+          "multiValueCircular"
+        ]
+      },
+      "Dashboards": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/DashboardMultiValueBar"
+                },
+                {
+                  "$ref": "#/components/schemas/DashboardSingleValueBar"
+                },
+                {
+                  "$ref": "#/components/schemas/DashboardSimpleStat"
+                },
+                {
+                  "$ref": "#/components/schemas/DashboardCircularStat"
+                },
+                {
+                  "$ref": "#/components/schemas/DashboardMultiValueCircular"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "multiValueBar": "#/components/schemas/DashboardMultiValueBar",
+                  "singleValueBar": "#/components/schemas/DashboardSingleValueBar",
+                  "simpleStat": "#/components/schemas/DashboardSimpleStat",
+                  "circularStat": "#/components/schemas/DashboardCircularStat",
+                  "multiValueCircular": "#/components/schemas/DashboardMultiValueCircular"
+                }
+              }
+            }
+          },
+          "title": {
+            "type": "string"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/DashboardFilters"
+          }
+        },
+        "required": [
+          "items",
+          "title",
+          "filters"
+        ]
+      },
+      "DashboardComponent": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/DashboardMultiValueBar"
+          },
+          {
+            "$ref": "#/components/schemas/DashboardSingleValueBar"
+          },
+          {
+            "$ref": "#/components/schemas/DashboardSimpleStat"
+          },
+          {
+            "$ref": "#/components/schemas/DashboardCircularStat"
+          },
+          {
+            "$ref": "#/components/schemas/DashboardMultiValueCircularV2"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "multiValueBar": "#/components/schemas/DashboardMultiValueBar",
+            "singleValueBar": "#/components/schemas/DashboardSingleValueBar",
+            "simpleStat": "#/components/schemas/DashboardSimpleStat",
+            "circularStat": "#/components/schemas/DashboardCircularStat",
+            "multiValueCircular": "#/components/schemas/DashboardMultiValueCircularV2"
+          }
+        }
+      },
+      "Dashboard": {
+        "type": "object",
+        "description": "Dashboard object containing components and filters.",
+        "properties": {
+          "components": {
+            "type": "array",
+            "description": "Represent dashboard components build from Salesforce reports.",
+            "items": {
+              "$ref": "#/components/schemas/DashboardComponent"
+            }
+          },
+          "title": {
+            "type": "string",
+            "description": "Dashboard translated title"
+          }
+        },
+        "required": [
+          "components"
+        ]
+      },
+      "DashboardMultiValueBarBarsProgressValue": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "color": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "displayValue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "color",
+          "name",
+          "displayValue"
+        ]
+      },
+      "DashboardMultiValueBarBars": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "progressBarValues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardMultiValueBarBarsProgressValue"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "progressBarValues"
+        ]
+      },
+      "DashboardMultiValueBar": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "multiValueBar"
+            ]
+          },
+          "value": {
+            "$ref": "#/components/schemas/TypedValue"
+          },
+          "bars": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardMultiValueBarBars"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "value",
+          "bars"
+        ]
+      },
+      "DashboardSingleValueBarProgressValue": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "example": 0.55
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "DashboardSingleValueBar": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "singleValueBar"
+            ]
+          },
+          "value": {
+            "$ref": "#/components/schemas/TypedValue"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "progressBarValue": {
+            "$ref": "#/components/schemas/DashboardSingleValueBarProgressValue"
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "value",
+          "progressBarValue"
+        ]
+      },
+      "DashboardSimpleStat": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "simpleStat"
+            ]
+          },
+          "value": {
+            "$ref": "#/components/schemas/TypedValue"
+          },
+          "subtitle": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "value"
+        ]
+      },
+      "DashboardCircularStatCircularValue": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "color": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "displayValue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "color",
+          "name",
+          "displayValue"
+        ]
+      },
+      "DashboardCircularStat": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "circularStat"
+            ]
+          },
+          "value": {
+            "$ref": "#/components/schemas/TypedValue"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "circularBarValues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardCircularStatCircularValue"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "value",
+          "subtitle",
+          "circularBarValues"
+        ]
+      },
+      "DashboardMultiValueCircularItem": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "example": 0.55
+          },
+          "icon": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "icon",
+          "color",
+          "title"
+        ]
+      },
+      "DashboardMultiValueCircularItemV2": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "example": 0.55
+          },
+          "icon": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "color",
+          "title"
+        ]
+      },
+      "DashboardMultiValueCircular": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "multiValueCircular"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardMultiValueCircularItem"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "items"
+        ]
+      },
+      "DashboardMultiValueCircularV2": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "multiValueCircular"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardMultiValueCircularItemV2"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "items"
+        ]
+      },
+      "DashboardSelectedFilters": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "color"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardFilterItemDefault"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "items"
+        ]
+      },
+      "DashboardAvailableFilters": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/DashboardFilterText"
+          },
+          {
+            "$ref": "#/components/schemas/DashboardFilterImage"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "text": "#/components/schemas/DashboardFilterText",
+            "images": "#/components/schemas/DashboardFilterImage"
+          }
+        }
+      },
+      "DashboardFilters": {
+        "type": "object",
+        "properties": {
+          "availableFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardAvailableFilters"
+            }
+          },
+          "selectedFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardSelectedFilters"
+            }
+          }
+        },
+        "required": [
+          "availableFilters",
+          "selectedFilters"
+        ]
+      },
+      "DashboardFilterItemDefault": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "example": "White"
+          },
+          "value": {
+            "type": "string",
+            "example": "white"
+          }
+        },
+        "required": [
+          "displayName",
+          "value"
+        ]
+      },
+      "DashboardFilterText": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "text"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardFilterItemDefault"
+            }
+          },
+          "key": {
+            "type": "string"
+          },
+          "apiName": {
+            "type": "string"
+          },
+          "translationKey": {
+            "type": "string"
+          },
+          "pluralTranslationKey": {
+            "type": "string"
+          },
+          "isRequired": {
+            "type": "boolean"
+          },
+          "isMultiSelect": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type",
+          "items",
+          "key",
+          "apiName",
+          "translationKey",
+          "isRequired",
+          "isMultiSelect"
+        ]
+      },
+      "DashboardFilterItemImage": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "imageURL": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "displayName",
+          "value",
+          "imageURL"
+        ]
+      },
+      "DashboardFilterImage": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "images"
+            ],
+            "type": "string",
+            "example": "images"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardFilterItemImage"
+            }
+          },
+          "key": {
+            "type": "string"
+          },
+          "apiName": {
+            "type": "string"
+          },
+          "translationKey": {
+            "type": "string"
+          },
+          "pluralTranslationKey": {
+            "type": "string"
+          },
+          "isRequired": {
+            "type": "boolean"
+          },
+          "isMultiSelect": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type",
+          "items",
+          "key",
+          "apiName",
+          "translationKey",
+          "isRequired",
+          "isMultiSelect"
+        ]
+      },
+      "DashboardsV2": {
+        "type": "object",
+        "properties": {
+          "dashboards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Dashboard"
+            }
+          },
+          "filters": {
+            "$ref": "#/components/schemas/DashboardFilters"
+          }
+        },
+        "required": [
+          "dashboards"
+        ]
+      },
+      "CreateLinkResponse": {
+        "type": "object",
+        "properties": {
+          "link": {
+            "type": "string",
+            "format": "uri",
+            "description": "Generated unique link",
+            "example": "https://apis.dev.lvmh.clienteling.lvmhda.com/dcm/v1/link?id=7IUrI4Vn7jSF"
+          }
+        },
+        "required": [
+          "link"
+        ]
+      },
+      "Events": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          }
+        },
+        "required": [
+          "events"
+        ]
+      },
+      "Event": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "00U3M000001phBFUAL"
+          },
+          "type": {
+            "type": "string",
+            "description": "Define which type of event it is",
+            "enum": [
+              "Appointment"
+            ],
+            "example": "Appointment"
+          },
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "example": "0054K00000460WIQAX"
+              },
+              "name": {
+                "type": "string",
+                "example": "Julie Mascarpin"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          },
+          "client": {
+            "$ref": "#/components/schemas/Client"
+          },
+          "subject": {
+            "type": "string",
+            "example": "Care & Repair"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "resourceId": {
+            "type": "string",
+            "description": "The id of the corresponding resource describe in the event type",
+            "example": "0054K00000460WIYSS"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "user",
+          "client",
+          "subject",
+          "startTime",
+          "endTime",
+          "resourceId"
+        ]
+      },
+      "EventFilters": {
+        "type": "object",
+        "properties": {
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventFilter"
+            }
+          }
+        },
+        "required": [
+          "filters"
+        ]
+      },
+      "EventFilter": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The key of the filter",
+            "example": "appointmentChannel"
+          },
+          "name": {
+            "type": "string",
+            "description": "The localised display name of the filter",
+            "example": "Appointment Channel"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventFilterValueItem"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "values"
+        ]
+      },
+      "EventFilterValueItem": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The key of the value. This will be returned with the filter key as its value",
+            "example": "Call"
+          },
+          "name": {
+            "type": "string",
+            "description": "The localised name of the value that will be displayed as filter option",
+            "example": "Virtual appointment"
+          }
+        },
+        "required": [
+          "key",
+          "name"
+        ]
+      },
+      "BaseNotification": {
+        "type": "object",
+        "properties": {
+          "client": {
+            "$ref": "#/components/schemas/Client"
+          },
+          "userId": {
+            "type": "string",
+            "description": "Target user id (must be email when creating a notification)",
+            "example": "john.doe@lvmh.com"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/NotificationMetadata"
+          }
+        },
+        "required": [
+          "userId",
+          "metadata"
+        ]
+      },
+      "BaseCreateNotification": {
+        "allOf": [
+          {
+            "properties": {
+              "userDeviceToken": {
+                "type": "string",
+                "description": "Target user device token. Takes precedence over token from user subscription"
+              },
+              "priority": {
+                "type": "boolean",
+                "description": "Mark this notification as high priority. This makes the notification bypasses the grouping process and be sent immediately to the CA device."
+              },
+              "source": {
+                "description": "Source from which this notification has been emitted",
+                "type": "string",
+                "example": "orders microservice"
+              },
+              "skipPersistence": {
+                "type": "boolean",
+                "description": "Set to true if you don't want to store this notification.",
+                "default": false
+              }
+            }
+          },
+          {
+            "$ref": "#/components/schemas/BaseNotification"
+          }
+        ]
+      },
+      "CreateNotificationBody": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BaseCreateNotification"
+          }
+        ]
+      },
+      "NotificationType": {
+        "type": "string",
+        "description": "Notification type",
+        "example": "pblURLExpired",
+        "enum": [
+          "pblURLExpired",
+          "pblPaymentMade"
+        ]
+      },
+      "Notifications": {
+        "type": "object",
+        "properties": {
+          "notifications": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Notification"
+            }
+          }
+        },
+        "required": [
+          "notifications"
+        ]
+      },
+      "Notification": {
+        "allOf": [
+          {
+            "properties": {
+              "id": {
+                "type": "string",
+                "example": "61926f8b26e979a7a6e2c5d8"
+              },
+              "createdDate": {
+                "description": "Notification creation date",
+                "type": "string",
+                "format": "date-time",
+                "example": "2022-01-22T13:52:06.000Z"
+              },
+              "isRead": {
+                "type": "boolean",
+                "description": "Whether the notification has been read or not"
+              }
+            },
+            "required": [
+              "id",
+              "createdDate",
+              "isRead"
+            ]
+          },
+          {
+            "$ref": "#/components/schemas/BaseNotification"
+          }
+        ]
+      },
+      "NotificationMetadata": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/PblURLExpiredNotification"
+          },
+          {
+            "$ref": "#/components/schemas/PblPaymentMadeNotification"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "pblURLExpired": "#/components/schemas/PblURLExpiredNotification",
+            "pblPaymentMade": "#/components/schemas/PblPaymentMadeNotification"
+          }
+        }
+      },
+      "Subscription": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Subscription ID"
+          },
+          "userId": {
+            "type": "string",
+            "description": "User ID"
+          },
+          "userDeviceTokens": {
+            "type": "array",
+            "description": "Device tokens that will be used to send notifications",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdDate": {
+            "description": "Subscription creation date",
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-01-22T13:52:06.000Z"
+          },
+          "notificationTypes": {
+            "type": "array",
+            "description": "Notification types subscribed by the user",
+            "items": {
+              "type": "string",
+              "example": [
+                "info",
+                "appointment"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "userId",
+          "userDeviceTokens",
+          "createdDate",
+          "notificationTypes"
+        ]
+      },
+      "Currency": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A currency code in ISO-4217. 3 letters, uppercase.",
+            "pattern": "^[A-Z]{3}$",
+            "example": "EUR"
+          },
+          "divisor": {
+            "description": "The number of minor units in a major unit of the currency",
+            "type": "integer",
+            "example": 100
+          }
+        },
+        "required": [
+          "code",
+          "divisor"
+        ]
+      },
+      "DeliveryType": {
+        "title": "DeliveryType",
+        "type": "string",
+        "enum": [
+          "pickup",
+          "standard",
+          "express"
+        ]
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "client": {
+            "$ref": "#/components/schemas/Client"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "delivery": {
+            "$ref": "#/components/schemas/Delivery"
+          },
+          "items": {
+            "type": "array",
+            "description": "Array of order items.",
+            "items": {
+              "$ref": "#/components/schemas/OrderItem"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Order Id.",
+            "example": "00000001"
+          },
+          "status": {
+            "type": "string",
+            "description": "Order current status.",
+            "enum": [
+              "draft",
+              "activated",
+              "cancelled",
+              "paid",
+              "deliveryInProgress",
+              "deliveredToStore",
+              "deliveredToClient"
+            ]
+          },
+          "subtotal": {
+            "type": "number",
+            "description": "Subtotal amount.",
+            "example": 0
+          },
+          "tax": {
+            "type": "number",
+            "description": "Total amount of taxes.",
+            "example": 0
+          },
+          "total": {
+            "type": "number",
+            "description": "Total amount including taxes.",
+            "example": 0
+          },
+          "paymentId": {
+            "type": "string",
+            "description": "ID of the payment if it exists",
+            "example": "00000001"
+          }
+        },
+        "required": [
+          "client",
+          "currency",
+          "delivery",
+          "items",
+          "id",
+          "status",
+          "subtotal",
+          "tax",
+          "total"
+        ]
+      },
+      "OrderItem": {
+        "title": "OrderItem",
+        "properties": {
+          "amount": {
+            "type": "object",
+            "properties": {
+              "excludingTax": {
+                "description": "Item amount excluding the tax, in minor units.",
+                "format": "int64",
+                "type": "integer"
+              },
+              "includingTax": {
+                "description": "Item amount including the tax, in minor units.",
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "excludingTax",
+              "includingTax"
+            ]
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/TransactionItemAttributes"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "id": {
+            "description": "ID of the item.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the item.",
+            "type": "string"
+          },
+          "quantity": {
+            "description": "Number of items.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "image": {
+            "description": "Image of product.",
+            "type": "string",
+            "example": "http://example.com/image1.jpg"
+          },
+          "tax": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "description": "Tax amount, in minor units.",
+                "format": "int64",
+                "type": "integer"
+              },
+              "category": {
+                "description": "Required for AfterPay. Tax category: High, Low, None, Zero",
+                "enum": [
+                  "High",
+                  "Low",
+                  "None",
+                  "Zero"
+                ],
+                "type": "string"
+              },
+              "percentage": {
+                "description": "Tax percentage, in minor units.",
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "amount"
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "attributes",
+          "availability",
+          "category",
+          "id",
+          "name",
+          "quantity",
+          "tax",
+          "image"
+        ]
+      },
+      "NotificationRequestItem": {
+        "title": "NotificationRequestItem",
+        "type": "object",
+        "properties": {
+          "additionalData": {
+            "$ref": "#/components/schemas/AdditionalData"
+          },
+          "eventCode": {
+            "type": "string",
+            "description": "The type of event that triggered the notification. For a list of possible eventCode values, refer to https://docs.adyen.com/development-resources/webhooks/understand-notifications#event-codes.",
+            "enum": [
+              "AUTHORISATION",
+              "AUTHORISATION_ADJUSTMENT",
+              "CANCELLATION",
+              "CANCEL_OR_REFUND",
+              "CAPTURE",
+              "CAPTURE_FAILED",
+              "HANDLED_EXTERNALLY",
+              "ORDER_OPENED",
+              "ORDER_CLOSED",
+              "REFUND",
+              "REFUND_FAILED",
+              "REFUNDED_REVERSED",
+              "REFUND_WITH_DATA",
+              "REPORT_AVAILABLE",
+              "VOID_PENDING_REFUND"
+            ],
+            "example": "AUTHORISATION"
+          },
+          "eventDate": {
+            "format": "date-time",
+            "type": "string",
+            "description": "The time of the event. Format: ISO 8601 (http://www.w3.org/TR/NOTE-datetime); YYYY-MM-DDThh:mm:ssTZD\n",
+            "example": "2021-02-09T07:28:54+01:00"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Amount"
+          },
+          "merchantAccountCode": {
+            "type": "string",
+            "description": "The merchant account identifier for which the payment link is created.",
+            "example": "LVMHAccount"
+          },
+          "merchantReference": {
+            "type": "string",
+            "description": "This reference allows linking multiple transactions to each other for reporting purposes (for example, order auth-rate). The reference should be unique per billing cycle.",
+            "example": "8313842560770001"
+          },
+          "paymentMethod": {
+            "type": "string",
+            "description": "Payment method the shopper paid with.",
+            "example": "visa"
+          },
+          "pspReference": {
+            "type": "string",
+            "description": "Adyen's 16-character unique reference associated with the transaction/the request. This value is globally unique; quote it when communicating with us about this request.",
+            "example": "test_AUTHORISATION_4"
+          },
+          "reason": {
+            "type": "string",
+            "description": "In case of a failure, contains a short description of the problem",
+            "example": "REFUSED"
+          },
+          "success": {
+            "type": "string",
+            "description": "The outcome of the event, set to either \"true\" or \"false\".",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "example": "false"
+          }
+        },
+        "required": [
+          "additionalData",
+          "eventCode",
+          "success",
+          "eventDate"
+        ]
+      },
+      "AdditionalData": {
+        "title": "AdditionalData",
+        "type": "object",
+        "description": "Additional information about the shopper or the transaction. For more information about the fields that you can receive in additionalData, refer to https://docs.adyen.com/development-resources/webhooks/additional-settings",
+        "properties": {
+          "expiryDate": {
+            "type": "string",
+            "example": "12/2012"
+          },
+          "NAME1": {
+            "type": "string",
+            "example": "VALUE1"
+          },
+          "authCode": {
+            "type": "string",
+            "example": 50683
+          },
+          "paymentLinkId": {
+            "type": "string",
+            "example": "PLCC2C2C4C02616294"
+          },
+          "cardSummary": {
+            "type": "string",
+            "example": 4305
+          },
+          "threeds2.cardEnrolled": {
+            "type": "string",
+            "example": "false"
+          },
+          "totalFraudScore": {
+            "type": "string",
+            "example": "10"
+          },
+          "hmacSignature": {
+            "type": "string",
+            "example": "aPWhvdRgjYcPL2XFJYowdo58p9njcjV84HuDZ/goAT0="
+          },
+          "NAME2": {
+            "type": "string",
+            "example": "VALUE2"
+          },
+          "fraudCheck-6-ShopperIpUsage": {
+            "type": "string",
+            "example": "10"
+          }
+        }
+      },
+      "Amount": {
+        "title": "Amount",
+        "type": "object",
+        "properties": {
+          "currency": {
+            "description": "The three-character [ISO currency code]",
+            "maxLength": 3,
+            "minLength": 3,
+            "type": "string"
+          },
+          "value": {
+            "description": "The amount of the transaction, in [minor units]",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value",
+          "currency"
+        ]
+      },
+      "Delivery": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/DeliveryType"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The price of this delivery in [minor units]",
+            "example": 299
+          }
+        },
+        "required": [
+          "type",
+          "amount"
+        ]
+      },
+      "PaymentLink": {
+        "title": "PaymentLink",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Payment link Id",
+            "example": "PL000000000000000"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "amount": {
+            "type": "integer",
+            "description": "The amount of the transaction, in [minor units]",
+            "format": "int64"
+          },
+          "expiresAt": {
+            "type": "string",
+            "example": "2020-07-23T07:11:26.000+00:00Z",
+            "format": "date-time",
+            "description": "Expiration date of the payment"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PaymentStatus"
+          },
+          "url": {
+            "description": "The URL at which the shopper can complete the payment.",
+            "example": "https://test.adyen.link/PL000000000000000",
+            "type": "string",
+            "format": "uri"
+          },
+          "orderId": {
+            "type": "string",
+            "description": "ID of the order this payment is linked to.",
+            "example": "00000001"
+          }
+        },
+        "required": [
+          "amount",
+          "currency",
+          "expiresAt",
+          "id",
+          "status",
+          "url"
+        ]
+      },
+      "PblURLExpiredNotification": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "pblURLExpired"
+            ]
+          },
+          "payload": {
+            "type": "object",
+            "properties": {
+              "interactionId": {
+                "type": "string",
+                "description": "ID of the Pay-by-Link interaction",
+                "example": "00T3M000005avLcUAI"
+              }
+            },
+            "required": [
+              "interactionId"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "payload"
+        ]
+      },
+      "PblPaymentMadeNotification": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "pblPaymentMade"
+            ]
+          },
+          "payload": {
+            "type": "object",
+            "properties": {
+              "transactionId": {
+                "type": "string",
+                "description": "ID of the transaction",
+                "example": "8013M000000Fr06QAC"
+              },
+              "currency": {
+                "type": "string",
+                "description": "A currency code in ISO-4217. 3 letters, uppercase.",
+                "pattern": "^[A-Z]{3}$",
+                "example": "EUR"
+              },
+              "divisor": {
+                "type": "integer",
+                "example": 100
+              },
+              "amount": {
+                "type": "number",
+                "description": "The amount of the transaction"
+              },
+              "paymentDate": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Time and date of the order's payment",
+                "example": "2020-07-23T07:11:26+00:00"
+              }
+            },
+            "required": [
+              "transactionId",
+              "paymentDate",
+              "amount",
+              "divisor",
+              "currency"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "payload"
+        ]
+      },
+      "PatchNotificationBody": {
+        "type": "object",
+        "properties": {
+          "isRead": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "isRead"
+        ]
+      },
+      "PatchSubscriptionBody": {
+        "type": "object",
+        "properties": {
+          "userDeviceToken": {
+            "type": "string",
+            "description": "Device token that will be used to send notifications"
+          },
+          "notificationTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NotificationType"
+            },
+            "description": "Notification types that will be subscribed to",
+            "example": [
+              "info",
+              "appointment"
+            ]
+          }
+        },
+        "required": [
+          "userDeviceToken",
+          "notificationTypes"
         ]
       },
       "OrderCreationBody": {
@@ -13040,20 +13087,6 @@
             }
           }
         }
-      },
-      "TransactionsV23": {
-        "type": "object",
-        "properties": {
-          "transactions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionV2"
-            }
-          }
-        },
-        "required": [
-          "transactions"
-        ]
       },
       "CreateInteraction": {
         "type": "object",
@@ -13546,338 +13579,6 @@
           "storeCode"
         ]
       },
-      "ProductAvailabilityTag3": {
-        "type": "object",
-        "description": "A value representing a small set of information about the availability of a product\nincluding a title for display and a hex value to use as an accent color.\n",
-        "properties": {
-          "title": {
-            "type": "string",
-            "example": "Available"
-          },
-          "colorHexValue": {
-            "type": "string",
-            "example": "#12ab21",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          }
-        },
-        "required": [
-          "title",
-          "colorHexValue"
-        ]
-      },
-      "AttributeValues1": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/AttributeValue"
-        }
-      },
-      "ProductsDetailsResult1": {
-        "title": "ProductsDetailsResult",
-        "description": "A response when requesting for an array of product ids.",
-        "type": "object",
-        "properties": {
-          "products": {
-            "type": "array",
-            "items": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/ProductDetails"
-                },
-                {
-                  "$ref": "#/components/schemas/MasterDetails"
-                }
-              ],
-              "discriminator": {
-                "propertyName": "type",
-                "mapping": {
-                  "product": "#/components/schemas/ProductDetails",
-                  "master": "#/components/schemas/MasterDetails"
-                }
-              }
-            }
-          }
-        },
-        "required": [
-          "products"
-        ]
-      },
-      "ProductAvailabilityTag4": {
-        "type": "object",
-        "description": "A value representing a small set of information about the availability of a product\nincluding a title for display and a hex value to use as an accent color.\n",
-        "properties": {
-          "title": {
-            "type": "string",
-            "example": "Available"
-          },
-          "colorHexValue": {
-            "type": "string",
-            "example": "#12ab21",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          }
-        },
-        "required": [
-          "title",
-          "colorHexValue"
-        ]
-      },
-      "TransactionsV24": {
-        "type": "object",
-        "properties": {
-          "transactions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionV2"
-            }
-          }
-        },
-        "required": [
-          "transactions"
-        ]
-      },
-      "SpendingBreakdown": {
-        "type": "object",
-        "properties": {
-          "familyDescription": {
-            "type": "string",
-            "example": "Earrings"
-          },
-          "totalAmount": {
-            "type": "number",
-            "example": 4542.52
-          },
-          "amountPercent": {
-            "type": "number",
-            "example": 48.02
-          }
-        }
-      },
-      "CountryShopped": {
-        "type": "object",
-        "properties": {
-          "countryName": {
-            "type": "string",
-            "example": "Australia"
-          },
-          "iso2CountryCode": {
-            "type": "string",
-            "example": "AU"
-          }
-        }
-      },
-      "JewelleryBoxSpendingBreakdown": {
-        "type": "object",
-        "properties": {
-          "ecmId": {
-            "type": "string",
-            "description": "User ECM Id",
-            "example": 12458186
-          },
-          "countryShopped": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CountryShopped"
-            }
-          },
-          "spendingBreakdown": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SpendingBreakdown"
-            }
-          }
-        }
-      },
-      "JewelleryBoxBreakdown": {
-        "type": "object",
-        "properties": {
-          "spendingBreakdown": {
-            "$ref": "#/components/schemas/JewelleryBoxSpendingBreakdown"
-          }
-        }
-      },
-      "OrderLine": {
-        "type": "object",
-        "properties": {
-          "orderNumber": {
-            "type": "string",
-            "example": "01234567SK-1234567"
-          },
-          "orderLineKey": {
-            "type": "string",
-            "example": "01234567SK179552411000"
-          },
-          "derivedFromOrderLineKey": {
-            "type": "string",
-            "example": "01234567SK179552411000"
-          },
-          "orderLineStatus": {
-            "type": "string",
-            "example": "Closed"
-          },
-          "customerMessageStatus": {
-            "type": "string",
-            "example": "Closed"
-          },
-          "sku": {
-            "type": "string",
-            "example": 17955241
-          },
-          "productDescription": {
-            "type": "string",
-            "example": "AA FRAME 5X7"
-          },
-          "productImageURL": {
-            "type": "string",
-            "example": "http://media.example.com/is/image/stage/17955241_123456_ED?wid=250&amp;hei=250&amp;defaultImage=NoImageAvailable"
-          },
-          "productDepartment": {
-            "type": "string",
-            "example": "EARRINGS"
-          },
-          "discountUSD": {
-            "type": "number",
-            "example": 0
-          },
-          "discountLocal": {
-            "type": "number",
-            "example": 0
-          },
-          "unitPriceUSD": {
-            "type": "number",
-            "example": 0
-          },
-          "unitPriceLocal": {
-            "type": "number",
-            "example": 0
-          },
-          "quantity": {
-            "type": "integer",
-            "example": 0
-          },
-          "extnPriceLocal": {
-            "type": "number",
-            "example": 0
-          },
-          "extnPriceUSD": {
-            "type": "number",
-            "example": 0
-          },
-          "discountPercentage": {
-            "type": "string",
-            "example": "0.00%"
-          },
-          "groupName": {
-            "type": "string",
-            "example": "EARRINGS"
-          },
-          "groupDate": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2010-10-10T00:00:00.000Z"
-          },
-          "invoiceDate": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2010-10-10T00:00:00.000Z"
-          },
-          "derivedFromOrder": {
-            "type": "string",
-            "example": null
-          },
-          "shipmentLine": {
-            "type": "string",
-            "example": null
-          },
-          "repairCharge": {
-            "type": "string",
-            "example": null
-          },
-          "accommodationFee": {
-            "type": "string",
-            "example": null
-          },
-          "engravingFee": {
-            "type": "string",
-            "example": null
-          },
-          "valuationFee": {
-            "type": "string",
-            "example": null
-          },
-          "salesTax": {
-            "type": "string",
-            "example": null
-          },
-          "shippingFee": {
-            "type": "string",
-            "example": null
-          },
-          "transactionNumber": {
-            "type": "string",
-            "example": null
-          },
-          "requestLine": {
-            "type": "string",
-            "example": null
-          },
-          "closingTransactionDate": {
-            "type": "string",
-            "example": null
-          },
-          "statusDate": {
-            "type": "string",
-            "example": null
-          },
-          "creditType": {
-            "type": "string",
-            "example": null
-          },
-          "expectedCompletionDate": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2010-10-10T00:00:00.000Z"
-          },
-          "deliveryCode": {
-            "type": "string",
-            "example": null
-          },
-          "deliveryDesc": {
-            "type": "string",
-            "example": "Delivered"
-          },
-          "correspondenceCode": {
-            "type": "string",
-            "example": null
-          },
-          "correspondenceDesc": {
-            "type": "string",
-            "example": null
-          },
-          "priorityCode": {
-            "type": "string",
-            "example": null
-          },
-          "priorityDescription": {
-            "type": "string",
-            "example": ""
-          }
-        }
-      },
-      "JewelleryBoxOrderline": {
-        "type": "object",
-        "properties": {
-          "ecmId": {
-            "type": "string",
-            "description": "User ECM Id",
-            "example": 12458186
-          },
-          "orderline": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OrderLine"
-            }
-          }
-        }
-      },
       "TranslationItem": {
         "type": "object",
         "properties": {
@@ -13987,130 +13688,6 @@
           "translations"
         ]
       },
-      "Token": {
-        "type": "string",
-        "description": "Firebase device token",
-        "example": "jNkq51OaxDg:APA91bFlxn5bV7tBnCmjw7sODw1Q6XJUhZtsku3iZRwHUVS3vKlev6y1fN-fKuR-0BYanFrpTKOGEZunCju2V5mmsAJTpuPngI0514VlhoP697q9f817wuEIXBUcnHQqtjfINwWSh4dH"
-      },
-      "User": {
-        "properties": {
-          "id": {
-            "example": "a0789DCZsdTU",
-            "type": "string"
-          },
-          "role": {
-            "$ref": "#/components/schemas/UserRole"
-          },
-          "currencyCode": {
-            "example": "EUR",
-            "type": "string",
-            "description": "A currency code in ISO-4217. 3 letters, uppercase.",
-            "pattern": "^[A-Z]{3}$"
-          },
-          "email": {
-            "example": "friend@example.com",
-            "type": "string",
-            "description": "The customer advisor's email"
-          },
-          "firstName": {
-            "type": "string",
-            "description": "The customer first name",
-            "example": "John"
-          },
-          "lastName": {
-            "type": "string",
-            "description": "The customer last name",
-            "example": "Doe"
-          }
-        },
-        "required": [
-          "id",
-          "currencyCode",
-          "email",
-          "lastName"
-        ],
-        "type": "object"
-      },
-      "UserInfo": {
-        "properties": {
-          "contact": {
-            "$ref": "#/components/schemas/UserInfoContact"
-          },
-          "displayFields": {
-            "items": {
-              "$ref": "#/components/schemas/TypedValue"
-            },
-            "type": "array"
-          },
-          "store": {
-            "$ref": "#/components/schemas/UserInfoStore"
-          },
-          "user": {
-            "$ref": "#/components/schemas/User"
-          }
-        },
-        "required": [
-          "user",
-          "store",
-          "displayFields"
-        ],
-        "type": "object"
-      },
-      "UserInfoContact": {
-        "properties": {
-          "email": {
-            "example": "contact@crm.com",
-            "type": "string"
-          },
-          "information": {
-            "example": "If the information is not accurate, or changed, please contact your CRM team",
-            "type": "string"
-          }
-        },
-        "required": [
-          "information"
-        ],
-        "type": "object"
-      },
-      "UserInfoStore": {
-        "properties": {
-          "code": {
-            "example": "1234",
-            "type": "string"
-          },
-          "id": {
-            "example": "a0789DCZsdzX",
-            "type": "string"
-          },
-          "name": {
-            "example": "Example Store",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "code",
-          "name"
-        ],
-        "type": "object"
-      },
-      "UserRole": {
-        "properties": {
-          "id": {
-            "example": "a0789DCZsdCV",
-            "type": "string"
-          },
-          "name": {
-            "example": "Developer",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name"
-        ],
-        "type": "object"
-      },
       "RegisterToNotificationsBody": {
         "title": "RegisterToNotificationsBody",
         "type": "object",
@@ -14143,7 +13720,7 @@
           }
         }
       },
-      "ClientHeaderJSendSuccessPluginResponse": {
+      "ClientHeaderJSendSuccessClientHeaderJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14168,7 +13745,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/ClientHeaderJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/ClientHeaderJSendSuccessClientHeaderJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14177,7 +13754,7 @@
           }
         ]
       },
-      "ClientKPIJSendSuccessPluginResponse": {
+      "ClientKPIJSendSuccessClientKPIJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14202,7 +13779,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/ClientKPIJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/ClientKPIJSendSuccessClientKPIJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14211,7 +13788,7 @@
           }
         ]
       },
-      "ClientTimelineV1JSendSuccessPluginResponse": {
+      "ClientTimelineV1JSendSuccessClientTimelineV1JSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14236,7 +13813,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/ClientTimelineV1JSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/ClientTimelineV1JSendSuccessClientTimelineV1JSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14245,7 +13822,7 @@
           }
         ]
       },
-      "ClientTimelineActionsJSendSuccessPluginResponse": {
+      "ClientTimelineActionsJSendSuccessClientTimelineActionsJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14270,7 +13847,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/ClientTimelineActionsJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/ClientTimelineActionsJSendSuccessClientTimelineActionsJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14279,7 +13856,7 @@
           }
         ]
       },
-      "ClientListsJSendSuccessPluginResponse": {
+      "ClientListsJSendSuccessClientListsJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14304,7 +13881,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/ClientListsJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/ClientListsJSendSuccessClientListsJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14313,7 +13890,7 @@
           }
         ]
       },
-      "CreateClientListSuccessResponsePluginResponse": {
+      "CreateClientListSuccessResponseCreateClientListSuccessResponsePluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14338,7 +13915,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/CreateClientListSuccessResponsePluginResponse"
+                "$ref": "#/components/schemas/CreateClientListSuccessResponseCreateClientListSuccessResponsePluginResponse"
               }
             },
             "required": [
@@ -14347,7 +13924,7 @@
           }
         ]
       },
-      "ClientListJSendSuccessPluginResponseCommonQueryResultClientListWithPagination": {
+      "ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResultClientListJSendSuccessPluginResponseCommonQueryResultClientListWithPagination": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ClientList"
@@ -14357,7 +13934,7 @@
           }
         ]
       },
-      "ClientListJSendSuccessPluginResponseCommonQueryResult": {
+      "ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult": {
         "allOf": [
           {
             "$ref": "#/components/schemas/CommonQueryResult"
@@ -14365,7 +13942,7 @@
           {
             "properties": {
               "items": {
-                "$ref": "#/components/schemas/ClientListJSendSuccessPluginResponseCommonQueryResultClientListWithPagination"
+                "$ref": "#/components/schemas/ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResultClientListJSendSuccessPluginResponseCommonQueryResultClientListWithPagination"
               }
             },
             "required": [
@@ -14374,7 +13951,7 @@
           }
         ]
       },
-      "ClientListJSendSuccessPluginResponse": {
+      "ClientListJSendSuccessClientListJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14382,7 +13959,7 @@
           {
             "properties": {
               "result": {
-                "$ref": "#/components/schemas/ClientListJSendSuccessPluginResponseCommonQueryResult"
+                "$ref": "#/components/schemas/ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult"
               }
             },
             "required": [
@@ -14399,7 +13976,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/ClientListJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/ClientListJSendSuccessClientListJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14408,7 +13985,7 @@
           }
         ]
       },
-      "ClientsJSendSuccessPluginResponse": {
+      "ClientsJSendSuccessClientsJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14433,7 +14010,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/ClientsJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/ClientsJSendSuccessClientsJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14442,7 +14019,7 @@
           }
         ]
       },
-      "ClientDetailsJSendSuccessPluginResponse": {
+      "ClientDetailsJSendSuccessClientDetailsJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14467,7 +14044,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/ClientDetailsJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/ClientDetailsJSendSuccessClientDetailsJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14476,7 +14053,7 @@
           }
         ]
       },
-      "ClientNotesJSendSuccessPluginResponse": {
+      "ClientNotesJSendSuccessClientNotesJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14501,7 +14078,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/ClientNotesJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/ClientNotesJSendSuccessClientNotesJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14510,7 +14087,7 @@
           }
         ]
       },
-      "ClientPreferencesJSendSuccessPluginResponse": {
+      "ClientPreferencesJSendSuccessClientPreferencesJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14535,7 +14112,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/ClientPreferencesJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/ClientPreferencesJSendSuccessClientPreferencesJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14544,7 +14121,7 @@
           }
         ]
       },
-      "EmptyJSONJSendSuccessPluginResponse": {
+      "EmptyJSONJSendSuccessEmptyJSONJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14569,7 +14146,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/EmptyJSONJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/EmptyJSONJSendSuccessEmptyJSONJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14578,7 +14155,7 @@
           }
         ]
       },
-      "DashboardsJSendSuccessPluginResponse": {
+      "DashboardsJSendSuccessDashboardsPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14603,7 +14180,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/DashboardsJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/DashboardsJSendSuccessDashboardsPluginResponse"
               }
             },
             "required": [
@@ -14612,7 +14189,7 @@
           }
         ]
       },
-      "ClientOutreachJSendSuccessPluginResponse": {
+      "ClientOutreachJSendSuccessClientOutreachJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14637,7 +14214,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/ClientOutreachJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/ClientOutreachJSendSuccessClientOutreachJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14646,7 +14223,7 @@
           }
         ]
       },
-      "InteractionsJSendSuccessPluginResponse": {
+      "InteractionsJSendSuccessInteractionsJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14671,7 +14248,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/InteractionsJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/InteractionsJSendSuccessInteractionsJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14680,7 +14257,7 @@
           }
         ]
       },
-      "DefaultSuccessResponseJSendSuccessPluginResponse": {
+      "DefaultSuccessResponseJSendSuccessDefaultSuccessResponseJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14705,7 +14282,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/DefaultSuccessResponseJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/DefaultSuccessResponseJSendSuccessDefaultSuccessResponseJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14714,7 +14291,7 @@
           }
         ]
       },
-      "NewslettersJSendSuccessPluginResponse": {
+      "NewslettersJSendSuccessNewslettersJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14739,7 +14316,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/NewslettersJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/NewslettersJSendSuccessNewslettersJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14748,7 +14325,7 @@
           }
         ]
       },
-      "OutreachTemplatesJSendSuccessPluginResponse": {
+      "OutreachTemplatesJSendSuccessOutreachTemplatesJSendSuccessPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14773,7 +14350,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/OutreachTemplatesJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/OutreachTemplatesJSendSuccessOutreachTemplatesJSendSuccessPluginResponse"
               }
             },
             "required": [
@@ -14850,7 +14427,7 @@
           }
         ]
       },
-      "UserInfoJSendSuccessPluginResponse": {
+      "UserInfoJSendSuccessUserInfoPluginResponse": {
         "allOf": [
           {
             "$ref": "#/components/schemas/PluginResponse"
@@ -14875,7 +14452,7 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/UserInfoJSendSuccessPluginResponse"
+                "$ref": "#/components/schemas/UserInfoJSendSuccessUserInfoPluginResponse"
               }
             },
             "required": [
@@ -14984,7 +14561,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/Order1"
+              "$ref": "#/components/schemas/Order"
             }
           }
         }
@@ -15241,6 +14818,15 @@
       "NotificationId": {
         "name": "notificationId",
         "description": "Notification ID to work on",
+        "required": true,
+        "in": "path",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "DeviceToken": {
+        "name": "deviceToken",
+        "description": "The device token that should be removed from subscriptions",
         "required": true,
         "in": "path",
         "schema": {

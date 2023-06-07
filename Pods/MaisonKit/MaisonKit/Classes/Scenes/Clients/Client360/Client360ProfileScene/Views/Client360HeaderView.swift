@@ -36,7 +36,7 @@ struct Client360HeaderView: View {
             }
             .padding(.top, 8)
             .padding(.bottom, 30)
-            .padding(.horizontal, 4)
+            .padding(.horizontal)
         }.style("background")
     }
 

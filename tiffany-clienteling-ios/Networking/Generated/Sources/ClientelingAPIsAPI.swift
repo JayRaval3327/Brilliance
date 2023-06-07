@@ -67,8 +67,8 @@ open class ClientelingAPIsAPI: MoyaProvider<MultiTarget> {
 extension ClientelingAPIsAPI {
     /// @summary Create a client list.
     /// @description Create a client list.
-    func clientListsControllerCreate(body: CreateClientList) -> AnyPublisher<ClientListsControllerCreateResponses, MoyaError> {
-        let target = ClientListsControllerCreate(body: body)
+    func clientListsControllerCreate(contentType: String = "application/json", body: CreateClientList) -> AnyPublisher<ClientListsControllerCreateResponses, MoyaError> {
+        let target = ClientListsControllerCreate(contentType: contentType, body: body)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -219,8 +219,8 @@ extension ClientelingAPIsAPI {
     /// `memberIds` and `criteria` are incompatible with each other. Only one of them can exist in a request.
     /// 
     /// ***-criteria*** attribute is currently not being used or have any implementation.
-    func clientListsControllerPut(listId: String, body: CreateClientList) -> AnyPublisher<ClientListsControllerPutResponses, MoyaError> {
-        let target = ClientListsControllerPut(listId: listId, body: body)
+    func clientListsControllerPut(listId: String, contentType: String = "application/json", body: CreateClientList) -> AnyPublisher<ClientListsControllerPutResponses, MoyaError> {
+        let target = ClientListsControllerPut(listId: listId, contentType: contentType, body: body)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -279,8 +279,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary create a client.
     /// @description create a client.
-    func clientsControllerCreateClient(validationOnly: Bool?, pageId: Double?, patchOrPostClient: [ClientChanges]) -> AnyPublisher<ClientsControllerCreateClientResponses, MoyaError> {
-        let target = ClientsControllerCreateClient(validationOnly: validationOnly, pageId: pageId, patchOrPostClient: patchOrPostClient)
+    func clientsControllerCreateClient(validationOnly: Bool?, pageId: Int?, acceptLanguage: String?, contentType: String = "application/json", patchOrPostClient: [ResourceFieldChange]) -> AnyPublisher<ClientsControllerCreateClientResponses, MoyaError> {
+        let target = ClientsControllerCreateClient(validationOnly: validationOnly, pageId: pageId, acceptLanguage: acceptLanguage, contentType: contentType, patchOrPostClient: patchOrPostClient)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -700,8 +700,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Get the client form schema.
     /// @description Get the client form schema.
-    func clientsControllerGetFormSchema(cRMFieldName: String?, searchValue: String?) -> AnyPublisher<ClientsControllerGetFormSchemaResponses, MoyaError> {
-        let target = ClientsControllerGetFormSchema(cRMFieldName: cRMFieldName, searchValue: searchValue)
+    func clientsControllerGetFormSchema(cRMFieldName: String?, searchValue: String?, acceptLanguage: String?) -> AnyPublisher<ClientsControllerGetFormSchemaResponses, MoyaError> {
+        let target = ClientsControllerGetFormSchema(cRMFieldName: cRMFieldName, searchValue: searchValue, acceptLanguage: acceptLanguage)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -727,8 +727,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Get the client form schema by its id.
     /// @description Get the client form schema by its id.
-    func clientsControllerGetFormSchemaByResourceId(clientId: String) -> AnyPublisher<ClientsControllerGetFormSchemaByResourceIdResponses, MoyaError> {
-        let target = ClientsControllerGetFormSchemaByResourceId(clientId: clientId)
+    func clientsControllerGetFormSchemaByResourceId(clientId: String, acceptLanguage: String?) -> AnyPublisher<ClientsControllerGetFormSchemaByResourceIdResponses, MoyaError> {
+        let target = ClientsControllerGetFormSchemaByResourceId(clientId: clientId, acceptLanguage: acceptLanguage)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -741,6 +741,9 @@ extension ClientelingAPIsAPI {
                 case 401:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
                     return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
                 case 500:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
                     return .internalServerError(val)
@@ -754,11 +757,14 @@ extension ClientelingAPIsAPI {
 
     /// @summary Update some client fields.
     /// @description Update some client fields.
-    func clientsControllerUpdateClient(clientId: String, patchOrPostClient: [ClientChanges]) -> AnyPublisher<ClientsControllerUpdateClientResponses, MoyaError> {
-        let target = ClientsControllerUpdateClient(clientId: clientId, patchOrPostClient: patchOrPostClient)
+    func clientsControllerUpdateClient(clientId: String, validationOnly: Bool?, pageId: Int?, acceptLanguage: String?, contentType: String = "application/json", patchOrPostClient: [ResourceFieldChange]) -> AnyPublisher<ClientsControllerUpdateClientResponses, MoyaError> {
+        let target = ClientsControllerUpdateClient(clientId: clientId, validationOnly: validationOnly, pageId: pageId, acceptLanguage: acceptLanguage, contentType: contentType, patchOrPostClient: patchOrPostClient)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap([RecordUpdateOrCreationIssue].self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
                 case 204:
                     let val: Void = ()
                     return .noContentResponse(val)
@@ -783,8 +789,8 @@ extension ClientelingAPIsAPI {
     }
 
     /// @summary Add multiple products to a given curation.
-    func curationControllerAddProduct(curationId: String, addProductsBody: AddProductsBody) -> AnyPublisher<CurationControllerAddProductResponses, MoyaError> {
-        let target = CurationControllerAddProduct(curationId: curationId, addProductsBody: addProductsBody)
+    func curationControllerAddProduct(curationId: String, contentType: String = "application/json", addProductsBody: AddProductsBody) -> AnyPublisher<CurationControllerAddProductResponses, MoyaError> {
+        let target = CurationControllerAddProduct(curationId: curationId, contentType: contentType, addProductsBody: addProductsBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -813,8 +819,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Create a curation.
     /// @description Create a curation.
-    func curationControllerCreate(createOrUpdateCurationBody: CreateOrUpdateCurationBody) -> AnyPublisher<CurationControllerCreateResponses, MoyaError> {
-        let target = CurationControllerCreate(createOrUpdateCurationBody: createOrUpdateCurationBody)
+    func curationControllerCreate(contentType: String = "application/json", createOrUpdateCurationBody: CreateOrUpdateCurationBody) -> AnyPublisher<CurationControllerCreateResponses, MoyaError> {
+        let target = CurationControllerCreate(contentType: contentType, createOrUpdateCurationBody: createOrUpdateCurationBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -1005,8 +1011,8 @@ extension ClientelingAPIsAPI {
     }
 
     /// @summary Update a single field of a curation by its id.
-    func curationControllerPatch(curationId: String, patchCurationBody: PatchCurationBody) -> AnyPublisher<CurationControllerPatchResponses, MoyaError> {
-        let target = CurationControllerPatch(curationId: curationId, patchCurationBody: patchCurationBody)
+    func curationControllerPatch(curationId: String, contentType: String = "application/json", patchCurationBody: PatchCurationBody) -> AnyPublisher<CurationControllerPatchResponses, MoyaError> {
+        let target = CurationControllerPatch(curationId: curationId, contentType: contentType, patchCurationBody: patchCurationBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -1063,8 +1069,8 @@ extension ClientelingAPIsAPI {
     }
 
     /// @summary Update a curation by Curation id.
-    func curationControllerUpdateOne(curationId: String, createOrUpdateCurationBody: CreateOrUpdateCurationBody) -> AnyPublisher<CurationControllerUpdateOneResponses, MoyaError> {
-        let target = CurationControllerUpdateOne(curationId: curationId, createOrUpdateCurationBody: createOrUpdateCurationBody)
+    func curationControllerUpdateOne(curationId: String, contentType: String = "application/json", createOrUpdateCurationBody: CreateOrUpdateCurationBody) -> AnyPublisher<CurationControllerUpdateOneResponses, MoyaError> {
+        let target = CurationControllerUpdateOne(curationId: curationId, contentType: contentType, createOrUpdateCurationBody: createOrUpdateCurationBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -1092,8 +1098,8 @@ extension ClientelingAPIsAPI {
     }
 
     /// @summary Upload personal assets for a given curation.
-    func curationControllerUploadAssets(curationId: String, uploadAssetBody: UploadAssetBody) -> AnyPublisher<CurationControllerUploadAssetsResponses, MoyaError> {
-        let target = CurationControllerUploadAssets(curationId: curationId, uploadAssetBody: uploadAssetBody)
+    func curationControllerUploadAssets(curationId: String, contentType: String = "multipart/form-data", uploadAssetBody: UploadAssetBody) -> AnyPublisher<CurationControllerUploadAssetsResponses, MoyaError> {
+        let target = CurationControllerUploadAssets(curationId: curationId, contentType: contentType, uploadAssetBody: uploadAssetBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -1139,6 +1145,36 @@ extension ClientelingAPIsAPI {
                 case 500:
                     let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
                     return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Return pre-configured dashboards
+    /// @description Get pre-configured dashboards.
+    func dashboardsControllerGetDashboards(filters: JSON?, acceptLanguage: String?) -> AnyPublisher<DashboardsControllerGetDashboardsResponses, MoyaError> {
+        let target = DashboardsControllerGetDashboards(filters: filters, acceptLanguage: acceptLanguage)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(DashboardsV2.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
                 default:
                     throw MoyaError.statusCode(response)
                 }
@@ -1541,7 +1577,7 @@ extension ClientelingAPIsAPI {
                     return .notFoundError(val)
                 case 500:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .internalServerError(val)
+                    return .status500(val)
                 default:
                     throw MoyaError.statusCode(response)
                 }
@@ -1801,8 +1837,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Create an interaction.
     /// @description Create an interaction.
-    func interactionsControllerCreate(body: CreateInteractionV2) -> AnyPublisher<InteractionsControllerCreateResponses, MoyaError> {
-        let target = InteractionsControllerCreate(body: body)
+    func interactionsControllerCreate(contentType: String = "application/json", body: CreateInteractionV2) -> AnyPublisher<InteractionsControllerCreateResponses, MoyaError> {
+        let target = InteractionsControllerCreate(contentType: contentType, body: body)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -1828,8 +1864,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Create an interaction.
     /// @description Create an interaction.
-    func interactionsControllerCreateV1(body: CreateInteraction) -> AnyPublisher<InteractionsControllerCreateV1Responses, MoyaError> {
-        let target = InteractionsControllerCreateV1(body: body)
+    func interactionsControllerCreateV1(contentType: String = "application/json", body: CreateInteraction) -> AnyPublisher<InteractionsControllerCreateV1Responses, MoyaError> {
+        let target = InteractionsControllerCreateV1(contentType: contentType, body: body)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -1855,8 +1891,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Create an interaction.
     /// @description Create an interaction.
-    func interactionsControllerCreateV3(body: CreateInteractionV3) -> AnyPublisher<InteractionsControllerCreateV3Responses, MoyaError> {
-        let target = InteractionsControllerCreateV3(body: body)
+    func interactionsControllerCreateV3(contentType: String = "application/json", body: CreateInteractionV3) -> AnyPublisher<InteractionsControllerCreateV3Responses, MoyaError> {
+        let target = InteractionsControllerCreateV3(contentType: contentType, body: body)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2062,8 +2098,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Update interaction.
     /// @description Update interaction.
-    func interactionsControllerUpdateInteractionV3(interactionId: String, body: PatchInteractionBodyV3) -> AnyPublisher<InteractionsControllerUpdateInteractionV3Responses, MoyaError> {
-        let target = InteractionsControllerUpdateInteractionV3(interactionId: interactionId, body: body)
+    func interactionsControllerUpdateInteractionV3(interactionId: String, contentType: String = "application/json", body: PatchInteractionBodyV3) -> AnyPublisher<InteractionsControllerUpdateInteractionV3Responses, MoyaError> {
+        let target = InteractionsControllerUpdateInteractionV3(interactionId: interactionId, contentType: contentType, body: body)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2092,14 +2128,74 @@ extension ClientelingAPIsAPI {
 
     /// @summary Update interaction.
     /// @description Update interaction.
-    func interactionsControllerUpdateStatus(interactionId: String, body: PatchInteractionBody) -> AnyPublisher<InteractionsControllerUpdateStatusResponses, MoyaError> {
-        let target = InteractionsControllerUpdateStatus(interactionId: interactionId, body: body)
+    func interactionsControllerUpdateStatus(interactionId: String, contentType: String = "application/json", body: PatchInteractionBody) -> AnyPublisher<InteractionsControllerUpdateStatusResponses, MoyaError> {
+        let target = InteractionsControllerUpdateStatus(interactionId: interactionId, contentType: contentType, body: body)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
                 case 204:
                     let val: Void = ()
                     return .noContentResponse(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Generate a new unique link for current advisor.
+    /// @description Generate a new unique link for current advisor.
+    func linkControllerBuildUniqueUrl() -> AnyPublisher<LinkControllerBuildUniqueUrlResponses, MoyaError> {
+        let target = LinkControllerBuildUniqueUrl()
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 201:
+                    let val = try response.mkMap(CreateLinkResponse.self, using: JSONDecoder.withISO8601Date)
+                    return .status201(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Redirect to the full link from given link id.
+    /// @description Redirect to the full link from given link id.
+    func linkControllerRedirect(id: String) -> AnyPublisher<LinkControllerRedirectResponses, MoyaError> {
+        let target = LinkControllerRedirect(id: id)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 302:
+                    let val: Void = ()
+                    return .status302(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
                     return .badRequestError(val)
@@ -2206,8 +2302,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Create a notification.
     /// @description Create a notification.
-    func notificationsControllerCreate(createNotificationBody: CreateNotificationBody) -> AnyPublisher<NotificationsControllerCreateResponses, MoyaError> {
-        let target = NotificationsControllerCreate(createNotificationBody: createNotificationBody)
+    func notificationsControllerCreate(contentType: String = "application/json", createNotificationBody: CreateNotificationBody) -> AnyPublisher<NotificationsControllerCreateResponses, MoyaError> {
+        let target = NotificationsControllerCreate(contentType: contentType, createNotificationBody: createNotificationBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2263,8 +2359,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Update some notification fields.
     /// @description Update some notification fields.
-    func notificationsControllerPatch(notificationId: String, patchNotificationBody: PatchNotificationBody) -> AnyPublisher<NotificationsControllerPatchResponses, MoyaError> {
-        let target = NotificationsControllerPatch(notificationId: notificationId, patchNotificationBody: patchNotificationBody)
+    func notificationsControllerPatch(notificationId: String, contentType: String = "application/json", patchNotificationBody: PatchNotificationBody) -> AnyPublisher<NotificationsControllerPatchResponses, MoyaError> {
+        let target = NotificationsControllerPatch(notificationId: notificationId, contentType: contentType, patchNotificationBody: patchNotificationBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2350,8 +2446,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Update an appointment with a CA id or a Store id
     /// @description Update an appointment with a CA id or a Store id
-    func patchAppointmentsV1AppointmentsUnassignedAppointmentId(appointmentId: String, assignAppointmentBody: AssignAppointmentBody) -> AnyPublisher<PatchAppointmentsV1AppointmentsUnassignedAppointmentIdResponses, MoyaError> {
-        let target = PatchAppointmentsV1AppointmentsUnassignedAppointmentId(appointmentId: appointmentId, assignAppointmentBody: assignAppointmentBody)
+    func patchAppointmentsV1AppointmentsUnassignedAppointmentId(appointmentId: String, contentType: String = "application/json", assignAppointmentBody: AssignAppointmentBody) -> AnyPublisher<PatchAppointmentsV1AppointmentsUnassignedAppointmentIdResponses, MoyaError> {
+        let target = PatchAppointmentsV1AppointmentsUnassignedAppointmentId(appointmentId: appointmentId, contentType: contentType, assignAppointmentBody: assignAppointmentBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2383,8 +2479,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Edit an appointment
     /// @description Edit an appointment
-    func patchAppointmentsV1AppointmentsAppointmentId(appointmentId: String, editAppointmentBody: EditAppointmentBody) -> AnyPublisher<PatchAppointmentsV1AppointmentsAppointmentIdResponses, MoyaError> {
-        let target = PatchAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentId, editAppointmentBody: editAppointmentBody)
+    func patchAppointmentsV1AppointmentsAppointmentId(appointmentId: String, contentType: String = "application/json", editAppointmentBody: EditAppointmentBody) -> AnyPublisher<PatchAppointmentsV1AppointmentsAppointmentIdResponses, MoyaError> {
+        let target = PatchAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentId, contentType: contentType, editAppointmentBody: editAppointmentBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2410,8 +2506,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Create an appointment for the currently logged in user
     /// @description Create an appointment for the currently logged in user
-    func postAppointmentsV1Appointments(createAppointmentBody: CreateAppointmentBody) -> AnyPublisher<PostAppointmentsV1AppointmentsResponses, MoyaError> {
-        let target = PostAppointmentsV1Appointments(createAppointmentBody: createAppointmentBody)
+    func postAppointmentsV1Appointments(contentType: String = "application/json", createAppointmentBody: CreateAppointmentBody) -> AnyPublisher<PostAppointmentsV1AppointmentsResponses, MoyaError> {
+        let target = PostAppointmentsV1Appointments(contentType: contentType, createAppointmentBody: createAppointmentBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2437,8 +2533,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Create a new link for a one to one consultation.
     /// @description Create a new link for a one to one consultation using Bambuser.
-    func postConsultationV2ConsultationConnectLinks(createConnectLinkBody: CreateConnectLinkBody) -> AnyPublisher<PostConsultationV2ConsultationConnectLinksResponses, MoyaError> {
-        let target = PostConsultationV2ConsultationConnectLinks(createConnectLinkBody: createConnectLinkBody)
+    func postConsultationV2ConsultationConnectLinks(contentType: String = "application/json", createConnectLinkBody: CreateConnectLinkBody) -> AnyPublisher<PostConsultationV2ConsultationConnectLinksResponses, MoyaError> {
+        let target = PostConsultationV2ConsultationConnectLinks(contentType: contentType, createConnectLinkBody: createConnectLinkBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2467,8 +2563,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Create an order
     /// @description Create an order.
-    func postOrdersV1Orders(orderCreationBody: OrderCreationBody) -> AnyPublisher<PostOrdersV1OrdersResponses, MoyaError> {
-        let target = PostOrdersV1Orders(orderCreationBody: orderCreationBody)
+    func postOrdersV1Orders(contentType: String = "application/json", orderCreationBody: OrderCreationBody) -> AnyPublisher<PostOrdersV1OrdersResponses, MoyaError> {
+        let target = PostOrdersV1Orders(contentType: contentType, orderCreationBody: orderCreationBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2497,8 +2593,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Create a payment link
     /// @description Create a payment link.
-    func postOrdersV1PaymentsLinks(paymentCreationBody: PaymentCreationBody) -> AnyPublisher<PostOrdersV1PaymentsLinksResponses, MoyaError> {
-        let target = PostOrdersV1PaymentsLinks(paymentCreationBody: paymentCreationBody)
+    func postOrdersV1PaymentsLinks(contentType: String = "application/json", paymentCreationBody: PaymentCreationBody) -> AnyPublisher<PostOrdersV1PaymentsLinksResponses, MoyaError> {
+        let target = PostOrdersV1PaymentsLinks(contentType: contentType, paymentCreationBody: paymentCreationBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2529,8 +2625,8 @@ extension ClientelingAPIsAPI {
     /// @description Process the response of the payment service provider (PSP) regarding a payment.
     /// The process might include updating an Order Management System (OMS) and notifying clients about the status of the payment.
     /// ```
-    func postOrdersV1PaymentsLinksCallback(paymentNotificationWebhookBody: PaymentNotificationWebhookBody?) -> AnyPublisher<PostOrdersV1PaymentsLinksCallbackResponses, MoyaError> {
-        let target = PostOrdersV1PaymentsLinksCallback(paymentNotificationWebhookBody: paymentNotificationWebhookBody)
+    func postOrdersV1PaymentsLinksCallback(contentType: String = "application/json", paymentNotificationWebhookBody: PaymentNotificationWebhookBody?) -> AnyPublisher<PostOrdersV1PaymentsLinksCallbackResponses, MoyaError> {
+        let target = PostOrdersV1PaymentsLinksCallback(contentType: contentType, paymentNotificationWebhookBody: paymentNotificationWebhookBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2553,8 +2649,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Update link for a one to one consultation.
     /// @description Update a link for a one to one consultation within Bambuser.
-    func putConsultationV2ConsultationConnectLinksExternalId(externalId: String, updateConnectLinkBody: UpdateConnectLinkBody) -> AnyPublisher<PutConsultationV2ConsultationConnectLinksExternalIdResponses, MoyaError> {
-        let target = PutConsultationV2ConsultationConnectLinksExternalId(externalId: externalId, updateConnectLinkBody: updateConnectLinkBody)
+    func putConsultationV2ConsultationConnectLinksExternalId(externalId: String, contentType: String = "application/json", updateConnectLinkBody: UpdateConnectLinkBody) -> AnyPublisher<PutConsultationV2ConsultationConnectLinksExternalIdResponses, MoyaError> {
+        let target = PutConsultationV2ConsultationConnectLinksExternalId(externalId: externalId, contentType: contentType, updateConnectLinkBody: updateConnectLinkBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2586,8 +2682,8 @@ extension ClientelingAPIsAPI {
     /// * If the token already exists for the requesting user, updates its last_updated field.
     /// * If the token already exists for a different user, deletes the token from his user and adds it to the requesting user.
     /// Note: use the notifications microservice endpoints instead.
-    func registerToNotifications(registerToNotificationsBody: RegisterToNotificationsBody?) -> AnyPublisher<RegisterToNotificationsResponses, MoyaError> {
-        let target = RegisterToNotifications(registerToNotificationsBody: registerToNotificationsBody)
+    func registerToNotifications(contentType: String = "application/json", registerToNotificationsBody: RegisterToNotificationsBody?) -> AnyPublisher<RegisterToNotificationsResponses, MoyaError> {
+        let target = RegisterToNotifications(contentType: contentType, registerToNotificationsBody: registerToNotificationsBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2603,6 +2699,66 @@ extension ClientelingAPIsAPI {
                 case 500:
                     let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
                     return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Unsubscribe user from one device
+    /// @description Unsubscribe user from one device.
+    func subscriptionControllerDeleteUserDeviceToken(deviceToken: String) -> AnyPublisher<SubscriptionControllerDeleteUserDeviceTokenResponses, MoyaError> {
+        let target = SubscriptionControllerDeleteUserDeviceToken(deviceToken: deviceToken)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 204:
+                    let val: Void = ()
+                    return .noContentResponse(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Unsubscribe the current user.
+    /// @description Unsubscribe the current user.
+    func subscriptionControllerDeleteUserSubscriptions() -> AnyPublisher<SubscriptionControllerDeleteUserSubscriptionsResponses, MoyaError> {
+        let target = SubscriptionControllerDeleteUserSubscriptions()
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 204:
+                    let val: Void = ()
+                    return .noContentResponse(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
                 default:
                     throw MoyaError.statusCode(response)
                 }
@@ -2643,8 +2799,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Update some fields of current user subscription.
     /// @description Update some fields of current user subscription. The subscription is created for current user if none exists.
-    func subscriptionControllerPatch(patchSubscriptionBody: PatchSubscriptionBody) -> AnyPublisher<SubscriptionControllerPatchResponses, MoyaError> {
-        let target = SubscriptionControllerPatch(patchSubscriptionBody: patchSubscriptionBody)
+    func subscriptionControllerPatch(contentType: String = "application/json", patchSubscriptionBody: PatchSubscriptionBody) -> AnyPublisher<SubscriptionControllerPatchResponses, MoyaError> {
+        let target = SubscriptionControllerPatch(contentType: contentType, patchSubscriptionBody: patchSubscriptionBody)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2856,66 +3012,6 @@ extension ClientelingAPIsAPI {
                 case 401:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
                     return .unauthorizedError(val)
-                case 500:
-                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendInternalServerError(val)
-                default:
-                    throw MoyaError.statusCode(response)
-                }
-            }
-            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
-            .eraseToAnyPublisher()
-    }
-
-    /// @summary Generate a new unique link for current advisor.
-    /// @description Generate a new unique link for current advisor.
-    func urlControllerBuildUniqueUrl() -> AnyPublisher<UrlControllerBuildUniqueUrlResponses, MoyaError> {
-        let target = UrlControllerBuildUniqueUrl()
-        return self.buildRequest(for: target)
-            .tryMap { response in
-                switch response.statusCode {
-                case 201:
-                    let val = try response.mkMap(CreateLinkResponse.self, using: JSONDecoder.withISO8601Date)
-                    return .status201(val)
-                case 400:
-                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendBadRequestError(val)
-                case 401:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .unauthorizedError(val)
-                case 404:
-                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendNotFoundError(val)
-                case 500:
-                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendInternalServerError(val)
-                default:
-                    throw MoyaError.statusCode(response)
-                }
-            }
-            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
-            .eraseToAnyPublisher()
-    }
-
-    /// @summary Redirect to the full link from given link id.
-    /// @description Redirect to the full link from given link id.
-    func urlControllerRedirect(q: String) -> AnyPublisher<UrlControllerRedirectResponses, MoyaError> {
-        let target = UrlControllerRedirect(q: q)
-        return self.buildRequest(for: target)
-            .tryMap { response in
-                switch response.statusCode {
-                case 302:
-                    let val: Void = ()
-                    return .status302(val)
-                case 400:
-                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendBadRequestError(val)
-                case 401:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .unauthorizedError(val)
-                case 404:
-                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendNotFoundError(val)
                 case 500:
                     let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
                     return .jSendInternalServerError(val)

@@ -12,15 +12,19 @@ import Moya
 /// The process might include updating an Order Management System (OMS) and notifying clients about the status of the payment.
 /// ```
 struct PostOrdersV1PaymentsLinksCallback: TargetType {
+    let contentType: String
     ///**(ADYEN v67)** The webhook's body structure. This is being designed by the payment service provider.
     let paymentNotificationWebhookBody: PaymentNotificationWebhookBody?
 
-    init(paymentNotificationWebhookBody: PaymentNotificationWebhookBody?) {
+    init(contentType: String = "application/json", paymentNotificationWebhookBody: PaymentNotificationWebhookBody?) {
+        self.contentType = contentType
         self.paymentNotificationWebhookBody = paymentNotificationWebhookBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

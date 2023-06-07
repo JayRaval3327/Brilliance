@@ -241,7 +241,7 @@ private extension ClientListSections {
             }
         }
     }
-
+    // swiftlint:disable:next cyclomatic_complexity
     mutating func revert(operation: ReversibleOperation) {
         switch operation {
         case .deleteList(let index, let list):

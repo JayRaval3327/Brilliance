@@ -15,7 +15,7 @@ struct MockClient360Adapter: Client360Adapter {
         return Just([
             .additionalInformationAction(clientId: clientId, clientName: nil),
             .notesAndPreferencesAction(clientId: clientId),
-            .jewelryBoxAction(clientId: clientId)
+//            .jewelryBoxAction(clientId: clientId)
         ]).eraseToAnyPublisher()
     }
 

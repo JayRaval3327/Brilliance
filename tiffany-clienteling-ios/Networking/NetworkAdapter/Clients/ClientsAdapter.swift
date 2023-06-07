@@ -29,19 +29,11 @@ private extension ClientSearchRowDisplayable {
     init(from client: ClientWithSubtitle) {
         let clientId = client.clientId
         let client = MemberRowDisplayable(id: clientId, from: client)
-
-        self.init(id: clientId, clientName: client.title, client: client, quickActions: [
-            .outreachMenuAction(clientId: clientId),
-            MenuAction(localizedTitle: "Present any Route", preferredPresentationStyle: .modal, routeDescriptorFactory: { _ in
-                EmptyRouteDescriptor()
-            }),
-            MenuAction(localizedTitle: "Do any action", action: {
-                ToastView.show(text: "Action performed!", style: .success)
-            }),
-            MenuAction(localizedTitle: "Present any Scene", sceneFactory: { _ in
-                EmptyScene()
-            })
-        ])
+        
+        self.init(id: clientId,
+                  clientName: client.title,
+                  client: client,
+                  quickActions: [ .outreachMenuAction(clientId: clientId) ])
     }
 }
 
@@ -49,8 +41,8 @@ protocol ClientRowDisplayableInitializable {
     var clientName: String? { get }
     var advisorId: String? { get }
     var detailsFields: [TypedValue]? { get }
-    var segments: [String] { get }
+    var labels: [ClientLabel] { get }
 }
 
 extension ClientWithSubtitle: ClientRowDisplayableInitializable { }
-extension ClientListMember: ClientRowDisplayableInitializable { }
+extension ClientListMember: ClientRowDisplayableInitializable {}

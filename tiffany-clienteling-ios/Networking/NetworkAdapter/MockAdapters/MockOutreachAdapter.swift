@@ -7,31 +7,6 @@ import MaisonKit
 struct MockOutreachAdapter: OutreachAdapter {
     // swiftlint:disable:next function_body_length
     func getClientOutreachChannels(clientID: String) -> AnyPublisher<Result<OutreachSelectionDisplayable, ErrorDisplayable>, Error> {
-
-        let actions = OutreachSelectionParentEntryItem(item: OutreachSelectionItemDisplayable(icon: .styledImage(identifier: "icon-copy"),
-                                                                                              title: "More actions",
-                                                                                              tag: nil,
-                                                                                              body: nil,
-                                                                                              trailingIcon: nil),
-                                                       children: [
-                                                          OutreachSelectionEntryItem(item: OutreachSelectionItemDisplayable(icon: nil,
-                                                                                                                            title: "Custom action 1",
-                                                                                                                            tag: nil,
-                                                                                                                            body: nil,
-                                                                                                                            trailingIcon: nil),
-                                                                                     actionType: .actionExecutor(action: {
-                                                                                         print("Action 1")
-                                                                                     })),
-                                                          OutreachSelectionEntryItem(item: OutreachSelectionItemDisplayable(icon: nil,
-                                                                                                                            title: "Custom action 2",
-                                                                                                                            tag: nil,
-                                                                                                                            body: nil,
-                                                                                                                            trailingIcon: nil),
-                                                                                     actionType: .actionExecutor(action: {
-                                                                                         print("Action 2")
-                                                                                     }))
-                                                       ])
-
         return Just(.success(OutreachSelectionDisplayable(entries: [
             .email(recipients: ["kerr.miller.ext@lvmh.com"], isPreferred: true),
             .sms(recipients: ["+447464078726", "+34123123123"]),
@@ -47,7 +22,13 @@ struct MockOutreachAdapter: OutreachAdapter {
 
     func getTemplates(clientId: String) -> AnyPublisher<Result<TemplatesDisplayable, ErrorDisplayable>, Error> {
         return Just(.success(TemplatesDisplayable(
-            templates: [.blankTemplate, .englishHtmlTemplate, .englishTextTemplate, .frenchHtmlTemplate, .spanishTextTemplate],
+            templates: [
+                .blankTemplate,
+                .englishHtmlTemplate,
+                .englishTextTemplate,
+                .frenchHtmlTemplate,
+                .spanishTextTemplate
+            ],
             languages: [
                 TemplateLanguage(code: "en", name: "English"),
                 TemplateLanguage(code: "fr", name: "Francais"),

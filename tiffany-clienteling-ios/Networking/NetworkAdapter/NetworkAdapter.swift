@@ -16,6 +16,10 @@ final class NetworkAdapter {
     let clientDetailsStore = IdentifiedAdapterStore<ClientDetails, String>()
     let clientHeaderStore = IdentifiedAdapterStore<ClientHeader, String>()
     let clientTimelineStore = IdentifiedAdapterStore<ClientTimelineV3, String>()
+    
+    enum NetworkLabels {
+        static let generalServerError = MKLocalizedString("general-server-error", comment: "General server error to show")
+    }
 
     private enum Constants {
         static let currencyCodeKey = "UserDefaultsCurrencyCodeKey"

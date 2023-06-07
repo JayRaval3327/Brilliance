@@ -21,7 +21,7 @@ struct FiltersControllerFindAll: TargetType {
     /// Because we don't know when another event type will be added, we prefer to design
     /// this endpoint like this so that we won't need to apply any change in the near future.
     /// 
-    /// There're two options at the moment for this filter: Appointment and Standard.
+    /// There are two options at the moment for this filter: Appointment and Standard.
     /// `Appointment` will return the filters that can be applied on events of type Appointment
     /// and `Standard` will return filters that can be applied on all kind of events
     /// 

@@ -13,7 +13,6 @@ extension NetworkAdapter: UserAdapter {
                 NetworkAdapter.currentCurrencyCode = userResponse.data.result.user.currencyCode
                 NetworkAdapter.currentStoreCode = userResponse.data.result.store.code
                 Crashlytics.setMaisonKitKeysAndValues()
-                self?.initCurator()
             })
             .mapToViewModel { response in
                 let user = MaisonKit.User(response.data.result)

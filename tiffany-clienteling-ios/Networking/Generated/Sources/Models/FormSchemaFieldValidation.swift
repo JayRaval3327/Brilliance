@@ -38,7 +38,7 @@ struct FormSchemaFieldValidation: Codable, Equatable {
 
     /// Translation key representing the validation error/warning message to use for frontend validation
     let translationKey: String?
-    let type: RecordUpdateOrCreationIssueEnum?
+    let type: RecordUpdateOrCreationIssueEnum
     /// Represent a validation object (could be a regular expression, a URL representing a remote endpoint or a range for example)
     let validator: FormValidationRegex
 
@@ -48,7 +48,7 @@ struct FormSchemaFieldValidation: Codable, Equatable {
         case validator = "validator"
     }
 
-    init(translationKey: String? = nil, type: RecordUpdateOrCreationIssueEnum? = nil, validator: FormValidationRegex) {
+    init(translationKey: String? = nil, type: RecordUpdateOrCreationIssueEnum, validator: FormValidationRegex) {
         self.translationKey = translationKey
         self.type = type
         self.validator = validator
@@ -57,7 +57,7 @@ struct FormSchemaFieldValidation: Codable, Equatable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.translationKey = try container.mkDecodeIfPresent(String.self, forKey: .translationKey)
-        self.type = try container.mkDecodeIfPresent(RecordUpdateOrCreationIssueEnum.self, forKey: .type)
+        self.type = try container.mkDecode(RecordUpdateOrCreationIssueEnum.self, forKey: .type)
         self.validator = try container.mkDecode(FormValidationRegex.self, forKey: .validator)
     }
 }

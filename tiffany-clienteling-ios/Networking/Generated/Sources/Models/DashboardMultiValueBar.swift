@@ -8,9 +8,13 @@ import Foundation
 
 struct DashboardMultiValueBar: Codable, Equatable {
 
+    enum DashboardMultiValueBarType: String, Codable, Equatable, CaseIterable {
+        case multiValueBar = "multiValueBar"
+    }
+
     let bars: [DashboardMultiValueBarBars]
     let title: String
-    let type: DashboardType
+    let type: DashboardMultiValueBarType
     let value: TypedValue
 
     enum CodingKeys: String, CodingKey {
@@ -20,7 +24,7 @@ struct DashboardMultiValueBar: Codable, Equatable {
         case value = "value"
     }
 
-    init(bars: [DashboardMultiValueBarBars], title: String, type: DashboardType, value: TypedValue) {
+    init(bars: [DashboardMultiValueBarBars], title: String, type: DashboardMultiValueBarType, value: TypedValue) {
         self.bars = bars
         self.title = title
         self.type = type
@@ -31,7 +35,7 @@ struct DashboardMultiValueBar: Codable, Equatable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.bars = try container.mkDecode([DashboardMultiValueBarBars].self, forKey: .bars)
         self.title = try container.mkDecode(String.self, forKey: .title)
-        self.type = try container.mkDecode(DashboardType.self, forKey: .type)
+        self.type = try container.mkDecode(DashboardMultiValueBarType.self, forKey: .type)
         self.value = try container.mkDecode(TypedValue.self, forKey: .value)
     }
 }

@@ -21,7 +21,7 @@ public extension ClientListSectionAction {
             CreateClientListsRouteDescriptor(onDone: onDone ?? { _ in })
         })
     }
-    
+
     /// Creates a new `ClientListSectionAction` that will be used to display the create static or dynamic client list scene
     /// - Returns: an instance of `ClientListSectionAction` that will open the client list form scene.
     static func createStaticAndDynamicListsMenuAction() -> ClientListSectionAction {

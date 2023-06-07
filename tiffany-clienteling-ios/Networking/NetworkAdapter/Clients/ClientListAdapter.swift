@@ -3,51 +3,9 @@
 import Foundation
 import Combine
 import MaisonKit
+import MaisonKitUI
 
 extension NetworkAdapter: ClientListAdapter {
-
-    func upsertClientList(listId: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
-        let createListInterface = {
-            switch context {
-            case .static(let listName, let listMembersIds):
-                return CreateClientList(listType: .personal, memberIds: listMembersIds, name: listName)
-            case .dynamic(let data):
-                return CreateClientList(criteria: JSON(data), listType: .campaign, name: data.listName)
-            }
-        }()
-        
-        if let listId = listId {
-            return self.networking.clientListsControllerPut(listId: listId, body: createListInterface)
-                .flatMap { [networking] _ in
-                    // Refresh the whole list
-                    return networking.clientListsControllerFindOne(listId: listId,
-                                                                   pageSize: createListInterface.memberIds?.count ?? 0,
-                                                                   cursor: nil,
-                                                                   sort: nil,
-                                                                   viewType: nil,
-                                                                   tabId: nil)
-                }
-                .unwrapDefaultSuccessResponse()
-                .mapToResultViewModel { list in
-                    return ClientListDisplayable(list.data.result)
-                }
-        }
-        return self.networking.clientListsControllerCreate(body: createListInterface)
-            .unwrapDefaultSuccessResponse()
-            .flatMap { [networking] list in
-                return networking.clientListsControllerFindOne(listId: list.data.result.id,
-                                                               pageSize: nil,
-                                                               cursor: nil,
-                                                               sort: nil,
-                                                               viewType: nil,
-                                                               tabId: nil)
-                .unwrapDefaultSuccessResponse()
-            }
-            .mapToResultViewModel { list in
-                return ClientListDisplayable(list.data.result)
-            }
-    }
-
     func upsertClientList(listId: String?, listName: String, listMemberIds: [String]) -> ClientListDisplayableResultPublisher {
         let createListInterface = CreateClientList(listType: .personal, memberIds: listMemberIds, name: listName)
         if let listId = listId {
@@ -130,23 +88,6 @@ extension NetworkAdapter: ClientListAdapter {
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { _ in }
     }
-    
-    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<DynamicClientListFormDisplayable, ErrorDisplayable>, Error> {
-        let form = DynamicClientListFormDisplayable(page: GenericForm.Page(id: UUID().uuidString, sections: [
-            GenericForm.Section(fields: [
-                .multiSelectCarousel(id: "segment", title: "Segments", items: [
-                    .init(id: "vip", content: .string("VIP"), subtitle: "", badge: nil),
-                    .init(id: "VIC", content: .string("VIC"), subtitle: "", badge: nil),
-                    .init(id: "Sleeper", content: .string("Sleeper"), subtitle: "", badge: nil),
-                ], keyPath: \.segments)
-            ])
-        ]),
-                                             data: .init(data: [:]))
-        
-        return Just(.success(form))
-            .setFailureType(to: Error.self)
-            .eraseToAnyPublisher()
-    }
 }
 
 // MARK: - Client List
@@ -172,7 +113,7 @@ extension ClientMemberDisplayable {
     }
 }
 
-extension ClientListSection {
+extension ClientListSections {
     init(from iClientLists: ClientLists) {
         let personalLists = iClientLists.personal?.map { ClientListDisplayable($0, listType: .personal, totalMembers: nil) }
         let featuredLists = iClientLists.featured?.map { ClientListDisplayable($0, listType: .featured, totalMembers: nil) }
@@ -236,7 +177,7 @@ extension ClientListDisplayable {
 }
 
 extension ClientListDisplayable {
-    init(_ result: ClientListJSendSuccessPluginResponseCommonQueryResult, listType: ListType? = nil) {
+    init(_ result: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult, listType: ListType? = nil) {
         let iClientList = result.items
         let id = iClientList.id
         let title = iClientList.header.title
@@ -329,7 +270,23 @@ extension MemberRowDisplayable {
         self.init(id: id,
                   title: title,
                   subtitles: memberFields,
-                  segments: listMember.segments,
-                  isMyCustomer: MaisonKitUser.currentLoggedInUser?.id == listMember.advisorId)
+                  tags: listMember.labels.map { TagFactory(title: MKLocalizedString($0.translationKey,
+                                                                                    comment: "The translation key for the badge"),
+                                                           style: .primary)})
+    }
+}
+
+extension ClientLabel.ClientLabelType {
+    var tagStyle: any TagStyle {
+        switch self {
+        case .primary:
+            return .primary
+        case .secondary:
+            return .secondary
+        case .tertiary:
+            return .secondary
+        case .quarternary:
+            return .secondary
+        }
     }
 }

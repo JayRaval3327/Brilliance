@@ -62,6 +62,7 @@ public protocol ClientListCreator {
     ///   - listName: the name of the list to be created
     ///   - listMemberIds: the list of members that will be added to the newly created list
     /// - Returns: a publisher whose output is the result that with success/failure and in the case of success the new client list.
+    @available(*, deprecated, message: "Deprecated on version 0.27.0. use upsertClientList(listId:context:).")
     func upsertClientList(listId: String?, listName: String, listMemberIds: [String]) -> ClientListDisplayableResultPublisher
 
     /// Requests the data to be shown in the form to create a new client list

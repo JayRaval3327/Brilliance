@@ -2,6 +2,7 @@
 
 import SwiftUI
 
+// swiftlint:disable file_length
 enum SelectionStyle {
     case single
     case multiple
@@ -417,3 +418,4 @@ private enum SelectionListLabels {
     static let clearButtonTitle = MKLocalizedString("selection.clear.button.title",
                                                     comment: "The title for clear selection button")
 }
+// swiftlint:enable file_length

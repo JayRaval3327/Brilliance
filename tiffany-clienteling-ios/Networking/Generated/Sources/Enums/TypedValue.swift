@@ -7,6 +7,7 @@
 import Foundation
 
 enum TypedValue: Codable, Equatable {
+    case typedValueBirthdayDate(TypedValueBirthdayDate)
     case typedValueBoolean(TypedValueBoolean)
     case typedValueCurrency(TypedValueCurrency)
     case typedValueDate(TypedValueDate)
@@ -25,6 +26,8 @@ enum TypedValue: Codable, Equatable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let discriminator = try container.decode(String.self, forKey: .type)
         switch discriminator {
+            case "birthdayDate":
+                self = try .typedValueBirthdayDate(TypedValueBirthdayDate(from: decoder))
             case "boolean":
                 self = try .typedValueBoolean(TypedValueBoolean(from: decoder))
             case "currency":
@@ -51,6 +54,8 @@ enum TypedValue: Codable, Equatable {
 
     public func encode(to encoder: Encoder) throws {
         switch self {
+            case .typedValueBirthdayDate(let wrapped):
+                try wrapped.encode(to: encoder)
             case .typedValueBoolean(let wrapped):
                 try wrapped.encode(to: encoder)
             case .typedValueCurrency(let wrapped):

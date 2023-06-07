@@ -5,8 +5,15 @@ import Combine
 import SwiftUI
 import Biodag
 
+/// A context for the type of the client list. Client lists are one of these types.
+/// This type is then used when we want to edit or create a client list and we need to decide how to
+/// fetch the information for the form that creates the client list.
 public enum ClientListFormContext {
+    /// This is a client list that is created with a list of clients
+    /// When a client list is static, the only available fields are the list of clients and the list name,
     case `static`
+    /// This is a client list that is created with a set of criteria.
+    /// When a cleint list is dynamic, the fields are requested from an adapter and displayed as a form.
     case dynamic
 }
 
@@ -72,7 +79,7 @@ final class ClientListFormViewModel: GenericForm.ViewModel<AnyFormData> {
     /// - Parameter router: the router for this viewmodel. Will be used to present client search.
     /// - Parameter context: The context of the form to create
     /// - Parameter onDone: a callback for when a user is done editing or creating a list (whether that be by cancelling or saving the list)
-    init(router: any GenericFormRouter,
+    init(router: (any GenericFormRouter),
          context: ClientListFormContext,
          onDone: (() -> Void)? = nil) {
         // This initializer is used when we are creating a new list, so there is no boolean needed to decide if this

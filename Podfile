@@ -6,7 +6,7 @@ source 'https://cdn.cocoapods.org/'
 source 'https://github.com/lvmh-clienteling/ios-pod-specs.git'
 
 def default_pods
-  pod 'MaisonKit', :git => 'https://github.com/lvmh-clienteling/maisonkit', :branch => 'dynamic-client-list-form'
+  pod 'MaisonKit', :git => 'https://github.com/lvmh-clienteling/maisonkit', :branch => 'master'
 
 #  pod 'MaisonKitUI', :git => 'https://github.com/lvmh-clienteling/maisonkitui.git', :branch => 'main'
 
@@ -15,7 +15,7 @@ def default_pods
   pod 'Firebase/Messaging' # We use push notification
   pod 'Firebase/RemoteConfig' # Backend for feature flags
   pod 'Firebase/Crashlytics' # We track the app crashes on firebase crashlytics
-  pod 'Moya/Combine' # Auto-generating networking uses Moya
+  pod 'Moya/Combine', :git => 'https://github.com/lvmh-clienteling/moya.git', :branch => 'master' # Auto-generating networking uses Moya
   pod 'LVMHMoyaPlugins'
 end
 

@@ -24,6 +24,8 @@ extension TypedValue {
             return val.apiName
         case .typedValueDate(let val):
             return val.apiName
+        case .typedValueBirthdayDate(let val):
+            return val.apiName
         }
     }
 
@@ -46,6 +48,8 @@ extension TypedValue {
         case .typedValueText(let val):
             return val.translationKey
         case .typedValueDate(let val):
+            return val.translationKey
+        case .typedValueBirthdayDate(let val):
             return val.translationKey
         }
     }
@@ -70,6 +74,8 @@ extension TypedValue {
             case .typedValueText(let val):
                 return val.copyable
             case .typedValueDate(let val):
+                return val.copyable
+            case .typedValueBirthdayDate(let val):
                 return val.copyable
             }
         }()

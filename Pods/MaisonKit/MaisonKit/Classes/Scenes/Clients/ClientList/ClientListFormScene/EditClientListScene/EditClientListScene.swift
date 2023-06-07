@@ -14,6 +14,7 @@ struct EditClientListsScene: Scene {
     /// - Parameters:
     ///   - listId: the list to edit
     ///   - listName: the name of the list to edit
+    ///   - context: A context for the type of the client list
     ///   - onDone: A closure to invoke when the user has finished editing the list
     ///     Takes a view controller (the edit list view controller) and a boolean indicating whether the controller was closed because of
     ///     the list being deleted or not. `true` if the list is being deleted, `false` otherwise

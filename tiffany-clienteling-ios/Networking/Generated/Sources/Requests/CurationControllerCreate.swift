@@ -10,14 +10,18 @@ import Moya
 /// @summary Create a curation.
 /// @description Create a curation.
 struct CurationControllerCreate: TargetType {
+    let contentType: String
     let createOrUpdateCurationBody: CreateOrUpdateCurationBody
 
-    init(createOrUpdateCurationBody: CreateOrUpdateCurationBody) {
+    init(contentType: String = "application/json", createOrUpdateCurationBody: CreateOrUpdateCurationBody) {
+        self.contentType = contentType
         self.createOrUpdateCurationBody = createOrUpdateCurationBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

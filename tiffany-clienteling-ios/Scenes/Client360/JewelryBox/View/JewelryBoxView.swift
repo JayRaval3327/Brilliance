@@ -28,8 +28,10 @@ final class PreviewManager {
 }
 
 struct JewelryBoxView: View {
+
     @ObservedObject private var viewModel: JewelryBoxViewModel
     @State private var selection: Int = 0
+
     private enum Labels {
         static let sortTitle = MKLocalizedString("jewelry-box.toolbar.sort.title", comment: "The text to show on the sort button in jewelry box")
         static let toolbarTitle = MKLocalizedString("jewelry-box.toolbar.title", comment: "The title of the jewelry box toolbar")
@@ -129,29 +131,33 @@ struct JewelryBoxView: View {
         ResultStateViewBuilder(result: viewModel.stats)
             .buildContent { breakdown in
                 StylableGroup("jewelry-box") {
-                    VStack {
-                        TabView(selection: self.$selection) {
-                            ForEach(breakdown.cards) { card in
-                                switch card {
-                                case .graph(let graph):
-                                    self.buildGraphCard(graph)
-                                        .padding()
-                                case .list(let list):
-                                    self.buildListCard(list)
-                                        .padding()
-                                case .custom(let custom):
-                                    custom.content()
-                                        .eraseToAnyView()
-                                }
-                            }
-                        }
-                        .indexViewStyle(.page(backgroundDisplayMode: .never))
-                        .tabViewStyle(.page(indexDisplayMode: .never))
-                        .frame(height: 250)
-                        PageIndicatorView(total: breakdown.cards.count, currentIndex: self.$selection)
+                    self.buildCards(from: breakdown)
+                }
+            }
+    }
+    
+    @ViewBuilder
+    private func buildCards(from breakdown: JewelryBoxBreakdonDisplayable) -> some View {
+        TabView(selection: self.$selection) {
+            ForEach(0..<breakdown.cards.count, id: \.self) { index in
+                VStack {
+                    switch breakdown.cards[index] {
+                    case .graph(let graph):
+                        self.buildGraphCard(graph)
+                            .padding()
+                    case .list(let list):
+                        self.buildListCard(list)
+                            .padding()
+                    case .custom(let custom):
+                        custom.content()
+                            .eraseToAnyView()
                     }
                 }
             }
+        }
+        .tabViewStyle(.page(indexDisplayMode: .never))
+        .frame(height: 250)
+        PageIndicatorView(total: breakdown.cards.count, currentIndex: self.$selection)
     }
     
     private func buildListCard(_ data: JewelryBoxBreakdonDisplayable.ListCard) -> some View {

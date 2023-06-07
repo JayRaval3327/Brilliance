@@ -29,14 +29,7 @@ extension TimelineItemDisplayable {
                                            productImages: [])
         case .timelineAppointmentEntry(let appointment):
             self = .buildAppointmentItem(appointment: appointment)
-        case .timelineNpsEntry(let nps):
-            self = .npsItem(id: nps.id,
-                            date: nps.datetime.value,
-                            score: NPSScore(value: nps.score.score,
-                                            maximumValue: nps.score.maximumValue,
-                                            identifierVariant: nps.score.stylistVariant),
-                            source: .inStorePayment)
-        case .timelineCaseEntry:
+        default:
             return nil
         }
     }

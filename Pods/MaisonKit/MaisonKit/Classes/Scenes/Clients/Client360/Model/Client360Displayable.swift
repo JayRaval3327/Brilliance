@@ -164,11 +164,13 @@ extension Client360Displayable {
         /// List of various detailed sections regarding the client
         public let sections: [FormTypedFieldSection]
 
+        // swiftlint:disable line_length
         /// Creates a new Details to be used in `Client360DetailsView`
         /// - Parameters:
         ///   - items: List of various detailed sections regarding the client
         @available(*, unavailable,
                     message: "Deprecated on version 0.22.0. `FormView` has been deprecated in favor of `GenericFormView`. Use an array of `FormTypedFieldSection` rather than `FormView.DetailsSection`.")
+        // swiftlint:enable line_length
         init(items: [FormView.DetailsSection]) {
             self.sections = items.map { FormTypedFieldSection(title: $0.title, fields: $0.fields) }
         }

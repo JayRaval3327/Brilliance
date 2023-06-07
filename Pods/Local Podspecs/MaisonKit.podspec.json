@@ -1,6 +1,6 @@
 {
   "name": "MaisonKit",
-  "version": "0.26.0",
+  "version": "0.26.1",
   "summary": "A Swift library with components for quickly building clienteling apps.",
   "description": "A Swift library with components for quickly building clienteling apps. This library contains a set\nof composable components to make developing clienteling apps quicker and more efficient.",
   "homepage": "https://github.com/lvmh-clienteling/MaisonKit",
@@ -14,7 +14,7 @@
   },
   "source": {
     "git": "https://github.com/lvmh-clienteling/MaisonKit.git",
-    "tag": "0.26.0"
+    "tag": "0.26.1"
   },
   "platforms": {
     "ios": "15.0"
