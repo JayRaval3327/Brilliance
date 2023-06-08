@@ -13,7 +13,7 @@ final class AddOpportunityViewModel: GenericFormViewModel<AddOpportunityFormData
 
     private let router: AddOpportunityRouter
     private let clientId: String
-    @Inject private var adapter: OpportunitiesAdapter
+    @Inject private var adapter: MockOpportunityFormAdapter
 //    private var cancellables = Set<AnyCancellable>()
     
 //    @Published private(set) var displayable: ResultState<FormOpportunityDisplayable, ErrorDisplayable> = .waiting
@@ -31,6 +31,20 @@ final class AddOpportunityViewModel: GenericFormViewModel<AddOpportunityFormData
     }
     
     func prepareForm(){
+//        self.adapter.getDynamicOpportunityFormFields()
         
+        self.adapter.getDynamicOpportunityFormFields().flatMap({ [weak self] form in
+//            self?.data.value = form.data
+//            self?.rules = form.rules
+//            return form.page
+        })
+//        .assign(to: &self.$page)
+//        .eraseToAnyPublisher()
+//            .mapResultState { [weak self] form in
+//                self?.data.value = form.data
+//                self?.rules = form.rules
+//                return form.page
+//            }
+//            .assign(to: &self.$page)
     }
 }

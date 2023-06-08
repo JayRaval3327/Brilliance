@@ -29,23 +29,23 @@ struct AddOpportunityFormData {
         self.description = displayable.description
     }
 
-    func getFields() -> [GFField<AddOpportunityFormData>] {
-        var clientFields = [GFField<AddOpportunityFormData>]()
-
-        clientFields.append(contentsOf: [
-                .text(title: AppointmentFormLabels.topicFieldTitle,
-                      keyPath: \.topic),
-                .text(title: AppointmentFormLabels.typeFieldTitle,
-                      keyPath: \.type),
-                .text(title: AppointmentFormLabels.storeFieldTitle,
-                      keyPath: \.store),
-                .text(title: AppointmentFormLabels.dateFieldTitle,
-                      keyPath: \.date),
-                .textArea(title: AppointmentFormLabels.notesFieldTitle,
-                          keyPath: \.notes)
-            ]
-        )
-
-        return clientFields
-    }
+//    func getFields() -> [GFField<AddOpportunityFormData>] {
+//        var clientFields = [GFField<AddOpportunityFormData>]()
+//
+//        clientFields.append(contentsOf: [
+//                .text(title: AppointmentFormLabels.topicFieldTitle,
+//                      keyPath: \.topic),
+//                .text(title: AppointmentFormLabels.typeFieldTitle,
+//                      keyPath: \.type),
+//                .text(title: AppointmentFormLabels.storeFieldTitle,
+//                      keyPath: \.store),
+//                .text(title: AppointmentFormLabels.dateFieldTitle,
+//                      keyPath: \.date),
+//                .textArea(title: AppointmentFormLabels.notesFieldTitle,
+//                          keyPath: \.notes)
+//            ]
+//        )
+//
+//        return clientFields
+//    }
 }

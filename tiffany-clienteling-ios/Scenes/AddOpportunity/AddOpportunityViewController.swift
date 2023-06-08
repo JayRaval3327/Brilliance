@@ -32,6 +32,6 @@ final class AddOpportunityViewController: StylableViewController<AddOpportunityV
         self.setRightBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle), action: { [weak self] in
         }))
         
-        viewModel.
+//        viewModel.
     }
 }
