@@ -7,6 +7,7 @@
 
 import Foundation
 import MaisonKit
+import SwiftUI
 
 protocol ClientPurchasesAdapter {
     func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], clientId: String) async throws -> JewelryBoxDisplayable
@@ -19,6 +20,7 @@ extension NetworkAdapter: ClientPurchasesAdapter {
     }
     
     func getStatsForClient(clientId: String) async throws -> JewelryBoxBreakdonDisplayable {
+        let colors: [Color] = [ .red, .blue, .green, .yellow, .brown]
         return JewelryBoxBreakdonDisplayable(cards: [
             .graph(.init(id: "graph",
                          title: "Purchases",
@@ -30,7 +32,7 @@ extension NetworkAdapter: ClientPurchasesAdapter {
             .list(.init(id: "list",
                         title: "Countries Customer Shopped",
                         subtitle: "Countries Breakdown",
-                        items: ["US", "Africa", "Israel"].map { .init(id: $0, title: $0) }))
+                        items: ["US", "Africa", "Israel"].enumerated().map { .init(id: $1, title: $1, content: .color(colors[$0])) }))
         ])
     }
 }

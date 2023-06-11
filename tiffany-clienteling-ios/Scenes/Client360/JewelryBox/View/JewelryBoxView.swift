@@ -73,9 +73,9 @@ struct JewelryBoxView: View {
             .buildContent { purchases in
                 VStack {
                     self.buildToolbar()
-                    FiltersView(filters: purchases.filters,
-                                didTapFilter: self.viewModel.didTapFilter,
-                                selectedFilters: self.$viewModel.selectedFilters)
+//                    FiltersView(filters: purchases.filters,
+//                                didTapFilter: self.viewModel.didTapFilter,
+//                                selectedFilters: self.$viewModel.selectedFilters)
                     self.buildImageGrid()
                 }
             }
@@ -156,17 +156,8 @@ struct JewelryBoxView: View {
     
     private func buildListCard(_ data: JewelryBoxBreakdonDisplayable.ListCard) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            TitleStatView(text: data.title)
-            if let subtitle = data.subtitle {
-                BodyStatView(text: subtitle)
-                    .padding(.bottom)
-            }
-            CategoriesStatView(items: zip(data.items, [.red, .blue, .green, .yellow]).map { item, color in
-                    .init(color: color,
-                          title: item.title,
-                          subtitle: "",
-                          style: .leading)
-            })
+            ListStatView(title: data.title,
+                         items: data.items)
         }.wrappedInStatView(variant: nil)
     }
     
@@ -179,7 +170,7 @@ struct JewelryBoxView: View {
                                 subtitle: item.subtitle ?? "")
             }
             GaugeView(data: GaugeView.Data(title: graph.title,
-                                           value: graph.title,
+                                           value: nil,
                                            subtitle: graph.subtitle ?? "",
                                            categories: categories),
                       lineWidth: 10,
@@ -189,14 +180,14 @@ struct JewelryBoxView: View {
 }
 
 #if DEBUG
-struct JewelryBoxView_Previews: PreviewProvider {
+struct JewelryBoxView_Preview: PreviewProvider {
     static var previews: some View {
-        JewelryBoxView(viewModel: JewelryBoxViewModel(clientId: "", router: RouterPreview()))
+        JewelryBoxView(viewModel: JewelryBoxViewModel(clientId: "", router: PreviewRouter()))
             .environmentObject(Stylist.create())
     }
     
-    struct RouterPreview: JewelryBoxRouter {
-        func presentPurchaseSort(sortItems: [MaisonKit.SortItem], selectedSortValue: MaisonKit.SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
+    struct PreviewRouter: JewelryBoxRouter {
+        func presentPurchaseSort(sortItems: [SortItem], selectedSortValue: SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
     }
 }
 #endif
