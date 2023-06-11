@@ -140,7 +140,6 @@ struct JewelryBoxView: View {
                                 .eraseToAnyView()
                         }
                     }
-                    .frame(height: 250)
                 }
             }
     }
