@@ -29,7 +29,7 @@ final class PreviewManager {
 
 struct JewelryBoxView: View {
     @ObservedObject private var viewModel: JewelryBoxViewModel
-    @State private var selection: Int = 0
+
     private enum Labels {
         static let sortTitle = MKLocalizedString("jewelry-box.toolbar.sort.title", comment: "The text to show on the sort button in jewelry box")
         static let toolbarTitle = MKLocalizedString("jewelry-box.toolbar.title", comment: "The title of the jewelry box toolbar")
@@ -129,27 +129,18 @@ struct JewelryBoxView: View {
         ResultStateViewBuilder(result: viewModel.stats)
             .buildContent { breakdown in
                 StylableGroup("jewelry-box") {
-                    VStack {
-                        TabView(selection: self.$selection) {
-                            ForEach(breakdown.cards) { card in
-                                switch card {
-                                case .graph(let graph):
-                                    self.buildGraphCard(graph)
-                                        .padding()
-                                case .list(let list):
-                                    self.buildListCard(list)
-                                        .padding()
-                                case .custom(let custom):
-                                    custom.content()
-                                        .eraseToAnyView()
-                                }
-                            }
+                    PagedTabView(items: breakdown.cards) { card in
+                        switch card {
+                        case .graph(let graph):
+                            self.buildGraphCard(graph)
+                        case .list(let list):
+                            self.buildListCard(list)
+                        case .custom(let custom):
+                            custom.content()
+                                .eraseToAnyView()
                         }
-                        .indexViewStyle(.page(backgroundDisplayMode: .never))
-                        .tabViewStyle(.page(indexDisplayMode: .never))
-                        .frame(height: 250)
-                        PageIndicatorView(total: breakdown.cards.count, currentIndex: self.$selection)
                     }
+                    .frame(height: 250)
                 }
             }
     }
@@ -159,6 +150,8 @@ struct JewelryBoxView: View {
             ListStatView(title: data.title,
                          items: data.items)
         }.wrappedInStatView(variant: nil)
+            .padding()
+
     }
     
     private func buildGraphCard(_ graph: JewelryBoxBreakdonDisplayable.GraphCard) -> some View {
@@ -176,8 +169,10 @@ struct JewelryBoxView: View {
                       lineWidth: 10,
                       bottomPadding: 20)
         }
+        .padding()
     }
 }
+
 
 #if DEBUG
 struct JewelryBoxView_Preview: PreviewProvider {

@@ -14,6 +14,7 @@
 		F2004B6D2A02A20C00FAA5B2 /* PagedClientListsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2004B6A2A02A20C00FAA5B2 /* PagedClientListsView.swift */; };
 		F2004B6E2A02A20C00FAA5B2 /* PageIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2004B6B2A02A20C00FAA5B2 /* PageIndicatorView.swift */; };
 		F200B4DE2A360AE300AA3BB4 /* ListStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F200B4DD2A360AE300AA3BB4 /* ListStatView.swift */; };
+		F200B4E02A361BC700AA3BB4 /* PagedTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F200B4DF2A361BC700AA3BB4 /* PagedTabView.swift */; };
 		F202E9F02A2361AF0005C741 /* OutreachMessageFormScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F202E9C22A2361AF0005C741 /* OutreachMessageFormScene.swift */; };
 		F202E9F12A2361AF0005C741 /* OutreachMessageFormRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F202E9C32A2361AF0005C741 /* OutreachMessageFormRouter.swift */; };
 		F202E9F22A2361AF0005C741 /* OutreachMessageFormViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F202E9C42A2361AF0005C741 /* OutreachMessageFormViewController.swift */; };
@@ -810,6 +811,7 @@
 		F2004B6A2A02A20C00FAA5B2 /* PagedClientListsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PagedClientListsView.swift; sourceTree = "<group>"; };
 		F2004B6B2A02A20C00FAA5B2 /* PageIndicatorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PageIndicatorView.swift; sourceTree = "<group>"; };
 		F200B4DD2A360AE300AA3BB4 /* ListStatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListStatView.swift; sourceTree = "<group>"; };
+		F200B4DF2A361BC700AA3BB4 /* PagedTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PagedTabView.swift; sourceTree = "<group>"; };
 		F202E9C22A2361AF0005C741 /* OutreachMessageFormScene.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OutreachMessageFormScene.swift; sourceTree = "<group>"; };
 		F202E9C32A2361AF0005C741 /* OutreachMessageFormRouter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OutreachMessageFormRouter.swift; sourceTree = "<group>"; };
 		F202E9C42A2361AF0005C741 /* OutreachMessageFormViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OutreachMessageFormViewController.swift; sourceTree = "<group>"; };
@@ -2930,6 +2932,7 @@
 				F2A882972A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift */,
 				F2A882992A0B93AF00EDCC5F /* CategoriesStatView.swift */,
 				F200B4DD2A360AE300AA3BB4 /* ListStatView.swift */,
+				F200B4DF2A361BC700AA3BB4 /* PagedTabView.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -3891,6 +3894,7 @@
 				F202E9FE2A2361AF0005C741 /* LanguageSelectionViewController.swift in Sources */,
 				F28F42B129FAD61E00CF9D78 /* CatalogDetailsAdapter.swift in Sources */,
 				F28F41A329FAD61D00CF9D78 /* AttributesListItem.swift in Sources */,
+				F200B4E02A361BC700AA3BB4 /* PagedTabView.swift in Sources */,
 				F28F417C29FAD61D00CF9D78 /* TimelineNewsletterEntry.swift in Sources */,
 				F28F40F629FAD61D00CF9D78 /* UserInfoJSendSuccessPluginResponse.swift in Sources */,
 				F28F405B29FAD61C00CF9D78 /* AvailableFilters.swift in Sources */,

@@ -1,0 +1,48 @@
+//
+//  PagedTabView.swift
+//  tiffany-clienteling-ios
+//
+//  Created by Yona Harel on 11/06/2023.
+//
+
+import SwiftUI
+
+struct PagedTabView<Item, ItemContent: View>: View {
+    
+    private let items: [Item]
+    private let content: (Item) -> ItemContent
+    
+    @State private var selection: Int = 0
+
+    init(items: [Item], @ViewBuilder content: @escaping (Item) -> ItemContent) {
+        self.items = items
+        self.content = content
+    }
+    
+    var body: some View {
+        VStack {
+            TabView(selection: self.$selection) {
+                ForEach(0..<items.count, id:\.self) { index in
+                    self.content(items[index])
+                }
+            }
+            .indexViewStyle(.page(backgroundDisplayMode: .never))
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            PageIndicatorView(total: items.count, currentIndex: self.$selection)
+        }
+    }
+}
+
+import StylableSwiftUI
+
+struct PagedTabView_Preview: PreviewProvider {
+    static var previews: some View {
+        PagedTabView(items: ["Hello", "World"]) { text in
+            Text(text)
+        }
+        .frame(height: 250)
+        .environmentObject(Stylist.create())
+    }
+}
+
+
