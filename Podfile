@@ -6,7 +6,7 @@ source 'https://cdn.cocoapods.org/'
 source 'https://github.com/lvmh-clienteling/ios-pod-specs.git'
 
 def default_pods
-  pod 'MaisonKit', :git => 'https://github.com/lvmh-clienteling/maisonkit', :branch => 'dynamic-client-list-form'
+  pod 'MaisonKit', :git => 'https://github.com/lvmh-clienteling/maisonkit', :branch => 'master'
 
 #  pod 'MaisonKitUI', :git => 'https://github.com/lvmh-clienteling/maisonkitui.git', :branch => 'main'
 

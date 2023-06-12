@@ -21,6 +21,9 @@ extension NetworkAdapter: ClientPurchasesAdapter {
     
     func getStatsForClient(clientId: String) async throws -> JewelryBoxBreakdonDisplayable {
         let colors: [Color] = [ .red, .blue, .green, .yellow, .brown]
+        let colorItems = ["US", "Africa", "Israel"].enumerated().map { SelectionListItem(id: $1, title: $1, content: .color(colors[$0])) }
+        let items = (0..<5).map { SelectionListItem(id: "\($0)", title: "US", content: .image(.url(URL(string: "https://upload.wikimedia.org/wikipedia/en/thumb/a/a4/Flag_of_the_United_States.svg/255px-Flag_of_the_United_States.svg.png")!))) }
+        
         return JewelryBoxBreakdonDisplayable(cards: [
             .graph(.init(id: "graph",
                          title: "Purchases",
@@ -32,7 +35,7 @@ extension NetworkAdapter: ClientPurchasesAdapter {
             .list(.init(id: "list",
                         title: "Countries Customer Shopped",
                         subtitle: "Countries Breakdown",
-                        items: ["US", "Africa", "Israel"].enumerated().map { .init(id: $1, title: $1, content: .color(colors[$0])) }))
+                        items: items))
         ])
     }
 }
