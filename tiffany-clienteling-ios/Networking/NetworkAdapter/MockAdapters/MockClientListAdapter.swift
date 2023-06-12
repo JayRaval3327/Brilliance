@@ -47,13 +47,10 @@ struct MockClientListAdapter: ClientListAdapter {
     }
     
     func getClientLists() -> AnyPublisher<Result<ClientListSections, ErrorDisplayable>, Error> {
-        let featuredLists: [ClientListDisplayable] = [
-            createClassicFeaturedList(id: UUID().uuidString, cursor: nil, includeMembers: true),
-            createClassicFeaturedList(id: UUID().uuidString, cursor: nil, includeMembers: true),
-            createClassicFeaturedList(id: UUID().uuidString, cursor: nil, includeMembers: true),
-            createClassicFeaturedList(id: UUID().uuidString, cursor: nil, includeMembers: true),
-            createClassicFeaturedList(id: UUID().uuidString, cursor: nil, includeMembers: true)
-        ]
+        let globalLists = (1...5).map { index in
+            createClassicFeaturedList(id: UUID().uuidString, title: "Global List \(index)", index: index, cursor: nil, includeMembers: true)
+        }
+        
         let personalLists: [ClientListDisplayable] = [
             createClassicPersonalList(cursor: nil),
             createClassicPersonalList(listID: UUID().uuidString, listName: "List \(UUID().uuidString.suffix(6))", cursor: nil, sortBy: nil),
@@ -65,16 +62,22 @@ struct MockClientListAdapter: ClientListAdapter {
         
         let storeLists: [ClientListDisplayable] = [
             self.createClassicFeaturedList(id: UUID().uuidString,
+                                           title: "Store List 1",
+                                           index: 0,
                                            cursor: nil,
                                            context: .dynamic,
                                            isEditable: true,
                                            includeMembers: true),
             self.createClassicFeaturedList(id: UUID().uuidString,
+                                           title: "Store List 2",
+                                           index: 1,
                                            cursor: nil,
                                            context: .dynamic,
                                            isEditable: true,
                                            includeMembers: true),
             self.createClassicFeaturedList(id: UUID().uuidString,
+                                           title: "Store List 3",
+                                           index: 2,
                                            cursor: nil,
                                            context: .dynamic,
                                            isEditable: true,
@@ -90,9 +93,9 @@ struct MockClientListAdapter: ClientListAdapter {
                                                     clientLists: storeLists)
         let store = ClientListSectionPresentable(clientListSectionDisplayable: storeSection, builder: .featured)
 
-        let globalSection = ClientListSectionDisplayable(title: "Global Lists", listTypeIdentifier: "identifier3", clientLists: featuredLists)
+        let globalSection = ClientListSectionDisplayable(title: "Global Lists", listTypeIdentifier: "identifier3", clientLists: globalLists)
         let global = ClientListSectionPresentable(clientListSectionDisplayable: globalSection, builder: .paged())
-        Self.clientLists = personalLists + storeLists + featuredLists
+        Self.clientLists = personalLists + storeLists + globalLists
         return Just(.success(ClientListSections(personal: personal,
                                                 allSections: [global, store])))
         .setFailureType(to: Error.self)
@@ -118,18 +121,16 @@ struct MockClientListAdapter: ClientListAdapter {
 extension MockClientListAdapter {
 
     private func createClassicFeaturedList(id: String? = nil,
+                                           title: String = "Classic featured",
+                                           index: Int = 0,
                                            cursor: String?,
                                            context: ClientListFormContext = .static,
                                            tag: String = "featured",
                                            sortBy: SelectedSortValue? = nil,
                                            isEditable: Bool = false,
                                            includeMembers: Bool = true) -> ClientListDisplayable {
-        let backgroundImage: ImageSource = {
-            if let randomUrl = MockData.getMockAssets().randomElement() {
-                return .url(randomUrl)
-            }
-            return .url(URL(string: "https://picsum.photos/200")!)
-        }()
+        let url = MockData.getMockAssets()[index]
+        let backgroundImage = ImageSource.url(url)
         var (members, newCursor) = ClientMemberDisplayable.fromClientsJSONExample(isFeatured: true, cursor: cursor, sortBy: sortBy)
 
         // Initial load, so we add the two examples at the top
@@ -137,7 +138,7 @@ extension MockClientListAdapter {
             members = [ .defaultExample, .custom ] + members
         }
         return ClientListDisplayable(id: "classic-featured" + (id ?? ""),
-                                     listInfo: ClientListDisplayable.ListInfo(title: "Classic featured",
+                                     listInfo: ClientListDisplayable.ListInfo(title: title,
                                                                               subtitle: nil,
                                                                               backgroundImage: backgroundImage,
                                                                               context: context,
