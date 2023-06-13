@@ -11,23 +11,11 @@ import MaisonKit
 import SwiftUI
 import StylableSwiftUI
 
-struct MockOpportunityFormAdapter {
+struct MockOpportunityFormAdapter:AddOpportunityAdapter {
     
     static var clientLists = [ClientListDisplayable]()
     
     public init() {}
-    
-    func getDynamicOpportunityFormFields() -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error> {
-        let data = AnyFormData(data: [:])
-        let form = DynamicOpportunityFormDisplayable(
-            page: self.getFormPage(),
-            data: data
-        )
-        return Just(.success(form))
-            .delay(for: .milliseconds(10), scheduler: DispatchQueue.main)
-            .setFailureType(to: Error.self)
-            .eraseToAnyPublisher()
-    }
     
     private func getFormPage() -> GenericForm.Page<AnyFormData> {
         GenericForm.Page(
@@ -45,6 +33,18 @@ struct MockOpportunityFormAdapter {
                     .text(id: "description", title: "DEscription", placeHolder: "Write your Comment Here", validator: .none,  keyPath: \.description)
                 ])
             ])
+    }
+    
+    func getOpprtunityForm(opportunityId: String?) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        let data = AnyFormData(data: [:])
+        let form = DynamicOpportunityFormDisplayable(
+            page: self.getFormPage(),
+            data: data
+        )
+        return Just(.success(form))
+            .delay(for: .milliseconds(10), scheduler: DispatchQueue.main)
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
     }
     
 }

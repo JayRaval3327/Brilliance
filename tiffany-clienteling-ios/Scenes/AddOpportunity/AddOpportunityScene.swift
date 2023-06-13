@@ -9,10 +9,10 @@ import MaisonKit
 
 struct AddOpportunityScene: Scene {
 
-    private let clientId: String
+    private let opportunityId: String
     
-    init(clientId: String) {
-        self.clientId = clientId
+    init(opportunityId: String) {
+        self.opportunityId = opportunityId
     }
     
     func createViewController() -> AddOpportunityViewController {
@@ -21,8 +21,8 @@ struct AddOpportunityScene: Scene {
 
     func configure(controller: AddOpportunityViewController,
                    using factory: SceneFactory) {
-        let router = DefaultAddOpportunityRouter(controller: controller, factory: factory)
-        let viewModel = AddOpportunityViewModel(router: router, clientId: self.clientId)
+        let router = DefaultGenericFormRouter(controller: controller, factory: factory)
+        let viewModel = AddOpportunityViewModel(router: router, opportunityId: self.opportunityId)
         controller.viewModel = viewModel
     }
 }
