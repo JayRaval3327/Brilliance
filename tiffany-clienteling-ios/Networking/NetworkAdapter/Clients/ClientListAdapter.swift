@@ -114,11 +114,18 @@ extension NetworkAdapter: ClientListAdapter {
     }
     
     func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<DynamicClientListFormDisplayable, ErrorDisplayable>, Error> {
-        self.networking.clientListsControllerGetIOSForms()
-            .unwrapDefaultSuccessResponse()
-            .mapToResultViewModel {
-                return DynamicClientListFormDisplayable(response: $0)
+        let request = {
+            if let listId {
+                return networking.clientListsControllerGetFormClientlist(clientlistId: listId)
+                    .unwrapDefaultSuccessResponse()
+                    .eraseToAnyPublisher()
             }
+            return networking.clientListsControllerGetIOSForms()
+                .unwrapDefaultSuccessResponse()
+                .eraseToAnyPublisher()
+        }()
+        
+        return request.mapToResultViewModel { DynamicClientListFormDisplayable(response: $0) }
     }
 }
 
@@ -163,10 +170,9 @@ extension ClientListSections {
             return ClientListSectionPresentable(clientListSectionDisplayable: clientListSection,
                                                 builder: section.listLevel == .hq ? .paged() : .featured)
         }
-        let personalLists = (result.clientLists.first { $0.listLevel == .personal }?.clientLists ?? [])
-            .map { list in
-                ClientListDisplayable(list, isEditable: true)
-            }
+        let personalLists = result.clientLists.first { $0.listLevel == .personal }?.clientLists.map { list in
+            ClientListDisplayable(list, isEditable: true)
+        } ?? []
         self.init(
             personal: ClientListSectionDisplayable(title: "My Lists",
                                                    listTypeIdentifier: "personal",
@@ -226,6 +232,7 @@ extension ClientListDisplayable {
         let listInfo = ListInfo(title: title,
                                 subtitle: subtitle,
                                 backgroundImage: imageURL.map { .url($0) },
+                                context: listType == ._static ? .static : .dynamic,
                                 tag: tag,
                                 isEditable: isEditable)
         let sortItems: [SortItem]? = result.sort.map { $0.availableSorts.reduce(into: []) {
@@ -292,11 +299,11 @@ extension ClientListDisplayable {
                       sortItems: nil,
                       selectedSortValue: nil)
         } else {
-            let members = clientList.members?.map(ClientMemberDisplayable.init) ?? []
+            let members = clientList.members?.map(ClientMemberDisplayable.init)
             self.init(id: id,
                       listInfo: listInfo,
                       members: members,
-                      totalNumberOfClients: members.count,
+                      totalNumberOfClients: members?.count,
                       sortItems: nil,
                       selectedSortValue: nil,
                       currentListCursor: nil)
