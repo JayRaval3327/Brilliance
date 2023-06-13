@@ -65,6 +65,36 @@ open class ClientelingAPIsAPI: MoyaProvider<MultiTarget> {
 }
 
 extension ClientelingAPIsAPI {
+    /// @summary Get AEM assets.
+    /// @description Get AEM assets.
+    func assetsControllerFindAll() -> AnyPublisher<AssetsControllerFindAllResponses, MoyaError> {
+        let target = AssetsControllerFindAll()
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(AEMAssetsV1.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendBadRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendNotFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
     /// @summary Create a client list.
     /// @description Create a client list.
     func clientListsControllerCreate(contentType: String = "application/json", body: CreateClientList) -> AnyPublisher<ClientListsControllerCreateResponses, MoyaError> {
@@ -182,8 +212,8 @@ extension ClientelingAPIsAPI {
     /// To paginate further results, the next request should specify the original's query page size and cursor -
     /// 
     /// > `GET https://domain.com/path?pageSize=200&cursor=01g5E00001Ned2tQAB`
-    func clientListsControllerFindOne(listId: String, pageSize: Int?, cursor: String?, sort: SortKeyValue?, viewType: ClientListsControllerFindOne.ClientListViewTypeParam?, tabId: String?) -> AnyPublisher<ClientListsControllerFindOneResponses, MoyaError> {
-        let target = ClientListsControllerFindOne(listId: listId, pageSize: pageSize, cursor: cursor, sort: sort, viewType: viewType, tabId: tabId)
+    func clientListsControllerFindOne(listId: String, pageSize: Int?, cursor: String?, sort: SortKeyValue?, viewType: ClientListsControllerFindOne.ClientListViewTypeParam?, tabId: String?, pageIndex: Int?) -> AnyPublisher<ClientListsControllerFindOneResponses, MoyaError> {
+        let target = ClientListsControllerFindOne(listId: listId, pageSize: pageSize, cursor: cursor, sort: sort, viewType: viewType, tabId: tabId, pageIndex: pageIndex)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -199,6 +229,60 @@ extension ClientelingAPIsAPI {
                 case 404:
                     let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
                     return .jSendNotFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Get filter values for a specific client list.
+    /// @description Get filter values for a specific client list.
+    func clientListsControllerGetFormClientlist(clientlistId: String) -> AnyPublisher<ClientListsControllerGetFormClientlistResponses, MoyaError> {
+        let target = ClientListsControllerGetFormClientlist(clientlistId: clientlistId)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(ClientListsFormsJSendSuccess.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendBadRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Get all forms for IOS.
+    /// @description Get all forms for IOS.
+    func clientListsControllerGetIOSForms() -> AnyPublisher<ClientListsControllerGetIOSFormsResponses, MoyaError> {
+        let target = ClientListsControllerGetIOSForms()
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(ClientListsFormsJSendSuccess.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendBadRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
                 case 500:
                     let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
                     return .jSendInternalServerError(val)
@@ -497,36 +581,6 @@ extension ClientelingAPIsAPI {
                 switch response.statusCode {
                 case 200:
                     let val = try response.mkMap(ClientOutreachJSendSuccess.self, using: JSONDecoder.withISO8601Date)
-                    return .status200(val)
-                case 400:
-                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendBadRequestError(val)
-                case 401:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .unauthorizedError(val)
-                case 404:
-                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendNotFoundError(val)
-                case 500:
-                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendInternalServerError(val)
-                default:
-                    throw MoyaError.statusCode(response)
-                }
-            }
-            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
-            .eraseToAnyPublisher()
-    }
-
-    /// @summary Get client's preferences.
-    /// @description Get client's preferences.
-    func clientsControllerFindPreferencesOne(clientId: String) -> AnyPublisher<ClientsControllerFindPreferencesOneResponses, MoyaError> {
-        let target = ClientsControllerFindPreferencesOne(clientId: clientId)
-        return self.buildRequest(for: target)
-            .tryMap { response in
-                switch response.statusCode {
-                case 200:
-                    let val = try response.mkMap(ClientPreferencesJSendSuccess.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 400:
                     let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
@@ -2647,6 +2701,228 @@ extension ClientelingAPIsAPI {
             .eraseToAnyPublisher()
     }
 
+    /// @summary create a Preference.
+    /// @description create a preference.
+    func preferencesControllerCreateClient(recordTypeId: String, validationOnly: Bool?, pageId: Int?, acceptLanguage: String?, contentType: String = "application/json", patchOrPostClient: [ResourceFieldChange]) -> AnyPublisher<PreferencesControllerCreateClientResponses, MoyaError> {
+        let target = PreferencesControllerCreateClient(recordTypeId: recordTypeId, validationOnly: validationOnly, pageId: pageId, acceptLanguage: acceptLanguage, contentType: contentType, patchOrPostClient: patchOrPostClient)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap([RecordUpdateOrCreationIssue].self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 201:
+                    let val = try response.mkMap(DefaultSuccessResponse.self, using: JSONDecoder.withISO8601Date)
+                    return .status201(val)
+                case 204:
+                    let val: Void = ()
+                    return .noContentResponse(val)
+                case 400:
+                    let val = try response.mkMap([RecordUpdateOrCreationIssue].self, using: JSONDecoder.withISO8601Date)
+                    return .status400(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(RecordUpdateOrCreationInternalServerError.self, using: JSONDecoder.withISO8601Date)
+                    return .status500(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary create a Preference.
+    /// @description create a preference.
+    func preferencesControllerCreatePreference(recordTypeId: String, clientId: String, validationOnly: Bool?, pageId: Int?, acceptLanguage: String?, contentType: String = "application/json", patchOrPostClient: [ResourceFieldChange]) -> AnyPublisher<PreferencesControllerCreatePreferenceResponses, MoyaError> {
+        let target = PreferencesControllerCreatePreference(recordTypeId: recordTypeId, clientId: clientId, validationOnly: validationOnly, pageId: pageId, acceptLanguage: acceptLanguage, contentType: contentType, patchOrPostClient: patchOrPostClient)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap([RecordUpdateOrCreationIssue].self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 201:
+                    let val = try response.mkMap(DefaultSuccessResponse.self, using: JSONDecoder.withISO8601Date)
+                    return .status201(val)
+                case 204:
+                    let val: Void = ()
+                    return .noContentResponse(val)
+                case 400:
+                    let val = try response.mkMap([RecordUpdateOrCreationIssue].self, using: JSONDecoder.withISO8601Date)
+                    return .status400(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(RecordUpdateOrCreationInternalServerError.self, using: JSONDecoder.withISO8601Date)
+                    return .status500(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Delete a preference by preference id.
+    /// @description Delete a preference by preference id.
+    func preferencesControllerDelete(preferenceId: String) -> AnyPublisher<PreferencesControllerDeleteResponses, MoyaError> {
+        let target = PreferencesControllerDelete(preferenceId: preferenceId)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(EmptyJSONJSendSuccess.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendBadRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendNotFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Get client's preferences.
+    /// @description Get client's preferences.
+    func preferencesControllerFindPreferencesOne(clientId: String) -> AnyPublisher<PreferencesControllerFindPreferencesOneResponses, MoyaError> {
+        let target = PreferencesControllerFindPreferencesOne(clientId: clientId)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(ClientPreferencesJSendSuccess.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendBadRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendNotFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Get the preference form schema for a record type.
+    /// @description Get the preference form schema.
+    func preferencesControllerGetFormSchema(recordTypeId: String, cRMFieldName: String?, searchValue: String?, acceptLanguage: String?) -> AnyPublisher<PreferencesControllerGetFormSchemaResponses, MoyaError> {
+        let target = PreferencesControllerGetFormSchema(recordTypeId: recordTypeId, cRMFieldName: cRMFieldName, searchValue: searchValue, acceptLanguage: acceptLanguage)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(FormSchema.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Get the preference form schema by its id.
+    /// @description Get the preference form schema by its id.
+    func preferencesControllerGetFormSchemaByResourceId(recordTypeId: String, preferenceId: String, acceptLanguage: String?) -> AnyPublisher<PreferencesControllerGetFormSchemaByResourceIdResponses, MoyaError> {
+        let target = PreferencesControllerGetFormSchemaByResourceId(recordTypeId: recordTypeId, preferenceId: preferenceId, acceptLanguage: acceptLanguage)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(FormSchema.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Update some preferences fields.
+    /// @description Update some preferences fields.
+    func preferencesControllerUpdateClient(preferenceId: String, validationOnly: Bool?, pageId: Int?, acceptLanguage: String?, contentType: String = "application/json", patchOrPostClient: [ResourceFieldChange]) -> AnyPublisher<PreferencesControllerUpdateClientResponses, MoyaError> {
+        let target = PreferencesControllerUpdateClient(preferenceId: preferenceId, validationOnly: validationOnly, pageId: pageId, acceptLanguage: acceptLanguage, contentType: contentType, patchOrPostClient: patchOrPostClient)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap([RecordUpdateOrCreationIssue].self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 204:
+                    let val: Void = ()
+                    return .noContentResponse(val)
+                case 400:
+                    let val = try response.mkMap([RecordUpdateOrCreationIssue].self, using: JSONDecoder.withISO8601Date)
+                    return .status400(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(RecordUpdateOrCreationInternalServerError.self, using: JSONDecoder.withISO8601Date)
+                    return .status500(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
     /// @summary Update link for a one to one consultation.
     /// @description Update a link for a one to one consultation within Bambuser.
     func putConsultationV2ConsultationConnectLinksExternalId(externalId: String, contentType: String = "application/json", updateConnectLinkBody: UpdateConnectLinkBody) -> AnyPublisher<PutConsultationV2ConsultationConnectLinksExternalIdResponses, MoyaError> {
@@ -2846,121 +3122,6 @@ extension ClientelingAPIsAPI {
                 case 500:
                     let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
                     return .jSendInternalServerError(val)
-                default:
-                    throw MoyaError.statusCode(response)
-                }
-            }
-            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
-            .eraseToAnyPublisher()
-    }
-
-    /// @summary Get a list of transactions.
-    /// @description Get a list of transactions.
-    func transactionsControllerFindAll(clientId: String?) -> AnyPublisher<TransactionsControllerFindAllResponses, MoyaError> {
-        let target = TransactionsControllerFindAll(clientId: clientId)
-        return self.buildRequest(for: target)
-            .tryMap { response in
-                switch response.statusCode {
-                case 200:
-                    let val = try response.mkMap(TransactionsJSendSuccess.self, using: JSONDecoder.withISO8601Date)
-                    return .status200(val)
-                case 400:
-                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendBadRequestError(val)
-                case 401:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .unauthorizedError(val)
-                case 500:
-                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendInternalServerError(val)
-                default:
-                    throw MoyaError.statusCode(response)
-                }
-            }
-            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
-            .eraseToAnyPublisher()
-    }
-
-    /// @summary Get a list of transactions.
-    /// @description Get a list of transactions.
-    func transactionsControllerFindAllV2(transactionIds: String?, paymentIds: String?) -> AnyPublisher<TransactionsControllerFindAllV2Responses, MoyaError> {
-        let target = TransactionsControllerFindAllV2(transactionIds: transactionIds, paymentIds: paymentIds)
-        return self.buildRequest(for: target)
-            .tryMap { response in
-                switch response.statusCode {
-                case 200:
-                    let val = try response.mkMap(TransactionsV2.self, using: JSONDecoder.withISO8601Date)
-                    return .status200(val)
-                case 400:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .badRequestError(val)
-                case 401:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .unauthorizedError(val)
-                case 404:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .notFoundError(val)
-                case 500:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .internalServerError(val)
-                default:
-                    throw MoyaError.statusCode(response)
-                }
-            }
-            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
-            .eraseToAnyPublisher()
-    }
-
-    /// @summary Get a transaction by id.
-    func transactionsControllerFindOne(transactionId: String, externalImages: Bool?) -> AnyPublisher<TransactionsControllerFindOneResponses, MoyaError> {
-        let target = TransactionsControllerFindOne(transactionId: transactionId, externalImages: externalImages)
-        return self.buildRequest(for: target)
-            .tryMap { response in
-                switch response.statusCode {
-                case 200:
-                    let val = try response.mkMap(TransactionJSendSuccess.self, using: JSONDecoder.withISO8601Date)
-                    return .status200(val)
-                case 400:
-                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendBadRequestError(val)
-                case 401:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .unauthorizedError(val)
-                case 404:
-                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendNotFoundError(val)
-                case 500:
-                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendInternalServerError(val)
-                default:
-                    throw MoyaError.statusCode(response)
-                }
-            }
-            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
-            .eraseToAnyPublisher()
-    }
-
-    /// @summary Get an transaction by id
-    func transactionsControllerFindOneV2(transactionId: String) -> AnyPublisher<TransactionsControllerFindOneV2Responses, MoyaError> {
-        let target = TransactionsControllerFindOneV2(transactionId: transactionId)
-        return self.buildRequest(for: target)
-            .tryMap { response in
-                switch response.statusCode {
-                case 200:
-                    let val = try response.mkMap(TransactionV2.self, using: JSONDecoder.withISO8601Date)
-                    return .status200(val)
-                case 400:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .badRequestError(val)
-                case 401:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .unauthorizedError(val)
-                case 404:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .notFoundError(val)
-                case 500:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .internalServerError(val)
                 default:
                     throw MoyaError.statusCode(response)
                 }

@@ -7,16 +7,16 @@
 import Foundation
 import Combine
 
-enum TransactionsControllerFindOneV2Responses {
-    case status200(TransactionV2)
-    case badRequestError(JSON)
+enum PreferencesControllerFindPreferencesOneResponses {
+    case status200(ClientPreferencesJSendSuccess)
+    case jSendBadRequestError(JSendFail)
     case unauthorizedError(JSON)
-    case notFoundError(JSON)
-    case internalServerError(JSON)
+    case jSendNotFoundError(JSendFail)
+    case jSendInternalServerError(JSendError)
 }
 
-extension Publisher where Output == TransactionsControllerFindOneV2Responses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, TransactionV2> {
+extension Publisher where Output == PreferencesControllerFindPreferencesOneResponses {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, ClientPreferencesJSendSuccess> {
         self.tryMap { response in
             switch response {
             case .status200(let value):

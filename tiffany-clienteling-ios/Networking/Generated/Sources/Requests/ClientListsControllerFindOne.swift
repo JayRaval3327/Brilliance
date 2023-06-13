@@ -91,14 +91,17 @@ struct ClientListsControllerFindOne: TargetType {
     /// 
     /// Note: If you choose the client view type `classic`, this parameter will be ignored.
     let tabId: String?
+    ///The index of the page to query. Counting starts from 0
+    let pageIndex: Int?
 
-    init(listId: String, pageSize: Int?, cursor: String?, sort: SortKeyValue?, viewType: ClientListsControllerFindOne.ClientListViewTypeParam?, tabId: String?) {
+    init(listId: String, pageSize: Int?, cursor: String?, sort: SortKeyValue?, viewType: ClientListsControllerFindOne.ClientListViewTypeParam?, tabId: String?, pageIndex: Int?) {
         self.listId = listId
         self.pageSize = pageSize
         self.cursor = cursor
         self.sort = sort
         self.viewType = viewType
         self.tabId = tabId
+        self.pageIndex = pageIndex
     }
 
     var headers: [String: String]? {
@@ -140,6 +143,10 @@ struct ClientListsControllerFindOne: TargetType {
                             isDeepObject: false)
         queryEncoder.encode(self.tabId,
                             forKey: "tabId",
+                            explode: true,
+                            isDeepObject: false)
+        queryEncoder.encode(self.pageIndex,
+                            forKey: "pageIndex",
                             explode: true,
                             isDeepObject: false)
         // We pass in empty parameters because they are encoded by URLQueryEncoder

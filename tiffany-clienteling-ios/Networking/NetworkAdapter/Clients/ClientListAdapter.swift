@@ -6,24 +6,45 @@ import MaisonKit
 import MaisonKitUI
 
 extension NetworkAdapter: ClientListAdapter {
-    func upsertClientList(listId: String?, listName: String, listMemberIds: [String]) -> ClientListDisplayableResultPublisher {
-        let createListInterface = CreateClientList(listType: .personal, memberIds: listMemberIds, name: listName)
+    
+    func upsertClientList(listId: String?, listName: String, listMemberIds: [String]) -> MaisonKit.ClientListDisplayableResultPublisher {
+        Fail(error: NotImplementedError()).eraseToAnyPublisher()
+    }
+    
+    func upsertClientList(listId: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
+        let createListInterface = {
+            switch context {
+            case .static(let listName, let listMembersIds):
+                return CreateClientList(listlevel: .personal,
+                                        memberIds: listMembersIds,
+                                        name: listName)
+            case .dynamic(let data):
+                return CreateClientList(criteria: ResourceFieldChange.createChanges(from: data.data),
+                                        listlevel: .manager,
+                                        name: data.listName)
+            }
+        }()
+        return self.upsertClientList(listId: listId, createListInterface: createListInterface)
+    }
+    
+    func upsertClientList(listId: String?, createListInterface: CreateClientList) -> ClientListDisplayableResultPublisher {
         if let listId = listId {
             return self.networking.clientListsControllerPut(listId: listId, body: createListInterface)
                 .flatMap { [networking] _ in
                     // Refresh the whole list
                     return networking.clientListsControllerFindOne(listId: listId,
-                                                                   pageSize: listMemberIds.count,
+                                                                   pageSize: nil,
                                                                    cursor: nil,
                                                                    sort: nil,
                                                                    viewType: nil,
-                                                                   tabId: nil)
+                                                                   tabId: nil,
+                                                                   pageIndex: nil)
                 }
                 .unwrapDefaultSuccessResponse()
                 .mapToResultViewModel { list in
                     return ClientListDisplayable(list.data.result)
                 }
-        }
+            }
 
         return self.networking.clientListsControllerCreate(body: createListInterface)
             .unwrapDefaultSuccessResponse()
@@ -33,7 +54,8 @@ extension NetworkAdapter: ClientListAdapter {
                                                                cursor: nil,
                                                                sort: nil,
                                                                viewType: nil,
-                                                               tabId: nil)
+                                                               tabId: nil,
+                                                               pageIndex: nil)
                 .unwrapDefaultSuccessResponse()
             }
             .mapToResultViewModel { list in
@@ -47,8 +69,9 @@ extension NetworkAdapter: ClientListAdapter {
                                                             pageSize: 200,
                                                             cursor: cursor,
                                                             sort: apiSort,
-                                                            viewType: .tabs,
-                                                            tabId: tabID)
+                                                            viewType: nil,
+                                                            tabId: tabID,
+                                                            pageIndex: nil)
         .unwrapDefaultSuccessResponse()
         .mapToResultViewModel { client in
             return ClientListDisplayable(client.data.result)
@@ -61,11 +84,12 @@ extension NetworkAdapter: ClientListAdapter {
                                                             pageSize: 500,
                                                             cursor: nil,
                                                             sort: nil,
-                                                            viewType: .classic,
-                                                            tabId: nil)
+                                                            viewType: nil,
+                                                            tabId: nil,
+                                                            pageIndex: nil)
         .unwrapDefaultSuccessResponse()
         .mapToResultViewModel { client in
-            return client.data.result.items.members.map { ClientMemberDisplayable(from: $0 )}
+            return client.data.result.items.members?.map { ClientMemberDisplayable(from: $0 )} ?? []
         }
     }
 
@@ -88,6 +112,31 @@ extension NetworkAdapter: ClientListAdapter {
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { _ in }
     }
+    
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<DynamicClientListFormDisplayable, ErrorDisplayable>, Error> {
+        self.networking.clientListsControllerGetIOSForms()
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel {
+                return DynamicClientListFormDisplayable(response: $0)
+            }
+    }
+}
+
+extension DynamicClientListFormDisplayable {
+    init(response: ClientListsFormsJSendSuccess) {
+        let sections = response.data.result
+        self.init(
+            page: GenericForm.Page(id: "dynamic", sections: sections.map(GenericForm.Section.init)),
+            rules: .create(sections: sections),
+            data: AnyFormData(data: sections.formFieldAsDynamicData)
+        )
+    }
+}
+
+extension Array where Element == FormSchemaSection {
+    var formFieldAsDynamicData: [String: Any] {
+        return FormSchema(pages: [FormSchemaPage(pageId: 0, sections: self)]).formFieldsAsDynamicData
+    }
 }
 
 // MARK: - Client List
@@ -97,34 +146,33 @@ extension ClientMemberDisplayable {
         let clientId = iClientListMember.clientId
         let client = MemberRowDisplayable(id: clientId, from: iClientListMember)
         self.init(listMemberID: memberId ?? clientId, client: client, quickActions: [
-            .outreachMenuAction(clientId: clientId),
-            MenuAction(localizedTitle: "Present any Route",
-                       preferredPresentationStyle: .modal(detents: [.medium(), .large()]),
-                       routeDescriptorFactory: { _ in
-                EmptyRouteDescriptor()
-            }),
-            MenuAction(localizedTitle: "Do any action", action: {
-                ToastView.show(text: "Action performed!", style: .success)
-            }),
-            MenuAction(localizedTitle: "Present any Scene", sceneFactory: { _ in
-                EmptyScene()
-            })
+            .outreachMenuAction(clientId: clientId)
         ])
     }
 }
 
 extension ClientListSections {
-    init(from iClientLists: ClientLists) {
-        let personalLists = iClientLists.personal?.map { ClientListDisplayable($0, listType: .personal, totalMembers: nil) }
-        let featuredLists = iClientLists.featured?.map { ClientListDisplayable($0, listType: .featured, totalMembers: nil) }
-
-        let featured = ClientListSectionDisplayable(title: MKLocalizedString("Featured lists",
-                                                                             comment: "The title for featured lists"),
-                                                    listTypeIdentifier: "featured", clientLists: featuredLists ?? [])
-        let personal = ClientListSectionDisplayable(title: MKLocalizedString("My lists",
-                                                                             comment: "The title for personal lists"),
-                                                    listTypeIdentifier: "personal", clientLists: personalLists ?? [])
-        self.init(featured: featured, personal: personal)
+    init(from result: ClientListsResult) {
+        let clientListSections = result.clientLists.filter { $0.listLevel != .personal}.map { section in
+            let clientListSection = ClientListSectionDisplayable(title: section.listLevel.rawValue,
+                                                                 actions: section.isEditable ? [.createStaticAndDynamicListsMenuAction()] : [],
+                                                                 listTypeIdentifier: section.listLevel.rawValue,
+                                                                 clientLists: section.clientLists.map {
+                ClientListDisplayable($0, isEditable: section.isEditable)
+            })
+            return ClientListSectionPresentable(clientListSectionDisplayable: clientListSection,
+                                                builder: section.listLevel == .hq ? .paged() : .featured)
+        }
+        let personalLists = (result.clientLists.first { $0.listLevel == .personal }?.clientLists ?? [])
+            .map { list in
+                ClientListDisplayable(list, isEditable: true)
+            }
+        self.init(
+            personal: ClientListSectionDisplayable(title: "My Lists",
+                                                   listTypeIdentifier: "personal",
+                                                   clientLists: personalLists),
+            allSections: clientListSections
+        )
     }
 }
 
@@ -166,17 +214,6 @@ extension FeaturedList: ClientListDisplayableInitializable {
 }
 
 extension ClientListDisplayable {
-    init(_ list: ClientListDisplayableInitializable, listType: ListType, totalMembers: Int?) {
-        let info = ListInfo(title: list.title,
-                            subtitle: list.subtitle,
-                            backgroundImage: list.heroImageURL.map { .url($0) },
-                            tag: list.tag,
-                            isEditable: list.isEditable)
-        self.init(id: list.id, listInfo: info, totalNumberOfClients: totalMembers)
-    }
-}
-
-extension ClientListDisplayable {
     init(_ result: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult, listType: ListType? = nil) {
         let iClientList = result.items
         let id = iClientList.id
@@ -209,7 +246,7 @@ extension ClientListDisplayable {
                       sortItems: sortItems,
                       selectedSortValue: selectedSortValue)
         } else {
-            let members = iClientList.members.map(ClientMemberDisplayable.init)
+            let members = iClientList.members?.map(ClientMemberDisplayable.init) ?? []
             self.init(id: id,
                       listInfo: listInfo,
                       members: members,
@@ -217,6 +254,52 @@ extension ClientListDisplayable {
                       sortItems: sortItems,
                       selectedSortValue: selectedSortValue,
                       currentListCursor: iClientList.nextCursor)
+        }
+    }
+}
+extension ClientListDisplayable {
+    init(_ list: ClientListDisplayableInitializable, listType: ListType, totalMembers: Int?) {
+        let info = ListInfo(title: list.title,
+                            subtitle: list.subtitle,
+                            backgroundImage: list.heroImageURL.map { .url($0) },
+                            tag: list.tag,
+                            isEditable: list.isEditable)
+        self.init(id: list.id, listInfo: info, totalNumberOfClients: totalMembers)
+    }
+}
+
+extension ClientListDisplayable {
+    init(_ clientList: ClientList, isEditable: Bool, listType: ListType? = nil) {
+        let id = clientList.id
+        let title = clientList.header.title
+        let subtitle = clientList.header.description
+        let imageURL = clientList.header.imageURL
+        let tag = clientList.header.tag
+        let listInfo = ListInfo(title: title,
+                                subtitle: subtitle,
+                                backgroundImage: imageURL.map { .url($0) },
+                                tag: tag,
+                                isEditable: isEditable)
+        if let tabs = clientList.tabs {
+            let tabs = tabs.map { ClientMemberListTab(id: $0.id,
+                                                      name: MKLocalizedString($0.title, comment: "The title of the list tab"),
+                                                      members: $0.members.map { ClientMemberDisplayable(from: $0) },
+                                                      currentTabCursor: $0.nextCursor,
+                                                      totalNumberOfClients: $0.totalMembers ?? $0.members.count) }
+            self.init(id: id,
+                      listInfo: listInfo,
+                      tabs: tabs,
+                      sortItems: nil,
+                      selectedSortValue: nil)
+        } else {
+            let members = clientList.members?.map(ClientMemberDisplayable.init) ?? []
+            self.init(id: id,
+                      listInfo: listInfo,
+                      members: members,
+                      totalNumberOfClients: members.count,
+                      sortItems: nil,
+                      selectedSortValue: nil,
+                      currentListCursor: nil)
         }
     }
 }
@@ -287,6 +370,65 @@ extension ClientLabel.ClientLabelType {
             return .secondary
         case .quarternary:
             return .secondary
+        }
+    }
+}
+
+extension ResourceFieldChange {
+
+    static let defaultBirthdayYear = 1901
+
+    static func createChanges(from data: [String: Any?]) -> [ResourceFieldChange] {
+        data.compactMap { key, value in
+            Self.createChange(key: key, value: value)
+        }
+    }
+    // swiftlint:disable:next cyclomatic_complexity
+    private static func createChange(key: String, value: Any?) -> ResourceFieldChange? {
+        switch value {
+        case .none:
+            // If the value is nil, it's a deletion
+            return ResourceFieldChange(fieldId: key)
+
+        case let bool as Bool:
+            return ResourceFieldChange(fieldId: key, value: .bool(bool))
+
+        case let date as DateContext:
+            let formatter = date.isDateOnly ? DateFormatter.utcDateOnly : DateFormatter.iso8601Full
+            return ResourceFieldChange(fieldId: key, value: .string(formatter.string(from: date.date)))
+
+        case let birthday as Birthday:
+            let dateComponents = DateComponents(calendar: .gregorian,
+                                                timeZone: TimeZone(secondsFromGMT: 0),
+                                                year: birthday.year ?? Self.defaultBirthdayYear,
+                                                month: birthday.month,
+                                                day: birthday.day)
+            guard let date = dateComponents.date else { return nil }
+            return ResourceFieldChange(fieldId: key, value: .string(DateFormatter.utcDateOnly.string(from: date)))
+
+        case let carousel as [ImageCarouselData]:
+            return ResourceFieldChange(fieldId: key, value: .stringArray(carousel.map { $0.id }))
+
+        case let singleCarousel as ImageCarouselData:
+            return ResourceFieldChange(fieldId: key, value: .string(singleCarousel.id))
+
+        case let multiPicklist as [SelectionListItem]:
+            return ResourceFieldChange(fieldId: key, value: .stringArray(multiPicklist.map { $0.id }))
+
+        case let singlePicklist as SelectionListItem:
+            return ResourceFieldChange(fieldId: key, value: .string(singlePicklist.id))
+
+        case let text as String:
+            return ResourceFieldChange(fieldId: key, value: .string(text))
+
+        case let number as Double:
+            return ResourceFieldChange(fieldId: key, value: .double(number))
+
+        case let data as Data:
+            return ResourceFieldChange(fieldId: key, value: .string(data.base64EncodedString()))
+
+        default:
+            return nil
         }
     }
 }

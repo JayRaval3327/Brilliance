@@ -60,10 +60,10 @@ extension NetworkAdapter: Client360Adapter {
     }
 
     func getPreferences(clientId: String) -> AnyPublisher<Result<Client360Displayable.Preferences, ErrorDisplayable>, Error> {
-        return self.networking.clientsControllerFindPreferencesOne(clientId: clientId)
+        return self.networking.preferencesControllerFindPreferencesOne(clientId: clientId)
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { preferences in
-                return Client360Displayable.Preferences(preferences.data.result)
+                return Client360Displayable.Preferences(items: [])
             }
     }
 
@@ -164,12 +164,12 @@ extension Client360Displayable.Notes {
     }
 }
 
-extension Client360Displayable.Preferences {
-    init(_ preference: ClientPreferences) {
-        let preferences = preference.preferences.map { TypedField(from: $0) }
-        self.init(items: preferences)
-    }
-}
+//extension Client360Displayable.Preferences {
+//    init(_ preference: ClientPreferences) {
+//        let preferences = preference.preferences!.map { TypedField(from: $0) }
+//        self.init(items: preferences)
+//    }
+//}
 
 extension Client360Displayable.Details {
     init(_ iClient: ClientDetails) {

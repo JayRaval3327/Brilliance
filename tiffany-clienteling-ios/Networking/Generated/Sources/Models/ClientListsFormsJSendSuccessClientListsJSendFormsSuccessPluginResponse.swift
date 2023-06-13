@@ -6,10 +6,10 @@
 
 import Foundation
 
-struct TransactionJSendSuccessPluginResponse: Codable, Equatable {
+struct ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse: Codable, Equatable {
 
     let actionId: String
-    let result: Transaction
+    let result: [FormSchemaSection]
     let source: String
 
     enum CodingKeys: String, CodingKey {
@@ -18,7 +18,7 @@ struct TransactionJSendSuccessPluginResponse: Codable, Equatable {
         case source = "source"
     }
 
-    init(actionId: String, result: Transaction, source: String) {
+    init(actionId: String, result: [FormSchemaSection], source: String) {
         self.actionId = actionId
         self.result = result
         self.source = source
@@ -27,7 +27,7 @@ struct TransactionJSendSuccessPluginResponse: Codable, Equatable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.actionId = try container.mkDecode(String.self, forKey: .actionId)
-        self.result = try container.mkDecode(Transaction.self, forKey: .result)
+        self.result = try container.mkDecode([FormSchemaSection].self, forKey: .result)
         self.source = try container.mkDecode(String.self, forKey: .source)
     }
 }

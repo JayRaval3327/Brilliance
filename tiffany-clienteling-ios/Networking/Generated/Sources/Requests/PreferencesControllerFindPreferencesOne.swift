@@ -9,7 +9,7 @@ import Moya
 
 /// @summary Get client's preferences.
 /// @description Get client's preferences.
-struct ClientsControllerFindPreferencesOne: TargetType {
+struct PreferencesControllerFindPreferencesOne: TargetType {
     ///The client ID to get details of
     let clientId: String
 
@@ -38,11 +38,11 @@ struct ClientsControllerFindPreferencesOne: TargetType {
     }
 
     var baseURL: URL {
-        return Server.selectedServerForOperationName("ClientsControllerFindPreferencesOne").url
+        return Server.selectedServerForOperationName("PreferencesControllerFindPreferencesOne").url
     }
 }
 
-extension ClientsControllerFindPreferencesOne: AccessTokenAuthorizable {
+extension PreferencesControllerFindPreferencesOne: AccessTokenAuthorizable {
     var authorizationType: AuthorizationType? {
         return .bearer
     }

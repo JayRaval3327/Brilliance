@@ -7,16 +7,16 @@
 import Foundation
 import Combine
 
-enum ClientsControllerFindPreferencesOneResponses {
-    case status200(ClientPreferencesJSendSuccess)
+enum PreferencesControllerDeleteResponses {
+    case status200(EmptyJSONJSendSuccess)
     case jSendBadRequestError(JSendFail)
     case unauthorizedError(JSON)
     case jSendNotFoundError(JSendFail)
     case jSendInternalServerError(JSendError)
 }
 
-extension Publisher where Output == ClientsControllerFindPreferencesOneResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, ClientPreferencesJSendSuccess> {
+extension Publisher where Output == PreferencesControllerDeleteResponses {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, EmptyJSONJSendSuccess> {
         self.tryMap { response in
             switch response {
             case .status200(let value):

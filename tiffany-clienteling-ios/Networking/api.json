@@ -8,7 +8,7 @@
   "servers": [
     {
       "x-name": "Development",
-      "url": "https://apis.dev.lvmh.clienteling.lvmhda.com",
+      "url": "https://dev-brilliance.tiffany.com",
       "description": "Development server"
     },
     {
@@ -948,6 +948,9 @@
           },
           {
             "$ref": "#/components/parameters/ReloadTabIndexParam"
+          },
+          {
+            "$ref": "#/components/parameters/PageIndexQueryParam"
           }
         ],
         "responses": {
@@ -1051,6 +1054,79 @@
           },
           "404": {
             "$ref": "#/components/responses/JSendNotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "ClientLists"
+        ]
+      }
+    },
+    "/clientlists/v1/lists/clients/form/ios": {
+      "get": {
+        "operationId": "ClientListsController_getIOSForms",
+        "summary": "Get all forms for IOS.",
+        "description": "Get all forms for IOS.",
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientListsFormsJSendSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "ClientLists"
+        ]
+      }
+    },
+    "/clientlists/v1/lists/clients/form/ios/{clientlistId}": {
+      "get": {
+        "operationId": "ClientListsController_getFormClientlist",
+        "summary": "Get filter values for a specific client list.",
+        "description": "Get filter values for a specific client list.",
+        "parameters": [
+          {
+            "name": "clientlistId",
+            "description": "The Id of the clientlist",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientListsFormsJSendSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
           },
           "500": {
             "$ref": "#/components/responses/JSendInternalServerError"
@@ -1499,7 +1575,7 @@
     },
     "/clients/v1/clients/{clientId}/preferences": {
       "get": {
-        "operationId": "ClientsController_findPreferencesOne",
+        "operationId": "PreferencesController_findPreferencesOne",
         "summary": "Get client's preferences.",
         "description": "Get client's preferences.",
         "parameters": [
@@ -1584,6 +1660,466 @@
         },
         "tags": [
           "Clients"
+        ]
+      }
+    },
+    "/clients/v1/clients/{clientId}/preferences/{recordTypeId}": {
+      "post": {
+        "operationId": "PreferencesController_createPreference",
+        "summary": "create a Preference.",
+        "description": "create a preference.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "name": "recordTypeId",
+            "description": "The ID of the recordType",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "validationOnly",
+            "description": "Will only validate client changes if set to true (and not save data in CRM).",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "pageId",
+            "description": "Id of the form page to validate. This parameter is to use with validateOnly.",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "clientId",
+            "description": "The client ID to get preferences of",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/PatchOrPostClient"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordUpdateOrCreationIssue"
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Successful resource creation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DefaultSuccessResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "$ref": "#/components/responses/NoContentResponse"
+          },
+          "400": {
+            "description": "Bad Request Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordUpdateOrCreationIssue"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordUpdateOrCreationInternalServerError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Clients"
+        ]
+      }
+    },
+    "/clients/v1/clients/preferences/forms/schema/{recordTypeId}": {
+      "get": {
+        "operationId": "PreferencesController_getFormSchema",
+        "summary": "Get the preference form schema for a record type.",
+        "description": "Get the preference form schema.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "name": "recordTypeId",
+            "description": "The ID of the recordType",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "CRMFieldName",
+            "description": "CRM field name used to populated the corresponding form field.",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "searchValue",
+            "description": "Value used to search for clients. It will be populated in a form field.",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormSchema"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Preferences"
+        ]
+      }
+    },
+    "/clients/v1/clients/preferences/forms/schema/{recordTypeId}/{preferenceId}": {
+      "get": {
+        "operationId": "PreferencesController_getFormSchemaByResourceId",
+        "summary": "Get the preference form schema by its id.",
+        "description": "Get the preference form schema by its id.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "name": "recordTypeId",
+            "description": "The ID of the recordType",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "preferenceId",
+            "description": "The preference ID to get details of",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormSchema"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Preferences"
+        ]
+      }
+    },
+    "/clients/v1/clients/preferences/{recordTypeId}": {
+      "post": {
+        "operationId": "PreferencesController_createClient",
+        "summary": "create a Preference.",
+        "description": "create a preference.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "name": "recordTypeId",
+            "description": "The ID of the recordType",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "validationOnly",
+            "description": "Will only validate client changes if set to true (and not save data in CRM).",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "pageId",
+            "description": "Id of the form page to validate. This parameter is to use with validateOnly.",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/PatchOrPostClient"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordUpdateOrCreationIssue"
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Successful resource creation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DefaultSuccessResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "$ref": "#/components/responses/NoContentResponse"
+          },
+          "400": {
+            "description": "Bad Request Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordUpdateOrCreationIssue"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordUpdateOrCreationInternalServerError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Preferences"
+        ]
+      }
+    },
+    "/clients/v1/clients/preferences/{preferenceId}": {
+      "patch": {
+        "operationId": "PreferencesController_updateClient",
+        "summary": "Update some preferences fields.",
+        "description": "Update some preferences fields.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "name": "preferenceId",
+            "description": "The ID of the preference",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "validationOnly",
+            "description": "Will only validate client changes if set to true (and not save data in CRM).",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "pageId",
+            "description": "Id of the form page to validate. This parameter is to use with validateOnly.",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/PatchOrPostClient"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordUpdateOrCreationIssue"
+                  }
+                }
+              }
+            }
+          },
+          "204": {
+            "$ref": "#/components/responses/NoContentResponse"
+          },
+          "400": {
+            "description": "Bad Request Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordUpdateOrCreationIssue"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordUpdateOrCreationInternalServerError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Preferences"
+        ]
+      },
+      "delete": {
+        "operationId": "PreferencesController_delete",
+        "summary": "Delete a preference by preference id.",
+        "description": "Delete a preference by preference id.",
+        "parameters": [
+          {
+            "name": "preferenceId",
+            "description": "The preference ID to delete.",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmptyJSONJSendSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/JSendNotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Preferences"
         ]
       }
     },
@@ -3693,6 +4229,40 @@
         ]
       }
     },
+    "/outreach/v1/assets": {
+      "get": {
+        "operationId": "AssetsController_findAll",
+        "summary": "Get AEM assets.",
+        "description": "Get AEM assets.",
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AEMAssetsV1"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/JSendNotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Asset"
+        ]
+      }
+    },
     "/products/v1/products/{productIdsOrUpcs}": {
       "get": {
         "summary": "Get the details of a product, a product master or a bundle",
@@ -4283,197 +4853,6 @@
         },
         "tags": [
           "Products"
-        ]
-      }
-    },
-    "/transactions/v1/transactions": {
-      "get": {
-        "operationId": "TransactionsController_findAll",
-        "summary": "Get a list of transactions.",
-        "description": "Get a list of transactions.",
-        "parameters": [
-          {
-            "name": "clientId",
-            "description": "Client ID to filter the results by.",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "2XX Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TransactionsJSendSuccess"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/JSendBadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "500": {
-            "$ref": "#/components/responses/JSendInternalServerError"
-          }
-        },
-        "tags": [
-          "Transactions"
-        ]
-      }
-    },
-    "/transactions/v1/transactions/{transactionId}": {
-      "get": {
-        "operationId": "TransactionsController_findOne",
-        "summary": "Get a transaction by id.",
-        "parameters": [
-          {
-            "name": "transactionId",
-            "description": "Transcation ID to get details of",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "externalImages",
-            "description": "Determines if the images of the items in the result will be the ones from the response, or should they be fetched from an external site.",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "boolean"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "2XX Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TransactionJSendSuccess"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/JSendBadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/JSendNotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/JSendInternalServerError"
-          }
-        },
-        "tags": [
-          "Transactions"
-        ]
-      }
-    },
-    "/transactions/v2/transactions": {
-      "get": {
-        "operationId": "TransactionsController_findAllV2",
-        "summary": "Get a list of transactions.",
-        "description": "Get a list of transactions.",
-        "parameters": [
-          {
-            "name": "transactionIds",
-            "description": "Comma separated list of transaction ids",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "paymentIds",
-            "description": "Comma separated list of transaction payment ids",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "2XX Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TransactionsV2"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Transactions"
-        ]
-      }
-    },
-    "/transactions/v2/transactions/{transactionId}": {
-      "get": {
-        "operationId": "TransactionsController_findOneV2",
-        "summary": "Get an transaction by id",
-        "parameters": [
-          {
-            "name": "transactionId",
-            "description": "Transaction id (= order id)",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "2XX Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TransactionV2"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Transactions"
         ]
       }
     },
@@ -6619,15 +6998,15 @@
       "ClientPreferences": {
         "type": "object",
         "properties": {
-          "preferences": {
+          "tabs": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/TypedValue"
+              "$ref": "#/components/schemas/ClientPreferencesTab"
             }
           }
         },
         "required": [
-          "preferences"
+          "tabs"
         ]
       },
       "SearchScope": {
@@ -6670,6 +7049,73 @@
           "type",
           "CRMFieldName",
           "value"
+        ]
+      },
+      "ClientPreferencesTab": {
+        "type": "object",
+        "properties": {
+          "tabName": {
+            "type": "string"
+          },
+          "tabDescripction": {
+            "type": "string"
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientPreferencesTabSection"
+            }
+          }
+        },
+        "required": [
+          "tabName",
+          "sections"
+        ]
+      },
+      "ClientPreferencesTabSection": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "recordTypeId": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientPreferencesTabSectionRecord"
+            }
+          }
+        },
+        "required": [
+          "records",
+          "recordTypeId"
+        ]
+      },
+      "ClientPreferencesTabSectionRecord": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "recordId": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypedValue"
+            }
+          }
+        },
+        "required": [
+          "recordId",
+          "values",
+          "title"
         ]
       },
       "NpsFeedbacks": {
@@ -7952,6 +8398,49 @@
           "templates"
         ]
       },
+      "AEMAsset": {
+        "type": "object",
+        "properties": {
+          "folderPath": {
+            "type": "string",
+            "example": "brilliance/images"
+          },
+          "originalHeight": {
+            "type": "string",
+            "example": 3300
+          },
+          "size": {
+            "type": "string",
+            "example": "4.45 MB"
+          },
+          "url": {
+            "type": "string",
+            "example": "//media.tiffany.com/is/image/tiffanydmqaperf/HJ_731"
+          },
+          "originalWidth": {
+            "type": "string",
+            "example": 2550
+          },
+          "assetType": {
+            "type": "string",
+            "example": "image/jpeg"
+          }
+        }
+      },
+      "AEMAssetsV1": {
+        "type": "object",
+        "properties": {
+          "assets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AEMAsset"
+            }
+          }
+        },
+        "required": [
+          "assets"
+        ]
+      },
       "TransactionItem": {
         "type": "object",
         "properties": {
@@ -8381,6 +8870,340 @@
           "refunded"
         ]
       },
+      "JewelleryBoxSpendingBreakdown": {
+        "type": "object",
+        "properties": {
+          "ecmId": {
+            "type": "string",
+            "description": "User ECM Id",
+            "example": 12458186
+          },
+          "spendingBreakdown": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/BreakdownMultiValueCircular"
+                },
+                {
+                  "$ref": "#/components/schemas/BreakdownListStat"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "multiValueCircular": "#/components/schemas/BreakdownMultiValueCircular",
+                  "listStat": "#/components/schemas/BreakdownListStat"
+                }
+              }
+            }
+          }
+        }
+      },
+      "JewelleryBoxBreakdown": {
+        "type": "object",
+        "properties": {
+          "spendingBreakdown": {
+            "$ref": "#/components/schemas/JewelleryBoxSpendingBreakdown"
+          }
+        }
+      },
+      "BreakdownType": {
+        "type": "string",
+        "enum": [
+          "multiValueCircular",
+          "listStat"
+        ]
+      },
+      "BreakdownListStat": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/BreakdownType",
+            "example": "listStat"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BreakdownListStatItem"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "items"
+        ]
+      },
+      "BreakdownListStatItem": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "icon",
+          "title"
+        ]
+      },
+      "BreakdownMultiValueCircular": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/BreakdownType",
+            "example": "multiValueCircular"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BreakdownMultiValueCircularItem"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "items"
+        ]
+      },
+      "BreakdownMultiValueCircularItem": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "example": 0.55
+          },
+          "icon": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "icon",
+          "color",
+          "title"
+        ]
+      },
+      "OrderLine": {
+        "type": "object",
+        "properties": {
+          "orderNumber": {
+            "type": "string",
+            "example": "01234567SK-1234567"
+          },
+          "orderLineKey": {
+            "type": "string",
+            "example": "01234567SK179552411000"
+          },
+          "derivedFromOrderLineKey": {
+            "type": "string",
+            "example": "01234567SK179552411000"
+          },
+          "orderLineStatus": {
+            "type": "string",
+            "example": "Closed"
+          },
+          "customerMessageStatus": {
+            "type": "string",
+            "example": "Closed"
+          },
+          "sku": {
+            "type": "string",
+            "example": 17955241
+          },
+          "productDescription": {
+            "type": "string",
+            "example": "AA FRAME 5X7"
+          },
+          "productImageURL": {
+            "type": "string",
+            "example": "http://media.example.com/is/image/stage/17955241_123456_ED?wid=250&amp;hei=250&amp;defaultImage=NoImageAvailable"
+          },
+          "productDepartment": {
+            "type": "string",
+            "example": "EARRINGS"
+          },
+          "discountUSD": {
+            "type": "number",
+            "example": 0
+          },
+          "discountLocal": {
+            "type": "number",
+            "example": 0
+          },
+          "unitPriceUSD": {
+            "type": "number",
+            "example": 0
+          },
+          "unitPriceLocal": {
+            "type": "number",
+            "example": 0
+          },
+          "quantity": {
+            "type": "integer",
+            "example": 0
+          },
+          "extnPriceLocal": {
+            "type": "number",
+            "example": 0
+          },
+          "extnPriceUSD": {
+            "type": "number",
+            "example": 0
+          },
+          "discountPercentage": {
+            "type": "string",
+            "example": "0.00%"
+          },
+          "groupName": {
+            "type": "string",
+            "example": "EARRINGS"
+          },
+          "groupDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2010-10-10T00:00:00.000Z"
+          },
+          "invoiceDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2010-10-10T00:00:00.000Z"
+          },
+          "derivedFromOrder": {
+            "type": "string",
+            "example": null
+          },
+          "shipmentLine": {
+            "type": "string",
+            "example": null
+          },
+          "repairCharge": {
+            "type": "string",
+            "example": null
+          },
+          "accommodationFee": {
+            "type": "string",
+            "example": null
+          },
+          "engravingFee": {
+            "type": "string",
+            "example": null
+          },
+          "valuationFee": {
+            "type": "string",
+            "example": null
+          },
+          "salesTax": {
+            "type": "string",
+            "example": null
+          },
+          "shippingFee": {
+            "type": "string",
+            "example": null
+          },
+          "transactionNumber": {
+            "type": "string",
+            "example": null
+          },
+          "requestLine": {
+            "type": "string",
+            "example": null
+          },
+          "closingTransactionDate": {
+            "type": "string",
+            "example": null
+          },
+          "statusDate": {
+            "type": "string",
+            "example": null
+          },
+          "creditType": {
+            "type": "string",
+            "example": null
+          },
+          "expectedCompletionDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2010-10-10T00:00:00.000Z"
+          },
+          "deliveryCode": {
+            "type": "string",
+            "example": null
+          },
+          "deliveryDesc": {
+            "type": "string",
+            "example": "Delivered"
+          },
+          "correspondenceCode": {
+            "type": "string",
+            "example": null
+          },
+          "correspondenceDesc": {
+            "type": "string",
+            "example": null
+          },
+          "priorityCode": {
+            "type": "string",
+            "example": null
+          },
+          "priorityDescription": {
+            "type": "string",
+            "example": ""
+          }
+        }
+      },
+      "JewelleryBoxOrderline": {
+        "type": "object",
+        "properties": {
+          "ecmId": {
+            "type": "string",
+            "description": "User ECM Id",
+            "example": 12458186
+          },
+          "orderline": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLine"
+            }
+          }
+        },
+        "required": [
+          "ecmId",
+          "orderline"
+        ]
+      },
+      "OrderLineSortKeys": {
+        "type": "string",
+        "enum": [
+          "OrderNumber"
+        ]
+      },
+      "SortOrder": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
       "ClientLabel": {
         "type": "object",
         "properties": {
@@ -8412,377 +9235,6 @@
           "value",
           "translationKey"
         ]
-      },
-      "ListType": {
-        "type": "string",
-        "enum": [
-          "campaign",
-          "featured",
-          "personal"
-        ]
-      },
-      "MembersType": {
-        "type": "string",
-        "enum": [
-          "static",
-          "live"
-        ]
-      },
-      "BaseList": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "aX31sv564Mak"
-          },
-          "title": {
-            "type": "string",
-            "example": "VIP"
-          },
-          "subtitle": {
-            "type": "string",
-            "example": "Very important clients"
-          }
-        },
-        "required": [
-          "id",
-          "title"
-        ]
-      },
-      "CampaignList": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/BaseList"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "imageURL": {
-                "type": "string",
-                "format": "uri",
-                "example": "http://example.com/image"
-              },
-              "tag": {
-                "type": "string",
-                "example": "VIP"
-              }
-            },
-            "required": [
-              "imageURL"
-            ]
-          }
-        ]
-      },
-      "FeaturedList": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/BaseList"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "imageURL": {
-                "type": "string",
-                "format": "uri",
-                "example": "http://example.com/image"
-              }
-            }
-          }
-        ]
-      },
-      "PersonalList": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/BaseList"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "membersType": {
-                "$ref": "#/components/schemas/MembersType"
-              }
-            },
-            "required": [
-              "membersType"
-            ]
-          }
-        ]
-      },
-      "ClientLists": {
-        "type": "object",
-        "properties": {
-          "campaign": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CampaignList"
-            }
-          },
-          "featured": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FeaturedList"
-            }
-          },
-          "personal": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PersonalList"
-            }
-          }
-        }
-      },
-      "ClientListHeader": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "example": "My Clients"
-          },
-          "description": {
-            "type": "string",
-            "example": "My clients"
-          },
-          "listType": {
-            "$ref": "#/components/schemas/ListType"
-          },
-          "membersType": {
-            "$ref": "#/components/schemas/MembersType"
-          },
-          "caption": {
-            "type": "string",
-            "example": "Clients in my store"
-          },
-          "imageURL": {
-            "type": "string",
-            "format": "uri",
-            "example": "http://example.com/image"
-          },
-          "tag": {
-            "type": "string",
-            "example": "MY"
-          }
-        },
-        "required": [
-          "title",
-          "listType",
-          "membersType"
-        ]
-      },
-      "ClientListMember": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ClientWithSubtitle"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "clientListMemberId": {
-                "type": "string",
-                "example": "aX31sv564May"
-              }
-            }
-          }
-        ]
-      },
-      "ClientList": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "aX31sv564Mac"
-          },
-          "header": {
-            "$ref": "#/components/schemas/ClientListHeader"
-          },
-          "members": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientListMember"
-            }
-          },
-          "tabs": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TabClientListItem"
-            }
-          }
-        },
-        "required": [
-          "id",
-          "header",
-          "members"
-        ]
-      },
-      "TabClientListItem": {
-        "type": "object",
-        "description": "The item representing each tab of the client list view with its content.",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "The id of the current tab",
-            "example": "contacted"
-          },
-          "title": {
-            "type": "string",
-            "description": "The translation key of the title of the tab",
-            "example": "clientlist.tab.contacted"
-          },
-          "members": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientListMember"
-            }
-          },
-          "nextCursor": {
-            "type": "string",
-            "description": "The `cursor` to be provided for fetching remaining results.",
-            "example": "01g5E00001Ned2tQAB"
-          },
-          "totalMembers": {
-            "type": "integer",
-            "description": "Total number of clients that belong to this tab",
-            "example": 130
-          }
-        },
-        "required": [
-          "id",
-          "title",
-          "members"
-        ]
-      },
-      "SortKeyValue": {
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string",
-            "example": "name"
-          },
-          "order": {
-            "$ref": "#/components/schemas/SortDirection"
-          }
-        }
-      },
-      "AvailableSort": {
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string",
-            "example": "id"
-          },
-          "display": {
-            "type": "string",
-            "example": "Id"
-          }
-        },
-        "required": [
-          "key",
-          "display"
-        ]
-      },
-      "SelectedSort": {
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string",
-            "example": "name"
-          },
-          "order": {
-            "$ref": "#/components/schemas/SortDirection"
-          }
-        },
-        "required": [
-          "key",
-          "order"
-        ]
-      },
-      "Sort": {
-        "type": "object",
-        "properties": {
-          "availableSorts": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AvailableSort"
-            }
-          },
-          "selectedSort": {
-            "$ref": "#/components/schemas/SelectedSort"
-          }
-        },
-        "required": [
-          "availableSorts",
-          "selectedSort"
-        ]
-      },
-      "SortDirection": {
-        "type": "string",
-        "enum": [
-          "asc",
-          "desc"
-        ]
-      },
-      "CreateClientList": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "My Clients"
-          },
-          "listType": {
-            "$ref": "#/components/schemas/ListType"
-          },
-          "memberIds": {
-            "description": "Can not exists when `criteria` is populated.",
-            "example": [
-              "aR651sv564Mac"
-            ],
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "criteria": {
-            "description": "Can not exists when `memberIds` is populated.",
-            "type": "object",
-            "example": {}
-          }
-        },
-        "required": [
-          "name",
-          "listType"
-        ]
-      },
-      "CommonQueryResult": {
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "object"
-          },
-          "sort": {
-            "$ref": "#/components/schemas/Sort"
-          },
-          "filters": {
-            "type": "object"
-          }
-        },
-        "required": [
-          "items"
-        ]
-      },
-      "ClientListPaginationResponseProperties": {
-        "type": "object",
-        "properties": {
-          "totalMembers": {
-            "type": "integer",
-            "description": "Total number of clients for the given list",
-            "minimum": 0,
-            "example": 1232
-          },
-          "next_cursor": {
-            "type": "string",
-            "description": "The `cursor` to be provided for fetching remaining results.",
-            "example": "01g5E00001Ned2tQAB"
-          }
-        }
       },
       "FormSchema": {
         "type": "object",
@@ -9807,6 +10259,1018 @@
         },
         "required": [
           "fieldId"
+        ]
+      },
+      "ListType": {
+        "type": "string",
+        "enum": [
+          "campaign",
+          "featured",
+          "personal",
+          "Static",
+          "Dynamic"
+        ]
+      },
+      "MembersType": {
+        "type": "string",
+        "enum": [
+          "static",
+          "live"
+        ]
+      },
+      "BaseList": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "aX31sv564Mak"
+          },
+          "title": {
+            "type": "string",
+            "example": "VIP"
+          },
+          "subtitle": {
+            "type": "string",
+            "example": "Very important clients"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ]
+      },
+      "CampaignList": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BaseList"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "imageURL": {
+                "type": "string",
+                "format": "uri",
+                "example": "http://example.com/image"
+              },
+              "tag": {
+                "type": "string",
+                "example": "VIP"
+              }
+            },
+            "required": [
+              "imageURL"
+            ]
+          }
+        ]
+      },
+      "FeaturedList": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BaseList"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "imageURL": {
+                "type": "string",
+                "format": "uri",
+                "example": "http://example.com/image"
+              }
+            }
+          }
+        ]
+      },
+      "PersonalList": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BaseList"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "membersType": {
+                "$ref": "#/components/schemas/MembersType"
+              }
+            },
+            "required": [
+              "membersType"
+            ]
+          }
+        ]
+      },
+      "ClientLists": {
+        "type": "object",
+        "properties": {
+          "campaign": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CampaignList"
+            }
+          },
+          "featured": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeaturedList"
+            }
+          },
+          "personal": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonalList"
+            }
+          }
+        }
+      },
+      "ClientListHeader": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "My Clients"
+          },
+          "description": {
+            "type": "string",
+            "example": "My clients"
+          },
+          "listType": {
+            "$ref": "#/components/schemas/ListType"
+          },
+          "listLevel": {
+            "$ref": "#/components/schemas/ListLevel"
+          },
+          "membersType": {
+            "$ref": "#/components/schemas/MembersType"
+          },
+          "caption": {
+            "type": "string",
+            "example": "Clients in my store"
+          },
+          "imageURL": {
+            "type": "string",
+            "format": "uri",
+            "example": "http://example.com/image"
+          },
+          "tag": {
+            "type": "string",
+            "example": "MY"
+          }
+        },
+        "required": [
+          "title",
+          "listType",
+          "listLevel"
+        ]
+      },
+      "ClientListMember": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ClientWithSubtitle"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "clientListMemberId": {
+                "type": "string",
+                "example": "aX31sv564May"
+              }
+            }
+          }
+        ]
+      },
+      "ClientList": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "aX31sv564Mac"
+          },
+          "title": {
+            "type": "string",
+            "example": "VIP"
+          },
+          "listLevel": {
+            "$ref": "#/components/schemas/ListLevel"
+          },
+          "header": {
+            "$ref": "#/components/schemas/ClientListHeader"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientListMember"
+            }
+          },
+          "tabs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TabClientListItem"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "header",
+          "listLevel"
+        ]
+      },
+      "TabClientListItem": {
+        "type": "object",
+        "description": "The item representing each tab of the client list view with its content.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The id of the current tab",
+            "example": "contacted"
+          },
+          "title": {
+            "type": "string",
+            "description": "The translation key of the title of the tab",
+            "example": "clientlist.tab.contacted"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientListMember"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "The `cursor` to be provided for fetching remaining results.",
+            "example": "01g5E00001Ned2tQAB"
+          },
+          "totalMembers": {
+            "type": "integer",
+            "description": "Total number of clients that belong to this tab",
+            "example": 130
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "members"
+        ]
+      },
+      "SortKeyValue": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "name"
+          },
+          "order": {
+            "$ref": "#/components/schemas/SortDirection"
+          }
+        }
+      },
+      "AvailableSort": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "id"
+          },
+          "display": {
+            "type": "string",
+            "example": "Id"
+          }
+        },
+        "required": [
+          "key",
+          "display"
+        ]
+      },
+      "SelectedSort": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "name"
+          },
+          "order": {
+            "$ref": "#/components/schemas/SortDirection"
+          }
+        },
+        "required": [
+          "key",
+          "order"
+        ]
+      },
+      "Sort": {
+        "type": "object",
+        "properties": {
+          "availableSorts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableSort"
+            }
+          },
+          "selectedSort": {
+            "$ref": "#/components/schemas/SelectedSort"
+          }
+        },
+        "required": [
+          "availableSorts",
+          "selectedSort"
+        ]
+      },
+      "SortDirection": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
+      "CreateClientList": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "My Clients"
+          },
+          "listlevel": {
+            "$ref": "#/components/schemas/ListLevel"
+          },
+          "memberIds": {
+            "description": "Can not exists when `criteria` is populated.",
+            "example": [
+              "aR651sv564Mac"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "criteria": {
+            "description": "Can not exists when `memberIds` is populated.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResourceFieldChange"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "listlevel"
+        ]
+      },
+      "CommonQueryResult": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "object"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/Sort"
+          },
+          "filters": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "ClientListPaginationResponseProperties": {
+        "type": "object",
+        "properties": {
+          "totalMembers": {
+            "type": "integer",
+            "description": "Total number of clients for the given list",
+            "minimum": 0,
+            "example": 1232
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "The `cursor` to be provided for fetching remaining results.",
+            "example": "01g5E00001Ned2tQAB"
+          }
+        }
+      },
+      "ClientListFilter": {
+        "type": "object",
+        "properties": {
+          "objectName": {
+            "type": "string"
+          },
+          "fieldApi": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "isMulti": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Options": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ObjectFields": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "options": {
+            "$ref": "#/components/schemas/Options"
+          },
+          "value": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dependencies": {
+            "$ref": "#/components/schemas/Dependencies"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "IsAndField": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "IsAnd": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "Dependencies": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "DependOn": {
+            "type": "string"
+          },
+          "DependenciesValues": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "name",
+          "type"
+        ]
+      },
+      "ClientListFilters": {
+        "type": "object",
+        "properties": {
+          "IncludeAllClients": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "isIncludeAllClients": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "WasCICCompleted": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "HasOptedOutSolicit": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "Gaisho": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "gaishoFlag": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "ClientContactInformation": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "country": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "city": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "state": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "zip": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "onlyPrimaryAdd": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "opportunities": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "stage": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "types": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "oppSpentFrom": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "oppSpentTo": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "oppDateFrom": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "oppDateTo": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "events": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "types": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "status": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "evDateFrom": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "evDateTo": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "TRLevel": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "trLevels": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "ClientType": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "clientTypes": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "spendLevel": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "Type": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "Currency_From": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "Currency_To": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "PurchaseHistoryPatterns": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "Order_Date_From": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "Order_Date_To": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "productDepartment": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "Order_Currency_From": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "Order_Currency_To": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "Number_Of_Transaction_From": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "Number_Of_Transaction_To": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "Holiday": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "holidays": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "has_Info": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "freeText": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "MerchandisePreference": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "Preference_Type": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "Preference_Sub_Types": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "has_Info": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "freeText": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "IsAnd": {
+                        "$ref": "#/components/schemas/IsAndField"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "Interests": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "Interests_Type": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "Interests_Sub_Types": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "has_Info": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "freeText": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "Profession": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "Profession_Type": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "has_Info": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "freeText": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "SpecialDates": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "specialDates": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "has_Info": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "SpecialDateFrom": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "SpecialDateTo": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "SpecialDateIncludeYear": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "freeText": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "AdditionalClientInformation": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "has_Info": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "freeText": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "LastContacted": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "isContacted": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "ContactDateFrom": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
+                      "ContactDateTo": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "ClientListsResult": {
+        "type": "object",
+        "properties": {
+          "clientLists": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "listLevel": {
+                  "$ref": "#/components/schemas/ListLevel"
+                },
+                "isEditable": {
+                  "type": "boolean"
+                },
+                "clientLists": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ClientList"
+                  }
+                }
+              },
+              "required": [
+                "listLevel",
+                "isEditable",
+                "clientLists"
+              ]
+            }
+          }
+        },
+        "required": [
+          "clientLists"
+        ]
+      },
+      "ListLevel": {
+        "type": "string",
+        "enum": [
+          "HQ",
+          "Manager",
+          "Personal"
         ]
       },
       "EmptyJSON": {
@@ -13864,7 +15328,7 @@
           {
             "properties": {
               "result": {
-                "$ref": "#/components/schemas/ClientLists"
+                "$ref": "#/components/schemas/ClientListsResult"
               }
             },
             "required": [
@@ -13977,6 +15441,43 @@
             "properties": {
               "data": {
                 "$ref": "#/components/schemas/ClientListJSendSuccessClientListJSendSuccessPluginResponse"
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        ]
+      },
+      "ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PluginResponse"
+          },
+          {
+            "properties": {
+              "result": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/FormSchemaSection"
+                }
+              }
+            },
+            "required": [
+              "result"
+            ]
+          }
+        ]
+      },
+      "ClientListsFormsJSendSuccess": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/JSendSuccess"
+          },
+          {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse"
               }
             },
             "required": [
@@ -14351,74 +15852,6 @@
             "properties": {
               "data": {
                 "$ref": "#/components/schemas/OutreachTemplatesJSendSuccessOutreachTemplatesJSendSuccessPluginResponse"
-              }
-            },
-            "required": [
-              "data"
-            ]
-          }
-        ]
-      },
-      "TransactionsJSendSuccessPluginResponse": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/PluginResponse"
-          },
-          {
-            "properties": {
-              "result": {
-                "$ref": "#/components/schemas/Transactions"
-              }
-            },
-            "required": [
-              "result"
-            ]
-          }
-        ]
-      },
-      "TransactionsJSendSuccess": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/JSendSuccess"
-          },
-          {
-            "properties": {
-              "data": {
-                "$ref": "#/components/schemas/TransactionsJSendSuccessPluginResponse"
-              }
-            },
-            "required": [
-              "data"
-            ]
-          }
-        ]
-      },
-      "TransactionJSendSuccessPluginResponse": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/PluginResponse"
-          },
-          {
-            "properties": {
-              "result": {
-                "$ref": "#/components/schemas/Transaction"
-              }
-            },
-            "required": [
-              "result"
-            ]
-          }
-        ]
-      },
-      "TransactionJSendSuccess": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/JSendSuccess"
-          },
-          {
-            "properties": {
-              "data": {
-                "$ref": "#/components/schemas/TransactionJSendSuccessPluginResponse"
               }
             },
             "required": [

@@ -7,16 +7,16 @@
 import Foundation
 import Combine
 
-enum TransactionsControllerFindOneResponses {
-    case status200(TransactionJSendSuccess)
+enum AssetsControllerFindAllResponses {
+    case status200(AEMAssetsV1)
     case jSendBadRequestError(JSendFail)
     case unauthorizedError(JSON)
     case jSendNotFoundError(JSendFail)
     case jSendInternalServerError(JSendError)
 }
 
-extension Publisher where Output == TransactionsControllerFindOneResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, TransactionJSendSuccess> {
+extension Publisher where Output == AssetsControllerFindAllResponses {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, AEMAssetsV1> {
         self.tryMap { response in
             switch response {
             case .status200(let value):

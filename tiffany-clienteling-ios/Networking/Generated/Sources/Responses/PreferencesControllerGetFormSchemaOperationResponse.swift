@@ -7,15 +7,15 @@
 import Foundation
 import Combine
 
-enum TransactionsControllerFindAllResponses {
-    case status200(TransactionsJSendSuccess)
-    case jSendBadRequestError(JSendFail)
+enum PreferencesControllerGetFormSchemaResponses {
+    case status200(FormSchema)
+    case badRequestError(JSON)
     case unauthorizedError(JSON)
-    case jSendInternalServerError(JSendError)
+    case internalServerError(JSON)
 }
 
-extension Publisher where Output == TransactionsControllerFindAllResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, TransactionsJSendSuccess> {
+extension Publisher where Output == PreferencesControllerGetFormSchemaResponses {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, FormSchema> {
         self.tryMap { response in
             switch response {
             case .status200(let value):

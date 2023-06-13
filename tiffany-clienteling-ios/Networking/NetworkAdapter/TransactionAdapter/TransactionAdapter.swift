@@ -7,11 +7,12 @@ import Contacts
 
 extension NetworkAdapter: TransactionAdapter {
     func getTransactionDetails(transactionId: String) -> AnyPublisher<Result<TransactionDetailsDisplayable, ErrorDisplayable>, Error> {
-        return self.networking.transactionsControllerFindOneV2(transactionId: transactionId)
-            .unwrapDefaultSuccessResponse()
-            .mapToResultViewModel { transaction in
-                return TransactionDetailsDisplayable(transaction)
-            }
+//        return self.networking.transactionsControllerFindOneV2(transactionId: transactionId)
+//            .unwrapDefaultSuccessResponse()
+//            .mapToResultViewModel { transaction in
+//                return TransactionDetailsDisplayable(transaction)
+//            }
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }
 }
 

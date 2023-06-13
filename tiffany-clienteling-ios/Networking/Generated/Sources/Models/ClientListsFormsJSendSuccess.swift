@@ -6,9 +6,9 @@
 
 import Foundation
 
-struct TransactionsJSendSuccess: Codable, Equatable {
+struct ClientListsFormsJSendSuccess: Codable, Equatable {
 
-    let data: TransactionsJSendSuccessPluginResponse
+    let data: ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse
     let status: String
 
     enum CodingKeys: String, CodingKey {
@@ -16,14 +16,14 @@ struct TransactionsJSendSuccess: Codable, Equatable {
         case status = "status"
     }
 
-    init(data: TransactionsJSendSuccessPluginResponse, status: String) {
+    init(data: ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse, status: String) {
         self.data = data
         self.status = status
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.mkDecode(TransactionsJSendSuccessPluginResponse.self, forKey: .data)
+        self.data = try container.mkDecode(ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse.self, forKey: .data)
         self.status = try container.mkDecode(String.self, forKey: .status)
     }
 }

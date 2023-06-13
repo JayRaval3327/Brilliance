@@ -18,3 +18,17 @@ extension FieldRuleDictionary<AnyFormData> {
 
     }
 }
+extension FieldRuleDictionary<AnyFormData> {
+    static func create(sections: [FormSchemaSection]) -> [Key: Value] {
+        return sections
+            .flatMap(\.fields)
+            .reduce([Key: Value](), { acc, next in
+                var acc = acc
+                if let rules = next.rules?.compactMap({ GenericForm.Field<AnyFormData>.Rule(rule: $0) }), !rules.isEmpty {
+                    acc[next.fieldId] = rules
+                }
+                return acc
+            })
+        
+    }
+}

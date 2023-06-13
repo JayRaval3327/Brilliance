@@ -174,7 +174,7 @@ private extension SceneDelegate {
                 self.buildClientsTab(factory: factory),
 //                self.buildDashboardTab(factory: factory),
 //                self.buildCatalogTab(factory: factory),
-//                self.buildSettingsTab(factory: factory)
+                self.buildSettingsTab(factory: factory)
             ]
             if Features.manager.isEnabled(.bookAnAppointment) {
                 return [
