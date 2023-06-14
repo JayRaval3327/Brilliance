@@ -8,20 +8,20 @@
 import MaisonKit
 
 public protocol NotesAndPreferencesRouter {
-    func presentCreateNewEntry(recordTypeId: String)
-    func presentEditNewEntry(recordTypeId: String, referenceId: String)
+    func presentCreateNewEntry(recordTypeId: String, clientID: String, onDone: @escaping (Bool) -> Void)
+    func presentEditNewEntry(recordTypeId: String, clientID: String, referenceId: String, onDone: @escaping (Bool) -> Void)
 }
 
 final class DefaultNotesAndPreferencesRouter: Router<NotesAndPreferencesViewController>, NotesAndPreferencesRouter {
 
-    func presentCreateNewEntry(recordTypeId: String) {
-        let scene = NotesAndPreferencesTabFormScene(recordTypeId: recordTypeId)
+    func presentCreateNewEntry(recordTypeId: String, clientID: String, onDone: @escaping (Bool) -> Void) {
+        let scene = NotesAndPreferencesTabFormScene(clientID: clientID, recordTypeID: recordTypeId, onDone: onDone)
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }
     
-    func presentEditNewEntry(recordTypeId: String, referenceId: String) {
-        let scene = NotesAndPreferencesTabFormScene(recordTypeId: recordTypeId, preferenceId: referenceId)
+    func presentEditNewEntry(recordTypeId: String, clientID: String, referenceId: String, onDone: @escaping (Bool) -> Void) {
+        let scene = NotesAndPreferencesTabFormScene(clientID: clientID, recordTypeID: recordTypeId, preferenceID: referenceId, onDone: onDone)
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }

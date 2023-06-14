@@ -8,27 +8,79 @@
 import UIKit
 import StylableSwiftUI
 import MaisonKit
+import Combine
 
 final class NotesAndPreferencesTabFormViewController: StylableViewController<NotesAndPreferencesTabFormView> {
-
+    
+    private enum Labels {
+        static let navigationBarCancelTitle = MKLocalizedString("outreach-selection.navigation-bar.cancel.title",
+                                                                comment: "Cancel button shown in the navigation bar of the outreach selection screen")
+        static let navigationTitle = MKLocalizedString("Preferences Form",
+                                                                comment: "Title shown in the navigation bar of the outreach selection screen")
+    }
+    
     var viewModel: NotesAndPreferencesTabFormViewModel! {
         didSet {
             self.childView = NotesAndPreferencesTabFormView(viewModel: viewModel)
         }
     }
     
-    var task: Task<Void, Never>?
-
+    private var task: Task<Void, Never>?
+    private var savingTask: Task<Void, Never>?
+    private var cancellabes = Set<AnyCancellable>()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        self.title = Labels.navigationTitle
+        
         self.task = Task {
             await viewModel.fetchDynamicForm()
             task = nil
+        }
+        
+       self.viewModel.$title
+            .compactMap { $0 }
+            .weakAssign(to: \.title, on: self)
+            .store(in: &self.cancellabes)
+        
+        self.configureLeadingBarButton()
+        self.configureTrailingBarButtons()
+    }
+    
+    private func configureLeadingBarButton() {
+        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.navigationBarCancelTitle),
+                                                   action: { [weak self] in
+            self?.viewModel.didTapCancel()
+        }))
+        
+    }
+    
+    private func configureTrailingBarButtons() {
+        self.viewModel.$page
+            .map { $0.value != nil }
+            .combineLatest(self.viewModel.$isSaving)
+            .sink { [weak self] isEnabled, isSaving in
+                guard let self else { return }
+                if isSaving {
+                    self.setRightBarButtonItem(.loading)
+                } else  {
+                    self.setRightBarButtonItem(NavigationButton(title: .text("Save"),
+                                                                isEnabled: isEnabled,
+                                                                action: self.didTapSave))
+                }
+            }
+            .store(in: &self.cancellabes)
+    }
+    
+    private func didTapSave() {
+        self.savingTask = Task {
+            await self.viewModel.didTapSave()
         }
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         self.task?.cancel()
+        self.savingTask?.cancel()
     }
 }

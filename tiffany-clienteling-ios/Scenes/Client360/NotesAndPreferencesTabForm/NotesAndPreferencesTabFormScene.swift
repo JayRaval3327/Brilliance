@@ -9,12 +9,17 @@ import MaisonKit
 
 struct NotesAndPreferencesTabFormScene: Scene {
     
-    private let recordTypeId: String
-    private let preferenceId: String?
+    private let clientID: String
+    private let recordTypeID: String
+    private let preferenceID: String?
+
+    private let onDone: (_ didSave: Bool) -> Void
     
-    init(recordTypeId: String, preferenceId: String? = nil) {
-        self.recordTypeId = recordTypeId
-        self.preferenceId = preferenceId
+    init(clientID: String, recordTypeID: String, preferenceID: String? = nil, onDone: @escaping (Bool) -> Void) {
+        self.clientID = clientID
+        self.recordTypeID = recordTypeID
+        self.preferenceID = preferenceID
+        self.onDone = onDone
     }
 
     func createViewController() -> NotesAndPreferencesTabFormViewController {
@@ -25,8 +30,15 @@ struct NotesAndPreferencesTabFormScene: Scene {
                    using factory: SceneFactory) {
         let router = DefaultGenericFormRouter(controller: controller, factory: factory)
         let viewModel = NotesAndPreferencesTabFormViewModel(router: router,
-                                                            recordTypeId: self.recordTypeId,
-                                                            preferenceId: self.preferenceId)
+                                                            clientID: self.clientID,
+                                                            recordTypeID: self.recordTypeID,
+                                                            preferenceID: self.preferenceID) { [weak controller] didSave in
+            if let controller {
+                controller.dismiss(animated: true) {
+                    self.onDone(didSave)
+                }
+            }
+        }
         controller.viewModel = viewModel
     }
 }

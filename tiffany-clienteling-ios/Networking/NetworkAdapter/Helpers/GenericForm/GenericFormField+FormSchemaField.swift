@@ -36,8 +36,9 @@ extension GenericForm.Field where Object == AnyFormData {
                 let options = text.options.map {
                     return SelectionListItem(id: $0.value, title: $0.label)
                 }.sorted(by: { $0.title < $1.title })
-                self = .multiSelectionCloudFormField(
+                self = .bestFitMultipleSelection(
                     id: field.fieldId,
+                    maxNumberOfItems: 5,
                     title: field.title,
                     items: options,
                     validator: field.isRequired ? .required : nil,

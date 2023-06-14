@@ -26,6 +26,16 @@ extension NetworkAdapter {
     }
 
     @discardableResult
+    func updateClientNotesAndPreferences(for clientID: String) -> AnyPublisher<Result<ClientPreferences, ErrorDisplayable>, Never> {
+        let publisher = self.networking
+            .preferencesControllerFindPreferencesOne(clientId: clientID)
+            .unwrapDefaultSuccessResponse()
+            .map { $0.data.result }
+
+        return self.clientNotesAndPreferencesStore.update(objectID: clientID, from: publisher)
+    }
+
+    @discardableResult
     func updateClientTimeline(for clientID: String) -> AnyPublisher<Result<ClientTimelineV3, ErrorDisplayable>, Never> {
         let publisher = self.networking
             .clientsControllerFindTimelineOneV3(clientId: clientID)

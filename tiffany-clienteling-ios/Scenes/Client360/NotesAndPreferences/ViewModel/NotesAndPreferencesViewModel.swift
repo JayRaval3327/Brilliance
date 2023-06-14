@@ -37,11 +37,13 @@ final class NotesAndPreferencesViewModel: ObservableObject {
     }
     
     func didTapCreateNew(recordTypeId: String) {
-        self.router.presentCreateNewEntry(recordTypeId: recordTypeId)
+        self.router.presentCreateNewEntry(recordTypeId: recordTypeId, clientID: self.clientId) { print($0) }
     }
     
     func didTapEditPreference(recordTypeId: String, preferenceId: String) {
-        self.router.presentEditNewEntry(recordTypeId: recordTypeId, referenceId: preferenceId)
+        self.router.presentEditNewEntry(recordTypeId: recordTypeId, clientID: self.clientId, referenceId: preferenceId) { didSave in
+            print(didSave)
+        }
     }
  
     func isItemSelected(tabID: String) -> Bool {
@@ -49,12 +51,25 @@ final class NotesAndPreferencesViewModel: ObservableObject {
     }
     
     func fetchItems() async {
+        self.notesAndPreferences = .loading(nil)
+        if PreviewManager.isRunningPreviews {
+            self.notesAndPreferences = .found(NotesAndPreferencesDisplayable(tabs: [
+                .init(id: "asdsa", title: "sdgfdgf", sections: [
+                    .init(id: "Asdas", title: nil, subtitle: "", records: [])
+                ])
+            ]))
+            self.selectedTabId = "asdsa"
+            return
+        }
         let stream = self.client360Adapter.fetchNotesAndPreferences(clientID: self.clientId)
             .mapErrorToResult { .failure(ErrorDisplayable($0)) }
             .values
         for await result in stream {
             self.notesAndPreferences = .fromResult(result: result)
-            self.selectedTabId = result.value?.tabs.first?.id
+            if self.selectedTabId == nil {
+                self.selectedTabId = result.value?.tabs.first?.id
+            }
         }
     }
+    
 }

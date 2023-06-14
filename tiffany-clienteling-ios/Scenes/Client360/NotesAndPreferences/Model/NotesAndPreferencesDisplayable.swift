@@ -17,7 +17,7 @@ struct NotesAndPreferencesDisplayable {
     
     struct Section: Identifiable {
         let id: String
-        let title: String
+        let title: String?
         let subtitle: String?
         let records: [Record]
     }

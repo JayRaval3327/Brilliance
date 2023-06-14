@@ -739,6 +739,9 @@
 		F2613DB22A38748E00B9C537 /* ColorAttribute.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2613B1D2A38748C00B9C537 /* ColorAttribute.swift */; };
 		F2613DB32A38748E00B9C537 /* URLQueryEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2613B1E2A38748C00B9C537 /* URLQueryEncoder.swift */; };
 		F2613DB42A38748E00B9C537 /* URLEncoding+MKDefault.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2613B1F2A38748C00B9C537 /* URLEncoding+MKDefault.swift */; };
+		F2695EAD2A3A0DF2008CB811 /* FloatingActionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */; };
+		F2695EAF2A3A0E54008CB811 /* View+FAB.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EAE2A3A0E54008CB811 /* View+FAB.swift */; };
+		F2695EB12A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */; };
 		F27D5D262A39AFB200FB8CD6 /* Client360DetailsAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F27D5D252A39AFB200FB8CD6 /* Client360DetailsAdapter.swift */; };
 		F286E9E62A08E7810027F965 /* GaugeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E52A08E7810027F965 /* GaugeView.swift */; };
 		F286E9EC2A08E8280027F965 /* Weakifiable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E82A08E8280027F965 /* Weakifiable.swift */; };
@@ -1597,6 +1600,9 @@
 		F2613B1D2A38748C00B9C537 /* ColorAttribute.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ColorAttribute.swift; sourceTree = "<group>"; };
 		F2613B1E2A38748C00B9C537 /* URLQueryEncoder.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = URLQueryEncoder.swift; sourceTree = "<group>"; };
 		F2613B1F2A38748C00B9C537 /* URLEncoding+MKDefault.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "URLEncoding+MKDefault.swift"; sourceTree = "<group>"; };
+		F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingActionView.swift; sourceTree = "<group>"; };
+		F2695EAE2A3A0E54008CB811 /* View+FAB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+FAB.swift"; sourceTree = "<group>"; };
+		F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResignKeyboardOnTapGesture.swift; sourceTree = "<group>"; };
 		F27D5D252A39AFB200FB8CD6 /* Client360DetailsAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360DetailsAdapter.swift; sourceTree = "<group>"; };
 		F286E9E52A08E7810027F965 /* GaugeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GaugeView.swift; sourceTree = "<group>"; };
 		F286E9E82A08E8280027F965 /* Weakifiable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Weakifiable.swift; sourceTree = "<group>"; };
@@ -3080,6 +3086,9 @@
 			children = (
 				F2CC81CC2A2F51AE0030DC17 /* ScrollableTabView.swift */,
 				F2CC81CD2A2F51AE0030DC17 /* NotesAndPreferencesView.swift */,
+				F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */,
+				F2695EAE2A3A0E54008CB811 /* View+FAB.swift */,
+				F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -3767,6 +3776,7 @@
 				F2613D082A38748D00B9C537 /* InteractionProductCuratorCreationMetadata.swift in Sources */,
 				F2613B3C2A38748C00B9C537 /* ManualDateInteractionType.swift in Sources */,
 				F2613B6E2A38748C00B9C537 /* InteractionsControllerCreateV3OperationResponse.swift in Sources */,
+				F2695EB12A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift in Sources */,
 				F28F42CD29FAD61E00CF9D78 /* SceneDelegate+Tabs.swift in Sources */,
 				F2613CB52A38748D00B9C537 /* TransactionV2.swift in Sources */,
 				F2613C792A38748D00B9C537 /* PatchInteractionBody.swift in Sources */,
@@ -3967,6 +3977,7 @@
 				F2613D072A38748D00B9C537 /* DashboardCircularStat.swift in Sources */,
 				F2613C962A38748D00B9C537 /* GetAppointmentTimeSlotsResponse.swift in Sources */,
 				F2613D932A38748E00B9C537 /* ClientsControllerGetFormSchema.swift in Sources */,
+				F2695EAD2A3A0DF2008CB811 /* FloatingActionView.swift in Sources */,
 				F2613C122A38748C00B9C537 /* ClientHeaderJSendSuccess.swift in Sources */,
 				F2613BDB2A38748C00B9C537 /* DashboardFilterImage.swift in Sources */,
 				F2613D6F2A38748D00B9C537 /* GetNotificationsRegistrationsTokens.swift in Sources */,
@@ -4192,6 +4203,7 @@
 				F221EBC32A029017005355F6 /* MockClientsAdapter.swift in Sources */,
 				F2613BB92A38748C00B9C537 /* GetAppointmentsV1AppointmentsChannelsOperationResponse.swift in Sources */,
 				F28F404A29FAD61C00CF9D78 /* EmptyScene.swift in Sources */,
+				F2695EAF2A3A0E54008CB811 /* View+FAB.swift in Sources */,
 				F2613D0C2A38748D00B9C537 /* FormSchemaSection.swift in Sources */,
 				F2613CB32A38748D00B9C537 /* Notification.swift in Sources */,
 				F2E5D1762A309F7F0000604D /* FormSchemaField+Placeholder.swift in Sources */,

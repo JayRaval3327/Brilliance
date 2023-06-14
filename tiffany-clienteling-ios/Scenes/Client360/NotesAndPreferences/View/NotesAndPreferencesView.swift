@@ -17,7 +17,6 @@ struct NotesAndPreferencesView: View {
     init(viewModel: NotesAndPreferencesViewModel) {
         self.viewModel = viewModel
     }
-    
 
     var body: some View {
         mainView
@@ -30,6 +29,7 @@ struct NotesAndPreferencesView: View {
     
     var mainView: some View {
         ResultStateViewBuilder(result: self.viewModel.notesAndPreferences)
+            .setLoadingView(buildLoadingView)
             .buildContent { notesAndPreferences in
                 VStack(spacing: 0) {
                     self.buildTabs(notesAndPreferences.tabs)
@@ -42,19 +42,32 @@ struct NotesAndPreferencesView: View {
             .padding(.top)
     }
     
+    private func buildLoadingView() -> some View {
+        self.buildRecords(section: .init(id: "Loading", title: "Loading", subtitle: "asdas", records: (0...7).map {
+            .init(id: "\($0)", title: "Loading", values: [
+            "Loading Value"
+            ])
+        }))
+        .redacted(reason: .placeholder)
+    }
+    
+    
     @ViewBuilder
     private func buildTabView(tab: NotesAndPreferencesDisplayable.Tab) -> some View {
         MKList {
             ForEach(tab.sections) { section in
-                SectionHeaderView(title: section.title) {
-                    TertiaryButton(buttonData: ButtonData(label: "Add New",
-                                                          icon: "icon-add",
-                                                          action: {
-                        self.viewModel.didTapCreateNew(recordTypeId: section.id)
-                    }))
+                Group {
+                    if let title = section.title {
+                        SectionHeaderView(title: title) {
+                            self.buildAddButton(recordTypeId: section.id)
+                        }
+                    } else {
+                        self.buildAddButton(recordTypeId: section.id)
+                            .padding()
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .addStyledRowDivider(if: !section.title.isEmpty, dividerVariant: nil)
+                .addStyledRowDivider(if: section.title != nil, dividerVariant: nil)
                 .padding(.horizontal)
                 if let subtitle = section.subtitle {
                     Text(subtitle)
@@ -123,6 +136,14 @@ struct NotesAndPreferencesView: View {
         let isSelected = self.viewModel.isItemSelected(tabID: tabId)
         return StylistIdentifier.buildFullIdentifier(for: "button-tabs", variant: isSelected ? "selected" : nil)
     }
+    
+    private func buildAddButton(recordTypeId: String) -> some View {
+        TertiaryButton(buttonData: ButtonData(label: "Add New",
+                                              icon: "icon-add",
+                                              action: {
+            self.viewModel.didTapCreateNew(recordTypeId: recordTypeId)
+        }))
+    }
 }
 
 #if DEBUG
@@ -134,8 +155,10 @@ struct NotesAndPreferencesView_Previews: PreviewProvider {
     }
 
     struct PreviewRouter: NotesAndPreferencesRouter {
-        func presentCreateNewEntry(recordTypeId: String) {}
-        func presentEditNewEntry(recordTypeId: String, referenceId: String) {}
+        func presentEditNewEntry(recordTypeId: String, clientID: String, referenceId: String, onDone: @escaping (Bool) -> Void) {
+        }
+        
+        func presentCreateNewEntry(recordTypeId: String, clientID: String, onDone: @escaping (Bool) -> Void) {}
     }
 }
 #endif
