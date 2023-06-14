@@ -13,20 +13,23 @@ final class AddOpportunityViewModel: GenericForm.ViewModel<AnyFormData> {
 
     private let router: GenericFormRouter
     private var opportunityId : String?
+    private let onDone: (_ didSave: Bool) -> Void
+    
     @Inject private var adapter: AddOpportunityAdapter
-//    private var cancellables = Set<AnyCancellable>()
     
-//    @Published private(set) var displayable: ResultState<FormOpportunityDisplayable, ErrorDisplayable> = .waiting
-    
-    init(router: GenericFormRouter, opportunityId: String?) {
+    init(router: GenericFormRouter,
+         onDone: @escaping (_ didSave: Bool) -> Void,
+         opportunityId: String?) {
         self.router = router
         self.opportunityId = opportunityId
+        self.onDone = onDone
         
         super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])), router: router)
         
     }
     
-    func presentNewOpportunityForm() {
+    func didTapClose() {
+        self.onDone(false)
     }
     
     func prepareForm(){
@@ -46,24 +49,5 @@ final class AddOpportunityViewModel: GenericForm.ViewModel<AnyFormData> {
                 }
             
         }).assign(to: &self.$page)
-        
-        
-        
-        
-//        self.adapter.getDynamicOpportunityFormFields()
-        
-//        self.adapter.getDynamicOpportunityFormFields().flatMap({ [weak self] form in
-//            self?.data.value = form.data
-//            self?.rules = form.rules
-//            return form.page
-//        })
-//        .assign(to: &self.$page)
-//        .eraseToAnyPublisher()
-//            .mapResultState { [weak self] form in
-//                self?.data.value = form.data
-//                self?.rules = form.rules
-//                return form.page
-//            }
-//            .assign(to: &self.$page)
     }
 }

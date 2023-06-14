@@ -27,9 +27,10 @@ final class AddOpportunityViewController: StylableViewController<AddOpportunityV
         self.title = Labels.title
         
         self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle), action: { [weak self] in
+            self?.viewModel.didTapClose()
         }))
         
-        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle), action: { [weak self] in
+        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.doneTitle), action: { [weak self] in
         }))
         
         viewModel.prepareForm()

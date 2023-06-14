@@ -30,8 +30,9 @@ struct MockOpportunityFormAdapter:AddOpportunityAdapter {
                     .text(id: "amount", title: "Amount", placeHolder: "Enter Amount", validator: .none,  keyPath: \.amount),
                     .nestedSingleSelection(id: "stage", title: "Stage", items: [.init(id: "abc", title: "abc")], placeholder: "None", keyPath: \.stage),
                     .text(id: "lostReason", title: "Lost Reason", placeHolder: "Enter Reason", validator: .none,  keyPath: \.lastReason),
-                    .text(id: "description", title: "DEscription", placeHolder: "Write your Comment Here", validator: .none,  keyPath: \.description)
-                ])
+                    .text(id: "description", title: "Description", placeHolder: "Write your Comment Here", validator: .none,  keyPath: \.description)
+                ]),
+                GenericForm.Section(title: "Products", fields: [])
             ])
     }
     

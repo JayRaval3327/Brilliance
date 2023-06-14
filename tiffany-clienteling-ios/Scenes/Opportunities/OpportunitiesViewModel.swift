@@ -20,6 +20,7 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     func presentNewOpportunityForm() {
-        self.router.presentNewOpportunityScreen()
+        self.router.presentNewOpportunityScreen(onDone: { _ in
+        })
     }
 }
