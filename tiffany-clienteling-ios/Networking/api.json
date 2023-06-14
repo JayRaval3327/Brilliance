@@ -15449,11 +15449,8 @@
           }
         ]
       },
-      "ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse": {
+      "ClientListsFormsJSendSuccess": {
         "allOf": [
-          {
-            "$ref": "#/components/schemas/PluginResponse"
-          },
           {
             "properties": {
               "result": {
@@ -15465,23 +15462,6 @@
             },
             "required": [
               "result"
-            ]
-          }
-        ]
-      },
-      "ClientListsFormsJSendSuccess": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/JSendSuccess"
-          },
-          {
-            "properties": {
-              "data": {
-                "$ref": "#/components/schemas/ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse"
-              }
-            },
-            "required": [
-              "data"
             ]
           }
         ]

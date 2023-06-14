@@ -107,6 +107,7 @@ public final class MemberListViewModel: ObservableObject {
                     self.selectedTabID = firstTab.id
                 }
             })
+            .print("###")
             .assign(to: &self.$dataSource)
     }
 

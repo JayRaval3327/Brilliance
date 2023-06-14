@@ -6,13 +6,17 @@
 //
 
 import Combine
+import Biodag
 import MaisonKit
 
+@MainActor
 final class NotesAndPreferencesViewModel: ObservableObject {
 
     private let router: NotesAndPreferencesRouter
     private let clientId: String
-        
+    
+    @Inject private var client360Adapter: Client360DetailsAdapter
+    
     @Published private(set) var notesAndPreferences = ResultState<NotesAndPreferencesDisplayable, ErrorDisplayable>.waiting
     @Published private(set) var selectedTabId: String?
     
@@ -44,23 +48,13 @@ final class NotesAndPreferencesViewModel: ObservableObject {
         self.selectedTabId == tabID
     }
     
-    func fetchItems() {
-        self.notesAndPreferences = .found(NotesAndPreferencesDisplayable(tabs: [
-            .init(id: UUID().uuidString, title: "Tab1", sections: [
-                .init(id: "123", title: "Special Dates", subtitle: "The dates that are important to your special client", records: [
-                    .init(id: "asda", title: "Birthday", values: [
-                        "Jan 26, 1884"
-                    ]),
-                    .init(id: "124", title: "Other", values: [
-                        "Jan 26, 1884",
-                        "Cousins Birthday"
-                    ])
-                ])
-            ]),
-            .init(id: UUID().uuidString, title: "Tab2", sections: []),
-            .init(id: UUID().uuidString, title: "Tab3", sections: []),
-            .init(id: UUID().uuidString, title: "Tab4", sections: [])
-        ]))
-        self.selectedTabId = self.notesAndPreferences.value?.tabs.first?.id
+    func fetchItems() async {
+        let stream = self.client360Adapter.fetchNotesAndPreferences(clientID: self.clientId)
+            .mapErrorToResult { .failure(ErrorDisplayable($0)) }
+            .values
+        for await result in stream {
+            self.notesAndPreferences = .fromResult(result: result)
+            self.selectedTabId = result.value?.tabs.first?.id
+        }
     }
 }

@@ -8,22 +8,18 @@ import Foundation
 
 struct ClientListsFormsJSendSuccess: Codable, Equatable {
 
-    let data: ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse
-    let status: String
+    let result: [FormSchemaSection]
 
     enum CodingKeys: String, CodingKey {
-        case data = "data"
-        case status = "status"
+        case result = "result"
     }
 
-    init(data: ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse, status: String) {
-        self.data = data
-        self.status = status
+    init(result: [FormSchemaSection]) {
+        self.result = result
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.mkDecode(ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse.self, forKey: .data)
-        self.status = try container.mkDecode(String.self, forKey: .status)
+        self.result = try container.mkDecode([FormSchemaSection].self, forKey: .result)
     }
 }

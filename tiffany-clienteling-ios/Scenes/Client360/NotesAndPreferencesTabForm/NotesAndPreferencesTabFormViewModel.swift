@@ -11,9 +11,9 @@ import Biodag
 
 final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
+    @Inject private var adapter: Client360DetailsAdapter
     private let recordTypeId: String
     private let preferenceId: String?
-    @Inject private var adapter: Client360Adapter
     
     init(router: GenericFormRouter, recordTypeId: String, preferenceId: String? = nil) {
         self.recordTypeId = recordTypeId
@@ -21,5 +21,24 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
         super.init(page: GenericForm.Page(id: recordTypeId, sections: []),
                    data: CurrentValueSubject(AnyFormData(data: [:])),
                    router: router)
+    }
+    
+    @MainActor
+    func fetchDynamicForm() async {
+        let stream = self.adapter.fetchDynamicForm(recordTypeID: self.recordTypeId, preferenceID: self.preferenceId)
+            .mapErrorToResult { .failure(ErrorDisplayable($0)) }
+            .values
+        for await result in stream {
+            switch result {
+            case .success(let displayable):
+                if let page = displayable.structure.pages.first {
+                    self.page = .found(page)
+                }
+                self.data.value = displayable.data
+                self.rules = displayable.structure.rules
+            case .failure(let error):
+                self.page = .failed(error)
+            }
+        }
     }
 }

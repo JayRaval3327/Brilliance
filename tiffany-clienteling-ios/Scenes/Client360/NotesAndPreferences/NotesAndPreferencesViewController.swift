@@ -24,6 +24,8 @@ final class NotesAndPreferencesViewController: StylableViewController<NotesAndPr
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Lables.title
-        self.viewModel.fetchItems()
+        Task { [weak viewModel] in
+            await viewModel?.fetchItems()
+        }
     }
 }

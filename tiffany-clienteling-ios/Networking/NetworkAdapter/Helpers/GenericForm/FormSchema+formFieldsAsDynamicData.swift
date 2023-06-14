@@ -6,11 +6,9 @@ import MaisonKit
 extension FormSchema {
     var formFieldsAsDynamicData: [String: Any] {
         return self.pages
-            .reduce([String: Any]()) { partialResult, next -> [String: Any] in
-                var partialResult = partialResult
+            .reduce(into: [String: Any]()) { partialResult, next in
                 partialResult.merge(next.formFieldsAsDynamicData(),
                                     uniquingKeysWith: { $1 })
-                return partialResult
             }
     }
 }

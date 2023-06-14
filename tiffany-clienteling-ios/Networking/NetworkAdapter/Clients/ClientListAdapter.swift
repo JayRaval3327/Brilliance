@@ -129,9 +129,10 @@ extension NetworkAdapter: ClientListAdapter {
     }
 }
 
+// MARK: - Client List Form
 extension DynamicClientListFormDisplayable {
     init(response: ClientListsFormsJSendSuccess) {
-        let sections = response.data.result
+        let sections = response.result
         self.init(
             page: GenericForm.Page(id: "dynamic", sections: sections.map(GenericForm.Section.init)),
             rules: .create(sections: sections),

@@ -21,9 +21,9 @@ struct NotesAndPreferencesView: View {
 
     var body: some View {
         mainView
-            .onAppear {
+            .task {
                 if PreviewManager.isRunningPreviews {
-                    self.viewModel.fetchItems()
+                   await self.viewModel.fetchItems()
                 }
             }
     }

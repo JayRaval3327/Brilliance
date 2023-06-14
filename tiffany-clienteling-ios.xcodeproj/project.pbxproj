@@ -469,7 +469,6 @@
 		F2613CA22A38748D00B9C537 /* FormFieldDisableAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2613A0B2A38748C00B9C537 /* FormFieldDisableAction.swift */; };
 		F2613CA32A38748D00B9C537 /* Sort.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2613A0C2A38748C00B9C537 /* Sort.swift */; };
 		F2613CA42A38748D00B9C537 /* NewslettersV1.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2613A0D2A38748C00B9C537 /* NewslettersV1.swift */; };
-		F2613CA52A38748D00B9C537 /* ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2613A0E2A38748C00B9C537 /* ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse.swift */; };
 		F2613CA62A38748D00B9C537 /* Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2613A0F2A38748C00B9C537 /* Events.swift */; };
 		F2613CA72A38748D00B9C537 /* DashboardSelectedFilters.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2613A102A38748C00B9C537 /* DashboardSelectedFilters.swift */; };
 		F2613CA82A38748D00B9C537 /* ClientListFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2613A112A38748C00B9C537 /* ClientListFilter.swift */; };
@@ -740,6 +739,7 @@
 		F2613DB22A38748E00B9C537 /* ColorAttribute.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2613B1D2A38748C00B9C537 /* ColorAttribute.swift */; };
 		F2613DB32A38748E00B9C537 /* URLQueryEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2613B1E2A38748C00B9C537 /* URLQueryEncoder.swift */; };
 		F2613DB42A38748E00B9C537 /* URLEncoding+MKDefault.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2613B1F2A38748C00B9C537 /* URLEncoding+MKDefault.swift */; };
+		F27D5D262A39AFB200FB8CD6 /* Client360DetailsAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F27D5D252A39AFB200FB8CD6 /* Client360DetailsAdapter.swift */; };
 		F286E9E62A08E7810027F965 /* GaugeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E52A08E7810027F965 /* GaugeView.swift */; };
 		F286E9EC2A08E8280027F965 /* Weakifiable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E82A08E8280027F965 /* Weakifiable.swift */; };
 		F286E9ED2A08E8280027F965 /* Publisher+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E92A08E8280027F965 /* Publisher+Extensions.swift */; };
@@ -1327,7 +1327,6 @@
 		F2613A0B2A38748C00B9C537 /* FormFieldDisableAction.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FormFieldDisableAction.swift; sourceTree = "<group>"; };
 		F2613A0C2A38748C00B9C537 /* Sort.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Sort.swift; sourceTree = "<group>"; };
 		F2613A0D2A38748C00B9C537 /* NewslettersV1.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NewslettersV1.swift; sourceTree = "<group>"; };
-		F2613A0E2A38748C00B9C537 /* ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse.swift; sourceTree = "<group>"; };
 		F2613A0F2A38748C00B9C537 /* Events.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Events.swift; sourceTree = "<group>"; };
 		F2613A102A38748C00B9C537 /* DashboardSelectedFilters.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DashboardSelectedFilters.swift; sourceTree = "<group>"; };
 		F2613A112A38748C00B9C537 /* ClientListFilter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ClientListFilter.swift; sourceTree = "<group>"; };
@@ -1598,6 +1597,7 @@
 		F2613B1D2A38748C00B9C537 /* ColorAttribute.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ColorAttribute.swift; sourceTree = "<group>"; };
 		F2613B1E2A38748C00B9C537 /* URLQueryEncoder.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = URLQueryEncoder.swift; sourceTree = "<group>"; };
 		F2613B1F2A38748C00B9C537 /* URLEncoding+MKDefault.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "URLEncoding+MKDefault.swift"; sourceTree = "<group>"; };
+		F27D5D252A39AFB200FB8CD6 /* Client360DetailsAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360DetailsAdapter.swift; sourceTree = "<group>"; };
 		F286E9E52A08E7810027F965 /* GaugeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GaugeView.swift; sourceTree = "<group>"; };
 		F286E9E82A08E8280027F965 /* Weakifiable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Weakifiable.swift; sourceTree = "<group>"; };
 		F286E9E92A08E8280027F965 /* Publisher+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Publisher+Extensions.swift"; sourceTree = "<group>"; };
@@ -2416,7 +2416,6 @@
 				F2613A0B2A38748C00B9C537 /* FormFieldDisableAction.swift */,
 				F2613A0C2A38748C00B9C537 /* Sort.swift */,
 				F2613A0D2A38748C00B9C537 /* NewslettersV1.swift */,
-				F2613A0E2A38748C00B9C537 /* ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse.swift */,
 				F2613A0F2A38748C00B9C537 /* Events.swift */,
 				F2613A102A38748C00B9C537 /* DashboardSelectedFilters.swift */,
 				F2613A112A38748C00B9C537 /* ClientListFilter.swift */,
@@ -2855,6 +2854,7 @@
 				F28F3FCC29FAD61C00CF9D78 /* Client360Adapter.swift */,
 				F28F3FCD29FAD61C00CF9D78 /* TimelineClientEventAdapter.swift */,
 				F28F3FCE29FAD61C00CF9D78 /* Client360Adapter+Timeline.swift */,
+				F27D5D252A39AFB200FB8CD6 /* Client360DetailsAdapter.swift */,
 			);
 			path = Clients;
 			sourceTree = "<group>";
@@ -3998,6 +3998,7 @@
 				F2613D622A38748D00B9C537 /* GetAppointmentsV2Appointments.swift in Sources */,
 				F2613CD32A38748D00B9C537 /* OrderItem.swift in Sources */,
 				F2613B302A38748C00B9C537 /* DashboardType.swift in Sources */,
+				F27D5D262A39AFB200FB8CD6 /* Client360DetailsAdapter.swift in Sources */,
 				F2613BEB2A38748C00B9C537 /* PatchSubscriptionBody.swift in Sources */,
 				F2613CE52A38748D00B9C537 /* PluginResponse.swift in Sources */,
 				F2613C9E2A38748D00B9C537 /* Client.swift in Sources */,
@@ -4031,7 +4032,6 @@
 				F2613B9D2A38748C00B9C537 /* CurationControllerFindAllOperationResponse.swift in Sources */,
 				F2613D4A2A38748D00B9C537 /* LinkControllerRedirect.swift in Sources */,
 				F2613B2E2A38748C00B9C537 /* InteractionV2CreationMetadata.swift in Sources */,
-				F2613CA52A38748D00B9C537 /* ClientListsFormsJSendSuccessClientListsJSendFormsSuccessPluginResponse.swift in Sources */,
 				F2613CEE2A38748D00B9C537 /* Asset.swift in Sources */,
 				F2613C402A38748D00B9C537 /* TimelineTransactionEntry.swift in Sources */,
 				F2613C582A38748D00B9C537 /* TimelineAppointmentEntry.swift in Sources */,
