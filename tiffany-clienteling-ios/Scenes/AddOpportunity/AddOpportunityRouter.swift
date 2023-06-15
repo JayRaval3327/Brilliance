@@ -7,11 +7,11 @@
 
 import MaisonKit
 
-public protocol AddOpportunityRouter {
+public protocol AddOpportunityRouter : GenericFormRouter {
     func presentAddProductScreen()
 }
 
-final class DefaultAddOpportunitiesRouter: Router<AddOpportunityViewController>, AddOpportunityRouter {
+final class DefaultAddOpportunitiesRouter: Router<AddOpportunityViewController>, AddOpportunityRouter, DefaultGenericFormPresenterRouter {
     func presentAddProductScreen() {
         let scene = AddProductScene()
         let controller = self.factory.createViewController(scene)

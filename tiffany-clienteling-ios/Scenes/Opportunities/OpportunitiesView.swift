@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import MaisonKit
+import StylableSwiftUI
 
 struct OpportunitiesView: View {
 
@@ -16,6 +18,33 @@ struct OpportunitiesView: View {
     }
 
     var body: some View {
-        Text("OpportunitiesView")
+//        TertiaryButton(buttonData: ButtonData(label: "Add New",
+//                                              icon: "icon-add",
+//                                              action: {
+//        }))
+        MKList {
+            buildOpportunityList()
+        }
     }
+    
+    @ViewBuilder
+    private func buildOpportunityList() -> some View {
+        ForEach(0..<3) { index in
+            self.buildOpportunityItems()
+        }
+        .padding()
+    }
+    
+    @ViewBuilder
+    private func buildOpportunityItems() -> some View {
+        Button(action: {
+            print("TAP!!!")
+        },
+               label: {
+            OpportunityItemView(title: "Title", subTitle: "SubTitle")
+                .contentShape(Rectangle())
+                .styleAsListRow(includeDivider: true)
+        }).frame(height: 55)
+    }
+    
 }

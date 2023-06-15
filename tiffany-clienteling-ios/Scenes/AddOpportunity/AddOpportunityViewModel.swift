@@ -11,13 +11,13 @@ import MaisonKit
 
 final class AddOpportunityViewModel: GenericForm.ViewModel<AnyFormData> {
 
-    private let router: GenericFormRouter
+    private let router: AddOpportunityRouter
     private var opportunityId : String?
     private let onDone: (_ didSave: Bool) -> Void
     
     @Inject private var adapter: AddOpportunityAdapter
     
-    init(router: GenericFormRouter,
+    init(router: AddOpportunityRouter,
          onDone: @escaping (_ didSave: Bool) -> Void,
          opportunityId: String?) {
         self.router = router
@@ -30,6 +30,10 @@ final class AddOpportunityViewModel: GenericForm.ViewModel<AnyFormData> {
     
     func didTapClose() {
         self.onDone(false)
+    }
+    
+    func presentAddProductScreen(){
+        self.router.presentAddProductScreen()
     }
     
     func prepareForm(){

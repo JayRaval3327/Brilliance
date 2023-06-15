@@ -24,7 +24,7 @@ struct AddOpportunityScene: Scene {
     
     func configure(controller: AddOpportunityViewController,
                    using factory: SceneFactory) {
-        let router = DefaultGenericFormRouter(controller: controller, factory: factory)
+        let router = DefaultAddOpportunitiesRouter(controller: controller, factory: factory)
         let viewModel = AddOpportunityViewModel(router: router,
                                                 onDone: { [weak controller] didSave in
             guard let controller = controller else { return }

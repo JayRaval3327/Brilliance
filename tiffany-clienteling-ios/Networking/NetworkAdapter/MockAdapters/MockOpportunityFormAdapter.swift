@@ -32,7 +32,7 @@ struct MockOpportunityFormAdapter:AddOpportunityAdapter {
                     .text(id: "lostReason", title: "Lost Reason", placeHolder: "Enter Reason", validator: .none,  keyPath: \.lastReason),
                     .text(id: "description", title: "Description", placeHolder: "Write your Comment Here", validator: .none,  keyPath: \.description)
                 ]),
-                GenericForm.Section(title: "Products", fields: [])
+//                GenericForm.Section(title: "Products", fields: [])
             ])
     }
     
