@@ -14,25 +14,25 @@ final class AddOpportunityViewModel: GenericForm.ViewModel<AnyFormData> {
     private let router: AddOpportunityRouter
     private var opportunityId : String?
     private var opportunity : opportunity?
-    private let onDone: (_ didSave: Bool) -> Void
+    private let onCancel: () -> Void
     
     @Inject private var adapter: AddOpportunityAdapter
     
     init(router: AddOpportunityRouter,
-         onDone: @escaping (_ didSave: Bool) -> Void,
+         onCancel: @escaping () -> Void,
          opportunityId: String?,
          opportunity : opportunity?) {
         self.router = router
         self.opportunityId = opportunityId
         self.opportunity = opportunity
-        self.onDone = onDone
+        self.onCancel = onCancel
         
         super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])), router: router)
         
     }
     
     func didTapClose() {
-        self.onDone(false)
+        self.onCancel()
     }
     
     func presentAddProductScreen(){

@@ -25,12 +25,7 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     func presentNewOpportunityForm() {
-        
-        self.router.presentNewOpportunityScreen(selectedOpportunity: nil) { _ in
-        }
-        
-//        self.router.presentNewOpportunityScreen(onDone: { _ in
-//        })
+        self.router.presentNewOpportunityScreen(selectedOpportunity: nil)
     }
     
     func getMockOpportunities(){
@@ -50,7 +45,6 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     func didTapOpportunity(_ opportunity: opportunity) {
-        self.router.presentNewOpportunityScreen(selectedOpportunity: opportunity) { _ in
-        }
+        self.router.presentNewOpportunityScreen(selectedOpportunity: opportunity)
     }
 }

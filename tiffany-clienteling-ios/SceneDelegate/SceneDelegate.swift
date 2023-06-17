@@ -50,7 +50,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
         
         registry.registerScene { (descriptor: OpportunitiesRouterDescriptor) in
-            return AddOpportunityScene(opportunityId: descriptor.selectedOpportunity?.id ?? "", opportunity: descriptor.selectedOpportunity)
+            return AddOpportunityScene(opportunityId: descriptor.selectedOpportunity?.id ?? "", opportunity: descriptor.selectedOpportunity, onCancel: descriptor.onCancel)
         }
         
         

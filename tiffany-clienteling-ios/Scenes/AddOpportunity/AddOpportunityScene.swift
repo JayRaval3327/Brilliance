@@ -11,12 +11,14 @@ struct AddOpportunityScene: Scene {
     
     private let opportunityId: String
     private let opportunity: opportunity?
-    //    let onDone: (_ didSave: Bool, UIViewController) -> Void
+    private let onCancel: ((UIViewController) -> Void)
     
-    init(opportunityId: String, opportunity: opportunity?) {
+    init(opportunityId: String,
+         opportunity: opportunity?,
+         onCancel: @escaping ((UIViewController) -> Void)) {
         self.opportunityId = opportunityId
         self.opportunity = opportunity
-        //        self.onDone = onDone
+        self.onCancel = onCancel
     }
     
     func createViewController() -> AddOpportunityViewController {
@@ -26,13 +28,19 @@ struct AddOpportunityScene: Scene {
     func configure(controller: AddOpportunityViewController,
                    using factory: SceneFactory) {
         let router = DefaultAddOpportunitiesRouter(controller: controller, factory: factory)
+        
+        let onCancelAction = { [weak controller] in
+            guard let controller else { return }
+            onCancel(controller)
+        }
+        
+        
         let viewModel = AddOpportunityViewModel(router: router,
-                                                onDone: { [weak controller] didSave in
-            guard let controller = controller else { return }
-            //            self.onDone(didSave, controller)
-        },
+                                                onCancel: onCancelAction,
                                                 opportunityId: self.opportunityId,
                                                 opportunity: opportunity)
+        // If we have an onCancel closure, call it.
+        
         controller.viewModel = viewModel
     }
 }

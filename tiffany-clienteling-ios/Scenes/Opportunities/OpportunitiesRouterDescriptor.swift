@@ -15,13 +15,13 @@ struct OpportunitiesRouterDescriptor: RouteDescriptor {
     public let selectedOpportunity: opportunity?
     
     /// Closure invoked when tapping to cancel
-    public let onCancel: ((UIViewController) -> Void)?
+    public let onCancel: ((UIViewController) -> Void)
 
     /// Creates a new `OpportunitiesRouterDescriptor`
     /// - Parameters:
     ///   - selectedOpportunity: A opportunity that will limit the results to be part of
     public init(selectedOpportunity: opportunity?,
-                onCancel: ((UIViewController) -> Void)? = nil) {
+                onCancel: @escaping ((UIViewController) -> Void)) {
         self.selectedOpportunity = selectedOpportunity
         self.onCancel = onCancel
     }
