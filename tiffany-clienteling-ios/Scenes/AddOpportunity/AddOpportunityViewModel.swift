@@ -13,15 +13,18 @@ final class AddOpportunityViewModel: GenericForm.ViewModel<AnyFormData> {
 
     private let router: AddOpportunityRouter
     private var opportunityId : String?
+    private var opportunity : opportunity?
     private let onDone: (_ didSave: Bool) -> Void
     
     @Inject private var adapter: AddOpportunityAdapter
     
     init(router: AddOpportunityRouter,
          onDone: @escaping (_ didSave: Bool) -> Void,
-         opportunityId: String?) {
+         opportunityId: String?,
+         opportunity : opportunity?) {
         self.router = router
         self.opportunityId = opportunityId
+        self.opportunity = opportunity
         self.onDone = onDone
         
         super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])), router: router)
@@ -38,7 +41,7 @@ final class AddOpportunityViewModel: GenericForm.ViewModel<AnyFormData> {
     
     func prepareForm(){
         
-        adapter.getOpprtunityForm(opportunityId: opportunityId)
+        adapter.getOpprtunityForm(opportunityId: opportunityId, opportunity: self.opportunity)
             .mapErrorToResult({ error in
                 return .failure(ErrorDisplayable(error))
             })

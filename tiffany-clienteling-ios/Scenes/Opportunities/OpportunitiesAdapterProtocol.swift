@@ -10,9 +10,5 @@ import MaisonKit
 import Combine
 
 protocol OpportunitiesAdapter {
-    /// Requests the header information for a given client ID
-    /// - Parameter clientId: the ID of the client for which the header information is requested
-    /// - Returns: a publisher that, on success, will return a result containing either the a `Client360Displayable.Header` or an error.
     func getClientOpportunities() -> AnyPublisher<Result<ClientOpportunitiesDisplayable, ErrorDisplayable>, Error>
-    
 }

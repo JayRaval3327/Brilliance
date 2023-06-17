@@ -7,15 +7,19 @@
 
 import MaisonKit
 
-public protocol OpportunitiesRouter {
-    func presentNewOpportunityScreen(onDone: @escaping (Bool) -> Void)
+protocol OpportunitiesRouter {
+    func presentNewOpportunityScreen(selectedOpportunity : opportunity? , onDone: @escaping (Bool) -> Void)
 }
 
 final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
-    func presentNewOpportunityScreen(onDone: @escaping (Bool) -> Void) {
-        let scene = AddOpportunityScene(opportunityId: "", onDone: { _,_  in
-            onDone(true)
-        })
+    func presentNewOpportunityScreen(selectedOpportunity : opportunity? , onDone: @escaping (Bool) -> Void) {
+//        let scene = AddOpportunityScene(opportunityId: "", onDone: { _,_  in
+//            onDone(true)
+//        })
+        
+        let descriptor = OpportunitiesRouterDescriptor(selectedOpportunity: selectedOpportunity)
+        let scene = self.factory.retrieveScene(with: descriptor)
+        
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }

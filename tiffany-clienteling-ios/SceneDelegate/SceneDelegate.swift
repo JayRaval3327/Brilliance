@@ -48,6 +48,12 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                                           onDone: descriptor.onDone,
                                           onCancel: descriptor.onCancel)
         }
+        
+        registry.registerScene { (descriptor: OpportunitiesRouterDescriptor) in
+            return AddOpportunityScene(opportunityId: descriptor.selectedOpportunity?.id ?? "", opportunity: descriptor.selectedOpportunity)
+        }
+        
+        
         MaisonKitUser.currentLoggedInUser = MaisonKit.User(id: UUID().uuidString, email: "", name: "", role: nil, store: nil, contact: nil, displayFields: [])
         let createMainController: () -> UIViewController = {
             let controller = self.createMainController(factory: factory, styleContainer: styleContainer)

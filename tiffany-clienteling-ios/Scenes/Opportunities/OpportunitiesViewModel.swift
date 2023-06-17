@@ -7,9 +7,14 @@
 
 import Combine
 import Biodag
+import MaisonKit
 
 final class OpportunitiesViewModel: ObservableObject {
 
+    var opportunities : [opportunity] = []
+    
+    @Published private(set) var clientOpportunities: ResultState<ClientOpportunitiesDisplayable, ErrorDisplayable> = .waiting
+    
     private let router: OpportunitiesRouter
     private let clientId: String
     @Inject private var adapter: OpportunitiesAdapter
@@ -20,7 +25,32 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     func presentNewOpportunityForm() {
-        self.router.presentNewOpportunityScreen(onDone: { _ in
-        })
+        
+        self.router.presentNewOpportunityScreen(selectedOpportunity: nil) { _ in
+        }
+        
+//        self.router.presentNewOpportunityScreen(onDone: { _ in
+//        })
+    }
+    
+    func getMockOpportunities(){
+        self.adapter.getClientOpportunities()
+            .mapErrorToResult({ error in
+                return .failure(ErrorDisplayable(error))
+            })
+            .map({ [weak self] result in
+                switch result{
+                case .success(let response):
+                    self?.opportunities = response.opportunities
+                    return .found(response)
+                case .failure(let error):
+                    return .failed(error)
+                }
+        }).assign(to: &self.$clientOpportunities)
+    }
+    
+    func didTapOpportunity(_ opportunity: opportunity) {
+        self.router.presentNewOpportunityScreen(selectedOpportunity: opportunity) { _ in
+        }
     }
 }

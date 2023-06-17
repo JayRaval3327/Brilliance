@@ -47,6 +47,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
         Module(scope: .singleton) { DefaultNotificationsAdapter() as NotificationsAdapter }
         Module(scope: .singleton) { MockOpportunityFormAdapter() as AddOpportunityAdapter }
+        Module(scope: .singleton) { MockOpportunityListAdapter() as OpportunitiesAdapter }
     }
 
     func application(_ application: UIApplication,

@@ -10,18 +10,18 @@ import MaisonKit
 import StylableSwiftUI
 
 struct OpportunitiesView: View {
-
+    
     @ObservedObject private var viewModel: OpportunitiesViewModel
-
+    
     init(viewModel: OpportunitiesViewModel) {
         self.viewModel = viewModel
     }
-
+    
     var body: some View {
-//        TertiaryButton(buttonData: ButtonData(label: "Add New",
-//                                              icon: "icon-add",
-//                                              action: {
-//        }))
+        //        TertiaryButton(buttonData: ButtonData(label: "Add New",
+        //                                              icon: "icon-add",
+        //                                              action: {
+        //        }))
         MKList {
             buildOpportunityList()
         }
@@ -29,22 +29,21 @@ struct OpportunitiesView: View {
     
     @ViewBuilder
     private func buildOpportunityList() -> some View {
-        ForEach(0..<3) { index in
-            self.buildOpportunityItems()
+        ForEach(viewModel.opportunities) { opportunity in
+            self.buildOpportunityItems(opportunity: opportunity)
         }
         .padding()
     }
     
     @ViewBuilder
-    private func buildOpportunityItems() -> some View {
+    private func buildOpportunityItems(opportunity : opportunity) -> some View {
         Button(action: {
-            print("TAP!!!")
+            self.viewModel.didTapOpportunity(opportunity)
         },
                label: {
-            OpportunityItemView(title: "Title", subTitle: "SubTitle")
+            OpportunityItemView(title: opportunity.title, subTitle: opportunity.description, amount: opportunity.amount, tag: opportunity.tag)
                 .contentShape(Rectangle())
                 .styleAsListRow(includeDivider: true)
         }).frame(height: 55)
     }
-    
 }

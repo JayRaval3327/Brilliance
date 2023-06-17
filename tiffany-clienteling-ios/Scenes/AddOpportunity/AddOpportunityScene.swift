@@ -10,12 +10,13 @@ import MaisonKit
 struct AddOpportunityScene: Scene {
     
     private let opportunityId: String
-    let onDone: (_ didSave: Bool, UIViewController) -> Void
+    private let opportunity: opportunity?
+    //    let onDone: (_ didSave: Bool, UIViewController) -> Void
     
-    init(opportunityId: String,
-         onDone: @escaping (_ didSave: Bool, UIViewController) -> Void) {
+    init(opportunityId: String, opportunity: opportunity?) {
         self.opportunityId = opportunityId
-        self.onDone = onDone
+        self.opportunity = opportunity
+        //        self.onDone = onDone
     }
     
     func createViewController() -> AddOpportunityViewController {
@@ -28,9 +29,10 @@ struct AddOpportunityScene: Scene {
         let viewModel = AddOpportunityViewModel(router: router,
                                                 onDone: { [weak controller] didSave in
             guard let controller = controller else { return }
-            self.onDone(didSave, controller)
+            //            self.onDone(didSave, controller)
         },
-                                                opportunityId: self.opportunityId)
+                                                opportunityId: self.opportunityId,
+                                                opportunity: opportunity)
         controller.viewModel = viewModel
     }
 }

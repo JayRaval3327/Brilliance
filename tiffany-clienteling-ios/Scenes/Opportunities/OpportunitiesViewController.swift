@@ -26,5 +26,6 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
         self.setRightBarButtonItem(NavigationButton(title: .image(.disk(name: "icon-add")), action: { [weak self] in
             self?.viewModel.presentNewOpportunityForm()
         }))
+        viewModel.getMockOpportunities()
     }
 }

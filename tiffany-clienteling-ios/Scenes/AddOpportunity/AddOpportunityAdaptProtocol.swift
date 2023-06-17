@@ -10,5 +10,5 @@ import MaisonKit
 import Combine
 
 protocol AddOpportunityAdapter {
-    func getOpprtunityForm(opportunityId : String?) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error>
+    func getOpprtunityForm(opportunityId : String?, opportunity : opportunity?) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error>
 }
