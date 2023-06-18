@@ -10,8 +10,6 @@ import Biodag
 import MaisonKit
 
 final class OpportunitiesViewModel: ObservableObject {
-
-    var opportunities : [opportunity] = []
     
     @Published private(set) var clientOpportunities: ResultState<ClientOpportunitiesDisplayable, ErrorDisplayable> = .waiting
     
@@ -30,21 +28,12 @@ final class OpportunitiesViewModel: ObservableObject {
     
     func getMockOpportunities(){
         self.adapter.getClientOpportunities()
-            .mapErrorToResult({ error in
-                return .failure(ErrorDisplayable(error))
-            })
-            .map({ [weak self] result in
-                switch result{
-                case .success(let response):
-                    self?.opportunities = response.opportunities
-                    return .found(response)
-                case .failure(let error):
-                    return .failed(error)
-                }
-        }).assign(to: &self.$clientOpportunities)
+            .mapErrorToResult { .failure(ErrorDisplayable($0)) }
+            .map { .fromResult(result: $0) }
+            .assign(to: &self.$clientOpportunities)
     }
     
-    func didTapOpportunity(_ opportunity: opportunity) {
+    func didTapOpportunity(_ opportunity: Opportunity) {
         self.router.presentNewOpportunityScreen(selectedOpportunity: opportunity)
     }
 }

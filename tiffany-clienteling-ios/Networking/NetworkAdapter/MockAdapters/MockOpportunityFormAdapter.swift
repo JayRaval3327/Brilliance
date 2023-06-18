@@ -43,7 +43,7 @@ struct MockOpportunityFormAdapter:AddOpportunityAdapter {
             ])
     }
     
-    func getOpprtunityForm(opportunityId: String?, opportunity: opportunity?) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+    func getOpprtunityForm(opportunityId: String?, opportunity: Opportunity?) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         var data = AnyFormData(data: [:])
         
         if (opportunity != nil){

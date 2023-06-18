@@ -13,7 +13,7 @@ final class AddOpportunityViewModel: GenericForm.ViewModel<AnyFormData> {
 
     private let router: AddOpportunityRouter
     private var opportunityId : String?
-    private var opportunity : opportunity?
+    private var opportunity : Opportunity?
     private let onCancel: () -> Void
     
     @Inject private var adapter: AddOpportunityAdapter
@@ -21,7 +21,7 @@ final class AddOpportunityViewModel: GenericForm.ViewModel<AnyFormData> {
     init(router: AddOpportunityRouter,
          onCancel: @escaping () -> Void,
          opportunityId: String?,
-         opportunity : opportunity?) {
+         opportunity : Opportunity?) {
         self.router = router
         self.opportunityId = opportunityId
         self.opportunity = opportunity
@@ -35,7 +35,7 @@ final class AddOpportunityViewModel: GenericForm.ViewModel<AnyFormData> {
         self.onCancel()
     }
     
-    func presentAddProductScreen(){
+    func presentAddProductScreen() {
         self.router.presentAddProductScreen()
     }
     

@@ -12,45 +12,59 @@ import MaisonKitUI
 
 struct OpportunityItemView: View {
     
-    var title: String
-    var subTitle: String
-    var amount : String
-    var tag : TagFactory
+    private let title: String
+    private let subTitle: String
+    private let amount: String
+    private let tag: String
+    
+    init(title: String, subTitle: String, amount: String, tag: String) {
+        self.title = title
+        self.subTitle = subTitle
+        self.amount = amount
+        self.tag = tag
+    }
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 5.0){
-            HStack(spacing: 5.0){
-                Text(verbatim: self.title)
-                    .font(.system(size: 14))
-                    .foregroundColor(.black)
-//                    .style("title")
+        StylableGroup("list-row") {
+            VStack(alignment: .leading, spacing: 5.0) {
+                HStack(spacing: 5.0) {
+                    Text(verbatim: self.title)
+                        .style("title")
+                    Tag(title: self.tag)
+                        .tagStyle(.secondary)
+                    
+                    Spacer()
+                    MaisonKitImage(source: .styledImage(identifier: "icon-right"))
+                        .frame(width: 20, height: 20)
+                }
+                Text(verbatim: self.subTitle)
+                    .multilineTextAlignment(.leading)
+                    .style("body")
+                    .minimumScaleFactor(0.8)
                 
-//                Tag(title: "200K")
-//                    .tagStyle(.primary)
-//                Tag(title: "primaryPrice", padded: true, variant: .alert)
-//                    .tagStyle(.primary)
-//                tag.makeView
-                
-                
-                Spacer()
-                MaisonKitImage(source: .styledImage(identifier: "icon-right"))
-                    .frame(width: 20, height: 20)
+                HStack(spacing: 5.0){
+                    MaisonKitImage(source: .disk(name: "icon-opportunity-product", bundle: .main))
+                        .frame(width: 20, height: 20)
+                    Text(verbatim: "$ \(amount)")
+                        .style("title")
+                    Spacer()
+                }
             }
-            Text(verbatim: self.subTitle)
-                .multilineTextAlignment(.leading)
-                .style("body")
-                .minimumScaleFactor(0.8)
-            
-            HStack(spacing: 5.0){
-                MaisonKitImage(source: .styledImage(identifier: "icon-cart"))
-                    .frame(width: 20, height: 20)
-                Text(verbatim: "$ \(amount)")
-                    .font(.system(size: 14))
-                    .foregroundColor(.black)
-                Spacer()
-            }
+            .padding()
         }
-        .padding([.bottom])
     }
     
 }
+
+
+struct OpportunityItemView_Preview: PreviewProvider {
+    static var previews: some View {
+        OpportunityItemView(title: "abcdefg",
+                            subTitle: "asdasd",
+                            amount: "asdasd",
+                            tag: "Intent to purchase")
+        .environmentObject(Stylist.create())
+    }
+}
+
+

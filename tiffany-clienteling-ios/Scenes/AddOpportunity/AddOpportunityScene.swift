@@ -10,11 +10,11 @@ import MaisonKit
 struct AddOpportunityScene: Scene {
     
     private let opportunityId: String
-    private let opportunity: opportunity?
+    private let opportunity: Opportunity?
     private let onCancel: ((UIViewController) -> Void)
     
     init(opportunityId: String,
-         opportunity: opportunity?,
+         opportunity: Opportunity?,
          onCancel: @escaping ((UIViewController) -> Void)) {
         self.opportunityId = opportunityId
         self.opportunity = opportunity

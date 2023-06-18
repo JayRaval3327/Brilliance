@@ -8,11 +8,11 @@
 import MaisonKit
 
 protocol OpportunitiesRouter {
-    func presentNewOpportunityScreen(selectedOpportunity : opportunity?)
+    func presentNewOpportunityScreen(selectedOpportunity: Opportunity?)
 }
 
 final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
-    func presentNewOpportunityScreen(selectedOpportunity : opportunity?) {
+    func presentNewOpportunityScreen(selectedOpportunity: Opportunity?) {
         let descriptor = OpportunitiesRouterDescriptor(selectedOpportunity: selectedOpportunity, onCancel: { controller in
             controller.dismiss(animated: true, completion: nil)
         })

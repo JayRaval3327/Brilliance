@@ -23,20 +23,23 @@ struct OpportunitiesView: View {
         //                                              action: {
         //        }))
         MKList {
-            buildOpportunityList()
+            ResultStateViewBuilder(result: viewModel.clientOpportunities)
+                .buildContent { displayable in
+                    self.buildOpportunityList(opportunities: displayable.opportunities)
+                }
         }
     }
     
     @ViewBuilder
-    private func buildOpportunityList() -> some View {
-        ForEach(viewModel.opportunities) { opportunity in
+    private func buildOpportunityList(opportunities: [Opportunity]) -> some View {
+        ForEach(opportunities) { opportunity in
             self.buildOpportunityItems(opportunity: opportunity)
         }
         .padding()
     }
     
     @ViewBuilder
-    private func buildOpportunityItems(opportunity : opportunity) -> some View {
+    private func buildOpportunityItems(opportunity: Opportunity) -> some View {
         Button(action: {
             self.viewModel.didTapOpportunity(opportunity)
         },
