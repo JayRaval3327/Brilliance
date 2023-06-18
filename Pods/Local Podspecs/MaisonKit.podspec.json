@@ -22,7 +22,7 @@
   "swift_versions": "5.7",
   "dependencies": {
     "StylableSwiftUI": [
-      "4.1.0"
+      "4.2.0"
     ],
     "Kingfisher": [
 
@@ -37,7 +37,7 @@
 
     ],
     "MaisonKitUI": [
-      "0.0.10"
+      "0.0.11"
     ]
   },
   "default_subspecs": "Full",

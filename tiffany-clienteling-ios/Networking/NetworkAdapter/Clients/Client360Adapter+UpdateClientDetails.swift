@@ -43,4 +43,13 @@ extension NetworkAdapter {
 
         return self.clientTimelineStore.update(objectID: clientID, from: publisher)
     }
+    
+    @discardableResult
+    func updateClientListFormSchema(for userId: String) -> AnyPublisher<Result<ClientListsFormsJSendSuccess, ErrorDisplayable>, Never> {
+        let publisher = self.networking
+            .clientListsControllerGetIOSForms()
+            .unwrapDefaultSuccessResponse()
+    
+        return self.clientListFormschemeStore.update(objectID: userId, from: publisher)
+    }
 }

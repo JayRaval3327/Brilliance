@@ -17,7 +17,8 @@ final class NetworkAdapter {
     let clientHeaderStore = IdentifiedAdapterStore<ClientHeader, String>()
     let clientTimelineStore = IdentifiedAdapterStore<ClientTimelineV3, String>()
     let clientNotesAndPreferencesStore = IdentifiedAdapterStore<ClientPreferences, String>()
-    
+    let clientListFormschemeStore = IdentifiedAdapterStore<ClientListsFormsJSendSuccess, String>()
+
     enum NetworkLabels {
         static let generalServerError = MKLocalizedString("general-server-error", comment: "General server error to show")
     }

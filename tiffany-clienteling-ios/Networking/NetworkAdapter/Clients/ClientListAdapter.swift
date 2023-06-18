@@ -11,17 +11,21 @@ extension NetworkAdapter: ClientListAdapter {
         Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }
     
-    func upsertClientList(listId: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
+    func upsertClientList(listId: String?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
         let createListInterface = {
+            let listLevel = sectionID.map { ListLevel(rawValue: $0)! } ?? .personal
             switch context {
             case .static(let listName, let listMembersIds):
-                return CreateClientList(listlevel: .personal,
+                return CreateClientList(listlevel: listLevel,
                                         memberIds: listMembersIds,
                                         name: listName)
             case .dynamic(let data):
-                return CreateClientList(criteria: ResourceFieldChange.createChanges(from: data.data),
-                                        listlevel: .manager,
-                                        name: data.listName)
+                let listName: String = data.listName
+                var data = data.data
+                data.removeValue(forKey: "listName")
+                return CreateClientList(criteria: ResourceFieldChange.createChanges(from: data),
+                                        listlevel: listLevel,
+                                        name: listName)
             }
         }()
         return self.upsertClientList(listId: listId, createListInterface: createListInterface)
@@ -120,9 +124,18 @@ extension NetworkAdapter: ClientListAdapter {
                     .unwrapDefaultSuccessResponse()
                     .eraseToAnyPublisher()
             }
-            return networking.clientListsControllerGetIOSForms()
-                .unwrapDefaultSuccessResponse()
+
+            return updateClientListFormSchema(for: MaisonKitUser.currentLoggedInUser?.id ?? "")
+                .tryMap { result in
+                    switch result {
+                    case .success(let success):
+                        return success
+                    case .failure(let failure):
+                        throw failure
+                    }
+                }
                 .eraseToAnyPublisher()
+                
         }()
         
         return request.mapToResultViewModel { DynamicClientListFormDisplayable(response: $0) }
@@ -134,10 +147,28 @@ extension DynamicClientListFormDisplayable {
     init(response: ClientListsFormsJSendSuccess) {
         let sections = response.result
         self.init(
-            page: GenericForm.Page(id: "dynamic", sections: sections.map(GenericForm.Section.init)),
+            page: GenericForm.Page(id: "dynamic", sections: [Self.clientListNameSection] + sections.map(GenericForm.Section.init)),
             rules: .create(sections: sections),
             data: AnyFormData(data: sections.formFieldAsDynamicData)
         )
+    }
+    
+    static var clientListNameSection: GenericForm.Section<AnyFormData> {
+        GenericForm.Section(title: "General", fields: [
+        .text(id: Constants.listNameKey,
+              title: Labels.listNameFieldTitle,
+              placeHolder: Labels.listNamePlaceholder,
+              validator: .required,
+              keyPath: \AnyFormData.listName)
+        ])
+    }
+    private enum Labels {
+        static let listNameFieldTitle = MKLocalizedString("list.form-field.list-name.title", comment: "Title for the name field in the form")
+        static let listNamePlaceholder = MKLocalizedString("list.form-field.list-name.placeholder", comment: "Placeholder for title for creating a new list")
+        static let selectedClientsFieldTitle = MKLocalizedString("list.form-field.selected-clients.title", comment: "Title for the selected clients field in the form")
+    }
+    private enum Constants {
+        static let listNameKey = "listName"
     }
 }
 
@@ -221,20 +252,23 @@ extension FeaturedList: ClientListDisplayableInitializable {
 }
 
 extension ClientListDisplayable {
-    init(_ result: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult, listType: ListType? = nil) {
+    init(
+        _ result: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult,
+        listType: ListType? = nil
+    ) {
         let iClientList = result.items
         let id = iClientList.id
         let title = iClientList.header.title
         let subtitle = iClientList.header.description
         let imageURL = iClientList.header.imageURL
-        let tag = iClientList.header.tag
         let listType = listType ?? iClientList.header.listType
-        let isEditable = listType == .personal
+        let isEditable = [.manager, .personal].contains(iClientList.header.listLevel)
+        let backgroundImage = imageURL.map { ImageSource.url($0) }
         let listInfo = ListInfo(title: title,
                                 subtitle: subtitle,
-                                backgroundImage: imageURL.map { .url($0) },
+                                backgroundImage: backgroundImage,
                                 context: listType == ._static ? .static : .dynamic,
-                                tag: tag,
+                                variant: iClientList.listLevel == .personal ? "mylist" : (backgroundImage == nil ? "mylist" : "featured"),
                                 isEditable: isEditable)
         let sortItems: [SortItem]? = result.sort.map { $0.availableSorts.reduce(into: []) {
             $0.append(.init(from: $1, order: .asc))
@@ -270,7 +304,7 @@ extension ClientListDisplayable {
         let info = ListInfo(title: list.title,
                             subtitle: list.subtitle,
                             backgroundImage: list.heroImageURL.map { .url($0) },
-                            tag: list.tag,
+                            variant: listType == .personal ? "mylist" : "featured",
                             isEditable: list.isEditable)
         self.init(id: list.id, listInfo: info, totalNumberOfClients: totalMembers)
     }
@@ -282,11 +316,12 @@ extension ClientListDisplayable {
         let title = clientList.header.title
         let subtitle = clientList.header.description
         let imageURL = clientList.header.imageURL
-        let tag = clientList.header.tag
+        let backgroundImage = clientList.header.imageURL.map { ImageSource.url($0) }
         let listInfo = ListInfo(title: title,
                                 subtitle: subtitle,
-                                backgroundImage: imageURL.map { .url($0) },
-                                tag: tag,
+                                backgroundImage: backgroundImage,
+                                context: listType == ._static ? .static : .dynamic,
+                                variant:  clientList.listLevel == .personal ? "mylist" : (backgroundImage == nil ? "mylist" : "featured"),
                                 isEditable: isEditable)
         if let tabs = clientList.tabs {
             let tabs = tabs.map { ClientMemberListTab(id: $0.id,

@@ -32,7 +32,7 @@ struct PreferencesControllerGetFormSchemaByResourceId: TargetType {
     }
 
     var path: String {
-        var path = "/clients/v1/clients/preferences/forms/schema/{recordTypeId}/{preferenceId}"
+        var path = "/clients/v1/preferences/forms/schema/{recordTypeId}/{preferenceId}"
         let formatter = PathFormatter()
         let recordTypeIdSafe = formatter.format(value: self.recordTypeId)
         path = path.replacingOccurrences(of: "{recordTypeId}", with: recordTypeIdSafe)

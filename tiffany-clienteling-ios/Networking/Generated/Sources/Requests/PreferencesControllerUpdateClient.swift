@@ -10,6 +10,8 @@ import Moya
 /// @summary Update some preferences fields.
 /// @description Update some preferences fields.
 struct PreferencesControllerUpdateClient: TargetType {
+    ///The ID of the recordType
+    let recordTypeId: String
     ///The ID of the preference
     let preferenceId: String
     ///Will only validate client changes if set to true (and not save data in CRM).
@@ -23,7 +25,8 @@ struct PreferencesControllerUpdateClient: TargetType {
     let contentType: String
     let patchOrPostClient: [ResourceFieldChange]
 
-    init(preferenceId: String, validationOnly: Bool?, pageId: Int?, acceptLanguage: String?, contentType: String = "application/json", patchOrPostClient: [ResourceFieldChange]) {
+    init(recordTypeId: String, preferenceId: String, validationOnly: Bool?, pageId: Int?, acceptLanguage: String?, contentType: String = "application/json", patchOrPostClient: [ResourceFieldChange]) {
+        self.recordTypeId = recordTypeId
         self.preferenceId = preferenceId
         self.validationOnly = validationOnly
         self.pageId = pageId
@@ -39,8 +42,10 @@ struct PreferencesControllerUpdateClient: TargetType {
     }
 
     var path: String {
-        var path = "/clients/v1/clients/preferences/{preferenceId}"
+        var path = "/clients/v1/preferences/{recordTypeId}/{preferenceId}"
         let formatter = PathFormatter()
+        let recordTypeIdSafe = formatter.format(value: self.recordTypeId)
+        path = path.replacingOccurrences(of: "{recordTypeId}", with: recordTypeIdSafe)
         let preferenceIdSafe = formatter.format(value: self.preferenceId)
         path = path.replacingOccurrences(of: "{preferenceId}", with: preferenceIdSafe)
         return path

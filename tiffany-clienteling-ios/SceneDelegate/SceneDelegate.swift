@@ -48,7 +48,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                                           onDone: descriptor.onDone,
                                           onCancel: descriptor.onCancel)
         }
-        MaisonKitUser.currentLoggedInUser = MaisonKit.User(id: UUID().uuidString, email: "", name: "", role: nil, store: nil, contact: nil, displayFields: [])
+
         let createMainController: () -> UIViewController = {
             let controller = self.createMainController(factory: factory, styleContainer: styleContainer)
             // Configure the InboundItemHandler to handle notifications when the user is logged in only

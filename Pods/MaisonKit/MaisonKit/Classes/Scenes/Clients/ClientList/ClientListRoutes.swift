@@ -37,7 +37,7 @@ private extension ClientListRoutes {
 
     static func registerCreateClientListRoute(onto registry: SceneRegistry) {
         registry.registerScene { (descriptor: CreateClientListsRouteDescriptor) in
-            return CreateClientListsScene(onDone: descriptor.onDone, context: descriptor.context)
+            return CreateClientListsScene(onDone: descriptor.onDone, sectionID: descriptor.sectionID, context: descriptor.context)
         }
     }
 

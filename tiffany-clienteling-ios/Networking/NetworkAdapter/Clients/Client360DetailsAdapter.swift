@@ -12,7 +12,7 @@ import Combine
 protocol Client360DetailsAdapter {
     func fetchNotesAndPreferences(clientID: String) -> AnyPublisher<Result<NotesAndPreferencesDisplayable, ErrorDisplayable>, Error>
     func fetchDynamicForm(recordTypeID: String, preferenceID: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
-    func updatedPreference(preferenceID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable>
+    func updatePreference(preferenceID: String, recordTypeID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable>
     func upsertPrefernce(clientID: String, recordTypeID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable>
     func deletePreference(preferenceID: String, clientID: String) -> Future<Void, ErrorDisplayable>
 }
@@ -25,16 +25,15 @@ extension NetworkAdapter: Client360DetailsAdapter {
                 self.updateClientNotesAndPreferences(for: clientID)
             }
     }
-    
-    func updatedPreference(preferenceID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable> {
-        self.networking.preferencesControllerUpdateClient(preferenceId: preferenceID,
-                                                          validationOnly: nil,
+
+    func updatePreference(preferenceID: String, recordTypeID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable> {
+        self.networking.preferencesControllerUpdateClient(recordTypeId: recordTypeID,
+                                                          preferenceId: preferenceID,
+                                                          validationOnly: false,
                                                           pageId: nil,
                                                           acceptLanguage: nil,
                                                           patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
-        .mapToFutureViewModel { _ in
-            
-        }
+        .mapToFutureViewModel { _ in }
     }
     
     func upsertPrefernce(clientID: String, recordTypeID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable> {

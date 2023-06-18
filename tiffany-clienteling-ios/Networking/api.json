@@ -1772,7 +1772,7 @@
         ]
       }
     },
-    "/clients/v1/clients/preferences/forms/schema/{recordTypeId}": {
+    "/clients/v1/preferences/forms/schema/{recordTypeId}": {
       "get": {
         "operationId": "PreferencesController_getFormSchema",
         "summary": "Get the preference form schema for a record type.",
@@ -1833,7 +1833,7 @@
         ]
       }
     },
-    "/clients/v1/clients/preferences/forms/schema/{recordTypeId}/{preferenceId}": {
+    "/clients/v1/preferences/forms/schema/{recordTypeId}/{preferenceId}": {
       "get": {
         "operationId": "PreferencesController_getFormSchemaByResourceId",
         "summary": "Get the preference form schema by its id.",
@@ -1890,11 +1890,11 @@
         ]
       }
     },
-    "/clients/v1/clients/preferences/{recordTypeId}": {
-      "post": {
-        "operationId": "PreferencesController_createClient",
-        "summary": "create a Preference.",
-        "description": "create a preference.",
+    "/clients/v1/preferences/{recordTypeId}/{preferenceId}": {
+      "patch": {
+        "operationId": "PreferencesController_updateClient",
+        "summary": "Update some preferences fields.",
+        "description": "Update some preferences fields.",
         "parameters": [
           {
             "$ref": "#/components/parameters/AcceptLanguage"
@@ -1907,97 +1907,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "validationOnly",
-            "description": "Will only validate client changes if set to true (and not save data in CRM).",
-            "in": "query",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "pageId",
-            "description": "Id of the form page to validate. This parameter is to use with validateOnly.",
-            "in": "query",
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "$ref": "#/components/requestBodies/PatchOrPostClient"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/RecordUpdateOrCreationIssue"
-                  }
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Successful resource creation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DefaultSuccessResponse"
-                }
-              }
-            }
-          },
-          "204": {
-            "$ref": "#/components/responses/NoContentResponse"
-          },
-          "400": {
-            "description": "Bad Request Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/RecordUpdateOrCreationIssue"
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RecordUpdateOrCreationInternalServerError"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Preferences"
-        ]
-      }
-    },
-    "/clients/v1/clients/preferences/{preferenceId}": {
-      "patch": {
-        "operationId": "PreferencesController_updateClient",
-        "summary": "Update some preferences fields.",
-        "description": "Update some preferences fields.",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
           },
           {
             "name": "preferenceId",
@@ -2078,7 +1987,9 @@
         "tags": [
           "Preferences"
         ]
-      },
+      }
+    },
+    "/clients/v1/preferences/{preferenceId}": {
       "delete": {
         "operationId": "PreferencesController_delete",
         "summary": "Delete a preference by preference id.",

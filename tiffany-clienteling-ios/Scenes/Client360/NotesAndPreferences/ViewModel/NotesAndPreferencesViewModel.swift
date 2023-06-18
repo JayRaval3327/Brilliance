@@ -42,7 +42,9 @@ final class NotesAndPreferencesViewModel: ObservableObject {
     
     func didTapEditPreference(recordTypeId: String, preferenceId: String) {
         self.router.presentEditNewEntry(recordTypeId: recordTypeId, clientID: self.clientId, referenceId: preferenceId) { didSave in
-            print(didSave)
+            if didSave {
+                ToastView.show(text: "Added a new preference", style: .success)
+            }
         }
     }
  
@@ -51,7 +53,7 @@ final class NotesAndPreferencesViewModel: ObservableObject {
     }
     
     func fetchItems() async {
-        self.notesAndPreferences = .loading(nil)
+        self.notesAndPreferences = .loading(self.notesAndPreferences.value)
         if PreviewManager.isRunningPreviews {
             self.notesAndPreferences = .found(NotesAndPreferencesDisplayable(tabs: [
                 .init(id: "asdsa", title: "sdgfdgf", sections: [

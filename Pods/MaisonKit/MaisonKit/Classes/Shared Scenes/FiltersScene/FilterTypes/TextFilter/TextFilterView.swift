@@ -3,15 +3,11 @@
 import Foundation
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 /// A view that shows a title and a "tag cloud" style set of text items used to filter. The "tag cloud" expands horizontally until there is no
 /// more space to do so and then grows vertically.
 public struct TextFilterView: View {
-
-    public enum DisplayType {
-        case plain
-        case checkMark
-    }
 
     /// Defines an item that can be shown in a `TextFilterView`
     public struct Item: Equatable {
@@ -61,7 +57,7 @@ public struct TextFilterView: View {
     /// The selected items in this "tag cloud"
     public let selectedItemIds: [FilterValue]
     /// The type of how to display the items
-    private let displayType: DisplayType
+    private let selectionMode: SelectionMode
     /// The closure to invoke when a filter item is selected (or deselected!)
     private let onSelect: (Item) -> Void
 
@@ -69,48 +65,40 @@ public struct TextFilterView: View {
     /// - Parameters:
     ///   - filterItems: the items to use as filtering values.
     ///   - selectedItemIds: the array of selected items.
-    ///   - displayType: The type of how to display the items
+    ///   - selectionMode: Whether it's a single selection or multiple selection
     ///   - onSelect: The closure to invoke when a filter item is selected (or deselected!)
     public init(filterItems: [Item],
                 selectedItemIds: [FilterValue],
-                displayType: DisplayType,
+                selectionMode: SelectionMode,
                 onSelect: @escaping (Item) -> Void) {
         self.filterItems = filterItems
         self.selectedItemIds = selectedItemIds
-        self.displayType = displayType
+        self.selectionMode = selectionMode
         self.onSelect = onSelect
     }
 
     public var body: some View {
-        TagCloud(items: self.filterItems.map { item -> IdentifiableView in
-            let itemIsSelected = self.selectedItemIds.contains(item.value)
-            let buttonData = ButtonData(label: item.displayName,
-                                        action: {
-                                            self.onSelect(item)
-                                        })
-            return self.buildFilterButton(data: buttonData, isSelected: itemIsSelected, item: item)
-                .asIdentifiableView(id: item.value)
+        FormTypeGroupCloud(items: self.filterItems.map { item in
+            self.buildItem(item: item)
+                .disabled(!item.isEnabled)
         })
-        .padding(.top, 10)
-        .padding(.horizontal)
+        .padding(.top, 6)
+        .padding(.horizontal, 10)
     }
 
     @ViewBuilder
-    private func buildFilterButton(data: ButtonData, isSelected: Bool, item: TextFilterView.Item) -> some View {
-        switch self.displayType {
-        case .checkMark:
-            self.buildFilterButton(data: data, isSelected: isSelected, item: item, style: .checkmark)
-        case .plain:
-            self.buildFilterButton(data: data, isSelected: isSelected, item: item, style: .plain)
+    private func buildItem(item: Item) -> some View {
+        switch self.selectionMode {
+        case .single:
+            FormTypeButton(title: item.displayName,
+                           isSelected: self.selectedItemIds.contains(item.value),
+                           badge: item.totalItems.map { FilterLabels.filterItemTotalItemsBadge(value: $0) },
+                           onTap: { self.onSelect(item) })
+        case .multiple:
+            FormTypeButton(multiSelectTitle: item.displayName,
+                           isSelected: self.selectedItemIds.contains(item.value),
+                           badge: item.totalItems.map { FilterLabels.filterItemTotalItemsBadge(value: $0) },
+                           onTap: { self.onSelect(item) })
         }
-    }
-
-    private func buildFilterButton<Style: FilterButtonStyle>(data: ButtonData, isSelected: Bool, item: TextFilterView.Item, style: Style) -> some View {
-        return FilterButton(title: data.label,
-                            isSelected: isSelected,
-                            totalItems: item.totalItems,
-                            action: data.action)
-        .filterButtonStyle(style)
-        .disabled(!item.isEnabled)
     }
 }

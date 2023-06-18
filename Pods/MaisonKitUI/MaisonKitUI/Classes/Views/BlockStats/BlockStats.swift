@@ -45,18 +45,8 @@ public struct BlockStats: View {
                             .frame(width: 12, height: 12)
                     }
                 }
-                HStack(alignment: .lastTextBaseline, spacing: 3) {
-                    Text(self.bodyText)
-                        .style("body")
-                        .minimumScaleFactor(0.8)
-                        .layoutPriority(1)
-                    if let subtitle {
-                        Text(subtitle)
-                            .style("subtitle")
-                            .minimumScaleFactor(0.8)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
+                BlockStats.Title(value: self.bodyText,
+                                 subtitle: self.subtitle)
             }
             .padding(.top, 6)
             .padding([.leading, .trailing, .bottom], 10)

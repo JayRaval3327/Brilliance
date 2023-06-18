@@ -64,7 +64,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [x] Button Tertiary
 - [ ] Button Tertiary Center
 - [ ] Button Toolbar
-- [ ] Calendar
+- [x] Calendar
 - [ ] Carousel
 - [ ] Client Row
 - [x] Divider
@@ -89,7 +89,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [x] Progress
 - [ ] QR Code
 - [ ] Rating Details
-- [ ] Stat Item
+- [x] Stat Item
 - [ ] Stepper
 - [x] Subheading
 - [x] Tabswitch

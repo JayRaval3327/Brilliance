@@ -29,26 +29,21 @@ struct NotesAndPreferencesView: View {
     
     var mainView: some View {
         ResultStateViewBuilder(result: self.viewModel.notesAndPreferences)
-            .setLoadingView(buildLoadingView)
-            .buildContent { notesAndPreferences in
-                VStack(spacing: 0) {
-                    self.buildTabs(notesAndPreferences.tabs)
-                    if let tab = self.viewModel.selectedTab {
-                        self.buildTabView(tab: tab)
-                    }
-                    Spacer()
-                }
+            .setLoadingView { displayable in
+                self.buildContent(notesAndPreferences: displayable ?? .loading)
             }
+            .buildContent(self.buildContent)
             .padding(.top)
     }
     
-    private func buildLoadingView() -> some View {
-        self.buildRecords(section: .init(id: "Loading", title: "Loading", subtitle: "asdas", records: (0...7).map {
-            .init(id: "\($0)", title: "Loading", values: [
-            "Loading Value"
-            ])
-        }))
-        .redacted(reason: .placeholder)
+    private func buildContent(notesAndPreferences: NotesAndPreferencesDisplayable) -> some View {
+        VStack(spacing: 0) {
+            self.buildTabs(notesAndPreferences.tabs)
+            if let tab = self.viewModel.selectedTab {
+                self.buildTabView(tab: tab)
+            }
+            Spacer()
+        }
     }
     
     
@@ -78,6 +73,9 @@ struct NotesAndPreferencesView: View {
                 self.buildRecords(section: section)
                     .padding(.horizontal)
             }
+        }
+        .refreshable {
+            await self.viewModel.fetchItems()
         }
     }
     

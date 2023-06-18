@@ -52,9 +52,10 @@ public protocol ClientListCreator {
     /// Creates a new client list and returns the new list's information when it's created
     /// - Parameters:
     ///   - listId: Optional. A list ID to use to update instead of creating a new list.
+    ///   - sectionID: Optional, A section identifier of the upserted list
     ///   - context: The context of the list
     /// - Returns: a publisher whose output is the result that with success/failure and in the case of success the new client list.
-    func upsertClientList(listId: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher
+    func upsertClientList(listId: String?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher
 
     /// Creates a new client list and returns the new list's information when it's created
     /// - Parameters:
@@ -62,7 +63,7 @@ public protocol ClientListCreator {
     ///   - listName: the name of the list to be created
     ///   - listMemberIds: the list of members that will be added to the newly created list
     /// - Returns: a publisher whose output is the result that with success/failure and in the case of success the new client list.
-    @available(*, deprecated, message: "Deprecated on version 0.27.0. use upsertClientList(listId:context:).")
+    @available(*, deprecated, message: "Deprecated on version 0.27.0. use upsertClientList(listId:listLevel:context:).")
     func upsertClientList(listId: String?, listName: String, listMemberIds: [String]) -> ClientListDisplayableResultPublisher
 
     /// Requests the data to be shown in the form to create a new client list
@@ -73,13 +74,17 @@ public protocol ClientListCreator {
 }
 
 public extension ClientListCreator {
-    func upsertClientList(listId: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
+    func upsertClientList(listId: String?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
         switch context {
         case .static(let listName, let listMembersIds):
             return self.upsertClientList(listId: listId, listName: listName, listMemberIds: listMembersIds)
         default:
             return Fail(error: NotImplementedError()).eraseToAnyPublisher()
         }
+    }
+
+    func upsertClientList(listId: String?, listName: String, listMemberIds: [String]) -> ClientListDisplayableResultPublisher {
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }
 
     func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<MaisonKit.DynamicClientListFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {

@@ -84,9 +84,13 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
         do {
             defer { self.isSaving = false }
             if let preferenceID {
-                try await self.adapter.updatedPreference(preferenceID: preferenceID, data: self.data.value).value
+                try await self.adapter.updatePreference(preferenceID: preferenceID,
+                                                        recordTypeID: self.recordTypeID,
+                                                        data: self.data.value).value
             } else {
-                try await self.adapter.upsertPrefernce(clientID: self.clientID, recordTypeID: self.recordTypeID, data: self.data.value).value
+                try await self.adapter.upsertPrefernce(clientID: self.clientID,
+                                                       recordTypeID: self.recordTypeID,
+                                                       data: self.data.value).value
             }
             self.onDone(true)
         } catch {
@@ -97,9 +101,7 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
     func didTapDelete() {
         let secondaryButton = AlertContext.Button(
             title: Labels.alertConfirmationDeleteButtonTitle,
-            style: .destructive(action: { [weak self] in
-                self?.deleteClientPreference()
-            })
+            style: .destructive { [weak self] in self?.deleteClientPreference() }
         )
         self.alertContext = AlertContext(
             title: Labels.alertConfirmationDeleteTitle,

@@ -41,6 +41,7 @@ public final class MemberListViewModel: ObservableObject {
 
     @Published private(set) var dataSource: ResultState<ClientListMemberState, ErrorDisplayable> = .waiting
     @Published private(set) var isEditable = false
+    @Published private(set) var variant: String?
     @Published private(set) var listName = ""
     @Published var alertContext: AlertContext?
     @Published var selectedTabID = ""
@@ -69,15 +70,22 @@ public final class MemberListViewModel: ObservableObject {
         self.listType = listType
         self.router = router
         self.onDeleted = onDeleted
-
-        self.setupIsEditableListener()
         self.setupListNameListener()
+        self.setupIsEditableListener()
+        self.setupVariantListener()
     }
 
     private func setupIsEditableListener() {
         self.$dataSource.map {
             return $0.value?.isEditable ?? false
         }.assign(to: &self.$isEditable)
+    }
+
+    private func setupVariantListener() {
+        self.$dataSource
+            .compactMap { $0.value?.variant }
+            .removeDuplicates()
+            .assign(to: &self.$variant)
     }
 
     private func setupListNameListener() {
@@ -107,7 +115,6 @@ public final class MemberListViewModel: ObservableObject {
                     self.selectedTabID = firstTab.id
                 }
             })
-            .print("###")
             .assign(to: &self.$dataSource)
     }
 

@@ -13,6 +13,7 @@ public struct FormTypePicklist<Selection: Identifiable>: View {
     private enum SelectionTitleClosure {
         case single((Selection?) -> String?)
         case multi(([Selection]) -> String?)
+        case `static`(String?)
     }
 
     // Depending on what initializer is used, we use one of these two bindings
@@ -26,6 +27,7 @@ public struct FormTypePicklist<Selection: Identifiable>: View {
     private let icon: ImageSource?
     private let badge: String?
     private let trailingIcon: ImageSource?
+    private let hasOptions: Bool
 
     /// Creates a new `FormTypePicklist` with the given parameters
     /// - Parameters:
@@ -55,6 +57,7 @@ public struct FormTypePicklist<Selection: Identifiable>: View {
         self.icon = icon
         self.badge = badge
         self.trailingIcon = trailingIcon
+        self.hasOptions = true
     }
 
     /// Creates a new `FormTypePicklist` with the given parameters for multiple selection
@@ -85,6 +88,7 @@ public struct FormTypePicklist<Selection: Identifiable>: View {
         self.icon = icon
         self.badge = badge
         self.trailingIcon = trailingIcon
+        self.hasOptions = true
     }
 
     public var body: some View {
@@ -98,10 +102,11 @@ public struct FormTypePicklist<Selection: Identifiable>: View {
                 }
                 if let tapHandler {
                     self.picklistLabel
-                        .contentShape(Rectangle())
                         .onTapGesture {
-                        tapHandler()
+                            tapHandler()
                     }
+                } else if !self.hasOptions {
+                    self.picklistLabel
                 } else {
                     self.pulldownMenu
                 }
@@ -148,15 +153,48 @@ public struct FormTypePicklist<Selection: Identifiable>: View {
             },
             icon: self.trailingIcon.map { FormTypePicklistStyleConfiguration.Icon(source: $0) }))
         .eraseToAnyView()
+        .contentShape(Rectangle())
     }
 
     private var subtitle: FormTypePicklistStyleConfiguration.Subtitle? {
-        switch self.titleForSelection {
-        case .single(let closure):
-            return closure(self.selection).map { FormTypePicklistStyleConfiguration.Subtitle(text: $0) }
-        case .multi(let closure):
-            return closure(self.multiSelection).map { FormTypePicklistStyleConfiguration.Subtitle(text: $0) }
-        }
+        let subtitleStr = {
+            switch self.titleForSelection {
+            case .single(let closure):
+                return closure(self.selection)
+            case .multi(let closure):
+                return closure(self.multiSelection)
+            case .static(let staticSubtitle):
+                return staticSubtitle
+            }
+        }()
+        return subtitleStr.map { FormTypePicklistStyleConfiguration.Subtitle(text: $0) }
+    }
+}
+
+public extension FormTypePicklist where Selection == Never {
+    /// Creates a new `FormTypePicklist` with the given static parameters without having the picklist optinos
+    /// - Parameters:
+    ///   - title: The title to display in the leading edge of the field.
+    ///   - subtitle: The title to display.
+    ///   - icon: Optional. An icon to display on the leading edge of the label. Defaults to `nil`.
+    ///   - badge: Optional. A badge displayed next to the title. Defaults to `nil`.
+    ///   - trailingIcon: Optional. An icon to display on the trailign edge of the form type. Defaults to `nil`.
+    init(title: String,
+         subtitle: String? = nil,
+         icon: ImageSource? = nil,
+         badge: String? = nil,
+         trailingIcon: ImageSource? = nil) {
+        self._selection = .constant(nil)
+        self._multiSelection = .constant([])
+        self.title = title
+        self.titleForSelection = .static(subtitle)
+        self.icon = icon
+        self.badge = badge
+        self.trailingIcon = trailingIcon
+        self.hasOptions = false
+        self.isMultiSelect = false
+        self.options = []
+        self.titleForOption = { $0 }
     }
 }
 
@@ -227,6 +265,17 @@ struct FormTypePicklist_Previews: PreviewProvider {
                                  icon: .system(name: "star"),
                                  badge: "2",
                                  trailingIcon: .styledImage(identifier: "icon-pick"))
+                .formTypePicklistStyle(.stacked)
+                FormTypePicklist(title: "Title",
+                                 subtitle: "Static subtitle",
+                                 icon: .system(name: "star"),
+                                 badge: "2",
+                                 trailingIcon: .styledImage(identifier: "icon-right"))
+                FormTypePicklist(title: "Title",
+                                 subtitle: "Static subtitle",
+                                 icon: .system(name: "star"),
+                                 badge: "2",
+                                 trailingIcon: .styledImage(identifier: "icon-right"))
                 .formTypePicklistStyle(.stacked)
             }
         }

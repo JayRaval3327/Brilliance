@@ -51,9 +51,10 @@ public protocol ClientListStoring {
     /// Update or create a client list with the given name and client IDs. If the listId is also given, the list should be updated.
     /// - Parameters:
     ///   - listId: optional. the list ID to update.
+    ///   - sectionID: Optional, A section identifier of the upserted list.
     ///   - context: creation context of the client list: Criteria or Static
     /// - Returns: A publisher that, when resolved, will return a `Result` of either `ClientListDisplayable` or `ErrorDisplayable` in case of an error
-    func upsertClientList(listId: ListID?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher
+    func upsertClientList(listId: ListID?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher
 
     /// When the client list is dynamic, this function returns a publisher of the data
     /// - Parameters:
@@ -148,8 +149,8 @@ extension ClientListStore: ClientListStoring {
         return publisher
     }
 
-    public func upsertClientList(listId: ListID?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
-        return self.clientListAdapter.upsertClientList(listId: listId, context: context)
+    public func upsertClientList(listId: ListID?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
+        return self.clientListAdapter.upsertClientList(listId: listId, sectionID: sectionID, context: context)
             .handleEvents(receiveOutput: { [weak self] in
                 guard let self = self else { return }
                 switch $0 {

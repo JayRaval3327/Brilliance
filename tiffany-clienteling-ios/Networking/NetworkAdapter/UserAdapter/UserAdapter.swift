@@ -9,9 +9,10 @@ extension NetworkAdapter: UserAdapter {
     func getUserDetails() -> AnyPublisher<MaisonKit.User, ErrorDisplayable> {
         return self.networking.usersControllerFindCurrent()
             .unwrapDefaultSuccessResponse()
-            .handleEvents(receiveOutput: { userResponse in
+            .handleEvents(receiveOutput: { [weak self] userResponse in
                 NetworkAdapter.currentCurrencyCode = userResponse.data.result.user.currencyCode
                 NetworkAdapter.currentStoreCode = userResponse.data.result.store.code
+                self?.updateClientListFormSchema(for: userResponse.data.result.user.id)
                 Crashlytics.setMaisonKitKeysAndValues()
             })
             .mapToViewModel { response in

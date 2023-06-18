@@ -15,14 +15,19 @@ public struct Heading: View {
     /// The  accessory used to hold any type of views
     private let accessory: (any View)?
 
+    /// horizontalAlignment sets the horizontal alignment of the texts inside the Heading.
+    private let horizontalAlignment: HorizontalAlignment
+
     /// Creates a new `Heading` with title and variant.
     /// - Parameters:
     ///   - title: Should be styled with `title` style.
     ///   - buttons: The buttons to be added to the view. These buttons will be styled as `.tertiary`
     ///   - variant: Optional. MaisonKit ships with a default `.error` variant but you can create your own.
+    ///   - alignment: Alignment sets the horizontal alignment of the texts inside the Heading.
     public init<T: View>(title: String,
                          buttons: [T],
-                         variant: HeadingVariant? = nil) {
+                         variant: HeadingVariant? = nil,
+                         alignment: HorizontalAlignment = .leading) {
         self.title = title
         self.variant = variant
         self.accessory = {
@@ -32,6 +37,7 @@ public struct Heading: View {
                 }
             }.buttonStyle(.tertiary)
         }()
+        self.horizontalAlignment = alignment
     }
 
     /// Creates a new `Heading` with title and variant.
@@ -39,28 +45,34 @@ public struct Heading: View {
     ///   - title: Should be styled with `title` style.
     ///   - accessory: Accessory to display any type of views not only tertiary buttons
     ///   - variant: Optional. MaisonKit ships with a default `.error` variant but you can create your own.
+    ///   - alignment: Alignment sets the horizontal alignment of the texts inside the Heading.
     public init<T: View>(title: String,
                          accessory: () -> T,
-                         variant: HeadingVariant? = nil) {
+                         variant: HeadingVariant? = nil,
+                         alignment: HorizontalAlignment = .leading) {
         self.title = title
         self.variant = variant
         self.accessory = accessory()
+        self.horizontalAlignment = alignment
     }
 
     /// Creates a new `Heading` with title, variant and no buttons nor accessories.
     /// - Parameters:
     ///   - title: Should be styled with `title` style.
     ///   - variant: Optional. MaisonKit ships with a default `.error`
+    ///   - alignment: Alignment sets the horizontal alignment of the texts inside the Heading.
     public init(title: String,
-                variant: HeadingVariant? = nil) {
+                variant: HeadingVariant? = nil,
+                alignment: HorizontalAlignment = .leading) {
         self.title = title
         self.variant = variant
         self.accessory = nil
+        self.horizontalAlignment = alignment
     }
 
     public var body: some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "heading", variant: self.variant)) {
-            VStack(alignment: .leading) {
+            VStack(alignment: self.horizontalAlignment) {
                 HStack {
                     Text(self.title)
                         .style("title")
@@ -89,6 +101,7 @@ struct Heading_Previews: PreviewProvider {
             Heading(title: "test heading", buttons: [Button(title: "Label", icon: .styledImage(identifier: "icon-search"), action: { }),
                                                      Button(title: "Label", icon: .styledImage(identifier: "icon-trash"), action: { }),
                                                      Button(title: "Label", icon: .styledImage(identifier: "button-tertiary_icon-notes"), action: { })], variant: nil)
+            Heading(title: "test accessory", variant: "feature", alignment: .center)
             Heading(title: "test accessory", accessory: { createMixedView() })
         }
         .fixedSize()

@@ -22,7 +22,7 @@ struct PreferencesControllerDelete: TargetType {
     }
 
     var path: String {
-        var path = "/clients/v1/clients/preferences/{preferenceId}"
+        var path = "/clients/v1/preferences/{preferenceId}"
         let formatter = PathFormatter()
         let preferenceIdSafe = formatter.format(value: self.preferenceId)
         path = path.replacingOccurrences(of: "{preferenceId}", with: preferenceIdSafe)

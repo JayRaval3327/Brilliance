@@ -37,7 +37,7 @@ public struct TextFilter: FilterDisplayView {
         TextFilterView(
             filterItems: self.filterItems,
             selectedItemIds: selectedItems.wrappedValue[self.filterId] ?? [],
-            displayType: self.selectionMode == .single ? .plain : .checkMark,
+            selectionMode: self.selectionMode,
             onSelect: { item in
                 selectedItems.updateValueIfNecessary(self.filterId,
                                                      withItem: item.value,

@@ -18,6 +18,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module { self.networkAdapter as ClientsAdapter }
         Module { self.networkAdapter as UserAdapter }
         Module { self.networkAdapter as OutreachAdapter }
+        Module { self.networkAdapter as CustomOutreachAdapter }
         Module { self.networkAdapter as ClientListAdapter }
         Module { self.networkAdapter as Client360Adapter }
         Module { self.networkAdapter as ClientPurchasesAdapter }

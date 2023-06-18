@@ -53,9 +53,10 @@ public protocol LoadableClientListStoring {
     /// Update or create a client list with the given context. If the listId is also given, the list should be updated.
     /// - Parameters:
     ///   - listId: optional. the list ID to update.
+    ///   - sectionID: Optional, A section identifier of the upserted list
     ///   - context: The client list creation/edit context (static or otherwise)
     /// - Returns: a publisher whose output is a `Result` which contains the state of the client list after the upsert, or an error.
-    func upsertClientList(listId: ListID?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher
+    func upsertClientList(listId: ListID?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher
 
     /// Get the  cration form for a client list. If the listId is also given, the data should be filled as well.
     /// - Parameters:
@@ -175,8 +176,8 @@ public final class LoadableClientListStore: LoadableClientListStoring {
         }.eraseToAnyPublisher()
     }
 
-    public func upsertClientList(listId: ListID?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
-        return self.store.upsertClientList(listId: listId, context: context)
+    public func upsertClientList(listId: ListID?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
+        return self.store.upsertClientList(listId: listId, sectionID: sectionID, context: context)
     }
 }
 

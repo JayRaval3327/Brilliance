@@ -48,14 +48,16 @@ extension GenericForm {
         }
 
         private func setupValidationSubscription() {
-            self.data.map { [weak self] data in
+            self.data.combineLatest(self.$page).map { [weak self] data, page in
                 self?.hasValidated = false
-                guard let page = self?.page.value else { return false }
+                guard page.isSuccess else { return false }
+                guard let page = page.value else { return false }
                 let isValid = page.sections.flatMap { $0.fields }
                     .map { $0.validationClosure?(data) }
                     .filter { $0 == false }.isEmpty
                 return isValid
-            }.assign(to: &self.$isValidForm)
+            }
+            .assign(to: &self.$isValidForm)
         }
 
         func bindingForErrorField(fieldID: FieldID) -> Binding<GenericForm.FieldError?> {

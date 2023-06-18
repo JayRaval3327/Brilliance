@@ -3,6 +3,7 @@
 import SwiftUI
 import StylableSwiftUI
 import Combine
+import MaisonKitUI
 
 public struct FiltersView: View {
 
@@ -87,10 +88,11 @@ public struct FiltersView: View {
             // by using a regular VStack. Since we don't expect there to be hundreds
             // of items in this stack, it's probably fine to have a VStack.
             // See: https://lvmh-maisons.atlassian.net/browse/MM-26
-            VStack(spacing: 20) {
+            VStack(spacing: 17) {
                 ForEach(filters, id: \.viewBuilder.filterId) { filter in
                     self.buildFilter(filter: filter)
                 }
+                .padding(.horizontal)
             }
             .padding(.vertical, 20)
         }
@@ -98,13 +100,14 @@ public struct FiltersView: View {
 
     @ViewBuilder
     private func buildFilter(filter: FilterData) -> some View {
-        VStack(spacing: 6) {
-            SectionHeaderView(title: filter.title)
-                .addStyledRowDivider()
-                .padding(.horizontal)
-            filter.viewBuilder.makeBody(selectedItems: self.$selectedFilters,
-                                        totalItems: self.totalItems,
-                                        onSelectedPresent: self.presentFilterDetails)
+        FormGroup {
+            FormField(showDivider: false) {
+                FormTypeTitle(title: filter.title)
+                    .padding(.horizontal, 10)
+                filter.viewBuilder.makeBody(selectedItems: self.$selectedFilters,
+                                            totalItems: self.totalItems,
+                                            onSelectedPresent: self.presentFilterDetails)
+            }.style("background")
         }
     }
 }

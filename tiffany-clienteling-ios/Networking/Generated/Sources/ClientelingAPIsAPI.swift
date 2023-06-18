@@ -2703,42 +2703,6 @@ extension ClientelingAPIsAPI {
 
     /// @summary create a Preference.
     /// @description create a preference.
-    func preferencesControllerCreateClient(recordTypeId: String, validationOnly: Bool?, pageId: Int?, acceptLanguage: String?, contentType: String = "application/json", patchOrPostClient: [ResourceFieldChange]) -> AnyPublisher<PreferencesControllerCreateClientResponses, MoyaError> {
-        let target = PreferencesControllerCreateClient(recordTypeId: recordTypeId, validationOnly: validationOnly, pageId: pageId, acceptLanguage: acceptLanguage, contentType: contentType, patchOrPostClient: patchOrPostClient)
-        return self.buildRequest(for: target)
-            .tryMap { response in
-                switch response.statusCode {
-                case 200:
-                    let val = try response.mkMap([RecordUpdateOrCreationIssue].self, using: JSONDecoder.withISO8601Date)
-                    return .status200(val)
-                case 201:
-                    let val = try response.mkMap(DefaultSuccessResponse.self, using: JSONDecoder.withISO8601Date)
-                    return .status201(val)
-                case 204:
-                    let val: Void = ()
-                    return .noContentResponse(val)
-                case 400:
-                    let val = try response.mkMap([RecordUpdateOrCreationIssue].self, using: JSONDecoder.withISO8601Date)
-                    return .status400(val)
-                case 401:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .unauthorizedError(val)
-                case 404:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .notFoundError(val)
-                case 500:
-                    let val = try response.mkMap(RecordUpdateOrCreationInternalServerError.self, using: JSONDecoder.withISO8601Date)
-                    return .status500(val)
-                default:
-                    throw MoyaError.statusCode(response)
-                }
-            }
-            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
-            .eraseToAnyPublisher()
-    }
-
-    /// @summary create a Preference.
-    /// @description create a preference.
     func preferencesControllerCreatePreference(recordTypeId: String, clientId: String, validationOnly: Bool?, pageId: Int?, acceptLanguage: String?, contentType: String = "application/json", patchOrPostClient: [ResourceFieldChange]) -> AnyPublisher<PreferencesControllerCreatePreferenceResponses, MoyaError> {
         let target = PreferencesControllerCreatePreference(recordTypeId: recordTypeId, clientId: clientId, validationOnly: validationOnly, pageId: pageId, acceptLanguage: acceptLanguage, contentType: contentType, patchOrPostClient: patchOrPostClient)
         return self.buildRequest(for: target)
@@ -2892,8 +2856,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Update some preferences fields.
     /// @description Update some preferences fields.
-    func preferencesControllerUpdateClient(preferenceId: String, validationOnly: Bool?, pageId: Int?, acceptLanguage: String?, contentType: String = "application/json", patchOrPostClient: [ResourceFieldChange]) -> AnyPublisher<PreferencesControllerUpdateClientResponses, MoyaError> {
-        let target = PreferencesControllerUpdateClient(preferenceId: preferenceId, validationOnly: validationOnly, pageId: pageId, acceptLanguage: acceptLanguage, contentType: contentType, patchOrPostClient: patchOrPostClient)
+    func preferencesControllerUpdateClient(recordTypeId: String, preferenceId: String, validationOnly: Bool?, pageId: Int?, acceptLanguage: String?, contentType: String = "application/json", patchOrPostClient: [ResourceFieldChange]) -> AnyPublisher<PreferencesControllerUpdateClientResponses, MoyaError> {
+        let target = PreferencesControllerUpdateClient(recordTypeId: recordTypeId, preferenceId: preferenceId, validationOnly: validationOnly, pageId: pageId, acceptLanguage: acceptLanguage, contentType: contentType, patchOrPostClient: patchOrPostClient)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {

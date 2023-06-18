@@ -36,14 +36,19 @@ extension GenericForm.Field where Object == AnyFormData {
                 let options = text.options.map {
                     return SelectionListItem(id: $0.value, title: $0.label)
                 }.sorted(by: { $0.title < $1.title })
-                self = .bestFitMultipleSelection(
-                    id: field.fieldId,
-                    maxNumberOfItems: 5,
-                    title: field.title,
-                    items: options,
-                    validator: field.isRequired ? .required : nil,
-                    keyPath: \AnyFormData[dynamicMember: field.fieldId]
-                )
+                if options.count > 5 {
+                    self = .nestedMultipleSelection(id: field.fieldId,
+                                                  title: field.translationKey.map { MKLocalizedString($0, comment: "The picklist translation key") },
+                                                  items: options,
+                                                  validator: field.isRequired ? .required : nil,
+                                                  keyPath: \AnyFormData[dynamicMember: field.fieldId])
+                } else {
+                    self = .multiSelectionCloudFormField(id: field.fieldId,
+                                                          title: field.title,
+                                                          items: options,
+                                                          validator: field.isRequired ? .required : nil,
+                                                          keyPath: \AnyFormData[dynamicMember: field.fieldId])
+                }
             }
         case .formFieldSinglePicklistValue(let picklist):
             switch picklist.picklistOptions {
@@ -56,12 +61,19 @@ extension GenericForm.Field where Object == AnyFormData {
                 let options = text.options.map {
                     return SelectionListItem(id: $0.value, title: $0.label)
                 }.sorted(by: { $0.title < $1.title })
-                self = .bestFitSingleSelection(id: field.fieldId,
-                                               maxNumberOfItems: 5,
-                                               title: field.translationKey.map { MKLocalizedString($0, comment: "The picklist translation key") },
-                                               items: options,
-                                               validator: field.isRequired ? .required : nil,
-                                               keyPath: \AnyFormData[dynamicMember: field.fieldId])
+                if options.count > 5 {
+                    self = .nestedSingleSelection(id: field.fieldId,
+                                                  title: field.translationKey.map { MKLocalizedString($0, comment: "The picklist translation key") },
+                                                  items: options,
+                                                  validator: field.isRequired ? .required : nil,
+                                                  keyPath: \AnyFormData[dynamicMember: field.fieldId])
+                } else {
+                    self = .singleSelectionCloudFormField(id: field.fieldId,
+                                                          title: field.title,
+                                                          items: options,
+                                                          validator: field.isRequired ? .required : nil,
+                                                          keyPath: \AnyFormData[dynamicMember: field.fieldId])
+                }
             }
         case .formFieldCollapsableElementValue(let accordion):
             self = .accordion(id: field.fieldId,

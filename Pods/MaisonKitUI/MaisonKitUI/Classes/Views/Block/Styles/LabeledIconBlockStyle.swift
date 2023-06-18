@@ -17,6 +17,8 @@ public struct LabeledIconBlockStyle: BlockStyle {
             configuration.icon.frame(width: 20, height: 20)
             configuration.subtitle
         }
+        // this was added previously on each Block element, and moved here since it's not relevant anymore for the .icon styleConfiguration.
+        .padding(5)
     }
 }
 

@@ -28,7 +28,7 @@ final class MemberListViewController: StylableViewController<ClientListMembersVi
     }
 
     override var stylistSection: String? {
-        return StylistIdentifier.buildFullIdentifier(for: "clients", variant: self.viewModel.isEditable ? "mylist" : "featured")
+        return StylistIdentifier.buildFullIdentifier(for: "clients", variant: self.viewModel.variant)
     }
 
     private var cancellables = Set<AnyCancellable>()
@@ -53,6 +53,13 @@ final class MemberListViewController: StylableViewController<ClientListMembersVi
             self?.changeNavigationBarColorIfNeeded(for: listInfo)
             self?.styleSearchController(asImage: listInfo.backgroundImage == nil)
         }).store(in: &self.cancellables)
+
+        self.viewModel.$variant
+            .print("VARIANT")
+            .sink { [weak self] _ in
+                self?.styleNavigationBar()
+            }
+            .store(in: &self.cancellables)
     }
 
     private func overrideSearchResultsControllerBackground() {
@@ -97,20 +104,33 @@ final class MemberListViewController: StylableViewController<ClientListMembersVi
     }
 
     private func buildRightBarButtonItems() {
-        self.viewModel.$dataSource
-            .filter { $0.value?.isEditable ?? false }
-            .sink { [weak self] in
-                guard let self = self else { return }
+        self.viewModel.$isEditable
+            .filter { $0 }
+            .combineLatest(self.viewModel.$variant)
+            .sink { [weak self] _, variant in
+                guard let self else { return }
+                let iconIdentifier = self.buildStylistIdentifier(identifier: "icon-edit", variant: variant)
                 self.setRightBarButtonItems([
-                    NavigationButton(title: .image(.styledImage(identifier: "navbar-list/icon-edit")),
-                                     isEnabled: $0.value?.context != nil,
+                    NavigationButton(title: .image(.styledImage(identifier: iconIdentifier)),
                                      action: self.viewModel.presentEditScreen)
                 ])
         }.store(in: &self.cancellables)
     }
 
     private func configureBackButton() {
-        let attributes = MaisonKitAppearance.getTextAttributes(for: "navbar-list/button-icon-left/title", in: self.styleContainer)
-        self.setBackButtonTitleAttributes(attributes)
+        self.viewModel.$variant
+            .sink { [weak self] variant in
+                guard let self else { return }
+                let identifier = self.buildStylistIdentifier(identifier: "button-icon-left/title", variant: variant)
+                let attributes = MaisonKitAppearance.getTextAttributes(for: identifier, in: self.styleContainer)
+                self.setBackButtonTitleAttributes(attributes)
+            }
+            .store(in: &cancellables)
+    }
+
+    private func buildStylistIdentifier(identifier: String, variant: String?) -> StylistIdentifier {
+        let navBarIdentifier: String = StylistIdentifier.buildFullIdentifier(for: "navbar-list", variant: variant)
+        let path = StylistIdentifier.Path(navBarIdentifier)
+        return StylistIdentifier(identifier).within(path)
     }
 }
