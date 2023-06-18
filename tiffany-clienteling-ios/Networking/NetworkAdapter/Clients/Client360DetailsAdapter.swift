@@ -93,22 +93,29 @@ extension NotesAndPreferencesDisplayable {
     init(from preferences: ClientPreferences) {
         let tabs = preferences.tabs.map { tab in
             let sections = tab.sections.map { section in
-                let records = section.records.map {
-                    return Record(id: $0.recordId,
-                                  title: $0.title,
-                                  values: $0.values.map {
-                        TypedField(from: $0).value.toString() 
-                    })
-                }
-                return Section(
-                    id: section.recordTypeId,
-                    title: section.title,
-                    subtitle: section.description,
-                    records: records
-                )
+                NotesAndPreferencesDisplayable.Section(from: section)
             }
             return Tab(id: tab.tabName, title: tab.tabName, sections: sections)
         }
         self.init(tabs: tabs)
+    }
+}
+
+extension NotesAndPreferencesDisplayable.Section {
+    init(from section: ClientPreferencesTabSection) {
+        self.init(id: section.recordTypeId,
+                  title: section.title,
+                  subtitle: section.description,
+                  records: section.records.map(NotesAndPreferencesDisplayable.Record.init))
+    }
+}
+
+extension NotesAndPreferencesDisplayable.Record {
+    init(from record: ClientPreferencesTabSectionRecord) {
+        self.init(id: record.recordId,
+                  title: record.title,
+                  values: record.values.map {
+            TypedField(from: $0).value.toString()
+        })
     }
 }
