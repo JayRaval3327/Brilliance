@@ -153,10 +153,8 @@ struct NotesAndPreferencesView_Previews: PreviewProvider {
     }
 
     struct PreviewRouter: NotesAndPreferencesRouter {
-        func presentEditNewEntry(recordTypeId: String, clientID: String, referenceId: String, onDone: @escaping (Bool) -> Void) {
-        }
-        
         func presentCreateNewEntry(recordTypeId: String, clientID: String, onDone: @escaping (Bool) -> Void) {}
+        func presentEditNewEntry(recordTypeID recordTypeId: String, clientID: String, preferenceID preferenceId: String, onDone: @escaping (Bool) -> Void, onDelete: @escaping () -> Void) {}
     }
 }
 #endif

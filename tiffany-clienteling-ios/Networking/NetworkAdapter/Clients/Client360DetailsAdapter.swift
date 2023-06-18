@@ -12,8 +12,7 @@ import Combine
 protocol Client360DetailsAdapter {
     func fetchNotesAndPreferences(clientID: String) -> AnyPublisher<Result<NotesAndPreferencesDisplayable, ErrorDisplayable>, Error>
     func fetchDynamicForm(recordTypeID: String, preferenceID: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
-    func updatePreference(preferenceID: String, recordTypeID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable>
-    func upsertPrefernce(clientID: String, recordTypeID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable>
+    func upsertPrefernce(preferenceID: String?, recordTypeID: String, clientID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable>
     func deletePreference(preferenceID: String, clientID: String) -> Future<Void, ErrorDisplayable>
 }
 
@@ -26,25 +25,24 @@ extension NetworkAdapter: Client360DetailsAdapter {
             }
     }
 
-    func updatePreference(preferenceID: String, recordTypeID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable> {
-        self.networking.preferencesControllerUpdateClient(recordTypeId: recordTypeID,
-                                                          preferenceId: preferenceID,
-                                                          validationOnly: false,
-                                                          pageId: nil,
-                                                          acceptLanguage: nil,
-                                                          patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
-        .mapToFutureViewModel { _ in }
-    }
-    
-    func upsertPrefernce(clientID: String, recordTypeID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable> {
-        self.networking.preferencesControllerCreatePreference(
-            recordTypeId: recordTypeID,
-            clientId: clientID,
-            validationOnly: nil,
-            pageId: nil,
-            acceptLanguage: nil,
-            patchOrPostClient: ResourceFieldChange.createChanges(from: data.data)
-        )
+    func upsertPrefernce(preferenceID: String?, recordTypeID: String, clientID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable> {
+        if let preferenceID {
+            return self.networking.preferencesControllerUpdateClient(recordTypeId: recordTypeID,
+                                                                     preferenceId: preferenceID,
+                                                                     validationOnly: false,
+                                                                     pageId: nil,
+                                                                     acceptLanguage: self.currentAcceptLanguageHeaderValue,
+                                                                     patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
+            .mapToFutureViewModel { _ in
+                self.updateClientNotesAndPreferences(for: clientID)
+            }
+        }
+        return self.networking.preferencesControllerCreatePreference(recordTypeId: recordTypeID,
+                                                                     clientId: clientID,
+                                                                     validationOnly: nil,
+                                                                     pageId: nil,
+                                                                     acceptLanguage: self.currentAcceptLanguageHeaderValue,
+                                                                     patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
         .mapToFutureViewModel { _ in
             self.updateClientNotesAndPreferences(for: clientID)
         }

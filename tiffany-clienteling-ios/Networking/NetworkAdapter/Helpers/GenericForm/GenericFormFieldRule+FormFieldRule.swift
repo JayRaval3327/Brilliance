@@ -42,7 +42,13 @@ extension GenericForm.Field.Rule where Object == AnyFormData {
                      let asBoolean = object[dynamicMember: test.target] as Bool
                      return asBoolean == boolean.valueToMatch
                  case .formFieldConditionTestMatchStringValues(let value):
-                     let asString = object[dynamicMember: test.target] as String
+                     
+                     let asString = {
+                         if let id = (object[dynamicMember: test.target] as SelectionListItem?)?.id {
+                             return id
+                         }
+                         return object[dynamicMember: test.target] as String
+                     }()
                      return value.valuesToMatch.contains(asString)
                  }
              }

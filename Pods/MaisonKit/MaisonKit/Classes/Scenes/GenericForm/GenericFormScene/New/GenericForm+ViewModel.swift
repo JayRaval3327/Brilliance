@@ -53,6 +53,15 @@ extension GenericForm {
                 guard page.isSuccess else { return false }
                 guard let page = page.value else { return false }
                 let isValid = page.sections.flatMap { $0.fields }
+                    .filter {
+                        guard let rules = self?.rules[$0.id] else { return true }
+                        /// check if there is an active rule with the `disable` or `hide` types,
+                        /// if there is, no validation is needed for that field.
+                        let activeRule = rules.first { rule in
+                           return [.hide, .disable].contains(rule.type) && rule.condition(data)
+                        }
+                        return activeRule == nil
+                    }
                     .map { $0.validationClosure?(data) }
                     .filter { $0 == false }.isEmpty
                 return isValid

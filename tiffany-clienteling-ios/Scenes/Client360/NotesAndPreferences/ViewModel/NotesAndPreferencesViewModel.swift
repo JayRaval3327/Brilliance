@@ -8,6 +8,7 @@
 import Combine
 import Biodag
 import MaisonKit
+import SwiftUI
 
 @MainActor
 final class NotesAndPreferencesViewModel: ObservableObject {
@@ -19,6 +20,12 @@ final class NotesAndPreferencesViewModel: ObservableObject {
     
     @Published private(set) var notesAndPreferences = ResultState<NotesAndPreferencesDisplayable, ErrorDisplayable>.waiting
     @Published private(set) var selectedTabId: String?
+    
+    private enum Labels {
+        static let updateSuccessText = MKLocalizedString("Updated preference", comment: "Text to show when the preference was updated successfully")
+        static let deleteSuccessText = MKLocalizedString("Deleted Preference", comment: "Text to show when the preference was deleted successfully")
+        static let createSuccessText = MKLocalizedString("Added a new preference", comment: "Text to show when the preference was created successfully")
+    }
     
     var selectedTab: NotesAndPreferencesDisplayable.Tab? {
         if let selectedTabId, let tabs = self.notesAndPreferences.value?.tabs {
@@ -37,14 +44,20 @@ final class NotesAndPreferencesViewModel: ObservableObject {
     }
     
     func didTapCreateNew(recordTypeId: String) {
-        self.router.presentCreateNewEntry(recordTypeId: recordTypeId, clientID: self.clientId) { print($0) }
+        self.router.presentCreateNewEntry(recordTypeId: recordTypeId, clientID: self.clientId) { didSave in
+            if didSave {
+                ToastView.show(text: Labels.createSuccessText, style: .success)
+            }
+        }
     }
     
     func didTapEditPreference(recordTypeId: String, preferenceId: String) {
-        self.router.presentEditNewEntry(recordTypeId: recordTypeId, clientID: self.clientId, referenceId: preferenceId) { didSave in
+        self.router.presentEditNewEntry(recordTypeID: recordTypeId, clientID: self.clientId, preferenceID: preferenceId) { didSave in
             if didSave {
-                ToastView.show(text: "Added a new preference", style: .success)
+                ToastView.show(text: Labels.updateSuccessText, style: .success)
             }
+        } onDelete: {
+            ToastView.show(text: Labels.deleteSuccessText, style: .success)
         }
     }
  
@@ -54,20 +67,13 @@ final class NotesAndPreferencesViewModel: ObservableObject {
     
     func fetchItems() async {
         self.notesAndPreferences = .loading(self.notesAndPreferences.value)
-        if PreviewManager.isRunningPreviews {
-            self.notesAndPreferences = .found(NotesAndPreferencesDisplayable(tabs: [
-                .init(id: "asdsa", title: "sdgfdgf", sections: [
-                    .init(id: "Asdas", title: nil, subtitle: "", records: [])
-                ])
-            ]))
-            self.selectedTabId = "asdsa"
-            return
-        }
         let stream = self.client360Adapter.fetchNotesAndPreferences(clientID: self.clientId)
             .mapErrorToResult { .failure(ErrorDisplayable($0)) }
             .values
         for await result in stream {
-            self.notesAndPreferences = .fromResult(result: result)
+            withAnimation {
+                self.notesAndPreferences = .fromResult(result: result)
+            }
             if self.selectedTabId == nil {
                 self.selectedTabId = result.value?.tabs.first?.id
             }

@@ -57,7 +57,8 @@ final class NotesAndPreferencesTabFormViewController: StylableViewController<Not
     
     private func configureTrailingBarButtons() {
         self.viewModel.$page
-            .map { $0.value != nil }
+            .combineLatest(self.viewModel.$isValidForm)
+            .map { $0.value != nil && $1 }
             .combineLatest(self.viewModel.$isSaving)
             .sink { [weak self] isEnabled, isSaving in
                 guard let self else { return }

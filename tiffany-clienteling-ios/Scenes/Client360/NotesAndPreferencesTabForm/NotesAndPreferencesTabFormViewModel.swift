@@ -21,8 +21,13 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
     private let recordTypeID: String
     private let preferenceID: String?
     private let clientID: String
-    private let onDone: (_ didSave: Bool) -> Void
+    private let onDone: (EditResult) -> Void
     
+    enum EditResult {
+        case save(success: Bool)
+        case delete
+    }
+
     private enum Labels {
         
         static let alertConfirmationDeleteButtonTitle = MKLocalizedString("client-list.form.alert.delete-confirmation.button.title",
@@ -39,7 +44,7 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
          clientID: String,
          recordTypeID: String,
          preferenceID: String? = nil,
-         onDone: @escaping (_ didSave: Bool) -> Void = { _ in }) {
+         onDone: @escaping (_ result: EditResult) -> Void = { _ in }) {
         self.clientID = clientID
         self.preferenceID = preferenceID
         self.recordTypeID = recordTypeID
@@ -71,7 +76,7 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
     }
     
     func didTapCancel() {
-        self.onDone(false)
+        self.onDone(.save(success: false))
     }
     
     var showDelete: Bool {
@@ -83,16 +88,11 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
         self.isSaving = true
         do {
             defer { self.isSaving = false }
-            if let preferenceID {
-                try await self.adapter.updatePreference(preferenceID: preferenceID,
-                                                        recordTypeID: self.recordTypeID,
-                                                        data: self.data.value).value
-            } else {
-                try await self.adapter.upsertPrefernce(clientID: self.clientID,
-                                                       recordTypeID: self.recordTypeID,
-                                                       data: self.data.value).value
-            }
-            self.onDone(true)
+            try await self.adapter.upsertPrefernce(preferenceID: self.preferenceID,
+                                                   recordTypeID: self.recordTypeID,
+                                                   clientID: self.clientID,
+                                                   data: self.data.value).value
+            self.onDone(.save(success: true))
         } catch {
             print(error)
         }
@@ -116,7 +116,7 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
             do {
                 try await self.adapter.deletePreference(preferenceID: preferenceID, clientID: self.clientID).value
                 self.deleteTask = nil
-                self.onDone(true)
+                self.onDone(.delete)
             } catch {
                 let title = String(format: Labels.toastClientDeletionErrorTitleFormat, error.localizedDescription)
                 ToastView.show(text: title, style: .error)

@@ -14,12 +14,17 @@ struct NotesAndPreferencesTabFormScene: Scene {
     private let preferenceID: String?
 
     private let onDone: (_ didSave: Bool) -> Void
-    
-    init(clientID: String, recordTypeID: String, preferenceID: String? = nil, onDone: @escaping (Bool) -> Void) {
+    private let onDelete: () -> Void
+    init(clientID: String,
+         recordTypeID: String,
+         preferenceID: String? = nil,
+         onDone: @escaping (Bool) -> Void,
+         onDelete: @escaping () -> Void = {}) {
         self.clientID = clientID
         self.recordTypeID = recordTypeID
         self.preferenceID = preferenceID
         self.onDone = onDone
+        self.onDelete = onDelete
     }
 
     func createViewController() -> NotesAndPreferencesTabFormViewController {
@@ -32,10 +37,13 @@ struct NotesAndPreferencesTabFormScene: Scene {
         let viewModel = NotesAndPreferencesTabFormViewModel(router: router,
                                                             clientID: self.clientID,
                                                             recordTypeID: self.recordTypeID,
-                                                            preferenceID: self.preferenceID) { [weak controller] didSave in
-            if let controller {
-                controller.dismiss(animated: true) {
-                    self.onDone(didSave)
+                                                            preferenceID: self.preferenceID) { [weak controller] result in
+            controller?.dismiss(animated: true) {
+                switch result {
+                case .save(let success):
+                    self.onDone(success)
+                case .delete:
+                    self.onDelete()
                 }
             }
         }
