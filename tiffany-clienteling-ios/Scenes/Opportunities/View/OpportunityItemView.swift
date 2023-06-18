@@ -9,7 +9,6 @@ import SwiftUI
 import StylableSwiftUI
 import MaisonKit
 import MaisonKitUI
-import StylableSwiftUI
 
 struct OpportunityItemView: View {
     

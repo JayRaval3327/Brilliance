@@ -164,9 +164,17 @@
 "timeline-client-event.fields.time.title" = "Time";
 
 "opportunities.title" = "Opportunities";
-"new.opportunity.title" = "New Opportunity";
-"button.save.save.title" = "Save";
-"button.cancel.cancel.title" = "Cancel";
+"new-opportunity.title" = "New Opportunity";
+"new-opportunity.navigationBar.trailing.save.title" = "Save";
+"new-opportunity.navigationBar.leading.title" = "Cancel";
+"new-opportunity.navigationBar.trailing.next.title" = "Next";
+
+/* The placeholder for searching in Add Product */
+"add-product.search.placeholder" = "Search SKU";
+/* Add product view title */
+"add-product.title" = "Add product";
+
+"add-product.scan.product.title" = "Scan product";
 
 /* Mark: Translations that are retrieved as part of the translations endpoint */
 "client.details.personal.sectionTitle" = "Personal";

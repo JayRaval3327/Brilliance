@@ -11,9 +11,10 @@ import MaisonKit
 final class AddOpportunityViewController: StylableViewController<AddOpportunityView> {
 
     private enum Labels {
-        static let title = MKLocalizedString("new.opportunity.title", comment: "")
-        static let doneTitle = MKLocalizedString("button.save.save.title", comment: "")
-        static let cancelTitle = MKLocalizedString("button.cancel.cancel.title", comment: "")
+        static let title = MKLocalizedString("new-opportunity.title", comment: "")
+        static let saveTitle = MKLocalizedString("new-opportunity.navigationBar.trailing.save.title", comment: "")
+        static let cancelTitle = MKLocalizedString("new-opportunity.navigationBar.leading.title", comment: "")
+        static let nextTitle = MKLocalizedString("new-opportunity.navigationBar.trailing.next.title", comment: "")
     }
     
     var viewModel: AddOpportunityViewModel! {
@@ -30,7 +31,8 @@ final class AddOpportunityViewController: StylableViewController<AddOpportunityV
             self?.viewModel.didTapClose()
         }))
         
-        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.doneTitle), action: { [weak self] in
+        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.nextTitle), action: { [weak self] in
+            self?.viewModel.presentAddProductScreen()
         }))
         
         viewModel.prepareForm()

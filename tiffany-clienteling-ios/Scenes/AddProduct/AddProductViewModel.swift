@@ -14,4 +14,10 @@ final class AddProductViewModel: ObservableObject {
     init(router: AddProductRouter) {
         self.router = router
     }
+    
+    func didTapScanProduct() {
+        self.router.presentScanBarcode { [router] reference in
+//            router.presentProductDetails(context: .product(productId: reference, masterId: nil))
+        }
+    }
 }
