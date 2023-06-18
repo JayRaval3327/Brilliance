@@ -28,9 +28,7 @@ final class PreviewManager {
 }
 
 struct JewelryBoxView: View {
-
     @ObservedObject private var viewModel: JewelryBoxViewModel
-    @State private var selection: Int = 0
 
     private enum Labels {
         static let sortTitle = MKLocalizedString("jewelry-box.toolbar.sort.title", comment: "The text to show on the sort button in jewelry box")
@@ -75,9 +73,9 @@ struct JewelryBoxView: View {
             .buildContent { purchases in
                 VStack {
                     self.buildToolbar()
-                    FiltersView(filters: purchases.filters,
-                                didTapFilter: self.viewModel.didTapFilter,
-                                selectedFilters: self.$viewModel.selectedFilters)
+//                    FiltersView(filters: purchases.filters,
+//                                didTapFilter: self.viewModel.didTapFilter,
+//                                selectedFilters: self.$viewModel.selectedFilters)
                     self.buildImageGrid()
                 }
             }
@@ -131,49 +129,28 @@ struct JewelryBoxView: View {
         ResultStateViewBuilder(result: viewModel.stats)
             .buildContent { breakdown in
                 StylableGroup("jewelry-box") {
-                    self.buildCards(from: breakdown)
-                }
-            }
-    }
-    
-    @ViewBuilder
-    private func buildCards(from breakdown: JewelryBoxBreakdonDisplayable) -> some View {
-        TabView(selection: self.$selection) {
-            ForEach(0..<breakdown.cards.count, id: \.self) { index in
-                VStack {
-                    switch breakdown.cards[index] {
-                    case .graph(let graph):
-                        self.buildGraphCard(graph)
-                            .padding()
-                    case .list(let list):
-                        self.buildListCard(list)
-                            .padding()
-                    case .custom(let custom):
-                        custom.content()
-                            .eraseToAnyView()
+                    PagedTabView(items: breakdown.cards) { card in
+                        switch card {
+                        case .graph(let graph):
+                            self.buildGraphCard(graph)
+                        case .list(let list):
+                            self.buildListCard(list)
+                        case .custom(let custom):
+                            custom.content()
+                                .eraseToAnyView()
+                        }
                     }
                 }
             }
-        }
-        .tabViewStyle(.page(indexDisplayMode: .never))
-        .frame(height: 250)
-        PageIndicatorView(total: breakdown.cards.count, currentIndex: self.$selection)
     }
     
     private func buildListCard(_ data: JewelryBoxBreakdonDisplayable.ListCard) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            TitleStatView(text: data.title)
-            if let subtitle = data.subtitle {
-                BodyStatView(text: subtitle)
-                    .padding(.bottom)
-            }
-            CategoriesStatView(items: zip(data.items, [.red, .blue, .green, .yellow]).map { item, color in
-                    .init(color: color,
-                          title: item.title,
-                          subtitle: "",
-                          style: .leading)
-            })
+            ListStatView(title: data.title,
+                         items: data.items)
         }.wrappedInStatView(variant: nil)
+            .padding()
+
     }
     
     private func buildGraphCard(_ graph: JewelryBoxBreakdonDisplayable.GraphCard) -> some View {
@@ -185,24 +162,26 @@ struct JewelryBoxView: View {
                                 subtitle: item.subtitle ?? "")
             }
             GaugeView(data: GaugeView.Data(title: graph.title,
-                                           value: graph.title,
+                                           value: nil,
                                            subtitle: graph.subtitle ?? "",
                                            categories: categories),
                       lineWidth: 10,
                       bottomPadding: 20)
         }
+        .padding()
     }
 }
 
+
 #if DEBUG
-struct JewelryBoxView_Previews: PreviewProvider {
+struct JewelryBoxView_Preview: PreviewProvider {
     static var previews: some View {
-        JewelryBoxView(viewModel: JewelryBoxViewModel(clientId: "", router: RouterPreview()))
+        JewelryBoxView(viewModel: JewelryBoxViewModel(clientId: "", router: PreviewRouter()))
             .environmentObject(Stylist.create())
     }
     
-    struct RouterPreview: JewelryBoxRouter {
-        func presentPurchaseSort(sortItems: [MaisonKit.SortItem], selectedSortValue: MaisonKit.SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
+    struct PreviewRouter: JewelryBoxRouter {
+        func presentPurchaseSort(sortItems: [SortItem], selectedSortValue: SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
     }
 }
 #endif

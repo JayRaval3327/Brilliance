@@ -304,3 +304,8 @@ private func getNPSTimelineItems() -> [TimelineItemDisplayable] {
                  source: .postWebDelivery)
     }
 }
+extension MenuAction {
+    static func opportunitiesAction(clientId: String) -> MenuAction {
+        return MenuAction(localizedTitle: "Opportunities", imageIdentifier: "icon-opportunity") { _ in EmptyScene() }
+    }
+}

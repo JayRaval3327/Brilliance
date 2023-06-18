@@ -723,6 +723,8 @@
 		F237E6FF2A3B4DA2004A275D /* ColorAttribute.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E46D2A3B4DA0004A275D /* ColorAttribute.swift */; };
 		F237E7002A3B4DA2004A275D /* URLQueryEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E46E2A3B4DA0004A275D /* URLQueryEncoder.swift */; };
 		F237E7012A3B4DA2004A275D /* URLEncoding+MKDefault.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E46F2A3B4DA0004A275D /* URLEncoding+MKDefault.swift */; };
+		F237E7162A3F6059004A275D /* ListStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E7142A3F6059004A275D /* ListStatView.swift */; };
+		F237E7172A3F6059004A275D /* PagedTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E7152A3F6059004A275D /* PagedTabView.swift */; };
 		F23C7DB32A1A3CA900EF22C5 /* SMSComposerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */; };
 		F23C7DB42A1A3CA900EF22C5 /* SMSComposerScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */; };
 		F23C7DB62A1A3CA900EF22C5 /* SMSComposerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */; };
@@ -1582,6 +1584,8 @@
 		F237E46D2A3B4DA0004A275D /* ColorAttribute.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ColorAttribute.swift; sourceTree = "<group>"; };
 		F237E46E2A3B4DA0004A275D /* URLQueryEncoder.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = URLQueryEncoder.swift; sourceTree = "<group>"; };
 		F237E46F2A3B4DA0004A275D /* URLEncoding+MKDefault.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "URLEncoding+MKDefault.swift"; sourceTree = "<group>"; };
+		F237E7142A3F6059004A275D /* ListStatView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ListStatView.swift; sourceTree = "<group>"; };
+		F237E7152A3F6059004A275D /* PagedTabView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PagedTabView.swift; sourceTree = "<group>"; };
 		F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewController.swift; sourceTree = "<group>"; };
 		F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerScene.swift; sourceTree = "<group>"; };
 		F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewModel.swift; sourceTree = "<group>"; };
@@ -3047,6 +3051,8 @@
 		F2A882932A0B901600EDCC5F /* View */ = {
 			isa = PBXGroup;
 			children = (
+				F237E7142A3F6059004A275D /* ListStatView.swift */,
+				F237E7152A3F6059004A275D /* PagedTabView.swift */,
 				F286E9E52A08E7810027F965 /* GaugeView.swift */,
 				F2124D1D2A03E928005A39DE /* JewelryBoxView.swift */,
 				F2A882912A0B8F8700EDCC5F /* FiltersView.swift */,
@@ -3754,6 +3760,7 @@
 				F237E6322A3B4DA2004A275D /* ClientPreferencesJSendSuccessClientPreferencesJSendSuccessPluginResponse.swift in Sources */,
 				F237E5BE2A3B4DA1004A275D /* ProductStockDetailsShop.swift in Sources */,
 				F237E5932A3B4DA1004A275D /* ResourceFieldChange.swift in Sources */,
+				F237E7172A3F6059004A275D /* PagedTabView.swift in Sources */,
 				F237E4E82A3B4DA1004A275D /* NewslettersControllerFindAllOperationResponse.swift in Sources */,
 				F237E5F72A3B4DA1004A275D /* AttributeValueItemImageUrl.swift in Sources */,
 				F237E6A02A3B4DA2004A275D /* ClientsControllerGetFormSchemaByResourceId.swift in Sources */,
@@ -4104,6 +4111,7 @@
 				F237E49F2A3B4DA0004A275D /* NotificationType.swift in Sources */,
 				F202E9FE2A2361AF0005C741 /* LanguageSelectionViewController.swift in Sources */,
 				F237E61A2A3B4DA1004A275D /* ClientHeaderJSendSuccessClientHeaderJSendSuccessPluginResponse.swift in Sources */,
+				F237E7162A3F6059004A275D /* ListStatView.swift in Sources */,
 				F237E50A2A3B4DA1004A275D /* InteractionsControllerUpdateInteractionV3OperationResponse.swift in Sources */,
 				F237E5112A3B4DA1004A275D /* TransactionItemAttributesItem.swift in Sources */,
 				F237E6DC2A3B4DA2004A275D /* NotificationsControllerPatch.swift in Sources */,

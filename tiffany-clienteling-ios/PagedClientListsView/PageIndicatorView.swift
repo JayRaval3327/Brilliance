@@ -21,9 +21,13 @@ struct PageIndicatorView: View {
                     Rectangle()
                         .fill(Color.clear)
                         .frame(width: 8, height: 8)
-//                        .style(self.buildIndicatorStyle(for: index))
                         .style("background")
                         .animation(.easeInOut, value: self.currentIndex)
+                        .onTapGesture {
+                            withAnimation {
+                                self.currentIndex = index
+                            }
+                        }
                 }
             }
         }
@@ -38,5 +42,6 @@ struct PageIndicatorView: View {
 struct PageIndicatorView_Previews: PreviewProvider {
     static var previews: some View {
         PageIndicatorView(total: 5, currentIndex: .constant(2))
+            .environmentObject(Stylist.create())
     }
 }
