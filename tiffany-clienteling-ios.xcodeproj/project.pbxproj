@@ -23,6 +23,9 @@
 		371B181D6AB7ECB8FAD11C79 /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 637EBD6A91A31C142520AA4D /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework */; };
 		93A303662A30BCA8002F0745 /* MockOpportunityFormAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93A303652A30BCA8002F0745 /* MockOpportunityFormAdapter.swift */; };
 		93A303682A30E50C002F0745 /* DynamicOpportunityFormDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93A303672A30E50C002F0745 /* DynamicOpportunityFormDisplayable.swift */; };
+		93ABB7C62A4097FD004CFF0A /* StylableStatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93ABB7C52A4097FD004CFF0A /* StylableStatusBarController.swift */; };
+		93ABB7C82A409C32004CFF0A /* SceneFactory+CreateSearchController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93ABB7C72A409C32004CFF0A /* SceneFactory+CreateSearchController.swift */; };
+		93DD5CF52A4096F20027A849 /* MKSearchController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93DD5CF42A4096F20027A849 /* MKSearchController.swift */; };
 		93FF2CD02A38EBB20052C8D5 /* AddProductRouteDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93FF2CCA2A38EBB20052C8D5 /* AddProductRouteDescriptor.swift */; };
 		93FF2CD12A38EBB20052C8D5 /* AddProductRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93FF2CCB2A38EBB20052C8D5 /* AddProductRouter.swift */; };
 		93FF2CD22A38EBB20052C8D5 /* AddProductViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93FF2CCC2A38EBB20052C8D5 /* AddProductViewController.swift */; };
@@ -841,6 +844,9 @@
 		8E060B622BCC06A63F2E3212 /* Pods-tiffany-clienteling-ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.release.xcconfig"; sourceTree = "<group>"; };
 		93A303652A30BCA8002F0745 /* MockOpportunityFormAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockOpportunityFormAdapter.swift; sourceTree = "<group>"; };
 		93A303672A30E50C002F0745 /* DynamicOpportunityFormDisplayable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicOpportunityFormDisplayable.swift; sourceTree = "<group>"; };
+		93ABB7C52A4097FD004CFF0A /* StylableStatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StylableStatusBarController.swift; sourceTree = "<group>"; };
+		93ABB7C72A409C32004CFF0A /* SceneFactory+CreateSearchController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SceneFactory+CreateSearchController.swift"; sourceTree = "<group>"; };
+		93DD5CF42A4096F20027A849 /* MKSearchController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MKSearchController.swift; sourceTree = "<group>"; };
 		93FF2CCA2A38EBB20052C8D5 /* AddProductRouteDescriptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddProductRouteDescriptor.swift; sourceTree = "<group>"; };
 		93FF2CCB2A38EBB20052C8D5 /* AddProductRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddProductRouter.swift; sourceTree = "<group>"; };
 		93FF2CCC2A38EBB20052C8D5 /* AddProductViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddProductViewController.swift; sourceTree = "<group>"; };
@@ -1734,6 +1740,16 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		93DD5CF32A4096D40027A849 /* MKSearchController */ = {
+			isa = PBXGroup;
+			children = (
+				93DD5CF42A4096F20027A849 /* MKSearchController.swift */,
+				93ABB7C52A4097FD004CFF0A /* StylableStatusBarController.swift */,
+				93ABB7C72A409C32004CFF0A /* SceneFactory+CreateSearchController.swift */,
+			);
+			path = MKSearchController;
+			sourceTree = "<group>";
+		};
 		93FF2CC92A38EAA80052C8D5 /* AddProduct */ = {
 			isa = PBXGroup;
 			children = (
@@ -2063,6 +2079,7 @@
 		F28F3D6929FAD61B00CF9D78 /* Scenes */ = {
 			isa = PBXGroup;
 			children = (
+				93DD5CF32A4096D40027A849 /* MKSearchController */,
 				93FF2CC92A38EAA80052C8D5 /* AddProduct */,
 				2927ED5E2A2FCCE600E7B27F /* AddOpportunity */,
 				2927ED562A2FCCE600E7B27F /* Opportunities */,
@@ -3835,6 +3852,7 @@
 				F28F40AF29FAD61D00CF9D78 /* CurationControllerDeleteOperationResponse.swift in Sources */,
 				F202E9F02A2361AF0005C741 /* OutreachMessageFormScene.swift in Sources */,
 				F28F413D29FAD61D00CF9D78 /* AppointmentConsultation.swift in Sources */,
+				93ABB7C82A409C32004CFF0A /* SceneFactory+CreateSearchController.swift in Sources */,
 				F28F429029FAD61D00CF9D78 /* URLQueryEncoder.swift in Sources */,
 				F28F414F29FAD61D00CF9D78 /* TypedValueText.swift in Sources */,
 				F28F42CB29FAD61E00CF9D78 /* SceneDelegate.swift in Sources */,
@@ -3962,8 +3980,10 @@
 				F28F42D929FAD61E00CF9D78 /* SceneDelegate+Authentication.swift in Sources */,
 				F28F418229FAD61D00CF9D78 /* SortKeyValue.swift in Sources */,
 				F28F424D29FAD61D00CF9D78 /* CurationControllerUpdateOne.swift in Sources */,
+				93DD5CF52A4096F20027A849 /* MKSearchController.swift in Sources */,
 				F28F415229FAD61D00CF9D78 /* FilterItemDefault.swift in Sources */,
 				F28F408729FAD61D00CF9D78 /* GetOrdersV1PaymentsLinksLinkIdOperationResponse.swift in Sources */,
+				93ABB7C62A4097FD004CFF0A /* StylableStatusBarController.swift in Sources */,
 				F28F41E629FAD61D00CF9D78 /* Advisor.swift in Sources */,
 				F28F40BB29FAD61D00CF9D78 /* PostOrdersV1PaymentsLinksOperationResponse.swift in Sources */,
 				F28F423A29FAD61D00CF9D78 /* PostOrdersV1PaymentsLinksCallback.swift in Sources */,

@@ -14,9 +14,9 @@ import StylableSwiftUI
 struct MockOpportunityListAdapter:OpportunitiesAdapter {
     
     func getOpportunities() -> ClientOpportunitiesDisplayable{
-        let opportunities = [Opportunity(id: UUID().uuidString, title: "QWERTY1", description: "abc1", amount: "7635", tag: "Blah"),
-                             Opportunity(id: UUID().uuidString, title: "QWERTY2", description: "abc2", amount: "14200", tag: "Blah"),
-                             Opportunity(id: UUID().uuidString, title: "QWERTY3", description: "abc3", amount: "7635", tag: "Blah")]
+        let opportunities = [Opportunity(id: UUID().uuidString, title: "Opportunity 1", description: "Subtitle 1", amount: "7635", tag: "Intent to purchase"),
+                             Opportunity(id: UUID().uuidString, title: "Opportunity 2", description: "Subtitle 2", amount: "14200", tag: "Closed"),
+                             Opportunity(id: UUID().uuidString, title: "Opportunity 3", description: "Subtitle 3", amount: "7635", tag: "Intent to purchase")]
         
         return ClientOpportunitiesDisplayable(id: UUID().uuidString, opportunities: opportunities)
     }

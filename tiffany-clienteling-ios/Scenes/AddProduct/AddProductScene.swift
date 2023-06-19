@@ -16,8 +16,11 @@ struct AddProductScene: Scene {
 
     func configure(controller: AddProductViewController,
                    using factory: SceneFactory) {
+        
         let router = DefaultAddProductRouter(controller: controller, factory: factory)
         let viewModel = AddProductViewModel(router: router)
         controller.viewModel = viewModel
+        
+        controller.searchController = factory.createSearchController(searchResultsController: nil)
     }
 }

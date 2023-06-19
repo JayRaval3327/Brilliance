@@ -20,6 +20,14 @@ final class AddProductViewController: StylableViewController<AddProductView> {
                                                             comment: "The placeholder for searching in add product")
     }
     
+    var searchController: MKSearchController? {
+        didSet {
+            self.searchController?.searchBarPlaceholder = Labels.searchBarPlaceholder
+            self.searchController?.delegate = searchController?.searchResultsController as? UISearchControllerDelegate
+            self.navigationItem.searchController = self.searchController
+        }
+    }
+    
     var viewModel: AddProductViewModel! {
         didSet {
             self.childView = AddProductView(viewModel: viewModel)
@@ -29,5 +37,15 @@ final class AddProductViewController: StylableViewController<AddProductView> {
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.title
+        
+        self.searchController?.isPresentedInModalContext = true
+        self.searchController?.styleSearchBar()
     }
+}
+
+extension AddProductViewController: UISearchResultsUpdating {
+    func updateSearchResults(for searchController: UISearchController) {
+        
+    }
+    
 }

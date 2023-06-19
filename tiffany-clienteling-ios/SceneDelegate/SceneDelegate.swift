@@ -249,3 +249,9 @@ extension SceneDelegate: UNUserNotificationCenterDelegate {
         completionHandler()
     }
 }
+
+extension SceneDelegate {
+    func getCreatedStylist() -> Stylist{
+        return self.createStylist()
+    }
+}
