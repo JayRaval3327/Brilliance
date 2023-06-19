@@ -75,7 +75,7 @@ extension NetworkAdapter: Client360DetailsAdapter {
     private func buildSchemaPublisher(recordTypeID: String, preferenceID: String?) -> AnyPublisher<FormSchema, Error> {
         if let preferenceID {
             return self.networking.preferencesControllerGetFormSchemaByResourceId(recordTypeId: recordTypeID,
-                                                                                  preferenceId: preferenceID ,
+                                                                                  preferenceId: preferenceID,
                                                                                   acceptLanguage: nil)
             .unwrapDefaultSuccessResponse()
             .eraseToAnyPublisher()

@@ -21,11 +21,19 @@ final class NotesAndPreferencesViewController: StylableViewController<NotesAndPr
         }
     }
 
+    private var task: Task<Void, Never>?
+
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Lables.title
-        Task { [weak viewModel] in
-            await viewModel?.fetchItems()
+        self.task = Task {
+            await viewModel.fetchItems()
+            task = nil
         }
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        self.task?.cancel()
     }
 }
