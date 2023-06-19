@@ -84,7 +84,9 @@ extension NetworkAdapter: Client360Adapter {
     func getClientNavigationActions(clientId: String) -> AnyPublisher<[MenuAction], Never> {
         var actions: [MenuAction] = [
             .additionalInformationAction(clientId: clientId, clientName: nil),
-            .notesAndPreferencesAction(clientId: clientId)
+            .notesAndPreferencesAction(clientId: clientId),
+            .opportunitiesAction(clientId: clientId),
+            .jewelryBoxAction(clientID: clientId)
         ]
         if Features.manager.isEnabled(.bookAnAppointment) {
             actions.append(.bookAppointmentAction(clientId: clientId))

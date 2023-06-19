@@ -15,7 +15,8 @@ struct MockClient360Adapter: Client360Adapter {
         return Just([
             .additionalInformationAction(clientId: clientId, clientName: nil),
             .notesAndPreferencesAction(clientId: clientId),
-//            .jewelryBoxAction(clientId: clientId)
+            .opportunitiesAction(clientId: clientId),
+            .jewelryBoxAction(clientID: clientId)
         ]).eraseToAnyPublisher()
     }
 
@@ -304,8 +305,17 @@ private func getNPSTimelineItems() -> [TimelineItemDisplayable] {
                  source: .postWebDelivery)
     }
 }
+
+// MARK: - Custom Menu Actions For Client360
 extension MenuAction {
     static func opportunitiesAction(clientId: String) -> MenuAction {
         return MenuAction(localizedTitle: "Opportunities", imageIdentifier: "icon-opportunity") { _ in EmptyScene() }
+    }
+    
+    static func jewelryBoxAction(clientID: String) -> MenuAction {
+        return MenuAction(localizedTitle: "Jewelry Box",
+                          imageIdentifier: "icon-jewelry-box") { _ in
+            JewelryBoxScene(clientId: clientID)
+        }
     }
 }
