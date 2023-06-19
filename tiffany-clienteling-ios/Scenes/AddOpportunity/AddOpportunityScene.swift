@@ -14,7 +14,7 @@ struct AddOpportunityScene: Scene {
     private let onCancel: ((UIViewController) -> Void)
     
     init(opportunityId: String,
-         opportunity: Opportunity?,
+         opportunity: Opportunity? = nil,
          onCancel: @escaping ((UIViewController) -> Void)) {
         self.opportunityId = opportunityId
         self.opportunity = opportunity

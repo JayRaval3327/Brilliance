@@ -23,7 +23,7 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     func presentNewOpportunityForm() {
-        self.router.presentNewOpportunityScreen(selectedOpportunity: nil)
+        self.router.presentCreateNewOpportunityScreen(opportunityId: clientId)
     }
     
     func getMockOpportunities(){
@@ -34,6 +34,6 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     func didTapOpportunity(_ opportunity: Opportunity) {
-        self.router.presentNewOpportunityScreen(selectedOpportunity: opportunity)
+        self.router.presentCreateEditOpportunityScreen(opportunityId : clientId , selectedOpportunity: opportunity)
     }
 }
