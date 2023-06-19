@@ -23,8 +23,8 @@ public struct MainClientListView: View {
     @ViewBuilder
     private func buildMainView() -> some View {
         ResultStateViewBuilder(result: self.viewModel.clientLists)
-            .setLoadingView {
-                self.buildLists(with: ClientListSections.loadingStateDisplayable)
+            .setLoadingView { sections in
+                self.buildLists(with: sections ?? .loadingStateDisplayable)
             }
             .buildContent { section in
                 self.buildLists(with: section)
@@ -34,7 +34,7 @@ public struct MainClientListView: View {
     private func getFilteredSections(for section: ClientListSections) -> [ClientListSectionPresentable] {
         return section.allSections
             .compactMap { section -> ClientListSectionPresentable? in
-                if section.clientListSectionDisplayable.clientLists.isEmpty {
+                if section.clientListSectionDisplayable.clientLists.isEmpty && section.clientListSectionDisplayable.actions.isEmpty {
                     return nil
                 }
                 return section

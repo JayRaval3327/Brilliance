@@ -263,12 +263,12 @@ extension ClientListDisplayable {
         let imageURL = iClientList.header.imageURL
         let listType = listType ?? iClientList.header.listType
         let isEditable = [.manager, .personal].contains(iClientList.header.listLevel)
-        let backgroundImage = imageURL.map { ImageSource.url($0) }
+        let backgroundImage = imageURL.map { ImageSource.url($0) } ?? .url(URL(string: "https://i.postimg.cc/K8ptqnTn/Rectangle-21.png")!)
         let listInfo = ListInfo(title: title,
                                 subtitle: subtitle,
-                                backgroundImage: backgroundImage,
+                                backgroundImage: iClientList.listLevel == .personal ? nil : backgroundImage,
                                 context: listType == ._static ? .static : .dynamic,
-                                variant: iClientList.listLevel == .personal ? "mylist" : (backgroundImage == nil ? "mylist" : "featured"),
+                                variant:  iClientList.listLevel == .personal ? "mylist" : "featured",
                                 isEditable: isEditable)
         let sortItems: [SortItem]? = result.sort.map { $0.availableSorts.reduce(into: []) {
             $0.append(.init(from: $1, order: .asc))
@@ -316,12 +316,12 @@ extension ClientListDisplayable {
         let title = clientList.header.title
         let subtitle = clientList.header.description
         let imageURL = clientList.header.imageURL
-        let backgroundImage = clientList.header.imageURL.map { ImageSource.url($0) }
+        let backgroundImage = clientList.header.imageURL.map { ImageSource.url($0) } ?? .url(URL(string: "https://i.postimg.cc/K8ptqnTn/Rectangle-21.png")!)
         let listInfo = ListInfo(title: title,
                                 subtitle: subtitle,
-                                backgroundImage: backgroundImage,
+                                backgroundImage: clientList.listLevel == .personal ? nil : backgroundImage,
                                 context: listType == ._static ? .static : .dynamic,
-                                variant:  clientList.listLevel == .personal ? "mylist" : (backgroundImage == nil ? "mylist" : "featured"),
+                                variant: clientList.listLevel == .personal ? "mylist" : "featured",
                                 isEditable: isEditable)
         if let tabs = clientList.tabs {
             let tabs = tabs.map { ClientMemberListTab(id: $0.id,

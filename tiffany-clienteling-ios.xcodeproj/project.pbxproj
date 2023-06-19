@@ -728,17 +728,6 @@
 		F23C7DB32A1A3CA900EF22C5 /* SMSComposerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */; };
 		F23C7DB42A1A3CA900EF22C5 /* SMSComposerScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */; };
 		F23C7DB62A1A3CA900EF22C5 /* SMSComposerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */; };
-		F23D43952A2DD570000A3AAF /* GeneratedStylist.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23D43882A2DD570000A3AAF /* GeneratedStylist.swift */; };
-		F23D43962A2DD570000A3AAF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F23D438A2A2DD570000A3AAF /* Assets.xcassets */; };
-		F23D43972A2DD570000A3AAF /* SF-Pro-Display-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = F23D438C2A2DD570000A3AAF /* SF-Pro-Display-Regular.otf */; };
-		F23D43982A2DD570000A3AAF /* SF-Pro-Display-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = F23D438D2A2DD570000A3AAF /* SF-Pro-Display-Bold.otf */; };
-		F23D43992A2DD570000A3AAF /* SF-Pro-Display-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = F23D438E2A2DD570000A3AAF /* SF-Pro-Display-Medium.otf */; };
-		F23D439A2A2DD570000A3AAF /* Santral-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F23D438F2A2DD570000A3AAF /* Santral-Light.ttf */; };
-		F23D439B2A2DD570000A3AAF /* SF-Pro-Display-Semibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = F23D43902A2DD570000A3AAF /* SF-Pro-Display-Semibold.otf */; };
-		F23D439C2A2DD570000A3AAF /* Avenir Next Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F23D43912A2DD570000A3AAF /* Avenir Next Regular.ttf */; };
-		F23D439D2A2DD570000A3AAF /* Santral-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F23D43922A2DD570000A3AAF /* Santral-Regular.ttf */; };
-		F23D439E2A2DD570000A3AAF /* Santral-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F23D43932A2DD570000A3AAF /* Santral-Bold.ttf */; };
-		F23D439F2A2DD570000A3AAF /* Santral-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F23D43942A2DD570000A3AAF /* Santral-SemiBold.ttf */; };
 		F2695EAD2A3A0DF2008CB811 /* FloatingActionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */; };
 		F2695EAF2A3A0E54008CB811 /* View+FAB.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EAE2A3A0E54008CB811 /* View+FAB.swift */; };
 		F2695EB12A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */; };
@@ -818,6 +807,21 @@
 		F2A882962A0B91F000EDCC5F /* SearchToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882952A0B91F000EDCC5F /* SearchToolbarView.swift */; };
 		F2A882982A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882972A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift */; };
 		F2A8829A2A0B93AF00EDCC5F /* CategoriesStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882992A0B93AF00EDCC5F /* CategoriesStatView.swift */; };
+		F2C6266B2A409F9F000215D0 /* GeneratedStylist.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C6265C2A409F9E000215D0 /* GeneratedStylist.swift */; };
+		F2C6266C2A409F9F000215D0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F2C6265E2A409F9E000215D0 /* Assets.xcassets */; };
+		F2C6266D2A409F9F000215D0 /* Avenir Next Demi Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2C626602A409F9E000215D0 /* Avenir Next Demi Bold.ttf */; };
+		F2C6266E2A409F9F000215D0 /* SF-Pro-Display-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = F2C626612A409F9E000215D0 /* SF-Pro-Display-Regular.otf */; };
+		F2C6266F2A409F9F000215D0 /* SF-Pro-Display-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = F2C626622A409F9E000215D0 /* SF-Pro-Display-Bold.otf */; };
+		F2C626702A409F9F000215D0 /* SF-Pro-Display-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = F2C626632A409F9E000215D0 /* SF-Pro-Display-Medium.otf */; };
+		F2C626712A409F9F000215D0 /* Santral-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2C626642A409F9E000215D0 /* Santral-Light.ttf */; };
+		F2C626722A409F9F000215D0 /* SF-Pro-Display-Semibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = F2C626652A409F9E000215D0 /* SF-Pro-Display-Semibold.otf */; };
+		F2C626732A409F9F000215D0 /* Avenir Next Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2C626662A409F9E000215D0 /* Avenir Next Regular.ttf */; };
+		F2C626742A409F9F000215D0 /* Santral-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2C626672A409F9E000215D0 /* Santral-Regular.ttf */; };
+		F2C626752A409F9F000215D0 /* Santral-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2C626682A409F9E000215D0 /* Santral-Bold.ttf */; };
+		F2C626762A409F9F000215D0 /* Santral-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2C626692A409F9E000215D0 /* Santral-SemiBold.ttf */; };
+		F2C626772A409F9F000215D0 /* Avenir Next Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2C6266A2A409F9E000215D0 /* Avenir Next Medium.ttf */; };
+		F2C626792A40B0A3000215D0 /* LoadableClientListStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C626782A40B0A3000215D0 /* LoadableClientListStore.swift */; };
+		F2C6267B2A40B12C000215D0 /* ClientListSections+LoadingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C6267A2A40B12C000215D0 /* ClientListSections+LoadingState.swift */; };
 		F2CC81D02A2F51AE0030DC17 /* NotesAndPreferencesDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CC81CA2A2F51AE0030DC17 /* NotesAndPreferencesDisplayable.swift */; };
 		F2CC81D12A2F51AE0030DC17 /* ScrollableTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CC81CC2A2F51AE0030DC17 /* ScrollableTabView.swift */; };
 		F2CC81D22A2F51AE0030DC17 /* NotesAndPreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CC81CD2A2F51AE0030DC17 /* NotesAndPreferencesView.swift */; };
@@ -1589,17 +1593,6 @@
 		F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewController.swift; sourceTree = "<group>"; };
 		F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerScene.swift; sourceTree = "<group>"; };
 		F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewModel.swift; sourceTree = "<group>"; };
-		F23D43882A2DD570000A3AAF /* GeneratedStylist.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GeneratedStylist.swift; sourceTree = "<group>"; };
-		F23D438A2A2DD570000A3AAF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		F23D438C2A2DD570000A3AAF /* SF-Pro-Display-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Regular.otf"; sourceTree = "<group>"; };
-		F23D438D2A2DD570000A3AAF /* SF-Pro-Display-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Bold.otf"; sourceTree = "<group>"; };
-		F23D438E2A2DD570000A3AAF /* SF-Pro-Display-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Medium.otf"; sourceTree = "<group>"; };
-		F23D438F2A2DD570000A3AAF /* Santral-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-Light.ttf"; sourceTree = "<group>"; };
-		F23D43902A2DD570000A3AAF /* SF-Pro-Display-Semibold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Semibold.otf"; sourceTree = "<group>"; };
-		F23D43912A2DD570000A3AAF /* Avenir Next Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Avenir Next Regular.ttf"; sourceTree = "<group>"; };
-		F23D43922A2DD570000A3AAF /* Santral-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-Regular.ttf"; sourceTree = "<group>"; };
-		F23D43932A2DD570000A3AAF /* Santral-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-Bold.ttf"; sourceTree = "<group>"; };
-		F23D43942A2DD570000A3AAF /* Santral-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-SemiBold.ttf"; sourceTree = "<group>"; };
 		F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingActionView.swift; sourceTree = "<group>"; };
 		F2695EAE2A3A0E54008CB811 /* View+FAB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+FAB.swift"; sourceTree = "<group>"; };
 		F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResignKeyboardOnTapGesture.swift; sourceTree = "<group>"; };
@@ -1710,6 +1703,21 @@
 		F2A882952A0B91F000EDCC5F /* SearchToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchToolbarView.swift; sourceTree = "<group>"; };
 		F2A882972A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleValueAndSubtitleStatView.swift; sourceTree = "<group>"; };
 		F2A882992A0B93AF00EDCC5F /* CategoriesStatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesStatView.swift; sourceTree = "<group>"; };
+		F2C6265C2A409F9E000215D0 /* GeneratedStylist.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GeneratedStylist.swift; sourceTree = "<group>"; };
+		F2C6265E2A409F9E000215D0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F2C626602A409F9E000215D0 /* Avenir Next Demi Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Avenir Next Demi Bold.ttf"; sourceTree = "<group>"; };
+		F2C626612A409F9E000215D0 /* SF-Pro-Display-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Regular.otf"; sourceTree = "<group>"; };
+		F2C626622A409F9E000215D0 /* SF-Pro-Display-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Bold.otf"; sourceTree = "<group>"; };
+		F2C626632A409F9E000215D0 /* SF-Pro-Display-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Medium.otf"; sourceTree = "<group>"; };
+		F2C626642A409F9E000215D0 /* Santral-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-Light.ttf"; sourceTree = "<group>"; };
+		F2C626652A409F9E000215D0 /* SF-Pro-Display-Semibold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Semibold.otf"; sourceTree = "<group>"; };
+		F2C626662A409F9E000215D0 /* Avenir Next Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Avenir Next Regular.ttf"; sourceTree = "<group>"; };
+		F2C626672A409F9E000215D0 /* Santral-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-Regular.ttf"; sourceTree = "<group>"; };
+		F2C626682A409F9E000215D0 /* Santral-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-Bold.ttf"; sourceTree = "<group>"; };
+		F2C626692A409F9E000215D0 /* Santral-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-SemiBold.ttf"; sourceTree = "<group>"; };
+		F2C6266A2A409F9E000215D0 /* Avenir Next Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Avenir Next Medium.ttf"; sourceTree = "<group>"; };
+		F2C626782A40B0A3000215D0 /* LoadableClientListStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadableClientListStore.swift; sourceTree = "<group>"; };
+		F2C6267A2A40B12C000215D0 /* ClientListSections+LoadingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClientListSections+LoadingState.swift"; sourceTree = "<group>"; };
 		F2CC81CA2A2F51AE0030DC17 /* NotesAndPreferencesDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesDisplayable.swift; sourceTree = "<group>"; };
 		F2CC81CC2A2F51AE0030DC17 /* ScrollableTabView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScrollableTabView.swift; sourceTree = "<group>"; };
 		F2CC81CD2A2F51AE0030DC17 /* NotesAndPreferencesView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesView.swift; sourceTree = "<group>"; };
@@ -2672,31 +2680,6 @@
 			path = SMSComposer;
 			sourceTree = "<group>";
 		};
-		F23D43892A2DD570000A3AAF /* assets */ = {
-			isa = PBXGroup;
-			children = (
-				F23D438A2A2DD570000A3AAF /* Assets.xcassets */,
-				F23D438B2A2DD570000A3AAF /* fonts */,
-			);
-			path = assets;
-			sourceTree = "<group>";
-		};
-		F23D438B2A2DD570000A3AAF /* fonts */ = {
-			isa = PBXGroup;
-			children = (
-				F23D438C2A2DD570000A3AAF /* SF-Pro-Display-Regular.otf */,
-				F23D438D2A2DD570000A3AAF /* SF-Pro-Display-Bold.otf */,
-				F23D438E2A2DD570000A3AAF /* SF-Pro-Display-Medium.otf */,
-				F23D438F2A2DD570000A3AAF /* Santral-Light.ttf */,
-				F23D43902A2DD570000A3AAF /* SF-Pro-Display-Semibold.otf */,
-				F23D43912A2DD570000A3AAF /* Avenir Next Regular.ttf */,
-				F23D43922A2DD570000A3AAF /* Santral-Regular.ttf */,
-				F23D43932A2DD570000A3AAF /* Santral-Bold.ttf */,
-				F23D43942A2DD570000A3AAF /* Santral-SemiBold.ttf */,
-			);
-			path = fonts;
-			sourceTree = "<group>";
-		};
 		F286E9E72A08E8280027F965 /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
@@ -2813,6 +2796,8 @@
 				F28F3FBB29FAD61C00CF9D78 /* RequestClosureBuilder.swift */,
 				F28F3FBC29FAD61C00CF9D78 /* MaisonKitNetworking.swift */,
 				F28F3FBD29FAD61C00CF9D78 /* NetworkAdapter */,
+				F2C626782A40B0A3000215D0 /* LoadableClientListStore.swift */,
+				F2C6267A2A40B12C000215D0 /* ClientListSections+LoadingState.swift */,
 			);
 			path = Networking;
 			sourceTree = "<group>";
@@ -3071,6 +3056,33 @@
 			path = ViewModel;
 			sourceTree = "<group>";
 		};
+		F2C6265D2A409F9E000215D0 /* assets */ = {
+			isa = PBXGroup;
+			children = (
+				F2C6265E2A409F9E000215D0 /* Assets.xcassets */,
+				F2C6265F2A409F9E000215D0 /* fonts */,
+			);
+			path = assets;
+			sourceTree = "<group>";
+		};
+		F2C6265F2A409F9E000215D0 /* fonts */ = {
+			isa = PBXGroup;
+			children = (
+				F2C626602A409F9E000215D0 /* Avenir Next Demi Bold.ttf */,
+				F2C626612A409F9E000215D0 /* SF-Pro-Display-Regular.otf */,
+				F2C626622A409F9E000215D0 /* SF-Pro-Display-Bold.otf */,
+				F2C626632A409F9E000215D0 /* SF-Pro-Display-Medium.otf */,
+				F2C626642A409F9E000215D0 /* Santral-Light.ttf */,
+				F2C626652A409F9E000215D0 /* SF-Pro-Display-Semibold.otf */,
+				F2C626662A409F9E000215D0 /* Avenir Next Regular.ttf */,
+				F2C626672A409F9E000215D0 /* Santral-Regular.ttf */,
+				F2C626682A409F9E000215D0 /* Santral-Bold.ttf */,
+				F2C626692A409F9E000215D0 /* Santral-SemiBold.ttf */,
+				F2C6266A2A409F9E000215D0 /* Avenir Next Medium.ttf */,
+			);
+			path = fonts;
+			sourceTree = "<group>";
+		};
 		F2CC81C92A2F51AE0030DC17 /* Model */ = {
 			isa = PBXGroup;
 			children = (
@@ -3102,8 +3114,8 @@
 		F2CF0D432A02A07A0067F2AF /* Native */ = {
 			isa = PBXGroup;
 			children = (
-				F23D43892A2DD570000A3AAF /* assets */,
-				F23D43882A2DD570000A3AAF /* GeneratedStylist.swift */,
+				F2C6265D2A409F9E000215D0 /* assets */,
+				F2C6265C2A409F9E000215D0 /* GeneratedStylist.swift */,
 			);
 			path = Native;
 			sourceTree = "<group>";
@@ -3252,29 +3264,31 @@
 			files = (
 				F28F404729FAD61C00CF9D78 /* sketch.css in Resources */,
 				F28F429129FAD61D00CF9D78 /* api.json in Resources */,
-				F23D43982A2DD570000A3AAF /* SF-Pro-Display-Bold.otf in Resources */,
-				F23D439B2A2DD570000A3AAF /* SF-Pro-Display-Semibold.otf in Resources */,
 				F28F404529FAD61C00CF9D78 /* is-css.css in Resources */,
-				F23D439C2A2DD570000A3AAF /* Avenir Next Regular.ttf in Resources */,
+				F2C626742A409F9F000215D0 /* Santral-Regular.ttf in Resources */,
 				F28F42C729FAD61E00CF9D78 /* Localizable.strings in Resources */,
-				F23D439E2A2DD570000A3AAF /* Santral-Bold.ttf in Resources */,
+				F2C626702A409F9F000215D0 /* SF-Pro-Display-Medium.otf in Resources */,
 				F28F42C829FAD61E00CF9D78 /* InfoPlist.strings in Resources */,
+				F2C6266F2A409F9F000215D0 /* SF-Pro-Display-Bold.otf in Resources */,
 				F28F42C929FAD61E00CF9D78 /* Localizable.stringsdict in Resources */,
+				F2C626762A409F9F000215D0 /* Santral-SemiBold.ttf in Resources */,
 				F28F42D329FAD61E00CF9D78 /* Images.xcassets in Resources */,
 				F28F42D429FAD61E00CF9D78 /* ConfigDev.xcconfig in Resources */,
+				F2C626712A409F9F000215D0 /* Santral-Light.ttf in Resources */,
 				F28F42CE29FAD61E00CF9D78 /* ConfigProd.xcconfig in Resources */,
-				F23D43992A2DD570000A3AAF /* SF-Pro-Display-Medium.otf in Resources */,
 				F28F404929FAD61C00CF9D78 /* LaunchScreen.xib in Resources */,
 				F221EBC72A029017005355F6 /* clients.json in Resources */,
 				F28F404629FAD61C00CF9D78 /* dark-sketch.css in Resources */,
-				F23D439F2A2DD570000A3AAF /* Santral-SemiBold.ttf in Resources */,
+				F2C626752A409F9F000215D0 /* Santral-Bold.ttf in Resources */,
 				F28F42D029FAD61E00CF9D78 /* ConfigStaging.xcconfig in Resources */,
-				F23D439D2A2DD570000A3AAF /* Santral-Regular.ttf in Resources */,
-				F23D439A2A2DD570000A3AAF /* Santral-Light.ttf in Resources */,
 				F221EBAC2A02878A005355F6 /* GoogleService-Info-Prod.plist in Resources */,
-				F23D43962A2DD570000A3AAF /* Assets.xcassets in Resources */,
-				F23D43972A2DD570000A3AAF /* SF-Pro-Display-Regular.otf in Resources */,
+				F2C6266C2A409F9F000215D0 /* Assets.xcassets in Resources */,
 				F29F856C2A2658BC007F8938 /* GoogleService-Info-Dev.plist in Resources */,
+				F2C6266E2A409F9F000215D0 /* SF-Pro-Display-Regular.otf in Resources */,
+				F2C626722A409F9F000215D0 /* SF-Pro-Display-Semibold.otf in Resources */,
+				F2C626732A409F9F000215D0 /* Avenir Next Regular.ttf in Resources */,
+				F2C6266D2A409F9F000215D0 /* Avenir Next Demi Bold.ttf in Resources */,
+				F2C626772A409F9F000215D0 /* Avenir Next Medium.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3528,7 +3542,6 @@
 				F237E5862A3B4DA1004A275D /* AppointmentConsultation.swift in Sources */,
 				F237E4742A3B4DA0004A275D /* DateFormatter+DateOnly.swift in Sources */,
 				F202E9F42A2361AF0005C741 /* MultilineTextField.swift in Sources */,
-				F23D43952A2DD570000A3AAF /* GeneratedStylist.swift in Sources */,
 				F237E6B12A3B4DA2004A275D /* ClientsControllerFindHeaderOne.swift in Sources */,
 				F202EA132A2361AF0005C741 /* OutreachAssetSelectionRouteDescriptor.swift in Sources */,
 				F237E5D02A3B4DA1004A275D /* Notifications.swift in Sources */,
@@ -3799,6 +3812,7 @@
 				F237E5152A3B4DA1004A275D /* DashboardsV2.swift in Sources */,
 				F237E6662A3B4DA2004A275D /* TranslationItem.swift in Sources */,
 				F237E53C2A3B4DA1004A275D /* PblPaymentMadeNotification.swift in Sources */,
+				F2C6266B2A409F9F000215D0 /* GeneratedStylist.swift in Sources */,
 				F237E6332A3B4DA2004A275D /* PluginResponse.swift in Sources */,
 				F237E4882A3B4DA0004A275D /* DashboardAvailableFilters.swift in Sources */,
 				F237E64C2A3B4DA2004A275D /* InteractionMetadataPblContext.swift in Sources */,
@@ -3923,6 +3937,7 @@
 				F237E6AB2A3B4DA2004A275D /* ClientListsControllerDelete.swift in Sources */,
 				F29F85592A24AAAE007F8938 /* NotesAndPreferencesViewController.swift in Sources */,
 				F2E5D17B2A309F7F0000604D /* FormFieldTextValueUiVariation+keyboardType.swift in Sources */,
+				F2C626792A40B0A3000215D0 /* LoadableClientListStore.swift in Sources */,
 				F202EA0C2A2361AF0005C741 /* OutreachType+TemplateContentType.swift in Sources */,
 				F237E6C02A3B4DA2004A275D /* CurationControllerDuplicate.swift in Sources */,
 				F237E59B2A3B4DA1004A275D /* JewelleryBoxOrderline.swift in Sources */,
@@ -4190,6 +4205,7 @@
 				F237E4902A3B4DA0004A275D /* CreateInteractionV3.swift in Sources */,
 				F286E9E62A08E7810027F965 /* GaugeView.swift in Sources */,
 				F202EA012A2361AF0005C741 /* LanguageSelectionView.swift in Sources */,
+				F2C6267B2A40B12C000215D0 /* ClientListSections+LoadingState.swift in Sources */,
 				F28F42BC29FAD61E00CF9D78 /* NotificationsAdapter.swift in Sources */,
 				F237E4782A3B4DA0004A275D /* PatchInteractionBodyV3.swift in Sources */,
 				F237E6CA2A3B4DA2004A275D /* SubscriptionControllerFind.swift in Sources */,
