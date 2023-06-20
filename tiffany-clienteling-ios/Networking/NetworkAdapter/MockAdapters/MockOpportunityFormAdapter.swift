@@ -46,11 +46,11 @@ struct MockOpportunityFormAdapter:AddOpportunityAdapter {
     func getOpprtunityForm(opportunityId: String?, opportunity: Opportunity?) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         var data = AnyFormData(data: [:])
         
-        if (opportunity != nil){
+        if let opportunity {
             data = AnyFormData(data: [
-                OpportunityFormFieldKeys.name: opportunity?.title,
-                OpportunityFormFieldKeys.description: opportunity?.description,
-                OpportunityFormFieldKeys.amount: opportunity?.amount
+                OpportunityFormFieldKeys.name: opportunity.title,
+                OpportunityFormFieldKeys.description: opportunity.description,
+                OpportunityFormFieldKeys.amount: opportunity.amount
             ])
         }
         

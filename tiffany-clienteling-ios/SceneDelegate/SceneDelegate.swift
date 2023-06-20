@@ -15,7 +15,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     var appCoordinator: AppCoordinator?
     var toastViewPresenter: ToastViewPresenter?
-    private var stylist: Stylist?
+    var stylist: Stylist?
+    var styleContainer: UIKitStyleContainer?
 
     // To be removed. temporary code until we place notification center in the correct place.
     @Inject var notificationCenterAdapter: NotificationCenterAdapter
@@ -37,6 +38,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         let stylist = self.createStylist()
         let styleContainer = UIKitStyleContainer.create(with: stylist)
+        self.styleContainer = styleContainer
         let webstylist = self.setupWebStylist(with: stylist)
         
         let factory = SceneFactory(stylist: stylist, styleContainer: styleContainer, webStylist: webstylist, registry: registry)
@@ -247,11 +249,5 @@ extension SceneDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         self.handleNotification(content: response.notification.request.content)
         completionHandler()
-    }
-}
-
-extension SceneDelegate {
-    func getCreatedStylist() -> Stylist{
-        return self.createStylist()
     }
 }

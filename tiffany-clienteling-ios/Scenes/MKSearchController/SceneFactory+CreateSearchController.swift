@@ -17,11 +17,9 @@ extension SceneFactory {
     }
     
     func createSearchController(searchResultsController: UIViewController?) -> MKSearchController {
-        let createdStylist = sceneDelegate?.getCreatedStylist()
-        
         return MKSearchController(searchResultsController: searchResultsController,
-                                  stylist: createdStylist ?? Stylist(),
-                                  styleContainer: UIKitStyleContainer.create(with: createdStylist ?? Stylist()))
+                                  stylist: sceneDelegate?.stylist ?? Stylist(),
+                                  styleContainer: sceneDelegate?.styleContainer ?? .create(with: .create()))
     }
     
 }
