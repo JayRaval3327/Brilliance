@@ -2,6 +2,28 @@
 
 import Foundation
 import MaisonKit
+import RegexBuilder
+
+extension Validation where T == String {
+    /// Adding Validation from Regex
+    /// - Parameter validations: array of `FormSchemeFieldValidation`
+    /// - Returns: a new `Validation<String>`
+    static func fromRegex(validations: [FormSchemaFieldValidation]?) -> Self {
+        guard let validations, validations.count > 0 else { return .required }
+        let closure = { (text: String) in
+            do {
+                for validation in validations where validation.type == .error {
+                    let regex = try Regex(validation.validator.value)
+                    if try regex.wholeMatch(in: text) == nil { return false }
+                }
+            } catch {
+                return true
+            }
+            return true
+        }
+        return Validation(closure: closure, showIndicator: true)
+    }
+}
 
 extension GenericForm.Field where Object == AnyFormData {
     // swiftlint:disable:next function_body_length cyclomatic_complexity
@@ -11,7 +33,7 @@ extension GenericForm.Field where Object == AnyFormData {
             self = .text(id: field.fieldId,
                          title: field.translationKey.map { MKLocalizedString($0, comment: "The text translation key") },
                          placeHolder: field.translatedPlaceholder,
-                         validator: field.isRequired ? .required : nil,
+                         validator: field.isRequired ? .fromRegex(validations: field.validation) : nil,
                          keyboardType: text.uiVariation.keyboardType,
                          textInputAutocapitalization: text.uiVariation == .email ? .never : nil,
                          keyPath: \AnyFormData[dynamicMember: field.fieldId])

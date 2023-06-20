@@ -728,6 +728,10 @@
 		F23C7DB32A1A3CA900EF22C5 /* SMSComposerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */; };
 		F23C7DB42A1A3CA900EF22C5 /* SMSComposerScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */; };
 		F23C7DB62A1A3CA900EF22C5 /* SMSComposerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */; };
+		F2648B732A41CDE80090B41D /* TagFactory+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B722A41CDE80090B41D /* TagFactory+Extensions.swift */; };
+		F2648B752A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */; };
+		F2648B772A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */; };
+		F2648B792A41CF310090B41D /* ClientListDisplayable+init.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B782A41CF310090B41D /* ClientListDisplayable+init.swift */; };
 		F2695EAD2A3A0DF2008CB811 /* FloatingActionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */; };
 		F2695EAF2A3A0E54008CB811 /* View+FAB.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EAE2A3A0E54008CB811 /* View+FAB.swift */; };
 		F2695EB12A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */; };
@@ -1593,6 +1597,10 @@
 		F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewController.swift; sourceTree = "<group>"; };
 		F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerScene.swift; sourceTree = "<group>"; };
 		F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewModel.swift; sourceTree = "<group>"; };
+		F2648B722A41CDE80090B41D /* TagFactory+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TagFactory+Extensions.swift"; sourceTree = "<group>"; };
+		F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResourceFieldChange+Extensions.swift"; sourceTree = "<group>"; };
+		F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DynamicClientListForm+Extensions.swift"; sourceTree = "<group>"; };
+		F2648B782A41CF310090B41D /* ClientListDisplayable+init.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClientListDisplayable+init.swift"; sourceTree = "<group>"; };
 		F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingActionView.swift; sourceTree = "<group>"; };
 		F2695EAE2A3A0E54008CB811 /* View+FAB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+FAB.swift"; sourceTree = "<group>"; };
 		F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResignKeyboardOnTapGesture.swift; sourceTree = "<group>"; };
@@ -2842,6 +2850,10 @@
 				F28F3FCD29FAD61C00CF9D78 /* TimelineClientEventAdapter.swift */,
 				F28F3FCE29FAD61C00CF9D78 /* Client360Adapter+Timeline.swift */,
 				F27D5D252A39AFB200FB8CD6 /* Client360DetailsAdapter.swift */,
+				F2648B722A41CDE80090B41D /* TagFactory+Extensions.swift */,
+				F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */,
+				F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */,
+				F2648B782A41CF310090B41D /* ClientListDisplayable+init.swift */,
 			);
 			path = Clients;
 			sourceTree = "<group>";
@@ -3597,6 +3609,7 @@
 				F237E5E62A3B4DA1004A275D /* InteractionOutreachCreationMetadata.swift in Sources */,
 				F237E58D2A3B4DA1004A275D /* NewslettersJSendSuccessNewslettersJSendSuccessPluginResponse.swift in Sources */,
 				F237E5C02A3B4DA1004A275D /* CardItems.swift in Sources */,
+				F2648B772A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift in Sources */,
 				F237E4E62A3B4DA1004A275D /* ClientsControllerFindTimelineActionsOneV2OperationResponse.swift in Sources */,
 				F237E5292A3B4DA1004A275D /* CreateClientListSuccessResponse.swift in Sources */,
 				F237E4C82A3B4DA1004A275D /* GetOrdersV1OrdersOrderIdOperationResponse.swift in Sources */,
@@ -3659,6 +3672,7 @@
 				F237E5182A3B4DA1004A275D /* FormSchemaFieldValidation.swift in Sources */,
 				F237E6262A3B4DA1004A275D /* MasterDetails.swift in Sources */,
 				F237E67C2A3B4DA2004A275D /* RegistrationTokenResponse.swift in Sources */,
+				F2648B732A41CDE80090B41D /* TagFactory+Extensions.swift in Sources */,
 				F237E6E42A3B4DA2004A275D /* GetProductsV1Products.swift in Sources */,
 				F237E64B2A3B4DA2004A275D /* PicklistImageOptions.swift in Sources */,
 				F237E68B2A3B4DA2004A275D /* SubscriptionControllerPatch.swift in Sources */,
@@ -3737,6 +3751,7 @@
 				F237E50B2A3B4DA1004A275D /* ClientsControllerCreateClientOperationResponse.swift in Sources */,
 				F237E5E82A3B4DA1004A275D /* Pagination.swift in Sources */,
 				F237E4CA2A3B4DA1004A275D /* DeleteAppointmentsV1AppointmentsAppointmentIdOperationResponse.swift in Sources */,
+				F2648B752A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift in Sources */,
 				F237E6B42A3B4DA2004A275D /* GetAppointmentsV1AppointmentsTerritoriesTimeslots.swift in Sources */,
 				F237E5832A3B4DA1004A275D /* PatchCurationBody.swift in Sources */,
 				F237E4BF2A3B4DA1004A275D /* TranslationsControllerFindAllOperationResponse.swift in Sources */,
@@ -3979,6 +3994,7 @@
 				F237E5392A3B4DA1004A275D /* Translation.swift in Sources */,
 				F237E5DF2A3B4DA1004A275D /* InteractionMetadataProduct.swift in Sources */,
 				F202E9F02A2361AF0005C741 /* OutreachMessageFormScene.swift in Sources */,
+				F2648B792A41CF310090B41D /* ClientListDisplayable+init.swift in Sources */,
 				F237E5B02A3B4DA1004A275D /* SourceEventInstore.swift in Sources */,
 				F237E4AF2A3B4DA1004A275D /* InteractionsControllerFindAllV3OperationResponse.swift in Sources */,
 				F237E4B02A3B4DA1004A275D /* PreferencesControllerCreatePreferenceOperationResponse.swift in Sources */,

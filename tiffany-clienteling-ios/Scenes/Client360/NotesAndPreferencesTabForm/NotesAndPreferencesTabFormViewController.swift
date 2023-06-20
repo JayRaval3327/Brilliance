@@ -48,11 +48,20 @@ final class NotesAndPreferencesTabFormViewController: StylableViewController<Not
     }
     
     private func configureLeadingBarButton() {
-        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.navigationBarCancelTitle),
-                                                   action: { [weak self] in
-            self?.viewModel.didTapCancel()
-        }))
-        
+//        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.navigationBarCancelTitle),
+//                                                   action: { [weak self] in
+//            self?.viewModel.didTapCancel()
+//        }))
+        self.viewModel.$isSaving
+            .map { !$0 }
+            .sink { [weak self] isEnabled in
+                self?.setLeftBarButtonItem(NavigationButton(title: .text(Labels.navigationBarCancelTitle),
+                                                            isEnabled: isEnabled,
+                                                            action: { [weak self] in
+                    self?.viewModel.didTapCancel()
+                }))
+            }
+            .store(in: &self.cancellabes)
     }
     
     private func configureTrailingBarButtons() {

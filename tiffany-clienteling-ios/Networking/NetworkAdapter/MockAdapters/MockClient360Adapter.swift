@@ -24,10 +24,10 @@ struct MockClient360Adapter: Client360Adapter {
         let header = Client360Displayable.Header(
             clientId: UUID().uuidString,
             clientName: "Mrs. Sarah Matarazzo",
-            tags: [.init(makeView: { Tag.rombo }),
-                   .init(title: "primary", style: .primary),
-                   .init(title: "Secondary", style: .secondary),
-                   .init(title: "secondary", style: .secondary)],
+            tags: [TagFactory(makeView: { Tag.rombo(type: .half) }),
+                   TagFactory(title: "primary", style: .primary),
+                   TagFactory(title: "Secondary", style: .secondary),
+                   TagFactory(title: "secondary", style: .secondary)],
             additionalInformation: [
                 TypedField(id: UUID().uuidString,
                            title: "Advisor",

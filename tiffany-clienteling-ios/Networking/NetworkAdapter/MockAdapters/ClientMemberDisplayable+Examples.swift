@@ -9,13 +9,8 @@ import MaisonKitUI
 public extension Tag {
 
     /// A convenience to create a `Tag` for with the 'icon-mine' image identifier.
-    static var rombo: some View {
-        let icon = [
-            "icon-rombo-empty",
-            "icon-rombo",
-            "icon-rombo-half"
-        ].randomElement()!
-        return Tag(icon: .styledImage(identifier: StylistIdentifier(icon)))
+    static func rombo(type: TagFactory.DiamondType) -> some View {
+        return Tag(icon: .styledImage(identifier: type.icon))
             .tagStyle(PlainTagStyle())
     }
 }
@@ -31,13 +26,7 @@ struct PlainTagStyle: TagStyle {
 // The second one is with a custom view for the cell
 extension ClientMemberDisplayable {
     
-    static var tags: [TagFactory] {
-        let tags = [
-            TagFactory(makeView: { Tag.mine }),
-            TagFactory(makeView: { Tag.rombo })
-        ]
-        return tags
-    }
+    static var tags: [TagFactory] = []
     
     static var defaultExample: ClientMemberDisplayable {
 

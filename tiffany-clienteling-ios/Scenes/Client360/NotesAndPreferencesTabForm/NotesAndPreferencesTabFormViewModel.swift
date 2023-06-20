@@ -86,8 +86,12 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
     @MainActor
     func didTapSave() async {
         self.isSaving = true
+        self.page = .loading(self.page.value)
         do {
-            defer { self.isSaving = false }
+            defer {
+                self.isSaving = false
+                self.page = .found(self.page.value!)
+            }
             try await self.adapter.upsertPrefernce(preferenceID: self.preferenceID,
                                                    recordTypeID: self.recordTypeID,
                                                    clientID: self.clientID,
