@@ -62,7 +62,7 @@ extension ClientListDisplayable {
                                 subtitle: subtitle,
                                 backgroundImage: iClientList.listLevel == .personal ? nil : backgroundImage,
                                 context: listType == ._static ? .static : .dynamic,
-                                variant:  iClientList.listLevel == .personal ? "mylist" : "featured",
+                                variant: iClientList.listLevel == .personal ? "mylist" : "featured",
                                 isEditable: isEditable)
         let sortItems: [SortItem]? = result.sort.map { $0.availableSorts.reduce(into: []) {
             $0.append(.init(from: $1, order: .asc))
@@ -140,7 +140,7 @@ extension ClientListDisplayable {
     }
 }
 
-private extension SortKeyValue {
+extension SortKeyValue {
     init(string: String) {
         let parts = string.split(separator: "_")
         let key = parts.first.map { String($0) }
