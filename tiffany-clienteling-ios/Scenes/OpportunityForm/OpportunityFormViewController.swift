@@ -1,5 +1,5 @@
 //
-//  AddOpportunityViewController.swift
+//  OpportunityFormViewController.swift
 //  tiffany-clienteling-ios
 //
 //  Created by Jay Raval on 2023-06-05.
@@ -8,7 +8,7 @@
 import Foundation
 import MaisonKit
 
-final class AddOpportunityViewController: StylableViewController<AddOpportunityView> {
+final class OpportunityFormViewController: StylableViewController<OpportunityFormView> {
 
     private enum Labels {
         static let title = MKLocalizedString("new-opportunity.title", comment: "")
@@ -17,9 +17,9 @@ final class AddOpportunityViewController: StylableViewController<AddOpportunityV
         static let nextTitle = MKLocalizedString("new-opportunity.navigationBar.trailing.next.title", comment: "")
     }
     
-    var viewModel: AddOpportunityViewModel! {
+    var viewModel: OpportunityFormViewModel! {
         didSet {
-            self.childView = AddOpportunityView(viewModel: viewModel)
+            self.childView = OpportunityFormView(viewModel: viewModel)
         }
     }
 

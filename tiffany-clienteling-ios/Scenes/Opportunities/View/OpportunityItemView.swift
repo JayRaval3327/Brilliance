@@ -50,7 +50,7 @@ struct OpportunityItemView: View {
                     Spacer()
                 }
             }
-            .padding()
+            .padding(.bottom)
         }
     }
     

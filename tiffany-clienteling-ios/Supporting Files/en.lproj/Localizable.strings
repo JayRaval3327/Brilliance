@@ -176,6 +176,8 @@
 
 "add-product.scan.product.sku.title" = "Don't know the SKU?";
 "add-product.scan.product.title" = "Scan product";
+"add-product.navigationBar.leading.title" = "Cancel";
+"add-product.navigationBar.trailing.save.title" = "Save";
 
 /* Mark: Translations that are retrieved as part of the translations endpoint */
 "client.details.personal.sectionTitle" = "Personal";

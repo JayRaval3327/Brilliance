@@ -1,5 +1,5 @@
 //
-//  AddOpportunityView.swift
+//  OpportunityFormView.swift
 //  tiffany-clienteling-ios
 //
 //  Created by Jay Raval on 2023-06-05.
@@ -8,11 +8,11 @@
 import SwiftUI
 import MaisonKit
 
-struct AddOpportunityView: View {
+struct OpportunityFormView: View {
 
-    @ObservedObject private var viewModel: AddOpportunityViewModel
+    @ObservedObject private var viewModel: OpportunityFormViewModel
 
-    init(viewModel: AddOpportunityViewModel) {
+    init(viewModel: OpportunityFormViewModel) {
         self.viewModel = viewModel
     }
 

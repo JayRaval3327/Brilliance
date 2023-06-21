@@ -41,7 +41,7 @@ struct OpportunitiesView: View {
     @ViewBuilder
     private func buildOpportunityItems(opportunity: Opportunity) -> some View {
         Button(action: {
-            self.viewModel.didTapOpportunity(opportunity)
+            self.viewModel.didTapOpportunity(opportunityId: opportunity.id)
         },
                label: {
             OpportunityItemView(title: opportunity.title, subTitle: opportunity.description, amount: opportunity.amount, tag: opportunity.tag)

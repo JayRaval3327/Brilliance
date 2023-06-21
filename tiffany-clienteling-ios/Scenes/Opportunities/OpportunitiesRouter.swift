@@ -8,15 +8,15 @@
 import MaisonKit
 
 protocol OpportunitiesRouter {
-    func presentCreateNewOpportunityScreen(opportunityId: String)
-    func presentCreateEditOpportunityScreen(opportunityId: String, selectedOpportunity: Opportunity)
+    func presentCreateNewOpportunityScreen(clientId: String)
+    func presentCreateEditOpportunityScreen(clientId: String, opportunityId: String)
 }
 
 final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
-
-    func presentCreateNewOpportunityScreen(opportunityId: String) {
+    
+    func presentCreateNewOpportunityScreen(clientId: String) {
         
-        let scene = AddOpportunityScene(opportunityId: opportunityId) { controller in
+        let scene = OpportunityFormScene(clientId: clientId) { controller in
             controller.dismiss(animated: true, completion: nil)
         }
         
@@ -24,9 +24,8 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
         self.presentModally(controller, animated: true, completion: nil)
     }
     
-    func presentCreateEditOpportunityScreen(opportunityId: String, selectedOpportunity: Opportunity) {
-
-        let scene = AddOpportunityScene(opportunityId: opportunityId, opportunity : selectedOpportunity) { controller in
+    func presentCreateEditOpportunityScreen(clientId: String, opportunityId: String) {
+        let scene = OpportunityFormScene(clientId: clientId, opportunityId: opportunityId) { controller in
             controller.dismiss(animated: true, completion: nil)
         }
         

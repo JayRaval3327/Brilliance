@@ -1,5 +1,5 @@
 //
-//  AddOpportunityViewModel.swift
+//  OpportunityFormViewModel.swift
 //  tiffany-clienteling-ios
 //
 //  Created by Jay Raval on 2023-06-05.
@@ -9,22 +9,27 @@ import Combine
 import Biodag
 import MaisonKit
 
-final class AddOpportunityViewModel: GenericForm.ViewModel<AnyFormData> {
+final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
 
-    private let router: AddOpportunityRouter
+    private let router: OpportunityFormRouter
+    private var clientId : String
     private var opportunityId : String?
-    private var opportunity : Opportunity?
     private let onCancel: () -> Void
     
-    @Inject private var adapter: AddOpportunityAdapter
+    @Inject private var adapter: OpportunityFormAdapter
     
-    init(router: AddOpportunityRouter,
+    private enum Labels {
+        static let updateSuccessText = MKLocalizedString("Updated opportunity", comment: "Text to show when the opportunity was updated successfully")
+        static let createSuccessText = MKLocalizedString("Added a new opportunity", comment: "Text to show when the opportunity was created successfully")
+    }
+    
+    init(router: OpportunityFormRouter,
          onCancel: @escaping () -> Void,
-         opportunityId: String?,
-         opportunity : Opportunity?) {
+         clientId: String,
+         opportunityId: String? = nil) {
         self.router = router
         self.opportunityId = opportunityId
-        self.opportunity = opportunity
+        self.clientId = clientId
         self.onCancel = onCancel
         
         super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])), router: router)
@@ -36,12 +41,20 @@ final class AddOpportunityViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func presentAddProductScreen() {
-        self.router.presentAddProductScreen()
+        self.router.presentAddProductScreen(opportunityId: opportunityId ?? "")
+    }
+    
+    func didTapCreateNew(clientId: String) {
+        ToastView.show(text: Labels.createSuccessText, style: .success)
+    }
+    
+    func didTapEditOpportunity(clientId: String, opportunityId : String) {
+        ToastView.show(text: Labels.updateSuccessText, style: .success)
     }
     
     func prepareForm(){
         
-        adapter.getOpprtunityForm(opportunityId: opportunityId, opportunity: self.opportunity)
+        adapter.getOpprtunityForm(clientId: self.clientId)
             .mapErrorToResult({ error in
                 return .failure(ErrorDisplayable(error))
             })

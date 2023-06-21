@@ -17,13 +17,15 @@ final class OpportunitiesViewModel: ObservableObject {
     private let clientId: String
     @Inject private var adapter: OpportunitiesAdapter
     
-    init(router: OpportunitiesRouter, clientId: String) {
+    init(router: OpportunitiesRouter,
+         clientId: String,
+         opportunityId: String? = nil) {
         self.router = router
         self.clientId = clientId
     }
     
     func presentNewOpportunityForm() {
-        self.router.presentCreateNewOpportunityScreen(opportunityId: clientId)
+        self.router.presentCreateNewOpportunityScreen(clientId: clientId)
     }
     
     func getMockOpportunities(){
@@ -33,7 +35,7 @@ final class OpportunitiesViewModel: ObservableObject {
             .assign(to: &self.$clientOpportunities)
     }
     
-    func didTapOpportunity(_ opportunity: Opportunity) {
-        self.router.presentCreateEditOpportunityScreen(opportunityId : clientId , selectedOpportunity: opportunity)
+    func didTapOpportunity(opportunityId: String) {
+        self.router.presentCreateEditOpportunityScreen(clientId: clientId, opportunityId: opportunityId)
     }
 }

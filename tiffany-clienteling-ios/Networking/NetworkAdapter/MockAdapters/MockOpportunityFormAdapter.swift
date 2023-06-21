@@ -11,8 +11,8 @@ import MaisonKit
 import SwiftUI
 import StylableSwiftUI
 
-struct MockOpportunityFormAdapter:AddOpportunityAdapter {
-    
+struct MockOpportunityFormAdapter: OpportunityFormAdapter {
+
     public init() {}
     
     private enum OpportunityFormFieldKeys {
@@ -29,7 +29,7 @@ struct MockOpportunityFormAdapter:AddOpportunityAdapter {
         GenericForm.Page(
             id: UUID().uuidString,
             sections: [
-                GenericForm.Section(title: "", fields: [
+                GenericForm.Section(title: nil, fields: [
                     .nestedSingleSelection(id: "selectType", title: "Select Type", items: [.init(id: "general", title: "General"), .init(id: "highJewellery", title: "High Jewellery"), .init(id: "le", title: "L&E")], placeholder: "Select Type", keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.type]),
                     .text(id: "opportunityName", title: "Opportunity Name", validator: .required,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.name])
                 ]),
@@ -43,16 +43,25 @@ struct MockOpportunityFormAdapter:AddOpportunityAdapter {
             ])
     }
     
-    func getOpprtunityForm(opportunityId: String?, opportunity: Opportunity?) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        var data = AnyFormData(data: [:])
+    func getOpprtunityForm(clientId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+
+        let form = DynamicOpportunityFormDisplayable(
+            page: self.getFormPage(),
+            data: AnyFormData(data: [:])
+        )
+        return Just(.success(form))
+            .delay(for: .milliseconds(10), scheduler: DispatchQueue.main)
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
+    }
+    
+    func getOpprtunityEditForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         
-        if let opportunity {
-            data = AnyFormData(data: [
-                OpportunityFormFieldKeys.name: opportunity.title,
-                OpportunityFormFieldKeys.description: opportunity.description,
-                OpportunityFormFieldKeys.amount: opportunity.amount
-            ])
-        }
+        let data = AnyFormData(data: [
+            OpportunityFormFieldKeys.name: "Title Test",
+            OpportunityFormFieldKeys.description: "Description Test",
+            OpportunityFormFieldKeys.amount: "1200"
+        ])
         
         let form = DynamicOpportunityFormDisplayable(
             page: self.getFormPage(),

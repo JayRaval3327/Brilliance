@@ -11,7 +11,7 @@ import MaisonKit
 import SwiftUI
 import StylableSwiftUI
 
-struct MockOpportunityListAdapter:OpportunitiesAdapter {
+struct MockOpportunityListAdapter: OpportunitiesAdapter {
     
     func getOpportunities() -> ClientOpportunitiesDisplayable{
         let opportunities = [Opportunity(id: UUID().uuidString, title: "Opportunity 1", description: "Subtitle 1", amount: "7635", tag: "Intent to purchase"),

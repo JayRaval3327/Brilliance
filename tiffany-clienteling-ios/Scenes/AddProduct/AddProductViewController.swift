@@ -18,6 +18,8 @@ final class AddProductViewController: StylableViewController<AddProductView> {
         static let title = MKLocalizedString("add-product.title", comment: "")
         static let searchBarPlaceholder = MKLocalizedString("add-product.search.placeholder",
                                                             comment: "The placeholder for searching in add product")
+        static let saveTitle = MKLocalizedString("add-product.navigationBar.trailing.save.title", comment: "")
+        static let cancelTitle = MKLocalizedString("add-product.navigationBar.leading.title", comment: "")
     }
     
     var searchController: MKSearchController? {
@@ -40,6 +42,12 @@ final class AddProductViewController: StylableViewController<AddProductView> {
         
         self.searchController?.isPresentedInModalContext = true
         self.searchController?.styleSearchBar()
+        
+        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle), action: { [weak self] in
+            self?.viewModel.didTapClose()
+        }))
+        
+        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveTitle), action: {}))
     }
 }
 

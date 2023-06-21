@@ -23,7 +23,7 @@ struct AddProductView: View {
     }
 
     var body: some View {
-        VStack{
+        VStack(spacing: 5){
             Text(Labels.skuTextTitle)
                 .style("body")
                 .frame(minWidth: 0, maxWidth: .infinity, maxHeight : 40, alignment: .leading)
@@ -39,9 +39,11 @@ struct AddProductView: View {
         Button(action: self.viewModel.didTapScanProduct) {
             HStack {
                 Text(verbatim: Labels.scanButtonTitle)
+                    .foregroundColor(.black)
                 MaisonKitImage(source: .styledImage(identifier: "icon-scan-qr"))
                     .frame(width: 20, height: 20)
-            }.contentShape(Rectangle()) // To stack the whole row to be tapped
+            }.contentShape(Rectangle())
+                .buttonStyle(.plain)
                 .padding()
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .center)
                 .overlay(
@@ -50,6 +52,5 @@ struct AddProductView: View {
                 )
             .styleInputContent()
         }
-        .buttonStyle(.plain)// To enable tapping when in a list
     }
 }
