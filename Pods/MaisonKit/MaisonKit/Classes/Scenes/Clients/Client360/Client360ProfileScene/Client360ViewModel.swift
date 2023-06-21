@@ -25,6 +25,7 @@ public final class Client360ViewModel: ObservableObject {
     @Published private(set) var hasOutreachChannels: ResultState<Bool, ErrorDisplayable> = .waiting
     @Published private(set) var availableTimelineEventActions: ResultState<[ContextualAction], ErrorDisplayable> = .waiting
     @Published private(set) var availableNavigationBarActions: [MenuAction] = []
+    @Published private(set) var dynamicView: ResultState<DynamicViewDisplayable, ErrorDisplayable> = .waiting
 
     @Published var isLoading = true
     @Published var selectedFilters: Set<TimelineDisplayable.Filter> = []
@@ -112,6 +113,7 @@ public final class Client360ViewModel: ObservableObject {
     func fetchClientData() {
         self.fetchHeader()
         self.fetchKPIs()
+        self.createDynamicView()
         self.fetchTimeline()
         self.fetchAvailableTimelineActions()
         self.fetchContactabilityStatus()
@@ -239,6 +241,26 @@ extension Client360ViewModel {
             }
         }
         self.taskCache[#function] = task.eraseToAnyTask()
+    }
+
+    private func createDynamicView() {
+        self.dynamicView = .loading(nil)
+        self.client360Adapter.createDynamicView(clientID: self.clientId)
+            .sink(receiveCompletion: { [weak self] completion in
+                switch completion {
+                case .finished:
+                    break
+                case .failure(let error):
+                    if type(of: error) == NotImplementedError.self {
+                        self?.dynamicView = .waiting
+                    } else {
+                        self?.dynamicView = .failed(ErrorDisplayable(error))
+                    }
+                }
+            }, receiveValue: { [weak self] view in
+                self?.dynamicView = .found(view)
+            })
+            .store(in: &cancellables)
     }
 
     @MainActor

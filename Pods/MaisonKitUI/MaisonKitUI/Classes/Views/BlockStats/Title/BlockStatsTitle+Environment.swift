@@ -13,7 +13,10 @@ struct BlockStatsTitleStyleKey: EnvironmentKey {
     static var defaultValue: any BlockStatsTitleStyle = HorizontalBlockStatsTitleStyle()
 }
 
-extension View {
+public extension View {
+    /// Set the display of the Title in block stat component.
+    /// - Parameter style: the style to apply to the blocks stats Title in this view
+    /// - Returns: This view, with the environment modified to include the given style
     func blockStatsTitleStyle<S: BlockStatsTitleStyle>(_ style: S) -> some View {
         self.environment(\.blockStatsTitleStyle, style)
     }

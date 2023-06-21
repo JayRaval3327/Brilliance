@@ -168,6 +168,22 @@
 "choose-assets.save.error.message" = "Saving assets failed. Please try again.";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "Saving failed";
+/* A title of the screen present in the navigation bar */
+"client-awareness.view-model.navigation.title" = "Book an Appointment";
+/* A warning present in a Banner to tell that the user haven't provided an email address */
+"client-awareness.view.banner.title" = "Your client has not provided a contact channel, you will need to contact them manually.";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "Continue without notifying the client about their booking.";
+/* The title of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.title" = "Notify my client.";
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "Select and send a message to your client about the changes to the booking.";
+/* The title of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.title" = "Do not notify my client.";
+/* The title of the button that is used to validate selection in the screen */
+"client-awareness.view.button.next-screen" = "NEXT";
+/* The title that details the screen function */
+"client-awareness.view.heading.title" = "Client Notification";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "Create dynamic list";
 /* Title of the create list button */

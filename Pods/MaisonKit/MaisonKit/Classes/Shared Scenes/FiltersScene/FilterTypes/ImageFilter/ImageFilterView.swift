@@ -48,7 +48,7 @@ public struct ImageFilterView: View {
                 self.buildCarrousel()
             }
         }
-        .padding(.top, 6)
+        .padding(.top, 3)
     }
 
     private func buildRows() -> some View {

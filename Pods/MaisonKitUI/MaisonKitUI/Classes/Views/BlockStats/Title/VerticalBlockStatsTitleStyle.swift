@@ -2,14 +2,14 @@
 
 import SwiftUI
 import StylableSwiftUI
-
-struct VerticalBlockStatsTitleStyle: BlockStatsTitleStyle {
-
+/// Displays a vertical stack of title and subtitle.
+public struct VerticalBlockStatsTitleStyle: BlockStatsTitleStyle {
+    /// Creates a new `VerticalBlockStatsTitleStyle`.
     init() { }
 
     @ViewBuilder
-    func makeBody(configuration: Configuration) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+    public func makeBody(configuration: Configuration) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
             configuration.body.style("body")
             configuration.subtitle?.style("subtitle")
         }
@@ -17,5 +17,6 @@ struct VerticalBlockStatsTitleStyle: BlockStatsTitleStyle {
 }
 
 extension BlockStatsTitleStyle where Self == VerticalBlockStatsTitleStyle {
-    static var vertical: some BlockStatsTitleStyle { return VerticalBlockStatsTitleStyle() }
+    /// Convenience var to create a new `BlockStatsTitleStyle` of type `VerticalBlockStatsTitleStyle`
+    public static var vertical: some BlockStatsTitleStyle { return VerticalBlockStatsTitleStyle() }
 }

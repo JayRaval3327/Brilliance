@@ -23,6 +23,10 @@ import Foundation
                                            onDone: descriptor.didCancel)
         }
 
+        registry.registerScene { (descriptor: ClientAwarenessRouteDescriptor) in
+            return ClientAwarenessScene(clientID: descriptor.clientID, onDone: descriptor.onDone)
+        }
+
         registry.registerScene { (descriptor: AppointmentDetailsRouteDescriptor) in
             return AppointmentDetailsScene(appointmentId: descriptor.appointmentId, shouldAllowClient360Navigation: descriptor.shouldAllowClient360Navigation)
         }

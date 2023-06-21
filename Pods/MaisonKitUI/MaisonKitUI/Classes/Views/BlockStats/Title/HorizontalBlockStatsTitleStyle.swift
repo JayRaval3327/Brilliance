@@ -2,13 +2,13 @@
 
 import SwiftUI
 import StylableSwiftUI
-
-struct HorizontalBlockStatsTitleStyle: BlockStatsTitleStyle {
-
+/// Displays a horizontal stack of title and subtitle.
+public struct HorizontalBlockStatsTitleStyle: BlockStatsTitleStyle {
+    /// Creates a new `HorizontalBlockStatsTitleStyle`.
     init() { }
 
     @ViewBuilder
-    func makeBody(configuration: Configuration) -> some View {
+    public func makeBody(configuration: Configuration) -> some View {
         HStack(alignment: .lastTextBaseline, spacing: 3) {
             configuration.body
                 .style("body")
@@ -23,5 +23,6 @@ struct HorizontalBlockStatsTitleStyle: BlockStatsTitleStyle {
 }
 
 extension BlockStatsTitleStyle where Self == HorizontalBlockStatsTitleStyle {
-    static var horizontal: some BlockStatsTitleStyle { return HorizontalBlockStatsTitleStyle() }
+    /// Convenience var to create a new `BlockStatsTitleStyle` of type `HorizontalBlockStatsTitleStyle`
+    public static var horizontal: some BlockStatsTitleStyle { return HorizontalBlockStatsTitleStyle() }
 }

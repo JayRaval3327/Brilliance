@@ -32,4 +32,5 @@ public struct BlockStatsTitleStyleConfiguration {
 
     public private(set) var body: BlockStatsTitleStyleConfiguration.Body
     public private(set) var subtitle: BlockStatsTitleStyleConfiguration.Subtitle?
+
 }

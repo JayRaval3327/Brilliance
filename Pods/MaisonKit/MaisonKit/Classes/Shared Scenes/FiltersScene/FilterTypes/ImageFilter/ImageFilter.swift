@@ -38,7 +38,7 @@ public struct ImageFilter: FilterDisplayView {
     @ViewBuilder
     public func makeBody(selectedItems: Binding<SelectedFilters>,
                          totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
-                         onSelectedPresent: @escaping (Never) -> Void) -> ImageFilterView {
+                         onSelectedPresent: @escaping (Never) -> Void) -> some View {
         ImageFilterView(
             filterItems: self.filterItems,
             displayType: self.displayType,

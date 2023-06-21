@@ -55,7 +55,6 @@ final class MemberListViewController: StylableViewController<ClientListMembersVi
         }).store(in: &self.cancellables)
 
         self.viewModel.$variant
-            .print("VARIANT")
             .sink { [weak self] _ in
                 self?.styleNavigationBar()
             }

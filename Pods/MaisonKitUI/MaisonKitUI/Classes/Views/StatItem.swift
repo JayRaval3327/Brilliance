@@ -4,7 +4,6 @@ import SwiftUI
 import StylableSwiftUI
 
 public struct StatItem: View {
-
     private let title: String
     private let subtitle: String
     private let color: Color
@@ -40,6 +39,15 @@ public struct StatItem: View {
         self.color = .clear
     }
 
+    /// Creates a new `StatItem`
+    /// - Parameter data: Holds the data will be used to create a `StatItem`
+    public init(data: StatItemData) {
+        self.title = data.title
+        self.subtitle = data.subtitle
+        self.graphItemVariant = data.graphItemVariant
+        self.color = data.color
+    }
+
     public var body: some View {
         StylableGroup("stat-item") {
             HStack(alignment: .firstTextBaseline) {
@@ -57,7 +65,6 @@ public struct StatItem: View {
                 Text(self.subtitle)
                     .style("subtitle")
             }
-            .padding(.horizontal, 8)
             .style("background")
         }
     }

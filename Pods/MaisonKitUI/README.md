@@ -74,6 +74,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [x] Graph
 - [ ] Graph Item
 - [x] Heading
+- [x] HeadingFeature
 - [x] Image
 - [ ] Indicator
 - [x] Info

@@ -101,9 +101,7 @@ public struct FiltersView: View {
     @ViewBuilder
     private func buildFilter(filter: FilterData) -> some View {
         FormGroup {
-            FormField(showDivider: false) {
-                FormTypeTitle(title: filter.title)
-                    .padding(.horizontal, 10)
+            FormField(title: filter.title, showDivider: false) {
                 filter.viewBuilder.makeBody(selectedItems: self.$selectedFilters,
                                             totalItems: self.totalItems,
                                             onSelectedPresent: self.presentFilterDetails)

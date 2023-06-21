@@ -33,6 +33,7 @@ public struct ClientListView: View {
     ///   - isEditable: whether this list is editable or not
     ///   - emptyMembersViewModel: a view model used for displaying the contents of an empty list
     ///   - headerText: the text to show on the header of the list
+    ///   - headerView: A view to display above the list. This is usually used to show a utility view like a tab switcher.
     ///   - onSortButtonTapped: an action to execute when the sort button is tapped.
     ///   - onDelete: an action to execute when a list row is asked to be deleted
     ///   - onSelect: an action to execute when a list row is selected. This will usually present the Client360 scene.

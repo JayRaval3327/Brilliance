@@ -82,7 +82,7 @@ public struct TextFilterView: View {
             self.buildItem(item: item)
                 .disabled(!item.isEnabled)
         })
-        .padding(.top, 6)
+        .padding(.top, 5)
         .padding(.horizontal, 10)
     }
 

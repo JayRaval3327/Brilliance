@@ -22,7 +22,7 @@ public struct ClientCellProvider {
     ///   a user wants to delete a client and we want to show a confirmation alert.
     ///   - cellCreation: A closure that will be used to create the view that will be shown in the client list cell.
     ///   - quickActions: An array of actions to be displayed in the cell after a long-press by the user.
-    public init(clientID: String, clientName: String, cellCreation: @escaping () -> any View, quickActions: [MenuAction] = []) {
+    public init(clientID: String, clientName: String, cellCreation: @escaping () -> (any View), quickActions: [MenuAction] = []) {
         self.clientID = clientID
         self.clientName = clientName
         self.cellCreation = cellCreation
