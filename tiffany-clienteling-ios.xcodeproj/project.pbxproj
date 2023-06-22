@@ -852,7 +852,7 @@
 		F28F42DC29FAD61E00CF9D78 /* InboundItemIdentifier+Init.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F403A29FAD61C00CF9D78 /* InboundItemIdentifier+Init.swift */; };
 		F28F42DD29FAD61E00CF9D78 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F403B29FAD61C00CF9D78 /* AppGroup.swift */; };
 		F29354DB2A0A6B7500406C9E /* ClientPurchasesAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29354DA2A0A6B7500406C9E /* ClientPurchasesAdapter.swift */; };
-		F29354DD2A0A6F6200406C9E /* ClientPurchaseDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29354DC2A0A6F6200406C9E /* ClientPurchaseDisplayable.swift */; };
+		F29354DD2A0A6F6200406C9E /* JewelryBoxDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29354DC2A0A6F6200406C9E /* JewelryBoxDisplayable.swift */; };
 		F29F85582A24AAAE007F8938 /* NotesAndPreferencesRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85522A24AAAE007F8938 /* NotesAndPreferencesRouter.swift */; };
 		F29F85592A24AAAE007F8938 /* NotesAndPreferencesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85532A24AAAE007F8938 /* NotesAndPreferencesViewController.swift */; };
 		F29F855A2A24AAAE007F8938 /* NotesAndPreferencesScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85542A24AAAE007F8938 /* NotesAndPreferencesScene.swift */; };
@@ -867,6 +867,7 @@
 		F2A882962A0B91F000EDCC5F /* SearchToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882952A0B91F000EDCC5F /* SearchToolbarView.swift */; };
 		F2A882982A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882972A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift */; };
 		F2A8829A2A0B93AF00EDCC5F /* CategoriesStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882992A0B93AF00EDCC5F /* CategoriesStatView.swift */; };
+		F2C0DB022A444D2300C89661 /* JewelryBoxDisplayable+LoadingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C0DB012A444D2300C89661 /* JewelryBoxDisplayable+LoadingState.swift */; };
 		F2C626792A40B0A3000215D0 /* LoadableClientListStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C626782A40B0A3000215D0 /* LoadableClientListStore.swift */; };
 		F2C6267B2A40B12C000215D0 /* ClientListSections+LoadingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C6267A2A40B12C000215D0 /* ClientListSections+LoadingState.swift */; };
 		F2CC81D02A2F51AE0030DC17 /* NotesAndPreferencesDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CC81CA2A2F51AE0030DC17 /* NotesAndPreferencesDisplayable.swift */; };
@@ -1798,7 +1799,7 @@
 		F28F403A29FAD61C00CF9D78 /* InboundItemIdentifier+Init.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "InboundItemIdentifier+Init.swift"; sourceTree = "<group>"; };
 		F28F403B29FAD61C00CF9D78 /* AppGroup.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
 		F29354DA2A0A6B7500406C9E /* ClientPurchasesAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientPurchasesAdapter.swift; sourceTree = "<group>"; };
-		F29354DC2A0A6F6200406C9E /* ClientPurchaseDisplayable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientPurchaseDisplayable.swift; sourceTree = "<group>"; };
+		F29354DC2A0A6F6200406C9E /* JewelryBoxDisplayable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxDisplayable.swift; sourceTree = "<group>"; };
 		F29F85522A24AAAE007F8938 /* NotesAndPreferencesRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesRouter.swift; sourceTree = "<group>"; };
 		F29F85532A24AAAE007F8938 /* NotesAndPreferencesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesViewController.swift; sourceTree = "<group>"; };
 		F29F85542A24AAAE007F8938 /* NotesAndPreferencesScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesScene.swift; sourceTree = "<group>"; };
@@ -1813,6 +1814,7 @@
 		F2A882952A0B91F000EDCC5F /* SearchToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchToolbarView.swift; sourceTree = "<group>"; };
 		F2A882972A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleValueAndSubtitleStatView.swift; sourceTree = "<group>"; };
 		F2A882992A0B93AF00EDCC5F /* CategoriesStatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesStatView.swift; sourceTree = "<group>"; };
+		F2C0DB012A444D2300C89661 /* JewelryBoxDisplayable+LoadingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JewelryBoxDisplayable+LoadingState.swift"; sourceTree = "<group>"; };
 		F2C626782A40B0A3000215D0 /* LoadableClientListStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadableClientListStore.swift; sourceTree = "<group>"; };
 		F2C6267A2A40B12C000215D0 /* ClientListSections+LoadingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClientListSections+LoadingState.swift"; sourceTree = "<group>"; };
 		F2CC81CA2A2F51AE0030DC17 /* NotesAndPreferencesDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesDisplayable.swift; sourceTree = "<group>"; };
@@ -3167,7 +3169,8 @@
 		F29354DE2A0A6F6A00406C9E /* Model */ = {
 			isa = PBXGroup;
 			children = (
-				F29354DC2A0A6F6200406C9E /* ClientPurchaseDisplayable.swift */,
+				F29354DC2A0A6F6200406C9E /* JewelryBoxDisplayable.swift */,
+				F2C0DB012A444D2300C89661 /* JewelryBoxDisplayable+LoadingState.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -3813,6 +3816,7 @@
 				F28AA2922A4323D400F8F01E /* CreateClientListSuccessResponseCreateClientListSuccessResponsePluginResponse.swift in Sources */,
 				F28AA3562A4323D500F8F01E /* CurationControllerFreeze.swift in Sources */,
 				F28AA2062A4323D400F8F01E /* InteractionVirtualConsultationMetadata.swift in Sources */,
+				F2C0DB022A444D2300C89661 /* JewelryBoxDisplayable+LoadingState.swift in Sources */,
 				F28AA1BE2A4323D400F8F01E /* UserInfoJSendSuccess.swift in Sources */,
 				F28AA2852A4323D400F8F01E /* DashboardMultiValueCircularV2.swift in Sources */,
 				F28AA23F2A4323D400F8F01E /* ClientTimelineV3.swift in Sources */,
@@ -3870,7 +3874,7 @@
 				F202EA022A2361AF0005C741 /* OutreachAction.swift in Sources */,
 				F28AA2AA2A4323D400F8F01E /* FormFieldDateValue.swift in Sources */,
 				F28AA3882A4323D500F8F01E /* PreferencesControllerGetFormSchema.swift in Sources */,
-				F29354DD2A0A6F6200406C9E /* ClientPurchaseDisplayable.swift in Sources */,
+				F29354DD2A0A6F6200406C9E /* JewelryBoxDisplayable.swift in Sources */,
 				F28AA3B52A4323D500F8F01E /* ISO8601DateString.swift in Sources */,
 				F28AA34A2A4323D500F8F01E /* NpsControllerFindAll.swift in Sources */,
 				F28AA2C82A4323D500F8F01E /* ClientListsJSendSuccess.swift in Sources */,

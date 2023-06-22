@@ -8,7 +8,6 @@
 import SwiftUI
 import MaisonKit
 import StylableSwiftUI
-//import MaisonKitUI
 
 extension NumberFormatter {
     static var percentFormatter: NumberFormatter {
@@ -62,36 +61,26 @@ struct JewelryBoxView: View {
     @ViewBuilder
     private func buildPurchaseList() -> some View {
         ResultStateViewBuilder(result: self.viewModel.purchases)
-//            .setWaitingView {
-//                LazyVGrid(columns: [GridItem(), GridItem()]) {
-//                    ForEach(0..<10) { index in
-//                        self.buildPurchaseCard(source: .styledImage(identifier: "logo"))
-//                            .redacted(reason: .placeholder)
-//                            .frame(height: 175)
-//                    }
-//                }
-//                .padding()
-//            }
-            .buildContent { purchases in
-                VStack {
-                    self.buildToolbar()
-//                    FiltersView(filters: purchases.filters,
-//                                didTapFilter: self.viewModel.didTapFilter,
-//                                selectedFilters: self.$viewModel.selectedFilters)
-                    self.buildImageGrid(from: purchases.purchases)
-                }
+            .setLoadingView { loadingState in
+                self.buildOrdersView(jewelryBox: loadingState ?? JewelryBoxDisplayable.loadingStateOrders)
             }
+            .buildContent(self.buildOrdersView)
     }
+    
+    
 
     @ViewBuilder
-    private func buildImageGrid(from purchases: [JewelryBoxDisplayable.Purchase]) -> some View {
-        let columns = [GridItem(), GridItem()]
-        LazyVGrid(columns: columns) {
-            ForEach(purchases) {
-                self.buildPurchaseCard(purchase: $0)
+    private func buildOrdersView(jewelryBox: JewelryBoxDisplayable) -> some View {
+        VStack {
+            self.buildToolbar()
+            let columns = [GridItem(), GridItem()]
+            LazyVGrid(columns: columns) {
+                ForEach(jewelryBox.orders) {
+                    self.buildPurchaseCard(purchase: $0)
+                }
             }
+            .padding(.horizontal)
         }
-        .padding(.horizontal)
     }
     
     @ViewBuilder
@@ -114,7 +103,7 @@ struct JewelryBoxView: View {
     }
     
     @ViewBuilder
-    private func buildPurchaseCard(purchase: JewelryBoxDisplayable.Purchase) -> some View {
+    private func buildPurchaseCard(purchase: JewelryBoxDisplayable.Order) -> some View {
         StylableGroup("box-purchase-thumbnail") {
             VStack(alignment: .leading) {
                 if let source = purchase.productImage {
@@ -133,24 +122,30 @@ struct JewelryBoxView: View {
     @ViewBuilder
     private func buildStatsView() -> some View {
         ResultStateViewBuilder(result: viewModel.stats)
-            .buildContent { breakdown in
-                StylableGroup("jewelry-box") {
-                    PagedTabView(items: breakdown.cards) { card in
-                        switch card {
-                        case .graph(let graph):
-                            self.buildGraphCard(graph)
-                        case .list(let list):
-                            self.buildListCard(list)
-                        case .custom(let custom):
-                            custom.content()
-                                .eraseToAnyView()
-                        }
-                    }
-                }
+            .setLoadingView { breakdown in
+                self.buildStatsCards(breakdown: breakdown!)
             }
+            .buildContent(self.buildStatsCards)
     }
     
-    private func buildListCard(_ data: JewelryBoxBreakdonDisplayable.ListCard) -> some View {
+    private func buildStatsCards(breakdown: SpendingBreakdownDisplayable) -> some View {
+        StylableGroup("jewelry-box") {
+            PagedTabView(items: breakdown.cards) { card in
+                switch card {
+                case .graph(let graph):
+                    self.buildGraphCard(graph)
+                case .list(let list):
+                    self.buildListCard(list)
+                case .custom(let custom):
+                    custom.content()
+                        .eraseToAnyView()
+                }
+            }
+        }
+
+    }
+    
+    private func buildListCard(_ data: SpendingBreakdownDisplayable.ListCard) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             ListStatView(title: data.title,
                          items: data.items)
@@ -159,7 +154,7 @@ struct JewelryBoxView: View {
 
     }
     
-    private func buildGraphCard(_ graph: JewelryBoxBreakdonDisplayable.GraphCard) -> some View {
+    private func buildGraphCard(_ graph: SpendingBreakdownDisplayable.GraphCard) -> some View {
         StylableGroup("block-stat") {
             let categories = graph.items.map {
                 GaugeView.Value(value: $0.value,
@@ -167,9 +162,9 @@ struct JewelryBoxView: View {
                                 title: $0.title,
                                 subtitle: $0.subtitle ?? "")
             }
-            GaugeView(data: GaugeView.Data(title: graph.title,
+            GaugeView(data: GaugeView.Data(title: "",
                                            value: nil,
-                                           subtitle: graph.subtitle ?? "",
+                                           subtitle: graph.title,
                                            categories: categories),
                       lineWidth: 10,
                       bottomPadding: 20)

@@ -10,11 +10,9 @@ import MaisonKit
 import SwiftUI
 
 struct JewelryBoxDisplayable {
-   
-    let filters: [Filter]
-    let purchases: [Purchase]
-    
-    struct Purchase: Identifiable {
+    let orders: [Order]
+
+    struct Order: Identifiable {
         let id = UUID()
         let orderNumber: String?
         let sku: String?
@@ -29,7 +27,7 @@ struct JewelryBoxDisplayable {
 
 
 
-struct JewelryBoxBreakdonDisplayable {
+struct SpendingBreakdownDisplayable {
     
     let cards: [CardDisplayable]
     

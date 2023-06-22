@@ -22,7 +22,7 @@ struct ProductsControllerScanProductBySKU: TargetType {
     }
 
     var path: String {
-        var path = "/client360/v1/product/{sku}"
+        var path = "/client360/v1/products/{sku}"
         let formatter = PathFormatter()
         let skuSafe = formatter.format(value: self.sku)
         path = path.replacingOccurrences(of: "{sku}", with: skuSafe)

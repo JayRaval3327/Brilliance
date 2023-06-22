@@ -31,7 +31,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.window = UIWindow(windowScene: windowScene)
 
         let registry = SceneRegistry()
-        MaisonKit.initialize(sceneRegistry: registry, appGroup: AppGroup.identifier)
+        MaisonKit.initialize(sceneRegistry: registry)
 
         self.setupFeatureFlags()
 
