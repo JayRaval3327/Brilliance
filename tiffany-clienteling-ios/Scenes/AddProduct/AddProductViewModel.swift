@@ -6,6 +6,8 @@
 //
 
 import Combine
+import Biodag
+import MaisonKit
 
 final class AddProductViewModel: ObservableObject {
     
@@ -14,9 +16,15 @@ final class AddProductViewModel: ObservableObject {
     private let onCancel: () -> Void
     private let onDone: (EditResult) -> Void
     
+    private var searchSubscription: AnyCancellable?
+    
+    @Published var searchText = ""
+        
     enum EditResult {
         case save(success: Bool)
     }
+    
+    @Inject private var adapter: ProductCuratorAdapter
     
     init(opportunityId : String,
          router: AddProductRouter,
@@ -40,5 +48,24 @@ final class AddProductViewModel: ObservableObject {
     
     func didTapSave(){
         self.onDone(.save(success: true))
+    }
+    
+    func stopListeningToSearchTextUpdates() {
+        if !self.searchText.isEmpty {
+            self.searchText = ""
+        }
+        self.searchSubscription?.cancel()
+        self.searchSubscription = nil
+    }
+
+    func startListeningToSearchTextUpdates() {
+        self.searchSubscription = self.$searchText
+            .dropFirst()
+            .removeDuplicates()
+            .sink(receiveCompletion: { c in
+                print(c)
+            }, receiveValue: { value in
+                print(value)
+            })
     }
 }

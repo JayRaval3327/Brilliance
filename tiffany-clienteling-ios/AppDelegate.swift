@@ -29,7 +29,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 //        Module { self.networkAdapter as TimelineClientEventAdapter }
 //        Module { self.networkAdapter as ProductShareAdapter }
 //        Module { self.networkAdapter as PayByLinkAdapter }
-//        Module { self.networkAdapter as ProductCuratorAdapter }
+        Module { self.networkAdapter as ProductCuratorAdapter }
 //        Module { self.networkAdapter as SettingsAdapter }
 //        Module { self.networkAdapter as AppointmentsAdapter }
 //        Module { self.networkAdapter as NPSAdapter }
