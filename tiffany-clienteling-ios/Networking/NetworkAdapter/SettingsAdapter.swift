@@ -44,7 +44,7 @@ extension NetworkAdapter: SettingsAdapter {
 
     func fetchAvailableThemes() -> ThemeDisplayable {
         let selectedThemeIdentifier = UserDefaults.standard.string(forKey: .userDefaultsSelectedThemeKey)
-        return ThemeDisplayable(availableThemes: [.systemDefault, .light, .dark],
+        return ThemeDisplayable(availableThemes: [],
                                 selectedThemeIdentifier: selectedThemeIdentifier ?? ThemeDisplayable.Theme.systemDefault.identifier)
     }
 
@@ -62,28 +62,6 @@ extension NetworkAdapter: SettingsAdapter {
                 return NotificationCenterRouteDescriptor()
             }, preferredPresentationStyle: .push)))
         }
-#if DEBUG
-        cells += [
-            SettingsCell(displayable: SettingsActionDisplayable(title: "Custom action"),
-                         action: .actionExecutor(action: {
-                             ToastView.show(text: "Completed action", style: .success)
-                         })),
-            SettingsCell(displayable: SettingsActionDisplayable(title: "Custom scene"),
-                         action: .sceneProvider(sceneFactory: { _ in
-                             return AnyScene(scene: EmptyScene())
-                         }, preferredPresentationStyle: .push)),
-            SettingsCell(displayable: SettingsActionDisplayable(title: "Custom route descriptor"),
-                         action: .routeDescriptorProvider(routeDescriptorFactory: { _ in
-                             return EmptyRouteDescriptor()
-                         }, preferredPresentationStyle: .modal)),
-            SettingsCell(displayable: SettingsActionDisplayable(title: "Share sheet"),
-                         action: .sceneProvider(sceneFactory: { _ in
-                             return AnyScene(scene: ShareSheetScene(shareItems: [
-                                .string("Shared from MaisonKit")
-                             ]))
-                         }, preferredPresentationStyle: .modal(embedInNavigationController: false)))
-        ]
-#endif
         return Just(.success(cells)).setFailureType(to: Error.self).eraseToAnyPublisher()
     }
 }

@@ -45,10 +45,11 @@ public protocol LoadableClientListStoring {
     /// Note: This operation should only remove the client from the list and not delete the client itself.
     /// - Parameters:
     ///   - listId: The ID of the list we want to delete the member from
+    ///   - sectionID: The ID of the section, will exist if it's a non-personal list
     ///   - memberId: the ID of the client. This is not necessarily the "user ID" but most likely a unique identifier for the client in the given list.
     /// - Returns: A publisher that, when resolved, will return a `Result` of either `Void` or an `ErrorDisplayable`.
     /// This publisher cannot fail; failures should be mapped to the `ErrorDisplayable` state of the `Result`
-    func deleteClientListMember(listId: ListID, memberId: String) -> AnyPublisher<Result<Void, ErrorDisplayable>, Never>
+    func deleteClientListMember(listId: ListID, sectionID: String?, memberId: String) -> AnyPublisher<Result<Void, ErrorDisplayable>, Never>
 
     /// Update or create a client list with the given context. If the listId is also given, the list should be updated.
     /// - Parameters:
@@ -168,9 +169,9 @@ public final class LoadableClientListStore: LoadableClientListStoring {
             .eraseToAnyPublisher()
     }
 
-    public func deleteClientListMember(listId: ListID, memberId: String) -> AnyPublisher<Result<Void, ErrorDisplayable>, Never> {
+    public func deleteClientListMember(listId: ListID, sectionID: String?, memberId: String) -> AnyPublisher<Result<Void, ErrorDisplayable>, Never> {
         return self.store
-            .deleteClientListMember(listId: listId, memberId: memberId)
+            .deleteClientListMember(listId: listId, sectionID: sectionID, memberId: memberId)
             .catch { error in
                 return Just(.failure(ErrorDisplayable(error)))
         }.eraseToAnyPublisher()

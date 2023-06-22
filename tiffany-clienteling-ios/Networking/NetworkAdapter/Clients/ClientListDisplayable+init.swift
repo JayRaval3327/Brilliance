@@ -57,7 +57,7 @@ extension ClientListDisplayable {
         let imageURL = iClientList.header.imageURL
         let listType = listType ?? iClientList.header.listType
         let isEditable = [.manager, .personal].contains(iClientList.header.listLevel)
-        let backgroundImage = imageURL.map { ImageSource.url($0) } ?? .url(URL(string: "https://i.postimg.cc/K8ptqnTn/Rectangle-21.png")!)
+        let backgroundImage = imageURL.map { ImageSource.url($0) } ?? .disk(name: "list-placeholder")
         let listInfo = ListInfo(title: title,
                                 subtitle: subtitle,
                                 backgroundImage: iClientList.listLevel == .personal ? nil : backgroundImage,
@@ -109,7 +109,7 @@ extension ClientListDisplayable {
         let id = clientList.id
         let title = clientList.header.title
         let subtitle = clientList.header.description
-        let backgroundImage = clientList.header.imageURL.map { ImageSource.url($0) } ?? .url(URL(string: "https://i.postimg.cc/K8ptqnTn/Rectangle-21.png")!)
+        let backgroundImage = clientList.header.imageURL.map { ImageSource.url($0) } ?? .disk(name: "list-placeholder")
         let listInfo = ListInfo(title: title,
                                 subtitle: subtitle,
                                 backgroundImage: clientList.listLevel == .personal ? nil : backgroundImage,

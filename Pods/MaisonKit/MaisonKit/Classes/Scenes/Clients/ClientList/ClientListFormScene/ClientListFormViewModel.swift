@@ -109,18 +109,20 @@ final class ClientListFormViewModel: GenericForm.ViewModel<AnyFormData> {
     /// - Parameters:
     ///   - clientListId: the ID of the client list we're editing
     ///   - listName: the name of the list we're editing
+    ///   - sectionID: The section identifier of the client list form
     ///   - context: The context of the form to create
     ///   - router: the router for this viewmodel. Will be used to present client search.
     ///   - onDone: a closure for when a user is done editing or creating a list (whether that be by cancelling, saving the list, or deleting it)
     init(clientListId: String,
          listName: String,
+         sectionID: String?,
          context: ClientListFormContext,
          router: (any GenericFormRouter),
          onDone: ((Bool) -> Void)? = nil) {
         self.listId = clientListId
         self.onDone = onDone
         self.originalListName = listName
-        self.sectionID = nil
+        self.sectionID = sectionID
         self.context = context
         super.init(page: Self.initialPage(forContext: context),
                    data: CurrentValueSubject(AnyFormData(data: [Constants.listNameKey: listName])),

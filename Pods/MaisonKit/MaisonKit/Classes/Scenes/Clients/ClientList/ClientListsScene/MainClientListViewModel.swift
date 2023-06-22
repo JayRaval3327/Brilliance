@@ -99,7 +99,7 @@ extension MainClientListViewModel {
         self.router.presentCreateNewList()
     }
 
-    func presentMemberListScene(listId: String, listType: String) {
-        self.router.presentMemberList(listId: listId, listType: listType)
+    func presentMemberListScene(listId: String, sectionID: String?, listType: String) {
+        self.router.presentMemberList(listId: listId, sectionID: sectionID, listType: listType)
     }
 }

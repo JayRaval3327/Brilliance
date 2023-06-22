@@ -31,7 +31,7 @@ private extension ClientListRoutes {
 
     static func registerMembersListRoute(onto registry: SceneRegistry) {
         registry.registerScene { (descriptor: MemberListRouteDescriptor) in
-            return MemberListScene(listId: descriptor.listId, listType: descriptor.listType, onDeleted: descriptor.onDeleted)
+            return MemberListScene(listId: descriptor.listId, listType: descriptor.listType, sectionID: descriptor.sectionID, onDeleted: descriptor.onDeleted)
         }
     }
 
@@ -45,6 +45,7 @@ private extension ClientListRoutes {
         registry.registerScene { (descriptor: EditClientListsRouteDescriptor) in
             return EditClientListsScene(listId: descriptor.listId,
                                         listName: descriptor.listName,
+                                        sectionID: descriptor.sectionID,
                                         context: descriptor.context,
                                         onDone: descriptor.onDone)
         }

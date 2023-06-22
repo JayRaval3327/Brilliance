@@ -129,6 +129,19 @@ struct MockClient360Adapter: Client360Adapter {
             .eraseToAnyPublisher()
     }
 
+    func getTimeline(clientId: String) -> TimelineDisplayable {
+        let sections = [
+            TimelineDisplayable.Section(title: "Transaction items", items: getTransactionTimelineItems()),
+            TimelineDisplayable.Section(title: "Manual event items", items: getManualTimlineItems()),
+        ]
+        let filters = [
+            TimelineDisplayable.Filter.outreach,
+            TimelineDisplayable.Filter.transaction,
+        ]
+        return TimelineDisplayable(sections: sections, filters: filters)
+  
+    }
+
     func getNotes(clientId: String) -> AnyPublisher<Result<Client360Displayable.Notes, ErrorDisplayable>, Error> {
         return Just(.success(Client360Displayable.Notes(items: [
             NoteDisplayable(id: UUID().uuidString,

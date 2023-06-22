@@ -1,4 +1,5 @@
 // Copyright © 2020 LVMH. All rights reserved.
+// swiftlint:disable file_length
 
 import SwiftUI
 import Combine
@@ -44,9 +45,10 @@ public protocol ClientListStoring {
     /// Note: This operation should only remove the client from the list and not delete the client itself.
     /// - Parameters:
     ///   - listId: The ID of the list we want to delete the member from
+    ///   - sectionID: The ID of the section, will exist if it's a non-personal list
     ///   - memberId: the ID of the client. This is not necessarily the "user ID" but most likely a unique identifier for the client in the given list.
     /// - Returns: A publisher that, when resolved, will return a `Result` of either `Void` or `ErrorDisplayable` in case of an error
-    func deleteClientListMember(listId: ListID, memberId: String) -> VoidResultPublisher
+    func deleteClientListMember(listId: ListID, sectionID: String?, memberId: String) -> VoidResultPublisher
 
     /// Update or create a client list with the given name and client IDs. If the listId is also given, the list should be updated.
     /// - Parameters:
@@ -102,7 +104,7 @@ extension ClientListStore: ClientListStoring {
     /// - Parameter listId: the ID of the client list to delete
     /// - Returns: a publisher whose output is a result type which on success will return nothing and errors with an `ErrorDisplayable`
     public func deleteClientList(listId: ListID) -> VoidResultPublisher {
-        let operation = self.clientLists?.deletePersonalList(id: listId)
+        let operation = self.clientLists?.deleteList(id: listId)
         let publisher = self.clientListAdapter.deleteClientList(listId: listId)
             .share().eraseToAnyPublisher()
         publisher
@@ -135,8 +137,8 @@ extension ClientListStore: ClientListStoring {
         return self.clientListAdapter.getAllClientListMembers(listID: clientListId)
     }
 
-    public func deleteClientListMember(listId: ListID, memberId: String) -> VoidResultPublisher {
-        let operation = self.clientLists?.deleteMember(listId: listId, memberId: memberId)
+    public func deleteClientListMember(listId: ListID, sectionID: String?, memberId: String) -> VoidResultPublisher {
+        let operation = self.clientLists?.deleteMember(listId: listId, sectionID: sectionID, memberId: memberId)
         let publisher = self.clientListAdapter.deleteClientListMember(memberId: memberId)
             .share().eraseToAnyPublisher()
         publisher
@@ -164,29 +166,55 @@ extension ClientListStore: ClientListStoring {
 }
 
 private enum ReversibleOperation {
-    case deleteTabMember(index: Int, listID: ListID, tabID: String, member: ClientMemberDisplayable)
-    case deleteListMember(index: Int, listId: ListID, member: ClientMemberDisplayable)
-    case deleteList(index: Int, list: ClientListDisplayable)
+    case deleteTabMember(index: Int, listID: ListID, sectionIndex: Int?, tabID: String, member: ClientMemberDisplayable)
+    case deleteListMember(index: Int, listId: ListID, sectionIndex: Int?, member: ClientMemberDisplayable)
+    case deletePersonalList(index: Int, list: ClientListDisplayable)
+    case deleteList(deletions: [Deletion])
+
+    struct Deletion {
+        let sectionIndex: Int
+        let listIndex: Int
+        let list: ClientListDisplayable
+    }
 }
 
 private extension ClientListSections {
-    mutating func deleteMember(listId: ListID, memberId: String) -> ReversibleOperation? {
-        let index = self.personal.clientLists.firstIndex { list in
-            return list.id == listId
-        }
-        guard let actualIndex = index else { return nil }
-        var list = self.personal.clientLists[actualIndex]
-        let operation = list.removeClientFromList(memberID: memberId)
-        self.personal.clientLists[actualIndex] = list
-        return operation
-    }
-
-    mutating func deletePersonalList(id: ListID) -> ReversibleOperation? {
-        guard let index = self.personal.clientLists.firstIndex(where: { $0.id == id }) else {
+    mutating func deleteMember(listId: ListID, sectionID: String?, memberId: String) -> ReversibleOperation? {
+        let containsListID: (ClientListDisplayable) -> Bool = { $0.id == listId }
+        let index = self.personal.clientLists.firstIndex(where: containsListID)
+        if let actualIndex = index {
+            var list = self.personal.clientLists[actualIndex]
+            let operation = list.removeClientFromList(memberID: memberId, sectionIndex: nil)
+            self.personal.clientLists[actualIndex] = list
+            return operation
+        } else if let sectionIndex = self.allSections.firstIndex(where: { $0.clientListSectionDisplayable.id == sectionID }),
+                  let listIndex = self.allSections[sectionIndex].clientListSectionDisplayable.clientLists.firstIndex(where: containsListID) {
+            var list = self.allSections[sectionIndex].clientListSectionDisplayable.clientLists[listIndex]
+            let operation = list.removeClientFromList(memberID: memberId, sectionIndex: sectionIndex)
+            self.allSections[sectionIndex].clientListSectionDisplayable.clientLists[listIndex] = list
+            return operation
+        } else {
             return nil
         }
-        let list = self.personal.clientLists.remove(at: index)
-        return .deleteList(index: Int(index), list: list)
+    }
+
+    mutating func deleteList(id: ListID) -> ReversibleOperation? {
+        if let index = self.personal.clientLists.firstIndex(where: { $0.id == id }) {
+            let list = self.personal.clientLists.remove(at: index)
+            return .deletePersonalList(index: Int(index), list: list)
+        } else {
+            let sections = self.allSections.filter { section in
+                section.clientListSectionDisplayable.clientLists.contains { $0.id == id }
+            }
+            guard !sections.isEmpty else { return nil }
+            let deletions: [ReversibleOperation.Deletion] = sections.indices.reduce(into: []) { partialResult, sectionIndex in
+                if let listIndex = sections[sectionIndex].clientListSectionDisplayable.clientLists.firstIndex(where: { $0.id == id }) {
+                    let list = self.allSections[sectionIndex].clientListSectionDisplayable.clientLists.remove(at: listIndex)
+                    partialResult.append(ReversibleOperation.Deletion(sectionIndex: sectionIndex, listIndex: listIndex, list: list))
+                }
+            }
+            return .deleteList(deletions: deletions)
+        }
     }
 
     mutating func updateList(clientList: ClientListDisplayable, sectionID: String?, tabID: String?, merge: Bool) {
@@ -210,9 +238,8 @@ private extension ClientListSections {
                 return
             }
             var sections = self.allSections
-            for enumeration in sections.enumerated() {
-                var section = enumeration.element
-                let index = enumeration.offset
+            if let index = sections.firstIndex(where: { $0.clientListSectionDisplayable.id == sectionID }) {
+                var section = sections[index]
                 if let row = section.clientListSectionDisplayable.clientLists.firstIndex(where: { $0.id == clientList.id }) {
                     // If we are being asked to merge the current list with the given list
                     if merge {
@@ -246,44 +273,76 @@ private extension ClientListSections {
             self.personal.clientLists[row].updateCursorIfNecessary(clientList: clientList, tabID: tabID)
         }
     }
-    // swiftlint:disable:next cyclomatic_complexity
+    // swiftlint:disable:next cyclomatic_complexity function_body_length
     mutating func revert(operation: ReversibleOperation) {
         switch operation {
-        case .deleteList(let index, let list):
+        case .deletePersonalList(let index, let list):
             self.personal.clientLists.insert(list, at: index)
-        case .deleteListMember(let index, let listId, let member):
-            guard let listIndex = self.personal.clientLists.firstIndex(where: { $0.id == listId }) else {
-                return
+        case .deleteList(let deletions):
+            deletions.forEach { deletion in
+                self.allSections[deletion.sectionIndex].clientListSectionDisplayable.clientLists.insert(deletion.list, at: deletion.listIndex)
             }
-            var list = self.personal.clientLists[listIndex]
-            switch list.mode {
-            case .classic(let members, let cursor, let numberOfClients):
-                var members = members
-                members?.insert(member, at: index)
-                list.mode = .classic(members: members, currentListCursor: cursor, totalNumberOfClients: numberOfClients)
-                self.personal.clientLists[listIndex] = list
-            case .tabbed: break
+        case .deleteListMember(let index, let listId, let sectionIndex, let member):
+            if let listIndex = self.personal.clientLists.firstIndex(where: { $0.id == listId }) {
+                var list = self.personal.clientLists[listIndex]
+                switch list.mode {
+                case .classic(let members, let cursor, let numberOfClients):
+                    var members = members
+                    members?.insert(member, at: index)
+                    list.mode = .classic(members: members, currentListCursor: cursor, totalNumberOfClients: numberOfClients)
+                    self.personal.clientLists[listIndex] = list
+                case .tabbed: break
+                }
+            } else if let sectionIndex,
+                      let listIndex = self.allSections[sectionIndex].clientListSectionDisplayable.clientLists.firstIndex(where: { $0.id == listId }) {
+                var list = self.allSections[sectionIndex].clientListSectionDisplayable.clientLists[listIndex]
+                switch list.mode {
+                case .classic(let members, let cursor, let numberOfClients):
+                    var members = members
+                    members?.insert(member, at: index)
+                    list.mode = .classic(members: members, currentListCursor: cursor, totalNumberOfClients: numberOfClients)
+                    self.allSections[sectionIndex].clientListSectionDisplayable.clientLists[listIndex] = list
+                case .tabbed: break
+                }
             }
-        case .deleteTabMember(let index, let listID, let tabID, let member):
-            guard let listIndex = self.personal.clientLists.firstIndex(where: { $0.id == listID }) else { return }
-            var list = self.personal.clientLists[listIndex]
-            switch list.mode {
-            case .classic: break
-            case .tabbed(let tabs):
-                guard let tabIndex = tabs?.firstIndex(where: { $0.id == tabID }) else { return }
-                guard var tab = tabs?[tabIndex] else { return }
-                tab.members.insert(member, at: index)
-                var tabs = tabs
-                tabs?[tabIndex] = tab
-                list.mode = .tabbed(tabs: tabs)
-                self.personal.clientLists[listIndex] = list
+        case .deleteTabMember(let index, let listID, let sectionIndex, let tabID, let member):
+            let findIndex: ([ClientListDisplayable]) -> Int? = { lists in
+                lists.firstIndex { $0.id == listID }
+            }
+            if let listIndex = findIndex(self.personal.clientLists) {
+                var list = self.personal.clientLists[listIndex]
+                switch list.mode {
+                case .classic: break
+                case .tabbed(let tabs):
+                    guard let tabIndex = tabs?.firstIndex(where: { $0.id == tabID }) else { return }
+                    guard var tab = tabs?[tabIndex] else { return }
+                    tab.members.insert(member, at: index)
+                    var tabs = tabs
+                    tabs?[tabIndex] = tab
+                    list.mode = .tabbed(tabs: tabs)
+                    self.personal.clientLists[listIndex] = list
+                }
+            } else if let sectionIndex,
+                      let listIndex = findIndex(self.allSections[sectionIndex].clientListSectionDisplayable.clientLists) {
+                var list = self.allSections[sectionIndex].clientListSectionDisplayable.clientLists[listIndex]
+                switch list.mode {
+                case .classic: break
+                case .tabbed(let tabs):
+                    guard let tabIndex = tabs?.firstIndex(where: { $0.id == tabID }) else { return }
+                    guard var tab = tabs?[tabIndex] else { return }
+                    tab.members.insert(member, at: index)
+                    var tabs = tabs
+                    tabs?[tabIndex] = tab
+                    list.mode = .tabbed(tabs: tabs)
+                    self.allSections[sectionIndex].clientListSectionDisplayable.clientLists[listIndex] = list
+                }
             }
         }
     }
 }
 
 private extension ClientListDisplayable {
-    mutating func removeClientFromList(memberID: String) -> ReversibleOperation? {
+    mutating func removeClientFromList(memberID: String, sectionIndex: Int?) -> ReversibleOperation? {
         switch self.mode {
         case .tabbed(var tabs):
             // Get the tab that contains the member we want to remove
@@ -302,7 +361,11 @@ private extension ClientListDisplayable {
             let member = tab.members.remove(at: index)
             tabs?[tabIndex] = tab
             self.mode = .tabbed(tabs: tabs)
-            return .deleteTabMember(index: index, listID: self.id, tabID: tab.id, member: member)
+            return .deleteTabMember(index: index,
+                                    listID: self.id,
+                                    sectionIndex: sectionIndex,
+                                    tabID: tab.id,
+                                    member: member)
         case .classic(let members, let cursor, let numberOfClients):
             var members = members
             guard let index = members?.firstIndex(where: { $0.listMemberId == memberID }) else {
@@ -312,7 +375,10 @@ private extension ClientListDisplayable {
                 return nil
             }
             self.mode = .classic(members: members, currentListCursor: cursor, totalNumberOfClients: numberOfClients)
-            return .deleteListMember(index: Int(index), listId: self.id, member: member)
+            return .deleteListMember(index: index,
+                                     listId: self.id,
+                                     sectionIndex: sectionIndex,
+                                     member: member)
         }
     }
 

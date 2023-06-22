@@ -59,15 +59,18 @@ public final class MemberListViewModel: ObservableObject {
     private let listId: String
     @Inject private var store: LoadableClientListStoring
     private let listType: String
+    private let sectionID: String?
     private let router: MemberListRouter
     private let onDeleted: (() -> Void)?
 
     public init(listId: String,
                 listType: String,
+                sectionID: String?,
                 router: MemberListRouter,
                 onDeleted: (() -> Void)?) {
         self.listId = listId
         self.listType = listType
+        self.sectionID = sectionID
         self.router = router
         self.onDeleted = onDeleted
         self.setupListNameListener()
@@ -166,6 +169,7 @@ public final class MemberListViewModel: ObservableObject {
             guard let member = list.mode.memberAtIndex(index, tabID: self.selectedTabID) else { continue }
 
             self.store.deleteClientListMember(listId: self.listId,
+                                              sectionID: self.sectionID,
                                               memberId: member.listMemberId)
                 .sink { result in
                     switch result {
@@ -246,6 +250,7 @@ extension MemberListViewModel {
         guard let context = self.dataSource.value?.context else { return }
         self.router.presentEditList(listId: self.listId,
                                     listName: self.listName,
+                                    sectionID: self.sectionID,
                                     context: context,
                                     onDone: { [weak self] isBeingDeleted in
                                         if isBeingDeleted {

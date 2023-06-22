@@ -64,8 +64,8 @@ final class LoadableClientListStore: LoadableClientListStoring {
         self.loadableStore.fetchAllClientListMembers(clientListId: clientListId)
     }
 
-    func deleteClientListMember(listId: ListID, memberId: String) -> AnyPublisher<Result<Void, ErrorDisplayable>, Never> {
-        return self.loadableStore.deleteClientListMember(listId: listId, memberId: memberId)
+    func deleteClientListMember(listId: ListID, sectionID: String?, memberId: String) -> AnyPublisher<Result<Void, ErrorDisplayable>, Never> {
+        return self.loadableStore.deleteClientListMember(listId: listId, sectionID: sectionID, memberId: memberId)
     }
 
     func upsertClientList(listId: ListID?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {

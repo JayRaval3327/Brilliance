@@ -79,12 +79,17 @@ struct NotesAndPreferencesView: View {
         }
     }
     
+    @ViewBuilder
     private func buildRecords(section: NotesAndPreferencesDisplayable.Section) -> some View {
-        ForEach(section.records) { record in
-            Button {
-                self.viewModel.didTapEditPreference(recordTypeId: section.id, preferenceId: record.id)
-            } label: {
-                self.buildRecordItemView(record: record)
+        if section.records.isEmpty {
+            AuxiliaryView(viewModel: self.viewModel.getEmptyPreferencesViewModel(for: section.id))
+        } else {
+            ForEach(section.records) { record in
+                Button {
+                    self.viewModel.didTapEditPreference(recordTypeId: section.id, preferenceId: record.id)
+                } label: {
+                    self.buildRecordItemView(record: record)
+                }
             }
         }
     }

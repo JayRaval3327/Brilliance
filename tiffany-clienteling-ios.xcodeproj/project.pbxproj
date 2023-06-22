@@ -50,40 +50,17 @@
 		F202EA122A2361AF0005C741 /* OutreachAssetSelectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F202E9EC2A2361AF0005C741 /* OutreachAssetSelectionViewModel.swift */; };
 		F202EA132A2361AF0005C741 /* OutreachAssetSelectionRouteDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F202E9ED2A2361AF0005C741 /* OutreachAssetSelectionRouteDescriptor.swift */; };
 		F202EA142A2361AF0005C741 /* OutreachHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F202E9EE2A2361AF0005C741 /* OutreachHeaderView.swift */; };
-		F202EA172A2361DB0005C741 /* MockOutreachAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F202EA162A2361DB0005C741 /* MockOutreachAdapter.swift */; };
 		F2124D202A03E928005A39DE /* JewelryBoxViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2124D1B2A03E928005A39DE /* JewelryBoxViewController.swift */; };
 		F2124D212A03E928005A39DE /* JewelryBoxScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2124D1C2A03E928005A39DE /* JewelryBoxScene.swift */; };
 		F2124D222A03E928005A39DE /* JewelryBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2124D1D2A03E928005A39DE /* JewelryBoxView.swift */; };
 		F2124D232A03E928005A39DE /* JewelryBoxViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2124D1E2A03E928005A39DE /* JewelryBoxViewModel.swift */; };
 		F221EBAC2A02878A005355F6 /* GoogleService-Info-Prod.plist in Resources */ = {isa = PBXBuildFile; fileRef = F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */; };
-		F221EBC22A029017005355F6 /* ClientMemberDisplayable+Examples.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBB82A029017005355F6 /* ClientMemberDisplayable+Examples.swift */; };
-		F221EBC32A029017005355F6 /* MockClientsAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBB92A029017005355F6 /* MockClientsAdapter.swift */; };
 		F221EBC42A029017005355F6 /* MockClient360Adapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBA2A029017005355F6 /* MockClient360Adapter.swift */; };
-		F221EBC52A029017005355F6 /* MockClientListAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBB2A029017005355F6 /* MockClientListAdapter.swift */; };
-		F221EBC62A029017005355F6 /* MockTransactionAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBC2A029017005355F6 /* MockTransactionAdapter.swift */; };
-		F221EBC72A029017005355F6 /* clients.json in Resources */ = {isa = PBXBuildFile; fileRef = F221EBBD2A029017005355F6 /* clients.json */; };
-		F221EBC82A029017005355F6 /* ClientDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBE2A029017005355F6 /* ClientDTO.swift */; };
-		F221EBC92A029017005355F6 /* MockTimelineClientEventAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBF2A029017005355F6 /* MockTimelineClientEventAdapter.swift */; };
-		F221EBCC2A029494005355F6 /* MockEditClientAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBCA2A029494005355F6 /* MockEditClientAdapter.swift */; };
-		F221EBCD2A029494005355F6 /* MockClientCreateAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBCB2A029494005355F6 /* MockClientCreateAdapter.swift */; };
 		F237E7162A3F6059004A275D /* ListStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E7142A3F6059004A275D /* ListStatView.swift */; };
 		F237E7172A3F6059004A275D /* PagedTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E7152A3F6059004A275D /* PagedTabView.swift */; };
 		F23C7DB32A1A3CA900EF22C5 /* SMSComposerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */; };
 		F23C7DB42A1A3CA900EF22C5 /* SMSComposerScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */; };
 		F23C7DB62A1A3CA900EF22C5 /* SMSComposerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */; };
-		F24A617E2A41D4C500761BC4 /* GeneratedStylist.swift in Sources */ = {isa = PBXBuildFile; fileRef = F24A616F2A41D4C400761BC4 /* GeneratedStylist.swift */; };
-		F24A617F2A41D4C500761BC4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F24A61712A41D4C400761BC4 /* Assets.xcassets */; };
-		F24A61802A41D4C500761BC4 /* Avenir Next Demi Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F24A61732A41D4C400761BC4 /* Avenir Next Demi Bold.ttf */; };
-		F24A61812A41D4C500761BC4 /* SF-Pro-Display-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = F24A61742A41D4C400761BC4 /* SF-Pro-Display-Regular.otf */; };
-		F24A61822A41D4C500761BC4 /* SF-Pro-Display-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = F24A61752A41D4C400761BC4 /* SF-Pro-Display-Bold.otf */; };
-		F24A61832A41D4C500761BC4 /* SF-Pro-Display-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = F24A61762A41D4C400761BC4 /* SF-Pro-Display-Medium.otf */; };
-		F24A61842A41D4C500761BC4 /* Santral-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F24A61772A41D4C400761BC4 /* Santral-Light.ttf */; };
-		F24A61852A41D4C500761BC4 /* SF-Pro-Display-Semibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = F24A61782A41D4C400761BC4 /* SF-Pro-Display-Semibold.otf */; };
-		F24A61862A41D4C500761BC4 /* Avenir Next Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F24A61792A41D4C400761BC4 /* Avenir Next Regular.ttf */; };
-		F24A61872A41D4C500761BC4 /* Santral-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F24A617A2A41D4C400761BC4 /* Santral-Regular.ttf */; };
-		F24A61882A41D4C500761BC4 /* Santral-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F24A617B2A41D4C400761BC4 /* Santral-Bold.ttf */; };
-		F24A61892A41D4C500761BC4 /* Santral-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F24A617C2A41D4C400761BC4 /* Santral-SemiBold.ttf */; };
-		F24A618A2A41D4C500761BC4 /* Avenir Next Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F24A617D2A41D4C400761BC4 /* Avenir Next Medium.ttf */; };
 		F2648B732A41CDE80090B41D /* TagFactory+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B722A41CDE80090B41D /* TagFactory+Extensions.swift */; };
 		F2648B752A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */; };
 		F2648B772A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */; };
@@ -867,6 +844,19 @@
 		F2A882962A0B91F000EDCC5F /* SearchToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882952A0B91F000EDCC5F /* SearchToolbarView.swift */; };
 		F2A882982A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882972A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift */; };
 		F2A8829A2A0B93AF00EDCC5F /* CategoriesStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882992A0B93AF00EDCC5F /* CategoriesStatView.swift */; };
+		F2AF3B402A447BA600FE22B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F2AF3B322A447BA600FE22B4 /* Assets.xcassets */; };
+		F2AF3B412A447BA600FE22B4 /* Avenir Next Demi Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2AF3B342A447BA600FE22B4 /* Avenir Next Demi Bold.ttf */; };
+		F2AF3B422A447BA600FE22B4 /* SF-Pro-Display-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = F2AF3B352A447BA600FE22B4 /* SF-Pro-Display-Regular.otf */; };
+		F2AF3B432A447BA600FE22B4 /* SF-Pro-Display-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = F2AF3B362A447BA600FE22B4 /* SF-Pro-Display-Bold.otf */; };
+		F2AF3B442A447BA600FE22B4 /* SF-Pro-Display-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = F2AF3B372A447BA600FE22B4 /* SF-Pro-Display-Medium.otf */; };
+		F2AF3B452A447BA600FE22B4 /* Santral-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2AF3B382A447BA600FE22B4 /* Santral-Light.ttf */; };
+		F2AF3B462A447BA600FE22B4 /* SF-Pro-Display-Semibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = F2AF3B392A447BA600FE22B4 /* SF-Pro-Display-Semibold.otf */; };
+		F2AF3B472A447BA600FE22B4 /* Avenir Next Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2AF3B3A2A447BA600FE22B4 /* Avenir Next Regular.ttf */; };
+		F2AF3B482A447BA600FE22B4 /* Santral-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2AF3B3B2A447BA600FE22B4 /* Santral-Regular.ttf */; };
+		F2AF3B492A447BA600FE22B4 /* Santral-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2AF3B3C2A447BA600FE22B4 /* Santral-Bold.ttf */; };
+		F2AF3B4A2A447BA600FE22B4 /* Santral-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2AF3B3D2A447BA600FE22B4 /* Santral-SemiBold.ttf */; };
+		F2AF3B4B2A447BA600FE22B4 /* Avenir Next Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2AF3B3E2A447BA600FE22B4 /* Avenir Next Medium.ttf */; };
+		F2AF3B4C2A447BA600FE22B4 /* GeneratedStylist.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2AF3B3F2A447BA600FE22B4 /* GeneratedStylist.swift */; };
 		F2C0DB022A444D2300C89661 /* JewelryBoxDisplayable+LoadingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C0DB012A444D2300C89661 /* JewelryBoxDisplayable+LoadingState.swift */; };
 		F2C626792A40B0A3000215D0 /* LoadableClientListStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C626782A40B0A3000215D0 /* LoadableClientListStore.swift */; };
 		F2C6267B2A40B12C000215D0 /* ClientListSections+LoadingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C6267A2A40B12C000215D0 /* ClientListSections+LoadingState.swift */; };
@@ -966,40 +956,17 @@
 		F202E9EC2A2361AF0005C741 /* OutreachAssetSelectionViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OutreachAssetSelectionViewModel.swift; sourceTree = "<group>"; };
 		F202E9ED2A2361AF0005C741 /* OutreachAssetSelectionRouteDescriptor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OutreachAssetSelectionRouteDescriptor.swift; sourceTree = "<group>"; };
 		F202E9EE2A2361AF0005C741 /* OutreachHeaderView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OutreachHeaderView.swift; sourceTree = "<group>"; };
-		F202EA162A2361DB0005C741 /* MockOutreachAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockOutreachAdapter.swift; sourceTree = "<group>"; };
 		F2124D1B2A03E928005A39DE /* JewelryBoxViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxViewController.swift; sourceTree = "<group>"; };
 		F2124D1C2A03E928005A39DE /* JewelryBoxScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxScene.swift; sourceTree = "<group>"; };
 		F2124D1D2A03E928005A39DE /* JewelryBoxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxView.swift; sourceTree = "<group>"; };
 		F2124D1E2A03E928005A39DE /* JewelryBoxViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxViewModel.swift; sourceTree = "<group>"; };
 		F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Prod.plist"; sourceTree = "<group>"; };
-		F221EBB82A029017005355F6 /* ClientMemberDisplayable+Examples.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "ClientMemberDisplayable+Examples.swift"; sourceTree = "<group>"; };
-		F221EBB92A029017005355F6 /* MockClientsAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockClientsAdapter.swift; sourceTree = "<group>"; };
 		F221EBBA2A029017005355F6 /* MockClient360Adapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockClient360Adapter.swift; sourceTree = "<group>"; };
-		F221EBBB2A029017005355F6 /* MockClientListAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockClientListAdapter.swift; sourceTree = "<group>"; };
-		F221EBBC2A029017005355F6 /* MockTransactionAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockTransactionAdapter.swift; sourceTree = "<group>"; };
-		F221EBBD2A029017005355F6 /* clients.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = clients.json; sourceTree = "<group>"; };
-		F221EBBE2A029017005355F6 /* ClientDTO.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ClientDTO.swift; sourceTree = "<group>"; };
-		F221EBBF2A029017005355F6 /* MockTimelineClientEventAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockTimelineClientEventAdapter.swift; sourceTree = "<group>"; };
-		F221EBCA2A029494005355F6 /* MockEditClientAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockEditClientAdapter.swift; sourceTree = "<group>"; };
-		F221EBCB2A029494005355F6 /* MockClientCreateAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockClientCreateAdapter.swift; sourceTree = "<group>"; };
 		F237E7142A3F6059004A275D /* ListStatView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ListStatView.swift; sourceTree = "<group>"; };
 		F237E7152A3F6059004A275D /* PagedTabView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PagedTabView.swift; sourceTree = "<group>"; };
 		F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewController.swift; sourceTree = "<group>"; };
 		F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerScene.swift; sourceTree = "<group>"; };
 		F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewModel.swift; sourceTree = "<group>"; };
-		F24A616F2A41D4C400761BC4 /* GeneratedStylist.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GeneratedStylist.swift; sourceTree = "<group>"; };
-		F24A61712A41D4C400761BC4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		F24A61732A41D4C400761BC4 /* Avenir Next Demi Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Avenir Next Demi Bold.ttf"; sourceTree = "<group>"; };
-		F24A61742A41D4C400761BC4 /* SF-Pro-Display-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Regular.otf"; sourceTree = "<group>"; };
-		F24A61752A41D4C400761BC4 /* SF-Pro-Display-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Bold.otf"; sourceTree = "<group>"; };
-		F24A61762A41D4C400761BC4 /* SF-Pro-Display-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Medium.otf"; sourceTree = "<group>"; };
-		F24A61772A41D4C400761BC4 /* Santral-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-Light.ttf"; sourceTree = "<group>"; };
-		F24A61782A41D4C400761BC4 /* SF-Pro-Display-Semibold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Semibold.otf"; sourceTree = "<group>"; };
-		F24A61792A41D4C400761BC4 /* Avenir Next Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Avenir Next Regular.ttf"; sourceTree = "<group>"; };
-		F24A617A2A41D4C400761BC4 /* Santral-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-Regular.ttf"; sourceTree = "<group>"; };
-		F24A617B2A41D4C400761BC4 /* Santral-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-Bold.ttf"; sourceTree = "<group>"; };
-		F24A617C2A41D4C400761BC4 /* Santral-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-SemiBold.ttf"; sourceTree = "<group>"; };
-		F24A617D2A41D4C400761BC4 /* Avenir Next Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Avenir Next Medium.ttf"; sourceTree = "<group>"; };
 		F2648B722A41CDE80090B41D /* TagFactory+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TagFactory+Extensions.swift"; sourceTree = "<group>"; };
 		F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResourceFieldChange+Extensions.swift"; sourceTree = "<group>"; };
 		F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DynamicClientListForm+Extensions.swift"; sourceTree = "<group>"; };
@@ -1814,6 +1781,19 @@
 		F2A882952A0B91F000EDCC5F /* SearchToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchToolbarView.swift; sourceTree = "<group>"; };
 		F2A882972A0B93A300EDCC5F /* TitleValueAndSubtitleStatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleValueAndSubtitleStatView.swift; sourceTree = "<group>"; };
 		F2A882992A0B93AF00EDCC5F /* CategoriesStatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesStatView.swift; sourceTree = "<group>"; };
+		F2AF3B322A447BA600FE22B4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F2AF3B342A447BA600FE22B4 /* Avenir Next Demi Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Avenir Next Demi Bold.ttf"; sourceTree = "<group>"; };
+		F2AF3B352A447BA600FE22B4 /* SF-Pro-Display-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Regular.otf"; sourceTree = "<group>"; };
+		F2AF3B362A447BA600FE22B4 /* SF-Pro-Display-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Bold.otf"; sourceTree = "<group>"; };
+		F2AF3B372A447BA600FE22B4 /* SF-Pro-Display-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Medium.otf"; sourceTree = "<group>"; };
+		F2AF3B382A447BA600FE22B4 /* Santral-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-Light.ttf"; sourceTree = "<group>"; };
+		F2AF3B392A447BA600FE22B4 /* SF-Pro-Display-Semibold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Semibold.otf"; sourceTree = "<group>"; };
+		F2AF3B3A2A447BA600FE22B4 /* Avenir Next Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Avenir Next Regular.ttf"; sourceTree = "<group>"; };
+		F2AF3B3B2A447BA600FE22B4 /* Santral-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-Regular.ttf"; sourceTree = "<group>"; };
+		F2AF3B3C2A447BA600FE22B4 /* Santral-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-Bold.ttf"; sourceTree = "<group>"; };
+		F2AF3B3D2A447BA600FE22B4 /* Santral-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-SemiBold.ttf"; sourceTree = "<group>"; };
+		F2AF3B3E2A447BA600FE22B4 /* Avenir Next Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Avenir Next Medium.ttf"; sourceTree = "<group>"; };
+		F2AF3B3F2A447BA600FE22B4 /* GeneratedStylist.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GeneratedStylist.swift; sourceTree = "<group>"; };
 		F2C0DB012A444D2300C89661 /* JewelryBoxDisplayable+LoadingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JewelryBoxDisplayable+LoadingState.swift"; sourceTree = "<group>"; };
 		F2C626782A40B0A3000215D0 /* LoadableClientListStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadableClientListStore.swift; sourceTree = "<group>"; };
 		F2C6267A2A40B12C000215D0 /* ClientListSections+LoadingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClientListSections+LoadingState.swift"; sourceTree = "<group>"; };
@@ -2053,17 +2033,7 @@
 		F221EBB52A029017005355F6 /* MockAdapters */ = {
 			isa = PBXGroup;
 			children = (
-				F202EA162A2361DB0005C741 /* MockOutreachAdapter.swift */,
-				F221EBCB2A029494005355F6 /* MockClientCreateAdapter.swift */,
-				F221EBCA2A029494005355F6 /* MockEditClientAdapter.swift */,
-				F221EBB82A029017005355F6 /* ClientMemberDisplayable+Examples.swift */,
-				F221EBB92A029017005355F6 /* MockClientsAdapter.swift */,
 				F221EBBA2A029017005355F6 /* MockClient360Adapter.swift */,
-				F221EBBB2A029017005355F6 /* MockClientListAdapter.swift */,
-				F221EBBC2A029017005355F6 /* MockTransactionAdapter.swift */,
-				F221EBBD2A029017005355F6 /* clients.json */,
-				F221EBBE2A029017005355F6 /* ClientDTO.swift */,
-				F221EBBF2A029017005355F6 /* MockTimelineClientEventAdapter.swift */,
 			);
 			path = MockAdapters;
 			sourceTree = "<group>";
@@ -2076,33 +2046,6 @@
 				F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */,
 			);
 			path = SMSComposer;
-			sourceTree = "<group>";
-		};
-		F24A61702A41D4C400761BC4 /* assets */ = {
-			isa = PBXGroup;
-			children = (
-				F24A61712A41D4C400761BC4 /* Assets.xcassets */,
-				F24A61722A41D4C400761BC4 /* fonts */,
-			);
-			path = assets;
-			sourceTree = "<group>";
-		};
-		F24A61722A41D4C400761BC4 /* fonts */ = {
-			isa = PBXGroup;
-			children = (
-				F24A61732A41D4C400761BC4 /* Avenir Next Demi Bold.ttf */,
-				F24A61742A41D4C400761BC4 /* SF-Pro-Display-Regular.otf */,
-				F24A61752A41D4C400761BC4 /* SF-Pro-Display-Bold.otf */,
-				F24A61762A41D4C400761BC4 /* SF-Pro-Display-Medium.otf */,
-				F24A61772A41D4C400761BC4 /* Santral-Light.ttf */,
-				F24A61782A41D4C400761BC4 /* SF-Pro-Display-Semibold.otf */,
-				F24A61792A41D4C400761BC4 /* Avenir Next Regular.ttf */,
-				F24A617A2A41D4C400761BC4 /* Santral-Regular.ttf */,
-				F24A617B2A41D4C400761BC4 /* Santral-Bold.ttf */,
-				F24A617C2A41D4C400761BC4 /* Santral-SemiBold.ttf */,
-				F24A617D2A41D4C400761BC4 /* Avenir Next Medium.ttf */,
-			);
-			path = fonts;
 			sourceTree = "<group>";
 		};
 		F286E9E72A08E8280027F965 /* Helpers */ = {
@@ -3233,6 +3176,33 @@
 			path = ViewModel;
 			sourceTree = "<group>";
 		};
+		F2AF3B312A447BA600FE22B4 /* assets */ = {
+			isa = PBXGroup;
+			children = (
+				F2AF3B322A447BA600FE22B4 /* Assets.xcassets */,
+				F2AF3B332A447BA600FE22B4 /* fonts */,
+			);
+			path = assets;
+			sourceTree = "<group>";
+		};
+		F2AF3B332A447BA600FE22B4 /* fonts */ = {
+			isa = PBXGroup;
+			children = (
+				F2AF3B342A447BA600FE22B4 /* Avenir Next Demi Bold.ttf */,
+				F2AF3B352A447BA600FE22B4 /* SF-Pro-Display-Regular.otf */,
+				F2AF3B362A447BA600FE22B4 /* SF-Pro-Display-Bold.otf */,
+				F2AF3B372A447BA600FE22B4 /* SF-Pro-Display-Medium.otf */,
+				F2AF3B382A447BA600FE22B4 /* Santral-Light.ttf */,
+				F2AF3B392A447BA600FE22B4 /* SF-Pro-Display-Semibold.otf */,
+				F2AF3B3A2A447BA600FE22B4 /* Avenir Next Regular.ttf */,
+				F2AF3B3B2A447BA600FE22B4 /* Santral-Regular.ttf */,
+				F2AF3B3C2A447BA600FE22B4 /* Santral-Bold.ttf */,
+				F2AF3B3D2A447BA600FE22B4 /* Santral-SemiBold.ttf */,
+				F2AF3B3E2A447BA600FE22B4 /* Avenir Next Medium.ttf */,
+			);
+			path = fonts;
+			sourceTree = "<group>";
+		};
 		F2CC81C92A2F51AE0030DC17 /* Model */ = {
 			isa = PBXGroup;
 			children = (
@@ -3264,8 +3234,8 @@
 		F2CF0D432A02A07A0067F2AF /* Native */ = {
 			isa = PBXGroup;
 			children = (
-				F24A61702A41D4C400761BC4 /* assets */,
-				F24A616F2A41D4C400761BC4 /* GeneratedStylist.swift */,
+				F2AF3B312A447BA600FE22B4 /* assets */,
+				F2AF3B3F2A447BA600FE22B4 /* GeneratedStylist.swift */,
 			);
 			path = Native;
 			sourceTree = "<group>";
@@ -3414,31 +3384,30 @@
 			files = (
 				F28F404729FAD61C00CF9D78 /* sketch.css in Resources */,
 				F28F429129FAD61D00CF9D78 /* api.json in Resources */,
+				F2AF3B432A447BA600FE22B4 /* SF-Pro-Display-Bold.otf in Resources */,
+				F2AF3B462A447BA600FE22B4 /* SF-Pro-Display-Semibold.otf in Resources */,
 				F28F404529FAD61C00CF9D78 /* is-css.css in Resources */,
-				F24A61872A41D4C500761BC4 /* Santral-Regular.ttf in Resources */,
+				F2AF3B472A447BA600FE22B4 /* Avenir Next Regular.ttf in Resources */,
 				F28F42C729FAD61E00CF9D78 /* Localizable.strings in Resources */,
-				F24A61832A41D4C500761BC4 /* SF-Pro-Display-Medium.otf in Resources */,
+				F2AF3B492A447BA600FE22B4 /* Santral-Bold.ttf in Resources */,
+				F2AF3B402A447BA600FE22B4 /* Assets.xcassets in Resources */,
+				F2AF3B4B2A447BA600FE22B4 /* Avenir Next Medium.ttf in Resources */,
 				F28F42C829FAD61E00CF9D78 /* InfoPlist.strings in Resources */,
-				F24A61822A41D4C500761BC4 /* SF-Pro-Display-Bold.otf in Resources */,
 				F28F42C929FAD61E00CF9D78 /* Localizable.stringsdict in Resources */,
-				F24A61892A41D4C500761BC4 /* Santral-SemiBold.ttf in Resources */,
 				F28F42D329FAD61E00CF9D78 /* Images.xcassets in Resources */,
 				F28F42D429FAD61E00CF9D78 /* ConfigDev.xcconfig in Resources */,
-				F24A61842A41D4C500761BC4 /* Santral-Light.ttf in Resources */,
+				F2AF3B442A447BA600FE22B4 /* SF-Pro-Display-Medium.otf in Resources */,
+				F2AF3B412A447BA600FE22B4 /* Avenir Next Demi Bold.ttf in Resources */,
 				F28F42CE29FAD61E00CF9D78 /* ConfigProd.xcconfig in Resources */,
 				F28F404929FAD61C00CF9D78 /* LaunchScreen.xib in Resources */,
-				F221EBC72A029017005355F6 /* clients.json in Resources */,
+				F2AF3B4A2A447BA600FE22B4 /* Santral-SemiBold.ttf in Resources */,
 				F28F404629FAD61C00CF9D78 /* dark-sketch.css in Resources */,
-				F24A61882A41D4C500761BC4 /* Santral-Bold.ttf in Resources */,
+				F2AF3B482A447BA600FE22B4 /* Santral-Regular.ttf in Resources */,
+				F2AF3B452A447BA600FE22B4 /* Santral-Light.ttf in Resources */,
 				F28F42D029FAD61E00CF9D78 /* ConfigStaging.xcconfig in Resources */,
 				F221EBAC2A02878A005355F6 /* GoogleService-Info-Prod.plist in Resources */,
-				F24A617F2A41D4C500761BC4 /* Assets.xcassets in Resources */,
+				F2AF3B422A447BA600FE22B4 /* SF-Pro-Display-Regular.otf in Resources */,
 				F29F856C2A2658BC007F8938 /* GoogleService-Info-Dev.plist in Resources */,
-				F24A61812A41D4C500761BC4 /* SF-Pro-Display-Regular.otf in Resources */,
-				F24A61852A41D4C500761BC4 /* SF-Pro-Display-Semibold.otf in Resources */,
-				F24A61862A41D4C500761BC4 /* Avenir Next Regular.ttf in Resources */,
-				F24A61802A41D4C500761BC4 /* Avenir Next Demi Bold.ttf in Resources */,
-				F24A618A2A41D4C500761BC4 /* Avenir Next Medium.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3781,7 +3750,6 @@
 				F28AA1F12A4323D400F8F01E /* ClientListFilters.swift in Sources */,
 				F28AA2602A4323D400F8F01E /* ClientTimelineV1.swift in Sources */,
 				F28AA2D92A4323D500F8F01E /* CategoriesReduceResult.swift in Sources */,
-				F221EBC52A029017005355F6 /* MockClientListAdapter.swift in Sources */,
 				F29F855A2A24AAAE007F8938 /* NotesAndPreferencesScene.swift in Sources */,
 				F28AA3572A4323D500F8F01E /* DeleteAppointmentsV1AppointmentsAppointmentId.swift in Sources */,
 				F2A8828B2A0A919D00EDCC5F /* JewelryBoxRouter.swift in Sources */,
@@ -3827,7 +3795,6 @@
 				F28AA14A2A4323D300F8F01E /* ClientControllerFindOpportunitiesOneOperationResponse.swift in Sources */,
 				F28AA1462A4323D300F8F01E /* GetProductsV1ProductsOperationResponse.swift in Sources */,
 				F28AA25C2A4323D400F8F01E /* ClientOutreachJSendSuccess.swift in Sources */,
-				F24A617E2A41D4C500761BC4 /* GeneratedStylist.swift in Sources */,
 				F23C7DB32A1A3CA900EF22C5 /* SMSComposerViewController.swift in Sources */,
 				F29F85642A24DA8F007F8938 /* NotesAndPreferencesTabFormRouteDescriptor.swift in Sources */,
 				F28AA23D2A4323D400F8F01E /* Channel.swift in Sources */,
@@ -3915,7 +3882,6 @@
 				F28AA33F2A4323D500F8F01E /* ClientsControllerFindTimelineOneV1.swift in Sources */,
 				F28AA3592A4323D500F8F01E /* ClientListsControllerGetIOSForms.swift in Sources */,
 				F28AA38C2A4323D500F8F01E /* InteractionsControllerDelete.swift in Sources */,
-				F221EBC22A029017005355F6 /* ClientMemberDisplayable+Examples.swift in Sources */,
 				F28AA35F2A4323D500F8F01E /* ClientsControllerFindTimelineOneV2.swift in Sources */,
 				F28AA2B42A4323D400F8F01E /* FormFieldSinglePicklistValue.swift in Sources */,
 				F28AA20F2A4323D400F8F01E /* ColorAttributeHexCode.swift in Sources */,
@@ -3955,7 +3921,6 @@
 				F28AA1532A4323D300F8F01E /* TranslationsControllerFindAllOperationResponse.swift in Sources */,
 				F28AA1372A4323D300F8F01E /* GetAppointmentsV1AppointmentsAppointmentIdOperationResponse.swift in Sources */,
 				F28AA3152A4323D500F8F01E /* TransactionsJSendSuccessPluginResponse.swift in Sources */,
-				F221EBCD2A029494005355F6 /* MockClientCreateAdapter.swift in Sources */,
 				F28AA2D62A4323D500F8F01E /* AppointmentTerritory.swift in Sources */,
 				F28AA1712A4323D400F8F01E /* ClientListsControllerPutOperationResponse.swift in Sources */,
 				F28AA2D52A4323D500F8F01E /* ProductStockDetails.swift in Sources */,
@@ -4109,6 +4074,7 @@
 				F28AA1A62A4323D400F8F01E /* InteractionsControllerUpdateInteractionV3OperationResponse.swift in Sources */,
 				F28AA24E2A4323D400F8F01E /* ClientPreferencesTabSectionRecord.swift in Sources */,
 				F28AA2642A4323D400F8F01E /* TypedValueNumber.swift in Sources */,
+				F2AF3B4C2A447BA600FE22B4 /* GeneratedStylist.swift in Sources */,
 				F28AA32E2A4323D500F8F01E /* JSONDecoder+Date.swift in Sources */,
 				F28AA1ED2A4323D400F8F01E /* Address.swift in Sources */,
 				F2C626792A40B0A3000215D0 /* LoadableClientListStore.swift in Sources */,
@@ -4131,7 +4097,6 @@
 				F28AA3772A4323D500F8F01E /* FiltersControllerFindAll.swift in Sources */,
 				F2E5D1792A309F7F0000604D /* AnyFormData+Number.swift in Sources */,
 				F202E9FF2A2361AF0005C741 /* LanguageSelectionScene.swift in Sources */,
-				F221EBC82A029017005355F6 /* ClientDTO.swift in Sources */,
 				F28F42CC29FAD61E00CF9D78 /* SceneDelegate+DeepLinks.swift in Sources */,
 				F28AA3192A4323D500F8F01E /* ClientTimelineActions.swift in Sources */,
 				F28AA10B2A4323D300F8F01E /* ImagePicklistValueRepresentation.swift in Sources */,
@@ -4190,7 +4155,6 @@
 				F28AA2B22A4323D400F8F01E /* ClientKPIJSendSuccess.swift in Sources */,
 				F28AA2962A4323D400F8F01E /* Sort.swift in Sources */,
 				F28AA3B02A4323D500F8F01E /* UploadAssetResponse.swift in Sources */,
-				F221EBCC2A029494005355F6 /* MockEditClientAdapter.swift in Sources */,
 				F28AA1772A4323D400F8F01E /* NpsControllerFindOneOperationResponse.swift in Sources */,
 				F28AA1D92A4323D400F8F01E /* ClientLists.swift in Sources */,
 				F202EA002A2361AF0005C741 /* LanguageSelectionViewModel.swift in Sources */,
@@ -4249,7 +4213,6 @@
 				F28AA3B12A4323D500F8F01E /* EmptyJSON.swift in Sources */,
 				F2124D212A03E928005A39DE /* JewelryBoxScene.swift in Sources */,
 				F202E9FC2A2361AF0005C741 /* TemplateSelectionRouter.swift in Sources */,
-				F202EA172A2361DB0005C741 /* MockOutreachAdapter.swift in Sources */,
 				F28AA27A2A4323D400F8F01E /* TypedValuePicklist.swift in Sources */,
 				F28AA1CE2A4323D400F8F01E /* ClientTimelineActionsContentV2.swift in Sources */,
 				F202E9FA2A2361AF0005C741 /* TemplateSelectionViewController.swift in Sources */,
@@ -4274,7 +4237,6 @@
 				F28AA24F2A4323D400F8F01E /* NotificationRequestItem.swift in Sources */,
 				F28AA3012A4323D500F8F01E /* InteractionProductCuratorCreationMetadata.swift in Sources */,
 				F28AA1602A4323D300F8F01E /* DeleteAppointmentsV1AppointmentsAppointmentIdOperationResponse.swift in Sources */,
-				F221EBC92A029017005355F6 /* MockTimelineClientEventAdapter.swift in Sources */,
 				F28AA2DC2A4323D500F8F01E /* ClientPreferencesJSendSuccessClientPreferencesJSendSuccessPluginResponse.swift in Sources */,
 				F28AA3792A4323D500F8F01E /* InteractionsControllerFindAllV2.swift in Sources */,
 				F28AA25B2A4323D400F8F01E /* JewelleryBoxBreakdown.swift in Sources */,
@@ -4317,7 +4279,6 @@
 				F28AA27E2A4323D400F8F01E /* ClientListJSendSuccess.swift in Sources */,
 				F28AA2B62A4323D400F8F01E /* FormFieldHideAction.swift in Sources */,
 				F28AA1B82A4323D400F8F01E /* BreakdownMultiValueCircular.swift in Sources */,
-				F221EBC62A029017005355F6 /* MockTransactionAdapter.swift in Sources */,
 				F28AA1792A4323D400F8F01E /* CurationControllerFindOneOperationResponse.swift in Sources */,
 				F28AA21C2A4323D400F8F01E /* InteractionProductShareMetadata.swift in Sources */,
 				F28AA1D72A4323D400F8F01E /* Translation.swift in Sources */,
@@ -4378,7 +4339,6 @@
 				F2004B6D2A02A20C00FAA5B2 /* PagedClientListsView.swift in Sources */,
 				F28AA19C2A4323D400F8F01E /* PreferencesControllerGetFormSchemaOperationResponse.swift in Sources */,
 				F28AA18F2A4323D400F8F01E /* TransactionsControllerJewelleryBoxOrderLineOperationResponse.swift in Sources */,
-				F221EBC32A029017005355F6 /* MockClientsAdapter.swift in Sources */,
 				F28F404A29FAD61C00CF9D78 /* EmptyScene.swift in Sources */,
 				F28AA31F2A4323D500F8F01E /* FormFieldSinglePicklistBaseValue.swift in Sources */,
 				F28AA2D72A4323D500F8F01E /* TypedValueMultiPicklist.swift in Sources */,
@@ -4625,7 +4585,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "$(BUNDLE_DISPLAY_NAME)";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tiffany Clienteling Dev";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Video Consultation requires access to your microphone";
@@ -4635,8 +4595,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -4645,10 +4604,13 @@
 				MARKETING_VERSION = 0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios.staging";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Staging;
 		};
@@ -4821,7 +4783,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "$(BUNDLE_DISPLAY_NAME)";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tiffany Clienteling Dev";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Video Consultation requires access to your microphone";
@@ -4831,8 +4793,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -4842,10 +4803,13 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.balink.brilliance.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Dev;
 		};
@@ -4862,7 +4826,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "$(BUNDLE_DISPLAY_NAME)";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tiffany Clienteling Dev";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Video Consultation requires access to your microphone";
@@ -4872,8 +4836,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -4883,9 +4846,12 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -5045,7 +5011,7 @@
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "$(BUNDLE_DISPLAY_NAME)";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tiffany Clienteling Dev";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Video Consultation requires access to your microphone";
@@ -5055,8 +5021,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -5067,10 +5032,13 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Tiffany Brilliance Development";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = "Dev Release";
 		};

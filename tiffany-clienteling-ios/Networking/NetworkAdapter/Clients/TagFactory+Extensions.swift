@@ -9,6 +9,21 @@ import Foundation
 import StylableSwiftUI
 import MaisonKitUI
 import MaisonKit
+import SwiftUI
+
+public extension Tag {
+
+    /// A convenience to create a `Tag` for with the 'icon-mine' image identifier.
+    static func rombo(type: TagFactory.DiamondType) -> some View {
+        return Tag(icon: .styledImage(identifier: type.icon))
+            .tagStyle(PlainTagStyle())
+    }
+}
+struct PlainTagStyle: TagStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.icon?.frame(width: 16, height: 16)
+    }
+}
 
 extension TagFactory {
     public enum DiamondType: String {

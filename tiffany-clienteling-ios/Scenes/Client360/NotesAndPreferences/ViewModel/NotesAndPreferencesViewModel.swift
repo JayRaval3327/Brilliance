@@ -25,6 +25,8 @@ final class NotesAndPreferencesViewModel: ObservableObject {
         static let updateSuccessText = MKLocalizedString("Updated preference", comment: "Text to show when the preference was updated successfully")
         static let deleteSuccessText = MKLocalizedString("Deleted Preference", comment: "Text to show when the preference was deleted successfully")
         static let createSuccessText = MKLocalizedString("Added a new preference", comment: "Text to show when the preference was created successfully")
+        static let emptyDataTitle = MKLocalizedString("No preferences found", comment: "text to show when preferences and notes are empty")
+        static let emptyDataSubtitle = MKLocalizedString("There are no preferences in this section. If you want, you may add some.", comment: "subtitle to show when preferences and notes are empty")
     }
     
     var selectedTab: NotesAndPreferencesDisplayable.Tab? {
@@ -80,4 +82,11 @@ final class NotesAndPreferencesViewModel: ObservableObject {
         }
     }
     
+    func getEmptyPreferencesViewModel(for recordTypeId: String) -> AuxiliaryViewModel {
+        return .emptyDataModel(title: Labels.emptyDataTitle,
+                               subtitle:Labels.emptyDataSubtitle,
+                               buttonData: ButtonData(label: "Add a new preference", icon: "icon-add", action: { [weak self] in
+            self?.didTapCreateNew(recordTypeId: recordTypeId)
+        }))
+    }
 }

@@ -4359,6 +4359,10 @@ extension Stylist {
             $0
                 .background(Color(red: 0.9, green: 0.95, blue: 0.94, opacity: 1).overlay(Color(red: 0.94, green: 0.94, blue: 0.94, opacity: 1)).overlay(Image("c80a0f85526b77a2b51e37b4a5724b134ab2762c", bundle: nil).resizable().aspectRatio(contentMode: .fill)))
         }
+        stylist.addStyle(identifier: "image[placeholder]/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 1).overlay(Image("d1dfb56cf342436cb051370564838256ff90c98b", bundle: nil).resizable().aspectRatio(contentMode: .fill)).overlay(Color(red: 1, green: 1, blue: 1, opacity: 0.5)))
+        }
         stylist.addStyle(identifier: "indicator/background") {
             $0
                 .background(Color(red: 0.18, green: 0.73, blue: 0.74, opacity: 1))
@@ -9431,6 +9435,12 @@ extension UIKitStyleContainer {
                     return [
                             .backgroundColor(UIColor(red: 0.9019607843137255, green: 0.9490196078431372, blue: 0.9411764705882353, alpha: 1)),
                             .backgroundColor(UIColor(red: 0.9411764705882353, green: 0.9411764705882353, blue: 0.9411764705882353, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "image[placeholder]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 0.5))
                     ]
                 }
                 container.addProperty(identifier: "indicator/background") {
