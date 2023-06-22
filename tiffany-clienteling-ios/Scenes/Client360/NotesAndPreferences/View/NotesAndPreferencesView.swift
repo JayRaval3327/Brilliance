@@ -12,6 +12,10 @@ import MaisonKit
 
 struct NotesAndPreferencesView: View {
 
+    private enum Labels {
+        static let addNewPreferencesButtonText = MKLocalizedString("notes-and-preferences.sections.buttons.add-preference.title", comment: "The text of the button to add a new preferences")
+    }
+
     @ObservedObject private var viewModel: NotesAndPreferencesViewModel
 
     init(viewModel: NotesAndPreferencesViewModel) {
@@ -141,7 +145,7 @@ struct NotesAndPreferencesView: View {
     }
     
     private func buildAddButton(recordTypeId: String) -> some View {
-        TertiaryButton(buttonData: ButtonData(label: "Add New",
+        TertiaryButton(buttonData: ButtonData(label: Labels.addNewPreferencesButtonText,
                                               icon: "icon-add",
                                               action: {
             self.viewModel.didTapCreateNew(recordTypeId: recordTypeId)

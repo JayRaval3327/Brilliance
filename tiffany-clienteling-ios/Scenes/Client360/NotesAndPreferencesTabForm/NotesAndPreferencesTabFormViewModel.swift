@@ -30,14 +30,14 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
 
     private enum Labels {
         
-        static let alertConfirmationDeleteButtonTitle = MKLocalizedString("client-list.form.alert.delete-confirmation.button.title",
-                                                                          comment: "Title for button when deleting a client list")
-        static let alertConfirmationDeleteTitle = MKLocalizedString("client-list.form.alert.delete-confirmation.title",
-                                                                    comment: "Title for the alert when deleting a list")
-        static let alertConfirmationDeleteMessage = MKLocalizedString("client-list.form.alert.delete-confirmation.message",
-                                                                      comment: "Message for the alert when deleting a list")
-        static let toastClientDeletionErrorTitleFormat = MKLocalizedString("client-list.form.toast.error.title",
-                                                                           comment: "Title for the toast shown when deleting a client list fails")
+        static let alertConfirmationDeleteButtonTitle = MKLocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.button.title",
+                                                                          comment: "Title for button when deleting a preference")
+        static let alertConfirmationDeleteTitle = MKLocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.title",
+                                                                    comment: "Title for the alert when deleting a preference")
+        static let alertConfirmationDeleteMessage = MKLocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.message",
+                                                                      comment: "Message for the alert when deleting a preference")
+        static let toastPreferenceDeletionErrorTitleFormat = MKLocalizedString("client360.notes-and-preferences.form.toast.error.title",
+                                                                           comment: "Title for the toast shown when deleting a preference fails")
     }
     
     init(router: GenericFormRouter,
@@ -122,7 +122,7 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
                 self.deleteTask = nil
                 self.onDone(.delete)
             } catch {
-                let title = String(format: Labels.toastClientDeletionErrorTitleFormat, error.localizedDescription)
+                let title = String(format: Labels.toastPreferenceDeletionErrorTitleFormat, error.localizedDescription)
                 ToastView.show(text: title, style: .error)
             }
         }

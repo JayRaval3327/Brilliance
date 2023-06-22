@@ -13,10 +13,10 @@ import Combine
 final class NotesAndPreferencesTabFormViewController: StylableViewController<NotesAndPreferencesTabFormView> {
     
     private enum Labels {
-        static let navigationBarCancelTitle = MKLocalizedString("outreach-selection.navigation-bar.cancel.title",
-                                                                comment: "Cancel button shown in the navigation bar of the outreach selection screen")
-        static let navigationTitle = MKLocalizedString("Preferences Form",
-                                                                comment: "Title shown in the navigation bar of the outreach selection screen")
+        static let navigationBarCancelTitle = MKLocalizedString("notes-and-preferences.form.navigation-bar.cancel.title",
+                                                                comment: "Cancel button shown in the navigation bar of the notes and preferences form screen")
+        static let navigationTitle = MKLocalizedString("notes-and-preferences.form.navigation-bar.title",
+                                                                comment: "Title shown in the navigation bar of the notes and preferences form screen")
     }
     
     var viewModel: NotesAndPreferencesTabFormViewModel! {
