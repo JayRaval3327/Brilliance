@@ -17,6 +17,8 @@ final class NotesAndPreferencesTabFormViewController: StylableViewController<Not
                                                                 comment: "Cancel button shown in the navigation bar of the notes and preferences form screen")
         static let navigationTitle = MKLocalizedString("notes-and-preferences.form.navigation-bar.title",
                                                                 comment: "Title shown in the navigation bar of the notes and preferences form screen")
+        static let saveButtonTitle = MKLocalizedString("notes-and-preferences.form.navigation-bar.trailing.save",
+                                                       comment: "The title of the save button when creating/editing a preferences")
     }
     
     var viewModel: NotesAndPreferencesTabFormViewModel! {
@@ -48,10 +50,6 @@ final class NotesAndPreferencesTabFormViewController: StylableViewController<Not
     }
     
     private func configureLeadingBarButton() {
-//        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.navigationBarCancelTitle),
-//                                                   action: { [weak self] in
-//            self?.viewModel.didTapCancel()
-//        }))
         self.viewModel.$isSaving
             .map { !$0 }
             .sink { [weak self] isEnabled in
@@ -74,7 +72,7 @@ final class NotesAndPreferencesTabFormViewController: StylableViewController<Not
                 if isSaving {
                     self.setRightBarButtonItem(.loading)
                 } else  {
-                    self.setRightBarButtonItem(NavigationButton(title: .text("Save"),
+                    self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveButtonTitle),
                                                                 isEnabled: isEnabled,
                                                                 action: self.didTapSave))
                 }

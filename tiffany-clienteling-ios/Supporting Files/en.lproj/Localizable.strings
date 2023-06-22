@@ -82,6 +82,8 @@
 "notes-and-preferences.form.navigation-bar.cancel.title" = "Cancel";
 /* Title shown in the navigation bar of the notes and preferences form screen */
 "notes-and-preferences.form.navigation-bar.title" = "Edit Preference";
+/* The title of the save button when creating/editing a preferences */
+"notes-and-preferences.form.navigation-bar.trailing.save" = "Save";
 /* The text of the button to add a new preferences */
 "notes-and-preferences.sections.buttons.add-preference.title" = "Add New";
 /* Title for the navigation bar button that cancel the asset selection */
@@ -139,7 +141,7 @@
 /* The title for pay by link */
 "payment-information.pay-by-link.title" = "Pay by link";
 /* Title of the delete list button */
-"preference.edit.button.delete" = "preference.edit.button.delete";
+"preference.edit.button.delete" = "Delete Preference";
 /* The text to show for the sort done button in product lists */
 "product-list.sort.done.title" = "product-list.sort.done.title";
 /* The text to show for the sort button in product lists */
