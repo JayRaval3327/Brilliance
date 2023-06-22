@@ -47,7 +47,9 @@ final class AddProductViewController: StylableViewController<AddProductView> {
             self?.viewModel.didTapClose()
         }))
         
-        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveTitle), action: {}))
+        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveTitle), action: { [weak self] in
+            self?.viewModel.didTapSave()
+        }))
     }
 }
 

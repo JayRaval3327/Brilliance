@@ -10,11 +10,13 @@ struct AddProductScene: Scene {
     
     private let opportunityId: String
     private let onCancel: ((UIViewController) -> Void)
-    
+    private let onDone: (_ didSave: Bool) -> Void
     init(opportunityId: String,
-         onCancel: @escaping ((UIViewController) -> Void)) {
+         onCancel: @escaping ((UIViewController) -> Void),
+         onDone: @escaping (Bool) -> Void) {
         self.opportunityId = opportunityId
         self.onCancel = onCancel
+        self.onDone = onDone
     }
 
     func createViewController() -> AddProductViewController {
@@ -30,7 +32,14 @@ struct AddProductScene: Scene {
         }
         
         let router = DefaultAddProductRouter(controller: controller, factory: factory)
-        let viewModel = AddProductViewModel(opportunityId: opportunityId, router: router, onCancel: onCancelAction)
+        let viewModel = AddProductViewModel(opportunityId: opportunityId, router: router, onCancel: onCancelAction){ [weak controller] result in
+            controller?.dismiss(animated: true) {
+                switch result {
+                case .save(success: let success):
+                    self.onDone(success)
+                }
+            }
+        }
         controller.viewModel = viewModel
         
         controller.searchController = factory.createSearchController(searchResultsController: nil)
