@@ -203,16 +203,15 @@ private extension ClientListSections {
             let list = self.personal.clientLists.remove(at: index)
             return .deletePersonalList(index: Int(index), list: list)
         } else {
-            let sections = self.allSections.filter { section in
-                section.clientListSectionDisplayable.clientLists.contains { $0.id == id }
-            }
-            guard !sections.isEmpty else { return nil }
+            var sections = self.allSections
+            guard sections.flatMap(\.clientListSectionDisplayable.clientLists).contains(where: { $0.id == id }) else { return nil }
             let deletions: [ReversibleOperation.Deletion] = sections.indices.reduce(into: []) { partialResult, sectionIndex in
                 if let listIndex = sections[sectionIndex].clientListSectionDisplayable.clientLists.firstIndex(where: { $0.id == id }) {
-                    let list = self.allSections[sectionIndex].clientListSectionDisplayable.clientLists.remove(at: listIndex)
+                    let list = sections[sectionIndex].clientListSectionDisplayable.clientLists.remove(at: listIndex)
                     partialResult.append(ReversibleOperation.Deletion(sectionIndex: sectionIndex, listIndex: listIndex, list: list))
                 }
             }
+            self.allSections = sections
             return .deleteList(deletions: deletions)
         }
     }
