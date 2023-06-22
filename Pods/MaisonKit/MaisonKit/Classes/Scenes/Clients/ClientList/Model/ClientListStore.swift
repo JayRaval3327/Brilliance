@@ -126,7 +126,7 @@ extension ClientListStore: ClientListStoring {
                 // So the logic is:
                 // if there is a tab ID always merge
                 // if there is no tab ID only merge if there is a cursor
-                self?.clientLists?.updateList(clientList: members, tabID: tabID, merge: (tabID != nil || cursor != nil))
+                self?.clientLists?.updateList(clientList: members, sectionID: nil, tabID: tabID, merge: (tabID != nil || cursor != nil))
         }.store(in: &self.cancellables)
         return publisher
     }
@@ -157,7 +157,7 @@ extension ClientListStore: ClientListStoring {
                 case .failure:
                     break
                 case .success(let displayable):
-                    self.clientLists?.updateList(clientList: displayable, tabID: nil, merge: false)
+                    self.clientLists?.updateList(clientList: displayable, sectionID: sectionID, tabID: nil, merge: false)
                 }
             }).eraseToAnyPublisher()
     }
@@ -189,7 +189,7 @@ private extension ClientListSections {
         return .deleteList(index: Int(index), list: list)
     }
 
-    mutating func updateList(clientList: ClientListDisplayable, tabID: String?, merge: Bool) {
+    mutating func updateList(clientList: ClientListDisplayable, sectionID: String?, tabID: String?, merge: Bool) {
         // Updating the lists can mean one of two things:
         // 1. Update a featured list
         // 2. Update a personal client list
@@ -198,8 +198,17 @@ private extension ClientListSections {
 
         // If we find the client list in the sections
         let isInPersonalLists = self.personal.clientLists.contains(where: { $0.id == clientList.id })
+        let isInAllSections = self.allSections.flatMap(\.clientListSectionDisplayable.clientLists).contains { $0.id == clientList.id }
 
         if !isInPersonalLists {
+            guard isInAllSections else {
+                if let sectionIndex = self.allSections.firstIndex(where: { $0.clientListSectionDisplayable.id == sectionID }) {
+                    self.allSections[sectionIndex].clientListSectionDisplayable.clientLists.append(clientList)
+                } else {
+                    self.personal.clientLists.append(clientList)
+                }
+                return
+            }
             var sections = self.allSections
             for enumeration in sections.enumerated() {
                 var section = enumeration.element
@@ -221,25 +230,20 @@ private extension ClientListSections {
                 }
             }
             self.allSections = sections
-        } else {
+        } else if let row = self.personal.clientLists.firstIndex(where: {$0.id == clientList.id}) {
             // If the list wasn't found in the featured lists, it must be in the personal lists
-            if let row = self.personal.clientLists.firstIndex(where: {$0.id == clientList.id}) {
-                // If we are being asked to merge the current list with the given list (this is usually during pagination events)
-                if merge {
-                    // We want to merge only the members, the rest of the list remains as-is.
-                    let members = clientList.mode.getAllMembers(tabID: tabID)
-                    // Add the members to the list we found
-                    self.personal.clientLists[row].addMembersToList(members, tabID: tabID)
-                } else {
-                    // If we are not merging, replace the whole list
-                    self.personal.clientLists[row] = clientList
-                }
-                // Update the cursor for whatever mode we are in
-                self.personal.clientLists[row].updateCursorIfNecessary(clientList: clientList, tabID: tabID)
+            // If we are being asked to merge the current list with the given list (this is usually during pagination events)
+            if merge {
+                // We want to merge only the members, the rest of the list remains as-is.
+                let members = clientList.mode.getAllMembers(tabID: tabID)
+                // Add the members to the list we found
+                self.personal.clientLists[row].addMembersToList(members, tabID: tabID)
             } else {
-                // If we couldn't find the list in the personal lists we are creating a new list, so add it to the end of the personal lists
-                self.personal.clientLists.append(clientList)
+                // If we are not merging, replace the whole list
+                self.personal.clientLists[row] = clientList
             }
+            // Update the cursor for whatever mode we are in
+            self.personal.clientLists[row].updateCursorIfNecessary(clientList: clientList, tabID: tabID)
         }
     }
     // swiftlint:disable:next cyclomatic_complexity

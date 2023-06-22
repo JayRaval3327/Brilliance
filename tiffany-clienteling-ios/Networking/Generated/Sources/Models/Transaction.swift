@@ -15,7 +15,7 @@ struct Transaction: Codable, Equatable {
     let id: String
     let itemCount: Int
     let items: [TransactionItem]?
-    let price: TypedValue?
+    let price: TypedValue1?
     let storeName: String
     let title: String
 
@@ -32,7 +32,7 @@ struct Transaction: Codable, Equatable {
         case title = "title"
     }
 
-    init(advisorName: String? = nil, clientId: String, clientName: String? = nil, datetime: ISO8601DateTime, id: String, itemCount: Int, items: [TransactionItem]? = nil, price: TypedValue? = nil, storeName: String, title: String) {
+    init(advisorName: String? = nil, clientId: String, clientName: String? = nil, datetime: ISO8601DateTime, id: String, itemCount: Int, items: [TransactionItem]? = nil, price: TypedValue1? = nil, storeName: String, title: String) {
         self.advisorName = advisorName
         self.clientId = clientId
         self.clientName = clientName
@@ -54,7 +54,7 @@ struct Transaction: Codable, Equatable {
         self.id = try container.mkDecode(String.self, forKey: .id)
         self.itemCount = try container.mkDecode(Int.self, forKey: .itemCount)
         self.items = try container.mkDecodeIfPresent([TransactionItem].self, forKey: .items)
-        self.price = try container.mkDecodeIfPresent(TypedValue.self, forKey: .price)
+        self.price = try container.mkDecodeIfPresent(TypedValue1.self, forKey: .price)
         self.storeName = try container.mkDecode(String.self, forKey: .storeName)
         self.title = try container.mkDecode(String.self, forKey: .title)
     }

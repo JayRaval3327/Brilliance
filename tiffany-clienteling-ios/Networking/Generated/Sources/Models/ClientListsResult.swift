@@ -13,17 +13,20 @@ struct ClientListsResult: Codable, Equatable {
         let clientLists: [ClientList]
         let isEditable: Bool
         let listLevel: ListLevel
+        let translationListLevel: TranslationListLevel
 
         enum CodingKeys: String, CodingKey {
             case clientLists = "clientLists"
             case isEditable = "isEditable"
             case listLevel = "listLevel"
+            case translationListLevel = "translationListLevel"
         }
 
-        init(clientLists: [ClientList], isEditable: Bool, listLevel: ListLevel) {
+        init(clientLists: [ClientList], isEditable: Bool, listLevel: ListLevel, translationListLevel: TranslationListLevel) {
             self.clientLists = clientLists
             self.isEditable = isEditable
             self.listLevel = listLevel
+            self.translationListLevel = translationListLevel
         }
 
         init(from decoder: Decoder) throws {
@@ -31,6 +34,7 @@ struct ClientListsResult: Codable, Equatable {
             self.clientLists = try container.mkDecode([ClientList].self, forKey: .clientLists)
             self.isEditable = try container.mkDecode(Bool.self, forKey: .isEditable)
             self.listLevel = try container.mkDecode(ListLevel.self, forKey: .listLevel)
+            self.translationListLevel = try container.mkDecode(TranslationListLevel.self, forKey: .translationListLevel)
         }
     }
 

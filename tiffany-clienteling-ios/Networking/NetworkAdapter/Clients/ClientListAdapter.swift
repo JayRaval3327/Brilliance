@@ -157,7 +157,7 @@ extension ClientMemberDisplayable {
 extension ClientListSections {
     init(from result: ClientListsResult) {
         let clientListSections = result.clientLists.filter { $0.listLevel != .personal}.map { section in
-            let clientListSection = ClientListSectionDisplayable(title: section.listLevel.rawValue,
+            let clientListSection = ClientListSectionDisplayable(title: section.translationListLevel.rawValue,
                                                                  actions: section.isEditable ? [.createStaticAndDynamicListsMenuAction()] : [],
                                                                  listTypeIdentifier: section.listLevel.rawValue,
                                                                  clientLists: section.clientLists.map {

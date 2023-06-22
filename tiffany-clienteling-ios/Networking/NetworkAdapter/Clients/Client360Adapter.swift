@@ -5,18 +5,18 @@ import Combine
 import MaisonKit
 import StylableSwiftUI
 import MaisonKitUI
+import SwiftUI
 
 extension NetworkAdapter: Client360Adapter {
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
-        let publisher = self.updateClientHeader(for: clientId)
-
-        return publisher.mapToResultViewModel(responseMap: { response in
-            switch response {
-            case .success(let header):
-                return Client360Displayable.Header(header)
-            case .failure(let error): throw error
-            }
-        })
+        self.clientHeaderStore.retrieveOrCreatePublisher(objectID: clientId)
+            .mapToResultViewModel(responseMap: { response in
+                switch response {
+                case .success(let header):
+                    return Client360Displayable.Header(header)
+                case .failure(let error): throw error
+                }
+            })
     }
 
     func getClientDetails(clientId: String) -> AnyPublisher<Result<Client360Displayable.Details, ErrorDisplayable>, Error> {
@@ -60,11 +60,7 @@ extension NetworkAdapter: Client360Adapter {
     }
 
     func getPreferences(clientId: String) -> AnyPublisher<Result<Client360Displayable.Preferences, ErrorDisplayable>, Error> {
-        return self.networking.preferencesControllerFindPreferencesOne(clientId: clientId)
-            .unwrapDefaultSuccessResponse()
-            .mapToResultViewModel { preferences in
-                return Client360Displayable.Preferences(items: [])
-            }
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }
 
     func getAvailableTimelineActions(clientId: String) -> AnyPublisher<Result<[ContextualAction], ErrorDisplayable>, Error> {
@@ -85,16 +81,24 @@ extension NetworkAdapter: Client360Adapter {
         var actions: [MenuAction] = [
             .additionalInformationAction(clientId: clientId, clientName: nil),
             .notesAndPreferencesAction(clientId: clientId),
-            .opportunitiesAction(clientId: clientId),
-            .jewelryBoxAction(clientID: clientId)
+            .opportunitiesAction(clientId: clientId)
         ]
         if Features.manager.isEnabled(.bookAnAppointment) {
             actions.append(.bookAppointmentAction(clientId: clientId))
         }
-
-        return Just(actions).eraseToAnyPublisher()
+        
+        let publisher = self.updateClientHeader(for: clientId)
+            .map { [actions] result in
+                guard case .success(let header) = result, let clientNumber = header.clientNumber else {
+                    return actions
+                }
+                return actions + [.jewelryBoxAction(clientNumber: clientNumber)]
+            }
+        return Just(actions)
+            .merge(with: publisher)
+            .eraseToAnyPublisher()
     }
-
+    
     func getClientIsContactable(clientID: String) -> AnyPublisher<Bool, Error> {
         return self.getClientOutreachChannels(clientID: clientID, channelTypes: [.voice, .text])
             .map {
@@ -102,7 +106,7 @@ extension NetworkAdapter: Client360Adapter {
                 return !entries.isEmpty
             }.eraseToAnyPublisher()
     }
-
+    
     func confirmTimelineItem(interactionID: String, action: TimelineEntryConfirmationAction) -> VoidResultPublisher {
         switch action {
         case .confirm:

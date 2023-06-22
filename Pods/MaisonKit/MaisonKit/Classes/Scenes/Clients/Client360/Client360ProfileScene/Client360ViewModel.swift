@@ -129,6 +129,7 @@ public final class Client360ViewModel: ObservableObject {
             group.addTask { await self.refreshAvailableTimelineActions() }
             group.addTask { await self.refreshContactabilityStatus() }
             group.addTask { await self.refreshNavigationBarActions() }
+            group.addTask { await self.refreshDynamicView() }
         }
     }
 
@@ -243,6 +244,28 @@ extension Client360ViewModel {
         self.taskCache[#function] = task.eraseToAnyTask()
     }
 
+    @MainActor
+    private func updateHeaderInformation(_ result: Result<Client360Displayable.Header, ErrorDisplayable>) {
+        self.headerInfo = ResultState.fromResult(result: result)
+        self.title = result.value?.clientName
+    }
+
+    @MainActor
+    private func setHeaderError(_ error: Error) {
+        self.headerInfo = .failed(ErrorDisplayable(error))
+    }
+}
+
+// MARK: - Fetch & listen dynamic view
+extension Client360ViewModel {
+
+    @MainActor
+    private func refreshDynamicView() async {
+        let publisher = self.client360Adapter.createDynamicView(clientID: self.clientId)
+        self.dynamicView = await ResultState.fromAsyncPublisher(publisher)
+    }
+
+
     private func createDynamicView() {
         self.dynamicView = .loading(nil)
         self.client360Adapter.createDynamicView(clientID: self.clientId)
@@ -261,17 +284,6 @@ extension Client360ViewModel {
                 self?.dynamicView = .found(view)
             })
             .store(in: &cancellables)
-    }
-
-    @MainActor
-    private func updateHeaderInformation(_ result: Result<Client360Displayable.Header, ErrorDisplayable>) {
-        self.headerInfo = ResultState.fromResult(result: result)
-        self.title = result.value?.clientName
-    }
-
-    @MainActor
-    private func setHeaderError(_ error: Error) {
-        self.headerInfo = .failed(ErrorDisplayable(error))
     }
 }
 

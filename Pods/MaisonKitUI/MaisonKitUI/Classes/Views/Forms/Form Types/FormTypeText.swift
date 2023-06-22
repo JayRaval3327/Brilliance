@@ -5,13 +5,13 @@ import SwiftUI
 import StylableSwiftUI
 
 /// A form type for inputting text in either single or multi-line form.
-public struct FormTypeText: View {
+public struct FormTypeText<Icon: View>: View {
 
     @Binding private var value: String
     private let multiline: Bool
     private let placeholder: String?
     private let subtitle: String?
-    private let icon: ImageSource?
+    private let icon: Icon?
 
     /// Creates a new `FormTypeText` with the given parameters.
     /// Use this form type to allow the user to enter text information into the form.
@@ -22,18 +22,17 @@ public struct FormTypeText: View {
     ///   - multiline: A boolean that indicates whether or not this field should be a multi-line field. Defaults to `false`.
     ///   - placeholder: Optional. A placeholder text to display on the field. This is shown when the `value` binding's `isEmpty` var returns `true`. Defaults to `nil`.
     ///   - subtitle: Optional. A subtitle to display on the trailing edge of the field.
-    ///   - icon: Optional. The source of an image to display as an icon on the trailing edge of the view. If the `value` field is not empty this will
-    ///   be internally overridden to be a button with a clear icon.
+    ///   - icon: Optional. The view of an image to display as an icon on the trailing edge of the view.
     public init(value: Binding<String>,
                 multiline: Bool = false,
                 placeholder: String? = nil,
                 subtitle: String? = nil,
-                icon: ImageSource? = nil) {
+                @ViewBuilder icon: @escaping () -> Icon) {
         self._value = value
         self.multiline = multiline
         self.placeholder = placeholder
         self.subtitle = subtitle
-        self.icon = icon
+        self.icon = icon()
     }
 
     @ViewBuilder
@@ -60,6 +59,7 @@ public struct FormTypeText: View {
             HStack {
                 ZStack(alignment: .leading) {
                     self.textfield
+
                     if let placeholder, self.value.isEmpty {
                         Text(placeholder).style("title").allowsHitTesting(false)
                             .padding(.horizontal, 2)
@@ -71,22 +71,25 @@ public struct FormTypeText: View {
                         .style("subtitle")
                 }
                 if let icon {
-                    MaisonKitImage(source: icon)
-                        .frame(width: 20, height: 20)
-                } else if !self.value.isEmpty {
-                    self.clearButton
+                    icon.frame(width: 20, height: 20)
                 }
             }
             .style("background")
         }
     }
+}
 
-    private var clearButton: some View {
-        Button(action: { self.value = "" },
-               label: {
-            MaisonKitImage(source: .styledImage(identifier: "icon-clear"))
-                .frame(width: 20, height: 20)
-        })
+public extension FormTypeText where Icon == MaisonKitImage? {
+    init(value: Binding<String>,
+         multiline: Bool = false,
+         placeholder: String? = nil,
+         subtitle: String? = nil,
+         icon: ImageSource?) {
+        self._value = value
+        self.multiline = multiline
+        self.placeholder = placeholder
+        self.subtitle = subtitle
+        self.icon = icon.map { MaisonKitImage(source: $0) }
     }
 }
 
@@ -99,14 +102,23 @@ struct FormTypeText_Previews: PreviewProvider {
         @State private var value3: String = "Label + Subtitle"
         @State private var value4: String = "Label + Sub + Icon"
         @State private var value5: String = "Multiline label"
+        @State private var value6: String = "Loading"
 
         var body: some View {
             VStack {
-                FormTypeText(value: self.$value)
-                FormTypeText(value: self.$value2, placeholder: "Placeholder")
-                FormTypeText(value: self.$value3, subtitle: "Subtitle")
-                FormTypeText(value: self.$value4, subtitle: "Subtitle", icon: .system(name: "star"))
-                FormTypeText(value: self.$value5, multiline: true)
+                FormTypeText(value: self.$value) {}
+                FormTypeText(value: self.$value2, placeholder: "Placeholder") {}
+                FormTypeText(value: self.$value3, subtitle: "Subtitle") {}
+                FormTypeText(value: self.$value4, subtitle: "Subtitle") {
+                    MaisonKitImage(source: (.system(name: "star")))
+                        .frame(width: 20, height: 20)
+                }
+                FormTypeText(value: self.$value5, multiline: true) {}
+
+                FormTypeText(value: self.$value6,
+                             subtitle: "Subtitle Loading") {
+                    SpinnerView().unredacted()
+                }.redacted(true)
             }
         }
     }

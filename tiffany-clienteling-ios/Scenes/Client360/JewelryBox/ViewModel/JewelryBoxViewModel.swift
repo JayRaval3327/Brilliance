@@ -24,19 +24,23 @@ final class JewelryBoxViewModel: ObservableObject {
     @Published var selectedFilters: Set<JewelryBoxDisplayable.Filter> = []
     @Published private(set) var selectedSort: String?
 
-    private let clientId: String
+    private let clientNumber: String
     private let router: any JewelryBoxRouter
     
-    init(clientId: String, router: any JewelryBoxRouter) {
-        self.clientId = clientId
+    init(clientNumber: String, router: any JewelryBoxRouter) {
+        self.clientNumber = clientNumber
         self.router = router
+    }
+    
+    func fetchData() async {
+       _ = await [fetchPurchases(), fetchStats()]
     }
     
     @MainActor
     func fetchPurchases() async {
         do {
-            try await Task.sleep(for: .seconds(1))
-            self.purchases = .found(.preview)
+            let purchases = try await self.purchasesAdapter.getAllPurchasesForClient(filters: [], clientNumber: self.clientNumber)
+            self.purchases = .found(purchases)
         } catch {
             self.purchases = .failed(ErrorDisplayable(error))
         }
@@ -45,8 +49,7 @@ final class JewelryBoxViewModel: ObservableObject {
     @MainActor
     func fetchStats() async {
         do {
-//            try await Task.sleep(for: .milliseconds(500))
-            let breakdown = try await self.purchasesAdapter.getStatsForClient(clientId: self.clientId)
+            let breakdown = try await self.purchasesAdapter.getStatsForClient(clientNumber: self.clientNumber)
             self.stats = .found(breakdown)
         } catch {
             self.stats = .failed(ErrorDisplayable(error))

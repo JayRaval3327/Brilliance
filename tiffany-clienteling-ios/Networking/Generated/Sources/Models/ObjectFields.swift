@@ -11,6 +11,7 @@ struct ObjectFields: Codable, Equatable {
     let dependencies: Dependencies?
     let label: String?
     let options: Options?
+    let placeholder: String?
     let type: String
     let value: String?
     let values: [String]?
@@ -19,15 +20,17 @@ struct ObjectFields: Codable, Equatable {
         case dependencies = "dependencies"
         case label = "label"
         case options = "options"
+        case placeholder = "placeholder"
         case type = "type"
         case value = "value"
         case values = "values"
     }
 
-    init(dependencies: Dependencies? = nil, label: String? = nil, options: Options? = nil, type: String, value: String? = nil, values: [String]? = nil) {
+    init(dependencies: Dependencies? = nil, label: String? = nil, options: Options? = nil, placeholder: String? = nil, type: String, value: String? = nil, values: [String]? = nil) {
         self.dependencies = dependencies
         self.label = label
         self.options = options
+        self.placeholder = placeholder
         self.type = type
         self.value = value
         self.values = values
@@ -38,6 +41,7 @@ struct ObjectFields: Codable, Equatable {
         self.dependencies = try container.mkDecodeIfPresent(Dependencies.self, forKey: .dependencies)
         self.label = try container.mkDecodeIfPresent(String.self, forKey: .label)
         self.options = try container.mkDecodeIfPresent(Options.self, forKey: .options)
+        self.placeholder = try container.mkDecodeIfPresent(String.self, forKey: .placeholder)
         self.type = try container.mkDecode(String.self, forKey: .type)
         self.value = try container.mkDecodeIfPresent(String.self, forKey: .value)
         self.values = try container.mkDecodeIfPresent([String].self, forKey: .values)

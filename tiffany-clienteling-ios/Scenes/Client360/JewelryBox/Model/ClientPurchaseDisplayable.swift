@@ -16,14 +16,14 @@ struct JewelryBoxDisplayable {
     
     struct Purchase: Identifiable {
         let id = UUID()
-        let orderNumber: String
-        let sku: String
-        let productDescription: String
-        let productImage: ImageSource
-        let productDepartment: String
-        let discountUSD: Int
-        let discountLocal: Int
-        let unitPriceUSD: Double
+        let orderNumber: String?
+        let sku: String?
+        let productDescription: String?
+        let productImage: ImageSource?
+        let productDepartment: String?
+        let discountUSD: Double?
+        let discountLocal: Double?
+        let unitPriceUSD: Double?
     }
 }
 
@@ -56,6 +56,7 @@ struct JewelryBoxBreakdonDisplayable {
     struct GraphItem {
         let title: String
         let subtitle: String?
+        let color: Color
         let value: Double
     }
     

@@ -20,7 +20,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module { self.networkAdapter as OutreachAdapter }
         Module { self.networkAdapter as CustomOutreachAdapter }
         Module { self.networkAdapter as ClientListAdapter }
-        Module { MockClient360Adapter() as Client360Adapter }
+        Module { self.networkAdapter as Client360Adapter }
         Module { self.networkAdapter as ClientPurchasesAdapter }
         Module { self.networkAdapter as ClientListAdapter }
         Module { self.networkAdapter as SettingsAdapter }

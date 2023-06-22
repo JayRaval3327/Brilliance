@@ -52,41 +52,43 @@ struct JewelryBoxView: View {
             }
         }
         .task {
-            _ = await [self.viewModel.fetchStats(),
-                       self.viewModel.fetchPurchases()]
+            await self.viewModel.fetchData()
+        }
+        .refreshable {
+            await self.viewModel.fetchData()
         }
     }
     
     @ViewBuilder
     private func buildPurchaseList() -> some View {
-        ResultStateViewBuilder(result: viewModel.purchases)
-            .setWaitingView {
-                LazyVGrid(columns: [GridItem(), GridItem()]) {
-                    ForEach(0..<10) { index in
-                        self.buildPurchaseCard(source: .styledImage(identifier: "logo"))
-                            .redacted(reason: .placeholder)
-                            .frame(height: 175)
-                    }
-                }
-                .padding()
-            }
+        ResultStateViewBuilder(result: self.viewModel.purchases)
+//            .setWaitingView {
+//                LazyVGrid(columns: [GridItem(), GridItem()]) {
+//                    ForEach(0..<10) { index in
+//                        self.buildPurchaseCard(source: .styledImage(identifier: "logo"))
+//                            .redacted(reason: .placeholder)
+//                            .frame(height: 175)
+//                    }
+//                }
+//                .padding()
+//            }
             .buildContent { purchases in
                 VStack {
                     self.buildToolbar()
 //                    FiltersView(filters: purchases.filters,
 //                                didTapFilter: self.viewModel.didTapFilter,
 //                                selectedFilters: self.$viewModel.selectedFilters)
-                    self.buildImageGrid()
+                    self.buildImageGrid(from: purchases.purchases)
                 }
             }
     }
 
     @ViewBuilder
-    private func buildImageGrid() -> some View {
+    private func buildImageGrid(from purchases: [JewelryBoxDisplayable.Purchase]) -> some View {
         let columns = [GridItem(), GridItem()]
         LazyVGrid(columns: columns) {
-            ForEach(MockData.getMockImages(), id: \.self) { url in
-                self.buildPurchaseCard(source: .url(url))
+            ForEach(purchases) {
+                self.buildPurchaseCard(purchase: $0)
             }
         }
         .padding(.horizontal)
@@ -112,14 +114,18 @@ struct JewelryBoxView: View {
     }
     
     @ViewBuilder
-    private func buildPurchaseCard(source: ImageSource) -> some View {
+    private func buildPurchaseCard(purchase: JewelryBoxDisplayable.Purchase) -> some View {
         StylableGroup("box-purchase-thumbnail") {
             VStack(alignment: .leading) {
-                MaisonKitImage(source: source)
-                    .frame(height: 175)
-                    .asImageBackground()
-                Text("Lynn Pendant")
-                    .style("title")
+                if let source = purchase.productImage {
+                    MaisonKitImage(source: source)
+                        .frame(height: 175)
+                        .asImageBackground()
+                }
+                if let description = purchase.productDescription {
+                    Text(description)
+                        .style("title")
+                }
             }
         }
     }
@@ -155,11 +161,11 @@ struct JewelryBoxView: View {
     
     private func buildGraphCard(_ graph: JewelryBoxBreakdonDisplayable.GraphCard) -> some View {
         StylableGroup("block-stat") {
-            let categories = zip(graph.items, [.red, .blue, .green, .yellow]).map { item, color in
-                GaugeView.Value(value: item.value,
-                                color: color,
-                                title: item.title,
-                                subtitle: item.subtitle ?? "")
+            let categories = graph.items.map {
+                GaugeView.Value(value: $0.value,
+                                color: $0.color,
+                                title: $0.title,
+                                subtitle: $0.subtitle ?? "")
             }
             GaugeView(data: GaugeView.Data(title: graph.title,
                                            value: nil,
@@ -176,7 +182,7 @@ struct JewelryBoxView: View {
 #if DEBUG
 struct JewelryBoxView_Preview: PreviewProvider {
     static var previews: some View {
-        JewelryBoxView(viewModel: JewelryBoxViewModel(clientId: "", router: PreviewRouter()))
+        JewelryBoxView(viewModel: JewelryBoxViewModel(clientNumber: "", router: PreviewRouter()))
             .environmentObject(Stylist.create())
     }
     

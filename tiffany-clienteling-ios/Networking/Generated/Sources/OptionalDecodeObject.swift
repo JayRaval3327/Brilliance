@@ -19,6 +19,10 @@ struct OptionalDecodeObject<Base: Decodable>: Decodable {
             self.value = try container.decode(Base.self)
         } catch {
             self.value = nil
+            #if DEBUG
+            print("OptionalDecodeObject error:")
+            dump(error, indent: 2)
+            #endif
         }
     }
 }

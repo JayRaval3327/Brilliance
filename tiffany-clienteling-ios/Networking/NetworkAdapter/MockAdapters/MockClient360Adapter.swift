@@ -16,8 +16,8 @@ struct MockClient360Adapter: Client360Adapter {
             .additionalInformationAction(clientId: clientId, clientName: nil),
             .notesAndPreferencesAction(clientId: clientId),
             .opportunitiesAction(clientId: clientId),
-            .jewelryBoxAction(clientID: clientId)
-        ]).eraseToAnyPublisher()
+            .jewelryBoxAction(clientNumber: clientId)
+        ].compactMap { $0 }).eraseToAnyPublisher()
     }
 
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
@@ -312,10 +312,10 @@ extension MenuAction {
         return MenuAction(localizedTitle: "Opportunities", imageIdentifier: "icon-opportunity") { _ in EmptyScene() }
     }
     
-    static func jewelryBoxAction(clientID: String) -> MenuAction {
+    static func jewelryBoxAction(clientNumber: String) -> MenuAction {
         return MenuAction(localizedTitle: "Jewelry Box",
                           imageIdentifier: "icon-jewelry-box") { _ in
-            JewelryBoxScene(clientId: clientID)
+            JewelryBoxScene(clientNumber: clientNumber)
         }
     }
 }
