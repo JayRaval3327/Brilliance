@@ -4,6 +4,7 @@
 //
 //  Created by Jay Raval on 2023-06-23.
 //
+import MaisonKit
 
 struct OpportunityDetailsScene: Scene {
 

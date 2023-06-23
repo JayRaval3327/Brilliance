@@ -6,12 +6,15 @@
 //
 
 import Combine
+import MaisonKit
 
-final class OpportunityDetailsViewModel: ObservableObject {
+final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
 
     private let router: OpportunityDetailsRouter
 
     init(router: OpportunityDetailsRouter) {
         self.router = router
+        
+        super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])), router: router)
     }
 }

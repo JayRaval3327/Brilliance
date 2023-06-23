@@ -18,8 +18,8 @@ final class OpportunityProductDetailsViewController: StylableViewController<Oppo
     }
     
     enum Labels {
-        static let title = MKLocalizedString("add-product-details.title", comment: "")
-        static let addTitle = MKLocalizedString("add-product-details.navigationBar.trailing.add.title", comment: "")
+        static let title = MKLocalizedString("product-details.title", comment: "")
+        static let addTitle = MKLocalizedString("product-details.navigationBar.trailing.add.title", comment: "")
     }
 
     override func viewDidLoad() {

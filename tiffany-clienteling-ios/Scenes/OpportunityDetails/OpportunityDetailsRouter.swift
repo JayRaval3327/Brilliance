@@ -4,11 +4,12 @@
 //
 //  Created by Jay Raval on 2023-06-23.
 //
+import MaisonKit
 
-public protocol OpportunityDetailsRouter {
+public protocol OpportunityDetailsRouter: GenericFormRouter {
 
 }
 
-final class DefaultOpportunityDetailsRouter: Router<OpportunityDetailsViewController>, OpportunityDetailsRouter {
-
+final class DefaultOpportunityDetailsRouter: Router<OpportunityDetailsViewController>, OpportunityDetailsRouter, DefaultGenericFormPresenterRouter {
+    
 }

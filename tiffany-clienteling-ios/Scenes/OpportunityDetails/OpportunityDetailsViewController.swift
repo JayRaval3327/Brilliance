@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import MaisonKit
 
 final class OpportunityDetailsViewController: StylableViewController<OpportunityDetailsView> {
 
