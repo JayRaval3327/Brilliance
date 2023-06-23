@@ -10,14 +10,18 @@ import Moya
 /// @summary Create an appointment for the currently logged in user
 /// @description Create an appointment for the currently logged in user
 struct PostAppointmentsV1Appointments: TargetType {
+    let contentType: String
     let createAppointmentBody: CreateAppointmentBody
 
-    init(createAppointmentBody: CreateAppointmentBody) {
+    init(contentType: String = "application/json", createAppointmentBody: CreateAppointmentBody) {
+        self.contentType = contentType
         self.createAppointmentBody = createAppointmentBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

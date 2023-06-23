@@ -12,13 +12,20 @@ import Moya
 struct ClientsControllerGetFormSchemaByResourceId: TargetType {
     ///The client ID to get details of
     let clientId: String
+    ///The returned content's expected language. 
+    /// The format is defined by RFC-4646: https://tools.ietf.org/html/rfc4646
+    /// If the server is unable to honour this language it will return the content in the default language.
+    let acceptLanguage: String?
 
-    init(clientId: String) {
+    init(clientId: String, acceptLanguage: String?) {
         self.clientId = clientId
+        self.acceptLanguage = acceptLanguage
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Accept-Language": self.acceptLanguage
+        ].compactMapValues { $0 }
     }
 
     var path: String {

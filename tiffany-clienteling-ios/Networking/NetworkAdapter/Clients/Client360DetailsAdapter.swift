@@ -1,0 +1,121 @@
+//
+//  Client360DetailsAdapter.swift
+//  tiffany-clienteling-ios
+//
+//  Created by Yona Harel on 14/06/2023.
+//
+
+import Foundation
+import MaisonKit
+import Combine
+
+protocol Client360DetailsAdapter {
+    func fetchNotesAndPreferences(clientID: String) -> AnyPublisher<Result<NotesAndPreferencesDisplayable, ErrorDisplayable>, Error>
+    func fetchDynamicForm(recordTypeID: String, preferenceID: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
+    func upsertPrefernce(preferenceID: String?, recordTypeID: String, clientID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable>
+    func deletePreference(preferenceID: String, clientID: String) -> Future<Void, ErrorDisplayable>
+}
+
+extension NetworkAdapter: Client360DetailsAdapter {
+    
+    func deletePreference(preferenceID: String, clientID: String) -> Future<Void, ErrorDisplayable> {
+        self.networking.preferencesControllerDelete(preferenceId: preferenceID)
+            .mapToFutureViewModel { _ in
+                self.updateClientNotesAndPreferences(for: clientID)
+            }
+    }
+
+    func upsertPrefernce(preferenceID: String?, recordTypeID: String, clientID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable> {
+        if let preferenceID {
+            return self.networking.preferencesControllerUpdateClient(recordTypeId: recordTypeID,
+                                                                     preferenceId: preferenceID,
+                                                                     validationOnly: false,
+                                                                     pageId: nil,
+                                                                     acceptLanguage: self.currentAcceptLanguageHeaderValue,
+                                                                     patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
+            .mapToFutureViewModel { _ in
+                self.updateClientNotesAndPreferences(for: clientID)
+            }
+        }
+        return self.networking.preferencesControllerCreatePreference(recordTypeId: recordTypeID,
+                                                                     clientId: clientID,
+                                                                     validationOnly: nil,
+                                                                     pageId: nil,
+                                                                     acceptLanguage: self.currentAcceptLanguageHeaderValue,
+                                                                     patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
+        .mapToFutureViewModel { _ in
+            self.updateClientNotesAndPreferences(for: clientID)
+        }
+    }
+    
+    func fetchNotesAndPreferences(clientID: String) -> AnyPublisher<Result<NotesAndPreferencesDisplayable, ErrorDisplayable>, Error> {
+        let publisher = self.updateClientNotesAndPreferences(for: clientID)
+        return publisher
+            .mapToResultViewModel { result in
+                switch result {
+                case .success(let preferences):
+                    return NotesAndPreferencesDisplayable(from: preferences)
+                case .failure(let failure):
+                    throw failure
+                }
+            }
+    }
+    
+    func fetchDynamicForm(recordTypeID: String, preferenceID: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
+        self.buildSchemaPublisher(recordTypeID: recordTypeID, preferenceID: preferenceID)
+            .mapToResultViewModel { schema in
+                return AnyFormWizardDisplayable(
+                    structure: GenericForm.Structure(pages: schema.pages.map(GenericForm.Page.init),
+                                                     rules: .create(schema: schema)),
+                    data: AnyFormData(data: schema.formFieldsAsDynamicData)
+                )
+            }
+    }
+    
+    private func buildSchemaPublisher(recordTypeID: String, preferenceID: String?) -> AnyPublisher<FormSchema, Error> {
+        if let preferenceID {
+            return self.networking.preferencesControllerGetFormSchemaByResourceId(recordTypeId: recordTypeID,
+                                                                                  preferenceId: preferenceID,
+                                                                                  acceptLanguage: nil)
+            .unwrapDefaultSuccessResponse()
+            .eraseToAnyPublisher()
+        }
+        return self.networking.preferencesControllerGetFormSchema(recordTypeId: recordTypeID,
+                                                                  cRMFieldName: nil,
+                                                                  searchValue: nil,
+                                                                  acceptLanguage: nil)
+        .unwrapDefaultSuccessResponse()
+        .eraseToAnyPublisher()
+    }
+}
+
+extension NotesAndPreferencesDisplayable {
+    init(from preferences: ClientPreferences) {
+        let tabs = preferences.tabs.map { tab in
+            let sections = tab.sections.map { section in
+                NotesAndPreferencesDisplayable.Section(from: section)
+            }
+            return Tab(id: tab.tabName, title: tab.tabName, sections: sections)
+        }
+        self.init(tabs: tabs)
+    }
+}
+
+extension NotesAndPreferencesDisplayable.Section {
+    init(from section: ClientPreferencesTabSection) {
+        self.init(id: section.recordTypeId,
+                  title: section.title,
+                  subtitle: section.description,
+                  records: section.records.map(NotesAndPreferencesDisplayable.Record.init))
+    }
+}
+
+extension NotesAndPreferencesDisplayable.Record {
+    init(from record: ClientPreferencesTabSectionRecord) {
+        self.init(id: record.recordId,
+                  title: record.title,
+                  values: record.values.map {
+            TypedField(from: $0).value.toString()
+        })
+    }
+}

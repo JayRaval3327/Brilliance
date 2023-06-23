@@ -2,6 +2,7 @@
 
 import Foundation
 import Combine
+import SwiftUI
 
 /// An adapter for client details related actions.
 public protocol Client360Adapter {
@@ -57,4 +58,16 @@ public protocol Client360Adapter {
     ///   - action: the action type to perform on the interaction
     /// - Returns: A publisher to perform the action
     func confirmTimelineItem(interactionID: String, action: TimelineEntryConfirmationAction) -> VoidResultPublisher
+
+    /// Used to create a custom dynamic view  to display any view
+    /// - Parameter clientID: the ID of the client to provide some context
+    /// - Returns: A fully custom view.
+    func createDynamicView(clientID: String) -> AnyPublisher<DynamicViewDisplayable, Error>
+}
+
+public extension Client360Adapter {
+    /// A default implementaion that returns `NotImplementedError`
+    func createDynamicView(clientID: String) -> AnyPublisher<DynamicViewDisplayable, Error> {
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
+    }
 }

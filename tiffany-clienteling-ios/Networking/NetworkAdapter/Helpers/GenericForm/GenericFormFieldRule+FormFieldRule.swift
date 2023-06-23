@@ -1,0 +1,71 @@
+// Copyright © 2023 LVMH. All rights reserved.
+
+import Foundation
+import MaisonKit
+
+extension GenericForm.Field.Rule where Object == AnyFormData {
+     init?(rule: FormFieldRule) {
+         switch rule.action {
+         case .formFieldDisableAction:
+             self = .disable(if: { object in
+                 return Self.createCondition(from: rule.condition)(object)
+             })
+         case .formFieldHideAction:
+             self = .hide(if: { object in
+                 return Self.createCondition(from: rule.condition)(object)
+             })
+         }
+     }
+
+     private static func createCondition(from condition: FormFieldOperationCondition) -> (Object) -> Bool {
+         switch condition {
+         case .formFieldAndOperator(let andOperator):
+             return { object in
+                 return createCondition(from: andOperator.operandA)(object) && createCondition(from: andOperator.operandB)(object)
+             }
+         case .formFieldNotOperator(let notOperator):
+             return { object in
+                 return !createCondition(from: notOperator.operand)(object)
+             }
+         case .formFieldOrOperator(let orOperator):
+             return { object in
+                 return createCondition(from: orOperator.operandA)(object) || createCondition(from: orOperator.operandB)(object)
+             }
+         case .formFieldTestOperator(let test):
+             return { object in
+                 switch test.test {
+                 case .formFieldConditionTestEmpty:
+                     let asEmptyState = object[dynamicMember: test.target] as EmptyStateRepresentable?
+                     guard let asEmptyState else { return false }
+                     return asEmptyState.isEmpty
+                 case .formFieldConditionTestMatchBooleanValue(let boolean):
+                     let asBoolean = object[dynamicMember: test.target] as Bool
+                     return asBoolean == boolean.valueToMatch
+                 case .formFieldConditionTestMatchStringValues(let value):
+                     
+                     let asString = {
+                         if let id = (object[dynamicMember: test.target] as SelectionListItem?)?.id {
+                             return id
+                         }
+                         return object[dynamicMember: test.target] as String
+                     }()
+                     return value.valuesToMatch.contains(asString)
+                 }
+             }
+         }
+     }
+ }
+
+ extension AnyFormData {
+     subscript(dynamicMember member: String) -> EmptyStateRepresentable? {
+         // If there is no member in the data with that key, then we assume it is empty
+         guard let emptyState = self.data[member] else {
+             return EmptyState()
+         }
+         return emptyState as? EmptyStateRepresentable
+     }
+ }
+
+ private struct EmptyState: EmptyStateRepresentable {
+     var isEmpty: Bool { return true }
+ }

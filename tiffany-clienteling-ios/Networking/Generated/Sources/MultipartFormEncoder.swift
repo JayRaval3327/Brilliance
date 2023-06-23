@@ -12,7 +12,7 @@ import Foundation
 import Moya
 
 public final class MultipartFormEncoder {
-    public private(set) var formData: [MultipartFormData] = []
+    public private(set) var formData: [MultipartFormBodyPart] = []
 
     /// By default, `.iso8601`.
     public var dateEncodingStrategy: DateEncodingStrategy = .iso8601
@@ -174,7 +174,7 @@ private extension MultipartFormEncoder {
         if codingPath.isEmpty {
             return // Should never happen
         }
-        let formData = MultipartFormData(provider: .data(value), name: codingPath.last!.stringValue, fileName: filename, mimeType: mimeType)
+        let formData = MultipartFormBodyPart(provider: .data(value), name: codingPath.last!.stringValue, fileName: filename, mimeType: mimeType)
         self.formData.append(formData)
     }
 }

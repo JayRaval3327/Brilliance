@@ -30,10 +30,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = (scene as? UIWindowScene), !isRunningTests() else { return }
         
         self.window = UIWindow(windowScene: windowScene)
-        
+
         let registry = SceneRegistry()
-        MaisonKit.initialize(sceneRegistry: registry, appGroup: AppGroup.identifier)
-    
+        MaisonKit.initialize(sceneRegistry: registry)
+
         self.setupFeatureFlags()
 
         let stylist = self.createStylist()
@@ -50,9 +50,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                                           onDone: descriptor.onDone,
                                           onCancel: descriptor.onCancel)
         }
-        
-        
-        MaisonKitUser.currentLoggedInUser = MaisonKit.User(id: UUID().uuidString, email: "", name: "", role: nil, store: nil, contact: nil, displayFields: [])
+
         let createMainController: () -> UIViewController = {
             let controller = self.createMainController(factory: factory, styleContainer: styleContainer)
             // Configure the InboundItemHandler to handle notifications when the user is logged in only
@@ -64,24 +62,19 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let tokenEndpoint = URL(string: Config.default.tokenURL)!
         MaisonKitAuth.configure(withAuthURL: authorizationEndpoint, tokenURL: tokenEndpoint)
 
-//        let createLoginController: (AuthenticationDelegate) -> UIViewController = { delegate in
-//            return self.createLoginController(factory: factory, delegate: delegate)
-//        }
+        let createLoginController: (AuthenticationDelegate) -> UIViewController = { delegate in
+            return self.createLoginController(factory: factory, delegate: delegate)
+        }
 
         self.setupLogoutListeners()
         UNUserNotificationCenter.current().delegate = self
 
-//        self.appCoordinator = AppCoordinator(window: self.window,
-//                                             stylist: stylist,
-//                                             delegate: self,
-//                                             loginControllerFactory: createLoginController,
-//                                             mainControllerFactory: createMainController)
-
-        /// temporary code to remove once  authentication is established
-        self.window?.rootViewController = createMainController()
-        self.window?.makeKeyAndVisible()
-
-        if let window = self.window {
+        self.appCoordinator = AppCoordinator(window: self.window,
+                                             stylist: stylist,
+                                             delegate: self,
+                                             loginControllerFactory: createLoginController,
+                                             mainControllerFactory: createMainController)
+        if let window {
             self.toastViewPresenter = ToastViewPresenter(window: window, windowScene: windowScene, stylist: stylist, sceneFactory: factory)
             self.toastViewPresenter?.listenToToasts()
         }
@@ -183,7 +176,7 @@ private extension SceneDelegate {
                 self.buildClientsTab(factory: factory),
 //                self.buildDashboardTab(factory: factory),
 //                self.buildCatalogTab(factory: factory),
-//                self.buildSettingsTab(factory: factory)
+                self.buildSettingsTab(factory: factory)
             ]
             if Features.manager.isEnabled(.bookAnAppointment) {
                 return [

@@ -1232,7 +1232,7 @@
         ]
       }
     },
-    "/client360/v1/product/{sku}": {
+    "/client360/v1/products/{sku}": {
       "get": {
         "operationId": "ProductsController_scanProductBySKU",
         "summary": "Get the product by its SKU",
@@ -1587,6 +1587,57 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ClientListsFormsJSendSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "ClientLists"
+        ]
+      }
+    },
+    "/clientlists/v1/lists/clients/{clientlistId}/searchmembers": {
+      "get": {
+        "operationId": "ClientListsController_getSraechedMembers",
+        "summary": "Get searched members",
+        "description": "Get searched members",
+        "parameters": [
+          {
+            "name": "clientlistId",
+            "description": "The Id of the clientlist",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "searchValue",
+            "description": "The search value",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientListMembersResponse"
                 }
               }
             }
@@ -5236,6 +5287,327 @@
         ]
       }
     },
+    "/transactions/v1/transactions": {
+      "get": {
+        "operationId": "TransactionsController_findAll",
+        "summary": "Get a list of transactions.",
+        "description": "Get a list of transactions.",
+        "parameters": [
+          {
+            "name": "clientId",
+            "description": "Client ID to filter the results by.",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "2XX Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionsJSendSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/transactions/v1/transactions/{transactionId}": {
+      "get": {
+        "operationId": "TransactionsController_findOne",
+        "summary": "Get a transaction by id.",
+        "parameters": [
+          {
+            "name": "clientId",
+            "description": "Client ID to filter the results by.",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transactionId",
+            "description": "Transcation ID to get details of",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "2XX Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionJSendSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/JSendNotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/transactions/v2/transactions": {
+      "get": {
+        "operationId": "TransactionsController_findAllV2",
+        "summary": "Get a list of transactions.",
+        "description": "Get a list of transactions.",
+        "parameters": [
+          {
+            "name": "transactionIds",
+            "description": "Comma separated list of transaction ids",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "paymentIds",
+            "description": "Comma separated list of transaction payment ids",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "2XX Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionsV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/transactions/v2/transactions/{transactionId}": {
+      "get": {
+        "operationId": "TransactionsController_findOneV2",
+        "summary": "Get an transaction by id",
+        "parameters": [
+          {
+            "name": "transactionId",
+            "description": "Transaction id (= order id)",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "2XX Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/transactions/v2/transactions/jewellery-box/{ecmId}/spending-breakdown": {
+      "get": {
+        "operationId": "TransactionsController_jewellery-box_spending-breakdown",
+        "summary": "Get jewellery-box spending breakdown by ECM id",
+        "parameters": [
+          {
+            "name": "ecmId",
+            "description": "User ECM id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "2XX Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JewelleryBoxSpendingBreakdown"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/transactions/v2/transactions/jewellery-box/{ecmId}/order-line": {
+      "get": {
+        "operationId": "TransactionsController_jewellery-box_order-line",
+        "summary": "Get jewellery-box order-line by ECM id",
+        "parameters": [
+          {
+            "name": "ecmId",
+            "description": "User ECM id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageIndex",
+            "description": "The index of the page to query. Counting starts from 0",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "pageSize",
+            "description": "The amount of result to receive in one query.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 200,
+              "default": 0
+            }
+          },
+          {
+            "name": "sort",
+            "description": "Sort object",
+            "in": "query",
+            "style": "deepObject",
+            "explode": true,
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "$ref": "#/components/schemas/OrderLineSortKeys"
+                },
+                "order": {
+                  "$ref": "#/components/schemas/SortOrder"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "2XX Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JewelleryBoxOrderline"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
     "/translations/v1/translations": {
       "get": {
         "operationId": "TranslationsController_findAll",
@@ -7213,224 +7585,6 @@
           "owner"
         ]
       },
-      "ClientWithSubtitle": {
-        "type": "object",
-        "properties": {
-          "clientId": {
-            "type": "string",
-            "example": "aZx0c1a6857dac"
-          },
-          "clientName": {
-            "type": "string",
-            "example": "Foo Bar"
-          },
-          "advisorId": {
-            "type": "string",
-            "example": "aZx0edda54771z"
-          },
-          "segments": {
-            "deprecated": true,
-            "example": [
-              "10K"
-            ],
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "labels": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientLabel"
-            }
-          },
-          "subtitle": {
-            "deprecated": true,
-            "description": "This field will be the first entry in detailsFields.",
-            "$ref": "#/components/schemas/TypedValue"
-          },
-          "detailsFields": {
-            "type": "array",
-            "description": "Additional fields depending on search.",
-            "items": {
-              "$ref": "#/components/schemas/TypedValue"
-            }
-          },
-          "email": {
-            "type": "string"
-          },
-          "phone": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "clientId",
-          "segments",
-          "labels"
-        ]
-      },
-      "Clients": {
-        "allOf": [
-          {
-            "properties": {
-              "interpretedSearchValue": {
-                "$ref": "#/components/schemas/InterpretedSearchValue"
-              },
-              "clients": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ClientWithSubtitle"
-                }
-              }
-            },
-            "required": [
-              "clients"
-            ]
-          },
-          {
-            "$ref": "#/components/schemas/PaginationResponseProperties"
-          }
-        ],
-        "required": [
-          "clients"
-        ]
-      },
-      "ClientDetailsContent": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "example": "clientDetails.personal"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TypedValue"
-            }
-          }
-        },
-        "required": [
-          "title",
-          "items"
-        ]
-      },
-      "ClientDetails": {
-        "type": "object",
-        "properties": {
-          "clientDetails": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientDetailsContent"
-            }
-          }
-        },
-        "required": [
-          "clientDetails"
-        ]
-      },
-      "ClientNote": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "aX7652csa4132"
-          },
-          "content": {
-            "type": "string",
-            "example": "Shows interest in art galleries and such."
-          },
-          "datetime": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2020-07-23T07:11:26+00:00"
-          },
-          "advisorName": {
-            "type": "string",
-            "example": "Foo Bar"
-          },
-          "storeName": {
-            "type": "string",
-            "example": "Example Store"
-          }
-        },
-        "required": [
-          "id",
-          "content",
-          "datetime",
-          "advisorName",
-          "storeName"
-        ]
-      },
-      "ClientNotes": {
-        "type": "object",
-        "properties": {
-          "notes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientNote"
-            }
-          }
-        },
-        "required": [
-          "notes"
-        ]
-      },
-      "ClientPreferences": {
-        "type": "object",
-        "properties": {
-          "preferences": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TypedValue"
-            }
-          }
-        },
-        "required": [
-          "preferences"
-        ]
-      },
-      "SearchScope": {
-        "type": "string",
-        "enum": [
-          "assignedToMe",
-          "global"
-        ]
-      },
-      "PaginationResponseProperties": {
-        "type": "object",
-        "properties": {
-          "totalNumberOfPages": {
-            "type": "integer",
-            "description": "Total number of pages for the given result.",
-            "minimum": 0,
-            "example": 2
-          },
-          "next_cursor": {
-            "type": "string",
-            "description": "The `cursor` to be provided for fetching remaining results.",
-            "example": "01g5E00001Ned2tQAB"
-          }
-        }
-      },
-      "InterpretedSearchValue": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string"
-          },
-          "CRMFieldName": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "CRMFieldName",
-          "value"
-        ]
-      },
       "NpsFeedbacks": {
         "type": "object",
         "properties": {
@@ -8711,6 +8865,49 @@
           "templates"
         ]
       },
+      "AEMAsset": {
+        "type": "object",
+        "properties": {
+          "folderPath": {
+            "type": "string",
+            "example": "brilliance/images"
+          },
+          "originalHeight": {
+            "type": "string",
+            "example": 3300
+          },
+          "size": {
+            "type": "string",
+            "example": "4.45 MB"
+          },
+          "url": {
+            "type": "string",
+            "example": "//media.tiffany.com/is/image/tiffanydmqaperf/HJ_731"
+          },
+          "originalWidth": {
+            "type": "string",
+            "example": 2550
+          },
+          "assetType": {
+            "type": "string",
+            "example": "image/jpeg"
+          }
+        }
+      },
+      "AEMAssetsV1": {
+        "type": "object",
+        "properties": {
+          "assets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AEMAsset"
+            }
+          }
+        },
+        "required": [
+          "assets"
+        ]
+      },
       "TransactionItem": {
         "type": "object",
         "properties": {
@@ -8744,12 +8941,12 @@
             "example": "Bracelet"
           },
           "price": {
-            "$ref": "#/components/schemas/TypedValue"
+            "$ref": "#/components/schemas/TypedValue1"
           },
           "specifications": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/TypedValue"
+              "$ref": "#/components/schemas/TypedValue1"
             }
           }
         },
@@ -8823,7 +9020,7 @@
             "type": "object",
             "properties": {
               "price": {
-                "$ref": "#/components/schemas/TypedValue"
+                "$ref": "#/components/schemas/TypedValue1"
               }
             }
           }
@@ -9138,6 +9335,323 @@
           "paymentPending",
           "cancelled",
           "refunded"
+        ]
+      },
+      "JewelleryBoxSpendingBreakdown": {
+        "type": "object",
+        "properties": {
+          "ecmId": {
+            "type": "string",
+            "description": "User ECM Id",
+            "example": 12458186
+          },
+          "spendingBreakdown": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/BreakdownMultiValueCircular"
+                },
+                {
+                  "$ref": "#/components/schemas/BreakdownListStat"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "multiValueCircular": "#/components/schemas/BreakdownMultiValueCircular",
+                  "listStat": "#/components/schemas/BreakdownListStat"
+                }
+              }
+            }
+          }
+        }
+      },
+      "JewelleryBoxBreakdown": {
+        "type": "object",
+        "properties": {
+          "spendingBreakdown": {
+            "$ref": "#/components/schemas/JewelleryBoxSpendingBreakdown"
+          }
+        }
+      },
+      "BreakdownType": {
+        "type": "string",
+        "enum": [
+          "multiValueCircular",
+          "listStat"
+        ]
+      },
+      "BreakdownListStat": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/BreakdownType",
+            "example": "listStat"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BreakdownListStatItem"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "items"
+        ]
+      },
+      "BreakdownListStatItem": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "icon",
+          "title"
+        ]
+      },
+      "BreakdownMultiValueCircular": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/BreakdownType",
+            "example": "multiValueCircular"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BreakdownMultiValueCircularItem"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "items"
+        ]
+      },
+      "BreakdownMultiValueCircularItem": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "example": 0.55
+          },
+          "icon": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "icon",
+          "color",
+          "title"
+        ]
+      },
+      "OrderLine": {
+        "type": "object",
+        "properties": {
+          "orderNumber": {
+            "type": "string",
+            "example": "01234567SK-1234567"
+          },
+          "orderLineKey": {
+            "type": "string",
+            "example": "01234567SK179552411000"
+          },
+          "derivedFromOrderLineKey": {
+            "type": "string",
+            "example": "01234567SK179552411000"
+          },
+          "orderLineStatus": {
+            "type": "string",
+            "example": "Closed"
+          },
+          "customerMessageStatus": {
+            "type": "string",
+            "example": "Closed"
+          },
+          "sku": {
+            "type": "string",
+            "example": 17955241
+          },
+          "productDescription": {
+            "type": "string",
+            "example": "AA FRAME 5X7"
+          },
+          "productImageURL": {
+            "type": "string",
+            "example": "http://media.example.com/is/image/stage/17955241_123456_ED?wid=250&amp;hei=250&amp;defaultImage=NoImageAvailable"
+          },
+          "productDepartment": {
+            "type": "string",
+            "example": "EARRINGS"
+          },
+          "discountUSD": {
+            "type": "number",
+            "example": 0
+          },
+          "discountLocal": {
+            "type": "number",
+            "example": 0
+          },
+          "unitPriceUSD": {
+            "type": "number",
+            "example": 0
+          },
+          "unitPriceLocal": {
+            "type": "number",
+            "example": 0
+          },
+          "quantity": {
+            "type": "integer",
+            "example": 0
+          },
+          "extnPriceLocal": {
+            "type": "number",
+            "example": 0
+          },
+          "extnPriceUSD": {
+            "type": "number",
+            "example": 0
+          },
+          "discountPercentage": {
+            "type": "string",
+            "example": "0.00%"
+          },
+          "groupName": {
+            "type": "string",
+            "example": "EARRINGS"
+          },
+          "groupDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2010-10-10T00:00:00.000Z"
+          },
+          "invoiceDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2010-10-10T00:00:00.000Z"
+          },
+          "derivedFromOrder": {
+            "type": "string"
+          },
+          "shipmentLine": {
+            "type": "string"
+          },
+          "repairCharge": {
+            "type": "string"
+          },
+          "accommodationFee": {
+            "type": "string"
+          },
+          "engravingFee": {
+            "type": "string"
+          },
+          "valuationFee": {
+            "type": "string"
+          },
+          "salesTax": {
+            "type": "string"
+          },
+          "shippingFee": {
+            "type": "string"
+          },
+          "transactionNumber": {
+            "type": "string"
+          },
+          "requestLine": {
+            "type": "string"
+          },
+          "closingTransactionDate": {
+            "type": "string"
+          },
+          "statusDate": {
+            "type": "string"
+          },
+          "creditType": {
+            "type": "string"
+          },
+          "expectedCompletionDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2010-10-10T00:00:00.000Z"
+          },
+          "deliveryCode": {
+            "type": "string"
+          },
+          "deliveryDesc": {
+            "type": "string",
+            "example": "Delivered"
+          },
+          "correspondenceCode": {
+            "type": "string"
+          },
+          "correspondenceDesc": {
+            "type": "string"
+          },
+          "priorityCode": {
+            "type": "string"
+          },
+          "priorityDescription": {
+            "type": "string",
+            "example": ""
+          }
+        }
+      },
+      "JewelleryBoxOrderline": {
+        "type": "object",
+        "properties": {
+          "ecmId": {
+            "type": "string",
+            "description": "User ECM Id",
+            "example": 12458186
+          },
+          "orderline": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLine"
+            }
+          }
+        },
+        "required": [
+          "ecmId",
+          "orderline"
+        ]
+      },
+      "OrderLineSortKeys": {
+        "type": "string",
+        "enum": [
+          "OrderNumber"
+        ]
+      },
+      "SortOrder": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
         ]
       },
       "ClientLabel": {
@@ -10197,6 +10711,291 @@
           "fieldId"
         ]
       },
+      "ClientWithSubtitle": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "example": "aZx0c1a6857dac"
+          },
+          "clientName": {
+            "type": "string",
+            "example": "Foo Bar"
+          },
+          "advisorId": {
+            "type": "string",
+            "example": "aZx0edda54771z"
+          },
+          "segments": {
+            "deprecated": true,
+            "example": [
+              "10K"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientLabel"
+            }
+          },
+          "subtitle": {
+            "deprecated": true,
+            "description": "This field will be the first entry in detailsFields.",
+            "$ref": "#/components/schemas/TypedValue"
+          },
+          "detailsFields": {
+            "type": "array",
+            "description": "Additional fields depending on search.",
+            "items": {
+              "$ref": "#/components/schemas/TypedValue"
+            }
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clientId",
+          "segments",
+          "labels"
+        ]
+      },
+      "Clients": {
+        "allOf": [
+          {
+            "properties": {
+              "interpretedSearchValue": {
+                "$ref": "#/components/schemas/InterpretedSearchValue"
+              },
+              "clients": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ClientWithSubtitle"
+                }
+              }
+            },
+            "required": [
+              "clients"
+            ]
+          },
+          {
+            "$ref": "#/components/schemas/PaginationResponseProperties"
+          }
+        ],
+        "required": [
+          "clients"
+        ]
+      },
+      "ClientDetailsContent": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "clientDetails.personal"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypedValue"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ]
+      },
+      "ClientDetails": {
+        "type": "object",
+        "properties": {
+          "clientDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientDetailsContent"
+            }
+          }
+        },
+        "required": [
+          "clientDetails"
+        ]
+      },
+      "ClientNote": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "aX7652csa4132"
+          },
+          "content": {
+            "type": "string",
+            "example": "Shows interest in art galleries and such."
+          },
+          "datetime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-07-23T07:11:26+00:00"
+          },
+          "advisorName": {
+            "type": "string",
+            "example": "Foo Bar"
+          },
+          "storeName": {
+            "type": "string",
+            "example": "Example Store"
+          }
+        },
+        "required": [
+          "id",
+          "content",
+          "datetime",
+          "advisorName",
+          "storeName"
+        ]
+      },
+      "ClientNotes": {
+        "type": "object",
+        "properties": {
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientNote"
+            }
+          }
+        },
+        "required": [
+          "notes"
+        ]
+      },
+      "ClientPreferences": {
+        "type": "object",
+        "properties": {
+          "tabs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientPreferencesTab"
+            }
+          }
+        },
+        "required": [
+          "tabs"
+        ]
+      },
+      "SearchScope": {
+        "type": "string",
+        "enum": [
+          "assignedToMe",
+          "global"
+        ]
+      },
+      "PaginationResponseProperties": {
+        "type": "object",
+        "properties": {
+          "totalNumberOfPages": {
+            "type": "integer",
+            "description": "Total number of pages for the given result.",
+            "minimum": 0,
+            "example": 2
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "The `cursor` to be provided for fetching remaining results.",
+            "example": "01g5E00001Ned2tQAB"
+          }
+        }
+      },
+      "InterpretedSearchValue": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "CRMFieldName": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "CRMFieldName",
+          "value"
+        ]
+      },
+      "ClientPreferencesTab": {
+        "type": "object",
+        "properties": {
+          "tabName": {
+            "type": "string"
+          },
+          "tabDescripction": {
+            "type": "string"
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientPreferencesTabSection"
+            }
+          }
+        },
+        "required": [
+          "tabName",
+          "sections"
+        ]
+      },
+      "ClientPreferencesTabSection": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "recordTypeId": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientPreferencesTabSectionRecord"
+            }
+          }
+        },
+        "required": [
+          "records",
+          "recordTypeId"
+        ]
+      },
+      "ClientPreferencesTabSectionRecord": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "recordId": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypedValue"
+            }
+          }
+        },
+        "required": [
+          "recordId",
+          "values",
+          "title"
+        ]
+      },
       "ClientOpportunities": {
         "type": "object",
         "properties": {
@@ -10514,87 +11313,6 @@
           "id",
           "title",
           "members"
-        ]
-      },
-      "ClientPreferences1": {
-        "type": "object",
-        "properties": {
-          "tabs": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientPreferencesTab"
-            }
-          }
-        },
-        "required": [
-          "tabs"
-        ]
-      },
-      "ClientPreferencesTab": {
-        "type": "object",
-        "properties": {
-          "tabName": {
-            "type": "string"
-          },
-          "tabDescripction": {
-            "type": "string"
-          },
-          "sections": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientPreferencesTabSection"
-            }
-          }
-        },
-        "required": [
-          "tabName",
-          "sections"
-        ]
-      },
-      "ClientPreferencesTabSection": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "recordTypeId": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "records": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientPreferencesTabSectionRecord"
-            }
-          }
-        },
-        "required": [
-          "records",
-          "recordTypeId"
-        ]
-      },
-      "ClientPreferencesTabSectionRecord": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "recordId": {
-            "type": "string"
-          },
-          "values": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TypedValue"
-            }
-          }
-        },
-        "required": [
-          "recordId",
-          "values",
-          "title"
         ]
       },
       "SortKeyValue": {
@@ -11334,6 +12052,9 @@
                 "listLevel": {
                   "$ref": "#/components/schemas/ListLevel"
                 },
+                "translationListLevel": {
+                  "$ref": "#/components/schemas/TranslationListLevel"
+                },
                 "isEditable": {
                   "type": "boolean"
                 },
@@ -11346,6 +12067,7 @@
               },
               "required": [
                 "listLevel",
+                "translationListLevel",
                 "isEditable",
                 "clientLists"
               ]
@@ -11364,18 +12086,12 @@
           "Personal"
         ]
       },
-      "ClientPreferences2": {
-        "type": "object",
-        "properties": {
-          "tabs": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientPreferencesTab"
-            }
-          }
-        },
-        "required": [
-          "tabs"
+      "TranslationListLevel": {
+        "type": "string",
+        "enum": [
+          "Global List",
+          "My Store List",
+          "My Lists"
         ]
       },
       "ProductCurationItem": {
@@ -15144,48 +15860,80 @@
           "storeCode"
         ]
       },
-      "AEMAsset": {
-        "type": "object",
-        "properties": {
-          "folderPath": {
-            "type": "string",
-            "example": "brilliance/images"
+      "TypedValueBirthdayDate1": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/TypedValueBasicProperties"
           },
-          "originalHeight": {
-            "type": "string",
-            "example": 3300
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "example": "03-21",
+                "description": "Birthday date that matches the ISO date standard but the year is optional (\"yyyy-MM-dd\" or \"MM-dd\")"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "birthdayDate"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "TypedValue1": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/TypedValueText"
           },
-          "size": {
-            "type": "string",
-            "example": "4.45 MB"
+          {
+            "$ref": "#/components/schemas/TypedValueMultiText"
           },
-          "url": {
-            "type": "string",
-            "example": "//media.tiffany.com/is/image/tiffanydmqaperf/HJ_731"
+          {
+            "$ref": "#/components/schemas/TypedValueNumber"
           },
-          "originalWidth": {
-            "type": "string",
-            "example": 2550
+          {
+            "$ref": "#/components/schemas/TypedValueBoolean"
           },
-          "assetType": {
-            "type": "string",
-            "example": "image/jpeg"
+          {
+            "$ref": "#/components/schemas/TypedValueDate"
+          },
+          {
+            "$ref": "#/components/schemas/TypedValueDatetime"
+          },
+          {
+            "$ref": "#/components/schemas/TypedValueBirthdayDate1"
+          },
+          {
+            "$ref": "#/components/schemas/TypedValueCurrency"
+          },
+          {
+            "$ref": "#/components/schemas/TypedValueMultiPicklist"
+          },
+          {
+            "$ref": "#/components/schemas/TypedValuePicklist"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "text": "#/components/schemas/TypedValueText",
+            "multiText": "#/components/schemas/TypedValueMultiText",
+            "number": "#/components/schemas/TypedValueNumber",
+            "boolean": "#/components/schemas/TypedValueBoolean",
+            "datetime": "#/components/schemas/TypedValueDatetime",
+            "birthdayDate": "#/components/schemas/TypedValueBirthdayDate",
+            "date": "#/components/schemas/TypedValueDate",
+            "currency": "#/components/schemas/TypedValueCurrency",
+            "multiPicklist": "#/components/schemas/TypedValueMultiPicklist",
+            "picklist": "#/components/schemas/TypedValuePicklist"
           }
         }
-      },
-      "AEMAssetsV1": {
-        "type": "object",
-        "properties": {
-          "assets": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AEMAsset"
-            }
-          }
-        },
-        "required": [
-          "assets"
-        ]
       },
       "TranslationItem": {
         "type": "object",
@@ -15678,6 +16426,29 @@
           }
         ]
       },
+      "ClientListMembersResponse": {
+        "allOf": [
+          {
+            "properties": {
+              "next_cursor": {
+                "type": "string"
+              },
+              "totalMembers": {
+                "type": "number"
+              },
+              "result": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ClientListMember"
+                }
+              }
+            },
+            "required": [
+              "result"
+            ]
+          }
+        ]
+      },
       "ClientsJSendSuccessClientsJSendSuccessPluginResponse": {
         "allOf": [
           {
@@ -15788,7 +16559,7 @@
           {
             "properties": {
               "result": {
-                "$ref": "#/components/schemas/ClientPreferences2"
+                "$ref": "#/components/schemas/ClientPreferences"
               }
             },
             "required": [
@@ -16044,6 +16815,74 @@
             "properties": {
               "data": {
                 "$ref": "#/components/schemas/OutreachTemplatesJSendSuccessOutreachTemplatesJSendSuccessPluginResponse"
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        ]
+      },
+      "TransactionsJSendSuccessPluginResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PluginResponse"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/Transactions"
+              }
+            },
+            "required": [
+              "result"
+            ]
+          }
+        ]
+      },
+      "TransactionsJSendSuccess": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/JSendSuccess"
+          },
+          {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/TransactionsJSendSuccessPluginResponse"
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        ]
+      },
+      "TransactionJSendSuccessPluginResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PluginResponse"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/Transaction"
+              }
+            },
+            "required": [
+              "result"
+            ]
+          }
+        ]
+      },
+      "TransactionJSendSuccess": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/JSendSuccess"
+          },
+          {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/TransactionJSendSuccessPluginResponse"
               }
             },
             "required": [

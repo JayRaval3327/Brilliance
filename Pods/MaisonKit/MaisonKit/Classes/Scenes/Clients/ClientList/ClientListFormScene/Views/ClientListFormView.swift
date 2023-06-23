@@ -22,7 +22,7 @@ struct ClientListFormView: View {
     var body: some View {
         GenericForm.FormView(viewModel: self.viewModel)
             .withFloatingActionView(fabContent: {
-                if self.viewModel.listId != nil {
+                if self.viewModel.canDeleteClientList {
                     self.buildDeleteButton()
                         .keyboardAdaptive()
                 }

@@ -12,6 +12,8 @@ final class BookAppointmentViewModel: GenericFormViewModel<BookAppointmentFormDa
     private var cancellables = Set<AnyCancellable>()
     @Published private var availableSlots: ResultState<[Date: [CalendarSlot]], ErrorDisplayable> = .waiting
 
+    private let isClientAwarenessEnabled = Features.manager.isEnabled(.clientAwareness, defaultValue: false)
+
     init(clientId: String? = nil,
          onDone: @escaping (_ didSave: Bool) -> Void,
          router: BookAppointmentRouter) {
@@ -38,7 +40,11 @@ final class BookAppointmentViewModel: GenericFormViewModel<BookAppointmentFormDa
         guard let displayable = self.data.getDisplayable() else {
             return
         }
-        self.router.presentAppointmentConfirmationScene(appointment: displayable, onDone: self.onDone)
+        if self.isClientAwarenessEnabled {
+            self.router.presentClientAwarenessScene(clientID: displayable.clientId, onDone: self.onDone)
+        } else {
+            self.router.presentAppointmentConfirmationScene(appointment: displayable, onDone: self.onDone)
+        }
     }
 
     override func onAppear() {

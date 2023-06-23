@@ -9,12 +9,22 @@ import MaisonKit
 
 struct NotesAndPreferencesTabFormScene: Scene {
     
-    private let recordTypeId: String
-    private let preferenceId: String?
-    
-    init(recordTypeId: String, preferenceId: String? = nil) {
-        self.recordTypeId = recordTypeId
-        self.preferenceId = preferenceId
+    private let clientID: String
+    private let recordTypeID: String
+    private let preferenceID: String?
+
+    private let onDone: (_ didSave: Bool) -> Void
+    private let onDelete: () -> Void
+    init(clientID: String,
+         recordTypeID: String,
+         preferenceID: String? = nil,
+         onDone: @escaping (Bool) -> Void,
+         onDelete: @escaping () -> Void = {}) {
+        self.clientID = clientID
+        self.recordTypeID = recordTypeID
+        self.preferenceID = preferenceID
+        self.onDone = onDone
+        self.onDelete = onDelete
     }
 
     func createViewController() -> NotesAndPreferencesTabFormViewController {
@@ -25,8 +35,18 @@ struct NotesAndPreferencesTabFormScene: Scene {
                    using factory: SceneFactory) {
         let router = DefaultGenericFormRouter(controller: controller, factory: factory)
         let viewModel = NotesAndPreferencesTabFormViewModel(router: router,
-                                                            recordTypeId: self.recordTypeId,
-                                                            preferenceId: self.preferenceId)
+                                                            clientID: self.clientID,
+                                                            recordTypeID: self.recordTypeID,
+                                                            preferenceID: self.preferenceID) { [weak controller] result in
+            controller?.dismiss(animated: true) {
+                switch result {
+                case .save(let success):
+                    self.onDone(success)
+                case .delete:
+                    self.onDelete()
+                }
+            }
+        }
         controller.viewModel = viewModel
     }
 }

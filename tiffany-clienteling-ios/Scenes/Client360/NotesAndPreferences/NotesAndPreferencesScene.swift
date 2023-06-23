@@ -18,6 +18,7 @@ struct NotesAndPreferencesScene: Scene {
         return NotesAndPreferencesViewController()
     }
 
+    @MainActor
     func configure(controller: NotesAndPreferencesViewController,
                    using factory: SceneFactory) {
         let router = DefaultNotesAndPreferencesRouter(controller: controller, factory: factory)

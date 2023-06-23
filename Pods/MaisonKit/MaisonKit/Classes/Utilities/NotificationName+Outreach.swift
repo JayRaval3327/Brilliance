@@ -3,11 +3,11 @@
 import Foundation
 
 public extension Notification.Name {
-    // swiftlint:disable identifier_name
+    // swiftlint:disable identifier_name line_length
     /// A notification posted when an outreach is completed
     @available(*, unavailable, message: "Deprecated on version 0.22.0. `outreachCompletedSuccessfullyNotification` is deprecated. Store publishers in your implementation and publish updates to them when required instead.")
     static let outreachCompletedSuccessfullyNotification = Notification.Name(rawValue: "maisonKit.outreachCompletedSuccessfullyNotification")
-    // swiftlint:enable identifier_name
+    // swiftlint:enable identifier_name line_length
 }
 
 public extension FlagName {

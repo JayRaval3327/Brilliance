@@ -12,15 +12,19 @@ import Moya
 struct NotificationsControllerPatch: TargetType {
     ///Notification ID to work on
     let notificationId: String
+    let contentType: String
     let patchNotificationBody: PatchNotificationBody
 
-    init(notificationId: String, patchNotificationBody: PatchNotificationBody) {
+    init(notificationId: String, contentType: String = "application/json", patchNotificationBody: PatchNotificationBody) {
         self.notificationId = notificationId
+        self.contentType = contentType
         self.patchNotificationBody = patchNotificationBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

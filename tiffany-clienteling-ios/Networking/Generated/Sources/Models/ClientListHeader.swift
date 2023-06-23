@@ -11,8 +11,9 @@ struct ClientListHeader: Codable, Equatable {
     let caption: String?
     let description: String?
     let imageURL: URL?
+    let listLevel: ListLevel
     let listType: ListType
-    let membersType: MembersType
+    let membersType: MembersType?
     let tag: String?
     let title: String
 
@@ -20,16 +21,18 @@ struct ClientListHeader: Codable, Equatable {
         case caption = "caption"
         case description = "description"
         case imageURL = "imageURL"
+        case listLevel = "listLevel"
         case listType = "listType"
         case membersType = "membersType"
         case tag = "tag"
         case title = "title"
     }
 
-    init(caption: String? = nil, description: String? = nil, imageURL: URL? = nil, listType: ListType, membersType: MembersType, tag: String? = nil, title: String) {
+    init(caption: String? = nil, description: String? = nil, imageURL: URL? = nil, listLevel: ListLevel, listType: ListType, membersType: MembersType? = nil, tag: String? = nil, title: String) {
         self.caption = caption
         self.description = description
         self.imageURL = imageURL
+        self.listLevel = listLevel
         self.listType = listType
         self.membersType = membersType
         self.tag = tag
@@ -41,8 +44,9 @@ struct ClientListHeader: Codable, Equatable {
         self.caption = try container.mkDecodeIfPresent(String.self, forKey: .caption)
         self.description = try container.mkDecodeIfPresent(String.self, forKey: .description)
         self.imageURL = try container.mkDecodeIfPresent(URL.self, forKey: .imageURL)
+        self.listLevel = try container.mkDecode(ListLevel.self, forKey: .listLevel)
         self.listType = try container.mkDecode(ListType.self, forKey: .listType)
-        self.membersType = try container.mkDecode(MembersType.self, forKey: .membersType)
+        self.membersType = try container.mkDecodeIfPresent(MembersType.self, forKey: .membersType)
         self.tag = try container.mkDecodeIfPresent(String.self, forKey: .tag)
         self.title = try container.mkDecode(String.self, forKey: .title)
     }

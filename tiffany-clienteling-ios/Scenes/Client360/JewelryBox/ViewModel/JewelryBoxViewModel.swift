@@ -11,8 +11,7 @@ import Biodag
 
 extension JewelryBoxDisplayable {
     static var preview: Self {
-        let categories = ["All", "Necklaces", "Earrings", "Rings"].map { JewelryBoxDisplayable.Filter(id: $0, name: $0) }
-        return .init(filters: categories, purchases: [])
+        return JewelryBoxDisplayable(orders: [])
     }
 }
 
@@ -20,23 +19,31 @@ final class JewelryBoxViewModel: ObservableObject {
     
     @Inject private var purchasesAdapter: ClientPurchasesAdapter
     @Published private(set) var purchases = ResultState<JewelryBoxDisplayable, ErrorDisplayable>.waiting
-    @Published private(set) var stats = ResultState<JewelryBoxBreakdonDisplayable, ErrorDisplayable>.waiting
+    @Published private(set) var stats = ResultState<SpendingBreakdownDisplayable, ErrorDisplayable>.waiting
     @Published var selectedFilters: Set<JewelryBoxDisplayable.Filter> = []
     @Published private(set) var selectedSort: String?
 
-    private let clientId: String
+    private let clientNumber: String
     private let router: any JewelryBoxRouter
     
-    init(clientId: String, router: any JewelryBoxRouter) {
-        self.clientId = clientId
+    init(clientNumber: String, router: any JewelryBoxRouter) {
+        self.clientNumber = clientNumber
         self.router = router
+    }
+    
+    func fetchData() async {
+        await withTaskGroup(of: Void.self) { group in
+            group.addTask { await self.fetchStats() }
+            group.addTask { await self.fetchPurchases() }
+        }
     }
     
     @MainActor
     func fetchPurchases() async {
         do {
-            try await Task.sleep(for: .seconds(1))
-            self.purchases = .found(.preview)
+            self.purchases = .loading(.loadingStateOrders)
+            let purchases = try await self.purchasesAdapter.getAllPurchasesForClient(filters: [], clientNumber: self.clientNumber)
+            self.purchases = .found(purchases)
         } catch {
             self.purchases = .failed(ErrorDisplayable(error))
         }
@@ -45,8 +52,8 @@ final class JewelryBoxViewModel: ObservableObject {
     @MainActor
     func fetchStats() async {
         do {
-//            try await Task.sleep(for: .milliseconds(500))
-            let breakdown = try await self.purchasesAdapter.getStatsForClient(clientId: self.clientId)
+            self.stats = .loading(.loadingStateDisplayable)
+            let breakdown = try await self.purchasesAdapter.getStatsForClient(clientNumber: self.clientNumber)
             self.stats = .found(breakdown)
         } catch {
             self.stats = .failed(ErrorDisplayable(error))

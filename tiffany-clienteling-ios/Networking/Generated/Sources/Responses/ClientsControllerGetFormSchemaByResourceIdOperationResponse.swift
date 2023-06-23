@@ -11,6 +11,7 @@ enum ClientsControllerGetFormSchemaByResourceIdResponses {
     case status200(FormSchema)
     case badRequestError(JSON)
     case unauthorizedError(JSON)
+    case notFoundError(JSON)
     case internalServerError(JSON)
 }
 

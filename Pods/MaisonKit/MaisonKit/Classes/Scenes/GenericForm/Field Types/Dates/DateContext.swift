@@ -11,6 +11,15 @@ public struct DateContext: Equatable {
     public let date: Date
     /// Use this value to give yourself some extra context when you receive this value back from MaisonKit
     public let isDateOnly: Bool
+
+    /// Create a new instance of `DateContext`
+    /// - Parameters:
+    ///   - date: The date to observe and change
+    ///   - isDateOnly: Use this value to give yourself some extra context when you receive this value back from MaisonKit
+    public init(date: Date, isDateOnly: Bool) {
+        self.date = date
+        self.isDateOnly = isDateOnly
+    }
 }
 
 public extension AnyFormData {

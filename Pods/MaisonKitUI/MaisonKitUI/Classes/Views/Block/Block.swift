@@ -36,7 +36,6 @@ public struct Block: View {
                                                                        subtitle: self.subtitle.map { BlockStyleConfiguration.Subtitle(text: $0) },
                                                                        icon: self.iconIdentifier.map { BlockStyleConfiguration.Icon(identifier: $0) }))
             .eraseToAnyView()
-            .padding(5)
             .style("background")
         }
     }

@@ -7,7 +7,6 @@ import StylableSwiftUI
 public struct FormTypeSelect: View {
 
     @Environment(\.isEnabled) private var isEnabled
-    @Environment(\.formTypeSelectStyle) private var style
 
     private let title: String
     private let isSelected: Bool
@@ -71,20 +70,15 @@ public struct FormTypeSelect: View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "form-type-select",
                                                             variant: FormTypeState.state(isEnabled: self.isEnabled,
                                                                                          isSelected: self.isSelected))) {
-            Button {
-                self.onTap()
-            } label: {
-                self.style.makeBody(configuration: FormTypeSelectStyleConfiguration(
-                    title: self.title,
-                    isSelected: self.isSelected,
-                    subtitle: self.subtitle,
-                    image: self.image,
-                    badge: self.badge,
-                    tag: self.tag))
-                .eraseToAnyView()
-                .contentShape(Rectangle())
-                .padding(.vertical, 7)
-                .style("background")
+            VStack(spacing: 0) {
+                FormTypeSelectLabel(title: self.title,
+                                    isSelected: self.isSelected,
+                                    subtitle: self.subtitle,
+                                    image: self.image,
+                                    badge: self.badge,
+                                    tag: self.tag,
+                                    onTap: self.onTap)
+                Divider()
             }
         }
     }
@@ -103,12 +97,16 @@ struct FormTypeSelect_Previews: PreviewProvider {
                                    badge: "(1)",
                                    tag: Tag(title: "Tag").tagStyle(.secondary),
                                    onTap: {})
-                    FormTypeSelect(title: "Very long title very long title",
+                    FormTypeSelect(title: "Very",
                                    isSelected: true,
                                    subtitle: "Description",
                                    image: .system(name: "star"),
                                    badge: "(1)",
-                                   tag: Tag(title: "Tag").tagStyle(.secondary),
+                                   tag: HStack {
+                        Tag(title: "Tag").tagStyle(.secondary)
+                        MaisonKitImage(source: .styledImage(identifier: "icon-check"))
+                            .frame(width: 20, height: 20)
+                    },
                                    onTap: {})
                     FormTypeSelect(title: "Very long title very long title",
                                    isSelected: false,

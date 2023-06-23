@@ -183,6 +183,7 @@ extension Array where Element == ProductInformationItem {
                                    content: .text("""
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed risus nibh, laoreet et dictum ac, condimentum ut sem. In ornare ipsum lobortis elit mollis consequat. Integer metus quam, convallis id risus non, consequat luctus ipsum. Duis sagittis congue lacus. Duis vel lorem augue. Vestibulum quam turpis, pharetra eget pellentesque a, tristique vitae dolor. Sed egestas magna mattis lacinia tristique. Duis hendrerit vitae lectus ut pretium. Ut hendrerit, purus ullamcorper rutrum semper, ex massa condimentum enim, at imperdiet velit ligula et leo. Aliquam et mattis ante, et consequat sem. Phasellus lectus est, efficitur at orci eget, sollicitudin sollicitudin magna. Proin egestas sollicitudin sem, ac ultrices risus.
                 """))
+            // swiftlint:enable line_length
         }
     }
 }

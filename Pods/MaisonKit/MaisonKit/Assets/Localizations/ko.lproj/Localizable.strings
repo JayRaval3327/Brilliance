@@ -104,6 +104,10 @@
 "calendar.todayButton.title" = "오늘";
 /* An error to show when the device we are using does not have a camera but we are trying to show the camera feed */
 "camera.error.no-available-sources.title" = "이 기기에서 사용할 수 있는 카메라 없음, 이 화면을 닫으려면 아무 곳이나 탭 합니다.";
+/* the title in a contextual menu to save all media when tapped */
+"catalog.contextual.menu.save.all.title" = "모든 미디어 저장";
+/* the title in a contextual menu to save only one media when tapped */
+"catalog.contextual.menu.save.one.title" = "이 미디어 저장";
 /* Title for the 'Filter all' button in the catalog view for showing the product list with the catalog products */
 "catalog.filter-all.button.title" = "모두 필터링";
 /* The title for the catalog heading */
@@ -134,6 +138,12 @@
 "catalog.search.recently-searched.help.body" = "제품 이름이나 SKU를 사용하여 제품을 검색할 수 있습니다.";
 /* The navigation bar title on the global catalog search */
 "catalog.search.title" = "제품";
+/* Message to show on a toast view when a the pictures download has failed */
+"catalog.toast.error.pictures-download.title" = "저장 실패";
+/* The title for the toast when a user has denied access to his photo library but the user change his mind and wants to open settings */
+"catalog.toast.instructions.settings.title" = "사진 라이브러리 접근이 거부되었습니다. 설정을 열려면 탭하세요";
+/* The title for the toast to tell the user saving is complete */
+"catalog.toast.saving.success.title" = "미디어가 성공적으로 저장됨";
 /* Title for the 'View all' button in the catalog view for showing the product list based on the selected category */
 "catalog.view-all.button.title" = "모두 보기";
 /* The action for the alert when a user has denied access to his photo but still want to save some in it */

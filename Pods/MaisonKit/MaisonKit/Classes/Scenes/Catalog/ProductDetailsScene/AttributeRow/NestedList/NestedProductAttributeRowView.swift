@@ -6,10 +6,12 @@ import MaisonKitUI
 
 struct NestedProductAttributeRowView: View {
 
+    // swiftlint:disable line_length
     private enum Labels {
         static let placeholder = MKLocalizedString("product-details.attributes.nested-list.placeholder",
                                                    comment: "The placeholder to show when there is no item selected in the nested attribute row in product details. The placeholder is the attribute title.")
     }
+    // swiftlint:enable line_length
 
     private let attributeTitle: String
     private let attributeValueTitle: String?

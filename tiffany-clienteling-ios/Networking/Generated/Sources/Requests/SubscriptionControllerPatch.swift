@@ -10,14 +10,18 @@ import Moya
 /// @summary Update some fields of current user subscription.
 /// @description Update some fields of current user subscription. The subscription is created for current user if none exists.
 struct SubscriptionControllerPatch: TargetType {
+    let contentType: String
     let patchSubscriptionBody: PatchSubscriptionBody
 
-    init(patchSubscriptionBody: PatchSubscriptionBody) {
+    init(contentType: String = "application/json", patchSubscriptionBody: PatchSubscriptionBody) {
+        self.contentType = contentType
         self.patchSubscriptionBody = patchSubscriptionBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

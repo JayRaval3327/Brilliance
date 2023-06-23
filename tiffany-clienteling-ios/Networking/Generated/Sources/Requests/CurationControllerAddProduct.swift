@@ -11,15 +11,19 @@ import Moya
 struct CurationControllerAddProduct: TargetType {
     ///Curation ID to add products on
     let curationId: String
+    let contentType: String
     let addProductsBody: AddProductsBody
 
-    init(curationId: String, addProductsBody: AddProductsBody) {
+    init(curationId: String, contentType: String = "application/json", addProductsBody: AddProductsBody) {
         self.curationId = curationId
+        self.contentType = contentType
         self.addProductsBody = addProductsBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

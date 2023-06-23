@@ -59,26 +59,36 @@ public final class MemberListViewModel: ObservableObject {
     private let listId: String
     @Inject private var store: LoadableClientListStoring
     private let listType: String
+    private let sectionID: String?
     private let router: MemberListRouter
     private let onDeleted: (() -> Void)?
 
     public init(listId: String,
                 listType: String,
+                sectionID: String?,
                 router: MemberListRouter,
                 onDeleted: (() -> Void)?) {
         self.listId = listId
         self.listType = listType
+        self.sectionID = sectionID
         self.router = router
         self.onDeleted = onDeleted
-
-        self.setupIsEditableListener()
         self.setupListNameListener()
+        self.setupIsEditableListener()
+        self.setupVariantListener()
     }
 
     private func setupIsEditableListener() {
         self.$dataSource.map {
             return $0.value?.isEditable ?? false
         }.assign(to: &self.$isEditable)
+    }
+
+    private func setupVariantListener() {
+        self.$dataSource
+            .compactMap { $0.value?.variant }
+            .removeDuplicates()
+            .assign(to: &self.$variant)
     }
 
     private func setupListNameListener() {
@@ -106,14 +116,6 @@ public final class MemberListViewModel: ObservableObject {
                 case .tabbed(let tabs):
                     guard let firstTab = tabs?.first, self.selectedTabID.isEmpty else { return }
                     self.selectedTabID = firstTab.id
-                }
-                switch value {
-                case .total:
-                    print("***TOTAL")
-                case .partial:
-                    print("***PARTIAL")
-                default:
-                    break
                 }
             })
             .assign(to: &self.$dataSource)
@@ -167,6 +169,7 @@ public final class MemberListViewModel: ObservableObject {
             guard let member = list.mode.memberAtIndex(index, tabID: self.selectedTabID) else { continue }
 
             self.store.deleteClientListMember(listId: self.listId,
+                                              sectionID: self.sectionID,
                                               memberId: member.listMemberId)
                 .sink { result in
                     switch result {
@@ -247,6 +250,7 @@ extension MemberListViewModel {
         guard let context = self.dataSource.value?.context else { return }
         self.router.presentEditList(listId: self.listId,
                                     listName: self.listName,
+                                    sectionID: self.sectionID,
                                     context: context,
                                     onDone: { [weak self] isBeingDeleted in
                                         if isBeingDeleted {

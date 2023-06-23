@@ -10,14 +10,18 @@ import Moya
 /// @summary Create a new link for a one to one consultation.
 /// @description Create a new link for a one to one consultation using Bambuser.
 struct PostConsultationV2ConsultationConnectLinks: TargetType {
+    let contentType: String
     let createConnectLinkBody: CreateConnectLinkBody
 
-    init(createConnectLinkBody: CreateConnectLinkBody) {
+    init(contentType: String = "application/json", createConnectLinkBody: CreateConnectLinkBody) {
+        self.contentType = contentType
         self.createConnectLinkBody = createConnectLinkBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

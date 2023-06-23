@@ -12,8 +12,8 @@ extension NetworkAdapter: UserAdapter {
             .handleEvents(receiveOutput: { [weak self] userResponse in
                 NetworkAdapter.currentCurrencyCode = userResponse.data.result.user.currencyCode
                 NetworkAdapter.currentStoreCode = userResponse.data.result.store.code
+                self?.updateClientListFormSchema(for: userResponse.data.result.user.id)
                 Crashlytics.setMaisonKitKeysAndValues()
-                self?.initCurator()
             })
             .mapToViewModel { response in
                 let user = MaisonKit.User(response.data.result)

@@ -47,7 +47,7 @@ public struct SelectionListItem: Identifiable {
     ///   - isEnabled: Defines whether or not this selection list item should be enabled.
     public init(id: String,
                 title: String,
-                subtitle: @escaping () -> any View,
+                subtitle: @escaping () -> (any View),
                 content: Content? = nil,
                 isEnabled: Bool = true) {
         self.id = id

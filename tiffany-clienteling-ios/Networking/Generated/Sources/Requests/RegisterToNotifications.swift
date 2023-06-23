@@ -13,15 +13,19 @@ import Moya
 /// * If the token already exists for a different user, deletes the token from his user and adds it to the requesting user.
 /// Note: use the notifications microservice endpoints instead.
 struct RegisterToNotifications: TargetType {
+    let contentType: String
     ///The body of a request that contains a firebase device token, in JSON format.
     let registerToNotificationsBody: RegisterToNotificationsBody?
 
-    init(registerToNotificationsBody: RegisterToNotificationsBody?) {
+    init(contentType: String = "application/json", registerToNotificationsBody: RegisterToNotificationsBody?) {
+        self.contentType = contentType
         self.registerToNotificationsBody = registerToNotificationsBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

@@ -5,6 +5,7 @@ import Combine
 import SwiftUI
 import Biodag
 
+// swiftlint:disable file_length
 /// The Client360 view model
 public final class Client360ViewModel: ObservableObject {
 
@@ -24,6 +25,7 @@ public final class Client360ViewModel: ObservableObject {
     @Published private(set) var hasOutreachChannels: ResultState<Bool, ErrorDisplayable> = .waiting
     @Published private(set) var availableTimelineEventActions: ResultState<[ContextualAction], ErrorDisplayable> = .waiting
     @Published private(set) var availableNavigationBarActions: [MenuAction] = []
+    @Published private(set) var dynamicView: ResultState<DynamicViewDisplayable, ErrorDisplayable> = .waiting
 
     @Published var isLoading = true
     @Published var selectedFilters: Set<TimelineDisplayable.Filter> = []
@@ -111,6 +113,7 @@ public final class Client360ViewModel: ObservableObject {
     func fetchClientData() {
         self.fetchHeader()
         self.fetchKPIs()
+        self.createDynamicView()
         self.fetchTimeline()
         self.fetchAvailableTimelineActions()
         self.fetchContactabilityStatus()
@@ -126,6 +129,7 @@ public final class Client360ViewModel: ObservableObject {
             group.addTask { await self.refreshAvailableTimelineActions() }
             group.addTask { await self.refreshContactabilityStatus() }
             group.addTask { await self.refreshNavigationBarActions() }
+            group.addTask { await self.refreshDynamicView() }
         }
     }
 
@@ -249,6 +253,37 @@ extension Client360ViewModel {
     @MainActor
     private func setHeaderError(_ error: Error) {
         self.headerInfo = .failed(ErrorDisplayable(error))
+    }
+}
+
+// MARK: - Fetch & listen dynamic view
+extension Client360ViewModel {
+
+    @MainActor
+    private func refreshDynamicView() async {
+        let publisher = self.client360Adapter.createDynamicView(clientID: self.clientId)
+        self.dynamicView = await ResultState.fromAsyncPublisher(publisher)
+    }
+
+
+    private func createDynamicView() {
+        self.dynamicView = .loading(nil)
+        self.client360Adapter.createDynamicView(clientID: self.clientId)
+            .sink(receiveCompletion: { [weak self] completion in
+                switch completion {
+                case .finished:
+                    break
+                case .failure(let error):
+                    if type(of: error) == NotImplementedError.self {
+                        self?.dynamicView = .waiting
+                    } else {
+                        self?.dynamicView = .failed(ErrorDisplayable(error))
+                    }
+                }
+            }, receiveValue: { [weak self] view in
+                self?.dynamicView = .found(view)
+            })
+            .store(in: &cancellables)
     }
 }
 
@@ -455,3 +490,4 @@ private extension Client360ViewModel {
         }
     }
 }
+// swiftlint:enable file_length

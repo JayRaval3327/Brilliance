@@ -13,26 +13,28 @@ public extension ClientListSectionAction {
                                                               comment: "Title of the create dynamic list button")
     }
     /// Creates a new `ClientListSectionAction` that will be used to display the create static client list scene
+    /// - Parameter sectionID: Optional, A section identifier of the upserted list
     /// - Returns: an instance of `ClientListSectionAction` that will open the client list form scene.
-    static func createStaticListsAction() -> ClientListSectionAction {
+    static func createStaticListsAction(sectionID: String? = nil) -> ClientListSectionAction {
         return ClientListSectionAction.action(ContextualAction(localizedTitle: Labels.createButtonTitle,
                                                                imageIdentifier: "icon-add",
                                                                preferredPresentationStyle: .modal) { onDone in
-            CreateClientListsRouteDescriptor(onDone: onDone ?? { _ in })
+            CreateClientListsRouteDescriptor(sectionID: sectionID) { onDone?($0) }
         })
     }
-    
+
     /// Creates a new `ClientListSectionAction` that will be used to display the create static or dynamic client list scene
+    /// - Parameter sectionID: Optional, A section identifier of the upserted list
     /// - Returns: an instance of `ClientListSectionAction` that will open the client list form scene.
-    static func createStaticAndDynamicListsMenuAction() -> ClientListSectionAction {
+    static func createStaticAndDynamicListsMenuAction(sectionID: String? = nil) -> ClientListSectionAction {
         let actions = [
             ContextualAction(localizedTitle: Labels.createStaticListTitle,
                              preferredPresentationStyle: .modal) { onDone in
-                                 CreateClientListsRouteDescriptor(context: .static, onDone: { onDone?($0) })
+                                 CreateClientListsRouteDescriptor(context: .static, sectionID: sectionID) { onDone?($0) }
                              },
             ContextualAction(localizedTitle: Labels.createDynamicListTitle,
                              preferredPresentationStyle: .modal) { onDone in
-                                 CreateClientListsRouteDescriptor(context: .dynamic, onDone: { onDone?($0) })
+                                 CreateClientListsRouteDescriptor(context: .dynamic, sectionID: sectionID) { onDone?($0) }
                              }
         ]
         return ClientListSectionAction.menuActions(localizedTitle: Labels.createButtonTitle,

@@ -5,20 +5,18 @@ import Combine
 import MaisonKit
 import StylableSwiftUI
 import MaisonKitUI
+import SwiftUI
 
 extension NetworkAdapter: Client360Adapter {
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
-        let publisher = self.updateClientHeader(for: clientId)
-
-        return publisher
-            .mapToResultViewModel { response in
-            switch response {
-            case .success(let header):
-                return Client360Displayable.Header(header)
-            case .failure(let error):
-                throw error
-            }
-        }
+        self.clientHeaderStore.retrieveOrCreatePublisher(objectID: clientId)
+            .mapToResultViewModel(responseMap: { response in
+                switch response {
+                case .success(let header):
+                    return Client360Displayable.Header(header)
+                case .failure(let error): throw error
+                }
+            })
     }
 
     func getClientDetails(clientId: String) -> AnyPublisher<Result<Client360Displayable.Details, ErrorDisplayable>, Error> {
@@ -48,7 +46,8 @@ extension NetworkAdapter: Client360Adapter {
             switch response {
             case .success(let timeline):
                 return TimelineDisplayable(timeline)
-            case .failure(let error): throw error
+            case .failure:
+                return MockClient360Adapter().getTimeline(clientId: clientId)
             }
         })
     }
@@ -62,11 +61,7 @@ extension NetworkAdapter: Client360Adapter {
     }
 
     func getPreferences(clientId: String) -> AnyPublisher<Result<Client360Displayable.Preferences, ErrorDisplayable>, Error> {
-        return self.networking.clientsControllerFindPreferencesOne(clientId: clientId)
-            .unwrapDefaultSuccessResponse()
-            .mapToResultViewModel { preferences in
-                return Client360Displayable.Preferences(preferences.data.result)
-            }
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }
 
     func getAvailableTimelineActions(clientId: String) -> AnyPublisher<Result<[ContextualAction], ErrorDisplayable>, Error> {
@@ -87,16 +82,24 @@ extension NetworkAdapter: Client360Adapter {
         var actions: [MenuAction] = [
             .additionalInformationAction(clientId: clientId, clientName: nil),
             .notesAndPreferencesAction(clientId: clientId),
-            .jewelryBoxAction(clientId: clientId)
+            .opportunitiesAction(clientId: clientId)
         ]
         if Features.manager.isEnabled(.bookAnAppointment) {
             actions.append(.bookAppointmentAction(clientId: clientId))
         }
-
-        updateClientHeader(for: clientId)
-        return Just(actions).eraseToAnyPublisher()
+        
+        let publisher = self.updateClientHeader(for: clientId)
+            .map { [actions] result in
+                guard case .success(let header) = result, let clientNumber = header.clientNumber else {
+                    return actions
+                }
+                return actions + [.jewelryBoxAction(clientNumber: clientNumber)]
+            }
+        return Just(actions)
+            .merge(with: publisher)
+            .eraseToAnyPublisher()
     }
-
+    
     func getClientIsContactable(clientID: String) -> AnyPublisher<Bool, Error> {
         return self.getClientOutreachChannels(clientID: clientID, channelTypes: [.voice, .text])
             .map {
@@ -104,7 +107,7 @@ extension NetworkAdapter: Client360Adapter {
                 return !entries.isEmpty
             }.eraseToAnyPublisher()
     }
-
+    
     func confirmTimelineItem(interactionID: String, action: TimelineEntryConfirmationAction) -> VoidResultPublisher {
         switch action {
         case .confirm:
@@ -132,20 +135,12 @@ extension Client360Displayable.Header {
             clientId: clientHeaderModel.clientNumber ?? clientHeaderModel.clientId,
             clientName: clientHeaderModel.clientName,
             clientLocalName: clientHeaderModel.clientLocalName,
-            segments: clientHeaderModel.labels?.map { Client360Displayable.HeaderTag(title: $0.value,
-                                                                                     variant: $0.type == .primary ? .primary : .secondary) } ?? [],
+            tags: clientHeaderModel.labels?.map { TagFactory(title: MKLocalizedString($0.translationKey,
+                                                                                      comment: "The translation key for the badge"),
+                                                             style: $0.type.tagStyle) } ?? [],
             additionalInformation: clientHeaderModel.basicInfo?.map {
                 TypedField(from: $0)
-            } ?? [],
-            isMyCustomer: clientHeaderModel.advisorId == MaisonKitUser.currentLoggedInUser?.id)
-    }
-}
-
-extension MenuAction {
-    static func jewelryBoxAction(clientId: String) -> MenuAction {
-        return MenuAction(localizedTitle: "Jewelry Box", imageIdentifier: "icon-jewelry-box") { _ in
-            return JewelryBoxScene(clientId: clientId)
-        }
+            } ?? [])
     }
 }
 
@@ -153,10 +148,8 @@ extension Client360Displayable.KPI {
     init(_ kpi: ClientKPI) {
         let items: [KPIDisplayable] = kpi.kpis.compactMap {
             switch $0 {
-            case .nPSScoreKPI(let npsScore):
-                return .nps(value: npsScore.value.score,
-                            maximumValue: npsScore.value.maximumValue,
-                            stylistVariant: npsScore.value.stylistVariant)
+            case .nPSScoreKPI:
+                return nil
             case .typedValue(let value):
                 return .typedField(TypedField(from: value, dateFormatter: .short, currencyFormatter: .short))
             }
@@ -178,12 +171,12 @@ extension Client360Displayable.Notes {
     }
 }
 
-extension Client360Displayable.Preferences {
-    init(_ preference: ClientPreferences) {
-        let preferences = preference.preferences.map { TypedField(from: $0) }
-        self.init(items: preferences)
-    }
-}
+//extension Client360Displayable.Preferences {
+//    init(_ preference: ClientPreferences) {
+//        let preferences = preference.preferences!.map { TypedField(from: $0) }
+//        self.init(items: preferences)
+//    }
+//}
 
 extension Client360Displayable.Details {
     init(_ iClient: ClientDetails) {
@@ -193,7 +186,7 @@ extension Client360Displayable.Details {
                 // probably it's a birthday field with irrelevant year to show
                 if case .typedValueDate(let dateTypedValue) = item,
                    let date = dateTypedValue.value?.value,
-                   NetworkAdapter.defaultBirthdayYear == Calendar.gregorian.component(.year, from: date) {
+                   1901 == Calendar.gregorian.component(.year, from: date) {
                     let day = Calendar.gregorian.component(.day, from: date)
                     let month = Calendar.gregorian.component(.month, from: date)
                     let birthday = Birthday(day: day, month: month, year: nil)

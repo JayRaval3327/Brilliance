@@ -16,18 +16,18 @@ struct MockClient360Adapter: Client360Adapter {
             .additionalInformationAction(clientId: clientId, clientName: nil),
             .notesAndPreferencesAction(clientId: clientId),
             .opportunitiesAction(clientId: clientId),
-            .jewelryBoxAction(clientId: clientId)
-        ]).eraseToAnyPublisher()
+            .jewelryBoxAction(clientNumber: clientId)
+        ].compactMap { $0 }).eraseToAnyPublisher()
     }
 
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
         let header = Client360Displayable.Header(
             clientId: UUID().uuidString,
             clientName: "Mrs. Sarah Matarazzo",
-            tags: [.init(makeView: { Tag.rombo }),
-                   .init(title: "primary", style: .primary),
-                   .init(title: "Secondary", style: .secondary),
-                   .init(title: "secondary", style: .secondary)],
+            tags: [TagFactory(makeView: { Tag.rombo(type: .half) }),
+                   TagFactory(title: "primary", style: .primary),
+                   TagFactory(title: "Secondary", style: .secondary),
+                   TagFactory(title: "secondary", style: .secondary)],
             additionalInformation: [
                 TypedField(id: UUID().uuidString,
                            title: "Advisor",
@@ -127,6 +127,19 @@ struct MockClient360Adapter: Client360Adapter {
             .setFailureType(to: Error.self)
             .delay(for: 3, scheduler: DispatchQueue.main) // more time to fetch timeline so we can notice the changes on the loader
             .eraseToAnyPublisher()
+    }
+
+    func getTimeline(clientId: String) -> TimelineDisplayable {
+        let sections = [
+            TimelineDisplayable.Section(title: "Transaction items", items: getTransactionTimelineItems()),
+            TimelineDisplayable.Section(title: "Manual event items", items: getManualTimlineItems()),
+        ]
+        let filters = [
+            TimelineDisplayable.Filter.outreach,
+            TimelineDisplayable.Filter.transaction,
+        ]
+        return TimelineDisplayable(sections: sections, filters: filters)
+  
     }
 
     func getNotes(clientId: String) -> AnyPublisher<Result<Client360Displayable.Notes, ErrorDisplayable>, Error> {
@@ -306,10 +319,18 @@ private func getNPSTimelineItems() -> [TimelineItemDisplayable] {
     }
 }
 
+// MARK: - Custom Menu Actions For Client360
 extension MenuAction {
     static func opportunitiesAction(clientId: String) -> MenuAction {
-        return MenuAction(localizedTitle: "Opportunities", imageIdentifier: "icon-opportunity") { _ in
-            return OpportunitiesScene(clientId: clientId)
+        return MenuAction(localizedTitle: "Opportunities", imageIdentifier: "icon-opportunity") { _ in  return
+            OpportunitiesScene(clientId: clientId)
+        }
+    }
+    
+    static func jewelryBoxAction(clientNumber: String) -> MenuAction {
+        return MenuAction(localizedTitle: "Jewelry Box",
+                          imageIdentifier: "icon-jewelry-box") { _ in
+            JewelryBoxScene(clientNumber: clientNumber)
         }
     }
 }

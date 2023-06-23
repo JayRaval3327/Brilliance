@@ -190,7 +190,8 @@ open class GenericFormViewModel<Object>: ObservableObject {
                 return sections.flatMap { $0.fields }
                     .map { $0.validationClosure?(data) }
                     .filter { $0 == false }.isEmpty
-            }.assign(to: &self.$isValidForm)
+            }
+            .assign(to: &self.$isValidForm)
     }
 
     /// Shows the given error in a system alert.

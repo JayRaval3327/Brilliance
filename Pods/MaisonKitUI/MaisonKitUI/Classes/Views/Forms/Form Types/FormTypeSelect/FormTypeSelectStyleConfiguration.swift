@@ -7,12 +7,20 @@ import StylableSwiftUI
 /// Configuration for `FormTypeSelectStyle`
 public struct FormTypeSelectStyleConfiguration {
 
-    init(title: String,
-         isSelected: Bool,
-         subtitle: String? = nil,
-         image: (any View)? = nil,
-         badge: String? = nil,
-         tag: (any View)? = nil) {
+    /// Creates a new `FormTypeSelectStyleConfiguration` used to create the views inside a `FormTypeSelectStyle`.
+    /// - Parameters:
+    ///   - title: The string to use to as the primary text that will appear on the form type
+    ///   - isSelected: Whether or not we should apply the selected state
+    ///   - subtitle: Optional. The string to use as a secondary text on the form type. Depending on the style it may be stacked below or next to the title.
+    ///   - image: Optional. A view to show more context related to the selection.
+    ///   - badge: Optional. A string to show additional information about the selection.
+    ///   - tag: Optional. A view used for extra context.
+    public init(title: String,
+                isSelected: Bool,
+                subtitle: String? = nil,
+                image: (any View)? = nil,
+                badge: String? = nil,
+                tag: (any View)? = nil) {
         self.selectIcon = SelectIcon()
         self.title = Title(title: title, badge: badge)
         self.subtitle = subtitle.map { Subtitle(subtitle: $0) }
@@ -65,7 +73,7 @@ public struct FormTypeSelectStyleConfiguration {
         let content: any View
 
         public var body: some View {
-            content.eraseToAnyView()
+            self.content.eraseToAnyView()
                 .padding(.leading, 5)
         }
     }

@@ -8,7 +8,7 @@ public struct ImageFilter: FilterDisplayView {
     /// The ID for the filter
     public let filterId: FilterID
     /// The items to be filtered
-    public let filterItems: [ImageFilterItemView.Item]
+    public let filterItems: [ImageFilterItem]
     /// The type of how to display the items
     public let displayType: ImageFilterView.DisplayType
     /// Whether the text filter allows for more than one item to be selected at a time
@@ -24,7 +24,7 @@ public struct ImageFilter: FilterDisplayView {
     ///   - selectionMode: Whether the text filter allows for more than one item to be selected at a time
     ///   - required: Whether the selection is required or not
     public init(id: FilterID,
-                filterItems: [ImageFilterItemView.Item],
+                filterItems: [ImageFilterItem],
                 displayType: ImageFilterView.DisplayType,
                 selectionMode: SelectionMode = .multiple,
                 required: Bool = false) {
@@ -38,7 +38,7 @@ public struct ImageFilter: FilterDisplayView {
     @ViewBuilder
     public func makeBody(selectedItems: Binding<SelectedFilters>,
                          totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
-                         onSelectedPresent: @escaping (Never) -> Void) -> ImageFilterView {
+                         onSelectedPresent: @escaping (Never) -> Void) -> some View {
         ImageFilterView(
             filterItems: self.filterItems,
             displayType: self.displayType,

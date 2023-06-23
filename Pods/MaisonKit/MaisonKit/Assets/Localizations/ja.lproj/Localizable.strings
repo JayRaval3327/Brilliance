@@ -104,6 +104,10 @@
 "calendar.todayButton.title" = "今日";
 /* An error to show when the device we are using does not have a camera but we are trying to show the camera feed */
 "camera.error.no-available-sources.title" = "このデバイスで使用できるカメラはありません。どこかをタップしてこの画面を閉じてください。";
+/* the title in a contextual menu to save all media when tapped */
+"catalog.contextual.menu.save.all.title" = "全てのメディアを保存";
+/* the title in a contextual menu to save only one media when tapped */
+"catalog.contextual.menu.save.one.title" = "このメディアを保存";
 /* Title for the 'Filter all' button in the catalog view for showing the product list with the catalog products */
 "catalog.filter-all.button.title" = "すべてをフィルタリング";
 /* The title for the catalog heading */
@@ -134,6 +138,12 @@
 "catalog.search.recently-searched.help.body" = "名前またはSKUを使用して商品を検索することができます。";
 /* The navigation bar title on the global catalog search */
 "catalog.search.title" = "商品";
+/* Message to show on a toast view when a the pictures download has failed */
+"catalog.toast.error.pictures-download.title" = "保存に失敗しました";
+/* The title for the toast when a user has denied access to his photo library but the user change his mind and wants to open settings */
+"catalog.toast.instructions.settings.title" = "写真ライブラリへのアクセスが拒否されたので,タップして設定を開いてください";
+/* The title for the toast to tell the user saving is complete */
+"catalog.toast.saving.success.title" = "メディアの保存に成功しました";
 /* Title for the 'View all' button in the catalog view for showing the product list based on the selected category */
 "catalog.view-all.button.title" = "すべて表示";
 /* The action for the alert when a user has denied access to his photo but still want to save some in it */

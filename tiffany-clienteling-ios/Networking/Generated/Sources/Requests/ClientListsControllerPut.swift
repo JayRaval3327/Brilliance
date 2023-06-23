@@ -19,15 +19,19 @@ import Moya
 struct ClientListsControllerPut: TargetType {
     ///The list Id to use
     let listId: String
+    let contentType: String
     let body: CreateClientList
 
-    init(listId: String, body: CreateClientList) {
+    init(listId: String, contentType: String = "application/json", body: CreateClientList) {
         self.listId = listId
+        self.contentType = contentType
         self.body = body
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

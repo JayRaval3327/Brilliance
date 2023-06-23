@@ -3,6 +3,7 @@
 import Foundation
 import MaisonKit
 import Combine
+import MaisonKitUI
 import SwiftUI
 
 extension NetworkAdapter: DashboardAdapter {
@@ -39,7 +40,7 @@ extension DashboardDisplayable {
                                   pluralTitleFormat: MKLocalizedString(imageFilter.pluralTranslationKey ?? "Several filters",
                                                                        comment: "The title for filters"),
                                   viewBuilder: .imageFilter(.init(id: imageFilter.key,
-                                                                  filterItems: imageFilter.items.map(ImageFilterItemView.Item.init),
+                                                                  filterItems: imageFilter.items.map(ImageFilterItem.init),
                                                                   displayType: .rows, // TODO: get display type from backend
                                                                   selectionMode: imageFilter.isMultiSelect ? .multiple : .single,
                                                                   required: imageFilter.isRequired)))
@@ -64,7 +65,7 @@ extension DashboardDisplayable {
     }
 }
 
-extension ImageFilterItemView.Item {
+extension ImageFilterItem {
     init(item: DashboardFilterItemImage) {
         self.init(id: item.value, title: item.displayName, content: .image(.url(item.imageURL)))
     }

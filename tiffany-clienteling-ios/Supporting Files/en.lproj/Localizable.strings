@@ -1,34 +1,7 @@
-"+10k$ Ticket" = "+10k$ Ticket";
-"ADVISOR" = "ADVISOR";
-"Address 1" = "Address 1";
-"Address 2" = "Address 2";
-"Average Price" = "Average Price";
-"Average Selling Price (EXCL CABLES)" = "Average Selling Price (EXCL CABLES)";
-"Birthday" = "Birthday";
-"Birthday Day" = "Birthday Day";
-"Birthday Month" = "Birthday Month";
-"Birthday Year" = "Birthday Year";
-"CI" = "CI";
-"Cables" = "Cables";
-"China (ML)" = "China (ML)";
-"City" = "City";
-"Client Advisors" = "Client Advisors";
-"Contact" = "Contact";
-"Contact client" = "Contact client";
-"Contactability Rate" = "Contactability Rate";
-"Country" = "Country";
-"Creation Date" = "Creation Date";
-"Email" = "Email";
-"F10 (excl cables)" = "F10 (excl cables)";
-"Featured lists" = "Featured lists";
-/* The title for personal lists */
-"My lists" = "My lists";
 /* The string to display when there is not client name */
 "No name" = "No name";
 /* The title for filters */
 "Several filters" = "Several filters";
-/* The title to display when there are several filters selected */
-"Several filters selected" = "Several filters selected";
 /* Error to return when the interaction type is not supported */
 "Unsupported interaction type" = "Unsupported interaction type";
 /* The title for the timeline items that are upcoming */
@@ -63,31 +36,56 @@
 "client-list.subtitle.team" = "Team";
 /* The timespan subtitle */
 "client-list.subtitle.timespan" = "Timespan";
-"clientlists.sorts.lastContactedDate" = "Last Contacted Date";
-"clientlists.sorts.lastPurchaseDate" = "Last Purchase Date";
-"clientlists.sorts.name" = "Name";
-"clientlists.sorts.oneYearTurnover" = "One Year Turnover";
-"contact client name" = "Contact %@";
+/* The title of the notes and preferences button in the client 360 menu */
+"client360.actions.notes-and-preferences.title" = "client360.actions.notes-and-preferences.title";
+/* Text to show when the preference was created successfully */
+"client360.notes-and-preferences.create.success" = "Created preference successfully";
+/* Text to show when the preference was deleted successfully */
+"client360.notes-and-preferences.delete.success" = "Delete preference successfully";
+/* text to show when preferences and notes are empty */
+"client360.notes-and-preferences.empty.button.title" = "Add new preference";
+/* subtitle to show when preferences and notes are empty */
+"client360.notes-and-preferences.empty.subtitle" = "There are no preferences in this section. If you want, you may add some.";
+/* text to show when preferences and notes are empty */
+"client360.notes-and-preferences.empty.title" = "No preferences found";
+/* Title for button when deleting a preference */
+"client360.notes-and-preferences.form.alert.delete-confirmation.button.title" = "Delete";
+/* Message for the alert when deleting a preference */
+"client360.notes-and-preferences.form.alert.delete-confirmation.message" = "Are you sure you want to delete this preference?";
+/* Title for the alert when deleting a preference */
+"client360.notes-and-preferences.form.alert.delete-confirmation.title" = "Delete Preference";
+/* Title for the toast shown when deleting a preference fails */
+"client360.notes-and-preferences.form.toast.error.title" = "Failed to delete preference";
+/* Title for the client 360 notes and preferences subview navigation bar */
+"client360.notes-and-preferences.navigationBar.title" = "client360.notes-and-preferences.navigationBar.title";
+/* Text to show when the preference was updated successfully */
+"client360.notes-and-preferences.update.success" = "Updated preference successfully";
+/* General server error to show */
+"general-server-error" = "general-server-error";
+/* A default message to show in a toast view when a value is copied to the pasteboard */
+"general.value-copied.success.title" = "general.value-copied.success.title";
 /* The title of the jewelry box screen */
 "jewelry-box.title" = "Jewelry Box";
 /* The text to show on the sort button in jewelry box */
 "jewelry-box.toolbar.sort.title" = "Sort";
 /* The title of the jewelry box toolbar */
 "jewelry-box.toolbar.title" = "Client Purchases";
+/* Placeholder for title for creating a new list */
+"list.form-field.list-name.placeholder" = "list.form-field.list-name.placeholder";
+/* Title for the name field in the form */
+"list.form-field.list-name.title" = "list.form-field.list-name.title";
+/* Title for the selected clients field in the form */
+"list.form-field.selected-clients.title" = "list.form-field.selected-clients.title";
 /* An error to return when we request localizations but we are not logged in */
 "localizations.not-logged-in.title" = "Not logged in";
-/* The text to show in a product cell in case there is too many display values for an attribute */
-"more display values" = "more display values";
-/* The title of the client section */
-"orders.confirm-order.client-section.title" = "Client";
-/* The title of the delivery section */
-"orders.confirm-order.delivery-section.title" = "Delivery";
-/* The title of the subtotal section */
-"orders.confirm-order.subtotal-section.title" = "Subtotal";
-/* The title of the tax section */
-"orders.confirm-order.tax-section.title" = "Tax";
-/* The title of the total section */
-"orders.confirm-order.total-section.title" = "Total";
+/* Cancel button shown in the navigation bar of the notes and preferences form screen */
+"notes-and-preferences.form.navigation-bar.cancel.title" = "Cancel";
+/* Title shown in the navigation bar of the notes and preferences form screen */
+"notes-and-preferences.form.navigation-bar.title" = "Edit Preference";
+/* The title of the save button when creating/editing a preferences */
+"notes-and-preferences.form.navigation-bar.trailing.save" = "Save";
+/* The text of the button to add a new preferences */
+"notes-and-preferences.sections.buttons.add-preference.title" = "Add New";
 /* Title for the navigation bar button that cancel the asset selection */
 "outreach.asset-selection.navigationBar.leading.title" = "Cancel";
 /* Title for the screen where the user selects assets */
@@ -96,58 +94,66 @@
 "outreach.asset-selection.navigationBar.trailing.title" = "Next";
 /* Title for the navigation bar button that moves from asset selection to sending a message */
 "outreach.asset-selection.navigationBar.trailing.title.finish" = "Send";
+/* Title for the 'Select language' screen in outreach */
+"outreach.languages.navigationBar.title" = "outreach.languages.navigationBar.title";
 /* Title for the outreach message form scene */
 "outreach.message.form.navigationBar.title" = "2 of 3";
 /* The heading title to show above the message form view */
 "outreach.message.heading.subtitle" = "Please ensure your message is polite";
 /* The heading title to show above the message form view */
 "outreach.message.heading.title" = "Write your message";
+/* Placeholder for message line when editing a message in outreach */
+"outreach.message.input.message.placeholder" = "outreach.message.input.message.placeholder";
+/* Title for message input field in outreach */
+"outreach.message.input.message.title" = "outreach.message.input.message.title";
+/* Placeholder for subject line when editing a message in outreach */
+"outreach.message.input.subject.placeholder" = "outreach.message.input.subject.placeholder";
+/* Title for subject input field in outreach */
+"outreach.message.input.subject.title" = "outreach.message.input.subject.title";
 /* Button for navigation bar in outreach 'Next' */
 "outreach.navigationBar.trailing.title" = "Next";
+/* A title to show above the email to tell the user they can edit it on the next step */
+"outreach.template-preview.email-notice.title" = "outreach.template-preview.email-notice.title";
 /* The heading subtitle to show above the page */
 "outreach.template-selection.heading.subtitle" = "Using a template is optional";
 /* The heading title to show above the page */
 "outreach.template-selection.heading.title" = "Select Template";
+/* The title for the form field in language selection */
+"outreach.template-selection.languages.form.title" = "outreach.template-selection.languages.form.title";
 /* Title for the navigation bar button that cancel the template selection */
 "outreach.template-selection.navigationBar.leading.title" = "Cancel";
 /* Title for the screen where the user selects templates */
 "outreach.template-selection.navigationBar.title" = "1 of 3";
 /* Title for the navigation bar button that moves from template selection to template editing */
 "outreach.template-selection.navigationBar.trailing.title" = "Next";
-/* The title for express delivery in pay by link */
-"pay-by-link.delivery-method.options.express" = "Express delivery";
-/* The title for pick up delivery in pay by link */
-"pay-by-link.delivery-method.options.pickup" = "Pick up in store";
-/* The title for standard delivery in pay by link */
-"pay-by-link.delivery-method.options.standard" = "Standard delivery";
+/* The heading to show above the template selection UI in singular */
+"outreach.template-selection.templates.heading.title" = "outreach.template-selection.templates.heading.title";
+/* Toast message to show when an outreach failed with an error. The error's description is passed in as a parameter. */
+"outreach.toast.error" = "outreach.toast.error";
+/* Message to show on a toast view when a user cannot use emailing */
+"outreach.toast.error.no-email-available.title" = "outreach.toast.error.no-email-available.title";
+/* Message to show on a toast view when a user cannot use text messaging */
+"outreach.toast.error.no-sms-available.title" = "outreach.toast.error.no-sms-available.title";
+/* Toast message to show when an outreach failed with an unknown error */
+"outreach.toast.error.unknown.title" = "outreach.toast.error.unknown.title";
+/* Toast message to show when outreach was successful */
+"outreach.toast.success.title" = "outreach.toast.success.title";
 /* The title for pay by link */
 "payment-information.pay-by-link.title" = "Pay by link";
-/* The title of the order ID cell */
-"pbl.copy-order.expiry-date.format" = "Valid until - %@";
-/* The title of the order ID cell */
-"pbl.copy-order.expiry-date.title" = "Expiry date";
-/* The title of the order ID cell */
-"pbl.copy-order.order-id.title" = "Order ID";
-/* The title of the order ID cell */
-"pbl.copy-order.payment-amount.title" = "Total Amount";
-/* The title of the order ID cell */
-"pbl.copy-order.payment-link.title" = "Payment Link";
-/* The message for product not found */
-"product-not-found.description" = "Unfortunately we could not find any products matching the criteria (Product ID: %@)";
-/* The title for product not found */
-"product-not-found.title" = "Product not found";
+/* Title of the delete list button */
+"preference.edit.button.delete" = "Delete Preference";
+/* The text to show for the sort done button in product lists */
+"product-list.sort.done.title" = "product-list.sort.done.title";
+/* The text to show for the sort button in product lists */
+"product-list.toolbar.sort.title" = "product-list.toolbar.sort.title";
 /* Sort ascending title */
 "sort.ascending.title" = "%@ (ascending)";
 /* Sort descending title */
 "sort.descending.title" = "%@ (descending)";
-/* The subtitle for the number of units in stock in a particular store in plural */
-"stock-details.check-stock.row.subtitle" = "units";
-/* Stock details item available description */
-"stock-details.my-store.description.available" = "The product is available in your store";
-/* Stock details item not available description */
-"stock-details.my-store.description.not-available" = "The product is not available in your store";
-/* Stock view my store title */
-"stock-details.my-store.title" = "My Store";
+/* Empty view subtitle when there are no templates */
+"template-selection.empty.subtitle" = "template-selection.empty.subtitle";
+/* Empty view title when there are no templates */
+"template-selection.empty.title" = "template-selection.empty.title";
 /* Dark mode title */
 "theme.appearance.dark" = "Dark";
 /* Light mode title */
@@ -162,82 +168,3 @@
 "timeline-client-event.fields.date.title" = "Date";
 /* The title of time field in timeline client event */
 "timeline-client-event.fields.time.title" = "Time";
-
-"opportunities.title" = "Opportunities";
-"new-opportunity.title" = "New Opportunity";
-"new-opportunity.navigationBar.trailing.save.title" = "Save";
-"new-opportunity.navigationBar.leading.title" = "Cancel";
-"new-opportunity.navigationBar.trailing.next.title" = "Next";
-
-/* The placeholder for searching in Add Product */
-"add-product.search.placeholder" = "Search SKU";
-
-/* Add product view title */
-"add-product.title" = "Add product";
-"add-product.scan.product.sku.title" = "Don't know the SKU?";
-"add-product.scan.product.title" = "Scan product";
-"add-product.navigationBar.leading.title" = "Cancel";
-"add-product.navigationBar.trailing.save.title" = "Save";
-"add-product.navigationBar.trailing.next.title" = "Next";
-
-/* Add product view details title */
-"add-product-details.title" = "Product Details";
-"add-product-details.navigationBar.trailing.add.title" = "Add";
-
-/* Mark: Translations that are retrieved as part of the translations endpoint */
-"client.details.personal.sectionTitle" = "Personal";
-"client.details.contact.sectionTitle" = "Contact";
-"client.details.additionalInfo.sectionTitle" = "Additional Information";
-"clientStore" = "Store";
-"client.section.personal" = "Personal";
-"client.salutation" = "Title";
-"client.salutationPlaceholder" = "-";
-"client.firstName" = "First name";
-"client.firstName.placeholder" = "-";
-"client.middleName" = "Middle name";
-"client.middleName.placeholder" = "-";
-"client.lastName" = "Last name";
-"client.lastName.placeholder" = "-";
-"client.localFirstName" = "Local first name";
-"client.localFirstName.placeholder" = "-";
-"client.localLastName" = "Local last name";
-"client.localLastName.placeholder" = "-";
-"client.birthDate" = "Birthday";
-"client.birthDate.placeholder" = "Select a date";
-"client.gender" = "Gender";
-"client.gender.placeholder" = "-";
-"client.occupation" = "Occupation";
-"client.occupation.placeholder" = "-";
-"client.section.primaryAddress" = "Primary address";
-"client.mailingStreet" = "Street";
-"client.mailingStreet.placeholder" = "-";
-"client.mailingCity" = "City";
-"client.mailingCity.placeholder" = "-";
-"client.mailingPostalCode" = "Post code";
-"client.mailingPostalCode.placeholder" = "-";
-"client.mailingCountry" = "Country";
-"client.mailingCountry.placeholder" = "-";
-"client.section.secondaryAddress" = "Secondary address";
-"client.otherAddressStreet" = "Street";
-"client.otherAddressStreet.placeholder" = "-";
-"client.otherAddressCity" = "City";
-"client.otherAddressCity.placeholder" = "-";
-"client.otherAddressPostalCode" = "Post code";
-"client.otherAddressPostalCode.placeholder" = "-";
-"client.otherAddressCountry" = "Country";
-"client.otherAddressCountry.placeholder" = "-";
-"client.section.contact" = "Contact";
-"client.phone" = "Phone";
-"client.phone.placeholder" = "-";
-"client.otherPhone" = "Other phone";
-"client.otherPhone.placeholder" = "-";
-"client.email" = "Email";
-"client.email.placeholder" = "-";
-"client.whatsAppId" = "WhatsApp";
-"client.whatsAppId.placeholder" = "-";
-"client.contactPreferences" = "Contact Preferences";
-"client.contactPreferences.placeholder" = "-";
-"client.section.additionalInformation" = "Additional Information";
-"client.store" = "Store";
-"client.advisorName" = "Client Advisor";
-"client.advisorName.placeholder" = "-";
