@@ -11,10 +11,10 @@ import MaisonKit
 final class OpportunityFormViewController: StylableViewController<OpportunityFormView> {
 
     private enum Labels {
-        static let title = MKLocalizedString("new-opportunity.title", comment: "")
-        static let saveTitle = MKLocalizedString("new-opportunity.navigationBar.trailing.save.title", comment: "")
-        static let cancelTitle = MKLocalizedString("new-opportunity.navigationBar.leading.title", comment: "")
-        static let nextTitle = MKLocalizedString("new-opportunity.navigationBar.trailing.next.title", comment: "")
+        static let title = MKLocalizedString("opportunity.form.title", comment: "")
+        static let saveTitle = MKLocalizedString("opportunity.form.navigationBar.trailing.save.title", comment: "")
+        static let cancelTitle = MKLocalizedString("opportunity.form.navigationBar.leading.title", comment: "")
+        static let nextTitle = MKLocalizedString("opportunity.form.navigationBar.trailing.next.title", comment: "")
     }
     
     var viewModel: OpportunityFormViewModel! {

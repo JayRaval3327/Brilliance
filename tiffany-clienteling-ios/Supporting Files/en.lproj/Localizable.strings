@@ -168,3 +168,34 @@
 "timeline-client-event.fields.date.title" = "Date";
 /* The title of time field in timeline client event */
 "timeline-client-event.fields.time.title" = "Time";
+/* The title of the opportunity screen */
+"opportunities.title" = "Opportunities";
+/* The title of the opportunity form screen */
+"opportunity.form.title" = "New Opportunity";
+/* Title for the navigation bar button that saves the opportunity form */
+"opportunity.form.navigationBar.trailing.save.title" = "Save";
+/* Title for the navigation bar button that cancel the opportunity form */
+"opportunity.form.navigationBar.leading.title" = "Cancel";
+/* Title for the navigation bar button that moves from opportunity form to add product screen */
+"opportunity.form.navigationBar.trailing.next.title" = "Next";
+
+/* The placeholder for searching in Add Product */
+"add-product.search.placeholder" = "Search SKU";
+
+/* Add product view title */
+"add-product.title" = "Add product";
+/* Title for button when scanning a product */
+"add-product.scan.product.sku.title" = "Don't know the SKU?";
+/* Title for button when scanning a product */
+"add-product.scan.product.title" = "Scan product";
+/* Title for the navigation bar button that cancel the app product screen */
+"add-product.navigationBar.leading.title" = "Cancel";
+/* Title for the navigation bar button that save app product to opportunity */
+"add-product.navigationBar.trailing.save.title" = "Save";
+/* Title for the navigation bar button that moves from add product screen to add product details */ //temporary
+"add-product.navigationBar.trailing.next.title" = "Next";
+
+/* product details view details title */
+"product-details.title" = "Product Details";
+/* Title for the navigation bar button that adds product to opportunity */
+"product-details.navigationBar.trailing.add.title" = "Add";
