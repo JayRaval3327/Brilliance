@@ -26,6 +26,7 @@ final class AddProductViewModel: ObservableObject {
     
     @Inject private var adapter: ProductCuratorAdapter
     
+    
     init(opportunityId : String,
          router: AddProductRouter,
          onCancel: @escaping () -> Void,
@@ -40,6 +41,10 @@ final class AddProductViewModel: ObservableObject {
         self.router.presentScanBarcode { [router] reference in
             //            router.presentProductDetails(context: .product(productId: reference, masterId: nil))
         }
+    }
+    
+    func didTapNext(){
+        self.router.presentProductDetailsScreen(productSKU: "")
     }
     
     func didTapClose() {
@@ -62,9 +67,8 @@ final class AddProductViewModel: ObservableObject {
         self.searchSubscription = self.$searchText
             .dropFirst()
             .removeDuplicates()
-            .sink(receiveCompletion: { c in
-                print(c)
-            }, receiveValue: { value in
+            .sink(receiveCompletion: { $0 },
+                  receiveValue: { value in
                 print(value)
             })
     }

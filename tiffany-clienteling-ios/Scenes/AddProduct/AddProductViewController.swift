@@ -7,9 +7,6 @@
 
 import Foundation
 import MaisonKit
-import UIKit
-import Combine
-import Biodag
 import StylableSwiftUI
 
 final class AddProductViewController: StylableViewController<AddProductView> {
@@ -20,6 +17,7 @@ final class AddProductViewController: StylableViewController<AddProductView> {
                                                             comment: "The placeholder for searching in add product")
         static let saveTitle = MKLocalizedString("add-product.navigationBar.trailing.save.title", comment: "")
         static let cancelTitle = MKLocalizedString("add-product.navigationBar.leading.title", comment: "")
+        static let nextTitle = MKLocalizedString("add-product.navigationBar.trailing.next.title", comment: "")
     }
     
     var searchController: MKSearchController? {
@@ -45,12 +43,9 @@ final class AddProductViewController: StylableViewController<AddProductView> {
         self.searchController?.isPresentedInModalContext = true
         self.searchController?.styleSearchBar()
         
-        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle), action: { [weak self] in
-            self?.viewModel.didTapClose()
-        }))
-        
-        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveTitle), action: { [weak self] in
-            self?.viewModel.didTapSave()
+        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.nextTitle), action: { [weak self] in
+//            self?.viewModel.didTapSave()
+            self?.viewModel.didTapNext()
         }))
     }
 }

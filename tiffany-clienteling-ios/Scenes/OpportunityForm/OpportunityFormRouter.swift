@@ -17,6 +17,6 @@ final class DefaultOpportunityFormRouter: Router<OpportunityFormViewController>,
             controller.dismiss(animated: true)
         }, onDone: onDone)
         let controller = self.factory.createViewController(scene)
-        self.presentModally(controller, animated: true, completion: nil)
+        self.push(controller)
     }
 }

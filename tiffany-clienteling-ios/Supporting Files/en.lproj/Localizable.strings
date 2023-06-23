@@ -171,13 +171,18 @@
 
 /* The placeholder for searching in Add Product */
 "add-product.search.placeholder" = "Search SKU";
+
 /* Add product view title */
 "add-product.title" = "Add product";
-
 "add-product.scan.product.sku.title" = "Don't know the SKU?";
 "add-product.scan.product.title" = "Scan product";
 "add-product.navigationBar.leading.title" = "Cancel";
 "add-product.navigationBar.trailing.save.title" = "Save";
+"add-product.navigationBar.trailing.next.title" = "Next";
+
+/* Add product view details title */
+"add-product-details.title" = "Product Details";
+"add-product-details.navigationBar.trailing.add.title" = "Add";
 
 /* Mark: Translations that are retrieved as part of the translations endpoint */
 "client.details.personal.sectionTitle" = "Personal";

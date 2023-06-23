@@ -7,7 +7,8 @@
 import MaisonKit
 
 public protocol AddProductRouter : BarcodeScannerPresenterRouter {
-
+    func presentScanBarcode(onDone: @escaping (MaisonKit.ProductReference) -> Void)
+    func presentProductDetailsScreen(productSKU: String)
 }
 
 final class DefaultAddProductRouter: Router<AddProductViewController>, AddProductRouter {
@@ -25,4 +26,9 @@ final class DefaultAddProductRouter: Router<AddProductViewController>, AddProduc
         self.presentModally(controller, detents: [.medium(), .large()], animated: true, completion: nil)
     }
     
+    func presentProductDetailsScreen(productSKU: String){
+        let scene = OpportunityProductDetailsScene()
+        let controller = self.factory.createViewController(scene)
+        self.push(controller)
+    }
 }
