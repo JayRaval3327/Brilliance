@@ -77,25 +77,42 @@ extension NetworkAdapter: Client360Adapter {
                 }
             }
     }
-    
-    func createDynamicView(clientID: String) -> AnyPublisher<DynamicViewDisplayable, Error> {
-        return clientHeaderStore.retrieveOrCreatePublisher(objectID: clientID)
-            .tryMap { result in
-                guard case .success(let header) = result, let clientNumber = header.clientNumber else {
-                    throw ErrorDisplayable.connectionError
-                }
 
-                return DynamicViewDisplayable(makeView: { onTap in
+    func createDynamicView(clientID: String) -> AnyPublisher<DynamicViewDisplayable, Error> {
+        // TODO: Nice to have: have an endpoint that retrieves Jewelry box with client id and not ecm id. but it's not that important
+        /// First, wait for client header to arrive
+        return clientHeaderStore.retrieveOrCreatePublisher(objectID: clientID)
+            .flatMap { [networking] result -> AnyPublisher<JewelleryBoxOrderline, Error> in
+                /// Now, extract the client number AKA ecm ID from the header, if successfull
+                switch result {
+                case .success(let header):
+                    guard let clientNumber = header.clientNumber else {
+                        return Fail(error: ErrorDisplayable.dataError).eraseToAnyPublisher()
+                    }
+                    /// Use client number to fetch jewelry box purchases
+                    // TODO: Have a new endpoint which will return the exact data we need
+                    return networking.transactionsControllerJewelleryBoxOrderLine(ecmId: clientNumber,
+                                                                                  pageIndex: nil,
+                                                                                  pageSize: nil,
+                                                                                  sort: nil)
+                        .unwrapDefaultSuccessResponse()
+                        .eraseToAnyPublisher()
+                case .failure(let error):
+                    return Fail(error: error).eraseToAnyPublisher()
+                }
+            }
+            .map { response in
+                /// we got the jewelry box response, it's time to return the view with the data
+                return DynamicViewDisplayable(makeView: { performActionType in
                     Client360JewerlyBoxView {
-                        onTap(.sceneProvider(sceneFactory: { _ in
-                            JewelryBoxScene(clientNumber: clientNumber).eraseToAnyScene()
+                        performActionType(.sceneProvider(sceneFactory: { _ in
+                            JewelryBoxScene(clientNumber: response.ecmId).eraseToAnyScene()
                         }, preferredPresentationStyle: .push))
                     }
                 })
             }
             .eraseToAnyPublisher()
     }
-    
 
 
     func getClientNavigationActions(clientId: String) -> AnyPublisher<[MenuAction], Never> {
@@ -115,9 +132,7 @@ extension NetworkAdapter: Client360Adapter {
                 }
                 return actions + [.jewelryBoxAction(clientNumber: clientNumber)]
             }
-        return Just(actions)
-            .merge(with: publisher)
-            .eraseToAnyPublisher()
+        return publisher.eraseToAnyPublisher()
     }
     
     func getClientIsContactable(clientID: String) -> AnyPublisher<Bool, Error> {
