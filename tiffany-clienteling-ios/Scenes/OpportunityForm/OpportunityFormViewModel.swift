@@ -16,7 +16,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     private var opportunityId : String?
     private let onCancel: () -> Void
     
-    @Inject private var adapter: OpportunityFormAdapter
+    @Inject private var adapter: OpportunitiesAdapter
     
     private enum Labels {
         static let productSuccessText = MKLocalizedString("Product Added to opportunity", comment: "Text to show when the opportunity was created successfully")

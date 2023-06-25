@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import MaisonKit
+import StylableSwiftUI
 
 struct OpportunityDetailsView: View {
 
@@ -17,5 +19,6 @@ struct OpportunityDetailsView: View {
 
     var body: some View {
         Text("OpportunityDetailsView")
+        GenericForm.FormView(viewModel: viewModel)
     }
 }

@@ -6,12 +6,15 @@
 //
 
 import Combine
+import Biodag
 import MaisonKit
 
 final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
 
     private let router: OpportunityDetailsRouter
-
+    
+    @Inject private var adapter: OpportunitiesAdapter
+    
     init(router: OpportunityDetailsRouter) {
         self.router = router
         

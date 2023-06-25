@@ -8,13 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		371B181D6AB7ECB8FAD11C79 /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 637EBD6A91A31C142520AA4D /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework */; };
-		9306F9502A457BD70087FAB9 /* MockOpportunityFormAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9306F94E2A457BD70087FAB9 /* MockOpportunityFormAdapter.swift */; };
-		9306F9512A457BD70087FAB9 /* MockOpportunityListAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9306F94F2A457BD70087FAB9 /* MockOpportunityListAdapter.swift */; };
+		9306F9502A457BD70087FAB9 /* MockOpportunityAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9306F94E2A457BD70087FAB9 /* MockOpportunityAdapter.swift */; };
 		9306F9792A457C0E0087FAB9 /* OpportunityFormRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9306F9532A457C0E0087FAB9 /* OpportunityFormRouter.swift */; };
 		9306F97A2A457C0E0087FAB9 /* DynamicOpportunityFormDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9306F9542A457C0E0087FAB9 /* DynamicOpportunityFormDisplayable.swift */; };
 		9306F97B2A457C0E0087FAB9 /* OpportunityFormViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9306F9552A457C0E0087FAB9 /* OpportunityFormViewModel.swift */; };
 		9306F97C2A457C0E0087FAB9 /* OpportunityFormScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9306F9562A457C0E0087FAB9 /* OpportunityFormScene.swift */; };
-		9306F97D2A457C0E0087FAB9 /* OpportunityFormAdapterProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9306F9572A457C0E0087FAB9 /* OpportunityFormAdapterProtocol.swift */; };
 		9306F97E2A457C0E0087FAB9 /* OpportunityFormViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9306F9582A457C0E0087FAB9 /* OpportunityFormViewController.swift */; };
 		9306F97F2A457C0E0087FAB9 /* OpportunityFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9306F9592A457C0E0087FAB9 /* OpportunityFormView.swift */; };
 		9306F9802A457C0E0087FAB9 /* MKSearchController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9306F95B2A457C0E0087FAB9 /* MKSearchController.swift */; };
@@ -952,13 +950,11 @@
 		8401523D8F102FF4EBE91525 /* Pods-tiffany-clienteling-ios.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.dev.xcconfig"; sourceTree = "<group>"; };
 		861D721386413DC8D229E8F2 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig"; sourceTree = "<group>"; };
 		8E060B622BCC06A63F2E3212 /* Pods-tiffany-clienteling-ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.release.xcconfig"; sourceTree = "<group>"; };
-		9306F94E2A457BD70087FAB9 /* MockOpportunityFormAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockOpportunityFormAdapter.swift; sourceTree = "<group>"; };
-		9306F94F2A457BD70087FAB9 /* MockOpportunityListAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockOpportunityListAdapter.swift; sourceTree = "<group>"; };
+		9306F94E2A457BD70087FAB9 /* MockOpportunityAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockOpportunityAdapter.swift; sourceTree = "<group>"; };
 		9306F9532A457C0E0087FAB9 /* OpportunityFormRouter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunityFormRouter.swift; sourceTree = "<group>"; };
 		9306F9542A457C0E0087FAB9 /* DynamicOpportunityFormDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DynamicOpportunityFormDisplayable.swift; sourceTree = "<group>"; };
 		9306F9552A457C0E0087FAB9 /* OpportunityFormViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunityFormViewModel.swift; sourceTree = "<group>"; };
 		9306F9562A457C0E0087FAB9 /* OpportunityFormScene.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunityFormScene.swift; sourceTree = "<group>"; };
-		9306F9572A457C0E0087FAB9 /* OpportunityFormAdapterProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunityFormAdapterProtocol.swift; sourceTree = "<group>"; };
 		9306F9582A457C0E0087FAB9 /* OpportunityFormViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunityFormViewController.swift; sourceTree = "<group>"; };
 		9306F9592A457C0E0087FAB9 /* OpportunityFormView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunityFormView.swift; sourceTree = "<group>"; };
 		9306F95B2A457C0E0087FAB9 /* MKSearchController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MKSearchController.swift; sourceTree = "<group>"; };
@@ -1966,7 +1962,6 @@
 				9306F9542A457C0E0087FAB9 /* DynamicOpportunityFormDisplayable.swift */,
 				9306F9552A457C0E0087FAB9 /* OpportunityFormViewModel.swift */,
 				9306F9562A457C0E0087FAB9 /* OpportunityFormScene.swift */,
-				9306F9572A457C0E0087FAB9 /* OpportunityFormAdapterProtocol.swift */,
 				9306F9582A457C0E0087FAB9 /* OpportunityFormViewController.swift */,
 				9306F9592A457C0E0087FAB9 /* OpportunityFormView.swift */,
 			);
@@ -2205,8 +2200,7 @@
 			isa = PBXGroup;
 			children = (
 				F221EBBA2A029017005355F6 /* MockClient360Adapter.swift */,
-				9306F94E2A457BD70087FAB9 /* MockOpportunityFormAdapter.swift */,
-				9306F94F2A457BD70087FAB9 /* MockOpportunityListAdapter.swift */,
+				9306F94E2A457BD70087FAB9 /* MockOpportunityAdapter.swift */,
 			);
 			path = MockAdapters;
 			sourceTree = "<group>";
@@ -4086,7 +4080,6 @@
 				F28AA3322A4323D500F8F01E /* DeleteConsultationV1ConsultationVideoToken.swift in Sources */,
 				F28AA2F82A4323D500F8F01E /* TransactionsV2.swift in Sources */,
 				F28AA2362A4323D400F8F01E /* FormFieldNotOperator.swift in Sources */,
-				9306F9512A457BD70087FAB9 /* MockOpportunityListAdapter.swift in Sources */,
 				F28AA3862A4323D500F8F01E /* PostAppointmentsV1Appointments.swift in Sources */,
 				F28AA2712A4323D400F8F01E /* Notifications.swift in Sources */,
 				F28AA3602A4323D500F8F01E /* ClientsControllerFindOutreachOne.swift in Sources */,
@@ -4495,7 +4488,6 @@
 				F28AA2F52A4323D500F8F01E /* PicklistImageOptions.swift in Sources */,
 				F28AA2B72A4323D400F8F01E /* SelectedSort.swift in Sources */,
 				F2004B6C2A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift in Sources */,
-				9306F97D2A457C0E0087FAB9 /* OpportunityFormAdapterProtocol.swift in Sources */,
 				F28AA3432A4323D500F8F01E /* LinkControllerRedirect.swift in Sources */,
 				F28AA24C2A4323D400F8F01E /* BaseNotification.swift in Sources */,
 				F28AA3332A4323D500F8F01E /* ClientsControllerFindTimelineActionsOneV2.swift in Sources */,
@@ -4555,7 +4547,7 @@
 				F28AA18F2A4323D400F8F01E /* TransactionsControllerJewelleryBoxOrderLineOperationResponse.swift in Sources */,
 				F28F404A29FAD61C00CF9D78 /* EmptyScene.swift in Sources */,
 				F28AA31F2A4323D500F8F01E /* FormFieldSinglePicklistBaseValue.swift in Sources */,
-				9306F9502A457BD70087FAB9 /* MockOpportunityFormAdapter.swift in Sources */,
+				9306F9502A457BD70087FAB9 /* MockOpportunityAdapter.swift in Sources */,
 				F28AA2D72A4323D500F8F01E /* TypedValueMultiPicklist.swift in Sources */,
 				9306F9862A457C0E0087FAB9 /* AddProductViewController.swift in Sources */,
 				F28AA1CB2A4323D400F8F01E /* StandardInteraction.swift in Sources */,
