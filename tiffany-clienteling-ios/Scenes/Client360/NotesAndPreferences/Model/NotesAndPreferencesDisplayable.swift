@@ -33,10 +33,10 @@ struct NotesAndPreferencesDisplayable {
 
 extension NotesAndPreferencesDisplayable {
     static var loading: Self {
-        NotesAndPreferencesDisplayable(tabs: [
-            .init(id: "loading Content", title: "loading Content", sections: [
-                .init(id: "asdas", title: "asdsdgfdfg", subtitle: "SAdasdfsd", records: [
-                    .init(id: "ASdas", title: "Asdsdf", values: ["loading"])
+        return NotesAndPreferencesDisplayable(tabs: [
+            Tab(id: "loading Content", title: "loading Content", sections: [
+                Section(id: "loading Content", title: "loading Content", subtitle: "loading Content", records: [
+                    Record(id: "loading Content", title: "loading Content", values: ["loading Content"])
                 ])
             ])
         ])

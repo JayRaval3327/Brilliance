@@ -68,13 +68,14 @@ extension NetworkAdapter: Client360Adapter {
         return self.networking.clientsControllerFindTimelineActionsOneV2(clientId: clientId)
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { actions in
-                return actions.actions.map {
-                    .createTimelineClientEventAction(
-                        clientID: clientId,
-                        eventType: TimelineClientEventType(id: TimelineEventType(action: $0.type).rawValue,
-                                                           title: MKLocalizedString($0.translationKey,
-                                                                                    comment: "The timeline event action.")))
-                }
+                return []
+//                return actions.actions.map {
+//                    .createTimelineClientEventAction(
+//                        clientID: clientId,
+//                        eventType: TimelineClientEventType(id: TimelineEventType(action: $0.type).rawValue,
+//                                                           title: MKLocalizedString($0.translationKey,
+//                                                                                    comment: "The timeline event action.")))
+//                }
             }
     }
 
@@ -137,7 +138,7 @@ extension Client360Displayable.Header {
             clientLocalName: clientHeaderModel.clientLocalName,
             tags: clientHeaderModel.labels?.map { TagFactory(title: MKLocalizedString($0.translationKey,
                                                                                       comment: "The translation key for the badge"),
-                                                             style: $0.type.tagStyle) } ?? [],
+                                                             style: $0.tagStyle) } ?? [],
             additionalInformation: clientHeaderModel.basicInfo?.map {
                 TypedField(from: $0)
             } ?? [])

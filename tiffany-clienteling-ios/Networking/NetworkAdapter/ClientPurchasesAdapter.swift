@@ -63,7 +63,7 @@ extension SpendingBreakdownDisplayable {
 extension SpendingBreakdownDisplayable.ListCard {
     init(from stat: BreakdownListStat) {
         self.init(id: stat.title,
-                  title: stat.title,
+                  title: MKLocalizedString(stat.title, comment: ""),
                   subtitle: nil,
                   items: stat.items.map { item in
             SelectionListItem(id: item.title, title: item.title, content: URL(string: item.icon).map { .image(.url($0)) })
@@ -72,7 +72,10 @@ extension SpendingBreakdownDisplayable.ListCard {
 }
 extension SpendingBreakdownDisplayable.GraphCard {
     init(from stat: BreakdownMultiValueCircular) {
-        self.init(id: stat.title, title: stat.title, subtitle: nil, items: stat.items.map {
+        self.init(id: stat.title,
+                  title: MKLocalizedString(stat.title, comment: "title of the stat"),
+                  subtitle: nil,
+                  items: stat.items.map {
             .init(title: $0.title, subtitle: $0.subtitle, color: .init(hex: $0.color), value: $0.value)
         })
     }

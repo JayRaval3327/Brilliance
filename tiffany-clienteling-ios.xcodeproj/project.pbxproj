@@ -68,6 +68,7 @@
 		F2695EAD2A3A0DF2008CB811 /* FloatingActionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */; };
 		F2695EAF2A3A0E54008CB811 /* View+FAB.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EAE2A3A0E54008CB811 /* View+FAB.swift */; };
 		F2695EB12A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */; };
+		F26C91CA2A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F26C91C92A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift */; };
 		F27D5D262A39AFB200FB8CD6 /* Client360DetailsAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F27D5D252A39AFB200FB8CD6 /* Client360DetailsAdapter.swift */; };
 		F286E9E62A08E7810027F965 /* GaugeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E52A08E7810027F965 /* GaugeView.swift */; };
 		F286E9EC2A08E8280027F965 /* Weakifiable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E82A08E8280027F965 /* Weakifiable.swift */; };
@@ -974,6 +975,7 @@
 		F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingActionView.swift; sourceTree = "<group>"; };
 		F2695EAE2A3A0E54008CB811 /* View+FAB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+FAB.swift"; sourceTree = "<group>"; };
 		F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResignKeyboardOnTapGesture.swift; sourceTree = "<group>"; };
+		F26C91C92A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClientListSectionAction+CreateListActions.swift"; sourceTree = "<group>"; };
 		F27D5D252A39AFB200FB8CD6 /* Client360DetailsAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360DetailsAdapter.swift; sourceTree = "<group>"; };
 		F286E9E52A08E7810027F965 /* GaugeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GaugeView.swift; sourceTree = "<group>"; };
 		F286E9E82A08E8280027F965 /* Weakifiable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Weakifiable.swift; sourceTree = "<group>"; };
@@ -2961,6 +2963,7 @@
 				F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */,
 				F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */,
 				F2648B782A41CF310090B41D /* ClientListDisplayable+init.swift */,
+				F26C91C92A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift */,
 			);
 			path = Clients;
 			sourceTree = "<group>";
@@ -3947,6 +3950,7 @@
 				F28AA1912A4323D400F8F01E /* PreferencesControllerUpdateClientOperationResponse.swift in Sources */,
 				F28AA2FD2A4323D500F8F01E /* ProductCurationItem.swift in Sources */,
 				F28AA2BE2A4323D400F8F01E /* InteractionsV1.swift in Sources */,
+				F26C91CA2A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift in Sources */,
 				F29F85672A24DA8F007F8938 /* NotesAndPreferencesTabFormScene.swift in Sources */,
 				F28AA1082A4323D300F8F01E /* MembersType.swift in Sources */,
 				F28AA13B2A4323D300F8F01E /* ClientsControllerFindNotesOneOperationResponse.swift in Sources */,

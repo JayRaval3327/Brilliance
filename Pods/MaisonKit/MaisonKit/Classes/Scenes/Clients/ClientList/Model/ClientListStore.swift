@@ -30,10 +30,11 @@ public protocol ClientListStoring {
     ///   - clientListId: the list ID to fetch clients from.
     ///   - tabID: the ID of the tab for which we want to load new members. Initially, this may be `nil` as we don't know if there
     ///   will be tabs or not when we request the data. However, after the first load, the tab ID may exist if we are loading the next page in a tab.
+    ///   - sectionID: Optional, A section identifier of the list.
     ///   - sortBy: an optional sort order.
     ///   - cursor: the cursor to use to aid in pagination. When a cursor is passed to the receiver, it should be used to fetch the page starting at that cursor.
     /// - Returns: A publisher that, when resolved, will return a `Result` of either `ClientListDisplayable` or `ErrorDisplayable` in case of an error
-    func fetchClientListMembers(clientListId: ListID, tabID: String?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayableResultPublisher
+    func fetchClientListMembers(clientListId: ListID, tabID: String?, sectionID: String?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayableResultPublisher
 
     /// Fetches all clients in a list. Use this method to bypass implementing pagination yourself.
     /// - Parameters:
@@ -117,7 +118,7 @@ extension ClientListStore: ClientListStoring {
          return publisher
     }
 
-    public func fetchClientListMembers(clientListId: ListID, tabID: String?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayableResultPublisher {
+    public func fetchClientListMembers(clientListId: ListID, tabID: String?, sectionID: String?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayableResultPublisher {
         let publisher = self.clientListAdapter.getClientListMembers(listID: clientListId, tabID: tabID, sortBy: sortBy, cursor: cursor)
             .share().eraseToAnyPublisher()
         publisher
@@ -128,7 +129,7 @@ extension ClientListStore: ClientListStoring {
                 // So the logic is:
                 // if there is a tab ID always merge
                 // if there is no tab ID only merge if there is a cursor
-                self?.clientLists?.updateList(clientList: members, sectionID: nil, tabID: tabID, merge: (tabID != nil || cursor != nil))
+                self?.clientLists?.updateList(clientList: members, sectionID: sectionID, tabID: tabID, merge: (tabID != nil || cursor != nil))
         }.store(in: &self.cancellables)
         return publisher
     }
@@ -205,11 +206,12 @@ private extension ClientListSections {
         } else {
             var sections = self.allSections
             guard sections.flatMap(\.clientListSectionDisplayable.clientLists).contains(where: { $0.id == id }) else { return nil }
-            let deletions: [ReversibleOperation.Deletion] = sections.indices.reduce(into: []) { partialResult, sectionIndex in
-                if let listIndex = sections[sectionIndex].clientListSectionDisplayable.clientLists.firstIndex(where: { $0.id == id }) {
-                    let list = sections[sectionIndex].clientListSectionDisplayable.clientLists.remove(at: listIndex)
-                    partialResult.append(ReversibleOperation.Deletion(sectionIndex: sectionIndex, listIndex: listIndex, list: list))
+            let deletions = sections.indices.compactMap { index in
+                if let listIndex = sections[index].clientListSectionDisplayable.clientLists.firstIndex(where: { $0.id == id }) {
+                    let list = sections[index].clientListSectionDisplayable.clientLists.remove(at: listIndex)
+                    return ReversibleOperation.Deletion(sectionIndex: index, listIndex: listIndex, list: list)
                 }
+                return nil
             }
             self.allSections = sections
             return .deleteList(deletions: deletions)

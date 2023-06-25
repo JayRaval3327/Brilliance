@@ -322,7 +322,7 @@ private func getNPSTimelineItems() -> [TimelineItemDisplayable] {
 // MARK: - Custom Menu Actions For Client360
 extension MenuAction {
     static func opportunitiesAction(clientId: String) -> MenuAction {
-        return MenuAction(localizedTitle: "Opportunities", imageIdentifier: "icon-opportunity") { _ in EmptyScene() }
+        return MenuAction(localizedTitle: "Opportunities", imageIdentifier: "icon-opportunity") {}
     }
     
     static func jewelryBoxAction(clientNumber: String) -> MenuAction {

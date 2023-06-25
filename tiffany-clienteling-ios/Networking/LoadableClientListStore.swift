@@ -55,9 +55,10 @@ final class LoadableClientListStore: LoadableClientListStoring {
 
     func fetchClientListMembers(clientListId: ListID,
                                 tabID: String?,
+                                sectionID: String?,
                                 sortBy: SelectedSortValue?,
                                 cursor: String?) -> AnyPublisher<ResultState<ClientListMemberState, ErrorDisplayable>, Never> {
-        self.loadableStore.fetchClientListMembers(clientListId: clientListId, tabID: tabID, sortBy: sortBy, cursor: cursor)
+        self.loadableStore.fetchClientListMembers(clientListId: clientListId, tabID: tabID, sectionID: sectionID, sortBy: sortBy, cursor: cursor)
     }
 
     func fetchAllClientListMembers(clientListId: ListID) -> AnyPublisher<ResultState<[ClientMemberDisplayable], ErrorDisplayable>, Never> {

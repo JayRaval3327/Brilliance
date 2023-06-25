@@ -16,10 +16,16 @@ public extension Tag {
     /// A convenience to create a `Tag` for with the 'icon-mine' image identifier.
     static func rombo(type: TagFactory.DiamondType) -> some View {
         return Tag(icon: .styledImage(identifier: type.icon))
-            .tagStyle(PlainTagStyle())
+            .tagStyle(.plainIcon)
     }
 }
-struct PlainTagStyle: TagStyle {
+
+extension TagStyle where Self == PlainIconTagStyle {
+    /// Convenience var to create a new `TagStyle` of type `PlainIconTagStyle`
+    static var plainIcon: some TagStyle { return PlainIconTagStyle() }
+}
+
+struct PlainIconTagStyle: TagStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.icon?.frame(width: 16, height: 16)
     }
@@ -51,14 +57,14 @@ extension TagFactory {
             }
         } else {
             self.init(title: MKLocalizedString(label.translationKey, comment: "The translation key for the badge"),
-                      style: label.type.tagStyle)
+                      style: label.tagStyle)
         }
     }
 }
 
-extension ClientLabel.ClientLabelType {
+extension ClientLabel {
     var tagStyle: any TagStyle {
-        switch self {
+        switch type {
         case .primary:
             return .primary
         case .secondary:
