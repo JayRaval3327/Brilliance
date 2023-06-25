@@ -116,8 +116,6 @@ extension NotesAndPreferencesDisplayable.Record {
     init(from record: ClientPreferencesTabSectionRecord) {
         self.init(id: record.recordId,
                   title: MKLocalizedString(record.title, comment: ""),
-                  values: record.values.map {
-            TypedField(from: $0).value.toString()
-        })
+                  values: record.values.map { MKTypedValue(from: $0).toString() })
     }
 }

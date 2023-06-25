@@ -68,16 +68,35 @@ extension NetworkAdapter: Client360Adapter {
         return self.networking.clientsControllerFindTimelineActionsOneV2(clientId: clientId)
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { actions in
-                return []
-//                return actions.actions.map {
-//                    .createTimelineClientEventAction(
-//                        clientID: clientId,
-//                        eventType: TimelineClientEventType(id: TimelineEventType(action: $0.type).rawValue,
-//                                                           title: MKLocalizedString($0.translationKey,
-//                                                                                    comment: "The timeline event action.")))
-//                }
+                return actions.actions.map {
+                    .createTimelineClientEventAction(
+                        clientID: clientId,
+                        eventType: TimelineClientEventType(id: TimelineEventType(action: $0.type).rawValue,
+                                                           title: MKLocalizedString($0.translationKey,
+                                                                                    comment: "The timeline event action.")))
+                }
             }
     }
+    
+    func createDynamicView(clientID: String) -> AnyPublisher<DynamicViewDisplayable, Error> {
+        return clientHeaderStore.retrieveOrCreatePublisher(objectID: clientID)
+            .tryMap { result in
+                guard case .success(let header) = result, let clientNumber = header.clientNumber else {
+                    throw ErrorDisplayable.connectionError
+                }
+
+                return DynamicViewDisplayable(makeView: { onTap in
+                    Client360JewerlyBoxView {
+                        onTap(.sceneProvider(sceneFactory: { _ in
+                            JewelryBoxScene(clientNumber: clientNumber).eraseToAnyScene()
+                        }, preferredPresentationStyle: .push))
+                    }
+                })
+            }
+            .eraseToAnyPublisher()
+    }
+    
+
 
     func getClientNavigationActions(clientId: String) -> AnyPublisher<[MenuAction], Never> {
         var actions: [MenuAction] = [
@@ -125,6 +144,15 @@ extension NetworkAdapter: Client360Adapter {
                 .mapToResultViewModel { _ in }
                 .eraseToAnyPublisher()
         }
+    }
+}
+
+extension MaisonKit.Scene {
+    func eraseToAnyScene() -> AnyScene {
+        if let anySelf = self as? AnyScene {
+            return anySelf
+        }
+        return AnyScene(scene: self)
     }
 }
 
@@ -357,4 +385,19 @@ extension MenuAction {
             NotesAndPreferencesScene(clientId: clientId)
         }
     }
+}
+
+extension Collection where Element: Sortable {
+    func sorted<T: Equatable>(by order: [T]) -> [Element] where Element.T == T {
+        return self.sorted { first, second in
+            guard let index1 = order.firstIndex(where: { $0 == first.sortID }),
+                  let index2 = order.firstIndex(where: { $0 == second.sortID }) else { return false }
+            return index1 < index2
+        }
+    }
+}
+
+protocol Sortable {
+    associatedtype T: Equatable
+    var sortID: T { get }
 }

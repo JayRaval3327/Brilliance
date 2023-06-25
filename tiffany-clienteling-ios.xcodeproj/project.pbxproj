@@ -61,6 +61,8 @@
 		F23C7DB32A1A3CA900EF22C5 /* SMSComposerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */; };
 		F23C7DB42A1A3CA900EF22C5 /* SMSComposerScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */; };
 		F23C7DB62A1A3CA900EF22C5 /* SMSComposerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */; };
+		F25732122A4880D100FC590E /* MKTypedValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25732112A4880D100FC590E /* MKTypedValue.swift */; };
+		F25732142A48823800FC590E /* Client360JewerlyBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25732132A48823800FC590E /* Client360JewerlyBoxView.swift */; };
 		F2648B732A41CDE80090B41D /* TagFactory+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B722A41CDE80090B41D /* TagFactory+Extensions.swift */; };
 		F2648B752A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */; };
 		F2648B772A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */; };
@@ -968,6 +970,8 @@
 		F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewController.swift; sourceTree = "<group>"; };
 		F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerScene.swift; sourceTree = "<group>"; };
 		F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewModel.swift; sourceTree = "<group>"; };
+		F25732112A4880D100FC590E /* MKTypedValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MKTypedValue.swift; sourceTree = "<group>"; };
+		F25732132A48823800FC590E /* Client360JewerlyBoxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360JewerlyBoxView.swift; sourceTree = "<group>"; };
 		F2648B722A41CDE80090B41D /* TagFactory+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TagFactory+Extensions.swift"; sourceTree = "<group>"; };
 		F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResourceFieldChange+Extensions.swift"; sourceTree = "<group>"; };
 		F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DynamicClientListForm+Extensions.swift"; sourceTree = "<group>"; };
@@ -2915,6 +2919,7 @@
 				F28F3FBD29FAD61C00CF9D78 /* NetworkAdapter */,
 				F2C626782A40B0A3000215D0 /* LoadableClientListStore.swift */,
 				F2C6267A2A40B12C000215D0 /* ClientListSections+LoadingState.swift */,
+				F25732112A4880D100FC590E /* MKTypedValue.swift */,
 			);
 			path = Networking;
 			sourceTree = "<group>";
@@ -2964,6 +2969,7 @@
 				F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */,
 				F2648B782A41CF310090B41D /* ClientListDisplayable+init.swift */,
 				F26C91C92A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift */,
+				F25732132A48823800FC590E /* Client360JewerlyBoxView.swift */,
 			);
 			path = Clients;
 			sourceTree = "<group>";
@@ -4056,6 +4062,7 @@
 				F28AA22C2A4323D400F8F01E /* TypedValueBasicProperties.swift in Sources */,
 				F28AA3892A4323D500F8F01E /* ClientListsControllerPut.swift in Sources */,
 				F28AA26E2A4323D400F8F01E /* InteractionConsultationMetadata.swift in Sources */,
+				F25732142A48823800FC590E /* Client360JewerlyBoxView.swift in Sources */,
 				F28AA3922A4323D500F8F01E /* InteractionsControllerFindAllV1.swift in Sources */,
 				F28AA32F2A4323D500F8F01E /* JSON.swift in Sources */,
 				F28AA39C2A4323D500F8F01E /* GetProductsV1Products.swift in Sources */,
@@ -4360,6 +4367,7 @@
 				F28AA1432A4323D300F8F01E /* GetOrdersV1PaymentsLinksLinkIdOperationResponse.swift in Sources */,
 				F28AA10A2A4323D300F8F01E /* ManualDateTimeInteractionType.swift in Sources */,
 				F28AA2E72A4323D500F8F01E /* DashboardSimpleStat.swift in Sources */,
+				F25732122A4880D100FC590E /* MKTypedValue.swift in Sources */,
 				F28AA10C2A4323D300F8F01E /* InteractionV2CreationMetadata.swift in Sources */,
 				F28AA2012A4323D400F8F01E /* ClientHeaderJSendSuccess.swift in Sources */,
 				F28AA2632A4323D400F8F01E /* FormFieldTestOperator.swift in Sources */,
