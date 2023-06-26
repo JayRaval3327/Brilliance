@@ -8,7 +8,7 @@ import Foundation
 import Combine
 
 enum TransactionsControllerJewelleryBoxOrderLineResponses {
-    case status200(JewelleryBoxOrderline)
+    case status200(JewelleryBoxOrderline1)
     case badRequestError(JSON)
     case unauthorizedError(JSON)
     case notFoundError(JSON)
@@ -16,7 +16,7 @@ enum TransactionsControllerJewelleryBoxOrderLineResponses {
 }
 
 extension Publisher where Output == TransactionsControllerJewelleryBoxOrderLineResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, JewelleryBoxOrderline> {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, JewelleryBoxOrderline1> {
         self.tryMap { response in
             switch response {
             case .status200(let value):

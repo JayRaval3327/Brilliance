@@ -9,11 +9,11 @@ import Moya
 
 /// @summary Get jewellery-box spending breakdown by ECM id
 struct TransactionsControllerJewelleryBoxSpendingBreakdown: TargetType {
-    ///User ECM id
-    let ecmId: String
+    ///Salesforce Client Id
+    let clientId: String
 
-    init(ecmId: String) {
-        self.ecmId = ecmId
+    init(clientId: String) {
+        self.clientId = clientId
     }
 
     var headers: [String: String]? {
@@ -21,10 +21,10 @@ struct TransactionsControllerJewelleryBoxSpendingBreakdown: TargetType {
     }
 
     var path: String {
-        var path = "/transactions/v2/transactions/jewellery-box/{ecmId}/spending-breakdown"
+        var path = "/transactions/v2/transactions/jewellery-box/{clientId}/spending-breakdown"
         let formatter = PathFormatter()
-        let ecmIdSafe = formatter.format(value: self.ecmId)
-        path = path.replacingOccurrences(of: "{ecmId}", with: ecmIdSafe)
+        let clientIdSafe = formatter.format(value: self.clientId)
+        path = path.replacingOccurrences(of: "{clientId}", with: clientIdSafe)
         return path
     }
 

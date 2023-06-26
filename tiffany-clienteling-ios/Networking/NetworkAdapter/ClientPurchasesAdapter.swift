@@ -10,13 +10,13 @@ import MaisonKit
 import SwiftUI
 
 protocol ClientPurchasesAdapter {
-    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], clientNumber: String) async throws -> JewelryBoxDisplayable
-    func getStatsForClient(clientNumber: String) async throws -> SpendingBreakdownDisplayable
+    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], clientID: String) async throws -> JewelryBoxDisplayable
+    func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable
 }
 
 extension NetworkAdapter: ClientPurchasesAdapter {
-    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], clientNumber: String) async throws -> JewelryBoxDisplayable {
-        return try await self.networking.transactionsControllerJewelleryBoxOrderLine(ecmId: clientNumber,
+    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], clientID: String) async throws -> JewelryBoxDisplayable {
+        return try await self.networking.transactionsControllerJewelleryBoxOrderLine(clientId: clientID,
                                                                                      pageIndex: nil,
                                                                                      pageSize: nil,
                                                                                      sort: nil)
@@ -36,8 +36,8 @@ extension NetworkAdapter: ClientPurchasesAdapter {
         .value
     }
     
-    func getStatsForClient(clientNumber: String) async throws -> SpendingBreakdownDisplayable {
-        return try await self.networking.transactionsControllerJewelleryBoxSpendingBreakdown(ecmId: clientNumber)
+    func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable {
+        return try await self.networking.transactionsControllerJewelleryBoxSpendingBreakdown(clientId: clientID)
             .unwrapDefaultSuccessResponse()
             .mapToFutureViewModel { response in
                 return SpendingBreakdownDisplayable(from: response.spendingBreakdown)
