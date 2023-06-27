@@ -47,12 +47,19 @@ final class MockData {
 extension NetworkAdapter: OutreachAdapter, CustomOutreachAdapter {
 
     func getAssetLibrary() -> AnyPublisher<Result<ChooseAssetsDisplayable, ErrorDisplayable>, Error> {
-        let urls = MockData.getMockAssets()
-        return Just(.success(ChooseAssetsDisplayable(assets: urls.map { ChooseAssetsItem(id: $0.absoluteString, asset: .image(source: .url($0))) },
-                                                     selectedAssetsIds: [])))
-            .setFailureType(to: Error.self)
-            .delay(for: .seconds(1), scheduler: DispatchQueue.main)
-            .eraseToAnyPublisher()
+        return networking.assetsControllerFindAll()
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { response in
+                let urls = MockData.getMockAssets()
+                return ChooseAssetsDisplayable(assets: urls.map { ChooseAssetsItem(id: $0.absoluteString, asset: .image(source: .url($0))) },
+                                               selectedAssetsIds: [])
+//                return ChooseAssetsDisplayable(assets: response.assets.compactMap { asset -> ChooseAssetsItem? in
+//                    guard let urlString = asset.url, let url = URL(string: urlString) else {
+//                        return nil
+//                    }
+//                    return ChooseAssetsItem(id: urlString, asset: .image(source: .url(url)))
+//                }, selectedAssetsIds: [])
+            }
             
     }
     
@@ -61,7 +68,7 @@ extension NetworkAdapter: OutreachAdapter, CustomOutreachAdapter {
     }
 
     func createInteraction(interaction: OutreachInteractionCreation) -> VoidResultPublisher {
-        return self.createInteraction(interaction: interaction, context: .client360)
+        return self.createOutreach(interaction: interaction)
     }
 
     func getTemplates(clientId: String) -> AnyPublisher<Result<TemplatesDisplayable, ErrorDisplayable>, Error> {

@@ -10,13 +10,13 @@ import MaisonKit
 import SwiftUI
 
 protocol ClientPurchasesAdapter {
-    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], clientNumber: String) async throws -> JewelryBoxDisplayable
-    func getStatsForClient(clientNumber: String) async throws -> SpendingBreakdownDisplayable
+    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], clientID: String) async throws -> JewelryBoxDisplayable
+    func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable
 }
 
 extension NetworkAdapter: ClientPurchasesAdapter {
-    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], clientNumber: String) async throws -> JewelryBoxDisplayable {
-        return try await self.networking.transactionsControllerJewelleryBoxOrderLine(ecmId: clientNumber,
+    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], clientID: String) async throws -> JewelryBoxDisplayable {
+        return try await self.networking.transactionsControllerJewelleryBoxOrderLine(clientId: clientID,
                                                                                      pageIndex: nil,
                                                                                      pageSize: nil,
                                                                                      sort: nil)
@@ -36,8 +36,8 @@ extension NetworkAdapter: ClientPurchasesAdapter {
         .value
     }
     
-    func getStatsForClient(clientNumber: String) async throws -> SpendingBreakdownDisplayable {
-        return try await self.networking.transactionsControllerJewelleryBoxSpendingBreakdown(ecmId: clientNumber)
+    func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable {
+        return try await self.networking.transactionsControllerJewelleryBoxSpendingBreakdown(clientId: clientID)
             .unwrapDefaultSuccessResponse()
             .mapToFutureViewModel { response in
                 return SpendingBreakdownDisplayable(from: response.spendingBreakdown)
@@ -63,7 +63,7 @@ extension SpendingBreakdownDisplayable {
 extension SpendingBreakdownDisplayable.ListCard {
     init(from stat: BreakdownListStat) {
         self.init(id: stat.title,
-                  title: stat.title,
+                  title: MKLocalizedString(stat.title, comment: ""),
                   subtitle: nil,
                   items: stat.items.map { item in
             SelectionListItem(id: item.title, title: item.title, content: URL(string: item.icon).map { .image(.url($0)) })
@@ -72,7 +72,10 @@ extension SpendingBreakdownDisplayable.ListCard {
 }
 extension SpendingBreakdownDisplayable.GraphCard {
     init(from stat: BreakdownMultiValueCircular) {
-        self.init(id: stat.title, title: stat.title, subtitle: nil, items: stat.items.map {
+        self.init(id: stat.title,
+                  title: MKLocalizedString(stat.title, comment: "title of the stat"),
+                  subtitle: nil,
+                  items: stat.items.map {
             .init(title: $0.title, subtitle: $0.subtitle, color: .init(hex: $0.color), value: $0.value)
         })
     }

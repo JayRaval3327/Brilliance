@@ -88,6 +88,7 @@ struct OutreachMessageFormView: View {
                                text: self.$viewModel.message)
                 .frame(minHeight: 22)
         }
+        .styleInputContent(edges: [.top, .horizontal])
         .styleAsInputRow(isBlurred: self.viewModel.message.isEmpty)
     }
 }

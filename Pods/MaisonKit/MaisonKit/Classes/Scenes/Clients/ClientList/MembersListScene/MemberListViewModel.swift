@@ -104,7 +104,7 @@ public final class MemberListViewModel: ObservableObject {
             return
         }
         // First load or reload, so there is no cursor to pass in.
-        self.store.fetchClientListMembers(clientListId: self.listId, tabID: nil, sortBy: sortCriteria, cursor: nil)
+        self.store.fetchClientListMembers(clientListId: self.listId, tabID: nil, sectionID: self.sectionID, sortBy: sortCriteria, cursor: nil)
             .handleEvents(receiveSubscription: { [weak self] _ in
                 guard let self = self else { return }
                 self.dataSource = .loading(self.dataSource.value)
@@ -208,6 +208,7 @@ public final class MemberListViewModel: ObservableObject {
                         } else {
                             _ = self.store.fetchClientListMembers(clientListId: self.listId,
                                                                   tabID: self.selectedTabID,
+                                                                  sectionID: self.sectionID,
                                                                   sortBy: self.dataSource.value?.selectedSortValue,
                                                                   cursor: nil)
                         }
@@ -228,6 +229,7 @@ public final class MemberListViewModel: ObservableObject {
         self.lastLoadedPageCursors[tabID ?? self.listId] = cursor
         _ = self.store.fetchClientListMembers(clientListId: self.listId,
                                               tabID: tabID,
+                                              sectionID: self.sectionID,
                                               sortBy: self.dataSource.value?.selectedSortValue,
                                               cursor: cursor)
     }

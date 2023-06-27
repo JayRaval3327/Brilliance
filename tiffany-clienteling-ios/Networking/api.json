@@ -1657,6 +1657,48 @@
         ]
       }
     },
+    "/clientlists/v1/lists/clients/status/{listId}": {
+      "get": {
+        "operationId": "ClientListsController_getClientlistStatus",
+        "summary": "Get status of clientlist member creation",
+        "description": "Get status of clientlist member creation",
+        "parameters": [
+          {
+            "name": "listId",
+            "description": "The Id of the clientlist",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "ClientLists"
+        ]
+      }
+    },
     "/clients/v1/clients": {
       "get": {
         "operationId": "ClientsController_findAll",
@@ -5478,14 +5520,14 @@
         ]
       }
     },
-    "/transactions/v2/transactions/jewellery-box/{ecmId}/spending-breakdown": {
+    "/transactions/v2/transactions/jewellery-box/{clientId}/spending-breakdown": {
       "get": {
         "operationId": "TransactionsController_jewellery-box_spending-breakdown",
         "summary": "Get jewellery-box spending breakdown by ECM id",
         "parameters": [
           {
-            "name": "ecmId",
-            "description": "User ECM id",
+            "name": "clientId",
+            "description": "Salesforce Client Id",
             "required": true,
             "in": "path",
             "schema": {
@@ -5522,14 +5564,14 @@
         ]
       }
     },
-    "/transactions/v2/transactions/jewellery-box/{ecmId}/order-line": {
+    "/transactions/v2/transactions/jewellery-box/{clientId}/order-line": {
       "get": {
         "operationId": "TransactionsController_jewellery-box_order-line",
         "summary": "Get jewellery-box order-line by ECM id",
         "parameters": [
           {
-            "name": "ecmId",
-            "description": "User ECM id",
+            "name": "clientId",
+            "description": "Salesforce Client Id",
             "required": true,
             "in": "path",
             "schema": {
@@ -5585,7 +5627,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JewelleryBoxOrderline"
+                  "$ref": "#/components/schemas/JewelleryBoxOrderline1"
                 }
               }
             }
@@ -5747,6 +5789,48 @@
         "responses": {
           "204": {
             "$ref": "#/components/responses/NoContentResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/users/v1/users/address_book/{clientId}": {
+      "post": {
+        "operationId": "UsersController_insertToAddressBook",
+        "summary": "Add to address book",
+        "description": "Add client to address book",
+        "parameters": [
+          {
+            "name": "clientId",
+            "description": "The client ID to get preferences of",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful resource creation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DefaultSuccessResponse"
+                }
+              }
+            }
           },
           "400": {
             "$ref": "#/components/responses/JSendBadRequestError"
@@ -11256,6 +11340,12 @@
           "listLevel": {
             "$ref": "#/components/schemas/ListLevel"
           },
+          "status": {
+            "$ref": "#/components/schemas/ListStatus"
+          },
+          "isEditable": {
+            "type": "boolean"
+          },
           "header": {
             "$ref": "#/components/schemas/ClientListHeader"
           },
@@ -11275,7 +11365,8 @@
         "required": [
           "id",
           "header",
-          "listLevel"
+          "listLevel",
+          "isEditable"
         ]
       },
       "TabClientListItem": {
@@ -12078,6 +12169,22 @@
           "clientLists"
         ]
       },
+      "ListStatusResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ListStatus"
+          }
+        }
+      },
+      "ListStatus": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "generating",
+          "generated"
+        ]
+      },
       "ListLevel": {
         "type": "string",
         "enum": [
@@ -12092,6 +12199,41 @@
           "Global List",
           "My Store List",
           "My Lists"
+        ]
+      },
+      "ClientStatusJSendSuccessPluginResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PluginResponse"
+          },
+          {
+            "properties": {
+              "result": {
+                "type": "object",
+                "$ref": "#/components/schemas/ListStatus"
+              }
+            },
+            "required": [
+              "result"
+            ]
+          }
+        ]
+      },
+      "ClientListStatusJSendSuccess": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/JSendSuccess"
+          },
+          {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ClientStatusJSendSuccessPluginResponse"
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
         ]
       },
       "ProductCurationItem": {
@@ -15934,6 +16076,32 @@
             "picklist": "#/components/schemas/TypedValuePicklist"
           }
         }
+      },
+      "JewelleryBoxOrderline1": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "client SF Id",
+            "example": 12458186
+          },
+          "ecmId": {
+            "type": "string",
+            "description": "Client ECM Id",
+            "example": 12458186
+          },
+          "orderline": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLine"
+            }
+          }
+        },
+        "required": [
+          "clientId",
+          "ecmId",
+          "orderline"
+        ]
       },
       "TranslationItem": {
         "type": "object",

@@ -177,7 +177,7 @@ struct JewelryBoxView: View {
 #if DEBUG
 struct JewelryBoxView_Preview: PreviewProvider {
     static var previews: some View {
-        JewelryBoxView(viewModel: JewelryBoxViewModel(clientNumber: "", router: PreviewRouter()))
+        JewelryBoxView(viewModel: JewelryBoxViewModel(clientID: "", router: PreviewRouter()))
             .environmentObject(Stylist.create())
     }
     

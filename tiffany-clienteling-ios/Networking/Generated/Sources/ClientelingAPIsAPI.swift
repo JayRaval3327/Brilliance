@@ -306,6 +306,33 @@ extension ClientelingAPIsAPI {
             .eraseToAnyPublisher()
     }
 
+    /// @summary Get status of clientlist member creation
+    /// @description Get status of clientlist member creation
+    func clientListsControllerGetClientlistStatus(listId: String) -> AnyPublisher<ClientListsControllerGetClientlistStatusResponses, MoyaError> {
+        let target = ClientListsControllerGetClientlistStatus(listId: listId)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(ListStatusResponse.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendBadRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
     /// @summary Get filter values for a specific client list.
     /// @description Get filter values for a specific client list.
     func clientListsControllerGetFormClientlist(clientlistId: String) -> AnyPublisher<ClientListsControllerGetFormClientlistResponses, MoyaError> {
@@ -3459,13 +3486,13 @@ extension ClientelingAPIsAPI {
     }
 
     /// @summary Get jewellery-box order-line by ECM id
-    func transactionsControllerJewelleryBoxOrderLine(ecmId: String, pageIndex: Int?, pageSize: Int?, sort: Sort?) -> AnyPublisher<TransactionsControllerJewelleryBoxOrderLineResponses, MoyaError> {
-        let target = TransactionsControllerJewelleryBoxOrderLine(ecmId: ecmId, pageIndex: pageIndex, pageSize: pageSize, sort: sort)
+    func transactionsControllerJewelleryBoxOrderLine(clientId: String, pageIndex: Int?, pageSize: Int?, sort: Sort?) -> AnyPublisher<TransactionsControllerJewelleryBoxOrderLineResponses, MoyaError> {
+        let target = TransactionsControllerJewelleryBoxOrderLine(clientId: clientId, pageIndex: pageIndex, pageSize: pageSize, sort: sort)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(JewelleryBoxOrderline.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(JewelleryBoxOrderline1.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
@@ -3488,8 +3515,8 @@ extension ClientelingAPIsAPI {
     }
 
     /// @summary Get jewellery-box spending breakdown by ECM id
-    func transactionsControllerJewelleryBoxSpendingBreakdown(ecmId: String) -> AnyPublisher<TransactionsControllerJewelleryBoxSpendingBreakdownResponses, MoyaError> {
-        let target = TransactionsControllerJewelleryBoxSpendingBreakdown(ecmId: ecmId)
+    func transactionsControllerJewelleryBoxSpendingBreakdown(clientId: String) -> AnyPublisher<TransactionsControllerJewelleryBoxSpendingBreakdownResponses, MoyaError> {
+        let target = TransactionsControllerJewelleryBoxSpendingBreakdown(clientId: clientId)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -3580,6 +3607,33 @@ extension ClientelingAPIsAPI {
                 case 200:
                     let val = try response.mkMap(UserInfoJSendSuccess.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Add to address book
+    /// @description Add client to address book
+    func usersControllerInsertToAddressBook(clientId: String) -> AnyPublisher<UsersControllerInsertToAddressBookResponses, MoyaError> {
+        let target = UsersControllerInsertToAddressBook(clientId: clientId)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 201:
+                    let val = try response.mkMap(DefaultSuccessResponse.self, using: JSONDecoder.withISO8601Date)
+                    return .status201(val)
+                case 400:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendBadRequestError(val)
                 case 401:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
                     return .unauthorizedError(val)

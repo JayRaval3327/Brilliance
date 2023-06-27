@@ -95,7 +95,9 @@ extension NotesAndPreferencesDisplayable {
             let sections = tab.sections.map { section in
                 NotesAndPreferencesDisplayable.Section(from: section)
             }
-            return Tab(id: tab.tabName, title: tab.tabName, sections: sections)
+            return Tab(id: tab.tabName,
+                       title: MKLocalizedString(tab.tabName, comment: ""),
+                       sections: sections)
         }
         self.init(tabs: tabs)
     }
@@ -104,8 +106,8 @@ extension NotesAndPreferencesDisplayable {
 extension NotesAndPreferencesDisplayable.Section {
     init(from section: ClientPreferencesTabSection) {
         self.init(id: section.recordTypeId,
-                  title: section.title,
-                  subtitle: section.description,
+                  title: section.title.map { MKLocalizedString($0, comment: "title of the section") },
+                  subtitle: section.description.map { MKLocalizedString($0, comment: "description of the section") },
                   records: section.records.map(NotesAndPreferencesDisplayable.Record.init))
     }
 }
@@ -113,9 +115,7 @@ extension NotesAndPreferencesDisplayable.Section {
 extension NotesAndPreferencesDisplayable.Record {
     init(from record: ClientPreferencesTabSectionRecord) {
         self.init(id: record.recordId,
-                  title: record.title,
-                  values: record.values.map {
-            TypedField(from: $0).value.toString()
-        })
+                  title: MKLocalizedString(record.title, comment: ""),
+                  values: record.values.map { MKTypedValue(from: $0).toString() })
     }
 }

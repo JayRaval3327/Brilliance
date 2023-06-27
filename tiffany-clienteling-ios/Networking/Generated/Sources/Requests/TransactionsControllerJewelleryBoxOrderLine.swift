@@ -9,8 +9,8 @@ import Moya
 
 /// @summary Get jewellery-box order-line by ECM id
 struct TransactionsControllerJewelleryBoxOrderLine: TargetType {
-    ///User ECM id
-    let ecmId: String
+    ///Salesforce Client Id
+    let clientId: String
     ///The index of the page to query. Counting starts from 0
     let pageIndex: Int?
     ///The amount of result to receive in one query.
@@ -18,8 +18,8 @@ struct TransactionsControllerJewelleryBoxOrderLine: TargetType {
     ///Sort object
     let sort: Sort?
 
-    init(ecmId: String, pageIndex: Int?, pageSize: Int?, sort: Sort?) {
-        self.ecmId = ecmId
+    init(clientId: String, pageIndex: Int?, pageSize: Int?, sort: Sort?) {
+        self.clientId = clientId
         self.pageIndex = pageIndex
         self.pageSize = pageSize
         self.sort = sort
@@ -30,10 +30,10 @@ struct TransactionsControllerJewelleryBoxOrderLine: TargetType {
     }
 
     var path: String {
-        var path = "/transactions/v2/transactions/jewellery-box/{ecmId}/order-line"
+        var path = "/transactions/v2/transactions/jewellery-box/{clientId}/order-line"
         let formatter = PathFormatter()
-        let ecmIdSafe = formatter.format(value: self.ecmId)
-        path = path.replacingOccurrences(of: "{ecmId}", with: ecmIdSafe)
+        let clientIdSafe = formatter.format(value: self.clientId)
+        path = path.replacingOccurrences(of: "{clientId}", with: clientIdSafe)
         return path
     }
 
