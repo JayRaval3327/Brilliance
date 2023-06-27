@@ -40,7 +40,7 @@ struct ProductsSearchResult: Codable, Equatable {
         }
     }
 
-    let filters: Filters
+    let filters: Filters1
     let pagination: Pagination
     let products: [ProductsSearchResultProducts]
     let sort: Sorts?
@@ -52,7 +52,7 @@ struct ProductsSearchResult: Codable, Equatable {
         case sort = "sort"
     }
 
-    init(filters: Filters, pagination: Pagination, products: [ProductsSearchResultProducts], sort: Sorts? = nil) {
+    init(filters: Filters1, pagination: Pagination, products: [ProductsSearchResultProducts], sort: Sorts? = nil) {
         self.filters = filters
         self.pagination = pagination
         self.products = products
@@ -61,7 +61,7 @@ struct ProductsSearchResult: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filters = try container.mkDecode(Filters.self, forKey: .filters)
+        self.filters = try container.mkDecode(Filters1.self, forKey: .filters)
         self.pagination = try container.mkDecode(Pagination.self, forKey: .pagination)
         self.products = try container.mkDecode([ProductsSearchResultProducts].self, forKey: .products)
         self.sort = try container.mkDecodeIfPresent(Sorts.self, forKey: .sort)

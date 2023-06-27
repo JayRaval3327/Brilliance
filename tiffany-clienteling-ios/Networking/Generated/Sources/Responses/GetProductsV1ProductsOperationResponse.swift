@@ -8,13 +8,13 @@ import Foundation
 import Combine
 
 enum GetProductsV1ProductsResponses {
-    case status200(ProductsSearchResult)
+    case status200(ProductsSearchResult2)
     case badRequestError(JSON)
     case unauthorizedError(JSON)
 }
 
 extension Publisher where Output == GetProductsV1ProductsResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, ProductsSearchResult> {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, ProductsSearchResult2> {
         self.tryMap { response in
             switch response {
             case .status200(let value):

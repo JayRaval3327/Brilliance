@@ -10,12 +10,20 @@ import MaisonKitUI
 import StylableSwiftUI
 import MaisonKit
 
+
 struct Client360JewerlyBoxView: View {
     
-    let performAction: () -> Void
-    
-    enum Labels {
+    private let items: [Client360Displayable.JewelryBoxItem]
+    private let performAction: () -> Void
+
+    private enum Labels {
         static let title = MKLocalizedString("jewelry-box.title", comment: "The title of the jewelry box screen")
+    }
+    
+    init(items: [Client360Displayable.JewelryBoxItem],
+         performAction: @escaping () -> Void = {}) {
+        self.items = items
+        self.performAction = performAction
     }
     
     var body: some View {
@@ -23,39 +31,44 @@ struct Client360JewerlyBoxView: View {
             SectionHeaderView(title: Labels.title) {
                 AccessoryViewFactory.disclosureIndicator(isHidden: false)
                     .frame(maxWidth: .infinity, alignment: .trailing)
-                    .onTapGesture(perform: performAction)
             }
+            .onTapGesture(perform: performAction)
             FormTypeGroupCarousel(scrollInset: 0) {
-                StylableGroup("jewelry-box-tile") {
-                    VStack {
-                        StylableGroup("image") {
-                            VStack {
-                                MaisonKitImage(source: .styledImage(identifier: "icon-jewelry-box"))
-                                    .frame(width: 60, height: 60)
-                            }
-                            .frame(width: 80, height: 80)
-                            .style("background")
-                            .clipShape(Circle())
-                        }
-                        Text("$17,200")
-                            .style("title")
-                        Text("4 items")
-                            .style("subtitle")
-                    }
-                    .style("background")
+                ForEach(self.items) { item in
+                    self.buildItemView(item)
                 }
+                .frame(height: 148, alignment: .top)
             }
-            .frame(height: 148)
         }
-        .padding()
+        .padding(.horizontal)
+    }
+    
+    @ViewBuilder
+    private func buildItemView(_ item: Client360Displayable.JewelryBoxItem) -> some View {
+        StylableGroup("jewelry-box-tile") {
+            VStack {
+                MaisonKitImage(source: item.icon)
+                    .asImageBackground()
+                    .clipShape(Circle())
+                    .frame(width: 80, height: 80)
+                Text(item.title).style("title")
+                Text(item.subtitle).style("subtitle")
+            }
+            .style("background")
+        }
+        .padding(.horizontal, 10)
     }
 }
 
 
 struct Client360JewerlyBoxView_Preview: PreviewProvider {
     static var previews: some View {
-        Client360JewerlyBoxView(performAction: {})
-            .environmentObject(Stylist.create())
+        Client360JewerlyBoxView(items: [
+            .init(title: "Example", subtitle: "Example", icon: .styledImage(identifier: "logo")),
+            .init(title: "Example", subtitle: "Example", icon: .styledImage(identifier: "logo")),
+            .init(title: "", subtitle: "Example", icon: .styledImage(identifier: "logo"))
+        ])
+        .environmentObject(Stylist.create())
     }
 }
 

@@ -9,14 +9,14 @@ import Foundation
 struct Filters: Codable, Equatable {
 
     let availableFilters: [AvailableFilters]
-    let selectedFilters: [SelectedFilters]
+    let selectedFilters: [String]?
 
     enum CodingKeys: String, CodingKey {
         case availableFilters = "availableFilters"
         case selectedFilters = "selectedFilters"
     }
 
-    init(availableFilters: [AvailableFilters], selectedFilters: [SelectedFilters]) {
+    init(availableFilters: [AvailableFilters], selectedFilters: [String]? = nil) {
         self.availableFilters = availableFilters
         self.selectedFilters = selectedFilters
     }
@@ -24,6 +24,6 @@ struct Filters: Codable, Equatable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.availableFilters = try container.mkDecode([AvailableFilters].self, forKey: .availableFilters)
-        self.selectedFilters = try container.mkDecode([SelectedFilters].self, forKey: .selectedFilters)
+        self.selectedFilters = try container.mkDecodeIfPresent([String].self, forKey: .selectedFilters)
     }
 }

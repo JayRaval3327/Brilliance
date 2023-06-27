@@ -14,14 +14,9 @@ struct JewelryBoxDisplayable {
 
     struct Order: Identifiable {
         let id = UUID()
-        let orderNumber: String?
         let sku: String?
-        let productDescription: String?
+        let title: String?
         let productImage: ImageSource?
-        let productDepartment: String?
-        let discountUSD: Double?
-        let discountLocal: Double?
-        let unitPriceUSD: Double?
     }
 }
 

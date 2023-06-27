@@ -50,9 +50,6 @@ struct JewelryBoxView: View {
                 Spacer()
             }
         }
-        .task {
-            await self.viewModel.fetchData()
-        }
         .refreshable {
             await self.viewModel.fetchData()
         }
@@ -111,8 +108,8 @@ struct JewelryBoxView: View {
                         .frame(height: 175)
                         .asImageBackground()
                 }
-                if let description = purchase.productDescription {
-                    Text(description)
+                if let title = purchase.title {
+                    Text(title)
                         .style("title")
                 }
             }

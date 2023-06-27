@@ -64,7 +64,7 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
             switch result {
             case .success(let displayable):
                 if let page = displayable.structure.pages.first {
-                    self.page = .found(.init(id: page.id, sections: page.sections))
+                    self.page = .found(GenericForm.Page(id: page.id, sections: page.sections))
                     self.title = page.title
                 }
                 self.data.value = displayable.data
@@ -90,7 +90,9 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
         do {
             defer {
                 self.isSaving = false
-                self.page = .found(self.page.value!)
+                if let value = self.page.value {
+                    self.page = .found(value)
+                }
             }
             try await self.adapter.upsertPrefernce(preferenceID: self.preferenceID,
                                                    recordTypeID: self.recordTypeID,

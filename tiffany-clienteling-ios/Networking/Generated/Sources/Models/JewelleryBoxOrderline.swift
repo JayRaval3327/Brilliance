@@ -8,22 +8,27 @@ import Foundation
 
 struct JewelleryBoxOrderline: Codable, Equatable {
 
-    /// User ECM Id
+    /// client SF Id
+    let clientId: String
+    /// Client ECM Id
     let ecmId: String
     let orderline: [OrderLine]
 
     enum CodingKeys: String, CodingKey {
+        case clientId = "clientId"
         case ecmId = "ecmId"
         case orderline = "orderline"
     }
 
-    init(ecmId: String, orderline: [OrderLine]) {
+    init(clientId: String, ecmId: String, orderline: [OrderLine]) {
+        self.clientId = clientId
         self.ecmId = ecmId
         self.orderline = orderline
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.clientId = try container.mkDecode(String.self, forKey: .clientId)
         self.ecmId = try container.mkDecode(String.self, forKey: .ecmId)
         self.orderline = try container.mkDecode([OrderLine].self, forKey: .orderline)
     }

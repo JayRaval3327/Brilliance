@@ -109,4 +109,13 @@ extension NetworkAdapter {
     
         return self.clientListFormschemeStore.update(objectID: userId, from: publisher)
     }
+    
+    @discardableResult
+    func updateSpendingBreakdown(for clientID: String) -> AnyPublisher<Result<JewelleryBoxSpendingBreakdown, ErrorDisplayable>, Never> {
+        let publisher = self.networking
+            .transactionsControllerJewelleryBoxSpendingBreakdown(clientId: clientID)
+            .unwrapDefaultSuccessResponse()
+    
+        return self.clientSpendingBreakdownStore.update(objectID: clientID, from: publisher)
+    }
 }

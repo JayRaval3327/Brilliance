@@ -1404,6 +1404,15 @@
             }
           },
           {
+            "name": "filters",
+            "description": "Clientlist members filtering preference",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/FiltersQueryParam"
+            }
+          },
+          {
             "$ref": "#/components/parameters/PageSizeQueryParam"
           },
           {
@@ -1683,6 +1692,41 @@
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "ClientLists"
+        ]
+      }
+    },
+    "/clientlists/v1/lists/clients/refresh/{listId}": {
+      "post": {
+        "operationId": "ClientListsController_refreshClientlist",
+        "summary": "Refresh clientlist",
+        "description": "Refresh clientlist",
+        "parameters": [
+          {
+            "name": "listId",
+            "description": "The Id of the clientlist",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request"
           },
           "400": {
             "$ref": "#/components/responses/JSendBadRequestError"
@@ -5002,7 +5046,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProductsSearchResult"
+                  "$ref": "#/components/schemas/ProductsSearchResult2"
                 },
                 "examples": {
                   "example1": {
@@ -5627,7 +5671,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JewelleryBoxOrderline1"
+                  "$ref": "#/components/schemas/JewelleryBoxOrderline"
                 }
               }
             }
@@ -7387,6 +7431,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/TimelineCaseEntry"
+                },
+                {
+                  "$ref": "#/components/schemas/TimelineBirthday"
                 }
               ],
               "discriminator": {
@@ -7399,7 +7446,8 @@
                   "newsletter": "#/components/schemas/TimelineNewsletterEntry",
                   "appointment": "#/components/schemas/TimelineAppointmentEntry",
                   "nps": "#/components/schemas/TimelineNpsEntry",
-                  "case": "#/components/schemas/TimelineCaseEntry"
+                  "case": "#/components/schemas/TimelineCaseEntry",
+                  "birthday": "#/components/schemas/TimelineBirthday"
                 }
               }
             }
@@ -9545,6 +9593,9 @@
           },
           "subtitle": {
             "type": "string"
+          },
+          "totalPrice": {
+            "$ref": "#/components/schemas/Price"
           }
         },
         "required": [
@@ -9708,9 +9759,14 @@
       "JewelleryBoxOrderline": {
         "type": "object",
         "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "client SF Id",
+            "example": 12458186
+          },
           "ecmId": {
             "type": "string",
-            "description": "User ECM Id",
+            "description": "Client ECM Id",
             "example": 12458186
           },
           "orderline": {
@@ -9721,6 +9777,7 @@
           }
         },
         "required": [
+          "clientId",
           "ecmId",
           "orderline"
         ]
@@ -11150,6 +11207,37 @@
         "type": "object",
         "properties": {}
       },
+      "TimelineBirthday": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID for this newsletter in case more details are required",
+            "example": "aX7652csa4132"
+          },
+          "subject": {
+            "type": "string",
+            "example": "The subject of the newsletter"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "example": "2020-07-23T00:00:00.000Z"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "birthday"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "subject",
+          "date",
+          "type"
+        ]
+      },
       "ListType": {
         "type": "string",
         "enum": [
@@ -11519,7 +11607,7 @@
             "$ref": "#/components/schemas/Sort"
           },
           "filters": {
-            "type": "object"
+            "$ref": "#/components/schemas/Filters"
           }
         },
         "required": [
@@ -11565,14 +11653,17 @@
       "Options": {
         "type": "array",
         "items": {
-          "type": "object",
-          "properties": {
-            "label": {
-              "type": "string"
-            },
-            "value": {
-              "type": "string"
-            }
+          "$ref": "#/components/schemas/Option"
+        }
+      },
+      "Option": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
           }
         }
       },
@@ -12175,7 +12266,10 @@
           "status": {
             "$ref": "#/components/schemas/ListStatus"
           }
-        }
+        },
+        "required": [
+          "status"
+        ]
       },
       "ListStatus": {
         "type": "string",
@@ -12201,40 +12295,45 @@
           "My Lists"
         ]
       },
-      "ClientStatusJSendSuccessPluginResponse": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/PluginResponse"
+      "Filters": {
+        "type": "object",
+        "properties": {
+          "availableFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableFilters"
+            }
           },
-          {
-            "properties": {
-              "result": {
-                "type": "object",
-                "$ref": "#/components/schemas/ListStatus"
-              }
-            },
-            "required": [
-              "result"
-            ]
+          "selectedFilters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
+        },
+        "required": [
+          "availableFilters"
         ]
       },
-      "ClientListStatusJSendSuccess": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/JSendSuccess"
+      "AvailableFilters": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "id"
           },
-          {
-            "properties": {
-              "data": {
-                "$ref": "#/components/schemas/ClientStatusJSendSuccessPluginResponse"
-              }
-            },
-            "required": [
-              "data"
-            ]
+          "display": {
+            "type": "string",
+            "example": "Id"
           }
+        },
+        "required": [
+          "key",
+          "display"
         ]
+      },
+      "FiltersQueryParam": {
+        "type": "string"
       },
       "ProductCurationItem": {
         "type": "object",
@@ -13464,7 +13563,7 @@
             }
           },
           "filters": {
-            "$ref": "#/components/schemas/Filters"
+            "$ref": "#/components/schemas/Filters1"
           },
           "sort": {
             "$ref": "#/components/schemas/Sorts"
@@ -13527,7 +13626,7 @@
           "value"
         ]
       },
-      "AvailableFilters": {
+      "AvailableFilters1": {
         "oneOf": [
           {
             "$ref": "#/components/schemas/FilterText"
@@ -13544,13 +13643,13 @@
           }
         }
       },
-      "Filters": {
+      "Filters1": {
         "type": "object",
         "properties": {
           "availableFilters": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/AvailableFilters"
+              "$ref": "#/components/schemas/AvailableFilters1"
             }
           },
           "selectedFilters": {
@@ -15430,6 +15529,83 @@
           "notificationTypes"
         ]
       },
+      "ProductsSearchResult1": {
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/MasterSummary"
+                },
+                {
+                  "$ref": "#/components/schemas/ProductSummary"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "master": "#/components/schemas/MasterSummary",
+                  "product": "#/components/schemas/ProductSummary"
+                }
+              }
+            }
+          },
+          "filters": {
+            "$ref": "#/components/schemas/Filters2"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/Sorts"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "required": [
+          "products",
+          "filters",
+          "pagination"
+        ]
+      },
+      "AvailableFilters2": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FilterText"
+          },
+          {
+            "$ref": "#/components/schemas/FilterImage"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "text": "#/components/schemas/FilterText",
+            "images": "#/components/schemas/FilterImage"
+          }
+        }
+      },
+      "Filters2": {
+        "type": "object",
+        "properties": {
+          "availableFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableFilters2"
+            }
+          },
+          "selectedFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SelectedFilters"
+            }
+          }
+        },
+        "required": [
+          "availableFilters",
+          "selectedFilters"
+        ]
+      },
       "OrderCreationBody": {
         "title": "OrderCreationBody",
         "type": "object",
@@ -16002,6 +16178,83 @@
           "storeCode"
         ]
       },
+      "ProductsSearchResult2": {
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/MasterSummary"
+                },
+                {
+                  "$ref": "#/components/schemas/ProductSummary"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "master": "#/components/schemas/MasterSummary",
+                  "product": "#/components/schemas/ProductSummary"
+                }
+              }
+            }
+          },
+          "filters": {
+            "$ref": "#/components/schemas/Filters3"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/Sorts"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "required": [
+          "products",
+          "filters",
+          "pagination"
+        ]
+      },
+      "AvailableFilters3": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FilterText"
+          },
+          {
+            "$ref": "#/components/schemas/FilterImage"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "text": "#/components/schemas/FilterText",
+            "images": "#/components/schemas/FilterImage"
+          }
+        }
+      },
+      "Filters3": {
+        "type": "object",
+        "properties": {
+          "availableFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableFilters3"
+            }
+          },
+          "selectedFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SelectedFilters"
+            }
+          }
+        },
+        "required": [
+          "availableFilters",
+          "selectedFilters"
+        ]
+      },
       "TypedValueBirthdayDate1": {
         "allOf": [
           {
@@ -16076,32 +16329,6 @@
             "picklist": "#/components/schemas/TypedValuePicklist"
           }
         }
-      },
-      "JewelleryBoxOrderline1": {
-        "type": "object",
-        "properties": {
-          "clientId": {
-            "type": "string",
-            "description": "client SF Id",
-            "example": 12458186
-          },
-          "ecmId": {
-            "type": "string",
-            "description": "Client ECM Id",
-            "example": 12458186
-          },
-          "orderline": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OrderLine"
-            }
-          }
-        },
-        "required": [
-          "clientId",
-          "ecmId",
-          "orderline"
-        ]
       },
       "TranslationItem": {
         "type": "object",

@@ -8,18 +8,18 @@ import Foundation
 
 struct ListStatusResponse: Codable, Equatable {
 
-    let status: ListStatus?
+    let status: ListStatus
 
     enum CodingKeys: String, CodingKey {
         case status = "status"
     }
 
-    init(status: ListStatus? = nil) {
+    init(status: ListStatus) {
         self.status = status
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.mkDecodeIfPresent(ListStatus.self, forKey: .status)
+        self.status = try container.mkDecode(ListStatus.self, forKey: .status)
     }
 }

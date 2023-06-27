@@ -46,10 +46,11 @@ extension FeaturedList: ClientListDisplayableInitializable {
 }
 
 extension ClientListDisplayable {
-    init(
-        _ result: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult,
-        listType: ListType? = nil
-    ) {
+    init(_ result: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult,
+        listType: ListType? = nil) throws {
+//        guard result.items.status == .generated else {
+//            throw ErrorDisplayable(localizedDescription: "The list has not been generated yet! please come back in 7 to 14 business days")
+//        }
         let iClientList = result.items
         let id = iClientList.id
         let title = iClientList.header.title

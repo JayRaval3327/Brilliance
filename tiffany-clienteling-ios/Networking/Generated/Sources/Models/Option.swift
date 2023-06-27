@@ -6,7 +6,7 @@
 
 import Foundation
 
-struct Options: Codable, Equatable {
+struct Option: Codable, Equatable {
 
     let label: String?
     let value: String?

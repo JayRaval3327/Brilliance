@@ -11,14 +11,9 @@ extension JewelryBoxDisplayable {
     static var loadingStateOrders: Self {
         let orders: [JewelryBoxDisplayable.Order] = (0...9).map { _ in
             let string = String(UUID().uuidString.prefix(7))
-            return .init(orderNumber: string,
-                         sku: string,
-                         productDescription: string,
-                         productImage: .styledImage(identifier: "logo"),
-                         productDepartment: string,
-                         discountUSD: 0,
-                         discountLocal: 0,
-                         unitPriceUSD: 0)
+            return Order(sku: "Loading",
+                         title: "Loading",
+                         productImage: .styledImage(identifier: "logo"))
         }
         return JewelryBoxDisplayable(orders: orders)
     }
