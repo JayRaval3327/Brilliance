@@ -7,6 +7,7 @@
 
 import UIKit
 import MaisonKit
+import StylableSwiftUI
 
 final class OpportunityDetailsViewController: StylableViewController<OpportunityDetailsView> {
 
@@ -18,5 +19,21 @@ final class OpportunityDetailsViewController: StylableViewController<Opportunity
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        let iconIdentifier = self.buildStylistIdentifier(identifier: "icon-edit")
+        self.setRightBarButtonItems([
+            NavigationButton(title: .image(.styledImage(identifier: iconIdentifier)),
+                             action: { [weak self] in
+                                 self?.viewModel.presentEditOpportunityForm()
+                             })
+        ])
+        
+        viewModel.prepareForm()
+    }
+    
+    private func buildStylistIdentifier(identifier: String) -> StylistIdentifier {
+        let navBarIdentifier: String = StylistIdentifier.buildFullIdentifier(for: "navbar-list", variant: nil)
+        let path = StylistIdentifier.Path(navBarIdentifier)
+        return StylistIdentifier(identifier).within(path)
     }
 }

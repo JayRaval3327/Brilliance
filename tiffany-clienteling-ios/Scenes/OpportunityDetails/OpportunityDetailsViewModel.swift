@@ -13,11 +13,41 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
 
     private let router: OpportunityDetailsRouter
     
+    private var clientId : String
+    private var opportunityId : String
+    
     @Inject private var adapter: OpportunitiesAdapter
     
-    init(router: OpportunityDetailsRouter) {
+    init(clientId: String,
+         opportunityId: String,
+         router: OpportunityDetailsRouter) {
         self.router = router
+        self.opportunityId = opportunityId
+        self.clientId = clientId
         
-        super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])), router: router)
+        super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])),isReadOnly: true ,router: router)
+    }
+    
+    func presentEditOpportunityForm() {
+        self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId)
+    }
+    
+    func prepareForm(){
+        
+        adapter.getOpprtunityDetailsForm(clientId: self.clientId, opportunityId: opportunityId)
+            .mapErrorToResult({ error in
+                return .failure(ErrorDisplayable(error))
+            })
+            .map({ [weak self] result in
+                switch result{
+                case .success(let response):
+                    self?.data.value = response.data
+                    self?.rules = response.rules
+                    return .found(response.page)
+                case .failure(let error):
+                    return .failed(error)
+                }
+            
+        }).assign(to: &self.$page)
     }
 }

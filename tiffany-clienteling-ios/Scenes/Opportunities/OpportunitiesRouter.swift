@@ -9,7 +9,7 @@ import MaisonKit
 
 protocol OpportunitiesRouter {
     func presentCreateNewOpportunityScreen(clientId: String)
-    func presentCreateEditOpportunityScreen(clientId: String, opportunityId: String)
+    func presentOpportunityDetailsScreen(clientId: String, opportunityId: String)
 }
 
 final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
@@ -24,12 +24,9 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
         self.presentModally(controller, animated: true, completion: nil)
     }
     
-    func presentCreateEditOpportunityScreen(clientId: String, opportunityId: String) {
-        let scene = OpportunityFormScene(clientId: clientId, opportunityId: opportunityId) { controller in
-            controller.dismiss(animated: true, completion: nil)
-        }
-        
+    func presentOpportunityDetailsScreen(clientId: String, opportunityId: String){
+        let scene = OpportunityDetailsScene(clientId: clientId, opportunityId: opportunityId)
         let controller = self.factory.createViewController(scene)
-        self.presentModally(controller, animated: true, completion: nil)
+        self.push(controller)
     }
 }

@@ -36,6 +36,6 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     func didTapOpportunity(opportunityId: String) {
-        self.router.presentCreateEditOpportunityScreen(clientId: clientId, opportunityId: opportunityId)
+        self.router.presentOpportunityDetailsScreen(clientId: clientId, opportunityId: opportunityId)
     }
 }

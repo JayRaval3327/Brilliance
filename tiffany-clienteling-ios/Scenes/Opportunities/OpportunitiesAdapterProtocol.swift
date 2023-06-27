@@ -11,6 +11,6 @@ import Combine
 
 protocol OpportunitiesAdapter {
     func getClientOpportunities() -> AnyPublisher<Result<ClientOpportunitiesDisplayable, ErrorDisplayable>, Error>
-    func getOpprtunityForm(clientId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error>
-    func getOpprtunityEditForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error>
+    func getOpprtunityForm(clientId: String, opportunityId: String?) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error>
+    func getOpprtunityDetailsForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error>
 }

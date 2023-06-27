@@ -16,12 +16,13 @@ struct MockOpportunityAdapter: OpportunitiesAdapter {
     public init() {}
     
     private enum OpportunityFormFieldKeys {
+        static let owner = "owner"
         static let type = "type"
         static let name = "name"
         static let closeDate = "closeDate"
         static let amount = "amount"
         static let stage = "stage"
-        static let lastReason = "lastReason"
+        static let lostReason = "lostReason"
         static let description = "description"
     }
     
@@ -37,36 +38,47 @@ struct MockOpportunityAdapter: OpportunitiesAdapter {
                     .date(id: "closeDate", title: "Close Date", placeholder: "Select close date", keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.closeDate]),
                     .text(id: "amount", title: "Amount", placeHolder: "Enter Amount", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.amount]),
                     .nestedSingleSelection(id: "stage", title: "Stage", items: [.init(id: "abc", title: "abc")], placeholder: "None", keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.stage]),
-                    .text(id: "lostReason", title: "Lost Reason", placeHolder: "Enter Reason", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.lastReason]),
+                    .text(id: "lostReason", title: "Lost Reason", placeHolder: "Enter Reason", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.lostReason]),
                     .text(id: "description", title: "Description", placeHolder: "Write your Comment Here", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.description])
                 ]),
             ])
     }
     
-    func getOpprtunityForm(clientId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-
-        let form = DynamicOpportunityFormDisplayable(
-            page: self.getFormPage(),
-            data: AnyFormData(data: [:])
-        )
-        return Just(.success(form))
-            .delay(for: .milliseconds(10), scheduler: DispatchQueue.main)
-            .setFailureType(to: Error.self)
-            .eraseToAnyPublisher()
+    private func getDetailsFormPage() -> GenericForm.Page<AnyFormData> {
+        GenericForm.Page(
+            id: UUID().uuidString,
+            sections: [
+                GenericForm.Section(title: nil, fields: [
+                    .text(id: "opportunityOwner", title: "Owner", keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.owner]),
+                    .text(id: "type", title: "Type", keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.type]),
+                    .text(id: "opportunityName", title: "Opportunity Name", keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.name])
+                ]),
+                GenericForm.Section(title: "Details", fields: [
+                    .text(id: "closeDate", title: "Close Date", keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.closeDate]),
+                    .text(id: "amount", title: "Amount", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.amount]),
+                    .text(id: "stage", title: "Stage", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.stage]),
+                    .text(id: "lostReason", title: "Lost Reason", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.lostReason]),
+                    .text(id: "description", title: "Description", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.description])
+                ]),
+            ])
     }
     
-    func getOpprtunityEditForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+    func getOpprtunityForm(clientId: String, opportunityId: String?) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         
-        let data = AnyFormData(data: [
-            OpportunityFormFieldKeys.name: "Title Test",
-            OpportunityFormFieldKeys.description: "Description Test",
-            OpportunityFormFieldKeys.amount: "1200"
-        ])
+        var data = AnyFormData(data: [:])
+        
+        if let opportunityId{
+            data = AnyFormData(data: [
+                OpportunityFormFieldKeys.name: "Title Test",
+                OpportunityFormFieldKeys.description: "Description Test",
+                OpportunityFormFieldKeys.amount: "1200"
+            ])
+        }
         
         let form = DynamicOpportunityFormDisplayable(
             page: self.getFormPage(),
-            data: data
-        )
+            data: data)
+        
         return Just(.success(form))
             .delay(for: .milliseconds(10), scheduler: DispatchQueue.main)
             .setFailureType(to: Error.self)
@@ -85,6 +97,28 @@ struct MockOpportunityAdapter: OpportunitiesAdapter {
         let opportunity = self.getOpportunities()
         
         return Just(.success(opportunity))
+            .delay(for: .milliseconds(10), scheduler: DispatchQueue.main)
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
+    }
+    
+    func getOpprtunityDetailsForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        let data = AnyFormData(data: [
+            OpportunityFormFieldKeys.owner: "Jay",
+            OpportunityFormFieldKeys.type: "-",
+            OpportunityFormFieldKeys.name: "Title Test",
+            OpportunityFormFieldKeys.description: "Description Test",
+            OpportunityFormFieldKeys.closeDate: "Sep 17, 2021",
+            OpportunityFormFieldKeys.stage : "-",
+            OpportunityFormFieldKeys.lostReason : "-",
+            OpportunityFormFieldKeys.amount: "1200"
+        ])
+        
+        let form = DynamicOpportunityFormDisplayable(
+            page: self.getDetailsFormPage(),
+            data: data
+        )
+        return Just(.success(form))
             .delay(for: .milliseconds(10), scheduler: DispatchQueue.main)
             .setFailureType(to: Error.self)
             .eraseToAnyPublisher()

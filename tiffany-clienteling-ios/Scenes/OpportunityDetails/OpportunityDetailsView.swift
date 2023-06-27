@@ -18,7 +18,6 @@ struct OpportunityDetailsView: View {
     }
 
     var body: some View {
-        Text("OpportunityDetailsView")
         GenericForm.FormView(viewModel: viewModel)
     }
 }

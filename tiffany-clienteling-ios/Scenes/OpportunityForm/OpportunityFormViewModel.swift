@@ -49,7 +49,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     func prepareForm(){
         
-        adapter.getOpprtunityForm(clientId: self.clientId)
+        adapter.getOpprtunityForm(clientId: self.clientId, opportunityId: opportunityId)
             .mapErrorToResult({ error in
                 return .failure(ErrorDisplayable(error))
             })
