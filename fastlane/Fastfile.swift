@@ -148,9 +148,10 @@ class Fastfile: LaneFile {
     }
     
     func addVersionTagLane(withOptions options: [String: String]?) {
+        let title = prompt(text: "provide title")
         let appVersion = getVersionNumber()
         let build = getBuildNumber()
-        pushGit(type: ReleaseType(rawValue: options!["type"]!)!, version: appVersion, build: build)
+        pushGit(title: title, version: appVersion, build: build)
     }
     
     func lintLane(withOptions options: [String: String]?) {
@@ -172,9 +173,20 @@ class Fastfile: LaneFile {
     ///   - type: the type of release (target)
     ///   - version: the new release version
     func pushGit(type: ReleaseType, version: String, build: String) {
-        gitCommit(path: ["."], message: type.commitMessage)
+        self.pushGit(title: type.rawValue, commitMessage: type.commitMessage, version: version, build: build)
+    }
+    
+    
+    /// pushing git tag into the current branch
+    /// - Parameters:
+    ///   - title: tag title
+    ///   - commitMessage: the message of the commit
+    ///   - version: version
+    ///   - build: build
+    func pushGit(title: String, commitMessage: String? = nil, version: String, build: String) {
+        gitCommit(path: ["."], message: commitMessage ?? "")
         pushToGitRemote()
-        addGitTag(tag: .userDefined(String(format: "release_%@_%@_build_%@", type.rawValue, version, build)))
+        addGitTag(tag: .userDefined(String(format: "release_%@_%@_build_%@", title, version, build)))
         pushGitTags()
     }
     
