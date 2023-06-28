@@ -105,4 +105,3 @@ struct GaugeView_Previews: PreviewProvider {
         .environmentObject(Stylist.create())
     }
 }
-

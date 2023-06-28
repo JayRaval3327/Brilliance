@@ -862,6 +862,7 @@
 		F29F85682A24DA8F007F8938 /* NotesAndPreferencesTabFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85622A24DA8F007F8938 /* NotesAndPreferencesTabFormView.swift */; };
 		F29F85692A24DA8F007F8938 /* NotesAndPreferencesTabFormViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85632A24DA8F007F8938 /* NotesAndPreferencesTabFormViewModel.swift */; };
 		F29F856C2A2658BC007F8938 /* GoogleService-Info-Dev.plist in Resources */ = {isa = PBXBuildFile; fileRef = F29F856B2A2658BC007F8938 /* GoogleService-Info-Dev.plist */; };
+		F2A604ED2A4C361400495639 /* InjectionModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A604EC2A4C361400495639 /* InjectionModifier.swift */; };
 		F2A8828B2A0A919D00EDCC5F /* JewelryBoxRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A8828A2A0A919D00EDCC5F /* JewelryBoxRouter.swift */; };
 		F2A882922A0B8F8700EDCC5F /* FiltersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882912A0B8F8700EDCC5F /* FiltersView.swift */; };
 		F2A882962A0B91F000EDCC5F /* SearchToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882952A0B91F000EDCC5F /* SearchToolbarView.swift */; };
@@ -1822,6 +1823,7 @@
 		F29F85622A24DA8F007F8938 /* NotesAndPreferencesTabFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesTabFormView.swift; sourceTree = "<group>"; };
 		F29F85632A24DA8F007F8938 /* NotesAndPreferencesTabFormViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesTabFormViewModel.swift; sourceTree = "<group>"; };
 		F29F856B2A2658BC007F8938 /* GoogleService-Info-Dev.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Dev.plist"; sourceTree = "<group>"; };
+		F2A604EC2A4C361400495639 /* InjectionModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InjectionModifier.swift; sourceTree = "<group>"; };
 		F2A8828A2A0A919D00EDCC5F /* JewelryBoxRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxRouter.swift; sourceTree = "<group>"; };
 		F2A882912A0B8F8700EDCC5F /* FiltersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiltersView.swift; sourceTree = "<group>"; };
 		F2A882952A0B91F000EDCC5F /* SearchToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchToolbarView.swift; sourceTree = "<group>"; };
@@ -3171,6 +3173,7 @@
 		F28F403829FAD61C00CF9D78 /* Utils */ = {
 			isa = PBXGroup;
 			children = (
+				F2A604EB2A4C360600495639 /* Views */,
 				F28F403929FAD61C00CF9D78 /* Result+Extensions.swift */,
 				F28F403A29FAD61C00CF9D78 /* InboundItemIdentifier+Init.swift */,
 				F28F403B29FAD61C00CF9D78 /* AppGroup.swift */,
@@ -3220,6 +3223,14 @@
 				F29F85632A24DA8F007F8938 /* NotesAndPreferencesTabFormViewModel.swift */,
 			);
 			path = NotesAndPreferencesTabForm;
+			sourceTree = "<group>";
+		};
+		F2A604EB2A4C360600495639 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2A604EC2A4C361400495639 /* InjectionModifier.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 		F2A882932A0B901600EDCC5F /* View */ = {
@@ -3338,6 +3349,7 @@
 			buildConfigurationList = F28F376829FACE4E00CF9D78 /* Build configuration list for PBXNativeTarget "tiffany-clienteling-ios" */;
 			buildPhases = (
 				9AAB826F745AD738A074D3DF /* [CP] Check Pods Manifest.lock */,
+				F2A604EE2A4C3BE600495639 /* SwiftLint */,
 				F28F373A29FACE4C00CF9D78 /* Sources */,
 				F28F373B29FACE4C00CF9D78 /* Frameworks */,
 				F28F373C29FACE4C00CF9D78 /* Resources */,
@@ -3636,6 +3648,24 @@
 			shellPath = /bin/sh;
 			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\necho ${CONFIGURATION}\nif [ \"${CONFIGURATION}\" == \"Dev\" ]; then\ncp -r \"${PROJECT_DIR}/${PRODUCT_NAME}/Config/Dev/GoogleService-Info-Dev.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelif [ \"${CONFIGURATION}\" == \"Staging\" ] || [ \"${CONFIGURATION}\" == \"Staging Release\" ]; then\ncp -r \"${PROJECT_DIR}/${PRODUCT_NAME}/Config/Staging/GoogleService-Info-Staging.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelse\ncp -r \"${PROJECT_DIR}/${PRODUCT_NAME}/Config/Prod/GoogleService-Info-Prod.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nfi\n";
 			showEnvVarsInLog = 0;
+		};
+		F2A604EE2A4C3BE600495639 /* SwiftLint */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = SwiftLint;
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [[ \"$(uname -m)\" == arm64 ]]; then\n    export PATH=\"/opt/homebrew/bin:$PATH\"\nfi\n\nif which swiftlint > /dev/null; then\n  swiftlint\nelse\n  echo \"warning: SwiftLint not installed, download from https://github.com/realm/SwiftLint\"\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -4111,6 +4141,7 @@
 				F25FB4FB2A4B215000A0FE78 /* UnassignedAppointment.swift in Sources */,
 				F25FB54A2A4B215000A0FE78 /* DashboardSingleValueBarProgressValue.swift in Sources */,
 				F25FB3AE2A4B214F00A0FE78 /* GetAppointmentsV1AppointmentsUnassignedOperationResponse.swift in Sources */,
+				F2A604ED2A4C361400495639 /* InjectionModifier.swift in Sources */,
 				F25FB4552A4B215000A0FE78 /* ClientTimelineActionsV2.swift in Sources */,
 				F25FB4A32A4B215000A0FE78 /* TypedValueBirthdayDate.swift in Sources */,
 				F25FB5772A4B215000A0FE78 /* DashboardFilterItemImage.swift in Sources */,
@@ -4673,7 +4704,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
@@ -4871,7 +4902,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
@@ -4914,7 +4945,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
@@ -5098,7 +5129,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;

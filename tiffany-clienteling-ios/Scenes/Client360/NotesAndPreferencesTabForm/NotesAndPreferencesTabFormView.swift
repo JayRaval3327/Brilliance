@@ -18,7 +18,6 @@ struct NotesAndPreferencesTabFormView: View {
         static let alertDeleteButtonTitle = MKLocalizedString("preference.edit.button.delete", comment: "Title of the delete list button")
     }
     
-    
     init(viewModel: NotesAndPreferencesTabFormViewModel) {
         self.viewModel = viewModel
     }
@@ -45,7 +44,6 @@ struct NotesAndPreferencesTabFormView: View {
         .padding(.vertical, 20)
     }
 }
-
 
 #if DEBUG
 struct NotesAndPreferencesTabFormView_Preview: PreviewProvider {

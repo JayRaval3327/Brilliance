@@ -103,7 +103,6 @@ extension NetworkAdapter: Client360Adapter {
             .eraseToAnyPublisher()
     }
 
-
     func getClientNavigationActions(clientId: String) -> AnyPublisher<[MenuAction], Never> {
         var actions: [MenuAction] = [
             .additionalInformationAction(clientId: clientId, clientName: nil),
@@ -211,12 +210,12 @@ extension Client360Displayable.Notes {
     }
 }
 
-//extension Client360Displayable.Preferences {
+// extension Client360Displayable.Preferences {
 //    init(_ preference: ClientPreferences) {
 //        let preferences = preference.preferences!.map { TypedField(from: $0) }
 //        self.init(items: preferences)
 //    }
-//}
+// }
 
 extension Client360Displayable.Details {
     init(_ iClient: ClientDetails) {
@@ -409,7 +408,6 @@ extension Collection where Element: Sortable {
         }
     }
 }
-
 
 protocol Sortable {
     associatedtype SortElement: Equatable

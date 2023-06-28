@@ -9,7 +9,7 @@ extension Validation where T == String {
     /// - Parameter validations: array of `FormSchemeFieldValidation`
     /// - Returns: a new `Validation<String>`
     static func fromRegex(validations: [FormSchemaFieldValidation]?) -> Self {
-        guard let validations, validations.count > 0 else { return .required }
+        guard let validations, !validations.isEmpty else { return .required }
         let closure = { (text: String) in
             do {
                 for validation in validations where validation.type == .error {

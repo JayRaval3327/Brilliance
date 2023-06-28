@@ -20,8 +20,6 @@ struct JewelryBoxDisplayable {
     }
 }
 
-
-
 struct SpendingBreakdownDisplayable {
     
     let cards: [CardDisplayable]
@@ -58,7 +56,6 @@ struct SpendingBreakdownDisplayable {
         let content: () -> any View
     }
 }
-
 
 extension JewelryBoxDisplayable {
     /// Model used for holding and displaying a filter related to the client timeline

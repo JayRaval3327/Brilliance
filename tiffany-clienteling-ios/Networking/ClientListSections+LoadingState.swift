@@ -23,7 +23,6 @@ extension ClientListSections {
                                                    clientLists: (0...5).map { _ in
            return ClientListDisplayable.featuredListLoadingStateDisplayable
        })
-    
         
         let personal = ClientListSectionDisplayable(title: "Personal lists",
                                                     listTypeIdentifier: "identifier2",

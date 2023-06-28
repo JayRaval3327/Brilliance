@@ -93,7 +93,6 @@ struct OutreachMessageFormView: View {
     }
 }
 
-
 extension TextField where Label == Text {
     init(_ text: Binding<String>) {
         self.init("", text: text)
@@ -185,4 +184,3 @@ extension View {
         self.styleAsInputRow(variant: isBlurred ? "blurred" : nil, includeDivider: includeDivider)
     }
 }
-

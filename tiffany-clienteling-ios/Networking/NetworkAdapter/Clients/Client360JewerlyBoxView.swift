@@ -10,7 +10,6 @@ import MaisonKitUI
 import StylableSwiftUI
 import MaisonKit
 
-
 struct Client360JewerlyBoxView: View {
     
     private let items: [Client360Displayable.JewelryBoxItem]
@@ -60,7 +59,6 @@ struct Client360JewerlyBoxView: View {
     }
 }
 
-
 struct Client360JewerlyBoxView_Preview: PreviewProvider {
     static var previews: some View {
         Client360JewerlyBoxView(items: [
@@ -71,5 +69,3 @@ struct Client360JewerlyBoxView_Preview: PreviewProvider {
         .environmentObject(Stylist.create())
     }
 }
-
-

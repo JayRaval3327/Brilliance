@@ -25,7 +25,6 @@ final class TemplateSelectionViewController: StylableViewController<TemplateSele
         }
     }
 
-
     override var stylistSection: String? {
         return StylistIdentifier.buildFullIdentifier(for: "clients", variant: "outreach")
     }

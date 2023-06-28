@@ -50,7 +50,6 @@ struct NotesAndPreferencesView: View {
         }
     }
     
-    
     @ViewBuilder
     private func buildTabView(tab: NotesAndPreferencesDisplayable.Tab) -> some View {
         MKList {

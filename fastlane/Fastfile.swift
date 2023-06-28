@@ -1,0 +1,190 @@
+// This file contains the fastlane.tools configuration
+// You can find the documentation at https://docs.fastlane.tools
+//
+// For a list of all available actions, check out
+//
+//     https://docs.fastlane.tools/actions
+//
+
+import Foundation
+
+struct DEV {
+    static let appId: OptionalConfigValue = "1:139933737441:ios:908c6ec0c012a0e0c472a0"
+}
+
+struct UAT {
+    static let appId: OptionalConfigValue = ""
+}
+
+struct PreProd {
+    static let appId: OptionalConfigValue = ""
+}
+
+struct Prod {
+    static let appId: OptionalConfigValue = ""
+}
+struct Constants {
+    static let firebaseCLIToken = "1//03e8KO-LAFQsSCgYIARAAGAMSNwF-L9Irmxz3RGUVpsvsSw9e_xLLoYrnz1hlsJjszLutTwmY6Z9GYjcH2spT11RyfyDUef704oo"
+    static let XCWorkspaceName = "tiffany-clienteling-ios.xcworkspace"
+    static let exportOptions: [String: Any] = [
+        "provisioningProfiles": [
+            "com.balink.brilliance.dev": "Tiffany Brilliance Development"
+        ]
+    ]
+}
+
+enum ReleaseType: String {
+    case dev, uat, preprod, prod
+}
+
+extension ReleaseType {
+    var commitMessage: String {
+        switch self {
+        case .dev:
+            return "firebase release DEV"
+        case .uat:
+            return "firebase release UAT"
+        case .preprod:
+            return "firebase release PreProd"
+        case .prod:
+            return "firebase release PROD"
+        }
+    }
+    
+    var scheme: OptionalConfigValue<String?> {
+        switch self {
+        case .dev:
+            return "DEV"
+        case .uat:
+            return "UAT"
+        case .preprod:
+            return "PreProd"
+        case .prod:
+            return "PROD"
+        }
+    }
+    
+    var appId: OptionalConfigValue<String?> {
+        switch self {
+        case .dev:
+            return DEV.appId
+        case .uat:
+            return UAT.appId
+        case .preprod:
+            return PreProd.appId
+        case .prod:
+            return Prod.appId
+        }
+    }
+    
+    static var supportedTypes: String {
+        return [dev, preprod, uat, .prod].map(\.rawValue).joined(separator: ", ")
+    }
+}
+
+class Fastfile: LaneFile {
+    
+    override init() {
+        super.init()
+        environmentVariable(set: .userDefined([
+            "FIREBASE_TOKEN": Constants.firebaseCLIToken
+        ]))
+    }
+    
+    func releaseLane(withOptions options: [String: String]?) {
+        desc("Release Lane")
+        guard let target = options?["target"] else {
+            let failureMessage = """
+                target is not provided.
+                Please provide one of the following supported types: \(ReleaseType.supportedTypes)
+            """
+            fatalError(failureMessage)
+        }
+        guard let releaseType = ReleaseType(rawValue: target) else {
+            let failureMessage = """
+                target is not supported,
+                Please provide one of the following supported types: \(ReleaseType.supportedTypes)
+            """
+            fatalError(failureMessage)
+        }
+        
+        puts(message: "Creating and pushing a new \(target.uppercased()) version...")
+        executeLane(options: options, releaseType: releaseType)
+    }
+    
+    // MARK: - DEV Release Lane
+    func devLane(withOptions options: [String: String]?) {
+        desc("Push a new dev version")
+        executeLane(options: options, releaseType: .dev)
+    }
+    
+    func buildApp(for releaseType: ReleaseType) {
+        gym(workspace: .userDefined(Constants.XCWorkspaceName),
+            scheme: releaseType.scheme,
+            outputDirectory: "ipa/\(releaseType.rawValue)",
+            outputName: releaseType.scheme,
+            configuration: "\(releaseType.scheme) Release",
+            silent: true,
+            includeSymbols: .userDefined(false),
+            includeBitcode: .userDefined(false),
+            exportMethod: "enterprise",
+            exportOptions: .userDefined(Constants.exportOptions))
+    }
+    
+    func executeLane(options: [String: String]?, releaseType: ReleaseType) {
+        let releaseNotes = updateVersion(
+            version: options?["version"],
+            for: releaseType
+        )
+        let appVersion = getVersionNumber()
+        echo(message: "version number: \(appVersion)")
+        buildApp(for: releaseType)
+        firebaseAppDistribution(app: releaseType.appId,
+                                groups: .userDefined(["testers"].joined(separator: ", ")),
+                                releaseNotes: .userDefined(releaseNotes))
+        pushGit(type: releaseType, version: appVersion)
+    }
+    
+    func lintLane(withOptions options: [String: String]?) {
+        swiftlint(
+            mode: "lint",
+            ignoreExitStatus: true,
+            raiseIfSwiftlintError: true
+        )
+    }
+    func autocorrectLane(withOptions options: [String: String]?) {
+        swiftlint(
+            mode: "autocorrect",
+            ignoreExitStatus: true,
+            raiseIfSwiftlintError: true
+        )
+    }
+    /// pushing all the changes to current branch
+    /// - Parameters:
+    ///   - type: the type of release (target)
+    ///   - version: the new release version
+    func pushGit(type: ReleaseType, version: String) {
+        gitCommit(path: ["."], message: type.commitMessage)
+        pushToGitRemote()
+        addGitTag(tag: .userDefined(String(format: "release_%@_%@", type.rawValue, version)))
+        pushGitTags()
+    }
+    
+    /// updating current version
+    /// - Parameters:
+    ///   - version: optional, if doesn't exists, the patch will be incremented
+    ///   - releaseType: the type of release (target)
+    /// - Returns: the release notes input by user
+    func updateVersion(version: String?, for releaseType: ReleaseType) -> String {
+        let releaseNotes = prompt(text: "Please enter release notes", ciInput: "firebase release")
+        if let version {
+            puts("you have put version \(version)")
+            incrementVersionNumberInXcodeproj(versionNumber: .userDefined(version),
+                                              target: releaseType.scheme)
+        } else {
+            puts("incrementing version autmatically")
+            incrementVersionNumberInXcodeproj(bumpType: "minor", omitZeroPatchVersion: true, target: releaseType.scheme)
+        }
+        return releaseNotes
+    }
+}

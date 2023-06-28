@@ -24,4 +24,3 @@ final class SMSComposerViewController: MFMessageComposeViewController, MFMessage
         self.viewModel.didFinish(with: result, for: controller)
     }
 }
-

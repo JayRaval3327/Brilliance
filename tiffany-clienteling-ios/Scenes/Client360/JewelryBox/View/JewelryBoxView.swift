@@ -8,6 +8,8 @@
 import SwiftUI
 import MaisonKit
 import StylableSwiftUI
+import Biodag
+import Combine
 
 extension NumberFormatter {
     static var percentFormatter: NumberFormatter {
@@ -63,8 +65,6 @@ struct JewelryBoxView: View {
             }
             .buildContent(self.buildOrdersView)
     }
-    
-    
 
     @ViewBuilder
     private func buildOrdersView(jewelryBox: JewelryBoxDisplayable) -> some View {
@@ -112,7 +112,7 @@ struct JewelryBoxView: View {
                     Text(title)
                         .style("title")
                 }
-            }
+            }.frame(maxHeight: .infinity, alignment: .top)
         }
     }
     
@@ -170,16 +170,41 @@ struct JewelryBoxView: View {
     }
 }
 
-
 #if DEBUG
 struct JewelryBoxView_Preview: PreviewProvider {
     static var previews: some View {
-        JewelryBoxView(viewModel: JewelryBoxViewModel(clientID: "", router: PreviewRouter()))
-            .environmentObject(Stylist.create())
+       Preview()
+    }
+    
+    struct Preview: View {
+        var viewModel = JewelryBoxViewModel(clientID: "", router: PreviewRouter())
+        var body: some View {
+            JewelryBoxView(viewModel: viewModel)
+                .environmentObject(Stylist.create())
+                .inject {
+                    Module { MockJewelryBoxAdapter() as ClientPurchasesAdapter }
+                }
+                .task {
+                    await viewModel.fetchData()
+                }
+        }
     }
     
     struct PreviewRouter: JewelryBoxRouter {
         func presentPurchaseSort(sortItems: [SortItem], selectedSortValue: SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
+    }
+    
+    struct MockJewelryBoxAdapter: ClientPurchasesAdapter {
+        func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter],
+                                      clientID: String) async throws -> JewelryBoxDisplayable {
+            return JewelryBoxDisplayable.loadingStateOrders
+        }
+        
+        func getStatsForClient(clientID: String) -> SpendingBreakdownResultPublisher {
+            return Just(.success(SpendingBreakdownDisplayable.loadingStateDisplayable))
+                .setFailureType(to: Error.self)
+                .eraseToAnyPublisher()
+        }
     }
 }
 #endif

@@ -26,7 +26,6 @@ public protocol NotesAndPreferencesRouter {
 }
 
 final class DefaultNotesAndPreferencesRouter: Router<NotesAndPreferencesViewController>, NotesAndPreferencesRouter {
-    
 
     func presentCreateNewEntry(recordTypeId: String, clientID: String, onDone: @escaping (Bool) -> Void) {
         let scene = NotesAndPreferencesTabFormScene(clientID: clientID, recordTypeID: recordTypeId, onDone: onDone)

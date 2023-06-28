@@ -8,7 +8,6 @@ import MaisonKit
 import Foundation
 import MessageUI
 
-
 /// Holds the informations related to a message
 public struct MessageData {
     let recipients: [String]
@@ -52,4 +51,3 @@ struct SMSComposerScene: Scene {
         controller.viewModel = SMSComposerViewModel(onDone: self.onDone)
     }
 }
-

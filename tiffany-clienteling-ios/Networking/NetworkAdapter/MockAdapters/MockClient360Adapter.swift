@@ -117,11 +117,11 @@ struct MockClient360Adapter: Client360Adapter {
     func getTimeline(clientId: String) -> AnyPublisher<Result<TimelineDisplayable, ErrorDisplayable>, Error> {
         let sections = [
             TimelineDisplayable.Section(title: "Transaction items", items: getTransactionTimelineItems()),
-            TimelineDisplayable.Section(title: "Manual event items", items: getManualTimlineItems()),
+            TimelineDisplayable.Section(title: "Manual event items", items: getManualTimlineItems())
         ]
         let filters = [
             TimelineDisplayable.Filter.outreach,
-            TimelineDisplayable.Filter.transaction,
+            TimelineDisplayable.Filter.transaction
         ]
         return Just(.success(TimelineDisplayable(sections: sections, filters: filters)))
             .setFailureType(to: Error.self)
@@ -132,11 +132,11 @@ struct MockClient360Adapter: Client360Adapter {
     func getTimeline(clientId: String) -> TimelineDisplayable {
         let sections = [
             TimelineDisplayable.Section(title: "Transaction items", items: getTransactionTimelineItems()),
-            TimelineDisplayable.Section(title: "Manual event items", items: getManualTimlineItems()),
+            TimelineDisplayable.Section(title: "Manual event items", items: getManualTimlineItems())
         ]
         let filters = [
             TimelineDisplayable.Filter.outreach,
-            TimelineDisplayable.Filter.transaction,
+            TimelineDisplayable.Filter.transaction
         ]
         return TimelineDisplayable(sections: sections, filters: filters)
   

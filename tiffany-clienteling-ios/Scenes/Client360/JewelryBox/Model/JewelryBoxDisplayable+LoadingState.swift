@@ -9,10 +9,9 @@ import Foundation
 
 extension JewelryBoxDisplayable {
     static var loadingStateOrders: Self {
-        let orders: [JewelryBoxDisplayable.Order] = (0...9).map { _ in
-            let string = String(UUID().uuidString.prefix(7))
+        let orders: [JewelryBoxDisplayable.Order] = (0...9).map { maxLength in
             return Order(sku: "Loading",
-                         title: "Loading",
+                         title: "Loading" + UUID().uuidString.prefix(maxLength),
                          productImage: .styledImage(identifier: "logo"))
         }
         return JewelryBoxDisplayable(orders: orders)
@@ -20,12 +19,17 @@ extension JewelryBoxDisplayable {
 }
 extension SpendingBreakdownDisplayable {
     static var loadingStateDisplayable: Self {
-        return SpendingBreakdownDisplayable(cards: (0..<2).map { _ in
+        return SpendingBreakdownDisplayable(cards: (0..<2).map {
+            _ in
             let graphCard = GraphCard(id: UUID().uuidString,
                                       title: "Loading Graph Card",
                                       subtitle: "Loading Graph Card",
-                                      items: (0...3).map { _ in
-                GraphItem(title: "Loading Item", subtitle: "Loading Item", color: .green, value: 25)
+                                      items: (0...3).map {
+                _ in
+                GraphItem(title: "Loading Item",
+                          subtitle: "Loading Item",
+                          color: .gray,
+                          value: 25)
             })
             return .graph(graphCard)
         })

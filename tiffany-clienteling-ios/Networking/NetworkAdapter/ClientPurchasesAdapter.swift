@@ -77,7 +77,12 @@ extension SpendingBreakdownDisplayable.GraphCard {
                   title: title,
                   subtitle: nil,
                   items: stat.items.map {
-            .init(title: $0.title, subtitle: $0.subtitle, color: .init(hex: $0.color), value: $0.value)
+            let title = $0.title.isEmpty ? Localization.Strings.notAvailable : MKLocalizedString($0.title,
+                                                                                                 comment: "title of the stat")
+            return SpendingBreakdownDisplayable.GraphItem(title: title,
+                                                          subtitle: $0.subtitle,
+                                                          color: Color(hex: $0.color),
+                                                          value: $0.value)
         })
     }
 }
