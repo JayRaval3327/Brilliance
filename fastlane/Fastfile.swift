@@ -138,12 +138,19 @@ class Fastfile: LaneFile {
             for: releaseType
         )
         let appVersion = getVersionNumber()
+        let build = getBuildNumber()
         echo(message: "version number: \(appVersion)")
         buildApp(for: releaseType)
         firebaseAppDistribution(app: releaseType.appId,
                                 groups: .userDefined(["testers"].joined(separator: ", ")),
                                 releaseNotes: .userDefined(releaseNotes))
-        pushGit(type: releaseType, version: appVersion)
+        pushGit(type: releaseType, version: appVersion, build: build)
+    }
+    
+    func addVersionTagLane(withOptions options: [String: String]?) {
+        let appVersion = getVersionNumber()
+        let build = getBuildNumber()
+        pushGit(type: ReleaseType(rawValue: options!["type"]!)!, version: appVersion, build: build)
     }
     
     func lintLane(withOptions options: [String: String]?) {
@@ -164,10 +171,10 @@ class Fastfile: LaneFile {
     /// - Parameters:
     ///   - type: the type of release (target)
     ///   - version: the new release version
-    func pushGit(type: ReleaseType, version: String) {
+    func pushGit(type: ReleaseType, version: String, build: String) {
         gitCommit(path: ["."], message: type.commitMessage)
         pushToGitRemote()
-        addGitTag(tag: .userDefined(String(format: "release_%@_%@", type.rawValue, version)))
+        addGitTag(tag: .userDefined(String(format: "release_%@_%@_build_%@", type.rawValue, version, build)))
         pushGitTags()
     }
     
