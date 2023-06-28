@@ -46,8 +46,8 @@ extension NetworkAdapter: Client360Adapter {
             switch response {
             case .success(let timeline):
                 return TimelineDisplayable(timeline)
-            case .failure:
-                return MockClient360Adapter().getTimeline(clientId: clientId)
+            case .failure(let error):
+                throw error
             }
         })
     }

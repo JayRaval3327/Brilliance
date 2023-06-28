@@ -17,6 +17,15 @@ protocol ClientPurchasesAdapter {
     func getStatsForClient(clientID: String) -> SpendingBreakdownResultPublisher
 }
 
+//extension ImageSource {
+//    init?(urlString: String?) {
+//        if let source: ImageSource = urlString.map { URL(string: $0) }?.map { ImageSource.url($0) } else {
+//            return nil
+//        }
+//        self = source
+//    }
+//}
+
 extension NetworkAdapter: ClientPurchasesAdapter {
     func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], clientID: String) async throws -> JewelryBoxDisplayable {
         return try await self.networking.transactionsControllerJewelleryBoxOrderLine(clientId: clientID,
@@ -29,7 +38,7 @@ extension NetworkAdapter: ClientPurchasesAdapter {
                 JewelryBoxDisplayable.Order(sku: item.sku,
                                             title: item.productDescription,
                                             productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) })
-            })
+            }, sortItems: [])
         }
         .value
     }

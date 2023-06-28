@@ -6,7 +6,7 @@
 
 import Foundation
 
-enum AvailableFilters3: Codable, Equatable {
+enum AvailableFilters: Codable, Equatable {
     case filterImage(FilterImage)
     case filterText(FilterText)
 
@@ -23,7 +23,7 @@ enum AvailableFilters3: Codable, Equatable {
             case "text":
                 self = try .filterText(FilterText(from: decoder))
             default:
-                throw DecodingError.typeMismatch(AvailableFilters3.self, 
+                throw DecodingError.typeMismatch(AvailableFilters.self, 
                                                     DecodingError.Context(codingPath: [], debugDescription: "Could not find discriminator for item"))
             }
     }

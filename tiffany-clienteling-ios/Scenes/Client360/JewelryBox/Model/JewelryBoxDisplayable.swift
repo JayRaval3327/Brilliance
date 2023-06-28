@@ -11,6 +11,7 @@ import SwiftUI
 
 struct JewelryBoxDisplayable {
     let orders: [Order]
+    let sortItems: [SortItem]
 
     struct Order: Identifiable {
         let id = UUID()

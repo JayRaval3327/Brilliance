@@ -8,7 +8,7 @@ import Foundation
 
 struct ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult: Codable, Equatable {
 
-    let filters: Filters?
+    let filters: FiltersClientList?
     let items: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResultClientListJSendSuccessPluginResponseCommonQueryResultClientListWithPagination
     let sort: Sort?
 
@@ -18,7 +18,7 @@ struct ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSend
         case sort = "sort"
     }
 
-    init(filters: Filters? = nil, items: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResultClientListJSendSuccessPluginResponseCommonQueryResultClientListWithPagination, sort: Sort? = nil) {
+    init(filters: FiltersClientList? = nil, items: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResultClientListJSendSuccessPluginResponseCommonQueryResultClientListWithPagination, sort: Sort? = nil) {
         self.filters = filters
         self.items = items
         self.sort = sort
@@ -26,7 +26,7 @@ struct ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSend
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filters = try container.mkDecodeIfPresent(Filters.self, forKey: .filters)
+        self.filters = try container.mkDecodeIfPresent(FiltersClientList.self, forKey: .filters)
         self.items = try container.mkDecode(ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResultClientListJSendSuccessPluginResponseCommonQueryResultClientListWithPagination.self, forKey: .items)
         self.sort = try container.mkDecodeIfPresent(Sort.self, forKey: .sort)
     }

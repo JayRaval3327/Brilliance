@@ -26,6 +26,7 @@ struct Prod {
 struct Constants {
     static let firebaseCLIToken = "1//03e8KO-LAFQsSCgYIARAAGAMSNwF-L9Irmxz3RGUVpsvsSw9e_xLLoYrnz1hlsJjszLutTwmY6Z9GYjcH2spT11RyfyDUef704oo"
     static let XCWorkspaceName = "tiffany-clienteling-ios.xcworkspace"
+    static let XCProjectName = "tiffany-clienteling-ios.xcodeproj"
     static let exportOptions: [String: Any] = [
         "provisioningProfiles": [
             "com.balink.brilliance.dev": "Tiffany Brilliance Development"
@@ -51,10 +52,10 @@ extension ReleaseType {
         }
     }
     
-    var scheme: OptionalConfigValue<String?> {
+    var scheme: String {
         switch self {
         case .dev:
-            return "DEV"
+            return "Dev"
         case .uat:
             return "UAT"
         case .preprod:
@@ -120,9 +121,9 @@ class Fastfile: LaneFile {
     
     func buildApp(for releaseType: ReleaseType) {
         gym(workspace: .userDefined(Constants.XCWorkspaceName),
-            scheme: releaseType.scheme,
+            scheme: .userDefined(releaseType.scheme),
             outputDirectory: "ipa/\(releaseType.rawValue)",
-            outputName: releaseType.scheme,
+            outputName: .userDefined(releaseType.scheme),
             configuration: "\(releaseType.scheme) Release",
             silent: true,
             includeSymbols: .userDefined(false),
@@ -179,11 +180,14 @@ class Fastfile: LaneFile {
         let releaseNotes = prompt(text: "Please enter release notes", ciInput: "firebase release")
         if let version {
             puts("you have put version \(version)")
-            incrementVersionNumberInXcodeproj(versionNumber: .userDefined(version),
-                                              target: releaseType.scheme)
+            incrementVersionNumberInXcodeproj(
+                versionNumber: .userDefined(version),
+                xcodeproj: .userDefined(Constants.XCProjectName),
+                target: .userDefined(releaseType.scheme)
+            )
         } else {
             puts("incrementing version autmatically")
-            incrementVersionNumberInXcodeproj(bumpType: "minor", omitZeroPatchVersion: true, target: releaseType.scheme)
+            incrementBuildNumber(skipInfoPlist: true)
         }
         return releaseNotes
     }

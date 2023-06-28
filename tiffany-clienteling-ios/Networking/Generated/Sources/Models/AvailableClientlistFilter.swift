@@ -6,7 +6,7 @@
 
 import Foundation
 
-struct AvailableFilters: Codable, Equatable {
+struct AvailableClientlistFilter: Codable, Equatable {
 
     let display: String
     let key: String

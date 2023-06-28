@@ -9,12 +9,6 @@ import Combine
 import MaisonKit
 import Biodag
 
-extension JewelryBoxDisplayable {
-    static var preview: Self {
-        return JewelryBoxDisplayable(orders: [])
-    }
-}
-
 final class JewelryBoxViewModel: ObservableObject {
     
     @Inject private var purchasesAdapter: ClientPurchasesAdapter

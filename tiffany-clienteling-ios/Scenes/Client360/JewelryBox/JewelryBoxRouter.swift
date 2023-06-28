@@ -27,9 +27,9 @@ final class DefaultJewelryBoxRouter: Router<JewelryBoxViewController>, JewelryBo
                                                      comment: "The text to show for the sort done button in product lists")
     }
 
-      func presentPurchaseSort(sortItems: [SortItem],
-                            selectedSortValue: SelectedSortValue?,
-                            onDone: @escaping (String?) -> Void) {
+    func presentPurchaseSort(sortItems: [SortItem],
+                             selectedSortValue: SelectedSortValue?,
+                             onDone: @escaping (String?) -> Void) {
         let descriptor = ProductSortRouteDescriptor(selectedSort: selectedSortValue,
                                                     availableSortCriteria: sortItems,
                                                     title: Labels.sortTitle,
