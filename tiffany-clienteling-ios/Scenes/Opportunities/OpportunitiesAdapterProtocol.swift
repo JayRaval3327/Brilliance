@@ -10,7 +10,62 @@ import MaisonKit
 import Combine
 
 protocol OpportunitiesAdapter {
-    func getClientOpportunities() -> AnyPublisher<Result<ClientOpportunitiesDisplayable, ErrorDisplayable>, Error>
-    func getOpprtunityForm(clientId: String, opportunityId: String?) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error>
-    func getOpprtunityDetailsForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error>
+    func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, ErrorDisplayable>, Error>
+    func getOpprtunityForm(clientId: String, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
+//    func getOpprtunityDetailsForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error>
+}
+
+extension NetworkAdapter: OpportunitiesAdapter {
+    
+    func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        let publisher = self.updateclientOpportunities(for: clientID)
+        return publisher
+            .mapToResultViewModel { result in
+                switch result {
+                case .success(let opportunity):
+                    return ClientOpportunitiesDisplayable(id: clientID, opportunities: opportunity.opportunities ?? [])
+                case .failure(let failure):
+                    throw failure
+                }
+            }
+    }
+    
+    func getOpprtunityForm(clientId: String, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        self.buildSchemaPublisher(clientId: clientId, opportunityId: opportunityId)
+            .mapToResultViewModel { schema in
+                return AnyFormWizardDisplayable(
+                    structure: GenericForm.Structure(pages: schema.pages.map(GenericForm.Page.init),
+                                                     rules: .create(schema: schema)),
+                    data: AnyFormData(data: schema.formFieldsAsDynamicData)
+                )
+            }
+    }
+    
+//    func getOpprtunityDetailsForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+//
+//    }
+    
+    private func buildSchemaPublisher(clientId: String, opportunityId: String?) -> AnyPublisher<FormSchema, Error> {
+        if let opportunityId{
+            return self.networking.opportunitiesControllerGetFormSchemaByResourceId(opportunityId: opportunityId,
+                                                                                    acceptLanguage: nil)
+            .unwrapDefaultSuccessResponse()
+            .eraseToAnyPublisher()
+        }
+        return self.networking.opportunitiesControllerGetFormSchema(cRMFieldName: nil,
+                                                                    searchValue: nil,
+                                                                    acceptLanguage: nil)
+            .unwrapDefaultSuccessResponse()
+            .eraseToAnyPublisher()
+    }
+    
+    @discardableResult
+    func updateclientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunities, ErrorDisplayable>, Never> {
+        let publisher = self.networking
+            .clientControllerFindOpportunitiesOne(clientId: clientID)
+            .unwrapDefaultSuccessResponse()
+            .map { $0.data.result }
+
+        return self.clientOpportunitiesStore.update(objectID: clientID, from: publisher)
+    }
 }

@@ -18,11 +18,8 @@ struct OpportunitiesView: View {
     }
     
     var body: some View {
-        //        TertiaryButton(buttonData: ButtonData(label: "Add New",
-        //                                              icon: "icon-add",
-        //                                              action: {
-        //        }))
         MKList {
+            Spacer().frame(height: 10)
             ResultStateViewBuilder(result: viewModel.clientOpportunities)
                 .buildContent { displayable in
                     self.buildOpportunityList(opportunities: displayable.opportunities)
@@ -31,22 +28,22 @@ struct OpportunitiesView: View {
     }
     
     @ViewBuilder
-    private func buildOpportunityList(opportunities: [Opportunity]) -> some View {
-        ForEach(opportunities) { opportunity in
+    private func buildOpportunityList(opportunities: [ClientOpportunity]) -> some View {
+        ForEach(opportunities, id: \.id) { opportunity in
             self.buildOpportunityItems(opportunity: opportunity)
         }
-        .padding()
     }
     
     @ViewBuilder
-    private func buildOpportunityItems(opportunity: Opportunity) -> some View {
+    private func buildOpportunityItems(opportunity: ClientOpportunity) -> some View {
         Button(action: {
             self.viewModel.didTapOpportunity(opportunityId: opportunity.id)
         },
                label: {
-            OpportunityItemView(title: opportunity.title, subTitle: opportunity.description, amount: opportunity.amount, tag: opportunity.tag)
+            OpportunityItemView(title: opportunity.name, subTitle: opportunity.description ?? "N/A", amount: opportunity.amount ?? 0, tag: opportunity.type ?? "")
                 .contentShape(Rectangle())
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .styleAsListRow(includeDivider: true)
-        }).frame(height: 55)
+        }).frame(height: 90)
     }
 }

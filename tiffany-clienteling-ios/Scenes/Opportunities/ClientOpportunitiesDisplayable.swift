@@ -12,10 +12,10 @@ import MaisonKitUI
 struct ClientOpportunitiesDisplayable: Identifiable {
     /// The client ID.
     let id: String
-    let opportunities: [Opportunity]
+    let opportunities: [ClientOpportunity]
 
     public init(id: String,
-                opportunities: [Opportunity] = []) {
+                opportunities: [ClientOpportunity] = []) {
         self.id = id
         self.opportunities = opportunities
     }

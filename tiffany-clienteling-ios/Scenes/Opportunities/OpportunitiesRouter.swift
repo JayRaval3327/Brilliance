@@ -8,18 +8,16 @@
 import MaisonKit
 
 protocol OpportunitiesRouter {
-    func presentCreateNewOpportunityScreen(clientId: String)
+    func presentCreateNewOpportunityScreen(clientId: String, onDone: @escaping (Bool) -> Void)
     func presentOpportunityDetailsScreen(clientId: String, opportunityId: String)
 }
 
 final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
     
-    func presentCreateNewOpportunityScreen(clientId: String) {
-        
-        let scene = OpportunityFormScene(clientId: clientId) { controller in
-            controller.dismiss(animated: true, completion: nil)
-        }
-        
+    func presentCreateNewOpportunityScreen(clientId: String, onDone: @escaping (Bool) -> Void) {
+        let scene = OpportunityFormScene(clientId: clientId, onCancel: { controller in
+            controller.dismiss(animated: true)
+        }, onDone: onDone)
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }

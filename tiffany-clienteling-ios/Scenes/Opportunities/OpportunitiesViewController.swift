@@ -20,12 +20,18 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
         }
     }
 
+    private var task: Task<Void, Never>?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.title
         self.setRightBarButtonItem(NavigationButton(title: .image(.disk(name: "icon-add")), action: { [weak self] in
             self?.viewModel.presentNewOpportunityForm()
         }))
-        viewModel.getMockOpportunities()
+        
+        self.task = Task {
+            await viewModel.fetchOpportunities()
+            task = nil
+        }
     }
 }

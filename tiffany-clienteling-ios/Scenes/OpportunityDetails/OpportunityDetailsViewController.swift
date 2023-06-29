@@ -28,7 +28,7 @@ final class OpportunityDetailsViewController: StylableViewController<Opportunity
                              })
         ])
         
-        viewModel.prepareForm()
+//        viewModel.prepareForm()
     }
     
     private func buildStylistIdentifier(identifier: String) -> StylistIdentifier {

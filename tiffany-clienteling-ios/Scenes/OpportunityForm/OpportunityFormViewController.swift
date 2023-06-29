@@ -7,13 +7,14 @@
 
 import Foundation
 import MaisonKit
+import Combine
 
 final class OpportunityFormViewController: StylableViewController<OpportunityFormView> {
-
+    
     private enum Labels {
         static let title = MKLocalizedString("opportunity.form.title", comment: "")
-        static let saveTitle = MKLocalizedString("opportunity.form.navigationBar.trailing.save.title", comment: "")
-        static let cancelTitle = MKLocalizedString("opportunity.form.navigationBar.leading.title", comment: "")
+        static let saveButtonTitle = MKLocalizedString("opportunity.form.navigationBar.trailing.save.title", comment: "")
+        static let canceButtonlTitle = MKLocalizedString("opportunity.form.navigationBar.leading.title", comment: "")
         static let nextTitle = MKLocalizedString("opportunity.form.navigationBar.trailing.next.title", comment: "")
     }
     
@@ -22,19 +23,48 @@ final class OpportunityFormViewController: StylableViewController<OpportunityFor
             self.childView = OpportunityFormView(viewModel: viewModel)
         }
     }
+    
+    private var task: Task<Void, Never>?
+    private var savingTask: Task<Void, Never>?
+    private var cancellabes = Set<AnyCancellable>()
 
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.title
         
-        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle), action: { [weak self] in
+        self.task = Task {
+            await viewModel.fetchDynamicForm()
+            task = nil
+        }
+        
+        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.canceButtonlTitle), action: { [weak self] in
             self?.viewModel.didTapClose()
         }))
         
-        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.nextTitle), action: { [weak self] in
-            self?.viewModel.presentAddProductScreen()
-        }))
-        
-        viewModel.prepareForm()
+        self.configureTrailingBarButtons()
+    }
+    
+    private func configureTrailingBarButtons() {
+        self.viewModel.$page
+            .combineLatest(self.viewModel.$isValidForm)
+            .map { $0.value != nil && $1 }
+            .combineLatest(self.viewModel.$isSaving)
+            .sink { [weak self] isEnabled, isSaving in
+                guard let self else { return }
+                if isSaving {
+                    self.setRightBarButtonItem(.loading)
+                } else  {
+                    self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveButtonTitle),
+                                                                isEnabled: isEnabled,
+                                                                action: self.didTapSave))
+                }
+            }
+            .store(in: &self.cancellabes)
+    }
+    
+    private func didTapSave() {
+        self.savingTask = Task {
+            await self.viewModel.didTapSave()
+        }
     }
 }

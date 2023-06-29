@@ -12,13 +12,16 @@ struct OpportunityFormScene: Scene {
     private let opportunityId: String?
     private let clientId: String
     private let onCancel: ((UIViewController) -> Void)
+    private let onDone: (_ didSave: Bool) -> Void
     
     init(clientId: String,
          opportunityId: String? = nil,
-         onCancel: @escaping ((UIViewController) -> Void)) {
+         onCancel: @escaping ((UIViewController) -> Void),
+         onDone: @escaping (Bool) -> Void) {
         self.opportunityId = opportunityId
         self.clientId = clientId
         self.onCancel = onCancel
+        self.onDone = onDone
     }
     
     func createViewController() -> OpportunityFormViewController {
@@ -36,10 +39,16 @@ struct OpportunityFormScene: Scene {
         
         
         let viewModel = OpportunityFormViewModel(router: router,
-                                                onCancel: onCancelAction,
                                                  clientId: self.clientId,
-                                                opportunityId: self.opportunityId)
-        // If we have an onCancel closure, call it.
+                                                opportunityId: self.opportunityId,
+                                                 onCancel: onCancelAction){ [weak controller] result in
+            controller?.dismiss(animated: true) {
+                switch result {
+                case .save(success: let success):
+                    self.onDone(success)
+                }
+            }
+        }
         
         controller.viewModel = viewModel
     }

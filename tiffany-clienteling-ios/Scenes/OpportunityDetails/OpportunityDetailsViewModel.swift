@@ -29,25 +29,25 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func presentEditOpportunityForm() {
-        self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId)
+        self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId, onDone: { _ in })
     }
     
-    func prepareForm(){
-        
-        adapter.getOpprtunityDetailsForm(clientId: self.clientId, opportunityId: opportunityId)
-            .mapErrorToResult({ error in
-                return .failure(ErrorDisplayable(error))
-            })
-            .map({ [weak self] result in
-                switch result{
-                case .success(let response):
-                    self?.data.value = response.data
-                    self?.rules = response.rules
-                    return .found(response.page)
-                case .failure(let error):
-                    return .failed(error)
-                }
-            
-        }).assign(to: &self.$page)
-    }
+//    func prepareForm(){
+//        
+//        adapter.getOpprtunityDetailsForm(clientId: self.clientId, opportunityId: opportunityId)
+//            .mapErrorToResult({ error in
+//                return .failure(ErrorDisplayable(error))
+//            })
+//            .map({ [weak self] result in
+//                switch result{
+//                case .success(let response):
+//                    self?.data.value = response.data
+//                    self?.rules = response.rules
+//                    return .found(response.page)
+//                case .failure(let error):
+//                    return .failed(error)
+//                }
+//            
+//        }).assign(to: &self.$page)
+//    }
 }

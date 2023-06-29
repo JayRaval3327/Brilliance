@@ -1982,12 +1982,12 @@
 		9339363C2A4B286E004E88DD /* Opportunities */ = {
 			isa = PBXGroup;
 			children = (
+				933936422A4B286E004E88DD /* View */,
 				9339363D2A4B286E004E88DD /* OpportunitiesRouterDescriptor.swift */,
 				9339363E2A4B286E004E88DD /* ClientOpportunitiesDisplayable.swift */,
 				9339363F2A4B286E004E88DD /* OpportunitiesView.swift */,
 				933936402A4B286E004E88DD /* OpportunitiesViewModel.swift */,
 				933936412A4B286E004E88DD /* OpportunitiesAdapterProtocol.swift */,
-				933936422A4B286E004E88DD /* View */,
 				933936442A4B286E004E88DD /* OpportunitiesRouter.swift */,
 				933936452A4B286E004E88DD /* OpportunitiesScene.swift */,
 				933936462A4B286E004E88DD /* OpportunitiesViewController.swift */,
