@@ -12,7 +12,8 @@ import Combine
 protocol OpportunitiesAdapter {
     func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, ErrorDisplayable>, Error>
     func getOpprtunityForm(clientId: String, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
-//    func getOpprtunityDetailsForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error>
+    func upsertOpportunity(clientID: String, opportunityId: String?, data: AnyFormData) -> Future<Void, ErrorDisplayable>
+    //    func getOpprtunityDetailsForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error>
 }
 
 extension NetworkAdapter: OpportunitiesAdapter {
@@ -41,9 +42,31 @@ extension NetworkAdapter: OpportunitiesAdapter {
             }
     }
     
-//    func getOpprtunityDetailsForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-//
-//    }
+    func upsertOpportunity(clientID: String, opportunityId: String?, data: MaisonKit.AnyFormData) -> Future<Void, MaisonKit.ErrorDisplayable> {
+        
+        if let opportunityId{
+            return self.networking.opportunitiesControllerUpdateClient(opportunityId: opportunityId,
+                                                                       validationOnly: nil,
+                                                                       pageId: nil,
+                                                                       acceptLanguage: nil,
+                                                                       patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
+            .mapToFutureViewModel { _ in
+                self.updateclientOpportunities(for: clientID)
+            }
+        }
+        return self.networking.clientControllerCreateOpportunity(clientId: clientID,
+                                                                 validationOnly: nil,
+                                                                 pageId: nil,
+                                                                 acceptLanguage: nil,
+                                                                 patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
+        .mapToFutureViewModel { _ in
+            self.updateclientOpportunities(for: clientID)
+        }
+    }
+    
+    //    func getOpprtunityDetailsForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+    //
+    //    }
     
     private func buildSchemaPublisher(clientId: String, opportunityId: String?) -> AnyPublisher<FormSchema, Error> {
         if let opportunityId{
@@ -55,8 +78,8 @@ extension NetworkAdapter: OpportunitiesAdapter {
         return self.networking.opportunitiesControllerGetFormSchema(cRMFieldName: nil,
                                                                     searchValue: nil,
                                                                     acceptLanguage: nil)
-            .unwrapDefaultSuccessResponse()
-            .eraseToAnyPublisher()
+        .unwrapDefaultSuccessResponse()
+        .eraseToAnyPublisher()
     }
     
     @discardableResult
@@ -65,7 +88,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
             .clientControllerFindOpportunitiesOne(clientId: clientID)
             .unwrapDefaultSuccessResponse()
             .map { $0.data.result }
-
+        
         return self.clientOpportunitiesStore.update(objectID: clientID, from: publisher)
     }
 }

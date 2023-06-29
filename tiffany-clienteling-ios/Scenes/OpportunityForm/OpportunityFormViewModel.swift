@@ -58,7 +58,9 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
                 self.isSaving = false
                 self.page = .found(self.page.value!)
             }
-
+            try await self.adapter.upsertOpportunity(clientID: self.clientId,
+                                                     opportunityId: self.opportunityId,
+                                                     data: self.data.value).value
             self.onDone(.save(success: true))
         } catch {
             print(error)
