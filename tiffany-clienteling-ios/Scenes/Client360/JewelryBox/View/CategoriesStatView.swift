@@ -76,7 +76,6 @@ struct CategoryDetailStatView: View {
     }
 }
 
-
 struct CategoriesStatView_Previews: PreviewProvider {
     static var previews: some View {
         CategoriesStatView(items: [.init(color: .red, title: "sad", subtitle: "asda", style: .leading)])

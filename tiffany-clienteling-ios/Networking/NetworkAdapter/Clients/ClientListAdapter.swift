@@ -37,6 +37,7 @@ extension NetworkAdapter: ClientListAdapter {
                 .flatMap { [networking] _ in
                     // Refresh the whole list
                     return networking.clientListsControllerFindOne(listId: listId,
+                                                                   filters: nil,
                                                                    pageSize: nil,
                                                                    cursor: nil,
                                                                    sort: nil,
@@ -46,7 +47,7 @@ extension NetworkAdapter: ClientListAdapter {
                 }
                 .unwrapDefaultSuccessResponse()
                 .mapToResultViewModel { list in
-                    return ClientListDisplayable(list.data.result)
+                    return try ClientListDisplayable(list.data.result)
                 }
             }
 
@@ -54,6 +55,7 @@ extension NetworkAdapter: ClientListAdapter {
             .unwrapDefaultSuccessResponse()
             .flatMap { [networking] list in
                 return networking.clientListsControllerFindOne(listId: list.data.result.id,
+                                                               filters: nil,
                                                                pageSize: nil,
                                                                cursor: nil,
                                                                sort: nil,
@@ -63,13 +65,14 @@ extension NetworkAdapter: ClientListAdapter {
                 .unwrapDefaultSuccessResponse()
             }
             .mapToResultViewModel { list in
-                return ClientListDisplayable(list.data.result)
+                return try ClientListDisplayable(list.data.result)
             }
     }
 
     func getClientListMembers(listID: String, tabID: String?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayableResultPublisher {
         let apiSort: SortKeyValue? = sortBy.map { return SortKeyValue(string: $0) }
         return self.networking.clientListsControllerFindOne(listId: listID,
+                                                            filters: nil,
                                                             pageSize: 200,
                                                             cursor: cursor,
                                                             sort: apiSort,
@@ -77,14 +80,15 @@ extension NetworkAdapter: ClientListAdapter {
                                                             tabId: tabID,
                                                             pageIndex: nil)
         .unwrapDefaultSuccessResponse()
-        .mapToResultViewModel { client in
-            return ClientListDisplayable(client.data.result)
+        .mapToResultViewModel { response in
+            return try ClientListDisplayable(response.data.result)
         }
     }
 
     func getAllClientListMembers(listID: String) -> AnyPublisher<Result<[ClientMemberDisplayable], ErrorDisplayable>, Error> {
         // TODO: Create a better way to fetch all clients in a list
         return self.networking.clientListsControllerFindOne(listId: listID,
+                                                            filters: nil,
                                                             pageSize: 500,
                                                             cursor: nil,
                                                             sort: nil,
@@ -92,8 +96,9 @@ extension NetworkAdapter: ClientListAdapter {
                                                             tabId: nil,
                                                             pageIndex: nil)
         .unwrapDefaultSuccessResponse()
-        .mapToResultViewModel { client in
-            return client.data.result.items.members?.map { ClientMemberDisplayable(from: $0 )} ?? []
+        .map(\.data.result.items.members)
+        .mapToResultViewModel { members in
+            return members?.map { ClientMemberDisplayable(from: $0) } ?? []
         }
     }
 

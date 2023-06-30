@@ -22,13 +22,13 @@ extension NetworkAdapter: Client360Adapter {
     func getClientDetails(clientId: String) -> AnyPublisher<Result<Client360Displayable.Details, ErrorDisplayable>, Error> {
         let publisher = self.updateClientDetails(for: clientId)
 
-        return publisher.mapToResultViewModel(responseMap: { response in
-                switch response {
-                case .success(let details):
-                    return Client360Displayable.Details(details)
-                case .failure(let error): throw error
-                }
-            })
+        return publisher.mapToResultViewModel { response in
+            switch response {
+            case .success(let details):
+                return Client360Displayable.Details(details)
+            case .failure(let error): throw error
+            }
+        }
     }
 
     func getKpi(clientId: String) -> AnyPublisher<Result<Client360Displayable.KPI, ErrorDisplayable>, Error> {
@@ -46,8 +46,8 @@ extension NetworkAdapter: Client360Adapter {
             switch response {
             case .success(let timeline):
                 return TimelineDisplayable(timeline)
-            case .failure:
-                return MockClient360Adapter().getTimeline(clientId: clientId)
+            case .failure(let error):
+                throw error
             }
         })
     }
@@ -79,23 +79,29 @@ extension NetworkAdapter: Client360Adapter {
     }
 
     func createDynamicView(clientID: String) -> AnyPublisher<DynamicViewDisplayable, Error> {
-        return networking.transactionsControllerJewelleryBoxOrderLine(clientId: clientID,
-                                                                      pageIndex: nil,
-                                                                      pageSize: nil,
-                                                                      sort: nil)
-        .unwrapDefaultSuccessResponse()
-        .map { response in
-            return DynamicViewDisplayable(makeView: { performActionType in
-                Client360JewerlyBoxView {
-                    performActionType(.sceneProvider(sceneFactory: { _ in
-                        JewelryBoxScene(clientID: clientID).eraseToAnyScene()
-                    }, preferredPresentationStyle: .push))
+        return self.updateSpendingBreakdown(for: clientID)
+            .tryMap { result in
+                switch result {
+                case .failure(let error): throw error
+                case .success(let breakdown):
+                    let breakdownPricingItem = breakdown.spendingBreakdown?.compactMap { entry -> BreakdownMultiValueCircular? in
+                        guard case .breakdownMultiValueCircular(let item) = entry else {
+                            return nil
+                        }
+                        return item
+                    }.first
+                    
+                    return DynamicViewDisplayable(makeView: { performActionType in
+                        Client360JewerlyBoxView(items: breakdownPricingItem?.items.map { .init(item: $0) } ?? []) {
+                            performActionType(.sceneProvider(sceneFactory: { _ in
+                                JewelryBoxScene(clientID: clientID).eraseToAnyScene()
+                            }, preferredPresentationStyle: .push))
+                        }
+                    })
                 }
-            })
-        }
-        .eraseToAnyPublisher()
+            }
+            .eraseToAnyPublisher()
     }
-
 
     func getClientNavigationActions(clientId: String) -> AnyPublisher<[MenuAction], Never> {
         var actions: [MenuAction] = [
@@ -148,6 +154,19 @@ extension MaisonKit.Scene {
 }
 
 // MARK: - Client 360
+extension Client360Displayable.JewelryBoxItem {
+    init(item: BreakdownMultiValueCircularItem) {
+        let subtitle = item.totalPrice.map {
+            CurrencyConvertable(fractionalUnitAmount: $0.value,
+                                numberOfFractionalUnitsInMonetaryUnit: $0.divisor,
+                                currencyCode: $0.currency)
+        }?.toString() ?? ""
+        
+        self.init(title: item.title.isEmpty ? Localization.Strings.notAvailable : item.title,
+                  subtitle: subtitle,
+                  icon: .styledImage(identifier: "jewelry-box"))
+    }
+}
 
 extension Client360Displayable.Header {
     fileprivate init(_ clientHeaderModel: ClientHeader) {
@@ -191,12 +210,12 @@ extension Client360Displayable.Notes {
     }
 }
 
-//extension Client360Displayable.Preferences {
+// extension Client360Displayable.Preferences {
 //    init(_ preference: ClientPreferences) {
 //        let preferences = preference.preferences!.map { TypedField(from: $0) }
 //        self.init(items: preferences)
 //    }
-//}
+// }
 
 extension Client360Displayable.Details {
     init(_ iClient: ClientDetails) {
@@ -334,6 +353,8 @@ extension TimelineDisplayable.Section {
                 return nps.datetime.value
             case .timelineCaseEntry(let entry):
                 return entry.datetime.value
+            case .timelineBirthday(let birthday):
+                return birthday.date.value
             }
         }()
         guard datetime < Date() else {
@@ -379,16 +400,16 @@ extension MenuAction {
 }
 
 extension Collection where Element: Sortable {
-    func sorted<T: Equatable>(by order: [T]) -> [Element] where Element.T == T {
-        return self.sorted { first, second in
-            guard let index1 = order.firstIndex(where: { $0 == first.sortID }),
-                  let index2 = order.firstIndex(where: { $0 == second.sortID }) else { return false }
-            return index1 < index2
+    func sorted<SortElement: Equatable>(by order: [SortElement]) -> [Element] where Element.SortElement == SortElement {
+        return self.sorted {
+            guard let first = order.firstIndex(of: $0.sortID),
+                  let second = order.firstIndex(of: $1.sortID) else { return false }
+            return first < second
         }
     }
 }
 
 protocol Sortable {
-    associatedtype T: Equatable
-    var sortID: T { get }
+    associatedtype SortElement: Equatable
+    var sortID: SortElement { get }
 }

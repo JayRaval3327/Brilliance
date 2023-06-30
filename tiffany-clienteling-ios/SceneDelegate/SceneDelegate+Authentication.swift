@@ -19,9 +19,6 @@ extension SceneDelegate: CoordinatorAuthenticationDelegate {
     }
 
     func currentLoginStatus() -> LoginStatus {
-#if DEBUG
-        return .loggedIn
-#endif
         guard let token = MaisonKitAuth.retrieveCurrentAccessToken(),
               SceneDelegate.hasAllLoginRequirements else {
             return .loggedOut

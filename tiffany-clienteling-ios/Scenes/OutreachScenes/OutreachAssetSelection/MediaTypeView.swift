@@ -58,4 +58,3 @@ struct MediaTypeView: View {
             .frame(width: 40, height: 40)
     }
 }
-

@@ -29,6 +29,10 @@ extension TimelineItemDisplayable {
                                            productImages: [])
         case .timelineAppointmentEntry(let appointment):
             self = .buildAppointmentItem(appointment: appointment)
+        case .timelineBirthday(let birthday):
+            self = .importantDateItem(id: birthday.id,
+                                      date: birthday.date.value,
+                                      eventName: MKLocalizedString(birthday.subject, comment: ""))
         default:
             return nil
         }

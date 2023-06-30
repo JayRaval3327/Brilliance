@@ -9,12 +9,6 @@ import Combine
 import MaisonKit
 import Biodag
 
-extension JewelryBoxDisplayable {
-    static var preview: Self {
-        return JewelryBoxDisplayable(orders: [])
-    }
-}
-
 final class JewelryBoxViewModel: ObservableObject {
     
     @Inject private var purchasesAdapter: ClientPurchasesAdapter
@@ -32,9 +26,16 @@ final class JewelryBoxViewModel: ObservableObject {
     }
     
     func fetchData() async {
-        await withTaskGroup(of: Void.self) { group in
-            group.addTask { await self.fetchStats() }
-            group.addTask { await self.fetchPurchases() }
+        await withThrowingTaskGroup(of: Void.self) { group in
+            group.addTask {
+                try Task.checkCancellation()
+                await self.fetchStats()
+                
+            }
+            group.addTask {
+                try Task.checkCancellation()
+                await self.fetchPurchases()
+            }
         }
     }
     
@@ -53,8 +54,10 @@ final class JewelryBoxViewModel: ObservableObject {
     func fetchStats() async {
         do {
             self.stats = .loading(.loadingStateDisplayable)
-            let breakdown = try await self.purchasesAdapter.getStatsForClient(clientID: self.clientID)
-            self.stats = .found(breakdown)
+            let results = self.purchasesAdapter.getStatsForClient(clientID: self.clientID).values
+            for try await result in results {
+                self.stats = .fromResult(result: result)
+            }
         } catch {
             self.stats = .failed(ErrorDisplayable(error))
         }

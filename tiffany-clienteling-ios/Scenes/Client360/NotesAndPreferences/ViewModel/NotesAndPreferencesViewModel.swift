@@ -93,7 +93,7 @@ final class NotesAndPreferencesViewModel: ObservableObject {
     
     func getEmptyPreferencesViewModel(for recordTypeId: String) -> AuxiliaryViewModel {
         return AuxiliaryViewModel.emptyDataModel(title: Labels.emptyDataTitle,
-                                                 subtitle:Labels.emptyDataSubtitle,
+                                                 subtitle: Labels.emptyDataSubtitle,
                                                  buttonData: ButtonData(label: Labels.emptyDataAddButtonTitle,
                                                                         icon: "icon-add",
                                                                         action: { [weak self] in

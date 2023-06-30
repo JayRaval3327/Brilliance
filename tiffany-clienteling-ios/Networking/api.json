@@ -1404,6 +1404,15 @@
             }
           },
           {
+            "name": "filters",
+            "description": "Clientlist members filtering preference",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/FiltersQueryParam"
+            }
+          },
+          {
             "$ref": "#/components/parameters/PageSizeQueryParam"
           },
           {
@@ -1683,6 +1692,41 @@
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "ClientLists"
+        ]
+      }
+    },
+    "/clientlists/v1/lists/clients/refresh/{listId}": {
+      "post": {
+        "operationId": "ClientListsController_refreshClientlist",
+        "summary": "Refresh clientlist",
+        "description": "Refresh clientlist",
+        "parameters": [
+          {
+            "name": "listId",
+            "description": "The Id of the clientlist",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request"
           },
           "400": {
             "$ref": "#/components/responses/JSendBadRequestError"
@@ -5627,7 +5671,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JewelleryBoxOrderline1"
+                  "$ref": "#/components/schemas/JewelleryBoxOrderline"
                 }
               }
             }
@@ -7387,6 +7431,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/TimelineCaseEntry"
+                },
+                {
+                  "$ref": "#/components/schemas/TimelineBirthday"
                 }
               ],
               "discriminator": {
@@ -7399,7 +7446,8 @@
                   "newsletter": "#/components/schemas/TimelineNewsletterEntry",
                   "appointment": "#/components/schemas/TimelineAppointmentEntry",
                   "nps": "#/components/schemas/TimelineNpsEntry",
-                  "case": "#/components/schemas/TimelineCaseEntry"
+                  "case": "#/components/schemas/TimelineCaseEntry",
+                  "birthday": "#/components/schemas/TimelineBirthday"
                 }
               }
             }
@@ -9545,6 +9593,9 @@
           },
           "subtitle": {
             "type": "string"
+          },
+          "totalPrice": {
+            "$ref": "#/components/schemas/Price"
           }
         },
         "required": [
@@ -9708,9 +9759,14 @@
       "JewelleryBoxOrderline": {
         "type": "object",
         "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "client SF Id",
+            "example": 12458186
+          },
           "ecmId": {
             "type": "string",
-            "description": "User ECM Id",
+            "description": "Client ECM Id",
             "example": 12458186
           },
           "orderline": {
@@ -9721,6 +9777,7 @@
           }
         },
         "required": [
+          "clientId",
           "ecmId",
           "orderline"
         ]
@@ -11150,6 +11207,37 @@
         "type": "object",
         "properties": {}
       },
+      "TimelineBirthday": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID for this newsletter in case more details are required",
+            "example": "aX7652csa4132"
+          },
+          "subject": {
+            "type": "string",
+            "example": "The subject of the newsletter"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "example": "2020-07-23T00:00:00.000Z"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "birthday"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "subject",
+          "date",
+          "type"
+        ]
+      },
       "ListType": {
         "type": "string",
         "enum": [
@@ -11519,7 +11607,7 @@
             "$ref": "#/components/schemas/Sort"
           },
           "filters": {
-            "type": "object"
+            "$ref": "#/components/schemas/FiltersClientList"
           }
         },
         "required": [
@@ -11565,14 +11653,17 @@
       "Options": {
         "type": "array",
         "items": {
-          "type": "object",
-          "properties": {
-            "label": {
-              "type": "string"
-            },
-            "value": {
-              "type": "string"
-            }
+          "$ref": "#/components/schemas/Option"
+        }
+      },
+      "Option": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
           }
         }
       },
@@ -12175,7 +12266,10 @@
           "status": {
             "$ref": "#/components/schemas/ListStatus"
           }
-        }
+        },
+        "required": [
+          "status"
+        ]
       },
       "ListStatus": {
         "type": "string",
@@ -12201,40 +12295,45 @@
           "My Lists"
         ]
       },
-      "ClientStatusJSendSuccessPluginResponse": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/PluginResponse"
+      "FiltersClientList": {
+        "type": "object",
+        "properties": {
+          "availableClientlistFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableClientlistFilter"
+            }
           },
-          {
-            "properties": {
-              "result": {
-                "type": "object",
-                "$ref": "#/components/schemas/ListStatus"
-              }
-            },
-            "required": [
-              "result"
-            ]
+          "selectedClientlistFilters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
+        },
+        "required": [
+          "availableClientlistFilters"
         ]
       },
-      "ClientListStatusJSendSuccess": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/JSendSuccess"
+      "AvailableClientlistFilter": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "id"
           },
-          {
-            "properties": {
-              "data": {
-                "$ref": "#/components/schemas/ClientStatusJSendSuccessPluginResponse"
-              }
-            },
-            "required": [
-              "data"
-            ]
+          "display": {
+            "type": "string",
+            "example": "Id"
           }
+        },
+        "required": [
+          "key",
+          "display"
         ]
+      },
+      "FiltersQueryParam": {
+        "type": "string"
       },
       "ProductCurationItem": {
         "type": "object",
@@ -16076,32 +16175,6 @@
             "picklist": "#/components/schemas/TypedValuePicklist"
           }
         }
-      },
-      "JewelleryBoxOrderline1": {
-        "type": "object",
-        "properties": {
-          "clientId": {
-            "type": "string",
-            "description": "client SF Id",
-            "example": 12458186
-          },
-          "ecmId": {
-            "type": "string",
-            "description": "Client ECM Id",
-            "example": 12458186
-          },
-          "orderline": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OrderLine"
-            }
-          }
-        },
-        "required": [
-          "clientId",
-          "ecmId",
-          "orderline"
-        ]
       },
       "TranslationItem": {
         "type": "object",

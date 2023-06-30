@@ -49,7 +49,6 @@ extension TagFactory {
         }
     }
     
-    
     init(from label: ClientLabel) {
         if let diamondType = DiamondType(rawValue: label.value) {
             self.init {

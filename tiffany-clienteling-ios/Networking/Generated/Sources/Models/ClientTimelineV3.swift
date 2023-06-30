@@ -13,6 +13,7 @@ struct ClientTimelineV3: Codable, Equatable {
         case manualDateTimeInteraction(ManualDateTimeInteraction)
         case standardInteraction(StandardInteraction)
         case timelineAppointmentEntry(TimelineAppointmentEntry)
+        case timelineBirthday(TimelineBirthday)
         case timelineCaseEntry(TimelineCaseEntry)
         case timelineNewsletterEntry(TimelineNewsletterEntry)
         case timelineNpsEntry(TimelineNpsEntry)
@@ -28,6 +29,8 @@ struct ClientTimelineV3: Codable, Equatable {
             switch discriminator {
                 case "appointment":
                     self = try .timelineAppointmentEntry(TimelineAppointmentEntry(from: decoder))
+                case "birthday":
+                    self = try .timelineBirthday(TimelineBirthday(from: decoder))
                 case "case":
                     self = try .timelineCaseEntry(TimelineCaseEntry(from: decoder))
                 case "manualDateInteraction":
@@ -57,6 +60,8 @@ struct ClientTimelineV3: Codable, Equatable {
                 case .standardInteraction(let wrapped):
                     try wrapped.encode(to: encoder)
                 case .timelineAppointmentEntry(let wrapped):
+                    try wrapped.encode(to: encoder)
+                case .timelineBirthday(let wrapped):
                     try wrapped.encode(to: encoder)
                 case .timelineCaseEntry(let wrapped):
                     try wrapped.encode(to: encoder)

@@ -15,7 +15,7 @@ extension SceneDelegate {
         #endif
         remoteConfig.configSettings = settings
 
-        remoteConfig.fetchAndActivate { status, error in
+        remoteConfig.fetchAndActivate { status, _ in
             guard status != .error else {
                 return
             }

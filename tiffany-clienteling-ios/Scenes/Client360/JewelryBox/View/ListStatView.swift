@@ -17,7 +17,6 @@ struct ListStatView: View {
         let title: String
         let icon: ImageSource
     }
-
     
     private let title: String
     private let items: [SelectionListItem]
@@ -75,7 +74,6 @@ struct ListStatView: View {
 
 }
 
-
 struct ListStatView_Preview: PreviewProvider {
     static var previews: some View {
         StylableGroup("block-stat") {
@@ -88,5 +86,3 @@ struct ListStatView_Preview: PreviewProvider {
 
     }
 }
-
-

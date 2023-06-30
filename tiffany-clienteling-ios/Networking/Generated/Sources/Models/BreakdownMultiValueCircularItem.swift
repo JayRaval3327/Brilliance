@@ -12,6 +12,7 @@ struct BreakdownMultiValueCircularItem: Codable, Equatable {
     let icon: String
     let subtitle: String?
     let title: String
+    let totalPrice: Price?
     let value: Double
 
     enum CodingKeys: String, CodingKey {
@@ -19,14 +20,16 @@ struct BreakdownMultiValueCircularItem: Codable, Equatable {
         case icon = "icon"
         case subtitle = "subtitle"
         case title = "title"
+        case totalPrice = "totalPrice"
         case value = "value"
     }
 
-    init(color: String, icon: String, subtitle: String? = nil, title: String, value: Double) {
+    init(color: String, icon: String, subtitle: String? = nil, title: String, totalPrice: Price? = nil, value: Double) {
         self.color = color
         self.icon = icon
         self.subtitle = subtitle
         self.title = title
+        self.totalPrice = totalPrice
         self.value = value
     }
 
@@ -36,6 +39,7 @@ struct BreakdownMultiValueCircularItem: Codable, Equatable {
         self.icon = try container.mkDecode(String.self, forKey: .icon)
         self.subtitle = try container.mkDecodeIfPresent(String.self, forKey: .subtitle)
         self.title = try container.mkDecode(String.self, forKey: .title)
+        self.totalPrice = try container.mkDecodeIfPresent(Price.self, forKey: .totalPrice)
         self.value = try container.mkDecode(Double.self, forKey: .value)
     }
 }

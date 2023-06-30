@@ -51,7 +51,6 @@ extension SearchToolbarView where TitleView == Text {
     }
 }
 
-
 struct SearchToolbarView_Previews: PreviewProvider {
     static var previews: some View {
         SearchToolbarView(title: "Hello", showSpinner: false) {

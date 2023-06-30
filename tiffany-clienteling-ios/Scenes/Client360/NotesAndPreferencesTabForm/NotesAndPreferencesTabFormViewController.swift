@@ -71,7 +71,7 @@ final class NotesAndPreferencesTabFormViewController: StylableViewController<Not
                 guard let self else { return }
                 if isSaving {
                     self.setRightBarButtonItem(.loading)
-                } else  {
+                } else {
                     self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveButtonTitle),
                                                                 isEnabled: isEnabled,
                                                                 action: self.didTapSave))

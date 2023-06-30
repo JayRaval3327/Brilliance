@@ -8,6 +8,8 @@
 import SwiftUI
 import MaisonKit
 import StylableSwiftUI
+import Biodag
+import Combine
 
 extension NumberFormatter {
     static var percentFormatter: NumberFormatter {
@@ -50,9 +52,6 @@ struct JewelryBoxView: View {
                 Spacer()
             }
         }
-        .task {
-            await self.viewModel.fetchData()
-        }
         .refreshable {
             await self.viewModel.fetchData()
         }
@@ -66,8 +65,6 @@ struct JewelryBoxView: View {
             }
             .buildContent(self.buildOrdersView)
     }
-    
-    
 
     @ViewBuilder
     private func buildOrdersView(jewelryBox: JewelryBoxDisplayable) -> some View {
@@ -111,11 +108,11 @@ struct JewelryBoxView: View {
                         .frame(height: 175)
                         .asImageBackground()
                 }
-                if let description = purchase.productDescription {
-                    Text(description)
+                if let title = purchase.title {
+                    Text(title)
                         .style("title")
                 }
-            }
+            }.frame(maxHeight: .infinity, alignment: .top)
         }
     }
     
@@ -172,17 +169,3 @@ struct JewelryBoxView: View {
         .padding()
     }
 }
-
-
-#if DEBUG
-struct JewelryBoxView_Preview: PreviewProvider {
-    static var previews: some View {
-        JewelryBoxView(viewModel: JewelryBoxViewModel(clientID: "", router: PreviewRouter()))
-            .environmentObject(Stylist.create())
-    }
-    
-    struct PreviewRouter: JewelryBoxRouter {
-        func presentPurchaseSort(sortItems: [SortItem], selectedSortValue: SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
-    }
-}
-#endif

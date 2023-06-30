@@ -278,8 +278,8 @@ extension ClientelingAPIsAPI {
     /// To paginate further results, the next request should specify the original's query page size and cursor -
     /// 
     /// > `GET https://domain.com/path?pageSize=200&cursor=01g5E00001Ned2tQAB`
-    func clientListsControllerFindOne(listId: String, pageSize: Int?, cursor: String?, sort: SortKeyValue?, viewType: ClientListsControllerFindOne.ClientListViewTypeParam?, tabId: String?, pageIndex: Int?) -> AnyPublisher<ClientListsControllerFindOneResponses, MoyaError> {
-        let target = ClientListsControllerFindOne(listId: listId, pageSize: pageSize, cursor: cursor, sort: sort, viewType: viewType, tabId: tabId, pageIndex: pageIndex)
+    func clientListsControllerFindOne(listId: String, filters: FiltersQueryParam?, pageSize: Int?, cursor: String?, sort: SortKeyValue?, viewType: ClientListsControllerFindOne.ClientListViewTypeParam?, tabId: String?, pageIndex: Int?) -> AnyPublisher<ClientListsControllerFindOneResponses, MoyaError> {
+        let target = ClientListsControllerFindOne(listId: listId, filters: filters, pageSize: pageSize, cursor: cursor, sort: sort, viewType: viewType, tabId: tabId, pageIndex: pageIndex)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -440,6 +440,33 @@ extension ClientelingAPIsAPI {
                 case 404:
                     let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
                     return .jSendNotFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Refresh clientlist
+    /// @description Refresh clientlist
+    func clientListsControllerRefreshClientlist(listId: String) -> AnyPublisher<ClientListsControllerRefreshClientlistResponses, MoyaError> {
+        let target = ClientListsControllerRefreshClientlist(listId: listId)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val: Void = ()
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendBadRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
                 case 500:
                     let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
                     return .jSendInternalServerError(val)
@@ -3492,7 +3519,7 @@ extension ClientelingAPIsAPI {
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(JewelleryBoxOrderline1.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(JewelleryBoxOrderline.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)

@@ -7,6 +7,7 @@
 
 import Foundation
 import MaisonKit
+import MaisonKitUI
 
 protocol ClientListDisplayableInitializable {
     var id: String { get }
@@ -46,10 +47,11 @@ extension FeaturedList: ClientListDisplayableInitializable {
 }
 
 extension ClientListDisplayable {
-    init(
-        _ result: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult,
-        listType: ListType? = nil
-    ) {
+    init(_ result: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult,
+         listType: ListType? = nil) throws {
+//        guard result.items.status == .generated else {
+//            throw ErrorDisplayable(localizedDescription: "The list has not been generated yet! please come back in 7 to 14 business days")
+//        }
         let iClientList = result.items
         let id = iClientList.id
         let title = iClientList.header.title
@@ -186,9 +188,19 @@ extension MemberRowDisplayable {
             }
         } ?? []
 
+        var tags = listMember.labels.map(TagFactory.init)
+        if listMember.advisorId == MaisonKitUser.currentLoggedInUser?.id {
+            tags.insert(.mine, at: 0)
+        }
         self.init(id: id,
                   title: title,
                   subtitles: memberFields,
-                  tags: listMember.labels.map(TagFactory.init))
+                  tags: tags)
+    }
+}
+
+extension TagFactory {
+    static var mine: Self {
+        return TagFactory { Tag.mine }
     }
 }

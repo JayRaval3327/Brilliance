@@ -19,9 +19,20 @@ final class JewelryBoxViewController: StylableViewController<JewelryBoxView> {
             self.childView = JewelryBoxView(viewModel: viewModel)
         }
     }
+    
+    private var fetchTask: Task<Void, Never>?
 
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.title
+        self.fetchTask = Task {
+            await self.viewModel.fetchData()
+            self.fetchTask = nil
+        }
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        self.fetchTask?.cancel()
     }
 }

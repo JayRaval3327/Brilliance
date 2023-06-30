@@ -39,5 +39,3 @@ struct SubtitleStatView: View {
             .minimumScaleFactor(0.8)
     }
 }
-
-

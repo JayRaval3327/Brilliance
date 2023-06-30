@@ -11,21 +11,15 @@ import SwiftUI
 
 struct JewelryBoxDisplayable {
     let orders: [Order]
+    let sortItems: [SortItem]
 
     struct Order: Identifiable {
         let id = UUID()
-        let orderNumber: String?
         let sku: String?
-        let productDescription: String?
+        let title: String?
         let productImage: ImageSource?
-        let productDepartment: String?
-        let discountUSD: Double?
-        let discountLocal: Double?
-        let unitPriceUSD: Double?
     }
 }
-
-
 
 struct SpendingBreakdownDisplayable {
     
@@ -63,7 +57,6 @@ struct SpendingBreakdownDisplayable {
         let content: () -> any View
     }
 }
-
 
 extension JewelryBoxDisplayable {
     /// Model used for holding and displaying a filter related to the client timeline

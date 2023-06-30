@@ -26,9 +26,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module { self.networkAdapter as SettingsAdapter }
         Module { self.networkAdapter as Client360DetailsAdapter }
         Module { self.networkAdapter as OpportunitiesAdapter }
+        Module { self.networkAdapter as TransactionAdapter }
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
-//        Module(scope: .singleton) { MockOpportunityAdapter() as OpportunitiesAdapter }
-//        Module(scope: .singleton) { MockOpportunityListAdapter() as OpportunitiesAdapter }
     }
 
     func application(_ application: UIApplication,

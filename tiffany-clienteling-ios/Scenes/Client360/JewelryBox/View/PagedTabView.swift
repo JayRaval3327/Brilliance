@@ -24,7 +24,7 @@ struct PagedTabView<Item, ItemContent: View>: View {
     var body: some View {
         VStack {
             TabView(selection: self.$selection) {
-                ForEach(0..<items.count, id:\.self) { index in
+                ForEach(0..<items.count, id: \.self) { index in
                     self.content(items[index])
                 }
             }
@@ -47,5 +47,3 @@ struct PagedTabView_Preview: PreviewProvider {
         .environmentObject(Stylist.create())
     }
 }
-
-
