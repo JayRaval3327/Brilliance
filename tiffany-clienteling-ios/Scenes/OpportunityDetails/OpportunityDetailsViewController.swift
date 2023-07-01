@@ -16,6 +16,8 @@ final class OpportunityDetailsViewController: StylableViewController<Opportunity
             self.childView = OpportunityDetailsView(viewModel: viewModel)
         }
     }
+    
+    private var task: Task<Void, Never>?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -28,7 +30,7 @@ final class OpportunityDetailsViewController: StylableViewController<Opportunity
                              })
         ])
         
-//        viewModel.prepareForm()
+        viewModel.fetchForm()
     }
     
     private func buildStylistIdentifier(identifier: String) -> StylistIdentifier {

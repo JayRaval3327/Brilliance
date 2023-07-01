@@ -18,6 +18,8 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     
     @Inject private var adapter: OpportunitiesAdapter
     
+    private var task: Task<Void, Never>?
+    
     init(clientId: String,
          opportunityId: String,
          router: OpportunityDetailsRouter) {
@@ -29,25 +31,37 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func presentEditOpportunityForm() {
-        self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId, onDone: { _ in })
+        self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId){ didSave in
+            if didSave{
+                self.fetchForm()
+            }
+        }
     }
     
-//    func prepareForm(){
-//        
-//        adapter.getOpprtunityDetailsForm(clientId: self.clientId, opportunityId: opportunityId)
-//            .mapErrorToResult({ error in
-//                return .failure(ErrorDisplayable(error))
-//            })
-//            .map({ [weak self] result in
-//                switch result{
-//                case .success(let response):
-//                    self?.data.value = response.data
-//                    self?.rules = response.rules
-//                    return .found(response.page)
-//                case .failure(let error):
-//                    return .failed(error)
-//                }
-//            
-//        }).assign(to: &self.$page)
-//    }
+    func fetchForm(){
+        self.task = Task {
+            await self.fetchDynamicForm()
+            task = nil
+        }
+    }
+    
+    @MainActor
+    private func fetchDynamicForm() async {
+        let stream = self.adapter.getOpprtunityForm(clientId: self.clientId, opportunityId: self.opportunityId)
+            .mapErrorToResult { .failure(ErrorDisplayable($0)) }
+            .values
+        self.page = .loading(nil)
+        for await result in stream {
+            switch result {
+            case .success(let displayable):
+                if let page = displayable.structure.pages.first {
+                    self.page = .found(.init(id: page.id, sections: page.sections))
+                }
+                self.data.value = displayable.data
+                self.rules = displayable.structure.rules
+            case .failure(let error):
+                self.page = .failed(error)
+            }
+        }
+    }
 }

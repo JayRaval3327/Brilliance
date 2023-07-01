@@ -10,10 +10,15 @@ struct OpportunityDetailsScene: Scene {
     
     private let opportunityId: String
     private let clientId: String
+//    private let onDone: (_ didSave: Bool) -> Void
     
-    init(clientId : String, opportunityId: String) {
+    init(clientId : String,
+         opportunityId: String
+//         onDone: @escaping (Bool) -> Void
+    ) {
         self.opportunityId = opportunityId
         self.clientId = clientId
+//        self.onDone = onDone
     }
 
     func createViewController() -> OpportunityDetailsViewController {

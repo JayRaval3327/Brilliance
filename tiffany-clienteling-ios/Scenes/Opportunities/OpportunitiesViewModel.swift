@@ -27,9 +27,9 @@ final class OpportunitiesViewModel: ObservableObject {
     func presentNewOpportunityForm() {
         self.router.presentCreateNewOpportunityScreen(clientId: clientId){ didSave in
             if didSave{
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
-                    self?.router.presentOpportunityDetailsScreen(clientId: self!.clientId, opportunityId: "")
-                }
+//                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+//                    self?.router.presentOpportunityDetailsScreen(clientId: self!.clientId, opportunityId: "")
+//                }
             }
         }
     }
