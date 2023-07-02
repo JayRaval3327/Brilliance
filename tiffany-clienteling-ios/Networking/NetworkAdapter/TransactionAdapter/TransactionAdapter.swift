@@ -7,10 +7,11 @@ import Contacts
 
 extension NetworkAdapter: TransactionAdapter {
     func getTransactionDetails(transactionId: String) -> AnyPublisher<Result<TransactionDetailsDisplayable, ErrorDisplayable>, Error> {
-        return self.networking.transactionsControllerFindOneV2(transactionId: transactionId)
+        return self.networking.transactionsControllerFindOne(transactionId: transactionId,
+                                                             clientId: self.currentClientID!)
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { transaction in
-                return TransactionDetailsDisplayable(transaction)
+                return TransactionDetailsDisplayable.init(transaction.data.result)
             }
     }
 }
@@ -146,6 +147,65 @@ private extension CNMutablePostalAddress {
         }
         if let country = address.country {
             self.country = country
+        }
+    }
+}
+extension TransactionDetailsDisplayable {
+    static let dateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        formatter.locale = Locale.autoupdatingCurrent
+        return formatter
+    }()
+}
+
+extension TransactionDetailsDisplayable {
+    init(_ transaction: Transaction) {
+        let date = transaction.datetime
+        let dateTypedField = TypedField(value: .datetime(date.value, .default))
+
+//        let priceTypedField = transaction.price.map { TypedField(value: MaisonKit.TypedValue(from: $0)) }
+        
+        let header = TransactionDetailsDisplayable.Header(
+            headline: dateTypedField,
+            title: nil,
+            quantity: transaction.itemCount,
+            status: .none,
+            additionalInformation: [
+                TypedField(value: .text(lines: [transaction.storeName]), icon: "icon-location"),
+                transaction.advisorName.map { TypedField(value: .text(lines: [$0]), icon: "icon-associate") }
+             ].compactMap { $0 })
+
+        let itemModels = transaction.items?.map {
+            TransactionDetailsDisplayable.Item($0)
+        } ?? []
+
+        self.init(
+            header: header,
+            items: itemModels
+        )
+    }
+}
+
+extension TransactionDetailsDisplayable.Item {
+    init(_ item: TransactionItem) {
+//        let totalPrice = MaisonKit.TypedValue(from: item.price).toString()
+//        let specifications: [LabeledValue] = item.specifications.toLabeledValues().reversed()
+        self.init(id: item.id,
+                  headline: item.headline,
+                  title: item.name,
+                  tag: nil,
+                  specifications: [],
+                  sku: item.sku.isEmpty ? nil : item.sku,
+                  imageURL: item.imageURL)
+    }
+}
+
+extension Collection where Element == ITypedValue {
+    func toLabeledValues() -> [LabeledValue] {
+        map { item in
+            LabeledValue(label: MKLocalizedString(item.translationKey ?? "", comment: ""),
+                         value: MaisonKit.TypedValue(from: item).toString())
         }
     }
 }

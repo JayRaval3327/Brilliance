@@ -55,6 +55,7 @@ struct JewelryBoxView: View {
         .refreshable {
             await self.viewModel.fetchData()
         }
+        .onDisappear(perform: self.viewModel.onDisappear)
     }
     
     @ViewBuilder
@@ -88,13 +89,15 @@ struct JewelryBoxView: View {
                     .style("title")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            Button(action: self.viewModel.openSortScreen) {
-                MaisonKitImage(source: .styledImage(identifier: "icon-sort"))
-                    .frame(width: 20, height: 20)
-                Text(Labels.sortTitle)
+            if self.viewModel.isSortEnabled {
+                Button(action: self.viewModel.openSortScreen) {
+                    MaisonKitImage(source: .styledImage(identifier: "icon-sort"))
+                        .frame(width: 20, height: 20)
+                    Text(Labels.sortTitle)
+                }
+                .buttonStyle(.plain)
+                .style("button-toolbar/title")
             }
-            .buttonStyle(.plain)
-            .style("button-toolbar/title")
         }
         .padding(.horizontal)
     }
@@ -195,15 +198,11 @@ struct JewelryBoxView_Preview: PreviewProvider {
     }
     
     struct MockJewelryBoxAdapter: ClientPurchasesAdapter {
+        func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable { .loadingStateDisplayable }
+        
         func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter],
                                       clientID: String) async throws -> JewelryBoxDisplayable {
             return JewelryBoxDisplayable.loadingStateOrders
-        }
-        
-        func getStatsForClient(clientID: String) -> SpendingBreakdownResultPublisher {
-            return Just(.success(SpendingBreakdownDisplayable.loadingStateDisplayable))
-                .setFailureType(to: Error.self)
-                .eraseToAnyPublisher()
         }
     }
 }

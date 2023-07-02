@@ -14,7 +14,7 @@ typealias SpendingBreakdownResultPublisher = AnyPublisher<Result<SpendingBreakdo
 
 protocol ClientPurchasesAdapter {
     func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], clientID: String) async throws -> JewelryBoxDisplayable
-    func getStatsForClient(clientID: String) -> SpendingBreakdownResultPublisher
+    func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable
 }
 
 extension NetworkAdapter: ClientPurchasesAdapter {
@@ -29,20 +29,24 @@ extension NetworkAdapter: ClientPurchasesAdapter {
                 JewelryBoxDisplayable.Order(sku: item.sku,
                                             title: item.productDescription,
                                             productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) })
-            }, sortItems: [])
+            }, sortItems: OrderLineSortKeys.allCases.map { .init(id: $0.rawValue, title: $0.rawValue) })
         }
         .value
     }
     
-    func getStatsForClient(clientID: String) -> SpendingBreakdownResultPublisher {
-        let publisher = self.updateSpendingBreakdown(for: clientID)
-        return publisher
-            .mapToResultViewModel { response in
-                switch response {
-                case .failure(let error): throw error
-                case .success(let response): return SpendingBreakdownDisplayable(from: response.spendingBreakdown)
-                }
-            }
+    func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable {
+    //        let publisher = self.updateSpendingBreakdown(for: clientID)
+        //        return publisher
+        //            .mapToResultViewModel { response in
+        //                switch response {
+        //                case .failure(let error): throw error
+        //                case .success(let response): return SpendingBreakdownDisplayable(from: response.spendingBreakdown)
+        //                }
+        //            }
+        return try await networking.transactionsControllerJewelleryBoxSpendingBreakdown(clientId: clientID)
+            .unwrapDefaultSuccessResponse()
+            .mapToFutureViewModel { SpendingBreakdownDisplayable(from: $0.spendingBreakdown) }
+            .value
     }
 }
 

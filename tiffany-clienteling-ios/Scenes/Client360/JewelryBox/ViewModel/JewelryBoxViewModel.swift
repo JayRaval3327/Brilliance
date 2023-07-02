@@ -20,23 +20,27 @@ final class JewelryBoxViewModel: ObservableObject {
     private let clientID: String
     private let router: any JewelryBoxRouter
     
+    private var fetchTask: Task<Void, Never>?
+    
     init(clientID: String, router: any JewelryBoxRouter) {
         self.clientID = clientID
         self.router = router
     }
     
     func fetchData() async {
-        await withThrowingTaskGroup(of: Void.self) { group in
-            group.addTask {
-                try Task.checkCancellation()
-                await self.fetchStats()
-                
-            }
-            group.addTask {
-                try Task.checkCancellation()
-                await self.fetchPurchases()
+        self.fetchTask = Task {
+            await withThrowingTaskGroup(of: Void.self) { group in
+                group.addTask {
+                    try Task.checkCancellation()
+                    try await self.fetchStats()
+                }
+                group.addTask {
+                    try Task.checkCancellation()
+                    await self.fetchPurchases()
+                }
             }
         }
+        await fetchTask?.value
     }
     
     @MainActor
@@ -51,31 +55,50 @@ final class JewelryBoxViewModel: ObservableObject {
     }
     
     @MainActor
-    func fetchStats() async {
+    func fetchStats() async throws {
         do {
             self.stats = .loading(.loadingStateDisplayable)
-            let results = self.purchasesAdapter.getStatsForClient(clientID: self.clientID).values
-            for try await result in results {
-                self.stats = .fromResult(result: result)
-            }
+            self.stats = try await .found(self.purchasesAdapter.getStatsForClient(clientID: self.clientID))
         } catch {
             self.stats = .failed(ErrorDisplayable(error))
         }
     }
     
+    func fetchAllData() {
+        self.fetchTask = Task {
+            await self.fetchData()
+            self.fetchTask = nil
+        }
+    }
+
     func openSortScreen() {
         self.router.presentPurchaseSort(
-            sortItems: (0...5).map { SortItem(id: "\($0)", title: "\($0)" ) },
+            sortItems: self.purchases.value?.sortItems ?? [],
             selectedSortValue: self.selectedSort) { [weak self] in
                 self?.selectedSort = $0
+                self?.fetchAllData()
             }
     }
     
+    var isSortEnabled: Bool {
+        guard let purchases = self.purchases.value else { return false }
+        return !purchases.sortItems.isEmpty
+    }
+
     func didTapFilter(_ filter: JewelryBoxDisplayable.Filter) {
         if self.selectedFilters.contains(filter) {
             self.selectedFilters.remove(filter)
         } else {
             self.selectedFilters.insert(filter)
         }
+    }
+    
+    func onDisappear() {
+        self.fetchTask?.cancel()
+    }
+
+    deinit {
+//        self.fetchTask?.cancel()
+        print("VM DEINIT")
     }
 }

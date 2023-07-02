@@ -9,7 +9,8 @@ import SwiftUI
 
 extension NetworkAdapter: Client360Adapter {
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
-        self.updateClientHeader(for: clientId)
+        self.currentClientID = clientId
+        return self.updateClientHeader(for: clientId)
             .mapToResultViewModel(responseMap: { response in
                 switch response {
                 case .success(let header):
@@ -21,7 +22,7 @@ extension NetworkAdapter: Client360Adapter {
 
     func getClientDetails(clientId: String) -> AnyPublisher<Result<Client360Displayable.Details, ErrorDisplayable>, Error> {
         let publisher = self.updateClientDetails(for: clientId)
-
+        
         return publisher.mapToResultViewModel { response in
             switch response {
             case .success(let details):
