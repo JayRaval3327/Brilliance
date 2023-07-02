@@ -163,7 +163,7 @@ extension Client360Displayable.JewelryBoxItem {
         }?.toString() ?? ""
         
         self.init(title: item.title.isEmpty ? Localization.Strings.notAvailable : item.title,
-                  subtitle: subtitle,
+                  subtitle: NumberFormatter.percentFormatter.string(from: item.value as NSNumber) ?? "",
                   icon: .styledImage(identifier: "jewelry-box"))
     }
 }
@@ -172,11 +172,9 @@ extension Client360Displayable.Header {
     fileprivate init(_ clientHeaderModel: ClientHeader) {
         self.init(
             clientId: clientHeaderModel.clientNumber ?? clientHeaderModel.clientId,
-            clientName: clientHeaderModel.clientName,
-            clientLocalName: clientHeaderModel.clientLocalName,
-            tags: clientHeaderModel.labels?.map { TagFactory(title: MKLocalizedString($0.translationKey,
-                                                                                      comment: "The translation key for the badge"),
-                                                             style: $0.tagStyle) } ?? [],
+            clientName: "",
+            clientLocalName: clientHeaderModel.clientName,
+            tags: clientHeaderModel.labels?.map(TagFactory.init) ?? [],
             additionalInformation: clientHeaderModel.basicInfo?.map {
                 TypedField(from: $0)
             } ?? [])
@@ -210,12 +208,6 @@ extension Client360Displayable.Notes {
     }
 }
 
-// extension Client360Displayable.Preferences {
-//    init(_ preference: ClientPreferences) {
-//        let preferences = preference.preferences!.map { TypedField(from: $0) }
-//        self.init(items: preferences)
-//    }
-// }
 
 extension Client360Displayable.Details {
     init(_ iClient: ClientDetails) {
