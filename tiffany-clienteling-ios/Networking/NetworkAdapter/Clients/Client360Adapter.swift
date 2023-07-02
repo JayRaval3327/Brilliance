@@ -209,7 +209,6 @@ extension Client360Displayable.Notes {
     }
 }
 
-
 extension Client360Displayable.Details {
     init(_ iClient: ClientDetails) {
         self.init(items: iClient.clientDetails.map { section in
