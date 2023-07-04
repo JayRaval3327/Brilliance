@@ -12,12 +12,12 @@ struct OpportunityFormScene: Scene {
     private let opportunityId: String?
     private let clientId: String
     private let onCancel: ((UIViewController) -> Void)
-    private let onDone: (_ didSave: Bool) -> Void
+    private let onDone: (_ didSave: Bool, _ opportunityID: String) -> Void
     
     init(clientId: String,
          opportunityId: String? = nil,
          onCancel: @escaping ((UIViewController) -> Void),
-         onDone: @escaping (Bool) -> Void) {
+         onDone: @escaping (_ didSave: Bool, _ opportunityID: String) -> Void) {
         self.opportunityId = opportunityId
         self.clientId = clientId
         self.onCancel = onCancel
@@ -44,8 +44,8 @@ struct OpportunityFormScene: Scene {
                                                  onCancel: onCancelAction){ [weak controller] result in
             controller?.dismiss(animated: true) {
                 switch result {
-                case .save(success: let success):
-                    self.onDone(success)
+                case .save(success: let success, opportunityID: let opportunityID):
+                    self.onDone(success, opportunityID)
                 }
             }
         }

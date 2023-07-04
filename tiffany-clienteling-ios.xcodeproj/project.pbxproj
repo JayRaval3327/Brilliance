@@ -2007,12 +2007,12 @@
 		93E357352A4E8ECD001AF7E1 /* Opportunities */ = {
 			isa = PBXGroup;
 			children = (
+				93E3573B2A4E8ECD001AF7E1 /* View */,
 				93E357362A4E8ECD001AF7E1 /* OpportunitiesRouterDescriptor.swift */,
 				93E357372A4E8ECD001AF7E1 /* ClientOpportunitiesDisplayable.swift */,
 				93E357382A4E8ECD001AF7E1 /* OpportunitiesView.swift */,
 				93E357392A4E8ECD001AF7E1 /* OpportunitiesViewModel.swift */,
 				93E3573A2A4E8ECD001AF7E1 /* OpportunitiesAdapterProtocol.swift */,
-				93E3573B2A4E8ECD001AF7E1 /* View */,
 				93E3573D2A4E8ECD001AF7E1 /* OpportunitiesRouter.swift */,
 				93E3573E2A4E8ECD001AF7E1 /* OpportunitiesScene.swift */,
 				93E3573F2A4E8ECD001AF7E1 /* OpportunitiesViewController.swift */,

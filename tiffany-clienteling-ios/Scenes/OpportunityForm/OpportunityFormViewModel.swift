@@ -22,7 +22,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     @Inject private var adapter: OpportunitiesAdapter
     
     enum EditResult {
-        case save(success: Bool)
+        case save(success: Bool, opportunityID: String)
 //        case delete
     }
     
@@ -58,10 +58,10 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
                 self.isSaving = false
                 self.page = .found(self.page.value!)
             }
-            try await self.adapter.upsertOpportunity(clientID: self.clientId,
+            let opprtunityID = try await self.adapter.upsertOpportunity(clientID: self.clientId,
                                                      opportunityId: self.opportunityId,
                                                      data: self.data.value).value
-            self.onDone(.save(success: true))
+            self.onDone(.save(success: true, opportunityID: opprtunityID))
         } catch {
             print(error)
         }

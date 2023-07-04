@@ -31,9 +31,10 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func presentEditOpportunityForm() {
-        self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId){ didSave in
+        self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId){ [weak self] didSave, opportunityID in
             if didSave{
-                self.fetchForm()
+                self?.opportunityId = opportunityID
+                self?.fetchForm()
             }
         }
     }

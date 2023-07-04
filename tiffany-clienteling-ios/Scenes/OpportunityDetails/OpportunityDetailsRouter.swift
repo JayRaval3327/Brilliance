@@ -7,11 +7,11 @@
 import MaisonKit
 
 public protocol OpportunityDetailsRouter: GenericFormRouter {
-    func presentEditOpportunityScreen(clientId: String, opportunityId: String, onDone: @escaping (Bool) -> Void)
+    func presentEditOpportunityScreen(clientId: String, opportunityId: String, onDone: @escaping (Bool, String) -> Void)
 }
 
 final class DefaultOpportunityDetailsRouter: Router<OpportunityDetailsViewController>, OpportunityDetailsRouter, DefaultGenericFormPresenterRouter {
-    func presentEditOpportunityScreen(clientId: String, opportunityId: String, onDone: @escaping (Bool) -> Void) {
+    func presentEditOpportunityScreen(clientId: String, opportunityId: String, onDone: @escaping (Bool, String) -> Void) {
         let scene = OpportunityFormScene(clientId: clientId, opportunityId: opportunityId, onCancel: { controller in
             controller.dismiss(animated: true)
         }, onDone: onDone)

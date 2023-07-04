@@ -12,7 +12,7 @@ import Combine
 protocol OpportunitiesAdapter {
     func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, ErrorDisplayable>, Error>
     func getOpprtunityForm(clientId: String, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
-    func upsertOpportunity(clientID: String, opportunityId: String?, data: AnyFormData) -> Future<Void, ErrorDisplayable>
+    func upsertOpportunity(clientID: String, opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
     //    func getOpprtunityDetailsForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error>
 }
 
@@ -42,7 +42,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
             }
     }
     
-    func upsertOpportunity(clientID: String, opportunityId: String?, data: MaisonKit.AnyFormData) -> Future<Void, MaisonKit.ErrorDisplayable> {
+    func upsertOpportunity(clientID: String, opportunityId: String?, data: MaisonKit.AnyFormData) -> Future<String, MaisonKit.ErrorDisplayable> {
         
         if let opportunityId{
             return self.networking.opportunitiesControllerUpdateClient(opportunityId: opportunityId,
@@ -52,6 +52,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
                                                                        patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
             .mapToFutureViewModel { _ in
                 self.updateclientOpportunities(for: clientID)
+                return opportunityId
             }
         }
         return self.networking.clientControllerCreateOpportunity(clientId: clientID,
@@ -59,8 +60,10 @@ extension NetworkAdapter: OpportunitiesAdapter {
                                                                  pageId: nil,
                                                                  acceptLanguage: nil,
                                                                  patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
-        .mapToFutureViewModel { _ in
+        .unwrapDefaultSuccessResponse()
+        .mapToFutureViewModel { response in
             self.updateclientOpportunities(for: clientID)
+            return response
         }
     }
     
@@ -90,5 +93,18 @@ extension NetworkAdapter: OpportunitiesAdapter {
             .map { $0.data.result }
         
         return self.clientOpportunitiesStore.update(objectID: clientID, from: publisher)
+    }
+}
+
+extension Publisher where Output == ClientControllerCreateOpportunityResponses {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, String> {
+        self.tryMap { response in
+            switch response {
+            case .status201(let value):
+                return value.id
+            default:
+                throw DefaultAPIError()
+            }
+        }
     }
 }
