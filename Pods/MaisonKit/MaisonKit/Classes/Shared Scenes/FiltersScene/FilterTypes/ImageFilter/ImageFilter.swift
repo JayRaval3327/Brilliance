@@ -5,6 +5,7 @@ import Combine
 
 /// An implementation of `FilterDisplayView` that creates an `ImageFilterView`
 public struct ImageFilter: FilterDisplayView {
+
     /// The ID for the filter
     public let filterId: FilterID
     /// The items to be filtered
@@ -38,6 +39,7 @@ public struct ImageFilter: FilterDisplayView {
     @ViewBuilder
     public func makeBody(selectedItems: Binding<SelectedFilters>,
                          totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
+                         stylistHostingPath: String?,
                          onSelectedPresent: @escaping (Never) -> Void) -> some View {
         ImageFilterView(
             filterItems: self.filterItems,

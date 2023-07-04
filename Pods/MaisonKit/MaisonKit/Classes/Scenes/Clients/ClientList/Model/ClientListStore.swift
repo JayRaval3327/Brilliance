@@ -206,12 +206,11 @@ private extension ClientListSections {
         } else {
             var sections = self.allSections
             guard sections.flatMap(\.clientListSectionDisplayable.clientLists).contains(where: { $0.id == id }) else { return nil }
-            let deletions = sections.indices.compactMap { index in
-                if let listIndex = sections[index].clientListSectionDisplayable.clientLists.firstIndex(where: { $0.id == id }) {
-                    let list = sections[index].clientListSectionDisplayable.clientLists.remove(at: listIndex)
-                    return ReversibleOperation.Deletion(sectionIndex: index, listIndex: listIndex, list: list)
+            let deletions: [ReversibleOperation.Deletion] = sections.indices.reduce(into: []) { partialResult, sectionIndex in
+                if let listIndex = sections[sectionIndex].clientListSectionDisplayable.clientLists.firstIndex(where: { $0.id == id }) {
+                    let list = sections[sectionIndex].clientListSectionDisplayable.clientLists.remove(at: listIndex)
+                    partialResult.append(ReversibleOperation.Deletion(sectionIndex: sectionIndex, listIndex: listIndex, list: list))
                 }
-                return nil
             }
             self.allSections = sections
             return .deleteList(deletions: deletions)

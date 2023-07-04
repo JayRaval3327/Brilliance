@@ -25,8 +25,9 @@ public extension TemplateSelectionPresentingRouter {
             assetURLs: assetURLs,
             getTemplates: getTemplates,
             onDone: { controller, result in
-                controller.dismiss(animated: true, completion: nil)
-                onDone(result)
+                controller.dismiss(animated: true, completion: {
+                    onDone(result)
+                })
             },
             onCancel: { controller in
                 controller.dismiss(animated: true, completion: nil)

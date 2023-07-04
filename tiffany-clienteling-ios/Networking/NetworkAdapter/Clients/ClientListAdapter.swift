@@ -182,6 +182,7 @@ extension ClientListSections {
         } ?? []
         self.init(
             personal: ClientListSectionDisplayable(title: "My Lists",
+                                                   actions: [.createStaticAndDynamicListsMenuAction()],
                                                    listTypeIdentifier: "personal",
                                                    clientLists: personalLists),
             allSections: clientListSections

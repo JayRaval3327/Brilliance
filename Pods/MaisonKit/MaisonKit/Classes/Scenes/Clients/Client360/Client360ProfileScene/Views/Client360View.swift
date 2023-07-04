@@ -20,7 +20,7 @@ public struct Client360View: View {
     }
 
     public var body: some View {
-        self.buildMainView(viewModel: self.viewModel)
+        self.buildMainView(viewModel: self.viewModel.isLoading ? Client360View.loadingDataProvider() : self.viewModel)
             .edgesIgnoringSafeArea(.bottom, if: self.isPresentedModally)
             .alert(alertContext: self.$viewModel.alertContext)
             .style("background")
@@ -135,8 +135,10 @@ extension Client360ViewModel: Client360ViewDataProvider {
 }
 extension Client360View {
     static var dynamicLoadingView: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            SubHeading(title: "Product recommendation")
+        VStack(alignment: .leading, spacing: 40) {
+            Heading(title: "Product recommendation")
+                .frame(height: 30)
+                .padding(.horizontal, 16)
             LazyHGrid(rows: [GridItem(.fixed(90))]) {
                 ForEach(1...2, id: \.self) { index in
                     VStack(spacing: 5) {
@@ -155,7 +157,7 @@ extension Client360View {
                     }
                 }
             }
-            .padding(10)
+            .padding(16)
         }
     }
 }

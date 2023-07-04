@@ -19,7 +19,7 @@ final class MKSearchController: UISearchController, StylableStatusBarController 
     private var cancellables = Set<AnyCancellable>()
     var navBarVariant: String?
     var isPresentedInModalContext: Bool = false
-    var stylistSection: String? { return navBarVariant }
+    var stylistSection: String? { return nil }
 
     var searchBarPlaceholder: String?
 

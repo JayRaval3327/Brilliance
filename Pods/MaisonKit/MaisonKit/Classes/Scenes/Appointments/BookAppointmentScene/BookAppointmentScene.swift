@@ -5,10 +5,10 @@ import Foundation
 struct BookAppointmentScene: Scene {
 
     let clientId: String?
-    let onDone: (_ didSave: Bool, UIViewController) -> Void
+    let onDone: (BookAppointmentDoneData?, UIViewController) -> Void
 
     init(clientId: String? = nil,
-         onDone: @escaping (_ didSave: Bool, UIViewController) -> Void) {
+         onDone: @escaping (BookAppointmentDoneData?, UIViewController) -> Void) {
         self.clientId = clientId
         self.onDone = onDone
     }
@@ -21,9 +21,9 @@ struct BookAppointmentScene: Scene {
         let router = BookAppointmentRouter(controller: controller, factory: factory)
         let viewModel = BookAppointmentViewModel(
             clientId: self.clientId,
-            onDone: { [weak controller] didSave in
+            onDone: { [weak controller] doneData in
                 guard let controller = controller else { return }
-                self.onDone(didSave, controller)
+                self.onDone(doneData, controller)
             },
             router: router)
         controller.viewModel = viewModel

@@ -11,7 +11,6 @@ extension UIViewController {
         let presentingIsTabBar = self.tabBarController?.presentingViewController is UITabBarController
         let isFullScreen = (self.navigationController?.modalPresentationStyle == .fullScreen ||
                             self.modalPresentationStyle == .fullScreen ||
-                            self.modalPresentationStyle == .custom ||
                             self.tabBarController?.presentationController?.presentationStyle == .fullScreen)
 
         return (presentingIsModal || presentingIsNavigation || presentingIsTabBar) && !isFullScreen

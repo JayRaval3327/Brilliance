@@ -17,6 +17,7 @@ public struct FiltersSceneView: View {
                     errorFilterIds: self.$viewModel.errorFilterIds,
                     shouldShowToolbar: self.viewModel.shouldShowToolbar,
                     presentFilterDetails: self.viewModel.presentFilterDetails,
+                    stylistHostingPath: self.viewModel.stylistHostingPath,
                     totalItems: self.viewModel.$totalItems.eraseToAnyPublisher())
     }
 }

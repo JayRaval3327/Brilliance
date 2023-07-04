@@ -9,10 +9,10 @@ public extension GenericForm {
         /// An identifier for this form page
         public let id: String
         /// Optional. A title to display above the sections in the page.
-        public let title: String?
+        public var title: String?
         /// The sections that make up this page. This property cannot be empty.
         /// Sections are used to divide different parts of a form, and can have a title above the fields in that section.
-        public let sections: [GenericForm.Section<Object>]
+        public var sections: [GenericForm.Section<Object>]
 
         /// Creates a new `GenericForm.page`
         /// - Parameters:
@@ -25,5 +25,18 @@ public extension GenericForm {
             self.title = title
             self.sections = sections
         }
+    }
+}
+
+public extension GenericForm.Page {
+    mutating func replaceField(withID fieldID: FieldID, with newField: GenericForm.Field<Object>) {
+        let findFieldClosure: (GenericForm.Section<Object>) -> Bool = { section in
+            section.fields.contains(where: { $0.id == fieldID })
+        }
+        guard let sectionIndex = self.sections.firstIndex(where: findFieldClosure) else { return }
+        var sectionToReplace = self.sections[sectionIndex]
+
+        sectionToReplace.replaceField(withID: fieldID, withField: newField)
+        self.sections[sectionIndex] = sectionToReplace
     }
 }

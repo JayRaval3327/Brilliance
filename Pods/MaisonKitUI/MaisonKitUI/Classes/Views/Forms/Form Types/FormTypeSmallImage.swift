@@ -70,13 +70,13 @@ public struct FormTypeSmallImage: View {
                 self.onTap()
             } label: {
                 self.content.unredacted().eraseToAnyView()
+                    .style("background")
                     .overlay(Color.clear.style("overlay"))
                     .overlay(alignment: .bottomTrailing) {
                         if let indicatorContentType {
                             Indicator(contentType: indicatorContentType)
                         }
                     }
-                    .style("background")
             }
         }
     }

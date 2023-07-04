@@ -61,10 +61,11 @@ struct ClientAwarenessView: View {
                                     variant: self.viewModel.notifyButtonVariant)
                 }).buttonStyle(.plain)
                 Spacer()
-                Button(title: Labels.buttonNext, expandHorizontally: true, action: {
-                    /* need to be implemented */
-                })
-                .buttonStyle(.primary)
+                StyledButton.fullWidthPaddedButton(data: ButtonData(
+                    label: Labels.buttonNext,
+                    action: self.viewModel.didTapNext),
+                                                   style: .primary,
+                                                   isLoading: self.viewModel.isLoading)
             }
             .padding(.horizontal)
             .padding(.bottom)

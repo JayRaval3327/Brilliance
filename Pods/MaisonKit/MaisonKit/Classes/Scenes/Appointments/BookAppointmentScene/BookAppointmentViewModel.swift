@@ -5,17 +5,17 @@ import Biodag
 
 final class BookAppointmentViewModel: GenericFormViewModel<BookAppointmentFormData> {
 
-    private let onDone: (_ didSave: Bool) -> Void
+    private let onDone: (BookAppointmentDoneData?) -> Void
     private var router: BookAppointmentRouter
 
     @Inject private var adapter: AppointmentsAdapter
     private var cancellables = Set<AnyCancellable>()
     @Published private var availableSlots: ResultState<[Date: [CalendarSlot]], ErrorDisplayable> = .waiting
 
-    private let isClientAwarenessEnabled = Features.manager.isEnabled(.clientAwareness, defaultValue: false)
+    let isClientAwarenessEnabled = Features.manager.isEnabled(.clientAwareness, defaultValue: true)
 
     init(clientId: String? = nil,
-         onDone: @escaping (_ didSave: Bool) -> Void,
+         onDone: @escaping (BookAppointmentDoneData?) -> Void,
          router: BookAppointmentRouter) {
 
         self.onDone = onDone
@@ -33,17 +33,17 @@ final class BookAppointmentViewModel: GenericFormViewModel<BookAppointmentFormDa
     }
 
     func didTapClose() {
-        self.onDone(false)
+        self.onDone(nil)
     }
 
     func didTapNext() {
         guard let displayable = self.data.getDisplayable() else {
             return
         }
-        if self.isClientAwarenessEnabled {
-            self.router.presentClientAwarenessScene(clientID: displayable.clientId, onDone: self.onDone)
-        } else {
-            self.router.presentAppointmentConfirmationScene(appointment: displayable, onDone: self.onDone)
+        self.router.presentAppointmentConfirmationScene(appointment: displayable) { [weak self] didSave in
+            // Since we are not going to open the appointment details or to open the client awareness screen we don't need these ids,
+            // we only need this to not be nil for keeping on the previous behavior until we remove it
+            self?.onDone(didSave ? BookAppointmentDoneData(appointmentID: "NOT RELEVANT ID", clientID: "NOT RELEVANT ID") : nil)
         }
     }
 
@@ -97,6 +97,23 @@ final class BookAppointmentViewModel: GenericFormViewModel<BookAppointmentFormDa
                     }))
                 }
             })
+            .store(in: &self.cancellables)
+    }
+
+    func createAppointment() {
+        guard let appointment = self.data.getDisplayable() else {
+            return
+        }
+        self.isSaving = true
+        self.adapter.createAppointment(data: appointment)
+            .sink { [weak self] completion in
+                self?.isSaving = false
+                if case .failure(let error) = completion {
+                    ToastView.show(text: error.localizedDescription, style: .error)
+                }
+            } receiveValue: { [weak self] appointmentID in
+                self?.onDone(BookAppointmentDoneData(appointmentID: appointmentID, clientID: appointment.clientId))
+            }
             .store(in: &self.cancellables)
     }
 

@@ -43,11 +43,11 @@ final class ClientListsViewController: TabBarRootViewController<MainClientListVi
         self.title = Labels.title
         self.searchController?.isPresentedInModalContext = self.isModal
         self.buildRightBarButtonItems()
-        self.searchController?.styleSearchBar()
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        self.searchController?.styleSearchBar()
     }
 
     override func viewWillDisappear(_ animated: Bool) {

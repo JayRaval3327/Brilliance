@@ -38,10 +38,6 @@ public final class MainClientListViewModel: ObservableObject {
             .assign(to: &self.$clientLists)
     }
 
-    func didTapCreateClientList() {
-        self.presentCreateNewListScene()
-    }
-
     func deleteClientListConfirmPopup(listId: ListID) {
         let secondaryButton = AlertContext.Button(
             title: Labels.deleteListAlertButtonConfirmationTitle,
@@ -94,11 +90,6 @@ extension MainClientListViewModel: ActionHandlerViewModel {
 }
 
 extension MainClientListViewModel {
-
-    func presentCreateNewListScene() {
-        self.router.presentCreateNewList()
-    }
-
     func presentMemberListScene(listId: String, sectionID: String?, listType: String) {
         self.router.presentMemberList(listId: listId, sectionID: sectionID, listType: listType)
     }

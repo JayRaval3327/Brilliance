@@ -14,6 +14,7 @@ public struct FormTypeSelect: View {
     private let image: (any View)?
     private let badge: String?
     private let tag: (any View)?
+    private let showDivider: Bool
     private let onTap: () -> Void
 
     /// Creates a new `FormTypeSelect` instance
@@ -24,6 +25,7 @@ public struct FormTypeSelect: View {
     ///   - image: optional. an image to show leading to the title
     ///   - badge: optional. a badge to show next to the title
     ///   - tag: the tag view builder to show at the row traling
+    ///   - showDivider: Whether or not to show a divider after this field. Defaults to `true` you might want to hide the divider if this is the last field in your form.
     ///   - onTap: a closure to invoke when this raw is tapped
     public init(title: String,
                 isSelected: Bool,
@@ -31,6 +33,7 @@ public struct FormTypeSelect: View {
                 image: ImageSource? = nil,
                 badge: String? = nil,
                 tag: (any View)? = nil,
+                showDivider: Bool = true,
                 onTap: @escaping () -> Void) {
         self.title = title
         self.isSelected = isSelected
@@ -39,6 +42,7 @@ public struct FormTypeSelect: View {
         self.badge = badge
         self.tag = tag
         self.onTap = onTap
+        self.showDivider = showDivider
     }
 
     /// Creates a new `FormTypeSelect` instance
@@ -49,6 +53,7 @@ public struct FormTypeSelect: View {
     ///   - color: color to show leading to the title
     ///   - badge: optional. a badge to show next to the title
     ///   - tag: the tag view builder to show at the row traling
+    ///   - showDivider: Whether or not to show a divider after this field. Defaults to `true` you might want to hide the divider if this is the last field in your form.
     ///   - onTap: a closure to invoke when this raw is tapped
     public init(title: String,
                 isSelected: Bool,
@@ -56,6 +61,7 @@ public struct FormTypeSelect: View {
                 color: Color,
                 badge: String? = nil,
                 tag: (any View)? = nil,
+                showDivider: Bool = true,
                 onTap: @escaping () -> Void) {
         self.title = title
         self.isSelected = isSelected
@@ -63,6 +69,7 @@ public struct FormTypeSelect: View {
         self.image = color
         self.badge = badge
         self.tag = tag
+        self.showDivider = showDivider
         self.onTap = onTap
     }
 
@@ -78,8 +85,11 @@ public struct FormTypeSelect: View {
                                     badge: self.badge,
                                     tag: self.tag,
                                     onTap: self.onTap)
+                .padding(.vertical, 4)
                 Divider()
+                    .opacity(self.showDivider ? 1 : 0)
             }
+            .style("background")
         }
     }
 }
@@ -123,7 +133,7 @@ struct FormTypeSelect_Previews: PreviewProvider {
                                    tag: Tag(title: "Tag").tagStyle(.secondary),
                                    onTap: {})
                     .disabled(true)
-                    FormTypeSelect(title: "Title", isSelected: false, onTap: {})
+                    FormTypeSelect(title: "Title", isSelected: false, showDivider: false, onTap: {})
                 }
                 Section("Stack") {
                     FormTypeSelect(title: "Title",
@@ -150,6 +160,7 @@ struct FormTypeSelect_Previews: PreviewProvider {
                     .disabled(true)
                     FormTypeSelect(title: "Title",
                                    isSelected: false,
+                                   showDivider: false,
                                    onTap: {})
                 }
                 .formTypeSelectStyle(.stacked)

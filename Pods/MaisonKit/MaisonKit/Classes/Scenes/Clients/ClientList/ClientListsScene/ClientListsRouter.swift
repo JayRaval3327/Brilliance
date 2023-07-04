@@ -11,9 +11,6 @@ public protocol ClientListsRouter: ActionScenePresenterRouter {
     ///   - listType: a list type. This is a human readable component usually used for analytics and reporting. An example value of this would be "personal" or "featured".
     func presentMemberList(listId: String, sectionID: String?, listType: String)
 
-    /// Presents a screen to create a new client list
-    func presentCreateNewList()
-
     /// Present the client creation scene
     func presentCreateClient()
 }
@@ -27,14 +24,6 @@ final class DefaultClientListsRouter: Router<ClientListsViewController>, ClientL
         }))
         let controller = self.factory.createViewController(scene)
         self.push(controller)
-    }
-
-    func presentCreateNewList() {
-        let scene = self.factory.retrieveScene(with: CreateClientListsRouteDescriptor(context: .static, onDone: { controller in
-            controller.dismiss(animated: true, completion: nil)
-        }))
-        let controller = self.factory.createViewController(scene)
-        self.presentModally(controller)
     }
 
     func presentCreateClient() {

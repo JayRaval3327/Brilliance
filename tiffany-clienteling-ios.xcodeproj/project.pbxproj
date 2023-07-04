@@ -781,6 +781,7 @@
 		F21CF2992A54721000C9B13B /* FiltersQueryParam.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21CEFC42A54720E00C9B13B /* FiltersQueryParam.swift */; };
 		F21CF29A2A54721000C9B13B /* URLQueryEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21CEFC52A54720E00C9B13B /* URLQueryEncoder.swift */; };
 		F21CF29B2A54721000C9B13B /* URLEncoding+MKDefault.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21CEFC62A54720E00C9B13B /* URLEncoding+MKDefault.swift */; };
+		F21CF29D2A54846000C9B13B /* UIApplication+TopViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21CF29C2A54846000C9B13B /* UIApplication+TopViewController.swift */; };
 		F221EBAC2A02878A005355F6 /* GoogleService-Info-Prod.plist in Resources */ = {isa = PBXBuildFile; fileRef = F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */; };
 		F221EBC42A029017005355F6 /* MockClient360Adapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBA2A029017005355F6 /* MockClient360Adapter.swift */; };
 		F237E7162A3F6059004A275D /* ListStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E7142A3F6059004A275D /* ListStatView.swift */; };
@@ -1719,6 +1720,7 @@
 		F21CEFC42A54720E00C9B13B /* FiltersQueryParam.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FiltersQueryParam.swift; sourceTree = "<group>"; };
 		F21CEFC52A54720E00C9B13B /* URLQueryEncoder.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = URLQueryEncoder.swift; sourceTree = "<group>"; };
 		F21CEFC62A54720E00C9B13B /* URLEncoding+MKDefault.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "URLEncoding+MKDefault.swift"; sourceTree = "<group>"; };
+		F21CF29C2A54846000C9B13B /* UIApplication+TopViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIApplication+TopViewController.swift"; sourceTree = "<group>"; };
 		F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Prod.plist"; sourceTree = "<group>"; };
 		F221EBBA2A029017005355F6 /* MockClient360Adapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockClient360Adapter.swift; sourceTree = "<group>"; };
 		F237E7142A3F6059004A275D /* ListStatView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ListStatView.swift; sourceTree = "<group>"; };
@@ -2892,6 +2894,7 @@
 				F286E9EA2A08E8280027F965 /* Publisher+Async.swift */,
 				F286E9EB2A08E8280027F965 /* Collection+Extensions.swift */,
 				F21CECEA2A546EEA00C9B13B /* AlertPresenter.swift */,
+				F21CF29C2A54846000C9B13B /* UIApplication+TopViewController.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -4406,6 +4409,7 @@
 				F21CF2082A54720F00C9B13B /* JSONDecoder+Date.swift in Sources */,
 				F21CF0E92A54720F00C9B13B /* Dependencies.swift in Sources */,
 				F21CF0BA2A54720E00C9B13B /* InteractionConsultationCreationMetadata.swift in Sources */,
+				F21CF29D2A54846000C9B13B /* UIApplication+TopViewController.swift in Sources */,
 				F21CF05F2A54720E00C9B13B /* OpportunitiesControllerGetFormSchemaOperationResponse.swift in Sources */,
 				F21CF0252A54720E00C9B13B /* ClientListsControllerCreateOperationResponse.swift in Sources */,
 				F21CF0902A54720E00C9B13B /* ProductVideo.swift in Sources */,

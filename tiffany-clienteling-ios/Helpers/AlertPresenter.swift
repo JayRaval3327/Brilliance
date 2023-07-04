@@ -37,6 +37,12 @@ struct AlertAction {
     }
 }
 
+/// A utility class to handle presentation of a `UIAlertController`. This class
+/// listens for notifications to display a `UIAlert`, retrieves the details of the alert from the user info dictionary
+/// in the notification and displays the alert.
+/// If you want to display alerts in your application, you should create a `AlertPresenter` instance in your
+/// scene delegate (or anywhere else you want).
+/// Do not release the instance of the presenter until your app exists.
 final class AlertPresenter {
     
     private let windowScene: UIWindowScene
@@ -71,7 +77,11 @@ final class AlertPresenter {
                               style: .default) { _ in self.handleActionType(actionType: action.type) }
             )
         }
-        self.windowScene.keyWindow?.rootViewController?.present(controller, animated: true)
+        self.topViewController?.present(controller, animated: true, completion: nil)
+    }
+    
+    private var topViewController: UIViewController? {
+        UIApplication.shared.topViewController(windowScene: self.windowScene)
     }
     
     private func handleActionType(actionType: ActionType) {
@@ -90,19 +100,14 @@ final class AlertPresenter {
     }
     
     private func presentScene<S: Scene>(scene: S, style: PresentationStyle) {
-        guard let rootViewController = self.windowScene.keyWindow?.rootViewController else { return }
+        guard let topViewController else { return }
         let controller = sceneFactory.createViewController(scene)
         if case .modal(let embedInNavigationController, let detents) = style {
-            if embedInNavigationController {
-                let navigationController = StylableNavigationController(rootViewController: controller)
-                navigationController.sheetPresentationController?.detents = detents ?? []
-                rootViewController.present(navigationController, animated: true)
-            } else {
-                controller.sheetPresentationController?.detents = detents ?? []
-                rootViewController.present(controller, animated: true)
-            }
+            let controllerToPresent = embedInNavigationController ? StylableNavigationController(rootViewController: controller) : controller
+            controllerToPresent.sheetPresentationController?.detents = detents ?? []
+            topViewController.present(controllerToPresent, animated: true)
         } else {
-            rootViewController.present(controller, animated: true)
+            topViewController.present(controller, animated: true)
         }
     }
 }
@@ -116,10 +121,12 @@ extension AlertPresenter {
         if let message {
             userInfo[AlertNotificationKey.alertMessage] = message
         }
-        NotificationCenter.default.post(name: AlertPresenter.showAlertNotification, object: nil, userInfo: userInfo)
+        NotificationCenter.default.post(name: AlertPresenter.showAlertNotification,
+                                        object: nil,
+                                        userInfo: userInfo)
     }
 }
 
-extension AlertPresenter {
+private extension AlertPresenter {
     static let showAlertNotification = Foundation.Notification.Name(rawValue: "brilliance.showAlert")
 }

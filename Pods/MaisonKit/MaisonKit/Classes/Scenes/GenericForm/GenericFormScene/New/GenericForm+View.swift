@@ -32,6 +32,10 @@ extension GenericForm {
                 .style("background")
                 .resignKeyboardOnDragGesture()
                 .disabled(self.viewModel.isLoading)
+                .onPreferenceChange(ReloadPreferenceKey.self, perform: { loadingFields in
+                    if loadingFields.isEmpty { return }
+                    self.viewModel.loadingFields = loadingFields
+                })
         }
 
         @ViewBuilder
@@ -90,7 +94,11 @@ extension GenericForm {
                     let view = field.makeBody(self.viewModel.data, self.viewModel.isReadOnly, error, { actionType in
                         self.viewModel.handleActionType(action: actionType)
                     })
-                    self.applyRulesToView(view, fieldID: field.id).eraseToAnyView()
+                    self.applyRulesToView(view, fieldID: field.id)
+                        .loading(self.viewModel.loadingFields.contains(field.id))
+                        // If there are fields that are loading, and this one is not one of them then this field should be disabled
+                        .disabled(!self.viewModel.loadingFields.isEmpty && !self.viewModel.loadingFields.contains(field.id))
+                        .eraseToAnyView()
                 }
             }
             .readSize {
@@ -106,7 +114,7 @@ extension GenericForm {
         private func applyRulesToView(_ view: any View, fieldID: FieldID) -> any View {
             var viewToReturn = view
             guard let rules = self.viewModel.rules[fieldID] else { return viewToReturn }
-            for rule in rules where rule.condition(self.viewModel.data.value) {
+            for rule in rules where rule.condition(self.viewModel.data.value, self.viewModel.previousData) {
                 viewToReturn = rule.action(viewToReturn)
             }
             return viewToReturn

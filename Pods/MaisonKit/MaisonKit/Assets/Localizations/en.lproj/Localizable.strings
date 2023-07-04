@@ -88,6 +88,8 @@
 "book-appointment.navigationBar.title" = "Book an Appointment";
 /* Title for the next button in book an appointment navigation bar */
 "book-appointment.navigationBar.trailing.next" = "Next";
+/* Title for the save button in book an appointment navigation bar */
+"book-appointment.navigationBar.trailing.save" = "Save";
 /* Title for done state in the edit button */
 "button.edit.done.title" = "Done";
 /* Title for edit state in the edit button */
@@ -496,6 +498,12 @@
 "confirm-delete-appointment.title" = "Cancel Appointment?";
 /* The title of the curator share search client navigation bar */
 "curator-share.navigationBar.title" = "Share Curation";
+/* The title of the button that reloads the dashboard */
+"dashboard.empty.reload-button.title" = "Reload";
+/* The subtitle for when the dashboard has no sections and shows an empty message */
+"dashboard.empty.subtitle" = "There are no dashboards available to display. Tap below to reload.";
+/* The title for when the dashboard has no sections */
+"dashboard.empty.title" = "No dashboards to display";
 /* The title for the dashboard filters done button */
 "dashboard.filters.done" = "Done";
 /* The title for the dashboard filters */

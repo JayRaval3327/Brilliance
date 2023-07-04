@@ -59,16 +59,22 @@ public struct FormTypePicklistStyleConfiguration {
     /// The icon shown in the picklist. This is always `icon-pick` with a size of 20x20.
     public struct Icon: View {
 
-        private let source: ImageSource
+        private let icon: any View
 
         /// Creates a new `Icon` for the picklist
         /// - Parameter source: The source of the image
         public init(source: ImageSource) {
-            self.source = source
+            self.icon = MaisonKitImage(source: source)
+        }
+
+        /// Creates a new `Icon` for the picklist
+        /// - Parameter icon: The view to use as the icon
+        public init<Icon: View>(icon: Icon) {
+            self.icon = icon
         }
 
         public var body: some View {
-            return MaisonKitImage(source: self.source)
+            return self.icon.eraseToAnyView()
                 .frame(width: 20, height: 20)
         }
     }

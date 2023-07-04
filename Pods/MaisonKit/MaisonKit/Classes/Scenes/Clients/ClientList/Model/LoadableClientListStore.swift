@@ -118,10 +118,10 @@ public final class LoadableClientListStore: LoadableClientListStoring {
     }
 
     public func fetchClientListMembers(clientListId: ListID,
-        tabID: String?,
-        sectionID: String?,
-        sortBy: SelectedSortValue?,
-        cursor: String?) -> AnyPublisher<ResultState<ClientListMemberState, ErrorDisplayable>, Never> {
+                                       tabID: String?,
+                                       sectionID: String?,
+                                       sortBy: SelectedSortValue?,
+                                       cursor: String?) -> AnyPublisher<ResultState<ClientListMemberState, ErrorDisplayable>, Never> {
         let storedValue = self.store.clientListsPublisher
             .compactMap { $0?.getList(id: clientListId) }
             .map { clientList -> ClientListMemberState in

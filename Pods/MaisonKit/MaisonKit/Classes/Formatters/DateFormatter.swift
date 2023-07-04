@@ -74,6 +74,13 @@ public extension DateFormatter {
         return formatter
     }()
 
+    /// A formatter that formats only day and month in a localized format following the format "MMM d"
+    static let dayAndMonthFormatter: DateFormatter = {
+        let formatter = DateFormatter.buildDateFormatter(style: .none)
+        formatter.setLocalizedDateFormatFromTemplate("MMM d")
+        return formatter
+    }()
+
     /// Date and time formatter
     /// - Parameter dateFormatter: the date formatter
     /// - Returns: A formatted string that concats the date and the time formatters

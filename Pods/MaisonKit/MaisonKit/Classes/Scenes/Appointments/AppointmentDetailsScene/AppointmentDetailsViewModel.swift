@@ -4,7 +4,7 @@ import Foundation
 import Biodag
 import Combine
 
-final class AppointmentDetailsViewModel: GenericFormViewModel<AppointmentDetailsFormData> {
+final class AppointmentDetailsViewModel: GenericForm.ViewModel<AppointmentDetailsFormData> {
 
     private let appointmentId: String
     private let shouldAllowClient360Navigation: Bool
@@ -35,11 +35,9 @@ final class AppointmentDetailsViewModel: GenericFormViewModel<AppointmentDetails
         self.router = router
         self.shouldAllowClient360Navigation = shouldAllowClient360Navigation
 
-        let data = AppointmentDetailsFormData()
-        super.init(data: data,
+        super.init(data: CurrentValueSubject(AppointmentDetailsFormData(from: AppointmentDetailsDisplayable.loading)),
                    isReadOnly: true,
-                   router: router
-        )
+                   router: router)
 
         self.defineInitFieldsPublisher()
     }
@@ -68,14 +66,14 @@ final class AppointmentDetailsViewModel: GenericFormViewModel<AppointmentDetails
         self.$displayable.sink { result in
             switch result {
             case .waiting:
-                self.sections = .waiting
+                self.page = .waiting
             case .loading:
-                self.sections = .loading([FormSection(fields: self.data.getFields(shouldAllowClient360Navigation: false))])
+                self.page = .loading(self.data.value.getPage(shouldAllowClient360Navigation: self.shouldAllowClient360Navigation))
             case .found(let displayable):
-                self.data.setData(displayable: displayable)
-                self.sections = .found([FormSection(fields: self.data.getFields(shouldAllowClient360Navigation: self.shouldAllowClient360Navigation))])
+                self.data.send(AppointmentDetailsFormData(from: displayable))
+                self.page = .found(self.data.value.getPage(shouldAllowClient360Navigation: self.shouldAllowClient360Navigation))
             case .failed(let error):
-                self.sections = .failed(error)
+                self.page = .failed(error)
             }
         }
         .store(in: &self.cancellables)
@@ -84,7 +82,7 @@ final class AppointmentDetailsViewModel: GenericFormViewModel<AppointmentDetails
     private func defineMeetingAvailabilityPublisher() {
         guard let virtualMeeting = self.displayable.value?.virtualMeeting else {
             return
-        }
+                    }
         let timeInterval = Date().distance(to: virtualMeeting.activeMeetingTime)
         DispatchQueue.main.asyncAfter(deadline: .now() + timeInterval) {
             self.joinVirtualMeetingAvailiable = true
@@ -93,15 +91,30 @@ final class AppointmentDetailsViewModel: GenericFormViewModel<AppointmentDetails
 
     func presentCancelAppointment() {
         guard let displayable = self.displayable.value else { return }
-        self.router.presentCancelAppointmentConfirmation(appointment: BookAppointmentDisplayable(id: displayable.id,
-                                                                                                 clientId: displayable.clientId,
-                                                                                                 clientName: displayable.clientName,
-                                                                                                 topic: displayable.topic,
-                                                                                                 type: displayable.type,
-                                                                                                 store: displayable.store,
-                                                                                                 date: displayable.date,
-                                                                                                 notes: displayable.notes)) { [weak self] in
-            self?.fetchAppointment()
-        }
+        self.router.presentCancelAppointmentConfirmation(appointment: BookAppointmentDisplayable(
+            id: displayable.id,
+            clientId: displayable.clientId,
+            clientName: displayable.clientName,
+            topic: displayable.topic,
+            type: displayable.type,
+            store: displayable.store,
+            date: displayable.date,
+            notes: displayable.notes)) { [weak self] in
+                self?.fetchAppointment()
+            }
+    }
+}
+
+private extension AppointmentDetailsDisplayable {
+    static var loading: AppointmentDetailsDisplayable {
+        AppointmentDetailsDisplayable(id: UUID().uuidString,
+                                      clientId: "clientId",
+                                      clientName: "clientName",
+                                      topic: .init(id: UUID().uuidString, title: "title"),
+                                      type: .init(id: UUID().uuidString, title: "title"),
+                                      store: .init(id: UUID().uuidString, title: "title"),
+                                      date: .init(date: Date(), slot: .init(startTime: Date(), endTime: Date())),
+                                      notes: "notes",
+                                      isEditable: false)
     }
 }

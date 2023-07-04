@@ -61,39 +61,35 @@ struct ImageCarouselFormField<Object>: View {
 
     @ViewBuilder
     private func createItemView(item: ImageCarouselData) -> some View {
+        let closure: (ImageCarouselData) -> Void = { selectedItem in
+            self.selection = self.selection == selectedItem.id ? nil : selectedItem.id
+        }
+
         switch item.content {
         case .color(let color):
             FormTypeImage(color: color,
                           subtitle: item.subtitle,
                           badge: item.badge,
                           isSelected: self.selection == item.id,
-                          onTap: {
-                self.selection = item.id
-            })
+                          onTap: { closure(item) })
         case .hex(let hexCode):
             FormTypeImage(colorHex: hexCode,
                           subtitle: item.subtitle,
                           badge: item.badge,
                           isSelected: self.selection == item.id,
-                          onTap: {
-                self.selection = item.id
-            })
+                          onTap: { closure(item) })
         case .image(let image):
             FormTypeImage(image: image,
                           subtitle: item.subtitle,
                           badge: item.badge,
                           isSelected: self.selection == item.id,
-                          onTap: {
-                self.selection = item.id
-            })
+                          onTap: { closure(item) })
         case .string(let string):
             FormTypeImage(title: string,
                           subtitle: item.subtitle,
                           badge: item.badge,
                           isSelected: self.selection == item.id,
-                          onTap: {
-                self.selection = item.id
-            })
+                          onTap: { closure(item) })
         }
     }
 }

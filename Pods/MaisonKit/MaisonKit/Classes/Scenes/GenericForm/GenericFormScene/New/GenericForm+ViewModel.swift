@@ -13,16 +13,23 @@ extension GenericForm {
         @Published public var rules: FieldRuleDictionary<Object> = [:]
         /// The data object that is to be applied to the fields in the page.
         public let data: CurrentValueSubject<Object, Never>
+        /// The previous data value that has been received.
+        /// This is stored here so we can evaluate the rules
+        private(set) var previousData: Object?
         /// Whether the form should be only for read or if it's editable
         @Published public var isReadOnly: Bool
 
         private let router: GenericFormRouter
+        private var cancellables = Set<AnyCancellable>()
 
         var hasValidated = false
         /// Whether the form data is valid or not. The save button should be disabled in case the form data is invalid.
         @Published public var isValidForm = false
         /// An array of errors that should be shown in the view
         @Published public var errors: [GenericForm.FieldError] = []
+        /// A set of fields that are currently loading (or have been requested to be loaded)
+        @Published public var loadingFields: Set<FieldID> = []
+
         /// Defines whether this form is loading or not. The loading state controls whether the form is editable or not.
         @Published public var isLoading: Bool = false
 
@@ -33,7 +40,7 @@ extension GenericForm {
         ///   - rules: The set of rules that should apply to the fields in the form
         ///   - isReadOnly: Whether the form should be only for read or if it's editable
         ///   - router: The generic form router to present details of a specific form field
-        public init(page: GenericForm.Page<Object>,
+        public init(page: GenericForm.Page<Object>? = nil,
                     data: CurrentValueSubject<Object, Never>,
                     rules: FieldRuleDictionary<Object> = [:],
                     isReadOnly: Bool = false,
@@ -41,10 +48,12 @@ extension GenericForm {
             self.data = data
             self.router = router
             self.rules = rules
-            self.page = .found(page)
+            self.page = page.map { .found($0) } ?? .waiting
             self.isReadOnly = isReadOnly
 
             self.setupValidationSubscription()
+
+            self.data.receive(on: DispatchQueue.main).weakAssign(to: \.previousData, on: self).store(in: &self.cancellables)
         }
 
         private func setupValidationSubscription() {
@@ -53,6 +62,13 @@ extension GenericForm {
                 guard page.isSuccess else { return false }
                 guard let page = page.value else { return false }
                 let isValid = page.sections.flatMap { $0.fields }
+                    .filter {
+                        guard let rules = self?.rules[$0.id] else { return true }
+                        let activeRule = rules.first { rule in
+                            return rule.bypassesValidation && rule.condition(data, self?.previousData)
+                        }
+                        return activeRule == nil
+                    }
                     .map { $0.validationClosure?(data) }
                     .filter { $0 == false }.isEmpty
                 return isValid
@@ -77,7 +93,6 @@ extension GenericForm {
                     }
                 }
             }
-
         }
     }
 }
