@@ -8,25 +8,33 @@ import Foundation
 
 struct Product: Codable, Equatable {
 
+    let department: String?
     let description: String
+    let imageURL: String?
     let price: Double
     let sku: String
 
     enum CodingKeys: String, CodingKey {
+        case department = "department"
         case description = "description"
+        case imageURL = "imageURL"
         case price = "price"
         case sku = "sku"
     }
 
-    init(description: String, price: Double, sku: String) {
+    init(department: String? = nil, description: String, imageURL: String? = nil, price: Double, sku: String) {
+        self.department = department
         self.description = description
+        self.imageURL = imageURL
         self.price = price
         self.sku = sku
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.department = try container.mkDecodeIfPresent(String.self, forKey: .department)
         self.description = try container.mkDecode(String.self, forKey: .description)
+        self.imageURL = try container.mkDecodeIfPresent(String.self, forKey: .imageURL)
         self.price = try container.mkDecode(Double.self, forKey: .price)
         self.sku = try container.mkDecode(String.self, forKey: .sku)
     }

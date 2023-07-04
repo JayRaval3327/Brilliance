@@ -2771,6 +2771,36 @@ extension ClientelingAPIsAPI {
             .eraseToAnyPublisher()
     }
 
+    /// @summary Update opportunity's products
+    /// @description Update opportunity's products
+    func opportunitiesControllerUpdateProducts(opportunityId: String, acceptLanguage: String?, contentType: String = "application/json", body: PutOpportunityProducts?) -> AnyPublisher<OpportunitiesControllerUpdateProductsResponses, MoyaError> {
+        let target = OpportunitiesControllerUpdateProducts(opportunityId: opportunityId, acceptLanguage: acceptLanguage, contentType: contentType, body: body)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(DefaultSuccessResponse.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
     /// @summary Update an appointment with a CA id or a Store id
     /// @description Update an appointment with a CA id or a Store id
     func patchAppointmentsV1AppointmentsUnassignedAppointmentId(appointmentId: String, contentType: String = "application/json", assignAppointmentBody: AssignAppointmentBody) -> AnyPublisher<PatchAppointmentsV1AppointmentsUnassignedAppointmentIdResponses, MoyaError> {
@@ -3519,7 +3549,7 @@ extension ClientelingAPIsAPI {
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(JewelleryBoxOrderline1.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(JewelleryBoxOrderline.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)

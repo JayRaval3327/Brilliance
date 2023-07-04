@@ -1232,6 +1232,63 @@
         ]
       }
     },
+    "/client360/v2/opportunities/{opportunityId}/products": {
+      "put": {
+        "operationId": "OpportunitiesController_updateProducts",
+        "summary": "Update opportunity's products",
+        "description": "Update opportunity's products\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "name": "opportunityId",
+            "description": "The opportunity ID to update",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutOpportunityProducts"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DefaultSuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Opportunities"
+        ]
+      }
+    },
     "/client360/v1/products/{sku}": {
       "get": {
         "operationId": "ProductsController_scanProductBySKU",
@@ -5671,7 +5728,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JewelleryBoxOrderline1"
+                  "$ref": "#/components/schemas/JewelleryBoxOrderline"
                 }
               }
             }
@@ -9761,11 +9818,6 @@
             "description": "client SF Id",
             "example": 12458186
           },
-          "ecmId": {
-            "type": "string",
-            "description": "Client ECM Id",
-            "example": 12458186
-          },
           "orderline": {
             "type": "array",
             "items": {
@@ -9775,7 +9827,6 @@
         },
         "required": [
           "clientId",
-          "ecmId",
           "orderline"
         ]
       },
@@ -11184,6 +11235,21 @@
           "closeDate"
         ]
       },
+      "UpdateProduct": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "sku",
+          "quantity"
+        ]
+      },
       "Product": {
         "type": "object",
         "properties": {
@@ -11195,6 +11261,12 @@
           },
           "price": {
             "type": "number"
+          },
+          "department": {
+            "type": "string"
+          },
+          "imageURL": {
+            "type": "string"
           }
         },
         "required": [
@@ -11237,6 +11309,12 @@
           "date",
           "type"
         ]
+      },
+      "PutOpportunityProducts": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/UpdateProduct"
+        }
       },
       "ListType": {
         "type": "string",
@@ -16524,26 +16602,6 @@
         },
         "required": [
           "transactions"
-        ]
-      },
-      "JewelleryBoxOrderline1": {
-        "type": "object",
-        "properties": {
-          "clientId": {
-            "type": "string",
-            "description": "client SF Id",
-            "example": 12458186
-          },
-          "orderline": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OrderLine"
-            }
-          }
-        },
-        "required": [
-          "clientId",
-          "orderline"
         ]
       },
       "TranslationItem": {
