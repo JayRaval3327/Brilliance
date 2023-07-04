@@ -16,7 +16,6 @@ public protocol JewelryBoxRouter {
     ///   - onDone: a closure to invoke with the selected sort item, if any.
     func presentPurchaseSort(sortItems: [SortItem], selectedSortValue: SelectedSortValue?, onDone: @escaping (String?) -> Void)
     
-    
     /// Presents the order details
     /// - Parameter orderID: order ID of the purchase
     func presentOrderDetails(orderID: String)
