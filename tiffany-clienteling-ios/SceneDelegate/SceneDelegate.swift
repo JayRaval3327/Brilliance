@@ -15,6 +15,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     var appCoordinator: AppCoordinator?
     var toastViewPresenter: ToastViewPresenter?
+    var alertPresenter: AlertPresenter?
     private var stylist: Stylist?
 
     // To be removed. temporary code until we place notification center in the correct place.
@@ -76,6 +77,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if let window {
             self.toastViewPresenter = ToastViewPresenter(window: window, windowScene: windowScene, stylist: stylist, sceneFactory: factory)
             self.toastViewPresenter?.listenToToasts()
+            self.alertPresenter = AlertPresenter(windowScene: windowScene, sceneFactory: factory)
         }
 
         // Handle notifications when the app is launched from tapping a notification

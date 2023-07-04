@@ -1,4 +1,3 @@
-"client-lists.navigationBar.title" = "Clients";
 /* The string to display when there is not client name */
 "No name" = "No name";
 /* The title for filters */
@@ -15,6 +14,12 @@
 "asset-selection.header.subtitle" = "Add some optional imagery to your message";
 /* Header title for the asset selection view */
 "asset-selection.header.title" = "Add Asset";
+/* Title of the create dynamic list button */
+"client-list.create-dynamic-list.button.title" = "client-list.create-dynamic-list.button.title";
+/* Title of the create list button */
+"client-list.create-list.button.title" = "client-list.create-list.button.title";
+/* Title of the create static list button */
+"client-list.create-static-list.button.title" = "client-list.create-static-list.button.title";
 /* The advisor subtitle */
 "client-list.subtitle.advisor" = "Advisor";
 /* The cart subtitle */
@@ -61,6 +66,20 @@
 "client360.notes-and-preferences.navigationBar.title" = "client360.notes-and-preferences.navigationBar.title";
 /* Text to show when the preference was updated successfully */
 "client360.notes-and-preferences.update.success" = "Updated preference successfully";
+/* the alert left button to show when adding to address book */
+"clients.actions.addToAdressBook.alert.left-button.message" = "No";
+/* the alert message to show when adding to address book */
+"clients.actions.addToAdressBook.alert.message" = "Do you have permission from your manager to assign this client to your client book?";
+/* the alert right button to show when adding to address book */
+"clients.actions.addToAdressBook.alert.right-button.message" = "Yes";
+/* the alert title to show when adding to address book */
+"clients.actions.addToAdressBook.alert.title" = "Assign this client?";
+/* an error toast message to show when adding to address book failed */
+"clients.actions.addToAdressBook.error.title" = "Failed to add client to your client book";
+/* a toast message to show when adding to address book is successfull */
+"clients.actions.addToAdressBook.success.title" = "Client added to your client book";
+/* The title of adding to address book action */
+"clients.actions.addToAdressBook.title" = "Add to my client book";
 /* General server error to show */
 "general-server-error" = "general-server-error";
 /* A default message to show in a toast view when a value is copied to the pasteboard */

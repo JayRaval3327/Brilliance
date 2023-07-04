@@ -26,6 +26,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module { self.networkAdapter as SettingsAdapter }
         Module { self.networkAdapter as Client360DetailsAdapter }
         Module { self.networkAdapter as TransactionAdapter }
+        Module { self.networkAdapter as LocalizationAdapter }
+        Module { self.networkAdapter as ClientAddressBookAdapter }
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
     }
 
@@ -47,7 +49,9 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Crashlytics.setMaisonKitKeysAndValues()
         Analytics.register(provider: ConsoleProvider())
         Analytics.register(provider: FirebaseProvider())
+        Features.manager.addFeatureFlag(Flag(name: .realtimeLocalizations, isEnabled: true))
         Localization.setup()
+        
         // Set up notifications registration
         Messaging.messaging().delegate = self
 

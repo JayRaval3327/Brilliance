@@ -9,7 +9,6 @@ import SwiftUI
 
 extension NetworkAdapter: Client360Adapter {
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
-        self.currentClientID = clientId
         return self.updateClientHeader(for: clientId)
             .mapToResultViewModel(responseMap: { response in
                 switch response {
@@ -109,7 +108,8 @@ extension NetworkAdapter: Client360Adapter {
             .additionalInformationAction(clientId: clientId, clientName: nil),
             .notesAndPreferencesAction(clientId: clientId),
             .opportunitiesAction(clientId: clientId),
-            .jewelryBoxAction(clientID: clientId)
+            .jewelryBoxAction(clientID: clientId),
+            .addToAddressBook(clientID: clientId)
         ]
         if Features.manager.isEnabled(.bookAnAppointment) {
             actions.append(.bookAppointmentAction(clientId: clientId))

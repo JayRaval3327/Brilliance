@@ -5671,7 +5671,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JewelleryBoxOrderline"
+                  "$ref": "#/components/schemas/JewelleryBoxOrderline1"
                 }
               }
             }
@@ -16524,6 +16524,26 @@
         },
         "required": [
           "transactions"
+        ]
+      },
+      "JewelleryBoxOrderline1": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "client SF Id",
+            "example": 12458186
+          },
+          "orderline": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLine"
+            }
+          }
+        },
+        "required": [
+          "clientId",
+          "orderline"
         ]
       },
       "TranslationItem": {

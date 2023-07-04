@@ -150,12 +150,16 @@ extension NetworkAdapter: ClientListAdapter {
 // MARK: - Client List
 extension ClientMemberDisplayable {
     init(from iClientListMember: ClientListMember) {
+        var actions: [MenuAction] = [
+            .outreachMenuAction(clientId: iClientListMember.clientId)
+        ]
+        if iClientListMember.unassigned == true {
+            actions.append(.addToAddressBook(clientID: iClientListMember.clientId))
+        }
         let memberId = iClientListMember.clientListMemberId
         let clientId = iClientListMember.clientId
         let client = MemberRowDisplayable(id: clientId, from: iClientListMember)
-        self.init(listMemberID: memberId ?? clientId, client: client, quickActions: [
-            .outreachMenuAction(clientId: clientId)
-        ])
+        self.init(listMemberID: memberId ?? clientId, client: client, quickActions: actions)
     }
 }
 
