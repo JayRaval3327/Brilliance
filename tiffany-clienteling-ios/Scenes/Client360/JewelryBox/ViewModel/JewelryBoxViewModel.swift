@@ -11,7 +11,7 @@ import Biodag
 
 final class JewelryBoxViewModel: ObservableObject {
     
-    @Inject private var purchasesAdapter: ClientPurchasesAdapter
+    @Inject private var purchasesAdapter: JewelryBoxAdapter
     @Published private(set) var purchases = ResultState<JewelryBoxDisplayable, ErrorDisplayable>.waiting
     @Published private(set) var stats = ResultState<SpendingBreakdownDisplayable, ErrorDisplayable>.waiting
     @Published var selectedFilters: Set<JewelryBoxDisplayable.Filter> = []
@@ -47,7 +47,9 @@ final class JewelryBoxViewModel: ObservableObject {
     func fetchPurchases() async {
         do {
             self.purchases = .loading(.loadingStateOrders)
-            let purchases = try await self.purchasesAdapter.getAllPurchasesForClient(filters: [], clientID: self.clientID)
+            let purchases = try await self.purchasesAdapter.getAllPurchasesForClient(filters: [],
+                                                                                     sort: self.selectedSort.map { .init(id: $0, title: "") },
+                                                                                     clientID: self.clientID)
             self.purchases = .found(purchases)
         } catch {
             self.purchases = .failed(ErrorDisplayable(error))
@@ -95,6 +97,10 @@ final class JewelryBoxViewModel: ObservableObject {
     
     func onDisappear() {
         self.fetchTask?.cancel()
+    }
+    
+    func didTapOrder(order: JewelryBoxDisplayable.Order) {
+        self.router.presentOrderDetails(orderID: order.id)
     }
 
     deinit {

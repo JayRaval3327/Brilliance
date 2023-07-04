@@ -4386,6 +4386,10 @@ extension Stylist {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1).overlay(Image("d1dfb56cf342436cb051370564838256ff90c98b", bundle: nil).resizable().aspectRatio(contentMode: .fit)))
         }
+        stylist.addStyle(identifier: "image/status-bar/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+        }
         stylist.addStyle(identifier: "image[disabled]/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1).overlay(Image("d1dfb56cf342436cb051370564838256ff90c98b", bundle: nil).resizable().aspectRatio(contentMode: .fit)))
@@ -9505,6 +9509,11 @@ extension UIKitStyleContainer {
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
                     ]
                 }
+                container.addProperty(identifier: "image/status-bar/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ]
+                }
                 container.addProperty(identifier: "image[disabled]/background") {
                     return [
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
@@ -9846,6 +9855,13 @@ extension UIKitStyleContainer {
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 16)!),
                             .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "navbar/button-icon-right/title") {
+                    return [
+                        .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                        .font(UIFont(name: "SantralW01-Regular", size: 16)!),
+                        .textCase(.none)
                     ]
                 }
                 container.addProperty(identifier: "modal/navbar/divider/background") {

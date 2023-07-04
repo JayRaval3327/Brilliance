@@ -36,6 +36,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.setupFeatureFlags()
 
         let stylist = self.createStylist()
+        stylist.addStyle(identifier: "form-type-toggle/toggle") { $0.tint(Color(hex: "#0ABAB5")) }
         let styleContainer = UIKitStyleContainer.create(with: stylist)
         let webstylist = self.setupWebStylist(with: stylist)
         

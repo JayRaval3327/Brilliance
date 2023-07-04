@@ -7,11 +7,10 @@ import Contacts
 
 extension NetworkAdapter: TransactionAdapter {
     func getTransactionDetails(transactionId: String) -> AnyPublisher<Result<TransactionDetailsDisplayable, ErrorDisplayable>, Error> {
-        return self.networking.transactionsControllerFindOne(transactionId: transactionId,
-                                                             clientId: self.currentClientID!)
+        return networking.transactionsControllerFindOneV2(transactionId: transactionId)
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { transaction in
-                return TransactionDetailsDisplayable.init(transaction.data.result)
+                return TransactionDetailsDisplayable(transaction)
             }
     }
 }
@@ -73,7 +72,7 @@ extension TransactionDetailsDisplayable {
         }
 
         return .items(subtotal: currencyFromPrice(transaction.subtotal),
-                      taxes: currencyFromPrice(transaction.tax),
+                      taxes: currencyFromPrice(transaction.tax ?? Price(currency: transaction.totalPrice.currency, divisor: 0, value: 0)),
                       total: currencyFromPrice(transaction.totalPrice))
     }
 }
@@ -110,6 +109,8 @@ extension MaisonKit.TransactionStatus {
             self = .expired
         case .paid, .deliveryInProgress, .deliveredToStore, .deliveredToClient:
             self = .paid
+        case .unknown:
+            self = .unknown
         }
     }
 }

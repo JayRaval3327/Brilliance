@@ -73,8 +73,12 @@ struct JewelryBoxView: View {
             self.buildToolbar()
             let columns = [GridItem(), GridItem()]
             LazyVGrid(columns: columns) {
-                ForEach(jewelryBox.orders) {
-                    self.buildPurchaseCard(purchase: $0)
+                ForEach(jewelryBox.orders) { order in
+                    Button {
+                        self.viewModel.didTapOrder(order: order)
+                    } label: {
+                        self.buildPurchaseCard(purchase: order)
+                    }
                 }
             }
             .padding(.horizontal)
@@ -185,7 +189,7 @@ struct JewelryBoxView_Preview: PreviewProvider {
             JewelryBoxView(viewModel: viewModel)
                 .environmentObject(Stylist.create())
                 .inject {
-                    Module { MockJewelryBoxAdapter() as ClientPurchasesAdapter }
+                    Module { MockJewelryBoxAdapter() as JewelryBoxAdapter }
                 }
                 .task {
                     await viewModel.fetchData()
@@ -194,16 +198,18 @@ struct JewelryBoxView_Preview: PreviewProvider {
     }
     
     struct PreviewRouter: JewelryBoxRouter {
+        func presentOrderDetails(orderID: String) {}
         func presentPurchaseSort(sortItems: [SortItem], selectedSortValue: SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
     }
     
-    struct MockJewelryBoxAdapter: ClientPurchasesAdapter {
-        func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable { .loadingStateDisplayable }
-        
+    struct MockJewelryBoxAdapter: JewelryBoxAdapter {
         func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter],
+                                      sort: MaisonKit.SortItem?,
                                       clientID: String) async throws -> JewelryBoxDisplayable {
             return JewelryBoxDisplayable.loadingStateOrders
         }
+        
+        func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable { .loadingStateDisplayable }
     }
 }
 #endif

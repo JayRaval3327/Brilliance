@@ -21,9 +21,10 @@ public extension GenericForm.Field {
     ///   - validator: An optional validation to know whether the field is valid
     ///   - keyPath: The data object key path the field value should be taken from
     /// - Returns: a `GenericForm.Field` configured for a toggle
-    static func toggle(id: FieldID,
+    static func toggle<S: FormTypeToggleStyle>(id: FieldID,
                        title: String,
                        validator: Validation<Bool>? = nil,
+                       toggleStyle: S = .default,
                        keyPath: WritableKeyPath<Object, Bool>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
@@ -36,6 +37,7 @@ public extension GenericForm.Field {
                                 validator: validator,
                                 error: error,
                                 keyPath: keyPath)
+                .formTypeToggleStyle(toggleStyle)
             }
         }
     }

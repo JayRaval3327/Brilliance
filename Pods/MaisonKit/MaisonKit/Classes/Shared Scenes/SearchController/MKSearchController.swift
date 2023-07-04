@@ -19,7 +19,7 @@ final class MKSearchController: UISearchController, StylableStatusBarController 
     private var cancellables = Set<AnyCancellable>()
     var navBarVariant: String?
     var isPresentedInModalContext: Bool = false
-    var stylistSection: String? { return nil }
+    var stylistSection: String? { return navBarVariant }
 
     var searchBarPlaceholder: String?
 
@@ -93,5 +93,13 @@ final class MKSearchController: UISearchController, StylableStatusBarController 
         // TODO: Update the UIKitStyleContainer to be able to extract corner radius too
         self.searchBar.searchTextField.layer.cornerRadius = 10
         self.searchBar.searchTextField.backgroundColor = self.styleContainer.backgroundColor(for: StylistIdentifier("\(prefix)\(navBarGroup)/searchbar/search/background"))
+    }
+
+    var stylistPath: StylistIdentifier.Path {
+        let suffix = self.isPresentedInModalContext ? "modal" : ""
+        guard let stylistSection else {
+            return StylistIdentifier.Path(suffix)
+        }
+        return StylistIdentifier.Path("\(stylistSection)/\(suffix)")
     }
 }

@@ -20,7 +20,7 @@
 /* The cart subtitle */
 "client-list.subtitle.cart" = "Cart";
 /* The last contact date subtitle */
-"client-list.subtitle.last-contact-date" = "Last contact date";
+"client-list.subtitle.last-contact-date" = "Last contacted date";
 /* The last purchase date subtitle */
 "client-list.subtitle.last-purchase-date" = "Last purchase date";
 /* The newsletter subtitle */

@@ -11,12 +11,12 @@ import Moya
 struct TransactionsControllerFindOne: TargetType {
     ///Transcation ID to get details of
     let transactionId: String
-    ///Client ID to filter the results by.
-    let clientId: String
+    ///Determines if the images of the items in the result will be the ones from the response, or should they be fetched from an external site.
+    let externalImages: Bool?
 
-    init(transactionId: String, clientId: String) {
+    init(transactionId: String, externalImages: Bool?) {
         self.transactionId = transactionId
-        self.clientId = clientId
+        self.externalImages = externalImages
     }
 
     var headers: [String: String]? {
@@ -40,8 +40,8 @@ struct TransactionsControllerFindOne: TargetType {
         // each parameter individually. So we always format the value beforehand and then pass it into the url encoder
         let queryEncoder = URLQueryEncoder()
         queryEncoder.dateEncodingStrategy = .formatted(DateFormatter.iso8601Full)
-        queryEncoder.encode(self.clientId,
-                            forKey: "clientId",
+        queryEncoder.encode(self.externalImages,
+                            forKey: "externalImages",
                             explode: true,
                             isDeepObject: false)
         // We pass in empty parameters because they are encoded by URLQueryEncoder
