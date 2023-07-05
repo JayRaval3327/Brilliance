@@ -97,7 +97,7 @@ struct PagedClientListsView_Preview: PreviewProvider {
                                          listInfo: .init(title: "Hello",
                                                          subtitle: "world",
                                                          backgroundImage: image,
-                                                         tag: nil))
+                                                         variant: nil))
         }) { _ in }
         .environmentObject(Stylist.create())
     }

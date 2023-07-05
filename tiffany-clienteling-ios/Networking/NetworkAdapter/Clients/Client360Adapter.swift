@@ -104,18 +104,23 @@ extension NetworkAdapter: Client360Adapter {
     }
 
     func getClientNavigationActions(clientId: String) -> AnyPublisher<[MenuAction], Never> {
-        var actions: [MenuAction] = [
-            .additionalInformationAction(clientId: clientId, clientName: nil),
-            .notesAndPreferencesAction(clientId: clientId),
-            .opportunitiesAction(clientId: clientId),
-            .jewelryBoxAction(clientID: clientId),
-            .addToAddressBook(clientID: clientId)
-        ]
-        if Features.manager.isEnabled(.bookAnAppointment) {
-            actions.append(.bookAppointmentAction(clientId: clientId))
-        }
-        
-        return Just(actions).eraseToAnyPublisher()
+        self.clientHeaderStore.retrieveOrCreatePublisher(objectID: clientId)
+            .map { result in
+                var actions: [MenuAction] = [
+                    .additionalInformationAction(clientId: clientId, clientName: nil),
+                    .notesAndPreferencesAction(clientId: clientId),
+                    .opportunitiesAction(clientId: clientId),
+                    .jewelryBoxAction(clientID: clientId)
+                ]
+                if let header = result.value, header.unassigned == true {
+                    actions.append(.addToAddressBook(clientID: clientId))
+                }
+                if Features.manager.isEnabled(.bookAnAppointment) {
+                    actions.append(.bookAppointmentAction(clientId: clientId))
+                }
+                return actions
+            }
+            .eraseToAnyPublisher()
     }
     
     func getClientIsContactable(clientID: String) -> AnyPublisher<Bool, Error> {

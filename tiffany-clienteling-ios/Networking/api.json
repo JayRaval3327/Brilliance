@@ -7306,6 +7306,10 @@
             "type": "string",
             "example": "aXfa08779vcx8"
           },
+          "unassigned": {
+            "type": "boolean",
+            "example": true
+          },
           "labels": {
             "type": "array",
             "items": {

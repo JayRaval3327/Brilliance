@@ -97,9 +97,9 @@ final class MKSearchController: UISearchController, StylableStatusBarController 
 
     var stylistPath: StylistIdentifier.Path {
         let suffix = self.isPresentedInModalContext ? "modal" : ""
-        guard let stylistSection else {
+        guard let navBarVariant else {
             return StylistIdentifier.Path(suffix)
         }
-        return StylistIdentifier.Path("\(stylistSection)/\(suffix)")
+        return StylistIdentifier.Path("\(navBarVariant)/\(suffix)")
     }
 }

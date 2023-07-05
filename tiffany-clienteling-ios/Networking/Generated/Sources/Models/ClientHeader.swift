@@ -17,6 +17,7 @@ struct ClientHeader: Codable, Equatable {
     let clientNumber: String?
     let labels: [ClientLabel]?
     let storeId: String?
+    let unassigned: Bool?
 
     enum CodingKeys: String, CodingKey {
         case advisorId = "advisorId"
@@ -27,9 +28,10 @@ struct ClientHeader: Codable, Equatable {
         case clientNumber = "clientNumber"
         case labels = "labels"
         case storeId = "storeId"
+        case unassigned = "unassigned"
     }
 
-    init(advisorId: String? = nil, basicInfo: [TypedValue]? = nil, clientId: String, clientLocalName: String? = nil, clientName: String, clientNumber: String? = nil, labels: [ClientLabel]? = nil, storeId: String? = nil) {
+    init(advisorId: String? = nil, basicInfo: [TypedValue]? = nil, clientId: String, clientLocalName: String? = nil, clientName: String, clientNumber: String? = nil, labels: [ClientLabel]? = nil, storeId: String? = nil, unassigned: Bool? = nil) {
         self.advisorId = advisorId
         self.basicInfo = basicInfo
         self.clientId = clientId
@@ -38,6 +40,7 @@ struct ClientHeader: Codable, Equatable {
         self.clientNumber = clientNumber
         self.labels = labels
         self.storeId = storeId
+        self.unassigned = unassigned
     }
 
     init(from decoder: Decoder) throws {
@@ -50,5 +53,6 @@ struct ClientHeader: Codable, Equatable {
         self.clientNumber = try container.mkDecodeIfPresent(String.self, forKey: .clientNumber)
         self.labels = try container.mkDecodeIfPresent([ClientLabel].self, forKey: .labels)
         self.storeId = try container.mkDecodeIfPresent(String.self, forKey: .storeId)
+        self.unassigned = try container.mkDecodeIfPresent(Bool.self, forKey: .unassigned)
     }
 }
