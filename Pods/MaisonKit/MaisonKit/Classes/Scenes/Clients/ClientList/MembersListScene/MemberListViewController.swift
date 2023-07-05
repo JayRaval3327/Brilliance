@@ -113,7 +113,7 @@ final class MemberListViewController: StylableViewController<ClientListMembersVi
                     NavigationButton(title: .image(.styledImage(identifier: iconIdentifier)),
                                      action: self.viewModel.presentEditScreen)
                 ])
-        }.store(in: &self.cancellables)
+            }.store(in: &self.cancellables)
     }
 
     private func configureBackButton() {

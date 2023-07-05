@@ -43,8 +43,7 @@ public struct Divider: View {
             if let title = self.title {
                 ZStack(alignment: .center) {
                     self.divider
-                    Text(title)
-                        .style("title")
+                    Text.title(title)
                         .accessibilityValue(title)
                         .padding(.horizontal, self.orientation == .horizontal ? 5 : 4)
                         .padding(.vertical, self.orientation == .horizontal ? 4 : 5)

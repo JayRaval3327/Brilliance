@@ -6,6 +6,10 @@
 "Unsupported interaction type" = "Unsupported interaction type";
 /* The title for the timeline items that are upcoming */
 "Upcoming" = "Upcoming";
+/* the alert no button to show when presenting an alert */
+"alert-presenter.no-button.title" = "No";
+/* the alert yes button to show when presenting an alert */
+"alert-presenter.yes-button.title" = "Yes";
 /* The subtitle for the checkbox in the asset selection view */
 "asset-selection.check-box.subtitle" = "Send your message without any imagery attached";
 /* The title for the checkbox in the asset selection view */
@@ -66,12 +70,8 @@
 "client360.notes-and-preferences.navigationBar.title" = "client360.notes-and-preferences.navigationBar.title";
 /* Text to show when the preference was updated successfully */
 "client360.notes-and-preferences.update.success" = "Updated preference successfully";
-/* the alert left button to show when adding to address book */
-"clients.actions.addToAdressBook.alert.left-button.message" = "No";
 /* the alert message to show when adding to address book */
 "clients.actions.addToAdressBook.alert.message" = "Do you have permission from your manager to assign this client to your client book?";
-/* the alert right button to show when adding to address book */
-"clients.actions.addToAdressBook.alert.right-button.message" = "Yes";
 /* the alert title to show when adding to address book */
 "clients.actions.addToAdressBook.alert.title" = "Assign this client?";
 /* an error toast message to show when adding to address book failed */

@@ -222,6 +222,10 @@
 "client-list.empty.non-editable.subtitle" = "There are no clients in this list";
 /* The title of the empty view when the member's list is not editable */
 "client-list.empty.non-editable.title" = "No clients found";
+/* The text to show for the filter done button in client lists */
+"client-list.filters.done.title" = "Apply";
+/* The text to show for the filter button in client lists */
+"client-list.filters.title" = "Filters";
 /* Title for button when deleting a client list */
 "client-list.form.alert.delete-confirmation.button.title" = "Delete list";
 /* Message for the alert when deleting a list */
@@ -246,6 +250,8 @@
 "client-list.navigationBar.trailing.save" = "Save";
 /* The text to show for the sort done button in client lists */
 "client-list.sort.done.title" = "Done";
+/* The text to show for the filter button in client lists */
+"client-list.toolbar.filters.title" = "Filter";
 /* The text to show for the sort button in client lists */
 "client-list.toolbar.sort.title" = "Sort";
 /* Empty view button title when there are no lists */
@@ -586,6 +592,8 @@
 "generic-form.field.date-and-slots.options.error.title" = "Error loading data, tap to try again";
 /* The default placeholder for date field in generic form */
 "generic-form.field.date.placeholder" = "Select a date";
+/* A default error title to show when loading failed for a field in a form */
+"generic-form.field.error.loading.title" = "An error occurred. Tap to retry.";
 /* The title for clear button in inline picklist generic form field */
 "generic-form.field.inline-picklist.clear-button.title" = "Clear";
 /* The title for done button in inline picklist generic form field */

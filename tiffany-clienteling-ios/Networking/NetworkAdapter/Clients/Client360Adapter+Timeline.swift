@@ -19,7 +19,7 @@ extension TimelineItemDisplayable {
         case .timelineNewsletterEntry(let newsletter):
             self = Self.buildNewsletterItem(from: newsletter)
         case .timelineTransactionEntry(let transaction):
-            self = .inStoreTransactionItem(id: transaction.id,
+            self = .inStoreTransactionItem(id: transaction.id + "@\(UUID().uuidString)",
                                            date: transaction.datetime.value,
                                            totalAmount: CurrencyConvertable(fractionalUnitAmount: transaction.price.value,
                                                                             numberOfFractionalUnitsInMonetaryUnit: transaction.price.divisor,

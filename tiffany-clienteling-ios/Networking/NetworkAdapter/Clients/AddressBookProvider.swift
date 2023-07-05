@@ -33,10 +33,6 @@ final class ClientAddressBookProvider {
                                                                   comment: "the alert title to show when adding to address book")
         static let addToBookConfirmationMessage = MKLocalizedString("clients.actions.addToAdressBook.alert.message",
                                                                   comment: "the alert message to show when adding to address book")
-        static let addToBookConfirmationLeftButton = MKLocalizedString("clients.actions.addToAdressBook.alert.left-button.message",
-                                                                  comment: "the alert left button to show when adding to address book")
-        static let addToBookConfirmationRightButton = MKLocalizedString("clients.actions.addToAdressBook.alert.right-button.message",
-                                                                  comment: "the alert right button to show when adding to address book")
     }
     
     private var cancellables = Set<AnyCancellable>()
@@ -57,12 +53,8 @@ final class ClientAddressBookProvider {
         return MenuAction(localizedTitle: Labels.addToAddressBookActionTitle, imageIdentifier: "icon-add-client") {
             AlertPresenter.show(title: Labels.addToBookConfirmationTitle,
                                 message: Labels.addToBookConfirmationMessage,
-                                actions: [
-                                    .cancel(title: Labels.addToBookConfirmationLeftButton),
-                                    AlertAction(title: Labels.addToBookConfirmationRightButton, action: { [weak self] in
-                                        self?.addToAdressBook(clientID: clientID)
-                                    })
-                                ])
+                                actions: [.cancel(),
+                                          .confirm { [weak self] in self?.addToAdressBook(clientID: clientID) }])
         }
     }
     

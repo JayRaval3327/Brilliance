@@ -24,8 +24,8 @@ public struct Banner: View {
     public var body: some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "banners",
                                                             variant: self.variant)) {
-            Text(self.title)
-                .style("title")
+
+            Text.title(self.title)
                 .padding(.vertical, 10)
                 .padding(.horizontal)
                 .frame(maxWidth: .infinity)

@@ -19,8 +19,7 @@ struct WeekdayView: View {
     var body: some View {
         LazyVGrid(columns: Array(repeating: GridItem(), count: self.weekdaySymbols.count)) {
             ForEach(0..<self.weekdaySymbols.count, id: \.self) { index in
-                Text(self.weekdaySymbols[index])
-                    .style("subtitle")
+                Text.subtitle(self.weekdaySymbols[index])
             }
         }
     }

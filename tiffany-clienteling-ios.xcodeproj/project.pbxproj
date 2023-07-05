@@ -791,6 +791,8 @@
 		F23C7DB62A1A3CA900EF22C5 /* SMSComposerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */; };
 		F25732122A4880D100FC590E /* MKTypedValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25732112A4880D100FC590E /* MKTypedValue.swift */; };
 		F25732142A48823800FC590E /* Client360JewerlyBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25732132A48823800FC590E /* Client360JewerlyBoxView.swift */; };
+		F25E80712A559A6800451414 /* ToggleFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25E80702A559A6800451414 /* ToggleFilter.swift */; };
+		F25E80732A55B12500451414 /* SelectionFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25E80722A55B12500451414 /* SelectionFilter.swift */; };
 		F25FB6292A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25FB6282A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift */; };
 		F2648B732A41CDE80090B41D /* TagFactory+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B722A41CDE80090B41D /* TagFactory+Extensions.swift */; };
 		F2648B752A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */; };
@@ -1730,6 +1732,8 @@
 		F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewModel.swift; sourceTree = "<group>"; };
 		F25732112A4880D100FC590E /* MKTypedValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MKTypedValue.swift; sourceTree = "<group>"; };
 		F25732132A48823800FC590E /* Client360JewerlyBoxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360JewerlyBoxView.swift; sourceTree = "<group>"; };
+		F25E80702A559A6800451414 /* ToggleFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToggleFilter.swift; sourceTree = "<group>"; };
+		F25E80722A55B12500451414 /* SelectionFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionFilter.swift; sourceTree = "<group>"; };
 		F25FB6282A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360JewerlyBoxItem.swift; sourceTree = "<group>"; };
 		F2648B722A41CDE80090B41D /* TagFactory+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TagFactory+Extensions.swift"; sourceTree = "<group>"; };
 		F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResourceFieldChange+Extensions.swift"; sourceTree = "<group>"; };
@@ -3055,6 +3059,8 @@
 				F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */,
 				F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */,
 				F2648B782A41CF310090B41D /* ClientListDisplayable+init.swift */,
+				F25E80702A559A6800451414 /* ToggleFilter.swift */,
+				F25E80722A55B12500451414 /* SelectionFilter.swift */,
 				F26C91C92A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift */,
 				F25732132A48823800FC590E /* Client360JewerlyBoxView.swift */,
 				F25FB6282A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift */,
@@ -4005,6 +4011,7 @@
 				F28F42A429FAD61E00CF9D78 /* UserAdapter.swift in Sources */,
 				F21CF2352A54721000C9B13B /* ClientListsControllerDelete.swift in Sources */,
 				F21CF1D22A54720F00C9B13B /* CreateClientList.swift in Sources */,
+				F25E80732A55B12500451414 /* SelectionFilter.swift in Sources */,
 				F28F42A229FAD61E00CF9D78 /* TimelineClientEventAdapter.swift in Sources */,
 				F21CF2912A54721000C9B13B /* ISO8601DateTimeString.swift in Sources */,
 				F21CEFDC2A54720E00C9B13B /* InteractionChannel.swift in Sources */,
@@ -4338,6 +4345,7 @@
 				F21CF2142A54720F00C9B13B /* GetProductsV1ProductsProductIdsOrUpcs.swift in Sources */,
 				F202EA0D2A2361AF0005C741 /* AssetView.swift in Sources */,
 				F25FB6292A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift in Sources */,
+				F25E80712A559A6800451414 /* ToggleFilter.swift in Sources */,
 				F21CF0F82A54720F00C9B13B /* ClientsJSendSuccessClientsJSendSuccessPluginResponse.swift in Sources */,
 				F21CF2492A54721000C9B13B /* LinkControllerBuildUniqueUrl.swift in Sources */,
 				F21CF13F2A54720F00C9B13B /* FormFieldAndOperator.swift in Sources */,

@@ -32,6 +32,11 @@ public protocol MemberListRouter: ActionScenePresenterRouter {
     func presentMemberListSort(sortItems: [SortItem],
                                initialSortValue: String?,
                                onDone: @escaping (String?) -> Void)
+    
+    ///  Presents the filter list scene
+    /// - Parameter dataSource: the filters data source
+    /// - Parameter onDone: a closure to invoke when the selection has been completed.
+    func presentFilters(dataSource: FiltersDataSource, onDone: @escaping (SelectedFilters) -> Void)
 }
 
 /// The default implementation of the `MemberListRouter`
@@ -42,6 +47,10 @@ final class DefaultMemberListRouter: Router<MemberListViewController>, MemberLis
                                                  comment: "The text to show for the sort button in client lists")
         static let sortDoneTitle = MKLocalizedString("client-list.sort.done.title",
                                                  comment: "The text to show for the sort done button in client lists")
+        static let filtersTitle = MKLocalizedString("client-list.filters.title",
+                                                 comment: "The text to show for the filter button in client lists")
+        static let filtersDoneTitle = MKLocalizedString("client-list.filters.done.title",
+                                                 comment: "The text to show for the filter done button in client lists")
     }
 
     func presentEditList(listId: String,
@@ -92,5 +101,20 @@ final class DefaultMemberListRouter: Router<MemberListViewController>, MemberLis
                                                                                    }))
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller)
+    }
+
+    func presentFilters(dataSource: FiltersDataSource, onDone: @escaping (SelectedFilters) -> Void) {
+        let scene = FiltersScene(dataSource: dataSource,
+                                 title: Labels.filtersTitle,
+                                 onDismiss: { $0.dismiss(animated: true) },
+                                 doneButtonTitle: Labels.filtersDoneTitle,
+                                 onDone: { controller, selectedFilters in
+            controller.dismiss(animated: true) {
+                onDone(selectedFilters)
+            }
+        })
+        let controller = self.factory.createViewController(scene)
+        self.presentModally(controller)
+        
     }
 }

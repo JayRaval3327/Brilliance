@@ -50,8 +50,7 @@ public struct NoteInstructions: View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "note-instructions", variant: self.variant)) {
             VStack(spacing: 0) {
                 if let title {
-                    Text(verbatim: title)
-                        .style("title")
+                    Text.title(title)
                 }
                 HStack(alignment: .top, spacing: 0) {
                     ForEach(0 ..< self.instructions.count, id: \.self) { index in
@@ -78,18 +77,16 @@ public struct NoteInstructions: View {
                 .frame(width: Constants.iconDimension, height: Constants.iconDimension)
 
             if let subtitle = instruction.subtitle {
-                Text(verbatim: subtitle)
+                Text.subtitle(subtitle)
                     .minimumScaleFactor(0.8)
                     .padding(.top, 3)
-                    .style("subtitle")
             }
 
             if let body = instruction.body {
-                Text(verbatim: body)
+                Text.body(body)
                     .fixedSize(horizontal: false, vertical: true)
                     .minimumScaleFactor(0.7)
                     .padding(.top, 4)
-                    .style("body")
             }
         }
         .frame(maxWidth: 100)

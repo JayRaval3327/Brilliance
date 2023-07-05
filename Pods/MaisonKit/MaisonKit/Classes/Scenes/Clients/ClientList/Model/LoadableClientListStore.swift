@@ -25,6 +25,7 @@ public protocol LoadableClientListStoring {
     ///   - tabID: the ID of the tab for which we want to load new members. Initially, this may be `nil` as we don't know if there
     ///   will be tabs or not when we request the data. However, after the first load, the tab ID may exist if we are loading the next page in a tab.
     ///   - sectionID: Optional, A section identifier of the list.
+    ///   - selectedFilters: selectedFilters description
     ///   - sortBy: an optional order to order the members of the list by
     ///   - cursor: the cursor to use to aid in pagination. When a cursor is passed to the receiver, it should be used to fetch the page starting at that cursor.
     /// - Returns: A publisher that, when resolved, will return a `ResultState` of either `ClientListMemberState` or an `ErrorDisplayable`.
@@ -34,6 +35,7 @@ public protocol LoadableClientListStoring {
     func fetchClientListMembers(clientListId: ListID,
                                 tabID: String?,
                                 sectionID: String?,
+                                selectedFilters: SelectedFilters?,
                                 sortBy: SelectedSortValue?,
                                 cursor: String?) -> AnyPublisher<ResultState<ClientListMemberState, ErrorDisplayable>, Never>
 
@@ -120,6 +122,7 @@ public final class LoadableClientListStore: LoadableClientListStoring {
     public func fetchClientListMembers(clientListId: ListID,
                                        tabID: String?,
                                        sectionID: String?,
+                                       selectedFilters: SelectedFilters?,
                                        sortBy: SelectedSortValue?,
                                        cursor: String?) -> AnyPublisher<ResultState<ClientListMemberState, ErrorDisplayable>, Never> {
         let storedValue = self.store.clientListsPublisher
@@ -133,7 +136,12 @@ public final class LoadableClientListStore: LoadableClientListStoring {
                 }
             }
 
-        let request = self.store.fetchClientListMembers(clientListId: clientListId, tabID: tabID, sectionID: sectionID, sortBy: sortBy, cursor: cursor)
+        let request = self.store.fetchClientListMembers(clientListId: clientListId,
+                                                        tabID: tabID,
+                                                        sectionID: sectionID,
+                                                        selectedFilters: selectedFilters,
+                                                        sortBy: sortBy,
+                                                        cursor: cursor)
             // We should be able to filter here by `isSuccess` but at the moment
             // when we create an empty list and then retrieve it, it doesn't return a
             // key for "members".

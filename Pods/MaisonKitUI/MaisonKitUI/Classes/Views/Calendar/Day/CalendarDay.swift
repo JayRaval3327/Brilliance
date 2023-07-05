@@ -16,8 +16,7 @@ struct CalendarDay: View {
     var body: some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "calendar-day", variant: self.variant)) {
             VStack {
-                Text(day)
-                    .style("title")
+                Text.title(self.day)
             }
             .frame(width: 50, height: 50)
             .style("background")

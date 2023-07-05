@@ -31,13 +31,12 @@ public struct FormTypeImage: View {
         self.isSelected = isSelected
         self.onTap = onTap
 
-        self.content = Text(title)
+        self.content = Text.title(title)
             .lineLimit(1)
             .truncationMode(.tail)
             .padding(.vertical, 10)
             .padding(.horizontal, 12)
             .frame(minWidth: 60)
-            .style("title")
     }
 
     /// Creates a new `FormTypeImage` with the given parameters
@@ -126,8 +125,7 @@ public struct FormTypeImage: View {
                     StylableGroup("info") {
                         HStack(spacing: 2) {
                             if let subtitle {
-                                Text(subtitle)
-                                    .style("title")
+                                Text.title(subtitle)
                             }
 
                             if let badge {

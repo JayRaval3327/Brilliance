@@ -60,7 +60,7 @@ public struct Info: View {
 
     @ViewBuilder
     private var title: some View {
-        Text(self.value).style("title")
+        Text.title(self.value)
     }
 
     public var body: some View {
@@ -116,7 +116,7 @@ public struct Info: View {
 
     @ViewBuilder
     private func label(_ label: String) -> some View {
-        Text(label).style("subtitle")
+        Text.subtitle(label)
     }
 }
 

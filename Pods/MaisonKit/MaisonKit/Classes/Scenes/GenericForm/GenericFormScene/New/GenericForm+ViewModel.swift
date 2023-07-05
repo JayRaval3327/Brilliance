@@ -7,6 +7,15 @@ import SwiftUI
 extension GenericForm {
 
     open class ViewModel<Object>: ObservableObject {
+
+        // swiftlint:disable:next nesting
+        private enum Labels {
+            static var errorLoadingText: String {
+                MKLocalizedString("generic-form.field.error.loading.title",
+                                  comment: "A default error title to show when loading failed for a field in a form")
+            }
+        }
+
         /// Holds the page to be displayed on this step
         @Published public var page: ResultState<GenericForm.Page<Object>, ErrorDisplayable> = .waiting
         /// The set of rules that should apply to the fields in the form
@@ -29,7 +38,6 @@ extension GenericForm {
         @Published public var errors: [GenericForm.FieldError] = []
         /// A set of fields that are currently loading (or have been requested to be loaded)
         @Published public var loadingFields: Set<FieldID> = []
-
         /// Defines whether this form is loading or not. The loading state controls whether the form is editable or not.
         @Published public var isLoading: Bool = false
 
@@ -93,6 +101,15 @@ extension GenericForm {
                     }
                 }
             }
+        }
+
+        public func setLoadingError(for fieldID: FieldID) {
+            let error = GenericForm.FieldError(fieldID: fieldID,
+                                               variant: .error,
+                                               icon: .styledImage(identifier: "icon-retry"),
+                                               titleOverride: Labels.errorLoadingText,
+                                               action: { self.loadingFields.insert(fieldID) })
+            self.errors.append(error)
         }
     }
 }

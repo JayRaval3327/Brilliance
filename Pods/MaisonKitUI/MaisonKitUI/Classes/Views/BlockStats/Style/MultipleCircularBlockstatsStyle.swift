@@ -45,10 +45,8 @@ public struct MultipleCircularBlockstatsStyle: BlockStatsStyle {
     @ViewBuilder
     private func buildTextSection(with data: StatItemData) -> some View {
         VStack(spacing: 4) {
-            Text(data.title)
-                .style("subtitle")
-            Text(data.subtitle)
-                .style("body")
+            Text.subtitle(data.title)
+            Text.body(data.subtitle)
         }
     }
 }

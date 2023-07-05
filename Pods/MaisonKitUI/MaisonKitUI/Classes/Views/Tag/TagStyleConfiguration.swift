@@ -19,8 +19,7 @@ public struct TagStyleConfiguration {
         }
 
         public var body: some View {
-            return Text(verbatim: self.text)
-                .style("title")
+            Text.title(self.text)
         }
     }
 

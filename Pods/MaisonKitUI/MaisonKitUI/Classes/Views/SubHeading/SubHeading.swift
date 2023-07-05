@@ -22,11 +22,10 @@ public struct SubHeading: View {
 
     public var body: some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "subheading", variant: self.variant)) {
-            Text(self.title)
-            .style("title")
-            .padding()
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .style("background")
+            Text.title(self.title)
+                .padding()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .style("background")
         }
         .accessibilityLabel("SubHeading")
         .accessibilityValue("SubHeading \(self.title)")

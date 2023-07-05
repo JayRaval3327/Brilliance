@@ -53,12 +53,22 @@ final class LoadableClientListStore: LoadableClientListStoring {
         self.loadableStore.deleteClientList(listId: listId)
     }
 
-    func fetchClientListMembers(clientListId: ListID,
-                                tabID: String?,
-                                sectionID: String?,
-                                sortBy: SelectedSortValue?,
-                                cursor: String?) -> AnyPublisher<ResultState<ClientListMemberState, ErrorDisplayable>, Never> {
-        self.loadableStore.fetchClientListMembers(clientListId: clientListId, tabID: tabID, sectionID: sectionID, sortBy: sortBy, cursor: cursor)
+    func fetchClientListMembers(
+        clientListId: ListID,
+        tabID: String?,
+        sectionID: String?,
+        selectedFilters: MaisonKit.SelectedFilters?,
+        sortBy: SelectedSortValue?,
+        cursor: String?
+    ) -> AnyPublisher<ResultState<ClientListMemberState, ErrorDisplayable>, Never> {
+        self.loadableStore.fetchClientListMembers(
+            clientListId: clientListId,
+            tabID: tabID,
+            sectionID: sectionID,
+            selectedFilters: selectedFilters,
+            sortBy: sortBy,
+            cursor: cursor
+        )
     }
 
     func fetchAllClientListMembers(clientListId: ListID) -> AnyPublisher<ResultState<[ClientMemberDisplayable], ErrorDisplayable>, Never> {

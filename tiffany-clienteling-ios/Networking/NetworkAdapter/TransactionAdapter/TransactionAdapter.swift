@@ -7,6 +7,7 @@ import Contacts
 
 extension NetworkAdapter: TransactionAdapter {
     func getTransactionDetails(transactionId: String) -> AnyPublisher<Result<TransactionDetailsDisplayable, ErrorDisplayable>, Error> {
+        let transactionId = transactionId.components(separatedBy: "@").first ?? transactionId
         return networking.transactionsControllerFindOneV2(transactionId: transactionId)
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { transaction in

@@ -27,12 +27,17 @@ public struct ClientListDisplayable: Identifiable {
     /// The mode this list is in. Will be `.classic` if the members list displays no tabs and should show just one list, or `.tabbed` if there are tabs.
     /// This value is set depending on the initializer that is used.
     public var mode: ClientListMode
-
+    /// The selected filters for these members rows data.
+    public let selectedFilters: SelectedFilters?
+    /// The filters to show on the filters screen for these members.
+    public let filters: [FilterData]
     /// Creates a new `ClientListDisplayable` with the given information
     /// - Parameters:
     ///   - id: the list's ID
     ///   - listInfo: a set of information about this list, including its title and subtitle.
     ///   - members: optional. A list of members that are part of this list. Defaults to `nil`.
+    ///   - filters: The filters the user can filter by to show.
+    ///   - selectedFilters: The selected filters for these members.
     ///   - totalNumberOfClients: optional. The total number of clients in the list.
     ///   If you implement pagination you should populate this value with the total number of clients. Defaults to `nil`.
     ///   - sortItems: optional. A list of sorting items used to sort the list members. Defaults to `nil`.
@@ -44,6 +49,8 @@ public struct ClientListDisplayable: Identifiable {
     public init(id: String,
                 listInfo: ListInfo,
                 members: [ClientMemberDisplayable]? = nil,
+                filters: [FilterData] = [],
+                selectedFilters: SelectedFilters? = nil,
                 totalNumberOfClients: Int? = nil,
                 sortItems: [SortItem]? = nil,
                 selectedSortValue: SelectedSortValue? = nil,
@@ -55,12 +62,16 @@ public struct ClientListDisplayable: Identifiable {
         self.selectedSortValue = selectedSortValue
         self.summaryDisplayable = summaryDisplayable
         self.mode = .classic(members: members, currentListCursor: currentListCursor, totalNumberOfClients: totalNumberOfClients)
+        self.selectedFilters = selectedFilters
+        self.filters = filters
     }
 
     /// Creates a new `ClientListDisplayable` with the given information
     /// - Parameters:
     ///   - id: the list's ID
     ///   - listInfo: a set of information about this list, including its title and subtitle.
+    ///   - filters: The filters the user can filter by to show.
+    ///   - selectedFilters: The selected filters for these members.
     ///   - tabs: An array of tabs with members that should be displayed on this list.
     ///   - sortItems: optional. A list of sorting items used to sort the list members. Defaults to `nil`.
     ///   - selectedSortValue: optional. The initial selected sorting value. Defaults to `nil`.
@@ -68,6 +79,8 @@ public struct ClientListDisplayable: Identifiable {
     ///   Defaults to `ClientListDisplayable.defaultSummaryClosure`
     public init(id: String,
                 listInfo: ListInfo,
+                filters: [FilterData] = [],
+                selectedFilters: SelectedFilters? = nil,
                 tabs: [ClientMemberListTab]?,
                 sortItems: [SortItem]? = nil,
                 selectedSortValue: SelectedSortValue? = nil,
@@ -77,6 +90,8 @@ public struct ClientListDisplayable: Identifiable {
         self.sortItems = sortItems
         self.selectedSortValue = selectedSortValue
         self.summaryDisplayable = summaryDisplayable
+        self.selectedFilters = selectedFilters
+        self.filters = filters
         self.mode = .tabbed(tabs: tabs)
     }
 

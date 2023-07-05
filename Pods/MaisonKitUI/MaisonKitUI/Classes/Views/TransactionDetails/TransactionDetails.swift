@@ -82,12 +82,10 @@ public struct TransactionDetails: View {
     public var body: some View {
         StylableGroup("transaction-details") {
             VStack(alignment: .center, spacing: 0) {
-                Text(date)
-                    .style("body")
+                Text.body(self.date)
                     .padding(.bottom, 7)
 
-                Text(amount)
-                    .style("title")
+                Text.title(self.amount)
                     .padding(.bottom, 4)
 
                 HStack(spacing: 10) {

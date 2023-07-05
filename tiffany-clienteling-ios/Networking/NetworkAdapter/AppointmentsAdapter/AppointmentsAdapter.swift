@@ -123,7 +123,7 @@ extension NetworkAdapter: AppointmentsAdapter {
 
             if let section = acc[components] {
                 // TODO: Should sections be reordered?
-                let items = section.items + [entry]
+                let items = section.items + CollectionOfOne(entry)
                 acc[components] = TimelineDisplayable.Section(id: section.id,
                                                               title: section.title,
                                                               items: items)

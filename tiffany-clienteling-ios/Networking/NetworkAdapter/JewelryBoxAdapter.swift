@@ -29,10 +29,10 @@ extension NetworkAdapter: JewelryBoxAdapter {
         .mapToFutureViewModel { response in
             return JewelryBoxDisplayable(orders: response.orderline.compactMap { item in
                 guard let id = item.orderNumber else { return nil }
-                return JewelryBoxDisplayable.Order(id: id,
-                                            sku: item.sku,
-                                            title: item.productDescription,
-                                            productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) })
+                return JewelryBoxDisplayable.Order(id: id + "@\(UUID().uuidString)",
+                                                   sku: item.sku,
+                                                   title: item.productDescription,
+                                                   productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) })
             }, sortItems: [SortItem(id: OrderLineSortKeys.orderNumber.rawValue, title: "Order Number")])
         }
         .value

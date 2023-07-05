@@ -25,16 +25,24 @@ public protocol ClientListStoring {
     /// - Returns: A publisher that, when resolved, will return a `Result` with either `Void` return or an `ErrorDisplayable`
     func deleteClientList(listId: ListID) -> VoidResultPublisher
 
+    // swiftlint:disable function_parameter_count
     /// Fetch a list of members from the client list with the given ID, optionally sorted by a given value.
     /// - Parameters:
     ///   - clientListId: the list ID to fetch clients from.
     ///   - tabID: the ID of the tab for which we want to load new members. Initially, this may be `nil` as we don't know if there
     ///   will be tabs or not when we request the data. However, after the first load, the tab ID may exist if we are loading the next page in a tab.
     ///   - sectionID: Optional, A section identifier of the list.
+    ///   - selectedFilters: The selected filters for these members.
     ///   - sortBy: an optional sort order.
     ///   - cursor: the cursor to use to aid in pagination. When a cursor is passed to the receiver, it should be used to fetch the page starting at that cursor.
     /// - Returns: A publisher that, when resolved, will return a `Result` of either `ClientListDisplayable` or `ErrorDisplayable` in case of an error
-    func fetchClientListMembers(clientListId: ListID, tabID: String?, sectionID: String?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayableResultPublisher
+    func fetchClientListMembers(clientListId: ListID,
+                                tabID: String?,
+                                sectionID: String?,
+                                selectedFilters: SelectedFilters?,
+                                sortBy: SelectedSortValue?,
+                                cursor: String?) -> ClientListDisplayableResultPublisher
+    // swiftlint:enable function_parameter_count
 
     /// Fetches all clients in a list. Use this method to bypass implementing pagination yourself.
     /// - Parameters:
@@ -118,8 +126,14 @@ extension ClientListStore: ClientListStoring {
          return publisher
     }
 
-    public func fetchClientListMembers(clientListId: ListID, tabID: String?, sectionID: String?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayableResultPublisher {
-        let publisher = self.clientListAdapter.getClientListMembers(listID: clientListId, tabID: tabID, sortBy: sortBy, cursor: cursor)
+    public func fetchClientListMembers(clientListId: ListID,
+                                       tabID: String?,
+                                       sectionID: String?,
+                                       selectedFilters: SelectedFilters?,
+                                       sortBy: SelectedSortValue?,
+                                       cursor: String?) -> ClientListDisplayableResultPublisher {
+        let publisher = self.clientListAdapter.getClientListMembers(listID: clientListId, tabID: tabID, filters: selectedFilters, sortBy: sortBy, cursor: cursor)
+            .patchUnimplemented(to: self.clientListAdapter.getClientListMembers(listID: clientListId, tabID: tabID, sortBy: sortBy, cursor: cursor))
             .share().eraseToAnyPublisher()
         publisher
             .catch { return Just(.failure(ErrorDisplayable($0))) }

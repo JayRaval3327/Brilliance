@@ -16,6 +16,14 @@ struct AlertNotificationKey {
 }
 
 struct AlertAction {
+    
+    private enum Labels {
+        static let alertYesButtonText = MKLocalizedString("alert-presenter.yes-button.title",
+                                                          comment: "the alert yes button to show when presenting an alert")
+        static let alertNoButtonText = MKLocalizedString("alert-presenter.no-button.title",
+                                                         comment: "the alert no button to show when presenting an alert")
+    }
+    
     let title: String
     let style: UIAlertAction.Style
     let type: ActionType
@@ -32,8 +40,12 @@ struct AlertAction {
         self.type = .actionExecutor(action: action)
     }
     
-    static func cancel(title: String) -> AlertAction {
-        return AlertAction(title: title, style: .cancel) {}
+    static func cancel() -> AlertAction {
+        return AlertAction(title: Labels.alertNoButtonText, style: .cancel) {}
+    }
+    
+    static func confirm(perform action: @escaping () -> Void) -> AlertAction {
+        return AlertAction(title: Labels.alertNoButtonText, action: action)
     }
 }
 
@@ -61,21 +73,23 @@ final class AlertPresenter {
     private func listenToAlerts() async {
        let notifications = NotificationCenter.default.notifications(named: AlertPresenter.showAlertNotification)
         for await notification in notifications {
-            guard let userInfo = notification.userInfo else { return }
-            guard let title = userInfo[AlertNotificationKey.alertTitle] as? String else { return }
+            guard let userInfo = notification.userInfo,
+                  let title = userInfo[AlertNotificationKey.alertTitle] as? String else { return }
             let message = userInfo[AlertNotificationKey.alertMessage] as? String
-            let actions = (userInfo[AlertNotificationKey.alertActions] as? [AlertAction]) ?? []
+            let actions = userInfo[AlertNotificationKey.alertActions] as? [AlertAction]
             self.presentAlert(title: title, message: message, actions: actions)
         }
     }
     
-    private func presentAlert(title: String, message: String? = nil, actions: [AlertAction] = []) {
+    private func presentAlert(title: String, message: String? = nil, actions: [AlertAction]?) {
         let controller = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        for action in actions {
-            controller.addAction(
-                UIAlertAction(title: action.title,
-                              style: .default) { _ in self.handleActionType(actionType: action.type) }
-            )
+        if let actions {
+            for action in actions {
+                controller.addAction(UIAlertAction(title: action.title,
+                                                   style: .default) { _ in
+                    self.handleActionType(actionType: action.type)
+                })
+            }
         }
         self.topViewController?.present(controller, animated: true, completion: nil)
     }

@@ -20,7 +20,6 @@ public struct DefaultFormTypeToggleStyle: FormTypeToggleStyle {
                 Spacer()
                 self.createSubtitle(configuration: configuration)
                 Toggle("", isOn: configuration.$value)
-                    .style("toggle")
                 self.createTrailingIcon(configuration: configuration)
             }
         }

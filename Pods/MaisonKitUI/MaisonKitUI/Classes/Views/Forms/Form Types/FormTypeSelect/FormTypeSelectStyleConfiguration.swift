@@ -58,9 +58,8 @@ public struct FormTypeSelectStyleConfiguration {
 
         public var body: some View {
             HStack(spacing: 1) {
-                Text(self.title)
+                Text.title(self.title)
                     .lineLimit(1)
-                    .style("title")
                 if let badge {
                     Badge(value: badge)
                 }
@@ -83,8 +82,7 @@ public struct FormTypeSelectStyleConfiguration {
         let subtitle: String
 
         public var body: some View {
-            Text(self.subtitle)
-                .style("subtitle")
+            Text.subtitle(self.subtitle)
         }
     }
 

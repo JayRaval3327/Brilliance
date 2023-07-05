@@ -64,8 +64,7 @@ public struct Heading: View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "heading", variant: self.variant)) {
             VStack(alignment: .leading) {
                 HStack {
-                    Text(self.title)
-                        .style("title")
+                    Text.title(self.title)
                         .padding(.vertical, 13)
                         .frame(maxHeight: .infinity)
                     if let accessory {

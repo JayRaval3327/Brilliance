@@ -62,8 +62,7 @@ public struct FormTypeButton: View {
                         MaisonKitImage(source: icon)
                             .frame(width: 12, height: 12)
                     }
-                    Text(self.title)
-                        .style("title")
+                    Text.title(self.title)
                     if let badge {
                         Badge(value: badge)
                     }

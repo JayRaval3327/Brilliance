@@ -54,7 +54,7 @@ public struct Accordion: View {
             }
         } label: {
             HStack(spacing: 0) {
-                Text(item.title).style("title")
+                Text.title(item.title)
                 Spacer()
                 MaisonKitImage(source: .styledImage(identifier: "icon-up"))
                     .frame(width: 20, height: 20)

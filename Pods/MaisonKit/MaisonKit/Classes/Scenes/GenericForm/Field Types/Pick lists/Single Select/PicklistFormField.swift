@@ -19,6 +19,7 @@ struct PicklistFormField<Object>: View {
     @Binding private var error: GenericForm.FieldError?
     @State private var selection: SelectionListItem?
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.isLoading) private var isLoading
 
     init(fieldID: FieldID,
          title: String?,
@@ -62,9 +63,19 @@ struct PicklistFormField<Object>: View {
                              titleForSelection: { _ in
                 return nil
             },
-                             title: self.selectionTitle,
-                             trailingIcon: self.trailingIcon)
+                             title: self.error?.titleOverride ?? self.selectionTitle,
+                             trailing: {
+                if self.isLoading {
+                    SpinnerView().unredacted()
+                } else if let error {
+                    error.icon.map { MaisonKitImage(source: $0) }
+                } else {
+                    self.trailingIcon.map { MaisonKitImage(source: $0) }
+                }
+            })
+            .redacted(self.isLoading)
             .padding(.horizontal, 10)
+            .overlayAction(self.error?.action)
         }).onReceive(self.subject) { object in
             self.selection = object[keyPath: self.keyPath]
         }.onChange(of: self.selection, perform: { newValue in

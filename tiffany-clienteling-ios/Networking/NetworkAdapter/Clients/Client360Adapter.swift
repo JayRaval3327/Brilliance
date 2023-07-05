@@ -157,12 +157,12 @@ extension MaisonKit.Scene {
 // MARK: - Client 360
 extension Client360Displayable.JewelryBoxItem {
     init(item: BreakdownMultiValueCircularItem) {
-        let subtitle = item.totalPrice.map {
-            CurrencyConvertable(fractionalUnitAmount: $0.value,
-                                numberOfFractionalUnitsInMonetaryUnit: $0.divisor,
-                                currencyCode: $0.currency)
-        }?.toString() ?? ""
-        
+//        let subtitle = item.totalPrice.map {
+//            CurrencyConvertable(fractionalUnitAmount: $0.value,
+//                                numberOfFractionalUnitsInMonetaryUnit: $0.divisor,
+//                                currencyCode: $0.currency)
+//        }?.toString() ?? ""
+//        
         self.init(title: item.title.isEmpty ? Localization.Strings.notAvailable : item.title,
                   subtitle: NumberFormatter.percentFormatter.string(from: item.value as NSNumber) ?? "",
                   icon: .styledImage(identifier: "jewelry-box"))

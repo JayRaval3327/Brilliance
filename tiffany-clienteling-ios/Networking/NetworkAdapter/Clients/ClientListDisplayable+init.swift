@@ -88,6 +88,7 @@ extension ClientListDisplayable {
             self.init(id: id,
                       listInfo: listInfo,
                       members: members,
+                      filters: result.filters.map { [FilterData(from: $0.availableClientlistFilters)] } ?? [],
                       totalNumberOfClients: iClientList.totalMembers ?? members.count,
                       sortItems: sortItems,
                       selectedSortValue: selectedSortValue,
@@ -95,6 +96,19 @@ extension ClientListDisplayable {
         }
     }
 }
+extension FilterData {
+    init(from clientListFilters: [AvailableClientlistFilter]) {
+        self.init(title: "",
+                  pluralTitleFormat: "",
+                  viewBuilder: .selectionFilter(SelectionFilter(id: "selectedFilter",
+                                                                filterItems: clientListFilters.map {
+            .init(displayName: $0.display, value: $0.key)
+        },
+                                                                selectionMode: .multiple,
+                                                                required: false)) )
+    }
+}
+
 extension ClientListDisplayable {
     init(_ list: ClientListDisplayableInitializable, listType: ListType, totalMembers: Int?) {
         let info = ListInfo(title: list.title,
