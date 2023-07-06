@@ -786,6 +786,7 @@
 		F221EBC42A029017005355F6 /* MockClient360Adapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F221EBBA2A029017005355F6 /* MockClient360Adapter.swift */; };
 		F237E7162A3F6059004A275D /* ListStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E7142A3F6059004A275D /* ListStatView.swift */; };
 		F237E7172A3F6059004A275D /* PagedTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E7152A3F6059004A275D /* PagedTabView.swift */; };
+		F23BF4D62A5704EF00130F38 /* GoogleService-Info-Dev.plist in Resources */ = {isa = PBXBuildFile; fileRef = F23BF4D52A5704EF00130F38 /* GoogleService-Info-Dev.plist */; };
 		F23C7DB32A1A3CA900EF22C5 /* SMSComposerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */; };
 		F23C7DB42A1A3CA900EF22C5 /* SMSComposerScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */; };
 		F23C7DB62A1A3CA900EF22C5 /* SMSComposerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */; };
@@ -872,7 +873,6 @@
 		F29F85672A24DA8F007F8938 /* NotesAndPreferencesTabFormScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85612A24DA8F007F8938 /* NotesAndPreferencesTabFormScene.swift */; };
 		F29F85682A24DA8F007F8938 /* NotesAndPreferencesTabFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85622A24DA8F007F8938 /* NotesAndPreferencesTabFormView.swift */; };
 		F29F85692A24DA8F007F8938 /* NotesAndPreferencesTabFormViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85632A24DA8F007F8938 /* NotesAndPreferencesTabFormViewModel.swift */; };
-		F29F856C2A2658BC007F8938 /* GoogleService-Info-Dev.plist in Resources */ = {isa = PBXBuildFile; fileRef = F29F856B2A2658BC007F8938 /* GoogleService-Info-Dev.plist */; };
 		F2A604ED2A4C361400495639 /* InjectionModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A604EC2A4C361400495639 /* InjectionModifier.swift */; };
 		F2A8828B2A0A919D00EDCC5F /* JewelryBoxRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A8828A2A0A919D00EDCC5F /* JewelryBoxRouter.swift */; };
 		F2A882922A0B8F8700EDCC5F /* FiltersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A882912A0B8F8700EDCC5F /* FiltersView.swift */; };
@@ -899,6 +899,7 @@
 		F2CC81D12A2F51AE0030DC17 /* ScrollableTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CC81CC2A2F51AE0030DC17 /* ScrollableTabView.swift */; };
 		F2CC81D22A2F51AE0030DC17 /* NotesAndPreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CC81CD2A2F51AE0030DC17 /* NotesAndPreferencesView.swift */; };
 		F2CC81D32A2F51AE0030DC17 /* NotesAndPreferencesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CC81CF2A2F51AE0030DC17 /* NotesAndPreferencesViewModel.swift */; };
+		F2D8AD3E2A57108C006683E7 /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D8AD3D2A57108C006683E7 /* ImageCache.swift */; };
 		F2E5D1742A309F7F0000604D /* GenericFormFieldRule+FormFieldRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1662A309F7F0000604D /* GenericFormFieldRule+FormFieldRule.swift */; };
 		F2E5D1752A309F7F0000604D /* FormSchemaField+Title.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1672A309F7F0000604D /* FormSchemaField+Title.swift */; };
 		F2E5D1762A309F7F0000604D /* FormSchemaField+Placeholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1682A309F7F0000604D /* FormSchemaField+Placeholder.swift */; };
@@ -1727,6 +1728,7 @@
 		F221EBBA2A029017005355F6 /* MockClient360Adapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockClient360Adapter.swift; sourceTree = "<group>"; };
 		F237E7142A3F6059004A275D /* ListStatView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ListStatView.swift; sourceTree = "<group>"; };
 		F237E7152A3F6059004A275D /* PagedTabView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PagedTabView.swift; sourceTree = "<group>"; };
+		F23BF4D52A5704EF00130F38 /* GoogleService-Info-Dev.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Dev.plist"; sourceTree = "<group>"; };
 		F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewController.swift; sourceTree = "<group>"; };
 		F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerScene.swift; sourceTree = "<group>"; };
 		F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewModel.swift; sourceTree = "<group>"; };
@@ -1844,7 +1846,6 @@
 		F29F85612A24DA8F007F8938 /* NotesAndPreferencesTabFormScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesTabFormScene.swift; sourceTree = "<group>"; };
 		F29F85622A24DA8F007F8938 /* NotesAndPreferencesTabFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesTabFormView.swift; sourceTree = "<group>"; };
 		F29F85632A24DA8F007F8938 /* NotesAndPreferencesTabFormViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesTabFormViewModel.swift; sourceTree = "<group>"; };
-		F29F856B2A2658BC007F8938 /* GoogleService-Info-Dev.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Dev.plist"; sourceTree = "<group>"; };
 		F2A604EC2A4C361400495639 /* InjectionModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InjectionModifier.swift; sourceTree = "<group>"; };
 		F2A8828A2A0A919D00EDCC5F /* JewelryBoxRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxRouter.swift; sourceTree = "<group>"; };
 		F2A882912A0B8F8700EDCC5F /* FiltersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiltersView.swift; sourceTree = "<group>"; };
@@ -1871,6 +1872,7 @@
 		F2CC81CC2A2F51AE0030DC17 /* ScrollableTabView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScrollableTabView.swift; sourceTree = "<group>"; };
 		F2CC81CD2A2F51AE0030DC17 /* NotesAndPreferencesView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesView.swift; sourceTree = "<group>"; };
 		F2CC81CF2A2F51AE0030DC17 /* NotesAndPreferencesViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesViewModel.swift; sourceTree = "<group>"; };
+		F2D8AD3D2A57108C006683E7 /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
 		F2E5D1662A309F7F0000604D /* GenericFormFieldRule+FormFieldRule.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GenericFormFieldRule+FormFieldRule.swift"; sourceTree = "<group>"; };
 		F2E5D1672A309F7F0000604D /* FormSchemaField+Title.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "FormSchemaField+Title.swift"; sourceTree = "<group>"; };
 		F2E5D1682A309F7F0000604D /* FormSchemaField+Placeholder.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "FormSchemaField+Placeholder.swift"; sourceTree = "<group>"; };
@@ -2883,6 +2885,7 @@
 		F23C7DAA2A1A3C8A00EF22C5 /* SMSComposer */ = {
 			isa = PBXGroup;
 			children = (
+				F2D8AD3D2A57108C006683E7 /* ImageCache.swift */,
 				F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */,
 				F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */,
 				F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */,
@@ -3189,7 +3192,7 @@
 		F28F402F29FAD61C00CF9D78 /* Dev */ = {
 			isa = PBXGroup;
 			children = (
-				F29F856B2A2658BC007F8938 /* GoogleService-Info-Dev.plist */,
+				F23BF4D52A5704EF00130F38 /* GoogleService-Info-Dev.plist */,
 				F28F403029FAD61C00CF9D78 /* ConfigDev.xcconfig */,
 			);
 			path = Dev;
@@ -3521,7 +3524,7 @@
 				F28F42D029FAD61E00CF9D78 /* ConfigStaging.xcconfig in Resources */,
 				F221EBAC2A02878A005355F6 /* GoogleService-Info-Prod.plist in Resources */,
 				F2AF3B422A447BA600FE22B4 /* SF-Pro-Display-Regular.otf in Resources */,
-				F29F856C2A2658BC007F8938 /* GoogleService-Info-Dev.plist in Resources */,
+				F23BF4D62A5704EF00130F38 /* GoogleService-Info-Dev.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4104,6 +4107,7 @@
 				F21CF1A02A54720F00C9B13B /* PatchAsset.swift in Sources */,
 				F21CF1392A54720F00C9B13B /* ClientPreferencesJSendSuccess.swift in Sources */,
 				F21CEFF12A54720E00C9B13B /* SortDirection.swift in Sources */,
+				F2D8AD3E2A57108C006683E7 /* ImageCache.swift in Sources */,
 				F21CF16E2A54720F00C9B13B /* Sort.swift in Sources */,
 				F21CF23F2A54721000C9B13B /* NewslettersControllerFindAll.swift in Sources */,
 				F21CF0F52A54720F00C9B13B /* UpdateManualDateInteraction.swift in Sources */,
@@ -4748,7 +4752,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
@@ -4789,7 +4793,7 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
@@ -4809,7 +4813,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
@@ -4947,7 +4951,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
@@ -4991,7 +4995,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
@@ -5032,7 +5036,7 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
@@ -5053,7 +5057,7 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
@@ -5073,7 +5077,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
@@ -5092,7 +5096,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
@@ -5176,9 +5180,9 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = W8ZYKW4UT7;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = KUNVX46TMX;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Tiffany Clienteling Dev";
@@ -5198,10 +5202,10 @@
 				);
 				MACH_O_TYPE = mh_execute;
 				MARKETING_VERSION = 0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.balink.brilliance.dev;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tiffany.brilliance.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Tiffany Brilliance Development";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Tiffany Brilliance DEV - exp 2024Jun28";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
@@ -5220,7 +5224,7 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
@@ -5240,7 +5244,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;

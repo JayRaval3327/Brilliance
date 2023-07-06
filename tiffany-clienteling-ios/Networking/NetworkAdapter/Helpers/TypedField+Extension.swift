@@ -55,7 +55,7 @@ extension MaisonKit.TypedValue {
         case .typedValueNumber(let val):
             self = .text(lines: [val.value.map { "\($0)" } ?? "N/A"])
         case .typedValuePicklist(let val):
-            var value = val.value
+            var value = val.picklistOptions?.first { $0.value == val.value }?.label
             value = value?.replacingOccurrences(of: "field.emptyValue", with: Localization.Strings.notAvailable)
             self = .text(lines: [value ?? Localization.Strings.notAvailable])
         case .typedValueText(let val):

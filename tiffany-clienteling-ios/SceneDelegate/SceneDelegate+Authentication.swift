@@ -51,7 +51,13 @@ extension SceneDelegate: CoordinatorAuthenticationDelegate {
                                           scopes: [.openId, .profile, "offline_access"],
                                           redirectURL: URL(string: Config.default.returnURL)!,
                                           presentingController: presentingController,
-                                          completion: { result in
+                                          completion: { [weak self] result in
+            if let error = result.error {
+                self?.alertPresenter?.presentAlert(presentingController: presentingController,
+                                                   title: "Error",
+                                                   message: error.localizedDescription,
+                                                   actions: [.confirm(title: "OK")])
+            }
             loginResult(result.error)
         })
     }

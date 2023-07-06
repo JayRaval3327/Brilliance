@@ -9,7 +9,7 @@
 import Foundation
 
 struct DEV {
-    static let appId: OptionalConfigValue = "1:139933737441:ios:908c6ec0c012a0e0c472a0"
+    static let appId: OptionalConfigValue = "1:817663004794:ios:324a8c80cc4bd362546bc3"
 }
 
 struct UAT {
@@ -24,12 +24,13 @@ struct Prod {
     static let appId: OptionalConfigValue = ""
 }
 struct Constants {
-    static let firebaseCLIToken = "1//03e8KO-LAFQsSCgYIARAAGAMSNwF-L9Irmxz3RGUVpsvsSw9e_xLLoYrnz1hlsJjszLutTwmY6Z9GYjcH2spT11RyfyDUef704oo"
+//    static let firebaseCLIToken = "1//03e8KO-LAFQsSCgYIARAAGAMSNwF-L9Irmxz3RGUVpsvsSw9e_xLLoYrnz1hlsJjszLutTwmY6Z9GYjcH2spT11RyfyDUef704oo"
+    static let firebaseCLIToken = "1//03I3Li41c9sUjCgYIARAAGAMSNwF-L9IrdL445WkZxZzgsr7MAx4OJAFRqS11mT6QRkXlWh34uJiNpI72rCJ7fCyx7I9eImZW5yU"
     static let XCWorkspaceName = "tiffany-clienteling-ios.xcworkspace"
     static let XCProjectName = "tiffany-clienteling-ios.xcodeproj"
     static let exportOptions: [String: Any] = [
         "provisioningProfiles": [
-            "com.balink.brilliance.dev": "Tiffany Brilliance Development"
+            "com.tiffany.brilliance.dev": "Tiffany Brilliance DEV - exp 2024Jun28"
         ]
     ]
 }

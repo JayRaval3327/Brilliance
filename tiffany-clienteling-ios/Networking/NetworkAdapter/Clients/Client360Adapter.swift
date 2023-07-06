@@ -80,26 +80,34 @@ extension NetworkAdapter: Client360Adapter {
 
     func createDynamicView(clientID: String) -> AnyPublisher<DynamicViewDisplayable, Error> {
         return self.updateSpendingBreakdown(for: clientID)
-            .tryMap { result in
-                switch result {
-                case .failure(let error): throw error
-                case .success(let breakdown):
-                    let breakdownPricingItem = breakdown.spendingBreakdown?.compactMap { entry -> BreakdownMultiValueCircular? in
-                        guard case .breakdownMultiValueCircular(let item) = entry else {
-                            return nil
+            .map { result in
+                let pushJewelryBoxScene = ActionType.sceneProvider(sceneFactory: { _ in
+                    JewelryBoxScene(clientID: clientID).eraseToAnyScene()
+                }, preferredPresentationStyle: .push)
+                let items: [Client360Displayable.JewelryBoxItem] = {
+                    switch result {
+                    case .failure:
+                        return []
+                    case .success(let breakdown):
+                        let breakdownPricingItem = breakdown.spendingBreakdown?.compactMap { entry -> BreakdownMultiValueCircular? in
+                            guard case .breakdownMultiValueCircular(let item) = entry else {
+                                return nil
+                            }
+                            return item
+                        }.first
+                        return breakdownPricingItem?.items.map(Client360Displayable.JewelryBoxItem.init) ?? []
+                    }
+                }()
+                
+                return DynamicViewDisplayable { performAction in
+                    if !items.isEmpty {
+                        Client360JewerlyBoxView(items: items) {
+                            performAction(pushJewelryBoxScene)
                         }
-                        return item
-                    }.first
-                    
-                    return DynamicViewDisplayable(makeView: { performActionType in
-                        Client360JewerlyBoxView(items: breakdownPricingItem?.items.map { .init(item: $0) } ?? []) {
-                            performActionType(.sceneProvider(sceneFactory: { _ in
-                                JewelryBoxScene(clientID: clientID).eraseToAnyScene()
-                            }, preferredPresentationStyle: .push))
-                        }
-                    })
+                    }
                 }
             }
+            .setFailureType(to: Error.self)
             .eraseToAnyPublisher()
     }
 

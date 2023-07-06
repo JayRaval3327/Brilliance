@@ -72,7 +72,7 @@ extension NetworkAdapter: ClientListAdapter {
     func getClientListMembers(listID: String, tabID: String?, filters: MaisonKit.SelectedFilters?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayableResultPublisher {
         let apiSort: SortKeyValue? = sortBy.map { return SortKeyValue(string: $0) }
         return self.networking.clientListsControllerFindOne(listId: listID,
-                                                            filters: nil,
+                                                            filters: filters?.first?.value.joined(separator: ","),
                                                             pageSize: 200,
                                                             cursor: cursor,
                                                             sort: apiSort,

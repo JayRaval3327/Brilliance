@@ -12,12 +12,12 @@ import MessageUI
 public struct MessageData {
     let recipients: [String]
     let content: String
-    let assets: [URL]
+    let assets: [Data]
     /// Creates an instance of `MessageData`
     /// - Parameters:
     ///   - recipients: The recipients of the message
     ///   - content: The content of the message
-    public init(recipients: [String], content: String, assets: [URL]) {
+    public init(recipients: [String], content: String, assets: [Data]) {
         self.recipients = recipients
         self.content = content
         self.assets = assets
@@ -43,11 +43,7 @@ struct SMSComposerScene: Scene {
 
         controller.recipients = self.messageData.recipients
         controller.body = self.messageData.content
-        if MFMessageComposeViewController.canSendAttachments() {
-            self.messageData.assets.forEach { url in
-                controller.addAttachmentURL(url, withAlternateFilename: nil)
-            }
-        }
+        controller.attachAssetsIfPossible(assets: self.messageData.assets)
         controller.viewModel = SMSComposerViewModel(onDone: self.onDone)
     }
 }

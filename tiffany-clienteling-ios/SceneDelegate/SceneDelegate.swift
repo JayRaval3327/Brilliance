@@ -50,6 +50,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                                           onDone: descriptor.onDone,
                                           onCancel: descriptor.onCancel)
         }
+        
+        registry.registerScene { (descriptor: SMSComposerRouteDescriptor) in
+            return SMSComposerScene(messageData: MessageData(from: descriptor.messageData), onDone: descriptor.onDone)
+        }
 
         let createMainController: () -> UIViewController = {
             let controller = self.createMainController(factory: factory, styleContainer: styleContainer)
@@ -243,5 +247,33 @@ extension SceneDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         self.handleNotification(content: response.notification.request.content)
         completionHandler()
+    }
+}
+
+extension Mirror {
+    static func match<T>(for thing: Any,
+                         name: String,
+                         matching: T.Type = T.self) -> T? {
+        return Mirror(reflecting: thing).children.first { $0.label == name }?.value as? T
+    }
+    func match<T>(name: String,
+                  matching: T.Type = T.self) -> T? {
+        self.children.first { $0.label == name }?.value as? T
+    }
+}
+
+extension MessageData {
+    private struct Constants {
+        static let messageContentKey = "content"
+        static let messageRecipientsKey = "recipients"
+    }
+    
+    init(from messageData: MaisonKit.MessageData) {
+        let reflection = Mirror(reflecting: messageData)
+        let message: String = reflection.match(name: Constants.messageContentKey) ?? ""
+        let recipients: [String] = reflection.match(name: Constants.messageRecipientsKey) ?? []
+        self.init(recipients: recipients,
+                  content: message,
+                  assets: ImageCache.shared.getCurrentImageDatas())
     }
 }

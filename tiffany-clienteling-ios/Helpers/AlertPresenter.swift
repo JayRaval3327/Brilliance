@@ -44,8 +44,9 @@ struct AlertAction {
         return AlertAction(title: Labels.alertNoButtonText, style: .cancel) {}
     }
     
-    static func confirm(perform action: @escaping () -> Void) -> AlertAction {
-        return AlertAction(title: Labels.alertNoButtonText, action: action)
+    static func confirm(title: String = Labels.alertYesButtonText,
+                        perform action: @escaping () -> Void = { }) -> AlertAction {
+        return AlertAction(title: Labels.alertYesButtonText, action: action)
     }
 }
 
@@ -94,6 +95,22 @@ final class AlertPresenter {
         self.topViewController?.present(controller, animated: true, completion: nil)
     }
     
+    func presentAlert(presentingController: UIViewController,
+                      title: String,
+                      message: String? = nil,
+                      actions: [AlertAction]?) {
+        let controller = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        if let actions {
+            for action in actions {
+                controller.addAction(UIAlertAction(title: action.title,
+                                                   style: .default) { _ in
+                    self.handleActionType(actionType: action.type)
+                })
+            }
+        }
+        presentingController.present(controller, animated: true)
+    }
+
     private var topViewController: UIViewController? {
         UIApplication.shared.topViewController(windowScene: self.windowScene)
     }

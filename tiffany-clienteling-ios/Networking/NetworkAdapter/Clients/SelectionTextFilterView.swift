@@ -79,7 +79,7 @@ struct SelectionTextFilterView: View {
         case .single:
             SelectionListView(
                 items: self.filterItems,
-                selection: self.singleItemSelectionBinding,
+                selection: .constant(self.selectedItemIds.first),
                 rowStylistIdentifier: "form-type-select",
                 rowContent: self.buildItemView
             )
@@ -87,32 +87,19 @@ struct SelectionTextFilterView: View {
         case .multiple:
             SelectionListView(
                 items: self.filterItems,
-                selection: self.multipleItemSelectionBinding,
+                selection: .constant(Set(self.selectedItemIds)),
                 rowStylistIdentifier: "form-type-select",
                 rowContent: self.buildItemView
             )
             .environment(\.editMode, .constant(.active))
         }
     }
-    
-    private var singleItemSelectionBinding: Binding<FilterValue?> {
-        return Binding {
-            return self.selectedItemIds.first
-        } set: { _ in }
-    }
-
-    private var multipleItemSelectionBinding: Binding<Set<FilterValue>> {
-        return Binding {
-            return (Set(self.selectedItemIds))
-        } set: { _ in  }
-    }
 
     private func buildItemView(item: Item) -> some View {
         Button {
             self.onSelect(item)
         } label: {
-            Text(item.displayName)
-                .style("title")
+            Text.title(item.displayName)
                 .padding()
                 .frame(maxWidth: .infinity, alignment: .leading)
         }

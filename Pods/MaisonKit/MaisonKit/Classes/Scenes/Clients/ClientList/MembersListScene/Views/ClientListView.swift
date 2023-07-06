@@ -83,6 +83,8 @@ public struct ClientListView: View {
                     if let headerView {
                         headerView.eraseToAnyView()
                     }
+                    self.buildHeader(memberCount: 0)
+                        .addStyledRowDivider()
                     AuxiliaryView(viewModel: self.emptyMembersViewModel)
                 }
             }.buildContent { members in

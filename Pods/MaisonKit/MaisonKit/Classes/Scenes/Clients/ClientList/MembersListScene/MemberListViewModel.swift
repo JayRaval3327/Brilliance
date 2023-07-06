@@ -53,7 +53,7 @@ public final class MemberListViewModel: ObservableObject {
         return !self.sortItems.isEmpty && self.dataSource.value?.hasMembers == true
     }
     var shouldShowFilterButton: Bool {
-        return !self.filters.isEmpty && self.dataSource.value?.hasMembers == true
+        return !self.filters.isEmpty
     }
     private var sortItems: [SortItem] {
         return self.dataSource.value?.sortItems ?? []

@@ -23,4 +23,11 @@ final class SMSComposerViewController: MFMessageComposeViewController, MFMessage
     func messageComposeViewController(_ controller: MFMessageComposeViewController, didFinishWith result: MessageComposeResult) {
         self.viewModel.didFinish(with: result, for: controller)
     }
+    
+    func attachAssetsIfPossible(assets: [Data]) {
+        guard Self.canSendText() else { return }
+        for (index, data) in assets.enumerated() {
+            self.addAttachmentData(data, typeIdentifier: "image/png", filename: "\(index).png")
+        }
+    }
 }
