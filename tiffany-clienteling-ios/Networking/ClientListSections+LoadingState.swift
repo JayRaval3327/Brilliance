@@ -32,3 +32,25 @@ extension ClientListSections {
         return ClientListSections(personal: personal, allSections: [hq, ClientListSectionPresentable(clientListSectionDisplayable: manager, builder: .featured)])
     }()
 }
+
+extension ClientListDisplayable {
+    static var featuredListLoadingStateDisplayable: ClientListDisplayable {
+        return ClientListDisplayable(id: UUID().uuidString,
+                                     listInfo: ClientListDisplayable.ListInfo(title: "Some list title",
+                                                                              subtitle: nil,
+                                                                              backgroundImage: .url(URL(string: "https://www.example.com")!),
+                                                                              variant: nil),
+                                     members: nil,
+                                     totalNumberOfClients: 300)
+    }
+
+    static var personalListLoadingStateDisplayable: ClientListDisplayable {
+        return ClientListDisplayable(id: UUID().uuidString,
+                                     listInfo: ClientListDisplayable.ListInfo(title: "Some list title",
+                                                                              subtitle: nil,
+                                                                              backgroundImage: nil,
+                                                                              variant: nil),
+                                     members: nil,
+                                     totalNumberOfClients: 300)
+    }
+}

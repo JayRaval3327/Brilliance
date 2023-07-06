@@ -32,6 +32,7 @@ final class LoadableClientListStore: LoadableClientListStoring {
         self.loadableStore.deleteClientList(listId: listId)
     }
 
+    // swiftlint:disable:next function_parameter_count
     func fetchClientListMembers(
         clientListId: ListID,
         tabID: String?,
@@ -62,27 +63,5 @@ final class LoadableClientListStore: LoadableClientListStoring {
 
     func upsertClientList(listId: ListID?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
         return self.store.upsertClientList(listId: listId, sectionID: sectionID, context: context)
-    }
-}
-
-extension ClientListDisplayable {
-    static var featuredListLoadingStateDisplayable: ClientListDisplayable {
-        return ClientListDisplayable(id: UUID().uuidString,
-                                     listInfo: ClientListDisplayable.ListInfo(title: "Some list title",
-                                                                              subtitle: nil,
-                                                                              backgroundImage: .url(URL(string: "https://www.example.com")!),
-                                                                              variant: nil),
-                                     members: nil,
-                                     totalNumberOfClients: 300)
-    }
-
-    static var personalListLoadingStateDisplayable: ClientListDisplayable {
-        return ClientListDisplayable(id: UUID().uuidString,
-                                     listInfo: ClientListDisplayable.ListInfo(title: "Some list title",
-                                                                              subtitle: nil,
-                                                                              backgroundImage: nil,
-                                                                              variant: nil),
-                                     members: nil,
-                                     totalNumberOfClients: 300)
     }
 }
