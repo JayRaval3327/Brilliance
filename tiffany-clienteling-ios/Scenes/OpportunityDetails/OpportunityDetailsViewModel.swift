@@ -12,6 +12,8 @@ import MaisonKit
 final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
 
     private let router: OpportunityDetailsRouter
+     
+    @Published var alertContext: AlertContext?
     
     private var clientId : String
     private var opportunityId : String
@@ -19,6 +21,10 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     @Inject private var adapter: OpportunitiesAdapter
     
     private var task: Task<Void, Never>?
+    
+    private enum Labels {
+        static let opportunityUpdateSuccessText = MKLocalizedString("opprtunity.update.success", comment: "Text to show when the opportunity was updated successfully")
+    }
     
     init(clientId: String,
          opportunityId: String,
@@ -33,6 +39,7 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     func presentEditOpportunityForm() {
         self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId){ [weak self] didSave, opportunityID in
             if didSave{
+                ToastView.show(text: Labels.opportunityUpdateSuccessText, style: .success)
                 self?.opportunityId = opportunityID
                 self?.fetchForm()
             }
@@ -44,6 +51,26 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
             await self.fetchDynamicForm()
             task = nil
         }
+    }
+    
+    func presentAddProductScreen() {
+        self.router.presentAddProductScreen(opportunityId: opportunityId ?? ""){ didSave in
+            if didSave{
+//                ToastView.show(text: Labels.productSuccessText, style: .success)
+            }
+        }
+    }
+    
+    func didTapDelete() {
+//        let secondaryButton = AlertContext.Button(
+//            title: La bels.alertConfirmationDeleteButtonTitle,
+//            style: .destructive { [weak self] in self?.deleteClientPreference() }
+//        )
+//        self.alertContext = AlertContext(
+//            title: Labels.alertConfirmationDeleteTitle,
+//            message: Labels.alertConfirmationDeleteMessage,
+//            secondaryButton: secondaryButton
+//        )
     }
     
     @MainActor

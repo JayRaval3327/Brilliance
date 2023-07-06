@@ -18,13 +18,13 @@ final class AddProductViewModel: ObservableObject {
     
     private var searchSubscription: AnyCancellable?
     
+    @Inject private var adapter: OpportunitiesAdapter
+    
     @Published var searchText = ""
         
     enum EditResult {
         case save(success: Bool)
     }
-    
-    @Inject private var adapter: ProductCuratorAdapter
     
     
     init(opportunityId : String,
@@ -41,6 +41,10 @@ final class AddProductViewModel: ObservableObject {
         self.router.presentScanBarcode { [router] reference in
             //            router.presentProductDetails(context: .product(productId: reference, masterId: nil))
         }
+    }
+    
+    func getProduct(){
+        self.adapter.searchProduct(sku: self.searchText)
     }
     
     func didTapNext(){

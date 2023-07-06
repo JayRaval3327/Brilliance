@@ -41,6 +41,9 @@ final class OpportunityFormViewController: StylableViewController<OpportunityFor
             self?.viewModel.didTapClose()
         }))
         
+//        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.nextTitle), action: { [weak self] in
+//            self?.viewModel.presentAddProductScreen()
+//        }))
         self.configureTrailingBarButtons()
     }
     

@@ -6,3 +6,13 @@
 //
 
 import Foundation
+
+struct OpportunityProductDisplayable {
+    
+    let products: [Product]
+    
+    init(products: [Product]) {
+        self.products = products
+    }
+
+}

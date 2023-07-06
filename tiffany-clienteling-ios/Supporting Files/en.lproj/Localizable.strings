@@ -199,3 +199,12 @@
 "product-details.title" = "Product Details";
 /* Title for the navigation bar button that adds product to opportunity */
 "product-details.navigationBar.trailing.add.title" = "Add";
+
+/* Title of the delete list button */
+"opprtunity.edit.button.delete" = "Delete Opprtunity";
+/* Title for the toast shown when edit opportunity success */
+"opprtunity.update.success" = "Updated opportunity successfully";
+
+"opprtunity-details.product.title" = "Products";
+
+"opprtunity-details.add.product.button.title" = "Add";

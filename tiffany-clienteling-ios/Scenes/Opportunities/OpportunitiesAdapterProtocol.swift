@@ -13,7 +13,7 @@ protocol OpportunitiesAdapter {
     func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, ErrorDisplayable>, Error>
     func getOpprtunityForm(clientId: String, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
     func upsertOpportunity(clientID: String, opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
-    //    func getOpprtunityDetailsForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, ErrorDisplayable>, Error>
+    func searchProduct(sku: String) //-> AnyPublisher<Result<Product, ErrorDisplayable>, Never>
 }
 
 extension NetworkAdapter: OpportunitiesAdapter {
@@ -24,7 +24,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
             .mapToResultViewModel { result in
                 switch result {
                 case .success(let opportunity):
-                    return ClientOpportunitiesDisplayable(id: clientID, opportunities: opportunity.opportunities ?? [])
+                    return ClientOpportunitiesDisplayable(opportunities: opportunity.opportunities ?? [])
                 case .failure(let failure):
                     throw failure
                 }
@@ -67,10 +67,6 @@ extension NetworkAdapter: OpportunitiesAdapter {
         }
     }
     
-    //    func getOpprtunityDetailsForm(clientId: String, opportunityId: String) -> AnyPublisher<Result<DynamicOpportunityFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-    //
-    //    }
-    
     private func buildSchemaPublisher(clientId: String, opportunityId: String?) -> AnyPublisher<FormSchema, Error> {
         if let opportunityId{
             return self.networking.opportunitiesControllerGetFormSchemaByResourceId(opportunityId: opportunityId,
@@ -83,6 +79,19 @@ extension NetworkAdapter: OpportunitiesAdapter {
                                                                     acceptLanguage: nil)
         .unwrapDefaultSuccessResponse()
         .eraseToAnyPublisher()
+    }
+    
+    
+    func searchProduct(sku: String) {
+
+        let publisher = networking.productsControllerScanProductBySKU(sku: sku)
+            .unwrapDefaultSuccessResponse()
+            .map { $0.data.result }
+            .mapToFutureViewModel { response in
+                print(response)
+//                return OpportunityProductDisplayable(products: [response.data.result])
+            }
+        print(publisher)
     }
     
     @discardableResult

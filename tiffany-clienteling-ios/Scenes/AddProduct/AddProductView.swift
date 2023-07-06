@@ -31,7 +31,6 @@ struct AddProductView: View {
             buildScanProductButton()
             Spacer()
         }
-        
     }
     
     @ViewBuilder

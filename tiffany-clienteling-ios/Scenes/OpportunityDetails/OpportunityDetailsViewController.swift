@@ -34,7 +34,7 @@ final class OpportunityDetailsViewController: StylableViewController<Opportunity
     }
     
     private func buildStylistIdentifier(identifier: String) -> StylistIdentifier {
-        let navBarIdentifier: String = StylistIdentifier.buildFullIdentifier(for: "navbar-list", variant: nil)
+        let navBarIdentifier: String = StylistIdentifier.buildFullIdentifier(for: "navbar", variant: nil)
         let path = StylistIdentifier.Path(navBarIdentifier)
         return StylistIdentifier(identifier).within(path)
     }

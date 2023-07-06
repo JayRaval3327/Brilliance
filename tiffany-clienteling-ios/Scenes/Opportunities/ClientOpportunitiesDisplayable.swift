@@ -9,43 +9,17 @@ import Foundation
 import MaisonKit
 import MaisonKitUI
 
-struct ClientOpportunitiesDisplayable: Identifiable {
-    /// The client ID.
-    let id: String
+struct ClientOpportunitiesDisplayable: Codable {
+    
     let opportunities: [ClientOpportunity]
 
-    public init(id: String,
-                opportunities: [ClientOpportunity] = []) {
-        self.id = id
+    public init(opportunities: [ClientOpportunity] = []) {
         self.opportunities = opportunities
     }
 }
 
-
-struct Opportunity: Identifiable {
-
-    /// The opportunity ID.
-    let id: String
-    let title: String
-    let description: String
-    let amount: String
-    let tag: String
-//    let tags: [TagFactory]
-
-    public init(id: String,
-                title: String,
-                description: String,
-                amount: String,
-                tag: String) {
-        self.id = id
-        self.title = title
-        self.description = description
-        self.amount = amount
-        self.tag = tag
-//        var tags = segments.map { TagFactory(title: $0, style: .secondary) }
-//        if isMyCustomer {
-//            tags.append(TagFactory(makeView: { Tag.mine }))
-//        }
-//        self.tags = tags
+extension ClientOpportunitiesDisplayable {
+    static var loading: Self {
+        return ClientOpportunitiesDisplayable(opportunities: [ClientOpportunity(closeDate: UTCDate(value: .now), id: "loading Content", name: "loading Content")])
     }
 }

@@ -25,7 +25,7 @@ final class AddProductViewController: StylableViewController<AddProductView> {
             self.searchController?.searchBarPlaceholder = Labels.searchBarPlaceholder
             self.searchController?.obscuresBackgroundDuringPresentation = false
             self.searchController?.searchResultsUpdater = self
-            self.searchController?.delegate = self
+            self.searchController?.searchBar.delegate = self
             self.navigationItem.searchController = self.searchController
         }
     }
@@ -43,29 +43,21 @@ final class AddProductViewController: StylableViewController<AddProductView> {
         self.searchController?.isPresentedInModalContext = true
         self.searchController?.styleSearchBar()
         
-        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.nextTitle), action: { [weak self] in
+//        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.nextTitle), action: { [weak self] in
 //            self?.viewModel.didTapSave()
-            self?.viewModel.didTapNext()
-        }))
+//            self?.viewModel.didTapNext()
+//        }))
+    }
+}
+
+extension AddProductViewController: UISearchBarDelegate{
+    func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
+        viewModel.getProduct()
     }
 }
 
 extension AddProductViewController: UISearchResultsUpdating {
     func updateSearchResults(for searchController: UISearchController) {
-        print(searchController.searchBar.text ?? "")
         self.viewModel.searchText = searchController.searchBar.text ?? ""
-    }
-    
-}
-
-extension AddProductViewController: UISearchControllerDelegate {
-    func willDismissSearchController(_ searchController: UISearchController) {
-    }
-
-    func didPresentSearchController(_ searchController: UISearchController) {
-        self.viewModel.startListeningToSearchTextUpdates()
-    }
-
-    func willPresentSearchController(_ searchController: UISearchController) {
     }
 }

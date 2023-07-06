@@ -18,19 +18,25 @@ struct OpportunitiesView: View {
     }
     
     var body: some View {
-        MKList {
-            Spacer().frame(height: 10)
-            ResultStateViewBuilder(result: viewModel.clientOpportunities)
-                .buildContent { displayable in
-                    self.buildOpportunityList(opportunities: displayable.opportunities)
-                }
-        }
+        mainView
     }
     
-    @ViewBuilder
-    private func buildOpportunityList(opportunities: [ClientOpportunity]) -> some View {
-        ForEach(opportunities, id: \.id) { opportunity in
-            self.buildOpportunityItems(opportunity: opportunity)
+    var mainView: some View {
+        ResultStateViewBuilder(result: self.viewModel.clientOpportunities)
+            .setLoadingView { displayable in
+                self.buildOpportunityList(clientOpprtunities: displayable ?? .loading)
+            }
+            .buildContent(self.buildOpportunityList)
+            .padding(.top)
+    }
+    
+    private func buildOpportunityList(clientOpprtunities: ClientOpportunitiesDisplayable) -> some View {
+        MKList {
+            ForEach(clientOpprtunities.opportunities, id: \.id) { opportunity in
+                self.buildOpportunityItems(opportunity: opportunity)
+            }
+        }.refreshable {
+            await self.viewModel.fetchOpportunities()
         }
     }
     
