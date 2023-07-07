@@ -109,9 +109,8 @@ public struct ProductInfo: View {
                                                             variant: "info")) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline, spacing: 2) {
-                    Text(verbatim: self.productName)
+                    Text.title(self.productName)
                         .fixedSize(horizontal: false, vertical: true)
-                        .style("title")
                     Spacer()
                     if let icon {
                         Button(icon: icon.icon, action: icon.action)

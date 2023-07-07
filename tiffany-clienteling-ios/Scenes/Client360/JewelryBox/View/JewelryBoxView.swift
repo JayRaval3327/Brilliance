@@ -55,6 +55,7 @@ struct JewelryBoxView: View {
         .refreshable {
             await self.viewModel.fetchData()
         }
+        .onDisappear(perform: self.viewModel.onDisappear)
     }
     
     @ViewBuilder
@@ -72,8 +73,12 @@ struct JewelryBoxView: View {
             self.buildToolbar()
             let columns = [GridItem(), GridItem()]
             LazyVGrid(columns: columns) {
-                ForEach(jewelryBox.orders) {
-                    self.buildPurchaseCard(purchase: $0)
+                ForEach(jewelryBox.orders) { order in
+                    Button {
+                        self.viewModel.didTapOrder(order: order)
+                    } label: {
+                        self.buildPurchaseCard(purchase: order)
+                    }
                 }
             }
             .padding(.horizontal)
@@ -88,13 +93,15 @@ struct JewelryBoxView: View {
                     .style("title")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            Button(action: self.viewModel.openSortScreen) {
-                MaisonKitImage(source: .styledImage(identifier: "icon-sort"))
-                    .frame(width: 20, height: 20)
-                Text(Labels.sortTitle)
+            if self.viewModel.isSortEnabled {
+                Button(action: self.viewModel.openSortScreen) {
+                    MaisonKitImage(source: .styledImage(identifier: "icon-sort"))
+                        .frame(width: 20, height: 20)
+                    Text(Labels.sortTitle)
+                }
+                .buttonStyle(.plain)
+                .style("button-toolbar/title")
             }
-            .buttonStyle(.plain)
-            .style("button-toolbar/title")
         }
         .padding(.horizontal)
     }
@@ -169,3 +176,40 @@ struct JewelryBoxView: View {
         .padding()
     }
 }
+
+#if DEBUG
+struct JewelryBoxView_Preview: PreviewProvider {
+    static var previews: some View {
+       Preview()
+    }
+    
+    struct Preview: View {
+        var viewModel = JewelryBoxViewModel(clientID: "", router: PreviewRouter())
+        var body: some View {
+            JewelryBoxView(viewModel: viewModel)
+                .environmentObject(Stylist.create())
+//                .inject {
+//                    Module { MockJewelryBoxAdapter() as JewelryBoxAdapter }
+//                }
+                .task {
+                    await viewModel.fetchData()
+                }
+        }
+    }
+    
+    struct PreviewRouter: JewelryBoxRouter {
+        func presentOrderDetails(orderID: String) {}
+        func presentPurchaseSort(sortItems: [SortItem], selectedSortValue: SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
+    }
+    
+    struct MockJewelryBoxAdapter: JewelryBoxAdapter {
+        func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter],
+                                      sort: MaisonKit.SortItem?,
+                                      clientID: String) async throws -> JewelryBoxDisplayable {
+            return JewelryBoxDisplayable.loadingStateOrders
+        }
+        
+        func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable { .loadingStateDisplayable }
+    }
+}
+#endif

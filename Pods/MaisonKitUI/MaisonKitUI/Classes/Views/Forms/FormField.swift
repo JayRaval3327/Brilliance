@@ -115,8 +115,7 @@ public struct FormField<Content: View>: View {
                         .frame(maxWidth: .infinity)
                     if let message {
                         StylableGroup("form-field-message") {
-                            Text(message)
-                                .style("title")
+                            Text.title(message)
                         }
                         .padding(.leading, self.padding.leading)
                         .padding(.trailing, self.padding.trailing)

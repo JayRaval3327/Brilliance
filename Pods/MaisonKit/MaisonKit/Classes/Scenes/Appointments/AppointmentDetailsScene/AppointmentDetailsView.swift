@@ -21,7 +21,7 @@ struct AppointmentDetailsView: View {
     }
 
     var body: some View {
-        GenericFormView(viewModel: self.viewModel)
+        GenericForm.FormView(viewModel: self.viewModel)
             .withFloatingActionView {
                 ResultStateViewBuilder(result: self.viewModel.displayable)
                     .setLoadingView {

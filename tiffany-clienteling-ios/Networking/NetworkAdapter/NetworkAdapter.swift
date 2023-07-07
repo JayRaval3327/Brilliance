@@ -21,7 +21,7 @@ final class NetworkAdapter {
     let clientOpportunitiesStore = IdentifiedAdapterStore<ClientOpportunities, String>()
     let searchProductSKUStore = IdentifiedAdapterStore<Product, String>()
     let clientSpendingBreakdownStore = IdentifiedAdapterStore<JewelleryBoxSpendingBreakdown, String>()
-    
+        
     enum NetworkLabels {
         static let generalServerError = MKLocalizedString("general-server-error", comment: "General server error to show")
     }

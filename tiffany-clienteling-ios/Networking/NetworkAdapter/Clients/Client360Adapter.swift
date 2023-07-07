@@ -9,7 +9,7 @@ import SwiftUI
 
 extension NetworkAdapter: Client360Adapter {
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
-        self.updateClientHeader(for: clientId)
+        return self.updateClientHeader(for: clientId)
             .mapToResultViewModel(responseMap: { response in
                 switch response {
                 case .success(let header):
@@ -21,7 +21,7 @@ extension NetworkAdapter: Client360Adapter {
 
     func getClientDetails(clientId: String) -> AnyPublisher<Result<Client360Displayable.Details, ErrorDisplayable>, Error> {
         let publisher = self.updateClientDetails(for: clientId)
-
+        
         return publisher.mapToResultViewModel { response in
             switch response {
             case .success(let details):
@@ -80,41 +80,55 @@ extension NetworkAdapter: Client360Adapter {
 
     func createDynamicView(clientID: String) -> AnyPublisher<DynamicViewDisplayable, Error> {
         return self.updateSpendingBreakdown(for: clientID)
-            .tryMap { result in
-                switch result {
-                case .failure(let error): throw error
-                case .success(let breakdown):
-                    let breakdownPricingItem = breakdown.spendingBreakdown?.compactMap { entry -> BreakdownMultiValueCircular? in
-                        guard case .breakdownMultiValueCircular(let item) = entry else {
-                            return nil
+            .map { result in
+                let pushJewelryBoxScene = ActionType.sceneProvider(sceneFactory: { _ in
+                    JewelryBoxScene(clientID: clientID).eraseToAnyScene()
+                }, preferredPresentationStyle: .push)
+                let items: [Client360Displayable.JewelryBoxItem] = {
+                    switch result {
+                    case .failure:
+                        return []
+                    case .success(let breakdown):
+                        let breakdownPricingItem = breakdown.spendingBreakdown?.compactMap { entry -> BreakdownMultiValueCircular? in
+                            guard case .breakdownMultiValueCircular(let item) = entry else {
+                                return nil
+                            }
+                            return item
+                        }.first
+                        return breakdownPricingItem?.items.map(Client360Displayable.JewelryBoxItem.init) ?? []
+                    }
+                }()
+                
+                return DynamicViewDisplayable { performAction in
+                    if !items.isEmpty {
+                        Client360JewerlyBoxView(items: items) {
+                            performAction(pushJewelryBoxScene)
                         }
-                        return item
-                    }.first
-                    
-                    return DynamicViewDisplayable(makeView: { performActionType in
-                        Client360JewerlyBoxView(items: breakdownPricingItem?.items.map { .init(item: $0) } ?? []) {
-                            performActionType(.sceneProvider(sceneFactory: { _ in
-                                JewelryBoxScene(clientID: clientID).eraseToAnyScene()
-                            }, preferredPresentationStyle: .push))
-                        }
-                    })
+                    }
                 }
             }
+            .setFailureType(to: Error.self)
             .eraseToAnyPublisher()
     }
 
     func getClientNavigationActions(clientId: String) -> AnyPublisher<[MenuAction], Never> {
-        var actions: [MenuAction] = [
-            .additionalInformationAction(clientId: clientId, clientName: nil),
-            .notesAndPreferencesAction(clientId: clientId),
-            .opportunitiesAction(clientId: clientId),
-            .jewelryBoxAction(clientID: clientId)
-        ]
-        if Features.manager.isEnabled(.bookAnAppointment) {
-            actions.append(.bookAppointmentAction(clientId: clientId))
-        }
-        
-        return Just(actions).eraseToAnyPublisher()
+        self.clientHeaderStore.retrieveOrCreatePublisher(objectID: clientId)
+            .map { result in
+                var actions: [MenuAction] = [
+                    .additionalInformationAction(clientId: clientId, clientName: nil),
+                    .notesAndPreferencesAction(clientId: clientId),
+                    .opportunitiesAction(clientId: clientId),
+                    .jewelryBoxAction(clientID: clientId)
+                ]
+                if let header = result.value, header.unassigned == true {
+                    actions.append(.addToAddressBook(clientID: clientId))
+                }
+                if Features.manager.isEnabled(.bookAnAppointment) {
+                    actions.append(.bookAppointmentAction(clientId: clientId))
+                }
+                return actions
+            }
+            .eraseToAnyPublisher()
     }
     
     func getClientIsContactable(clientID: String) -> AnyPublisher<Bool, Error> {
@@ -156,14 +170,14 @@ extension MaisonKit.Scene {
 // MARK: - Client 360
 extension Client360Displayable.JewelryBoxItem {
     init(item: BreakdownMultiValueCircularItem) {
-        let subtitle = item.totalPrice.map {
-            CurrencyConvertable(fractionalUnitAmount: $0.value,
-                                numberOfFractionalUnitsInMonetaryUnit: $0.divisor,
-                                currencyCode: $0.currency)
-        }?.toString() ?? ""
-        
+//        let subtitle = item.totalPrice.map {
+//            CurrencyConvertable(fractionalUnitAmount: $0.value,
+//                                numberOfFractionalUnitsInMonetaryUnit: $0.divisor,
+//                                currencyCode: $0.currency)
+//        }?.toString() ?? ""
+//        
         self.init(title: item.title.isEmpty ? Localization.Strings.notAvailable : item.title,
-                  subtitle: subtitle,
+                  subtitle: NumberFormatter.percentFormatter.string(from: item.value as NSNumber) ?? "",
                   icon: .styledImage(identifier: "jewelry-box"))
     }
 }
@@ -172,11 +186,9 @@ extension Client360Displayable.Header {
     fileprivate init(_ clientHeaderModel: ClientHeader) {
         self.init(
             clientId: clientHeaderModel.clientNumber ?? clientHeaderModel.clientId,
-            clientName: clientHeaderModel.clientName,
-            clientLocalName: clientHeaderModel.clientLocalName,
-            tags: clientHeaderModel.labels?.map { TagFactory(title: MKLocalizedString($0.translationKey,
-                                                                                      comment: "The translation key for the badge"),
-                                                             style: $0.tagStyle) } ?? [],
+            clientName: "",
+            clientLocalName: clientHeaderModel.clientName,
+            tags: clientHeaderModel.labels?.map(TagFactory.init) ?? [],
             additionalInformation: clientHeaderModel.basicInfo?.map {
                 TypedField(from: $0)
             } ?? [])
@@ -209,13 +221,6 @@ extension Client360Displayable.Notes {
         self.init(items: notes)
     }
 }
-
-// extension Client360Displayable.Preferences {
-//    init(_ preference: ClientPreferences) {
-//        let preferences = preference.preferences!.map { TypedField(from: $0) }
-//        self.init(items: preferences)
-//    }
-// }
 
 extension Client360Displayable.Details {
     init(_ iClient: ClientDetails) {

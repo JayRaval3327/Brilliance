@@ -22,8 +22,7 @@ extension NetworkAdapter: AppointmentsAdapter {
                 return AppointmentDetailsDisplayable(from: detail)
             }
     }
-
-    func createAppointment(data: BookAppointmentDisplayable) -> AnyPublisher<Void, ErrorDisplayable> {
+    func createAppointment(data: BookAppointmentDisplayable) -> AnyPublisher<String, ErrorDisplayable> {
         guard let channel = ChannelKey(rawValue: data.type.id) else {
             return Fail(error: ErrorDisplayable(localizedDescription: "No correct channel found"))
                 .eraseToAnyPublisher()
@@ -41,7 +40,8 @@ extension NetworkAdapter: AppointmentsAdapter {
                 self?.updateAppointments()
                 self?.updateClientTimeline(for: data.clientId)
             }
-            .mapToViewModel { _ in }
+            .unwrapDefaultSuccessResponse()
+            .mapToViewModel { $0.id }
     }
 
     func getAppointmentClientName(clientId: String) -> AnyPublisher<String, ErrorDisplayable> {
@@ -123,7 +123,7 @@ extension NetworkAdapter: AppointmentsAdapter {
 
             if let section = acc[components] {
                 // TODO: Should sections be reordered?
-                let items = section.items + [entry]
+                let items = section.items + CollectionOfOne(entry)
                 acc[components] = TimelineDisplayable.Section(id: section.id,
                                                               title: section.title,
                                                               items: items)

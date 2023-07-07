@@ -8,18 +8,18 @@ import Foundation
 
 struct TransactionsV2: Codable, Equatable {
 
-    let transactions: [TransactionV2]
+    let transactions: [TransactionV22]
 
     enum CodingKeys: String, CodingKey {
         case transactions = "transactions"
     }
 
-    init(transactions: [TransactionV2]) {
+    init(transactions: [TransactionV22]) {
         self.transactions = transactions
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transactions = try container.mkDecode([TransactionV2].self, forKey: .transactions)
+        self.transactions = try container.mkDecode([TransactionV22].self, forKey: .transactions)
     }
 }

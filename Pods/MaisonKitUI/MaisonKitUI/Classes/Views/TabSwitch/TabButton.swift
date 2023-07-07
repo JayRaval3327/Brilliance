@@ -20,8 +20,7 @@ struct TabButton: View {
     @ViewBuilder
     private var label: some View {
         HStack(spacing: 4) {
-            Text(self.title)
-                .style("title")
+            Text.title(self.title)
             if let badge, badge > 0 {
                 Badge(value: badge)
             }

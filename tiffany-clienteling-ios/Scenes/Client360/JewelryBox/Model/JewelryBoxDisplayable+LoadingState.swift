@@ -10,7 +10,8 @@ import Foundation
 extension JewelryBoxDisplayable {
     static var loadingStateOrders: Self {
         let orders: [JewelryBoxDisplayable.Order] = (0...9).map { maxLength in
-            return Order(sku: "Loading",
+            return Order(id: UUID().uuidString,
+                         sku: "Loading",
                          title: "Loading" + UUID().uuidString.prefix(maxLength),
                          productImage: .styledImage(identifier: "logo"))
         }

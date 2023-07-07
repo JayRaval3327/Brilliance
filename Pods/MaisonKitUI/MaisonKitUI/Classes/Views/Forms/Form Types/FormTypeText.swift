@@ -61,14 +61,14 @@ public struct FormTypeText<Icon: View>: View {
                     self.textfield
 
                     if let placeholder, self.value.isEmpty {
-                        Text(placeholder).style("title").allowsHitTesting(false)
+                        Text.title(placeholder)
+                            .allowsHitTesting(false)
                             .padding(.horizontal, 2)
                     }
                 }
                 Spacer()
                 if let subtitle {
-                    Text(subtitle)
-                        .style("subtitle")
+                    Text.subtitle(subtitle)
                 }
                 if let icon {
                     icon.frame(width: 20, height: 20)

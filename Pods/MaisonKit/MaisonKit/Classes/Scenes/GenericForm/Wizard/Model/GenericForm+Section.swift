@@ -8,10 +8,10 @@ public extension GenericForm {
     struct Section<Object> {
 
         /// Optional. A title to display above the fields in the section.
-        public let title: String?
+        public var title: String?
         /// The fields that make up this section.
         /// If this property is empty (`[]`), the whole section will be hidden.
-        public let fields: [GenericForm.Field<Object>]
+        public var fields: [GenericForm.Field<Object>]
 
         /// Creates a new `FormSection`
         /// - Parameters:
@@ -22,5 +22,12 @@ public extension GenericForm {
             self.title = title
             self.fields = fields
         }
+    }
+}
+
+public extension GenericForm.Section {
+    mutating func replaceField(withID fieldID: FieldID, withField newField: GenericForm.Field<Object>) {
+        guard let index = self.fields.firstIndex(where: { $0.id == fieldID }) else { return }
+        self.fields[index] = newField
     }
 }

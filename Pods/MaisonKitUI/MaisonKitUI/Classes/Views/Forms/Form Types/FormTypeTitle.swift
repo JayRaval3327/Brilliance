@@ -45,12 +45,10 @@ public struct FormTypeTitle: View {
     public var body: some View {
         StylableGroup("form-type-title") {
             HStack {
-                Text(self.title)
-                    .style("title")
+                Text.title(self.title)
                 Spacer()
                 if let subtitle {
-                    Text(subtitle)
-                        .style("subtitle")
+                    Text.subtitle(subtitle)
                 }
                 if let icon {
                     icon.frame(width: 20, height: 20).eraseToAnyView()

@@ -58,6 +58,7 @@ final class NotesAndPreferencesTabFormViewController: StylableViewController<Not
                                                             action: { [weak self] in
                     self?.viewModel.didTapCancel()
                 }))
+                self?.isModalInPresentation = !isEnabled
             }
             .store(in: &self.cancellabes)
     }

@@ -34,6 +34,7 @@ struct TabbedClientListView: View {
                     .padding([.horizontal, .top])
             },
                            onSortButtonTapped: self.viewModel.shouldShowSortButton ? self.viewModel.presentSortScreen : nil,
+                           onFilterButtonTapped: self.viewModel.shouldShowFilterButton ? self.viewModel.presentFiltersScreen : nil,
                            onDelete: self.viewModel.presentDeleteMemberConfirmation(at:),
                            onSelect: self.viewModel.didSelectListMember(_:),
                            onQuickActionTapped: self.viewModel.handleActionType(action:),

@@ -24,6 +24,8 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private enum Labels {
         static let opportunityUpdateSuccessText = MKLocalizedString("opprtunity.update.success", comment: "Text to show when the opportunity was updated successfully")
+        static let productAddSuccessText = MKLocalizedString("opprtunity.add.product.success", comment: "Text to show when the product was added successfully")
+        
     }
     
     init(clientId: String,
@@ -54,9 +56,10 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func presentAddProductScreen() {
-        self.router.presentAddProductScreen(opportunityId: opportunityId ?? ""){ didSave in
+        self.router.presentAddProductScreen(opportunityId: opportunityId ){ didSave in
             if didSave{
-//                ToastView.show(text: Labels.productSuccessText, style: .success)
+                ToastView.show(text: Labels.productAddSuccessText, style: .success)
+                self.fetchForm()
             }
         }
     }

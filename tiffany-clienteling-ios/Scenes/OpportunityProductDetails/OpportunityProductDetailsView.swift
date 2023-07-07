@@ -20,7 +20,7 @@ struct OpportunityProductDetailsView: View {
 
     var body: some View {
         VStack{
-            self.buildProductImageView(source: .url(URL(string: "https://i.postimg.cc/50DTqdPC/Rectangle-20.png")!))
+            self.buildProductImageView(source: .url(URL(string: viewModel.skuProduct.imageURL ?? "")!))
             Group {
                 buildProductInformationRow(title: "SKU", value: viewModel.skuProduct.sku)
                     .styleAsListRow(includeDivider: true)

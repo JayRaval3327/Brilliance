@@ -262,9 +262,16 @@ extension Client360ViewModel {
     @MainActor
     private func refreshDynamicView() async {
         let publisher = self.client360Adapter.createDynamicView(clientID: self.clientId)
-        self.dynamicView = await ResultState.fromAsyncPublisher(publisher)
+        do {
+            self.dynamicView = .found(try await publisher.getAsync())
+        } catch {
+            if type(of: error) == NotImplementedError.self {
+                self.dynamicView = .waiting
+            } else {
+                self.dynamicView = .failed(ErrorDisplayable(error))
+            }
+        }
     }
-
 
     private func createDynamicView() {
         self.dynamicView = .loading(nil)

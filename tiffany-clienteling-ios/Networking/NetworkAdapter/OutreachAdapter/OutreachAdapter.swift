@@ -49,16 +49,16 @@ extension NetworkAdapter: OutreachAdapter, CustomOutreachAdapter {
     func getAssetLibrary() -> AnyPublisher<Result<ChooseAssetsDisplayable, ErrorDisplayable>, Error> {
         return networking.assetsControllerFindAll()
             .unwrapDefaultSuccessResponse()
-            .mapToResultViewModel { _ in
-                let urls = MockData.getMockAssets()
-                return ChooseAssetsDisplayable(assets: urls.map { ChooseAssetsItem(id: $0.absoluteString, asset: .image(source: .url($0))) },
-                                               selectedAssetsIds: [])
-//                return ChooseAssetsDisplayable(assets: response.assets.compactMap { asset -> ChooseAssetsItem? in
-//                    guard let urlString = asset.url, let url = URL(string: urlString) else {
-//                        return nil
-//                    }
-//                    return ChooseAssetsItem(id: urlString, asset: .image(source: .url(url)))
-//                }, selectedAssetsIds: [])
+            .mapToResultViewModel { response in
+//                let urls = MockData.getMockAssets()
+//                return ChooseAssetsDisplayable(assets: urls.map { ChooseAssetsItem(id: $0.absoluteString, asset: .image(source: .url($0))) },
+//                                               selectedAssetsIds: [])
+                return ChooseAssetsDisplayable(assets: response.assets.compactMap { asset -> ChooseAssetsItem? in
+                    guard let urlString = asset.url, let url = URL(string: urlString) else {
+                        return nil
+                    }
+                    return ChooseAssetsItem(id: urlString, asset: .image(source: .url(url)))
+                }, selectedAssetsIds: [])
             }
             
     }

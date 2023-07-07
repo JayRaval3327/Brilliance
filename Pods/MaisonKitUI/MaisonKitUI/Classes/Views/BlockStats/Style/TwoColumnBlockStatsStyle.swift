@@ -17,8 +17,7 @@ public struct TwoColumnBlockStatsStyle: BlockStatsStyle {
             if let graphsData = configuration.multipleBlockStatsItems {
                 ForEach(graphsData, id: \.id) { graphData in
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(graphData.subtitle)
-                            .style("subtitle")
+                        Text.subtitle(graphData.subtitle)
                         if graphData.statItems.count == 1, let data = graphData.statItems.first?.graphItem {
                             Graph(item: data)
                                 .frame(height: 5)

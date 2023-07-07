@@ -27,7 +27,7 @@ public struct FormTypeBaseDatePicker<Object, ExpandedView: View>: View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "form-type-picklist",
                                                             variant: self.isEnabled ? nil : FormTypeState.disabled.rawValue)) {
             HStack(spacing: 0) {
-                Text(self.titleForValue(self.object)).style("title")
+                Text.title(self.titleForValue(self.object))
                 Spacer()
                 Group {
                     if self.isExpanded {

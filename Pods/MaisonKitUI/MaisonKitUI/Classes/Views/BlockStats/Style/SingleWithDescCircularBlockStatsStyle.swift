@@ -12,8 +12,7 @@ public struct SingleWithDescCircularBlockStatsStyle: BlockStatsStyle {
     public func makeBody(configuration: Configuration) -> some View {
         HStack(alignment: .top, spacing: 16) {
             if let subtitle = configuration.subtitle {
-                Text(subtitle)
-                    .style("subtitle")
+                Text.subtitle(subtitle)
             }
             Spacer()
             ZStack(alignment: .center) {
@@ -30,8 +29,7 @@ public struct SingleWithDescCircularBlockStatsStyle: BlockStatsStyle {
                     }
                 }
                 if let value = configuration.value {
-                    Text(value)
-                        .style("body")
+                    Text.body(value)
                 }
             }
         }

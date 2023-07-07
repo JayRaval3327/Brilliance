@@ -76,14 +76,14 @@ extension NetworkAdapter: Client360DetailsAdapter {
         if let preferenceID {
             return self.networking.preferencesControllerGetFormSchemaByResourceId(recordTypeId: recordTypeID,
                                                                                   preferenceId: preferenceID,
-                                                                                  acceptLanguage: nil)
+                                                                                  acceptLanguage: self.currentAcceptLanguageHeaderValue)
             .unwrapDefaultSuccessResponse()
             .eraseToAnyPublisher()
         }
         return self.networking.preferencesControllerGetFormSchema(recordTypeId: recordTypeID,
                                                                   cRMFieldName: nil,
                                                                   searchValue: nil,
-                                                                  acceptLanguage: nil)
+                                                                  acceptLanguage: self.currentAcceptLanguageHeaderValue)
         .unwrapDefaultSuccessResponse()
         .eraseToAnyPublisher()
     }

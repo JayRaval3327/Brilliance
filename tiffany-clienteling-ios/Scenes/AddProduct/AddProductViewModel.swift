@@ -56,7 +56,9 @@ final class AddProductViewModel: ObservableObject {
     
     func handleResponse(productDisplayable: OpportunityProductDisplayable?){
         if let productDisplayable{
-            self.router.presentProductDetailsScreen(productDisplayable: productDisplayable)
+            self.router.presentProductDetailsScreen(productDisplayable: productDisplayable, opportunityID: opportunityId) { _ in
+                self.onDone(.save(success: true))
+            }
         }
         else{
             ToastView.show(text: Labels.productSearchFailText, style: .error)

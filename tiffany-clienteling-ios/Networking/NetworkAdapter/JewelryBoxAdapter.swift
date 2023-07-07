@@ -12,46 +12,37 @@ import Combine
 
 typealias SpendingBreakdownResultPublisher = AnyPublisher<Result<SpendingBreakdownDisplayable, ErrorDisplayable>, Error>
 
-protocol ClientPurchasesAdapter {
-    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], clientID: String) async throws -> JewelryBoxDisplayable
-    func getStatsForClient(clientID: String) -> SpendingBreakdownResultPublisher
+protocol JewelryBoxAdapter {
+    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], sort: SortItem?, clientID: String) async throws -> JewelryBoxDisplayable
+    func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable
 }
 
-//extension ImageSource {
-//    init?(urlString: String?) {
-//        if let source: ImageSource = urlString.map { URL(string: $0) }?.map { ImageSource.url($0) } else {
-//            return nil
-//        }
-//        self = source
-//    }
-//}
-
-extension NetworkAdapter: ClientPurchasesAdapter {
-    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], clientID: String) async throws -> JewelryBoxDisplayable {
+extension NetworkAdapter: JewelryBoxAdapter {
+    
+    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], sort: SortItem?, clientID: String) async throws -> JewelryBoxDisplayable {
         return try await self.networking.transactionsControllerJewelleryBoxOrderLine(clientId: clientID,
                                                                                      pageIndex: nil,
                                                                                      pageSize: nil,
-                                                                                     sort: nil)
+                                                                                     sort: sort.map { Sort(availableSorts: [],
+                                                                                                           selectedSort: SelectedSort(key: $0.id, order: .asc))})
         .unwrapDefaultSuccessResponse()
         .mapToFutureViewModel { response in
-            return JewelryBoxDisplayable(orders: response.orderline.map { item in
-                JewelryBoxDisplayable.Order(sku: item.sku,
-                                            title: item.productDescription,
-                                            productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) })
-            }, sortItems: [])
+            return JewelryBoxDisplayable(orders: response.orderline.compactMap { item in
+                guard let id = item.orderNumber else { return nil }
+                return JewelryBoxDisplayable.Order(id: id + "@\(UUID().uuidString)",
+                                                   sku: item.sku,
+                                                   title: item.productDescription,
+                                                   productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) })
+            }, sortItems: [SortItem(id: OrderLineSortKeys.orderNumber.rawValue, title: "Order Number")])
         }
         .value
     }
     
-    func getStatsForClient(clientID: String) -> SpendingBreakdownResultPublisher {
-        let publisher = self.updateSpendingBreakdown(for: clientID)
-        return publisher
-            .mapToResultViewModel { response in
-                switch response {
-                case .failure(let error): throw error
-                case .success(let response): return SpendingBreakdownDisplayable(from: response.spendingBreakdown)
-                }
-            }
+    func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable {
+        return try await networking.transactionsControllerJewelleryBoxSpendingBreakdown(clientId: clientID)
+            .unwrapDefaultSuccessResponse()
+            .mapToFutureViewModel { SpendingBreakdownDisplayable(from: $0.spendingBreakdown) }
+            .value
     }
 }
 

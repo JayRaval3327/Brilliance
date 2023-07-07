@@ -7,16 +7,50 @@
 
 import Combine
 import MaisonKit
+import Biodag
 
 final class OpportunityProductDetailsViewModel: ObservableObject {
 
     private let router: OpportunityProductDetailsRouter
+    private let opportunityID: String
     let skuProduct: Product
+    private let onDone: () -> Void
     @Published var quantity: Int
     
-    init(router: OpportunityProductDetailsRouter, skuProduct: Product, quantity: Int) {
+    @Inject private var adapter: OpportunitiesAdapter
+    
+    @Published var isSaving = false
+    
+    enum AddResult {
+        case save(success: Bool)
+    }
+    
+    init(router: OpportunityProductDetailsRouter,
+         opportunityID: String,
+         skuProduct: Product,
+         quantity: Int,
+         onDone: @escaping () -> Void) {
         self.router = router
+        self.opportunityID = opportunityID
         self.quantity = quantity
         self.skuProduct = skuProduct
+        self.onDone = onDone
+    }
+    
+    @MainActor
+    func addProductToOpprtunity() async {
+        let context = PutOpportunityProducts([UpdateProduct(quantity: Double(quantity), sku: skuProduct.sku)])
+        self.isSaving = true
+        do {
+            defer{
+                self.isSaving = false
+            }
+            _ = try await self.adapter.addSKUProduct(opportunityID: opportunityID,
+                                                                    opportunityProducts: context).value
+            self.onDone()
+        } catch {
+            self.isSaving = false
+            print(error)
+        }
     }
 }

@@ -15,12 +15,16 @@ public extension MenuAction {
                                 imageIdentifier: Self.buildIdentifier(withToken: "icon-calendar"),
                                 preferredPresentationStyle: .modal,
                                 routeDescriptorFactory: { onClose in
-            return BookAppointmentRouteDescriptor(clientId: clientId, onDone: { didSave, viewController in
+            return BookAppointmentRouteDescriptor(clientId: clientId, onDone: { doneData, viewController in
                 onClose?(viewController)
-                if didSave {
-                    ToastView.show(text: MKLocalizedString("appointments.appointment-booked.toast.title",
-                                                           comment: "The text to show on a toast when an appointment has been successfully booked"),
-                                   style: .success)
+                if let doneData {
+                    if Features.manager.isEnabled(.clientAwareness, defaultValue: true) {
+                        // TODO: open client awareness
+                    } else {
+                        ToastView.show(text: MKLocalizedString("appointments.appointment-booked.toast.title",
+                                                               comment: "The text to show on a toast when an appointment has been successfully booked"),
+                                       style: .success)
+                    }
                 }
             })
         })

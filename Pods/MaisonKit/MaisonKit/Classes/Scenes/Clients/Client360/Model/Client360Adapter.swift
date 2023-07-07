@@ -66,7 +66,7 @@ public protocol Client360Adapter {
 }
 
 public extension Client360Adapter {
-    /// A default implementaion that returns `NotImplementedError`
+    // A default implementaion that returns `NotImplementedError`
     func createDynamicView(clientID: String) -> AnyPublisher<DynamicViewDisplayable, Error> {
         return Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }

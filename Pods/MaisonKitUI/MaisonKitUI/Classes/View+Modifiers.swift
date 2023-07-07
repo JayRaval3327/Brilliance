@@ -9,5 +9,6 @@ public extension View {
     /// - Returns: this view, modified as requested
     func redacted(_ redact: Bool = true) -> some View {
         return self.redacted(reason: redact ? .placeholder : RedactionReasons())
+            .allowsHitTesting(!redact)
     }
 }

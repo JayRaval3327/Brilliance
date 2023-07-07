@@ -40,7 +40,7 @@ struct SingleSelectCloudFormField<Object>: View {
                 FormTypeButton(title: item.title,
                                isSelected: self.selection == item,
                                badge: nil,
-                               onTap: { self.selection = item })
+                               onTap: { self.selection = self.selection == item ? nil : item })
             })
             .padding(.vertical, 6)
         }

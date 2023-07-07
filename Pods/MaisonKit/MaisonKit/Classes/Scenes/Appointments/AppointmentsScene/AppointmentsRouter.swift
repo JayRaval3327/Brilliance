@@ -7,9 +7,6 @@ public protocol AppointmentsRouter: ActionScenePresenterRouter {
     /// Presents the book an appointment scene
     func presentBookAppointment()
 
-    /// Pushes the appointment details onto the navigation stack
-    func pushAppointmentDetails()
-
     /// Presents a set of filters for the available appointments
     /// - Parameters:
     ///   - filters: The set of available filters.
@@ -21,16 +18,31 @@ public protocol AppointmentsRouter: ActionScenePresenterRouter {
 final class DefaultAppointmentsRouter: Router<AppointmentsViewController>, AppointmentsRouter, DefaultActionScenePresenterRouter {
 
     func presentBookAppointment() {
-        let scene = self.factory.retrieveScene(with: BookAppointmentRouteDescriptor(onDone: { didSave, controller in
-            print(didSave)
-            controller.dismiss(animated: true)
-        }))
+        let descriptor = BookAppointmentRouteDescriptor(onDone: { doneData, controller in
+            controller.dismiss(animated: true) {
+                if let doneData, Features.manager.isEnabled(.clientAwareness, defaultValue: true) {
+                    self.presentClientAwarenessScene(doneData: doneData)
+                }
+            }
+        })
+        let scene = self.factory.retrieveScene(with: descriptor)
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller)
     }
 
-    func pushAppointmentDetails() {
-        let scene = self.factory.retrieveScene(with: AppointmentDetailsRouteDescriptor(appointmentId: UUID().uuidString))
+    private func presentClientAwarenessScene(doneData: BookAppointmentDoneData) {
+        let descriptor = ClientAwarenessRouteDescriptor(clientID: doneData.clientID) { [weak self] controller in
+            controller.dismiss(animated: true, completion: {
+                self?.pushAppointmentDetails(appointmentID: doneData.appointmentID)
+            })
+        }
+        let scene = self.factory.retrieveScene(with: descriptor)
+        let controller = self.factory.createViewController(scene)
+        self.presentModally(controller, animated: true, completion: nil)
+    }
+
+    private func pushAppointmentDetails(appointmentID: String) {
+        let scene = self.factory.retrieveScene(with: AppointmentDetailsRouteDescriptor(appointmentId: appointmentID))
         let controller = self.factory.createViewController(scene)
         self.push(controller)
     }

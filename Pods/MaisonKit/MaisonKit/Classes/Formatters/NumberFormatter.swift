@@ -13,6 +13,8 @@ public extension NumberFormatter {
         formatter.locale = Locale.autoupdatingCurrent
         formatter.minimumFractionDigits = 0
         formatter.maximumFractionDigits = 2
+        formatter.numberStyle = .decimal
+        formatter.usesGroupingSeparator = true
         return formatter
     }()
 

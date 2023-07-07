@@ -21,13 +21,26 @@ final class OpportunityProductDetailsViewController: StylableViewController<Oppo
         static let title = MKLocalizedString("product-details.title", comment: "")
         static let addTitle = MKLocalizedString("product-details.navigationBar.trailing.add.title", comment: "")
     }
+    
+    private var task: Task<Void, Never>?
 
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.title
         
-        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.addTitle), action: { //[weak self] in
-            
-        }))
+        self.configureTrailingBarButtons()
+    }
+    
+    private func configureTrailingBarButtons() {
+        if viewModel.isSaving{
+            self.setRightBarButtonItem(.loading)
+        }
+        else{
+            self.setRightBarButtonItem(NavigationButton(title: .text(Labels.addTitle), action: { [weak self] in
+                self?.task = Task {
+                    await self?.viewModel.addProductToOpprtunity()
+                }
+            }))
+        }
     }
 }

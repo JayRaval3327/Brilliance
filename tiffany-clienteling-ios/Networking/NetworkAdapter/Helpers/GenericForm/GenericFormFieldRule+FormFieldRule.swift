@@ -7,11 +7,11 @@ extension GenericForm.Field.Rule where Object == AnyFormData {
      init?(rule: FormFieldRule) {
          switch rule.action {
          case .formFieldDisableAction:
-             self = .disable(if: { object in
+             self = .disable(if: { object, _  in
                  return Self.createCondition(from: rule.condition)(object)
              })
          case .formFieldHideAction:
-             self = .hide(if: { object in
+             self = .hide(if: { object, _  in
                  return Self.createCondition(from: rule.condition)(object)
              })
          }

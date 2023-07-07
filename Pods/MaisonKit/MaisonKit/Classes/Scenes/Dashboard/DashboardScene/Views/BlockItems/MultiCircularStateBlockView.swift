@@ -35,15 +35,17 @@ public struct MultiCircularStatBlockView: View {
     let data: Data
 
     public var body: some View {
-        Group {
+        VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: self.data.title)
                 .style("title")
                 .padding(.bottom, 12)
-            HStack(alignment: .top) {
+            LazyVGrid(columns: Array(repeating: GridItem(), count: 4),
+                      alignment: .center,
+                      content: {
                 ForEach(self.data.items) { item in
                     self.buildItem(item: item)
                 }
-            }
+            })
             .padding(.bottom, 4)
         }
         .wrappedInStatView(variant: .circle3)

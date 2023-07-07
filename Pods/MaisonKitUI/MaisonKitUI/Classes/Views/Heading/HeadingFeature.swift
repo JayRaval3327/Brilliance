@@ -29,10 +29,10 @@ public struct HeadingFeature: View {
                         .frame(width: 60, height: 60)
                         .padding(.bottom, 5)
                 }
-                Text(self.title).style("title")
+                Text.title(self.title)
                     .padding(.bottom, self.subtitle == nil ? 19 : 5)
                 if let subtitle {
-                    Text(subtitle).style("subtitle")
+                    Text.subtitle(subtitle)
                         .padding(.bottom, 19)
                 }
                 Divider()

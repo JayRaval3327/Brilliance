@@ -31,8 +31,7 @@ public struct FormTypeValue: View {
                     Text(self.title)
                     Spacer()
                     if let subtitle {
-                        Text(subtitle)
-                            .style("subtitle")
+                        Text.subtitle(subtitle)
                     }
                 }
                 if let icon {

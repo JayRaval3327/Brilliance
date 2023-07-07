@@ -52,8 +52,7 @@ public struct StatItem: View {
         StylableGroup("stat-item") {
             HStack(alignment: .firstTextBaseline) {
                 Label(title: {
-                    Text(self.title)
-                        .style("title")
+                    Text.title(self.title)
                 }, icon: {
                     StylableGroup(StylistIdentifier.buildFullIdentifier(for: "graph-item", variant: self.graphItemVariant)) {
                         self.color
@@ -62,8 +61,7 @@ public struct StatItem: View {
                     }
                 })
                 Spacer()
-                Text(self.subtitle)
-                    .style("subtitle")
+                Text.subtitle(self.subtitle)
             }
             .style("background")
         }

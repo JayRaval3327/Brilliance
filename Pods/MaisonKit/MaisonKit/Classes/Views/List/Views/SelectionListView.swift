@@ -199,7 +199,10 @@ public struct SelectionListView<Item: Identifiable,
                 }
             }
         }
-        .addToolbar(shouldShow: self.shouldShowToolbar, toolbarVariant: nil, clearTitle: SelectionListLabels.clearButtonTitle, onClear: {
+        .addToolbar(shouldShow: self.shouldShowToolbar,
+                    toolbarVariant: nil,
+                    clearTitle: SelectionListLabels.clearButtonTitle,
+                    onClear: {
             switch self.selectionStyle {
             case .multiple:
                 if !self.isRequired || self.selectedItems.count > 1 {
@@ -414,8 +417,4 @@ private extension View {
     }
 }
 
-private enum SelectionListLabels {
-    static let clearButtonTitle = MKLocalizedString("selection.clear.button.title",
-                                                    comment: "The title for clear selection button")
-}
 // swiftlint:enable file_length

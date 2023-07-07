@@ -91,10 +91,9 @@ public struct BlockStats: View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "block-stats", variant: self.variant)) {
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
-                    Text(self.title)
+                    Text.title(self.title)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
-                        .style("title")
                     Spacer()
                     if let icon {
                         MaisonKitImage(source: icon)

@@ -11,6 +11,21 @@ public protocol ClientListRetriever {
     /// - Returns: a publisher that will resolve to a result object with either an error or a section of client lists
     func getClientLists() -> AnyPublisher<Result<ClientListSections, ErrorDisplayable>, Error>
 
+    /// Retrieves members for the client list with the given ID, a tab ID if the list is in tabs, filters for the members and a cursor for pagination.
+    /// - Parameters:
+    ///   - listID: the list ID to be retrieved.
+    ///   - tabID: the ID of the tab for which we want to load new members. Initially, this may be `nil` as we don't know if there
+    ///   will be tabs or not when we request the data. However, after the first load, the tab ID may exist if we are loading the next page in a tab.
+    ///   - filters:  _optional_. selected filters when fetching members.
+    ///   - sortBy: _optional_. A specified sort value to order members by
+    ///   - cursor: _optional_. The cursor to use to aid in pagination. When a cursor is passed to the receiver, it should be used to fetch the page starting at that cursor.
+    /// - Returns: a publisher that will resolve to a result object with either an error or a list of members
+    func getClientListMembers(listID: String,
+                              tabID: String?,
+                              filters: SelectedFilters?,
+                              sortBy: SelectedSortValue?,
+                              cursor: String?) -> ClientListDisplayableResultPublisher
+
     /// Retrieves members for the client list with the given ID, a tab ID if the list is in tabs and a cursor for pagination.
     /// - Parameters:
     ///   - listID: the list ID to be retrieved.
@@ -19,6 +34,7 @@ public protocol ClientListRetriever {
     ///   - sortBy: _optional_. A specified sort value to order members by
     ///   - cursor: _optional_. The cursor to use to aid in pagination. When a cursor is passed to the receiver, it should be used to fetch the page starting at that cursor.
     /// - Returns: a publisher that will resolve to a result object with either an error or a list of members
+    @available(*, deprecated, renamed: "getClientListMembers(listID:tabID:filters:sortBy:cursor:)", message: "Deprecated on version 0.27.0")
     func getClientListMembers(listID: String,
                               tabID: String?,
                               sortBy: SelectedSortValue?,
@@ -31,6 +47,23 @@ public protocol ClientListRetriever {
     ///   - listID: the list ID to be retrieved.
     /// - Returns: a publisher that will resolve to a result object with either an error or a list of members
     func getAllClientListMembers(listID: String) -> AnyPublisher<Result<[ClientMemberDisplayable], ErrorDisplayable>, Error>
+}
+
+public extension ClientListRetriever {
+    func getClientListMembers(listID: String,
+                              tabID: String?,
+                              sortBy: SelectedSortValue?,
+                              cursor: String?) -> ClientListDisplayableResultPublisher {
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
+    }
+
+    func getClientListMembers(listID: String,
+                              tabID: String?,
+                              filters: SelectedFilters?,
+                              sortBy: SelectedSortValue?,
+                              cursor: String?) -> ClientListDisplayableResultPublisher {
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
+    }
 }
 
 /// A protocol to allow deleting client lists and client list members.

@@ -55,9 +55,8 @@ public extension Accordion {
             self.id = id
             self.title = title
             self.maxHeight = maxHeight
-            self.body = Text(.init(body))
+            self.body = Text.body(body)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .style("body")
                 .fixedSize(horizontal: false, vertical: true)
         }
 

@@ -33,6 +33,7 @@ public struct TextFilter: FilterDisplayView {
     @ViewBuilder
     public func makeBody(selectedItems: Binding<SelectedFilters>,
                          totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
+                         stylistHostingPath: String?,
                          onSelectedPresent: @escaping (Never) -> Void) -> some View {
         TextFilterView(
             filterItems: self.filterItems,

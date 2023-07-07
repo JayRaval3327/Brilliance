@@ -14,7 +14,7 @@ public struct SpinnerView: View {
     @State private var rotationAngle: Double = Constants.rotationNone
 
     private var animation: Animation? {
-        return Animation.linear(duration: 5).repeatForever(autoreverses: false)
+        return Animation.linear(duration: 1).repeatForever(autoreverses: false)
     }
 
     /// Creates a new `SpinnerView` instance

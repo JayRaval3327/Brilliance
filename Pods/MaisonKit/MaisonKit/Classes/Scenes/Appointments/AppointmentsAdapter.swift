@@ -8,8 +8,8 @@ public protocol AppointmentsAdapter {
 
     /// Asks the implementer to create an appointment with the given data.
     /// - Parameter data: the data for book the appointment
-    /// - Returns: a publisher which will complete with no result if successful, or an error
-    func createAppointment(data: BookAppointmentDisplayable) -> AnyPublisher<Void, ErrorDisplayable>
+    /// - Returns: a publisher which will complete with appointment ID if successful, or an error
+    func createAppointment(data: BookAppointmentDisplayable) -> AnyPublisher<String, ErrorDisplayable>
 
     /// Requests the client name by a given client ID for showing it in the appointment details
     /// - Parameter clientId: the ID of the client for which the appointment are requested

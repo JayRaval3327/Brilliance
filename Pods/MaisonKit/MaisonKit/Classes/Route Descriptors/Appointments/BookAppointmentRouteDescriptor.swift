@@ -9,14 +9,14 @@ public struct BookAppointmentRouteDescriptor: RouteDescriptor {
     /// Optional. The client ID the appointment should be booked for.
     public let clientId: String?
     /// The done closure to decide what to do when saving or canceling the form
-    public let onDone: (_ didSave: Bool, UIViewController) -> Void
+    public let onDone: (BookAppointmentDoneData?, UIViewController) -> Void
 
     /// Creates a new `BookAppointmentRouteDescriptor`
     /// - Parameters:
     ///   - clientId: Optional. The client ID the appointment should be booked for. Defaults to `nil`.
     ///   - onDone: The closure to decide what to do when finished saving or canceling the form.
     public init(clientId: String? = nil,
-                onDone: @escaping (_ didSave: Bool, UIViewController) -> Void) {
+                onDone: @escaping (BookAppointmentDoneData?, UIViewController) -> Void) {
         self.clientId = clientId
         self.onDone = onDone
     }

@@ -94,4 +94,12 @@ final class MKSearchController: UISearchController, StylableStatusBarController 
         self.searchBar.searchTextField.layer.cornerRadius = 10
         self.searchBar.searchTextField.backgroundColor = self.styleContainer.backgroundColor(for: StylistIdentifier("\(prefix)\(navBarGroup)/searchbar/search/background"))
     }
+
+    var stylistPath: StylistIdentifier.Path {
+        let suffix = self.isPresentedInModalContext ? "modal" : ""
+        guard let navBarVariant else {
+            return StylistIdentifier.Path(suffix)
+        }
+        return StylistIdentifier.Path("\(navBarVariant)/\(suffix)")
+    }
 }

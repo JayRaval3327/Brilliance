@@ -69,10 +69,10 @@ extension NetworkAdapter: ClientListAdapter {
             }
     }
 
-    func getClientListMembers(listID: String, tabID: String?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayableResultPublisher {
+    func getClientListMembers(listID: String, tabID: String?, filters: MaisonKit.SelectedFilters?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayableResultPublisher {
         let apiSort: SortKeyValue? = sortBy.map { return SortKeyValue(string: $0) }
         return self.networking.clientListsControllerFindOne(listId: listID,
-                                                            filters: nil,
+                                                            filters: filters?.first?.value.joined(separator: ","),
                                                             pageSize: 200,
                                                             cursor: cursor,
                                                             sort: apiSort,
@@ -150,12 +150,16 @@ extension NetworkAdapter: ClientListAdapter {
 // MARK: - Client List
 extension ClientMemberDisplayable {
     init(from iClientListMember: ClientListMember) {
+        var actions: [MenuAction] = [
+            .outreachMenuAction(clientId: iClientListMember.clientId)
+        ]
+        if iClientListMember.unassigned == true {
+            actions.append(.addToAddressBook(clientID: iClientListMember.clientId))
+        }
         let memberId = iClientListMember.clientListMemberId
         let clientId = iClientListMember.clientId
         let client = MemberRowDisplayable(id: clientId, from: iClientListMember)
-        self.init(listMemberID: memberId ?? clientId, client: client, quickActions: [
-            .outreachMenuAction(clientId: clientId)
-        ])
+        self.init(listMemberID: memberId ?? clientId, client: client, quickActions: actions)
     }
 }
 
@@ -178,6 +182,7 @@ extension ClientListSections {
         } ?? []
         self.init(
             personal: ClientListSectionDisplayable(title: "My Lists",
+                                                   actions: [.createStaticAndDynamicListsMenuAction()],
                                                    listTypeIdentifier: "personal",
                                                    clientLists: personalLists),
             allSections: clientListSections

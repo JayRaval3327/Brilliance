@@ -55,7 +55,8 @@ public struct NestedFilter: FilterDisplayView {
     @ViewBuilder
     public func makeBody(selectedItems: Binding<SelectedFilters>,
                          totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
-                         onSelectedPresent: @escaping (SelectionListScene) -> Void) -> some View {
+                         stylistHostingPath: String?,
+                         onSelectedPresent: @escaping (AnyScene) -> Void) -> some View {
         SelectionListItemNestedFilterView(
             filterItems: self.filterItems,
             selectedItems: selectedItems.getFilterItems(filterId: self.filterId, options: self.filterItems),
@@ -65,8 +66,9 @@ public struct NestedFilter: FilterDisplayView {
             selectionMode: self.selectionMode,
             presentNestedSelectionList: {
                 let scene = self.getSelectionListScene(selectedItemIds: selectedItems.getFilterValues(filterId: self.filterId),
-                                                       totalItems: totalItems)
-                onSelectedPresent(scene)
+                                                       totalItems: totalItems,
+                                                       stylistHostingPath: stylistHostingPath)
+                onSelectedPresent(AnyScene(scene: scene))
             }
         )
     }
@@ -98,16 +100,21 @@ public struct NestedFilter: FilterDisplayView {
     }
 
     private func getSelectionListScene(selectedItemIds: Binding<[FilterValue]>,
-                                       totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?) -> SelectionListScene {
+                                       totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
+                                       stylistHostingPath: String?) -> StandardSelectionListScene {
         if let totalItems {
-            return self.getSelectionListSceneWithDataSource(selectedItemIds: selectedItemIds, totalItems: totalItems)
+            return self.getSelectionListSceneWithDataSource(selectedItemIds: selectedItemIds,
+                                                            totalItems: totalItems,
+                                                            stylistHostingPath: stylistHostingPath)
         } else {
-            return self.getSimpleSelectionListScene(selectedItemIds: selectedItemIds)
+            return self.getSimpleSelectionListScene(selectedItemIds: selectedItemIds,
+                                                    stylistHostingPath: stylistHostingPath)
         }
     }
 
-    private func getSimpleSelectionListScene(selectedItemIds: Binding<[FilterValue]>) -> SelectionListScene {
-        return SelectionListScene(
+    private func getSimpleSelectionListScene(selectedItemIds: Binding<[FilterValue]>,
+                                             stylistHostingPath: String?) -> StandardSelectionListScene {
+        return StandardSelectionListScene(
             items: self.filterItems,
             selection: Set(selectedItemIds.wrappedValue),
             selectionMode: self.selectionMode,
@@ -122,16 +129,13 @@ public struct NestedFilter: FilterDisplayView {
             },
             shouldShowToolbar: !self.required || self.selectionMode == .multiple,
             isRequired: self.required,
-            rowStylistIdentifier: { item in
-                let variant = item.isEnabled ? "radio-box-preview" : "radio-box-preview-disabled"
-                return StylistIdentifier.buildFullIdentifier(for: "input", variant: variant)
-            }
-        )
+            stylistHostingPath: stylistHostingPath)
     }
 
     private func getSelectionListSceneWithDataSource(selectedItemIds: Binding<[FilterValue]>,
-                                                     totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>) -> SelectionListScene {
-        return SelectionListScene(
+                                                     totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>,
+                                                     stylistHostingPath: String?) -> StandardSelectionListScene {
+        return StandardSelectionListScene(
             dataSource: NestedFilterDataSource(filterItems: self.filterItems,
                                                selectedItemIds: selectedItemIds,
                                                totalItems: totalItems),
@@ -147,11 +151,7 @@ public struct NestedFilter: FilterDisplayView {
             },
             shouldShowToolbar: !self.required || self.selectionMode == .multiple,
             isRequired: self.required,
-            rowStylistIdentifier: { item in
-                let variant = item.isEnabled ? "radio-box-preview" : "radio-box-preview-disabled"
-                return StylistIdentifier.buildFullIdentifier(for: "input", variant: variant)
-            }
-        )
+            stylistHostingPath: stylistHostingPath)
     }
 }
 

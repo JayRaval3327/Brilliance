@@ -51,13 +51,11 @@ public struct ButtonActionRow: View {
                 }
                 HStack(alignment: .center) {
                     VStack(alignment: .leading) {
-                        Text(self.title)
+                        Text.title(self.title)
                             .lineLimit(1)
-                            .style("title")
-                        Text(self.description)
+                        Text.subtitle(self.description)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .style("subtitle")
                         if let tag {
                             switch tag.display {
                             case .icon(let icon):

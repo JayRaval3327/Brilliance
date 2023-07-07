@@ -50,7 +50,7 @@ extension ClientListDisplayable {
     init(_ result: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult,
          listType: ListType? = nil) throws {
 //        guard result.items.status == .generated else {
-//            throw ErrorDisplayable(localizedDescription: "The list has not been generated yet! please come back in 7 to 14 business days")
+//            throw ErrorDisplayable(localizedDescription: "The list has not been generated yet")
 //        }
         let iClientList = result.items
         let id = iClientList.id
@@ -88,6 +88,8 @@ extension ClientListDisplayable {
             self.init(id: id,
                       listInfo: listInfo,
                       members: members,
+                      filters: result.filters.map { [FilterData(from: $0.availableClientlistFilters)] } ?? [],
+                      selectedFilters: ["selectedFilter": result.filters?.selectedClientlistFilters ?? []],
                       totalNumberOfClients: iClientList.totalMembers ?? members.count,
                       sortItems: sortItems,
                       selectedSortValue: selectedSortValue,
@@ -95,6 +97,29 @@ extension ClientListDisplayable {
         }
     }
 }
+extension FilterData {
+    init(from clientListFilters: [AvailableClientlistFilter]) {
+        self.init(
+            title: "",
+            pluralTitleFormat: "",
+            viewBuilder: .selectionFilter(
+                SelectionFilter(id: "selectedFilter",
+                                filterItems: clientListFilters.map {
+                                    SelectionTextFilterView.Item(from: $0)
+                                },
+                                selectionMode: .multiple,
+                                required: false)
+            ) 
+        )
+    }
+}
+
+extension SelectionTextFilterView.Item {
+    init(from filter: AvailableClientlistFilter) {
+        self.init(displayName: filter.display, value: filter.key)
+    }
+}
+
 extension ClientListDisplayable {
     init(_ list: ClientListDisplayableInitializable, listType: ListType, totalMembers: Int?) {
         let info = ListInfo(title: list.title,

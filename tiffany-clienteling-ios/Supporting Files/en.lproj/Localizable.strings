@@ -6,6 +6,10 @@
 "Unsupported interaction type" = "Unsupported interaction type";
 /* The title for the timeline items that are upcoming */
 "Upcoming" = "Upcoming";
+/* the alert no button to show when presenting an alert */
+"alert-presenter.no-button.title" = "No";
+/* the alert yes button to show when presenting an alert */
+"alert-presenter.yes-button.title" = "Yes";
 /* The subtitle for the checkbox in the asset selection view */
 "asset-selection.check-box.subtitle" = "Send your message without any imagery attached";
 /* The title for the checkbox in the asset selection view */
@@ -14,12 +18,18 @@
 "asset-selection.header.subtitle" = "Add some optional imagery to your message";
 /* Header title for the asset selection view */
 "asset-selection.header.title" = "Add Asset";
+/* Title of the create dynamic list button */
+"client-list.create-dynamic-list.button.title" = "client-list.create-dynamic-list.button.title";
+/* Title of the create list button */
+"client-list.create-list.button.title" = "client-list.create-list.button.title";
+/* Title of the create static list button */
+"client-list.create-static-list.button.title" = "client-list.create-static-list.button.title";
 /* The advisor subtitle */
 "client-list.subtitle.advisor" = "Advisor";
 /* The cart subtitle */
 "client-list.subtitle.cart" = "Cart";
 /* The last contact date subtitle */
-"client-list.subtitle.last-contact-date" = "Last contact date";
+"client-list.subtitle.last-contact-date" = "Last contacted date";
 /* The last purchase date subtitle */
 "client-list.subtitle.last-purchase-date" = "Last purchase date";
 /* The newsletter subtitle */
@@ -60,6 +70,16 @@
 "client360.notes-and-preferences.navigationBar.title" = "client360.notes-and-preferences.navigationBar.title";
 /* Text to show when the preference was updated successfully */
 "client360.notes-and-preferences.update.success" = "Updated preference successfully";
+/* the alert message to show when adding to address book */
+"clients.actions.addToAdressBook.alert.message" = "Do you have permission from your manager to assign this client to your client book?";
+/* the alert title to show when adding to address book */
+"clients.actions.addToAdressBook.alert.title" = "Assign this client?";
+/* an error toast message to show when adding to address book failed */
+"clients.actions.addToAdressBook.error.title" = "Failed to add client to your client book";
+/* a toast message to show when adding to address book is successfull */
+"clients.actions.addToAdressBook.success.title" = "Client added to your client book";
+/* The title of adding to address book action */
+"clients.actions.addToAdressBook.title" = "Add to my client book";
 /* General server error to show */
 "general-server-error" = "general-server-error";
 /* A default message to show in a toast view when a value is copied to the pasteboard */
@@ -204,6 +224,8 @@
 "opprtunity.edit.button.delete" = "Delete Opprtunity";
 /* Title for the toast shown when edit opportunity success */
 "opprtunity.update.success" = "Updated opportunity successfully";
+/* Title for the toast shown when add product in opportunity success */
+"opprtunity.add.product.success" = "Product added to opportunity successfully";
 
 "opprtunity-details.product.title" = "Products";
 

@@ -4,7 +4,7 @@ import Foundation
 import Combine
 import MaisonKit
 
-extension NetworkAdapter: ClientsAdapter {
+extension NetworkAdapter: ClientsAdapter, ClientAddressBookAdapter {
     /// Gets a list of clients
     func searchClients(pageIndex: Int, searchText: String, clientListId: String? = nil) -> AnyPublisher<Result<[ClientSearchRowDisplayable], ErrorDisplayable>, Error> {
         return self.networking.clientsControllerFindAll(query: searchText,
@@ -22,18 +22,29 @@ extension NetworkAdapter: ClientsAdapter {
     func minimumNumberOfSearchCharacters() -> Int {
         return 3
     }
+    
+    func addToAddressBook(clientID: String) -> AnyPublisher<Void, ErrorDisplayable> {
+        self.networking.usersControllerInsertToAddressBook(clientId: clientID)
+            .unwrapDefaultSuccessResponse()
+            .mapToViewModel { _ in }
+    }
 }
 
 // MARK: - Client Search
 private extension ClientSearchRowDisplayable {
     init(from client: ClientWithSubtitle) {
         let clientId = client.clientId
+        var actions: [MenuAction] = [
+            .outreachMenuAction(clientId: clientId)
+        ]
+        if client.unassigned == true {
+            actions.append(.addToAddressBook(clientID: clientId))
+        }
         let client = MemberRowDisplayable(id: clientId, from: client)
-        
         self.init(id: clientId,
                   clientName: client.title,
                   client: client,
-                  quickActions: [ .outreachMenuAction(clientId: clientId) ])
+                  quickActions: actions)
     }
 }
 

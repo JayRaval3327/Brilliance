@@ -38,8 +38,7 @@ public struct FormTypeSignature: View {
         StylableGroup("form-type-signature") {
             VStack(spacing: 0) {
                 HStack(alignment: .top, spacing: 0) {
-                    Text(self.title)
-                        .style("title")
+                    Text.title(self.title)
 
                     if self.isEnabled && self.showRequiredIndicator {
                         RequiredFieldIndicator()
@@ -47,8 +46,7 @@ public struct FormTypeSignature: View {
                 }
 
                 if let subtitle {
-                    Text(subtitle)
-                        .style("subtitle")
+                    Text.subtitle(subtitle)
                         .padding(.top, 8)
                 }
 

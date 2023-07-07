@@ -37,13 +37,13 @@ import Foundation
     }
 
     /// The dictionary containing all data in the form
-    public private(set) var data = [String: Any?]()
-    public private(set) var diff = [String: Any?]()
-    private let originalData: [String: Any?]
+    public private(set) var data = [String: Any]()
+    public private(set) var diff = [String: Any]()
+    private let originalData: [String: Any]
 
     /// Creates a new `AnyFormData`
     /// - Parameter data: the initial data to create this form with
-    public init(data: [String: Any?]) {
+    public init(data: [String: Any]) {
         self.data = data
         self.originalData = data
     }
@@ -55,7 +55,7 @@ import Foundation
                 // The value is the same as originally, if it is in the diff, remove it
                 self.diff[key] = nil
             } else {
-                self.diff.updateValue(value, forKey: key)
+                self.diff.updateValue(value as Any, forKey: key)
             }
         } else {
             // If we are setting the value to nil and it wasnt in the original data then we remove it from the diff, because
@@ -65,10 +65,10 @@ import Foundation
             } else {
                 // The value was not in the original data or it was a different type, or it is a different value
                 // add it to the diff
-                self.diff.updateValue(value, forKey: key)
+                self.diff.updateValue(value as Any, forKey: key)
             }
         }
-        self.data.updateValue(value, forKey: key)
+        self.data.updateValue(value as Any, forKey: key)
     }
 }
 
@@ -92,5 +92,49 @@ public extension AnyFormData {
     /// - Returns: the stored field data if exists.
     func getData<T>(forKey member: String) -> T? {
         self.data[member] as? T
+    }
+}
+
+public extension AnyFormData {
+    /// Checks if a field is equal to another field, as long as the values of the fields keyed by `key` conform to the `Equatable` protocol
+    /// - Parameters:
+    ///   - other: The other form data to compare to
+    ///   - key: the ID of the field to use to get the value we want to compare
+    /// - Returns: a boolean value indicating whether or not the values in `self` and `other` are equal.
+    func isFieldEqualTo(_ other: AnyFormData, key: String) -> Bool {
+        let selfField = self.data[key]
+        let otherField = other.data[key]
+        // If they are both nil, they are equal
+        if selfField == nil && otherField == nil {
+            return true
+        }
+        // If one of them is nil, they are not equal
+        if selfField == nil || otherField == nil {
+            return false
+        }
+        // Make sure both conform to Equatable
+        guard let selfEquatable = selfField as? any Equatable,
+                let otherEquatable = otherField as? any Equatable else { return false }
+        return AnyEquatable(selfEquatable) == AnyEquatable(otherEquatable)
+    }
+}
+
+// A utility to compare two `Any` values
+private struct AnyEquatable {
+    private let isEqualTo: (Any) -> Bool
+    private let value: Any
+
+    init<A: Equatable>(_ value: A) {
+        self.value = value
+        self.isEqualTo = { other in
+            guard let another = other as? A else { return false }
+            return value == another
+        }
+    }
+}
+
+extension AnyEquatable: Equatable {
+    static func == (lhs: AnyEquatable, rhs: AnyEquatable) -> Bool {
+        return lhs.isEqualTo(rhs.value)
     }
 }

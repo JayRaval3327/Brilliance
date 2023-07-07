@@ -14,6 +14,7 @@ protocol OpportunitiesAdapter {
     func getOpprtunityForm(clientId: String, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
     func upsertOpportunity(clientID: String, opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
     func searchProduct(sku: String) -> AnyPublisher<Result<OpportunityProductDisplayable, ErrorDisplayable>, Error>
+    func addSKUProduct(opportunityID: String, opportunityProducts: PutOpportunityProducts) -> Future<String, MaisonKit.ErrorDisplayable>
 }
 
 extension NetworkAdapter: OpportunitiesAdapter {
@@ -67,20 +68,6 @@ extension NetworkAdapter: OpportunitiesAdapter {
         }
     }
     
-    private func buildSchemaPublisher(clientId: String, opportunityId: String?) -> AnyPublisher<FormSchema, Error> {
-        if let opportunityId{
-            return self.networking.opportunitiesControllerGetFormSchemaByResourceId(opportunityId: opportunityId,
-                                                                                    acceptLanguage: nil)
-            .unwrapDefaultSuccessResponse()
-            .eraseToAnyPublisher()
-        }
-        return self.networking.opportunitiesControllerGetFormSchema(cRMFieldName: nil,
-                                                                    searchValue: nil,
-                                                                    acceptLanguage: nil)
-        .unwrapDefaultSuccessResponse()
-        .eraseToAnyPublisher()
-    }
-    
     func searchProduct(sku: String) -> AnyPublisher<Result<OpportunityProductDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         let publisher = self.getProduct(from: sku)
         
@@ -95,12 +82,36 @@ extension NetworkAdapter: OpportunitiesAdapter {
             }
     }
     
+    func addSKUProduct(opportunityID: String, opportunityProducts: PutOpportunityProducts) -> Future<String, MaisonKit.ErrorDisplayable> {
+        return self.networking.opportunitiesControllerUpdateProducts(opportunityId: opportunityID,
+                                                              acceptLanguage: nil,
+                                                              body: opportunityProducts)
+            .unwrapDefaultSuccessResponse()
+            .mapToFutureViewModel { response in
+                return response.id
+            }
+    }
+    
+    private func buildSchemaPublisher(clientId: String, opportunityId: String?) -> AnyPublisher<FormSchema, Error> {
+        if let opportunityId{
+            return self.networking.opportunitiesControllerGetFormSchemaByResourceId(opportunityId: opportunityId,
+                                                                                    acceptLanguage: nil)
+            .unwrapDefaultSuccessResponse()
+            .eraseToAnyPublisher()
+        }
+        return self.networking.opportunitiesControllerGetFormSchema(cRMFieldName: nil,
+                                                                    searchValue: nil,
+                                                                    acceptLanguage: nil)
+        .unwrapDefaultSuccessResponse()
+        .eraseToAnyPublisher()
+    }
+    
+    
     @discardableResult
     func getProduct(from sku: String) -> AnyPublisher<Result<Product, ErrorDisplayable>, Never> {
         let publisher = networking.productsControllerScanProductBySKU(sku: sku)
             .unwrapDefaultSuccessResponse()
             .map { $0.data.result }
-
         return self.searchProductSKUStore.update(objectID: sku, from: publisher)
     }
     

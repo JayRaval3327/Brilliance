@@ -21,13 +21,12 @@ public struct FormTypeSmallImage: View {
     public init(title: String, isSelected: Bool, onTap: @escaping () -> Void) {
         self.isSelected = isSelected
         self.onTap = onTap
-        self.content = Text(title)
+        self.content = Text.title(title)
             .lineLimit(1)
             .truncationMode(.tail)
             .padding(.vertical, 10)
             .padding(.horizontal, 12)
             .frame(minWidth: 40)
-            .style("title")
     }
 
     /// Creates a new `FormFieldSmallImage` with the given parameters
@@ -70,13 +69,13 @@ public struct FormTypeSmallImage: View {
                 self.onTap()
             } label: {
                 self.content.unredacted().eraseToAnyView()
+                    .style("background")
                     .overlay(Color.clear.style("overlay"))
                     .overlay(alignment: .bottomTrailing) {
                         if let indicatorContentType {
                             Indicator(contentType: indicatorContentType)
                         }
                     }
-                    .style("background")
             }
         }
     }

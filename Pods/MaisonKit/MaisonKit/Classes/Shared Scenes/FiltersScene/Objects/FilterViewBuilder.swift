@@ -22,10 +22,12 @@ public protocol FilterDisplayView {
     /// - Parameters:
     ///   - selectedItems: a binding to the selected filters in this view
     ///   - totalItems: a publisher for getting the total filtered items title
+    ///   - stylistHostingPath: (Breaking Change) An optional path used by the stylist for hosting purposes. (New parameter)
     ///   - onSelectedPresent: a closure to execute with a scene that will be presented when the view that this function creates is tapped
     /// - Returns: a `View` to be displayed in the filters context
     func makeBody(selectedItems: Binding<SelectedFilters>,
                   totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
+                  stylistHostingPath: String?, // <-- New parameter
                   onSelectedPresent: @escaping (SceneType) -> Void) -> ViewType
     /// Gets the title for filter item
     /// - Parameter value: The value of the filter (usually a filter ID)
@@ -38,13 +40,14 @@ public struct AnyFilterDisplayView: FilterDisplayView {
     public var filterId: FilterID
     private let _makeBody: (_ selectedItems: Binding<SelectedFilters>,
                             _ totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
+                            _ stylistHostingPath: String?,
                             _ onSelectedPresent: @escaping (AnyScene) -> Void) -> AnyView
     private let _getFilterItemTitle: (_ value: FilterValue) -> String?
 
     public init<FilterDisplay: FilterDisplayView>(filterDisplay: FilterDisplay) {
         self.filterId = filterDisplay.filterId
-        self._makeBody = { selectedItems, totalItems, onSelected in
-            return filterDisplay.makeBody(selectedItems: selectedItems, totalItems: totalItems, onSelectedPresent: {
+        self._makeBody = { selectedItems, totalItems, stylistHostingPath, onSelected in
+            return filterDisplay.makeBody(selectedItems: selectedItems, totalItems: totalItems, stylistHostingPath: stylistHostingPath,  onSelectedPresent: {
                 onSelected(AnyScene(scene: $0))
             }).eraseToAnyView()
         }
@@ -53,8 +56,9 @@ public struct AnyFilterDisplayView: FilterDisplayView {
 
     public func makeBody(selectedItems: Binding<SelectedFilters>,
                          totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
+                         stylistHostingPath: String?,
                          onSelectedPresent: @escaping (AnyScene) -> Void) -> AnyView {
-        return self._makeBody(selectedItems, totalItems, onSelectedPresent)
+        return self._makeBody(selectedItems, totalItems, stylistHostingPath, onSelectedPresent)
     }
 
     public func getFilterItemTitle(value: FilterValue) -> String? {

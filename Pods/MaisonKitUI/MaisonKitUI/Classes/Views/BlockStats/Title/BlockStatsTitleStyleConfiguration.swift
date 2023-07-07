@@ -12,8 +12,7 @@ public struct BlockStatsTitleStyleConfiguration {
         }
 
         public var body: some View {
-            return Text(self.text)
-                .style("body")
+            Text.body(self.text)
         }
     }
 
@@ -25,8 +24,7 @@ public struct BlockStatsTitleStyleConfiguration {
         }
 
         public var body: some View {
-            return Text(self.text)
-                .style("subtitle")
+            Text.subtitle(self.text)
         }
     }
 

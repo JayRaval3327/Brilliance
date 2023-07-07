@@ -24,6 +24,7 @@ public struct FiltersView: View {
     private let filters: ResultState<[FilterData], ErrorDisplayable>
     private let shouldShowToolbar: Bool
     private let presentFilterDetails: (AnyScene) -> Void
+    private let stylistHostingPath: String?
 
     /// Creates a new `FilterView`
     /// - Parameters:
@@ -38,12 +39,14 @@ public struct FiltersView: View {
                 errorFilterIds: Binding<[FilterID]> = .constant([]),
                 shouldShowToolbar: Bool = false,
                 presentFilterDetails: @escaping (AnyScene) -> Void,
+                stylistHostingPath: String?,
                 totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>) {
         self._selectedFilters = selectedFilters
         self.filters = filters
         self._errorFilterIds = errorFilterIds
         self.shouldShowToolbar = shouldShowToolbar
         self.presentFilterDetails = presentFilterDetails
+        self.stylistHostingPath = stylistHostingPath
         self.totalItems = totalItems
     }
 
@@ -104,6 +107,7 @@ public struct FiltersView: View {
             FormField(title: filter.title, showDivider: false) {
                 filter.viewBuilder.makeBody(selectedItems: self.$selectedFilters,
                                             totalItems: self.totalItems,
+                                            stylistHostingPath: self.stylistHostingPath,
                                             onSelectedPresent: self.presentFilterDetails)
             }.style("background")
         }

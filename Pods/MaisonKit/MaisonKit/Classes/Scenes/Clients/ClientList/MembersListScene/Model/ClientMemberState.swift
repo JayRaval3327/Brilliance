@@ -89,4 +89,13 @@ public enum ClientListMemberState {
             return !members.isEmpty
         }
     }
+
+    var filters: [FilterData] {
+        switch self {
+        case .total(let clientListDisplayable):
+            return clientListDisplayable.filters
+        default:
+            return []
+        }
+    }
 }

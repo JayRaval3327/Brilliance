@@ -8,6 +8,8 @@ public struct ClientListView: View {
     enum Labels {
         static let sortTitle = MKLocalizedString("client-list.toolbar.sort.title",
                                                  comment: "The text to show for the sort button in client lists")
+        static let filtersTitle = MKLocalizedString("client-list.toolbar.filters.title",
+                                                 comment: "The text to show for the filter button in client lists")
         static let clientCount = MKLocalizedString("client-list.toolbar.matched-clients.title",
                                                    comment: "The text to show in the client list with the number of clients matching the criteria")
     }
@@ -22,6 +24,7 @@ public struct ClientListView: View {
 
     private let onDelete: (IndexSet) -> Void
     private let onSortButtonTapped: (() -> Void)?
+    private let onFilterButtonTapped: (() -> Void)?
     private let onSelect: ((ClientMemberDisplayable) -> Void)?
     private let onQuickActionTapped: ((ActionType) -> Void)?
     private let onEndReached: (() -> Void)?
@@ -46,6 +49,7 @@ public struct ClientListView: View {
                 headerText: String? = nil,
                 headerView: (() -> (any View))? = nil,
                 onSortButtonTapped: (() -> Void)?,
+                onFilterButtonTapped: (() -> Void)?,
                 onDelete: @escaping (IndexSet) -> Void,
                 onSelect: ((ClientMemberDisplayable) -> Void)?,
                 onQuickActionTapped: ((ActionType) -> Void)?,
@@ -56,6 +60,7 @@ public struct ClientListView: View {
         self.emptyMembersViewModel = emptyMembersViewModel
         self.headerText = headerText
         self.onSortButtonTapped = onSortButtonTapped
+        self.onFilterButtonTapped = onFilterButtonTapped
         self.onDelete = onDelete
         self.onSelect = onSelect
         self.onQuickActionTapped = onQuickActionTapped
@@ -78,6 +83,8 @@ public struct ClientListView: View {
                     if let headerView {
                         headerView.eraseToAnyView()
                     }
+                    self.buildHeader(memberCount: 0)
+                        .addStyledRowDivider()
                     AuxiliaryView(viewModel: self.emptyMembersViewModel)
                 }
             }.buildContent { members in
@@ -147,6 +154,13 @@ public struct ClientListView: View {
                         StyledButton(buttonData: ButtonData(label: Labels.sortTitle,
                                                             icon: "icon-sort",
                                                             action: sortButtonTapped),
+                                     style: "button-toolbar",
+                                     iconSize: .medium)
+                    }
+                    if let onFilterButtonTapped {
+                        StyledButton(buttonData: ButtonData(label: Labels.filtersTitle,
+                                                            icon: "icon-filters",
+                                                            action: onFilterButtonTapped),
                                      style: "button-toolbar",
                                      iconSize: .medium)
                     }

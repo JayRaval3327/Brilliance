@@ -23,29 +23,8 @@ final class LoadableClientListStore: LoadableClientListStoring {
     }
 
     func fetchClientLists() -> AnyPublisher<ResultState<ClientListSections, ErrorDisplayable>, Never> {
-        // We don't need success, because we're going to
-        // listen to the store's values.
-        let request = self.store.fetchClientLists()
-            .filter { !$0.isSuccess }
-            .map { result -> ResultState<ClientListSections, ErrorDisplayable> in
-                switch result {
-                case .failure(let error):
-                    return .failed(error)
-                case .success(let section):
-                    return .found(section)
-                }
-            }.catch { error in
-                return Just(.failed(ErrorDisplayable(error)))
-            }
-
-        let storeValue = self.store.clientListsPublisher
-            .compactMap { $0 }
-            .map { items -> ResultState<ClientListSections, ErrorDisplayable> in
-                return .found(items)
-            }
-
         return Just(.loading(.loadingStateDisplayable))
-            .merge(with: request, storeValue)
+            .merge(with: self.loadableStore.fetchClientLists().dropFirst())
             .eraseToAnyPublisher()
     }
 
@@ -53,12 +32,25 @@ final class LoadableClientListStore: LoadableClientListStoring {
         self.loadableStore.deleteClientList(listId: listId)
     }
 
-    func fetchClientListMembers(clientListId: ListID,
-                                tabID: String?,
-                                sectionID: String?,
-                                sortBy: SelectedSortValue?,
-                                cursor: String?) -> AnyPublisher<ResultState<ClientListMemberState, ErrorDisplayable>, Never> {
-        self.loadableStore.fetchClientListMembers(clientListId: clientListId, tabID: tabID, sectionID: sectionID, sortBy: sortBy, cursor: cursor)
+    // swiftlint:disable:next function_parameter_count
+    func fetchClientListMembers(
+        clientListId: ListID,
+        tabID: String?,
+        sectionID: String?,
+        selectedFilters: MaisonKit.SelectedFilters?,
+        sortBy: SelectedSortValue?,
+        cursor: String?
+    ) -> AnyPublisher<ResultState<ClientListMemberState, ErrorDisplayable>, Never> {
+        self.loadableStore.fetchClientListMembers(
+            clientListId: clientListId,
+            tabID: tabID,
+            sectionID: sectionID,
+            selectedFilters: selectedFilters,
+            sortBy: sortBy,
+            cursor: cursor
+        )
+        .dropFirst()
+        .eraseToAnyPublisher()
     }
 
     func fetchAllClientListMembers(clientListId: ListID) -> AnyPublisher<ResultState<[ClientMemberDisplayable], ErrorDisplayable>, Never> {
@@ -71,27 +63,5 @@ final class LoadableClientListStore: LoadableClientListStoring {
 
     func upsertClientList(listId: ListID?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
         return self.store.upsertClientList(listId: listId, sectionID: sectionID, context: context)
-    }
-}
-
-extension ClientListDisplayable {
-    static var featuredListLoadingStateDisplayable: ClientListDisplayable {
-        return ClientListDisplayable(id: UUID().uuidString,
-                                     listInfo: ClientListDisplayable.ListInfo(title: "Some list title",
-                                                                              subtitle: nil,
-                                                                              backgroundImage: .url(URL(string: "https://www.example.com")!),
-                                                                              variant: nil),
-                                     members: nil,
-                                     totalNumberOfClients: 300)
-    }
-
-    static var personalListLoadingStateDisplayable: ClientListDisplayable {
-        return ClientListDisplayable(id: UUID().uuidString,
-                                     listInfo: ClientListDisplayable.ListInfo(title: "Some list title",
-                                                                              subtitle: nil,
-                                                                              backgroundImage: nil,
-                                                                              variant: nil),
-                                     members: nil,
-                                     totalNumberOfClients: 300)
     }
 }

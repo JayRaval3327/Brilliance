@@ -17,6 +17,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var toastViewPresenter: ToastViewPresenter?
     var stylist: Stylist?
     var styleContainer: UIKitStyleContainer?
+    var alertPresenter: AlertPresenter?
 
     // To be removed. temporary code until we place notification center in the correct place.
     @Inject var notificationCenterAdapter: NotificationCenterAdapter
@@ -28,7 +29,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
         guard let windowScene = (scene as? UIWindowScene), !isRunningTests() else { return }
-        
+
         self.window = UIWindow(windowScene: windowScene)
 
         let registry = SceneRegistry()
@@ -37,6 +38,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.setupFeatureFlags()
 
         let stylist = self.createStylist()
+        stylist.addStyle(identifier: "form-type-toggle/toggle") { $0.tint(Color(hex: "#0ABAB5")) }
         let styleContainer = UIKitStyleContainer.create(with: stylist)
         self.styleContainer = styleContainer
         let webstylist = self.setupWebStylist(with: stylist)
@@ -49,6 +51,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                                           getTemplates: descriptor.getTemplates,
                                           onDone: descriptor.onDone,
                                           onCancel: descriptor.onCancel)
+        }
+        
+        registry.registerScene { (descriptor: SMSComposerRouteDescriptor) in
+            return SMSComposerScene(messageData: MessageData(from: descriptor.messageData), onDone: descriptor.onDone)
         }
 
         let createMainController: () -> UIViewController = {
@@ -77,6 +83,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if let window {
             self.toastViewPresenter = ToastViewPresenter(window: window, windowScene: windowScene, stylist: stylist, sceneFactory: factory)
             self.toastViewPresenter?.listenToToasts()
+            self.alertPresenter = AlertPresenter(windowScene: windowScene, sceneFactory: factory)
         }
 
         // Handle notifications when the app is launched from tapping a notification
@@ -242,5 +249,33 @@ extension SceneDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         self.handleNotification(content: response.notification.request.content)
         completionHandler()
+    }
+}
+
+extension Mirror {
+    static func match<T>(for thing: Any,
+                         name: String,
+                         matching: T.Type = T.self) -> T? {
+        return Mirror(reflecting: thing).children.first { $0.label == name }?.value as? T
+    }
+    func match<T>(name: String,
+                  matching: T.Type = T.self) -> T? {
+        self.children.first { $0.label == name }?.value as? T
+    }
+}
+
+extension MessageData {
+    private struct Constants {
+        static let messageContentKey = "content"
+        static let messageRecipientsKey = "recipients"
+    }
+    
+    init(from messageData: MaisonKit.MessageData) {
+        let reflection = Mirror(reflecting: messageData)
+        let message: String = reflection.match(name: Constants.messageContentKey) ?? ""
+        let recipients: [String] = reflection.match(name: Constants.messageRecipientsKey) ?? []
+        self.init(recipients: recipients,
+                  content: message,
+                  assets: ImageCache.shared.getCurrentImageDatas())
     }
 }

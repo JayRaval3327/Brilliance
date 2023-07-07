@@ -1825,7 +1825,7 @@ extension ClientelingAPIsAPI {
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(TransactionV2.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(TransactionV23.self, using: JSONDecoder.withISO8601Date)
                     return .getOrderByIdResponseV2(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
@@ -2623,7 +2623,7 @@ extension ClientelingAPIsAPI {
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(NpsFeedbackDetails.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(NpsFeedbackDetails1.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
@@ -2763,6 +2763,36 @@ extension ClientelingAPIsAPI {
                 case 500:
                     let val = try response.mkMap(RecordUpdateOrCreationInternalServerError.self, using: JSONDecoder.withISO8601Date)
                     return .status500(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Update opportunity's products
+    /// @description Update opportunity's products
+    func opportunitiesControllerUpdateProducts(opportunityId: String, acceptLanguage: String?, contentType: String = "application/json", body: PutOpportunityProducts?) -> AnyPublisher<OpportunitiesControllerUpdateProductsResponses, MoyaError> {
+        let target = OpportunitiesControllerUpdateProducts(opportunityId: opportunityId, acceptLanguage: acceptLanguage, contentType: contentType, body: body)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(DefaultSuccessResponse.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
                 default:
                     throw MoyaError.statusCode(response)
                 }
@@ -3432,7 +3462,7 @@ extension ClientelingAPIsAPI {
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(TransactionsV2.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(TransactionsV24.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
@@ -3455,8 +3485,8 @@ extension ClientelingAPIsAPI {
     }
 
     /// @summary Get a transaction by id.
-    func transactionsControllerFindOne(transactionId: String, clientId: String) -> AnyPublisher<TransactionsControllerFindOneResponses, MoyaError> {
-        let target = TransactionsControllerFindOne(transactionId: transactionId, clientId: clientId)
+    func transactionsControllerFindOne(transactionId: String, externalImages: Bool?) -> AnyPublisher<TransactionsControllerFindOneResponses, MoyaError> {
+        let target = TransactionsControllerFindOne(transactionId: transactionId, externalImages: externalImages)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {

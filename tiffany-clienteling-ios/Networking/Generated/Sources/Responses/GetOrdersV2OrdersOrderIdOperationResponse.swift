@@ -8,7 +8,7 @@ import Foundation
 import Combine
 
 enum GetOrdersV2OrdersOrderIdResponses {
-    case getOrderByIdResponseV2(TransactionV2)
+    case getOrderByIdResponseV2(TransactionV23)
     case badRequestError(JSON)
     case unauthorizedError(JSON)
     case notFoundError(JSON)
@@ -16,7 +16,7 @@ enum GetOrdersV2OrdersOrderIdResponses {
 }
 
 extension Publisher where Output == GetOrdersV2OrdersOrderIdResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, TransactionV2> {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, TransactionV23> {
         self.tryMap { response in
             switch response {
             case .getOrderByIdResponseV2(let value):

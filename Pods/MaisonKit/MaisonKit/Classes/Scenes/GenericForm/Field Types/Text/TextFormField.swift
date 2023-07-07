@@ -66,7 +66,7 @@ struct TextFormField<Object>: View {
         let tagText = String(format: Labels.charactersCount, currentLength, maximumCharacters)
         return Tag(title: tagText, variant: currentLength > maximumCharacters ? .alert : nil).tagStyle(.secondary)
     }
-    
+
     var body: some View {
         FormField(title: self.title,
                   showRequiredIndicator: self.validator?.showIndicator ?? false,
@@ -97,7 +97,7 @@ struct TextFormField<Object>: View {
 }
 
 public extension TagVariant {
-    
+
     /// The `alert` type variant. Use this to indicate that the `Tag` is in alert state.
     static let alert: TagVariant = "alert"
 }

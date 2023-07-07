@@ -14,7 +14,7 @@ struct JewelryBoxDisplayable {
     let sortItems: [SortItem]
 
     struct Order: Identifiable {
-        let id = UUID()
+        let id: String
         let sku: String?
         let title: String?
         let productImage: ImageSource?

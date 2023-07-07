@@ -44,8 +44,7 @@ struct CalendarToolbar: View {
                 self.isWeek.toggle()
             }, label: {
                 HStack(spacing: 4) {
-                    Text(self.monthFormatter.string(from: self.selectedMonth))
-                        .style("title")
+                    Text.title(self.monthFormatter.string(from: self.selectedMonth))
                     MaisonKitImage(source: .styledImage(identifier: "icon-up"))
                         .rotationEffect(self.isWeek ? .zero : .degrees(180))
                         .frame(width: 20, height: 20)
