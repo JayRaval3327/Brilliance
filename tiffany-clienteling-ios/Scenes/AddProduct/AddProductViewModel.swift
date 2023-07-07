@@ -9,14 +9,13 @@ import Combine
 import Biodag
 import MaisonKit
 
+@MainActor
 final class AddProductViewModel: ObservableObject {
     
     private var opportunityId : String
     private let router: AddProductRouter
     private let onCancel: () -> Void
     private let onDone: (EditResult) -> Void
-    
-    private var searchSubscription: AnyCancellable?
     
     @Inject private var adapter: OpportunitiesAdapter
     
@@ -26,6 +25,9 @@ final class AddProductViewModel: ObservableObject {
         case save(success: Bool)
     }
     
+    private enum Labels {
+        static let productSearchFailText = MKLocalizedString("product.sku.search.fail", comment: "Text to show when the sku search fails")
+    }
     
     init(opportunityId : String,
          router: AddProductRouter,
@@ -43,12 +45,22 @@ final class AddProductViewModel: ObservableObject {
         }
     }
     
-    func getProduct(){
-        self.adapter.searchProduct(sku: self.searchText)
+    func getProduct() async {
+        let stream = self.adapter.searchProduct(sku: self.searchText)
+            .mapErrorToResult { .failure(ErrorDisplayable($0)) }
+            .values
+        for await result in stream {
+            self.handleResponse(productDisplayable: result.value)
+        }
     }
     
-    func didTapNext(){
-        self.router.presentProductDetailsScreen(productSKU: "")
+    func handleResponse(productDisplayable: OpportunityProductDisplayable?){
+        if let productDisplayable{
+            self.router.presentProductDetailsScreen(productDisplayable: productDisplayable)
+        }
+        else{
+            ToastView.show(text: Labels.productSearchFailText, style: .error)
+        }
     }
     
     func didTapClose() {
@@ -57,23 +69,5 @@ final class AddProductViewModel: ObservableObject {
     
     func didTapSave(){
         self.onDone(.save(success: true))
-    }
-    
-    func stopListeningToSearchTextUpdates() {
-        if !self.searchText.isEmpty {
-            self.searchText = ""
-        }
-        self.searchSubscription?.cancel()
-        self.searchSubscription = nil
-    }
-
-    func startListeningToSearchTextUpdates() {
-        self.searchSubscription = self.$searchText
-            .dropFirst()
-            .removeDuplicates()
-            .sink(receiveCompletion: { $0 },
-                  receiveValue: { value in
-                print(value)
-            })
     }
 }

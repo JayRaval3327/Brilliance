@@ -19,6 +19,7 @@ final class NetworkAdapter {
     let clientNotesAndPreferencesStore = IdentifiedAdapterStore<ClientPreferences, String>()
     let clientListFormschemeStore = IdentifiedAdapterStore<ClientListsFormsJSendSuccess, String>()
     let clientOpportunitiesStore = IdentifiedAdapterStore<ClientOpportunities, String>()
+    let searchProductSKUStore = IdentifiedAdapterStore<Product, String>()
     let clientSpendingBreakdownStore = IdentifiedAdapterStore<JewelleryBoxSpendingBreakdown, String>()
     
     enum NetworkLabels {

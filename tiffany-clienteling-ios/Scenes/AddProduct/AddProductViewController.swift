@@ -36,6 +36,8 @@ final class AddProductViewController: StylableViewController<AddProductView> {
         }
     }
     
+    private var task: Task<Void, Never>?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.title
@@ -52,7 +54,10 @@ final class AddProductViewController: StylableViewController<AddProductView> {
 
 extension AddProductViewController: UISearchBarDelegate{
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
-        viewModel.getProduct()
+        self.task = Task {
+            await viewModel.getProduct()
+            task = nil
+        }
     }
 }
 

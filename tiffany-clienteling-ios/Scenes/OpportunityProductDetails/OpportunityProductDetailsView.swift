@@ -22,13 +22,13 @@ struct OpportunityProductDetailsView: View {
         VStack{
             self.buildProductImageView(source: .url(URL(string: "https://i.postimg.cc/50DTqdPC/Rectangle-20.png")!))
             Group {
-                buildProductInformationRow(title: "SKU", value: "705632")
+                buildProductInformationRow(title: "SKU", value: viewModel.skuProduct.sku)
                     .styleAsListRow(includeDivider: true)
-                buildProductInformationRow(title: "Line Description", value: "Tiffany Victoria Pendant")
+                buildProductInformationRow(title: "Line Description", value: viewModel.skuProduct.description)
                     .styleAsListRow(includeDivider: true)
                 buildProductInformationRow(title: "Sales Price", value: "$ 11,700.00")
                     .styleAsListRow(includeDivider: true)
-                buildProductInformationRow(title: "Total Price", value: "$ 11,700.00")
+                buildProductInformationRow(title: "Total Price", value: "\(viewModel.skuProduct.price)")
                     .styleAsListRow(includeDivider: true)
             }
             buildQuantityView()
@@ -60,7 +60,7 @@ struct OpportunityProductDetailsView: View {
                     .multilineTextAlignment(.leading)
                     .style("body")
                     .minimumScaleFactor(0.8)
-            }.frame(height: 40)
+            }.frame(minHeight: 40)
                 .padding(.bottom)
         }
     }

@@ -208,3 +208,5 @@
 "opprtunity-details.product.title" = "Products";
 
 "opprtunity-details.add.product.button.title" = "Add";
+
+"product.sku.search.fail" = "Product Not Found";

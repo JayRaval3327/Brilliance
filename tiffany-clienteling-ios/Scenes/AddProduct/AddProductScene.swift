@@ -23,6 +23,7 @@ struct AddProductScene: Scene {
         return AddProductViewController()
     }
 
+    @MainActor
     func configure(controller: AddProductViewController,
                    using factory: SceneFactory) {
         

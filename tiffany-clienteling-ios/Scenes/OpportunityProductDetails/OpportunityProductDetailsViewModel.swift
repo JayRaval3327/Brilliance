@@ -11,10 +11,12 @@ import MaisonKit
 final class OpportunityProductDetailsViewModel: ObservableObject {
 
     private let router: OpportunityProductDetailsRouter
-    @Published var quantity: Int    
+    let skuProduct: Product
+    @Published var quantity: Int
     
-    init(router: OpportunityProductDetailsRouter, quantity: Int) {
+    init(router: OpportunityProductDetailsRouter, skuProduct: Product, quantity: Int) {
         self.router = router
         self.quantity = quantity
+        self.skuProduct = skuProduct
     }
 }

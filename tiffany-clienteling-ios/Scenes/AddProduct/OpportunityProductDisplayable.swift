@@ -7,12 +7,12 @@
 
 import Foundation
 
-struct OpportunityProductDisplayable {
+public struct OpportunityProductDisplayable {
     
-    let products: [Product]
+    let product: Product
     
-    init(products: [Product]) {
-        self.products = products
+    init(product: Product) {
+        self.product = product
     }
 
 }
