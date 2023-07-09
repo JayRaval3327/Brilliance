@@ -10,14 +10,17 @@ import UIKit
 import Kingfisher
 
 final class ImageCache {
+
     private init() {}
+
     static let shared = ImageCache()
+
     private var images: [UIImage] = []
     
     func saveCaches(_ urls: [URL]) {
         self.images = urls.compactMap {
             KingfisherManager.shared.cache.retrieveImageInMemoryCache(forKey: $0.cacheKey,
-                                                                      options: [.scaleFactor(1)] )
+                                                                      options: [.scaleFactor(1)])
         }
     }
     
