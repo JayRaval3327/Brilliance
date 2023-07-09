@@ -7,30 +7,27 @@
 
 import Foundation
 import UIKit
+import Kingfisher
 
 final class ImageCache {
     private init() {}
     static let shared = ImageCache()
     private var images: [UIImage] = []
     
-    func downloadAndSave(_ urls: [URL]) async {
-        let images = try? await withThrowingTaskGroup(of: UIImage?.self, returning: [UIImage].self) { group in
-            for assetURL in urls {
-                group.addTask {
-                    let (data, _) = try await URLSession.shared.data(from: assetURL)
-                    return UIImage(data: data)
-                }
-            }
-            return try await group.reduce(into: []) {
-                $0.append($1)
-            }
-            .compactMap { $0 }
+    func saveCaches(_ urls: [URL]) {
+        self.images = urls.compactMap {
+            KingfisherManager.shared.cache.retrieveImageInMemoryCache(forKey: $0.cacheKey,
+                                                                      options: [.scaleFactor(1)] )
         }
-        self.saveCurrentImages(images: images ?? [])
     }
     
-    func saveCurrentImages(images: [UIImage]) {
-        self.images = images
+    private func downloadImage(from url: URL) async throws -> ImageLoadingResult {
+        return try await withCheckedThrowingContinuation { continuation in
+            let task = ImageDownloader.default.downloadImage(with: url, completionHandler: continuation.resume)
+            if Task.isCancelled {
+                task?.cancel()
+            }
+        }
     }
     
     func getCurrentImageDatas() -> [Data] {

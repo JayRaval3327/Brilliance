@@ -37,11 +37,6 @@ struct OutreachAssetSelectionView: View {
             self.buildAssetSelection()
         }
         .edgesIgnoringSafeArea(.bottom)
-        .onAppear {
-            if PreviewManager.isRunningPreviews {
-                viewModel.fetchAssets()
-            }
-        }
     }
     
     private func buildAssetSelection() -> some View {
@@ -104,9 +99,39 @@ extension View {
     }
 }
 
+import Biodag
+import Combine
+
+// swiftlint:disable redundant_discardable_let
 struct OutreachAssetSelectionView_Previews: PreviewProvider {
     static var previews: some View {
-        OutreachAssetSelectionView(viewModel: OutreachAssetSelectionViewModel(onDone: { _ in }))
+        let _ = Features.manager.addFeatureFlag(Flag(name: .realtimeLocalizations, isEnabled: false))
+        let viewModel = OutreachAssetSelectionViewModel(onDone: { _ in })
+        OutreachAssetSelectionView(viewModel: viewModel)
             .environmentObject(Stylist.create())
+            .inject {
+                Module { MockAdapter() as CustomOutreachAdapter }
+            }
+            .onAppear {
+                viewModel.fetchAssets()
+            }
+    }
+    
+    struct MockAdapter: CustomOutreachAdapter {
+        func getAssetLibrary() -> AnyPublisher<Result<MaisonKit.ChooseAssetsDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+            let urls = MockData.getMockImages()
+            return Just(
+                .success(
+                    ChooseAssetsDisplayable(
+                        assets: urls.map {
+                            .init(id: $0.absoluteString,
+                                  asset: .image(source: .url($0)))
+                        },
+                        selectedAssetsIds: [])
+                )
+            )
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
+        }
     }
 }

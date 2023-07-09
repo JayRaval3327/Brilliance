@@ -914,6 +914,7 @@
 		F2E5D17F2A309F7F0000604D /* GenericFormPage+FormSchemaPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1712A309F7F0000604D /* GenericFormPage+FormSchemaPage.swift */; };
 		F2E5D1802A309F7F0000604D /* GenericFormSection+FormSchemaSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1722A309F7F0000604D /* GenericFormSection+FormSchemaSection.swift */; };
 		F2E5D1812A309F7F0000604D /* FormSchemaPage+toDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1732A309F7F0000604D /* FormSchemaPage+toDictionary.swift */; };
+		F2FED5ED2A5ABC8600ED5147 /* HapticGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2FED5EC2A5ABC8600ED5147 /* HapticGenerator.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1887,6 +1888,7 @@
 		F2E5D1712A309F7F0000604D /* GenericFormPage+FormSchemaPage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GenericFormPage+FormSchemaPage.swift"; sourceTree = "<group>"; };
 		F2E5D1722A309F7F0000604D /* GenericFormSection+FormSchemaSection.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GenericFormSection+FormSchemaSection.swift"; sourceTree = "<group>"; };
 		F2E5D1732A309F7F0000604D /* FormSchemaPage+toDictionary.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "FormSchemaPage+toDictionary.swift"; sourceTree = "<group>"; };
+		F2FED5EC2A5ABC8600ED5147 /* HapticGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticGenerator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -2889,6 +2891,7 @@
 				F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */,
 				F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */,
 				F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */,
+				F2FED5EC2A5ABC8600ED5147 /* HapticGenerator.swift */,
 			);
 			path = SMSComposer;
 			sourceTree = "<group>";
@@ -4342,6 +4345,7 @@
 				F21CF2122A54720F00C9B13B /* CurationControllerPatch.swift in Sources */,
 				F21CF0E72A54720F00C9B13B /* NpsFeedbackAnswerScore.swift in Sources */,
 				F21CF0FD2A54720F00C9B13B /* NpsFeedback.swift in Sources */,
+				F2FED5ED2A5ABC8600ED5147 /* HapticGenerator.swift in Sources */,
 				F21CF21A2A54721000C9B13B /* GetConsultationV2ConsultationConnectLinksExternalIds.swift in Sources */,
 				F21CF23A2A54721000C9B13B /* ClientsControllerFindOutreachOne.swift in Sources */,
 				F21CEFFF2A54720E00C9B13B /* GetAppointmentsV1AppointmentsTerritoriesOperationResponse.swift in Sources */,

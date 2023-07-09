@@ -24,7 +24,6 @@ struct AssetView: View {
 
     private var backgroundMedia: some View {
         MediaTypeView(source: self.item.asset)
-            .aspectRatio(contentMode: self.contentMode)
     }
 
     private var mainBody: some View {
