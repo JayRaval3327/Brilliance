@@ -107,13 +107,14 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let stylist = Stylist.create()
         self.stylist = stylist
         let currentTheme = UserDefaults.standard.string(forKey: .userDefaultsSelectedThemeKey)
-        if currentTheme == ThemeDisplayable.Theme.dark.identifier {
-            self.setDarkTheme()
-        } else if currentTheme == ThemeDisplayable.Theme.light.identifier {
-            self.setLightTheme()
-        } else {
-            self.setSystemDefaultTheme()
-        }
+        self.setLightTheme()
+//        if currentTheme == ThemeDisplayable.Theme.dark.identifier {
+//            self.setDarkTheme()
+//        } else if currentTheme == ThemeDisplayable.Theme.light.identifier {
+//            self.setLightTheme()
+//        } else {
+//            self.setSystemDefaultTheme()
+//        }
         return stylist
     }
 }
