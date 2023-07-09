@@ -1,3 +1,4 @@
+"client-lists.navigationBar.title" = "Clients";
 /* The string to display when there is not client name */
 "No name" = "No name";
 /* The title for filters */
@@ -188,3 +189,5 @@
 "timeline-client-event.fields.date.title" = "Date";
 /* The title of time field in timeline client event */
 "timeline-client-event.fields.time.title" = "Time";
+/* The default title to show on the timeline item for an important date */
+"client360.timeline.important-date.title" = "Special Date";
