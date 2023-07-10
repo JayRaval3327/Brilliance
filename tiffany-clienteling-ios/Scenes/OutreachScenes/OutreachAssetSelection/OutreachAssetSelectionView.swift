@@ -109,9 +109,9 @@ struct OutreachAssetSelectionView_Previews: PreviewProvider {
         let viewModel = OutreachAssetSelectionViewModel(onDone: { _ in })
         OutreachAssetSelectionView(viewModel: viewModel)
             .environmentObject(Stylist.create())
-            .inject {
-                Module { MockAdapter() as CustomOutreachAdapter }
-            }
+//            .inject {
+//                Module { MockAdapter() as CustomOutreachAdapter }
+//            }
             .onAppear {
                 viewModel.fetchAssets()
             }

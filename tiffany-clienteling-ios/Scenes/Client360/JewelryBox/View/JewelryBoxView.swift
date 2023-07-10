@@ -188,9 +188,9 @@ struct JewelryBoxView_Preview: PreviewProvider {
         var body: some View {
             JewelryBoxView(viewModel: viewModel)
                 .environmentObject(Stylist.create())
-                .inject {
-                    Module { MockJewelryBoxAdapter() as JewelryBoxAdapter }
-                }
+//                .inject {
+//                    Module { MockJewelryBoxAdapter() as JewelryBoxAdapter }
+//                }
                 .task {
                     await viewModel.fetchData()
                 }
