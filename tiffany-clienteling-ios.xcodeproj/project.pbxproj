@@ -878,6 +878,7 @@
 		F2953A3B2A5C249600830150 /* Santral-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2953A2E2A5C249600830150 /* Santral-SemiBold.ttf */; };
 		F2953A3C2A5C249600830150 /* Avenir Next Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2953A2F2A5C249600830150 /* Avenir Next Medium.ttf */; };
 		F2953A3D2A5C249600830150 /* GeneratedStylist.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2953A302A5C249600830150 /* GeneratedStylist.swift */; };
+		F29E7BB32A5C76AB00F0656A /* LocalizationOverride.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29E7BB22A5C76AB00F0656A /* LocalizationOverride.swift */; };
 		F29F85582A24AAAE007F8938 /* NotesAndPreferencesRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85522A24AAAE007F8938 /* NotesAndPreferencesRouter.swift */; };
 		F29F85592A24AAAE007F8938 /* NotesAndPreferencesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85532A24AAAE007F8938 /* NotesAndPreferencesViewController.swift */; };
 		F29F855A2A24AAAE007F8938 /* NotesAndPreferencesScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F85542A24AAAE007F8938 /* NotesAndPreferencesScene.swift */; };
@@ -1852,6 +1853,7 @@
 		F2953A2E2A5C249600830150 /* Santral-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-SemiBold.ttf"; sourceTree = "<group>"; };
 		F2953A2F2A5C249600830150 /* Avenir Next Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Avenir Next Medium.ttf"; sourceTree = "<group>"; };
 		F2953A302A5C249600830150 /* GeneratedStylist.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GeneratedStylist.swift; sourceTree = "<group>"; };
+		F29E7BB22A5C76AB00F0656A /* LocalizationOverride.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationOverride.swift; sourceTree = "<group>"; };
 		F29F85522A24AAAE007F8938 /* NotesAndPreferencesRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesRouter.swift; sourceTree = "<group>"; };
 		F29F85532A24AAAE007F8938 /* NotesAndPreferencesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesViewController.swift; sourceTree = "<group>"; };
 		F29F85542A24AAAE007F8938 /* NotesAndPreferencesScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesScene.swift; sourceTree = "<group>"; };
@@ -2905,6 +2907,7 @@
 				F286E9EB2A08E8280027F965 /* Collection+Extensions.swift */,
 				F21CECEA2A546EEA00C9B13B /* AlertPresenter.swift */,
 				F21CF29C2A54846000C9B13B /* UIApplication+TopViewController.swift */,
+				F29E7BB22A5C76AB00F0656A /* LocalizationOverride.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -3907,6 +3910,7 @@
 				F29F85642A24DA8F007F8938 /* NotesAndPreferencesTabFormRouteDescriptor.swift in Sources */,
 				F28F42CA29FAD61E00CF9D78 /* SceneDelegate+Features.swift in Sources */,
 				F21CF0DB2A54720F00C9B13B /* JewelleryBoxSpendingBreakdown.swift in Sources */,
+				F29E7BB32A5C76AB00F0656A /* LocalizationOverride.swift in Sources */,
 				F21CF0892A54720E00C9B13B /* DashboardsJSendSuccess.swift in Sources */,
 				F21CF0DF2A54720F00C9B13B /* ProductSummary.swift in Sources */,
 				F21CF1942A54720F00C9B13B /* EmptyJSONJSendSuccess.swift in Sources */,
