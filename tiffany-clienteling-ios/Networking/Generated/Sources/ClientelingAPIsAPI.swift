@@ -2738,6 +2738,36 @@ extension ClientelingAPIsAPI {
             .eraseToAnyPublisher()
     }
 
+    /// @summary Get opportunity's products
+    /// @description Get opportunity's products
+    func opportunitiesControllerGetProducts(opportunityId: String, acceptLanguage: String?) -> AnyPublisher<OpportunitiesControllerGetProductsResponses, MoyaError> {
+        let target = OpportunitiesControllerGetProducts(opportunityId: opportunityId, acceptLanguage: acceptLanguage)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(OpportunityProducts.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
     /// @summary Update some opportunities fields.
     /// @description Update some opportunities fields.
     func opportunitiesControllerUpdateClient(opportunityId: String, validationOnly: Bool?, pageId: Int?, acceptLanguage: String?, contentType: String = "application/json", patchOrPostClient: [ResourceFieldChange]) -> AnyPublisher<OpportunitiesControllerUpdateClientResponses, MoyaError> {
