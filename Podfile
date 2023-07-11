@@ -39,7 +39,7 @@ post_install do |installer_representation|
   # Because we have custom configs, we have to set some settings up
   project.targets.each do |target|
     target.build_configurations.each do |config|
-      if config.name == 'Dev' || config.name == 'Staging' || config.name == 'Production' || config.name == 'Dev Release'
+      if config.name == 'Dev' || config.name == 'Staging' || config.name == 'Production'
         config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)', 'DEBUG=1']
         config.build_settings['OTHER_SWIFT_FLAGS'] = ['$(inherited)', '-D', 'DEBUG']
         config.build_settings['ENABLE_TESTABILITY'] = 'YES'

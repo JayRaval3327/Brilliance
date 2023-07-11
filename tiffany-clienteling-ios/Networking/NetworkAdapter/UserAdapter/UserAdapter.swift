@@ -4,6 +4,7 @@ import Foundation
 import Combine
 import MaisonKit
 import FirebaseCrashlytics
+import Moya
 
 extension NetworkAdapter: UserAdapter {
     func getUserDetails() -> AnyPublisher<MaisonKit.User, ErrorDisplayable> {
@@ -14,6 +15,16 @@ extension NetworkAdapter: UserAdapter {
                 NetworkAdapter.currentStoreCode = userResponse.data.result.store.code
                 self?.updateClientListFormSchema(for: userResponse.data.result.user.id)
                 Crashlytics.setMaisonKitKeysAndValues()
+            }, receiveCompletion: { completion in
+                if case .failure(let error) = completion,
+                   let error = error as? MoyaError,
+                   let data = error.response?.data,
+                   let response = try? JSONDecoder().decode(DefaultErrorResponse.self, from: data) {
+                    AlertPresenter.show(title: response.name,
+                                        message: response.errors.first?.message,
+                                        actions: [.confirm(title: "OK")])
+                    
+                }
             })
             .mapToViewModel { response in
                 let user = MaisonKit.User(response.data.result)
@@ -63,4 +74,16 @@ extension Crashlytics {
         ]
         Crashlytics.crashlytics().setCustomKeysAndValues(crashlyticsKeysAndValues)
     }
+}
+// MARK: - Error
+struct DefaultErrorResponse: Codable {
+    let name: String
+    let status: Int
+    let path: String
+    let errors: [ErrorElement]
+}
+
+// MARK: - ErrorElement
+struct ErrorElement: Codable {
+    let path, message, errorCode: String
 }

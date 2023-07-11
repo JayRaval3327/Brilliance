@@ -1,3 +1,4 @@
+"client-lists.navigationBar.title" = "Clients";
 /* The string to display when there is not client name */
 "No name" = "No name";
 /* The title for filters */
@@ -232,3 +233,5 @@
 "opprtunity-details.add.product.button.title" = "Add";
 
 "product.sku.search.fail" = "Product Not Found";
+/* The default title to show on the timeline item for an important date */
+"client360.timeline.important-date.title" = "Special Date";

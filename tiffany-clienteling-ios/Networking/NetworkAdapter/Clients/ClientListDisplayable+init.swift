@@ -100,8 +100,8 @@ extension ClientListDisplayable {
 extension FilterData {
     init(from clientListFilters: [AvailableClientlistFilter]) {
         self.init(
-            title: "",
-            pluralTitleFormat: "",
+            title: nil,
+            pluralTitleFormat: nil,
             viewBuilder: .selectionFilter(
                 SelectionFilter(id: "selectedFilter",
                                 filterItems: clientListFilters.map {

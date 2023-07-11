@@ -25,7 +25,25 @@ extension NetworkAdapter: JewelryBoxAdapter {
                                                                                      pageSize: nil,
                                                                                      sort: sort.map { Sort(availableSorts: [],
                                                                                                            selectedSort: SelectedSort(key: $0.id, order: .asc))})
-        .unwrapDefaultSuccessResponse()
+        .tryMap({ responses in
+            switch responses {
+            case .status200(let response):
+                return response
+            case .badRequestError(let json),
+                    .unauthorizedError(let json),
+                    .notFoundError(let json):
+                guard let message = json["message"].string,
+                        let statusCode = json["statusCode"].string else {
+                    throw ErrorDisplayable.connectionError
+                }
+                throw ErrorDisplayable(localizedDescription: message,
+                                       localizedTitle: String(format: Labels.errorTitle, statusCode))
+            case .internalServerError(let json):
+                let message = json["message"].string ?? String(format: Labels.errorTitle, 500)
+                throw ErrorDisplayable(localizedDescription: message,
+                                       localizedTitle: "Internal Server Error")
+            }
+        })
         .mapToFutureViewModel { response in
             return JewelryBoxDisplayable(orders: response.orderline.compactMap { item in
                 guard let id = item.orderNumber else { return nil }
@@ -40,9 +58,31 @@ extension NetworkAdapter: JewelryBoxAdapter {
     
     func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable {
         return try await networking.transactionsControllerJewelleryBoxSpendingBreakdown(clientId: clientID)
-            .unwrapDefaultSuccessResponse()
+            .tryMap { responses in
+                switch responses {
+                case .status200(let response):
+                    return response
+                case .badRequestError(let json),
+                        .unauthorizedError(let json),
+                        .notFoundError(let json):
+                    guard let message = json["message"].string,
+                            let statusCode = json["statusCode"].string else {
+                        throw ErrorDisplayable.connectionError
+                    }
+                    throw ErrorDisplayable(localizedDescription: message,
+                                           localizedTitle: String(format: Labels.errorTitle, statusCode))
+                case .internalServerError(let json):
+                    let message = json["message"].string ?? String(format: Labels.errorTitle, 500)
+                    throw ErrorDisplayable(localizedDescription: message,
+                                           localizedTitle: "Internal Server Error")
+                }
+            }
             .mapToFutureViewModel { SpendingBreakdownDisplayable(from: $0.spendingBreakdown) }
             .value
+    }
+    
+    private enum Labels {
+        static let errorTitle = "Failed with status code %@"
     }
 }
 

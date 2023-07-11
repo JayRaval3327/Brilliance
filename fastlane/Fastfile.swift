@@ -207,7 +207,7 @@ class Fastfile: LaneFile {
             )
         } else {
             puts("incrementing version autmatically")
-            incrementBuildNumber(skipInfoPlist: true)
+            incrementVersionNumberInXcodeproj(bumpType: "patch", scheme: "Dev")
         }
         return releaseNotes
     }

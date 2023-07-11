@@ -176,7 +176,6 @@ final class OutreachMessageViewModel: ObservableObject {
         }
     }
     
-    @MainActor
     private func goToNextScreen() {
         if self.shouldPresentInstructions {
             let instructionsData = InstructionsData(outreachType: self.outreachType,
@@ -198,14 +197,8 @@ final class OutreachMessageViewModel: ObservableObject {
         self.router.presentAssetSelection { [weak self] urls in
             guard let self else { return }
             self.assetURLs = self.initialAssetURLs + urls
-            self.downloadAndSaveAssets()
-        }
-    }
-    
-    func downloadAndSaveAssets() {
-        Task { [weak self, assetURLs] in
-            await ImageCache.shared.downloadAndSave(assetURLs)
-            await self?.goToNextScreen()
+            ImageCache.shared.saveCaches(self.assetURLs)
+            self.goToNextScreen()
         }
     }
 }
