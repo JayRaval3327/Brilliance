@@ -8,7 +8,7 @@ import Foundation
 
 struct Product: Codable, Equatable {
 
-    let department: Int?
+    let department: Double?
     let description: String
     let imageURL: String?
     let price: Double
@@ -22,7 +22,7 @@ struct Product: Codable, Equatable {
         case sku = "sku"
     }
 
-    init(department: Int? = nil, description: String, imageURL: String? = nil, price: Double, sku: String) {
+    init(department: Double? = nil, description: String, imageURL: String? = nil, price: Double, sku: String) {
         self.department = department
         self.description = description
         self.imageURL = imageURL
@@ -32,7 +32,7 @@ struct Product: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.department = try container.mkDecodeIfPresent(Int.self, forKey: .department)
+        self.department = try container.mkDecodeIfPresent(Double.self, forKey: .department)
         self.description = try container.mkDecode(String.self, forKey: .description)
         self.imageURL = try container.mkDecodeIfPresent(String.self, forKey: .imageURL)
         self.price = try container.mkDecode(Double.self, forKey: .price)

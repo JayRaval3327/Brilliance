@@ -12,28 +12,42 @@ import MaisonKit
 final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
 
     private let router: OpportunityDetailsRouter
+    @Published private(set) var opprtunityProducts: ResultState<OpportunityProductsDisplayable, ErrorDisplayable> = .waiting
      
     @Published var alertContext: AlertContext?
     
     private var clientId : String
     private var opportunityId : String
+    private let onDelete: (DeleteResult) -> Void
     
     @Inject private var adapter: OpportunitiesAdapter
     
     private var task: Task<Void, Never>?
+    private var productTask: Task<Void, Never>?
+    
+    enum DeleteResult {
+        case delete(success: Bool)
+    }
     
     private enum Labels {
         static let opportunityUpdateSuccessText = MKLocalizedString("opprtunity.update.success", comment: "Text to show when the opportunity was updated successfully")
         static let productAddSuccessText = MKLocalizedString("opprtunity.add.product.success", comment: "Text to show when the product was added successfully")
-        
+        static let alertConfirmationDeleteButtonTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.button.title",
+                                                                          comment: "Title for button when deleting a preference")
+        static let alertConfirmationDeleteTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.title",
+                                                                    comment: "Title for the alert when deleting a preference")
+        static let alertConfirmationDeleteMessage = MKLocalizedString("opprtunity-details.alert.delete-confirmation.message",
+                                                                      comment: "Message for the alert when deleting a preference")
     }
     
     init(clientId: String,
          opportunityId: String,
-         router: OpportunityDetailsRouter) {
+         router: OpportunityDetailsRouter,
+         onDelete: @escaping (_ result: DeleteResult) -> Void = { _ in }) {
         self.router = router
         self.opportunityId = opportunityId
         self.clientId = clientId
+        self.onDelete = onDelete
         
         super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])),isReadOnly: true ,router: router)
     }
@@ -49,50 +63,79 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func fetchForm(){
-        self.task = Task {
-            await self.fetchDynamicForm()
-            task = nil
-        }
+        self.fetchDynamicForm()
+    }
+    
+    func fetchProducts(){
+        self.fetchOpprtunityProducts()
     }
     
     func presentAddProductScreen() {
         self.router.presentAddProductScreen(opportunityId: opportunityId ){ didSave in
             if didSave{
                 ToastView.show(text: Labels.productAddSuccessText, style: .success)
-                self.fetchForm()
+                self.fetchProducts()
             }
         }
+    }
+    
+    func didTapDeleteProduct(at offsets: IndexSet) {
+        
     }
     
     func didTapDelete() {
-//        let secondaryButton = AlertContext.Button(
-//            title: La bels.alertConfirmationDeleteButtonTitle,
-//            style: .destructive { [weak self] in self?.deleteClientPreference() }
-//        )
-//        self.alertContext = AlertContext(
-//            title: Labels.alertConfirmationDeleteTitle,
-//            message: Labels.alertConfirmationDeleteMessage,
-//            secondaryButton: secondaryButton
-//        )
+        let secondaryButton = AlertContext.Button(
+            title: Labels.alertConfirmationDeleteButtonTitle,
+            style: .destructive { [weak self] in self?.deleteOpprtunity() }
+        )
+        self.alertContext = AlertContext(
+            title: Labels.alertConfirmationDeleteTitle,
+            message: Labels.alertConfirmationDeleteMessage,
+            secondaryButton: secondaryButton
+        )
     }
     
-    @MainActor
-    private func fetchDynamicForm() async {
-        let stream = self.adapter.getOpprtunityForm(clientId: self.clientId, opportunityId: self.opportunityId)
-            .mapErrorToResult { .failure(ErrorDisplayable($0)) }
-            .values
-        self.page = .loading(nil)
-        for await result in stream {
-            switch result {
-            case .success(let displayable):
-                if let page = displayable.structure.pages.first {
-                    self.page = .found(.init(id: page.id, sections: page.sections))
+    private func deleteOpprtunity() {
+        self.onDelete(.delete(success: true))
+    }
+    
+    private func fetchDynamicForm() {
+        self.task = Task { @MainActor in
+            let stream = self.adapter.getOpprtunityForm(clientId: self.clientId, opportunityId: self.opportunityId)
+                .mapErrorToResult { .failure(ErrorDisplayable($0)) }
+                .values
+            self.page = .loading(nil)
+            for await result in stream {
+                switch result {
+                case .success(let displayable):
+                    if let page = displayable.structure.pages.first {
+                        self.page = .found(.init(id: page.id, sections: page.sections))
+                    }
+                    self.data.value = displayable.data
+                    self.rules = displayable.structure.rules
+                case .failure(let error):
+                    self.page = .failed(error)
                 }
-                self.data.value = displayable.data
-                self.rules = displayable.structure.rules
-            case .failure(let error):
-                self.page = .failed(error)
             }
+            self.task = nil
         }
+    }
+    
+    private func fetchOpprtunityProducts() {
+        self.opprtunityProducts = .loading(self.opprtunityProducts.value)
+        self.productTask = Task { @MainActor in
+            let stream = self.adapter.fetchOpportunityProducts(opportunityID: self.opportunityId)
+                .mapErrorToResult { .failure(ErrorDisplayable($0)) }
+                .values
+            for await result in stream {
+                self.opprtunityProducts = .fromResult(result: result)
+            }
+            self.productTask = nil
+        }
+    }
+    
+    deinit {
+        self.productTask?.cancel()
+        self.task?.cancel()
     }
 }

@@ -19,8 +19,6 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
             self.childView = OpportunitiesView(viewModel: viewModel)
         }
     }
-
-    private var task: Task<Void, Never>?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -29,9 +27,6 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
             self?.viewModel.presentNewOpportunityForm()
         }))
         
-        self.task = Task {
-            await viewModel.fetchOpportunities()
-            task = nil
-        }
+        viewModel.getOpportunities()
     }
 }

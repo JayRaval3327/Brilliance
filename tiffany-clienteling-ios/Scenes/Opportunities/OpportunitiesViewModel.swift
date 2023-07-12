@@ -18,6 +18,13 @@ final class OpportunitiesViewModel: ObservableObject {
     private let clientId: String
     @Inject private var adapter: OpportunitiesAdapter
     
+    private enum Labels {
+        static let deleteSuccessText = MKLocalizedString("opprtunity-details.delete.success",
+                                                         comment: "Text to show when the preference was deleted successfully")
+    }
+    
+    private var task: Task<Void, Never>?
+    
     init(router: OpportunitiesRouter,
          clientId: String) {
         self.router = router
@@ -28,22 +35,42 @@ final class OpportunitiesViewModel: ObservableObject {
         self.router.presentCreateNewOpportunityScreen(clientId: clientId){[weak self] didSave, opportunityID in
             guard let self = self else { return }
             if didSave{
-                self.router.presentOpportunityDetailsScreen(clientId: self.clientId, opportunityId: opportunityID)
+                self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
             }
         }
     }
     
-    func fetchOpportunities() async {
-        self.clientOpportunities = .loading(self.clientOpportunities.value)
-        let stream = self.adapter.fetchClientOpportunities(for: self.clientId)
-            .mapErrorToResult { .failure(ErrorDisplayable($0)) }
-            .values
-        for await result in stream {
-            self.clientOpportunities = .fromResult(result: result)
+    func getOpportunities(){
+        fetchOpprtunities()
+    }
+    
+    func didTapOpportunity(opportunityID: String) {
+        presentOpportunityDetailsScreen(opportunityID: opportunityID)
+    }
+    
+    func presentOpportunityDetailsScreen(opportunityID: String){
+        self.router.presentOpportunityDetailsScreen(clientId: clientId, opportunityId: opportunityID){[weak self] didDelete in
+            if didDelete {
+                self?.getOpportunities()
+                ToastView.show(text: Labels.deleteSuccessText, style: .success)
+            }
         }
     }
     
-    func didTapOpportunity(opportunityId: String) {
-        self.router.presentOpportunityDetailsScreen(clientId: clientId, opportunityId: opportunityId)
+    private func fetchOpprtunities() {
+        self.clientOpportunities = .loading(self.clientOpportunities.value)
+        self.task = Task { @MainActor in
+            let stream = self.adapter.fetchClientOpportunities(for: self.clientId)
+                .mapErrorToResult { .failure(ErrorDisplayable($0)) }
+                .values
+            for await result in stream {
+                self.clientOpportunities = .fromResult(result: result)
+            }
+            self.task = nil
+        }
+    }
+    
+    deinit {
+        self.task?.cancel()
     }
 }

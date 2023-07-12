@@ -11,18 +11,24 @@ import MaisonKit
 import MaisonKitUI
 
 struct ProductItemView: View {
+    private let product: OpportunityProduct
+    
+    init(product: OpportunityProduct) {
+        self.product = product
+    }
+    
     var body: some View {
         StylableGroup("product[row]") {
             HStack(alignment: .top, spacing: 15) {
                 buildImageAndStockSection()
                 buildProductInformationSection()
-            }
+            }.padding([.bottom, .top])
         }
     }
     
     @ViewBuilder
     private func buildImageAndStockSection() -> some View {
-        MaisonKitImage(source: .url(URL(string: "https://i.postimg.cc/50DTqdPC/Rectangle-20.png")!))
+        MaisonKitImage(source: .url(URL(string: product.imageURL ?? "https://i.postimg.cc/50DTqdPC/Rectangle-20.png")!))
             .aspectRatio(contentMode: .fit)
             .frame(width: 110, height: 110)
             .style("image/background")
@@ -32,20 +38,20 @@ struct ProductItemView: View {
     @ViewBuilder
     private func buildProductInformationSection() -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(verbatim: "Victoria Pendant").style("title")
+            Text(verbatim: product.description ?? "Product").style("title")
+                .lineLimit(1)
 
             Text(verbatim: "NECKLACES").style("subtitle")
             
             HStack(alignment: .top) {
                 Text(verbatim: "SKU:")
                     .style("subtitle")
-                Text(verbatim: "60011952")
+                Text(verbatim: product.sku)
                     .style("title")
             }
             
-            buildPricingSection(price: "", salePrice: "£21.32")
+            buildPricingSection(price: "", salePrice: "\(product.totalPrice)")
         }
-//        .padding([.bottom, .top])
     }
     
     @ViewBuilder
@@ -78,11 +84,5 @@ struct ProductItemView: View {
             return nil
         }
         return price
-    }
-}
-
-struct ProductItemView_Previews: PreviewProvider {
-    static var previews: some View {
-        ProductItemView()
     }
 }

@@ -26,19 +26,34 @@ struct OpportunityDetailsView: View {
     var body: some View {
         ScrollView{
             GenericForm.FormView(viewModel: viewModel)
-            buildProductsList()
+            productList
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
-                .padding()
+            self.buildDeleteButton()
+                .keyboardAdaptive()
         }
+        .alert(alertContext: self.$viewModel.alertContext)
+        .style("background")
+    }
+    
+    var productList: some View {
+        ResultStateViewBuilder(result: self.viewModel.opprtunityProducts)
+            .setLoadingView { displayable in
+                self.buildProductsList(displayable: displayable ?? .loading)
+            }
+            .buildContent(self.buildProductsList)
+            .padding(.top)
     }
     
     @ViewBuilder
-    private func buildProductsList() -> some View {
-        MKList{
+    private func buildProductsList(displayable: OpportunityProductsDisplayable) -> some View {
+        MKList {
             StylableGroup("heading") {
                 buildProductsListHeader()
+                    .padding()
             }
-            ProductItemView()
+            ForEach(displayable.products, id: \.id) { product in
+                buildProductItems(product: product)
+            }.onDelete(perform: viewModel.didTapDeleteProduct)
         }
     }
     
@@ -59,5 +74,13 @@ struct OpportunityDetailsView: View {
                                            action: self.viewModel.didTapDelete))
         .padding(.horizontal)
         .padding(.vertical, 20)
+    }
+    
+    @ViewBuilder
+    private func buildProductItems(product: OpportunityProduct) -> some View {
+        ProductItemView(product: product)
+            .contentShape(Rectangle())
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .styleAsListRow(includeDivider: true)
     }
 }

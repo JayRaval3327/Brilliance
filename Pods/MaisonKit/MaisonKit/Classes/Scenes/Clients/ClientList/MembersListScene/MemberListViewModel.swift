@@ -93,7 +93,9 @@ public final class MemberListViewModel: ObservableObject {
         self.$dataSource
             .compactMap { $0.value?.variant }
             .removeDuplicates()
-            .assign(to: &self.$variant)
+            .sink(receiveValue: { newValue in
+                self.variant = newValue
+            }).store(in: &self.cancellables)
     }
 
     private func setupListNameListener() {

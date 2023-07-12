@@ -36,14 +36,14 @@ struct OpportunitiesView: View {
                 self.buildOpportunityItems(opportunity: opportunity)
             }
         }.refreshable {
-            await self.viewModel.fetchOpportunities()
+            self.viewModel.getOpportunities()
         }
     }
     
     @ViewBuilder
     private func buildOpportunityItems(opportunity: ClientOpportunity) -> some View {
         Button(action: {
-            self.viewModel.didTapOpportunity(opportunityId: opportunity.id)
+            self.viewModel.didTapOpportunity(opportunityID: opportunity.id)
         },
                label: {
             OpportunityItemView(title: opportunity.name, subTitle: opportunity.description ?? "N/A", amount: opportunity.amount ?? 0, tag: opportunity.type ?? "")

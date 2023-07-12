@@ -30,8 +30,10 @@ struct OpportunityItemView: View {
                 HStack(spacing: 5.0) {
                     Text(verbatim: self.title)
                         .style("title")
-                    Tag(title: self.tag)
-                        .tagStyle(.secondary)
+                    if !tag.isEmpty{
+                        Tag(title: self.tag)
+                            .tagStyle(.secondary)
+                    }
                     
                     Spacer()
                     MaisonKitImage(source: .styledImage(identifier: "icon-right"))

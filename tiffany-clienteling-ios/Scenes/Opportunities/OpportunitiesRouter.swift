@@ -9,12 +9,13 @@ import MaisonKit
 
 protocol OpportunitiesRouter {
     func presentCreateNewOpportunityScreen(clientId: String, onDone: @escaping (Bool, String) -> Void)
-    func presentOpportunityDetailsScreen(clientId: String, opportunityId: String)
+    func presentOpportunityDetailsScreen(clientId: String, opportunityId: String, onDelete: @escaping (Bool) -> Void)
 }
 
 final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
     
-    func presentCreateNewOpportunityScreen(clientId: String, onDone: @escaping (Bool, String) -> Void) {
+    func presentCreateNewOpportunityScreen(clientId: String,
+                                           onDone: @escaping (Bool, String) -> Void) {
         let scene = OpportunityFormScene(clientId: clientId, onCancel: { controller in
             controller.dismiss(animated: true)
         }, onDone: onDone)
@@ -22,8 +23,13 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
         self.presentModally(controller, animated: true, completion: nil)
     }
     
-    func presentOpportunityDetailsScreen(clientId: String, opportunityId: String){
-        let scene = OpportunityDetailsScene(clientId: clientId, opportunityId: opportunityId)
+    func presentOpportunityDetailsScreen(clientId: String,
+                                         opportunityId: String,
+                                         onDelete: @escaping (Bool) -> Void){
+        let scene = OpportunityDetailsScene(clientId: clientId, opportunityId: opportunityId, onDelete: { success, controller in
+            controller.navigationController?.popViewController(animated: true)
+            onDelete(success)
+        })
         let controller = self.factory.createViewController(scene)
         self.push(controller)
     }

@@ -1287,6 +1287,52 @@
         "tags": [
           "Opportunities"
         ]
+      },
+      "get": {
+        "operationId": "OpportunitiesController_getProducts",
+        "summary": "Get opportunity's products",
+        "description": "Get opportunity's products\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "name": "opportunityId",
+            "description": "The opportunity ID",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpportunityProducts"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Opportunities"
+        ]
       }
     },
     "/client360/v1/products/{sku}": {
@@ -11267,7 +11313,7 @@
             "type": "number"
           },
           "department": {
-            "type": "string"
+            "type": "number"
           },
           "imageURL": {
             "type": "string"
@@ -11319,6 +11365,53 @@
         "items": {
           "$ref": "#/components/schemas/UpdateProduct"
         }
+      },
+      "OpportunityProducts": {
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpportunityProduct"
+            }
+          }
+        }
+      },
+      "OpportunityProduct": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unitPrice": {
+            "type": "number"
+          },
+          "totalPrice": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string"
+          },
+          "imageURL": {
+            "type": "string"
+          },
+          "department": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "sku",
+          "quantity",
+          "unitPrice",
+          "totalPrice"
+        ]
       },
       "ListType": {
         "type": "string",

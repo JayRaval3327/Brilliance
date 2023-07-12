@@ -54,8 +54,8 @@ extension ClientListDisplayable {
 //        }
         let iClientList = result.items
         let id = iClientList.id
-        let title = iClientList.header.title
-        let subtitle = iClientList.header.description
+        let title = MKLocalizedString(iClientList.header.title, comment: "")
+        let subtitle = MKLocalizedStringOptional(iClientList.header.description, comment: "")
         let imageURL = iClientList.header.imageURL
         let listType = listType ?? iClientList.header.listType
         let isEditable = [.manager, .personal].contains(iClientList.header.listLevel)
@@ -121,21 +121,10 @@ extension SelectionTextFilterView.Item {
 }
 
 extension ClientListDisplayable {
-    init(_ list: ClientListDisplayableInitializable, listType: ListType, totalMembers: Int?) {
-        let info = ListInfo(title: list.title,
-                            subtitle: list.subtitle,
-                            backgroundImage: list.heroImageURL.map { .url($0) },
-                            variant: listType == .personal ? "mylist" : "featured",
-                            isEditable: list.isEditable)
-        self.init(id: list.id, listInfo: info, totalNumberOfClients: totalMembers)
-    }
-}
-
-extension ClientListDisplayable {
     init(_ clientList: ClientList, isEditable: Bool, listType: ListType? = nil) {
         let id = clientList.id
-        let title = clientList.header.title
-        let subtitle = clientList.header.description
+        let title = MKLocalizedString(clientList.header.title, comment: "")
+        let subtitle = MKLocalizedStringOptional(clientList.header.description, comment: "")
         let backgroundImage = clientList.header.imageURL.map { ImageSource.url($0) } ?? .disk(name: "list-placeholder")
         let listInfo = ListInfo(title: title,
                                 subtitle: subtitle,
@@ -228,4 +217,8 @@ extension TagFactory {
     static var mine: Self {
         return TagFactory { Tag.mine }
     }
+}
+
+func MKLocalizedStringOptional(_ key: String?, defaultValue: String? = nil, comment: String) -> String? {
+    return key.map { MKLocalizedString($0, defaultValue: defaultValue, comment: comment) }
 }

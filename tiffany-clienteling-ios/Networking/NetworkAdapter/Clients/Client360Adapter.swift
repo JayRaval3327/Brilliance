@@ -387,6 +387,7 @@ extension TimelineEventType {
     }
 }
 
+// MARK: - Custom Menu Actions For Client360
 extension MenuAction {
 
     /// Creates a new `MenuAction` that will be used to display the Client 360 notes and preferences scene
@@ -400,6 +401,24 @@ extension MenuAction {
         return MenuAction(localizedTitle: title,
                           imageIdentifier: "pulldown_icon-notes") { _ in
             NotesAndPreferencesScene(clientId: clientId)
+        }
+    }
+
+    static func opportunitiesAction(clientId: String) -> MenuAction {
+        let title = MKLocalizedString("client360.actions.opportunities.title",
+                                      comment: "The title of the opportunities button in the client 360 menu")
+        return MenuAction(localizedTitle: title,
+                          imageIdentifier: "icon-opportunity") { _ in
+            OpportunitiesScene(clientId: clientId)
+        }
+    }
+
+    static func jewelryBoxAction(clientID: String) -> MenuAction {
+        let title = MKLocalizedString("client360.actions.jewelry-box.title",
+                                      comment: "The title of the jewelry box button in the client 360 menu")
+        return MenuAction(localizedTitle: title,
+                          imageIdentifier: "icon-jewelry-box") { _ in
+            JewelryBoxScene(clientID: clientID)
         }
     }
 }
