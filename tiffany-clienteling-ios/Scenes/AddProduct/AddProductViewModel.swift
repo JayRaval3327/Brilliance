@@ -20,7 +20,9 @@ final class AddProductViewModel: ObservableObject {
     @Inject private var adapter: OpportunitiesAdapter
     
     @Published var searchText = ""
-        
+    
+    private var task: Task<Void, Never>?
+    
     enum EditResult {
         case save(success: Bool)
     }
@@ -41,16 +43,24 @@ final class AddProductViewModel: ObservableObject {
     
     func didTapScanProduct() {
         self.router.presentScanBarcode { [router] reference in
+            self.fetchProduct(sku: reference)
             //            router.presentProductDetails(context: .product(productId: reference, masterId: nil))
         }
     }
     
-    func getProduct() async {
-        let stream = self.adapter.searchProduct(sku: self.searchText)
-            .mapErrorToResult { .failure(ErrorDisplayable($0)) }
-            .values
-        for await result in stream {
-            self.handleResponse(productDisplayable: result.value)
+    func getProduct(sku: String) {
+        self.fetchProduct(sku: sku)
+    }
+    
+    private func fetchProduct(sku: String) {
+        self.task = Task { @MainActor in
+            let stream = self.adapter.searchProduct(sku: sku)
+                .mapErrorToResult { .failure(ErrorDisplayable($0)) }
+                .values
+            for await result in stream {
+                self.handleResponse(productDisplayable: result.value)
+            }
+            self.task = nil
         }
     }
     
@@ -71,5 +81,9 @@ final class AddProductViewModel: ObservableObject {
     
     func didTapSave(){
         self.onDone(.save(success: true))
+    }
+    
+    deinit {
+        self.task?.cancel()
     }
 }

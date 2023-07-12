@@ -32,11 +32,12 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     private enum Labels {
         static let opportunityUpdateSuccessText = MKLocalizedString("opprtunity.update.success", comment: "Text to show when the opportunity was updated successfully")
         static let productAddSuccessText = MKLocalizedString("opprtunity.add.product.success", comment: "Text to show when the product was added successfully")
-        static let alertConfirmationDeleteButtonTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.button.title",
+        
+        static let alertProductConfirmationDeleteButtonTitle = MKLocalizedString("opprtunity-details.product.alert.delete-confirmation.title",
                                                                           comment: "Title for button when deleting a preference")
-        static let alertConfirmationDeleteTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.title",
+        static let alertProductConfirmationDeleteTitle = MKLocalizedString("opprtunity-details.product.alert.delete-confirmation.title",
                                                                     comment: "Title for the alert when deleting a preference")
-        static let alertConfirmationDeleteMessage = MKLocalizedString("opprtunity-details.alert.delete-confirmation.message",
+        static let alertProductConfirmationDeleteMessage = MKLocalizedString("opprtunity-details.product.alert.delete-confirmation.message",
                                                                       comment: "Message for the alert when deleting a preference")
     }
     
@@ -79,24 +80,15 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         }
     }
     
-    func didTapDeleteProduct(at offsets: IndexSet) {
-        
-    }
-    
-    func didTapDelete() {
-        let secondaryButton = AlertContext.Button(
-            title: Labels.alertConfirmationDeleteButtonTitle,
-            style: .destructive { [weak self] in self?.deleteOpprtunity() }
-        )
-        self.alertContext = AlertContext(
-            title: Labels.alertConfirmationDeleteTitle,
-            message: Labels.alertConfirmationDeleteMessage,
-            secondaryButton: secondaryButton
-        )
-    }
-    
-    private func deleteOpprtunity() {
-        self.onDelete(.delete(success: true))
+    func didTapDeleteProduct(at indexSet: IndexSet) {
+        let confirmButton = AlertContext.Button(title: Labels.alertProductConfirmationDeleteButtonTitle,
+                                                style: .destructive(action: { [weak self] in
+//                                                    self?.deleteListMember(at: indexSet)
+                                                }))
+        self.alertContext = AlertContext(title: Labels.alertProductConfirmationDeleteTitle,
+                                         message: Labels.alertProductConfirmationDeleteMessage,
+                                         primaryButton: .cancel(),
+                                         secondaryButton: confirmButton)
     }
     
     private func fetchDynamicForm() {

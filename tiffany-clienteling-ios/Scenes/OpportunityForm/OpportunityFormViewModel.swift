@@ -13,7 +13,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private let router: OpportunityFormRouter
     private var clientId : String
-    private var opportunityId : String?
+    private var opportunityID : String?
     private let onCancel: () -> Void
     private let onDone: (EditResult) -> Void
     
@@ -21,22 +21,34 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     @Inject private var adapter: OpportunitiesAdapter
     
+    @Published var alertContext: AlertContext?
+    
     enum EditResult {
         case save(success: Bool, opportunityID: String)
-//        case delete
+        case delete
+    }
+    
+    var showDelete: Bool {
+        return self.opportunityID != nil
     }
     
     private enum Labels {
         static let productSuccessText = MKLocalizedString("Product Added to opportunity", comment: "Text to show when the opportunity was created successfully")
+        static let alertConfirmationDeleteButtonTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.button.title",
+                                                                          comment: "Title for button when deleting a preference")
+        static let alertConfirmationDeleteTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.title",
+                                                                    comment: "Title for the alert when deleting a preference")
+        static let alertConfirmationDeleteMessage = MKLocalizedString("opprtunity-details.alert.delete-confirmation.message",
+                                                                      comment: "Message for the alert when deleting a preference")
     }
     
     init(router: OpportunityFormRouter,
          clientId: String,
-         opportunityId: String? = nil,
+         opportunityID: String? = nil,
          onCancel: @escaping () -> Void,
          onDone: @escaping (_ result: EditResult) -> Void = { _ in }) {
         self.router = router
-        self.opportunityId = opportunityId
+        self.opportunityID = opportunityID
         self.clientId = clientId
         self.onCancel = onCancel
         self.onDone = onDone
@@ -59,7 +71,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
                 self.page = .found(self.page.value!)
             }
             let opprtunityID = try await self.adapter.upsertOpportunity(clientID: self.clientId,
-                                                     opportunityId: self.opportunityId,
+                                                     opportunityId: self.opportunityID,
                                                      data: self.data.value).value
             self.onDone(.save(success: true, opportunityID: opprtunityID))
         } catch {
@@ -68,21 +80,29 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func didTapDelete(){
-//        self.onDone(.delete)
+        self.onDone(.delete)
+        let secondaryButton = AlertContext.Button(
+            title: Labels.alertConfirmationDeleteButtonTitle,
+            style: .destructive { [weak self] in self?.deleteOpprtunity() }
+        )
+        self.alertContext = AlertContext(
+            title: Labels.alertConfirmationDeleteTitle,
+            message: Labels.alertConfirmationDeleteMessage,
+            secondaryButton: secondaryButton
+        )
     }
     
     func presentAddProductScreen() {
-        self.router.presentAddProductScreen(opportunityId: opportunityId ?? ""){ didSave in
+        self.router.presentAddProductScreen(opportunityId: opportunityID ?? ""){ didSave in
             if didSave{
                 ToastView.show(text: Labels.productSuccessText, style: .success)
             }
         }
     }
     
-    
     @MainActor
     func fetchDynamicForm() async {
-        let stream = self.adapter.getOpprtunityForm(clientId: self.clientId, opportunityId: self.opportunityId)
+        let stream = self.adapter.getOpprtunityForm(clientId: self.clientId, opportunityId: self.opportunityID)
             .mapErrorToResult { .failure(ErrorDisplayable($0)) }
             .values
         self.page = .loading(nil)
@@ -98,5 +118,9 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
                 self.page = .failed(error)
             }
         }
+    }
+    
+    private func deleteOpprtunity() {
+//        self.onDelete(.delete(success: true))
     }
 }

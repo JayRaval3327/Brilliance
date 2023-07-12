@@ -28,8 +28,6 @@ struct OpportunityDetailsView: View {
             GenericForm.FormView(viewModel: viewModel)
             productList
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
-            self.buildDeleteButton()
-                .keyboardAdaptive()
         }
         .alert(alertContext: self.$viewModel.alertContext)
         .style("background")
@@ -51,8 +49,9 @@ struct OpportunityDetailsView: View {
                 buildProductsListHeader()
                     .padding()
             }
-            ForEach(displayable.products, id: \.id) { product in
-                buildProductItems(product: product)
+
+            ForEach(Array(zip(displayable.products.indices, displayable.products)), id: \.1.id) { index, product in
+                buildProductItems(product: product, index: index)
             }.onDelete(perform: viewModel.didTapDeleteProduct)
         }
     }
@@ -69,18 +68,15 @@ struct OpportunityDetailsView: View {
     }
     
     @ViewBuilder
-    private func buildDeleteButton() -> some View {
-        AlertButton(buttonData: ButtonData(label: Labels.alertDeleteButtonTitle,
-                                           action: self.viewModel.didTapDelete))
-        .padding(.horizontal)
-        .padding(.vertical, 20)
-    }
-    
-    @ViewBuilder
-    private func buildProductItems(product: OpportunityProduct) -> some View {
+    private func buildProductItems(product: OpportunityProduct, index: Int) -> some View {
         ProductItemView(product: product)
             .contentShape(Rectangle())
             .frame(maxWidth: .infinity, alignment: .leading)
             .styleAsListRow(includeDivider: true)
+            .addSwipeToDelete() {
+                withAnimation {
+                    viewModel.didTapDeleteProduct(at: IndexSet(integer: index))
+                }
+            }
     }
 }
