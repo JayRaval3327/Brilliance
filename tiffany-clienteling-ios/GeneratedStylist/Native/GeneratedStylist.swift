@@ -4417,6 +4417,32 @@ extension Stylist {
                 .background(Color(red: 0.18, green: 0.73, blue: 0.74, opacity: 1))
                 .clipShape(RoundedRectangle(cornerRadius: 25))
         }
+        stylist.addStyle(identifier: "info-label/subtitle") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.1866666666666667)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 14))
+                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "info-label/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.16)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 12))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(5)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "info/background") {
             $0
                 .background(Color(red: 0.95, green: 0.95, blue: 0.95, opacity: 0))
@@ -4748,17 +4774,34 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "login/background") {
             $0
+                .background(Image("bb96b0480228b9c0b7dec91d7c3184fe0c1a3579", bundle: nil).resizable().aspectRatio(contentMode: .fill))
+        }
+        stylist.addStyle(identifier: "login/background 2") {
+            $0
                 .background(Color(red: 0.08, green: 0.11, blue: 0.3, opacity: 1))
         }
         stylist.addStyle(identifier: "login/home-indicator/background") {
             $0
-                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .background(Color(red: 0, green: 0, blue: 0, opacity: 1))
         }
         stylist.addStyle(identifier: "login/status-bar/background") {
             $0
-                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .background(Color(red: 0, green: 0, blue: 0, opacity: 1))
         }
         stylist.addStyle(identifier: "login/subtitle") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 14))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "login/subtitle 2") {
             $0
                 .styleText { text in
                     text
@@ -4772,6 +4815,19 @@ extension Stylist {
                 .withTextCase(.none)
         }
         stylist.addStyle(identifier: "login/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.1888888888888889)
+                }
+                .font(Font.custom("SantralW01-Regular", size: 17))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "login/title 2") {
             $0
                 .styleText { text in
                     text
@@ -5761,19 +5817,6 @@ extension Stylist {
                 .frame(alignment: .center)
                 .withTextCase(.none)
         }
-        stylist.addStyle(identifier: "subtitle 2") {
-            $0
-                .styleText { text in
-                    text
-                        .tracking(0.1866666666666667)
-                }
-                .font(Font.custom("SantralW01-Regular", size: 14))
-                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
-                .lineSpacing(3)
-                .multilineTextAlignment(.leading)
-                .frame(alignment: .leading)
-                .withTextCase(.none)
-        }
         stylist.addStyle(identifier: "tabbar/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
@@ -6051,19 +6094,6 @@ extension Stylist {
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.uppercase)
-        }
-        stylist.addStyle(identifier: "title 2") {
-            $0
-                .styleText { text in
-                    text
-                        .tracking(0.16)
-                }
-                .font(Font.custom("SantralW01-Regular", size: 12))
-                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
-                .lineSpacing(5)
-                .multilineTextAlignment(.leading)
-                .frame(alignment: .leading)
-                .withTextCase(.none)
         }
         stylist.addStyle(identifier: "toast/background") {
             $0
@@ -9626,6 +9656,22 @@ extension UIKitStyleContainer {
                             .backgroundColor(UIColor(red: 0.1764705882352942, green: 0.7333333333333334, blue: 0.7372549019607844, alpha: 1))
                     ]
                 }
+                container.addProperty(identifier: "info-label/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
+                            .textCase(.none),
+                            .kerning(0.1866666666666667)
+                    ]
+                }
+                container.addProperty(identifier: "info-label/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 12)!),
+                            .textCase(.none),
+                            .kerning(0.16)
+                    ]
+                }
                 container.addProperty(identifier: "info/background") {
                     return [
                             .backgroundColor(UIColor(red: 0.9529411764705882, green: 0.9529411764705882, blue: 0.9529411764705882, alpha: 0))
@@ -9835,22 +9881,30 @@ extension UIKitStyleContainer {
                             .kerning(0.2125)
                     ]
                 }
-                container.addProperty(identifier: "login/background") {
+                container.addProperty(identifier: "login/background 2") {
                     return [
                             .backgroundColor(UIColor(red: 0.07843137254901959, green: 0.1058823529411765, blue: 0.3019607843137255, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "login/home-indicator/background") {
                     return [
-                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                            .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "login/status-bar/background") {
                     return [
-                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                            .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "login/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "login/subtitle 2") {
                     return [
                             .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 14)!),
@@ -9859,6 +9913,14 @@ extension UIKitStyleContainer {
                     ]
                 }
                 container.addProperty(identifier: "login/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SantralW01-Regular", size: 17)!),
+                            .textCase(.none),
+                            .kerning(0.1888888888888889)
+                    ]
+                }
+                container.addProperty(identifier: "login/title 2") {
                     return [
                             .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 17)!),
@@ -10616,14 +10678,6 @@ extension UIKitStyleContainer {
                             .kerning(0.2)
                     ]
                 }
-                container.addProperty(identifier: "subtitle 2") {
-                    return [
-                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-Regular", size: 14)!),
-                            .textCase(.none),
-                            .kerning(0.1866666666666667)
-                    ]
-                }
                 container.addProperty(identifier: "tabbar/background") {
                     return [
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
@@ -10831,14 +10885,6 @@ extension UIKitStyleContainer {
                             .font(UIFont(name: "SantralW01-Regular", size: 18)!),
                             .textCase(.uppercase),
                             .kerning(0.2)
-                    ]
-                }
-                container.addProperty(identifier: "title 2") {
-                    return [
-                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-Regular", size: 12)!),
-                            .textCase(.none),
-                            .kerning(0.16)
                     ]
                 }
                 container.addProperty(identifier: "toast/background") {
