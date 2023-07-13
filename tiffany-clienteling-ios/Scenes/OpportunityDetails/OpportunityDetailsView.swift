@@ -17,6 +17,10 @@ struct OpportunityDetailsView: View {
         static let alertDeleteButtonTitle = MKLocalizedString("opprtunity.edit.button.delete", comment: "Title of the delete list button")
         static let productTitle = MKLocalizedString("opprtunity-details.product.title", comment: "")
         static let addProductButtonTitle = MKLocalizedString("opprtunity-details.add.product.button.title", comment: "Title of the add product button")
+        static let emptyAttributeItemsTitle = MKLocalizedString("opportunity.product.attributes.selection.empty.title",
+                                                                comment: "The title to show for empty attribute items in product details attribute selection screen")
+        static let emptyAttributeItemsSubtitle = MKLocalizedString("opportunity.product.attributes.selection.empty.subtitle",
+                                                                   comment: "The subtitle to show for empty attribute items in product details attribute selection screen")
     }
     
     init(viewModel: OpportunityDetailsViewModel) {
@@ -26,6 +30,12 @@ struct OpportunityDetailsView: View {
     var body: some View {
         ScrollView{
             GenericForm.FormView(viewModel: viewModel)
+            
+            StylableGroup("heading") {
+                buildProductsListHeader()
+                    .padding()
+            }
+            
             productList
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         }
@@ -35,6 +45,9 @@ struct OpportunityDetailsView: View {
     
     var productList: some View {
         ResultStateViewBuilder(result: self.viewModel.opprtunityProducts)
+            .setEmptyView{
+                AuxiliaryView(viewModel: self.getEmptyAttributeItemsViewModel())
+            }
             .setLoadingView { displayable in
                 self.buildProductsList(displayable: displayable ?? .loading)
             }
@@ -45,14 +58,9 @@ struct OpportunityDetailsView: View {
     @ViewBuilder
     private func buildProductsList(displayable: OpportunityProductsDisplayable) -> some View {
         MKList {
-            StylableGroup("heading") {
-                buildProductsListHeader()
-                    .padding()
-            }
-
             ForEach(Array(zip(displayable.products.indices, displayable.products)), id: \.1.id) { index, product in
                 buildProductItems(product: product, index: index)
-            }.onDelete(perform: viewModel.didTapDeleteProduct)
+            }
         }
     }
     
@@ -69,14 +77,27 @@ struct OpportunityDetailsView: View {
     
     @ViewBuilder
     private func buildProductItems(product: OpportunityProduct, index: Int) -> some View {
-        ProductItemView(product: product)
-            .contentShape(Rectangle())
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .styleAsListRow(includeDivider: true)
-            .addSwipeToDelete() {
-                withAnimation {
-                    viewModel.didTapDeleteProduct(at: IndexSet(integer: index))
+        
+//        Button(action: {
+//            self.viewModel.didTapOpportunity(opportunityID: opportunity.id)
+//        },
+//               label: {
+            ProductItemView(product: product)
+                .contentShape(Rectangle())
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .styleAsListRow(includeDivider: true)
+                .addSwipeToDelete() {
+                    withAnimation {
+                        viewModel.didTapDeleteProduct(at: index)
+                    }
                 }
-            }
+//        })
     }
+    
+    private func getEmptyAttributeItemsViewModel() -> AuxiliaryViewModel {
+        return AuxiliaryViewModel(imageSource: .styledImage(identifier: "icon-lrg-cart-empty"),
+                                  title: Labels.emptyAttributeItemsTitle,
+                                  subtitle: Labels.emptyAttributeItemsSubtitle)
+    }
+    //String(format: Labels.emptyAttributeItemsSubtitle, self.viewModel.title)
 }

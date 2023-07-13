@@ -37,14 +37,22 @@ final class OpportunityFormViewController: StylableViewController<OpportunityFor
             task = nil
         }
         
-        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.canceButtonlTitle), action: { [weak self] in
-            self?.viewModel.didTapClose()
-        }))
-        
-//        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.nextTitle), action: { [weak self] in
-//            self?.viewModel.presentAddProductScreen()
-//        }))
+        self.configureLeadingBarButton()
         self.configureTrailingBarButtons()
+        self.isModalInPresentation = true
+    }
+    
+    private func configureLeadingBarButton() {
+        self.viewModel.$isSaving
+            .map { !$0 }
+            .sink { [weak self] isEnabled in
+                self?.setLeftBarButtonItem(NavigationButton(title: .text(Labels.canceButtonlTitle),
+                                                            isEnabled: isEnabled,
+                                                            action: { [weak self] in
+                    self?.viewModel.didTapClose()
+                }))
+            }
+            .store(in: &self.cancellabes)
     }
     
     private func configureTrailingBarButtons() {

@@ -23,3 +23,9 @@ extension OpportunityProductsDisplayable {
         return OpportunityProductsDisplayable(products: [OpportunityProduct(id: "Loading Content", imageURL: "https://i.postimg.cc/50DTqdPC/Rectangle-20.png", quantity: 0, sku: "Loading Content", totalPrice: 0, unitPrice: 0)])
     }
 }
+
+extension OpportunityProductsDisplayable: EmptyStateRepresentable {
+    public var isEmpty: Bool {
+        return self.products.isEmpty
+    }
+}
