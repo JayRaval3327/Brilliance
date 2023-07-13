@@ -40,6 +40,7 @@
 		<string>weixin</string>
 		<string>lineworks</string>
 		<string>line</string>
+		<string>ms-outlook</string>
 	</array>
 	<key>MAISON</key>
 	<string>$(MAISON)</string>
