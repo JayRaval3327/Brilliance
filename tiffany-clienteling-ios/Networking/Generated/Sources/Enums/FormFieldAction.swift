@@ -9,6 +9,7 @@ import Foundation
 enum FormFieldAction: Codable, Equatable {
     case formFieldDisableAction(FormFieldDisableAction)
     case formFieldHideAction(FormFieldHideAction)
+    case formFieldReloadAction(FormFieldReloadAction)
 
     enum CodingKeys: String, CodingKey {
         case type = "type"
@@ -22,6 +23,8 @@ enum FormFieldAction: Codable, Equatable {
                 self = try .formFieldDisableAction(FormFieldDisableAction(from: decoder))
             case "hide":
                 self = try .formFieldHideAction(FormFieldHideAction(from: decoder))
+            case "reload":
+                self = try .formFieldReloadAction(FormFieldReloadAction(from: decoder))
             default:
                 throw DecodingError.typeMismatch(FormFieldAction.self, 
                                                     DecodingError.Context(codingPath: [], debugDescription: "Could not find discriminator for item"))
@@ -33,6 +36,8 @@ enum FormFieldAction: Codable, Equatable {
             case .formFieldDisableAction(let wrapped):
                 try wrapped.encode(to: encoder)
             case .formFieldHideAction(let wrapped):
+                try wrapped.encode(to: encoder)
+            case .formFieldReloadAction(let wrapped):
                 try wrapped.encode(to: encoder)
         }
     }

@@ -7,14 +7,15 @@
 import Foundation
 import Combine
 
-enum GetAppointmentsV1AppointmentsResponses {
-    case status200(GetAppointmentsResponseV1)
+enum GetAppointmentsV1AppointmentsTimeslotsResponses {
+    case status200(GetAppointmentTimeSlotsResponse)
     case unauthorizedError(JSON)
+    case notFoundError(JSON)
     case internalServerError(JSON)
 }
 
-extension Publisher where Output == GetAppointmentsV1AppointmentsResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, GetAppointmentsResponseV1> {
+extension Publisher where Output == GetAppointmentsV1AppointmentsTimeslotsResponses {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, GetAppointmentTimeSlotsResponse> {
         self.tryMap { response in
             switch response {
             case .status200(let value):

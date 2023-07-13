@@ -14,6 +14,7 @@ struct FormFieldTestOperator: Codable, Equatable {
 
     enum FormFieldTestOperatorTest: Codable, Equatable {
         case formFieldConditionTestEmpty(FormFieldConditionTestEmpty)
+        case formFieldConditionTestHasChanged(FormFieldConditionTestHasChanged)
         case formFieldConditionTestMatchBooleanValue(FormFieldConditionTestMatchBooleanValue)
         case formFieldConditionTestMatchStringValues(FormFieldConditionTestMatchStringValues)
 
@@ -27,6 +28,8 @@ struct FormFieldTestOperator: Codable, Equatable {
             switch discriminator {
                 case "empty":
                     self = try .formFieldConditionTestEmpty(FormFieldConditionTestEmpty(from: decoder))
+                case "hasChanged":
+                    self = try .formFieldConditionTestHasChanged(FormFieldConditionTestHasChanged(from: decoder))
                 case "matchBoolean":
                     self = try .formFieldConditionTestMatchBooleanValue(FormFieldConditionTestMatchBooleanValue(from: decoder))
                 case "matchStrings":
@@ -40,6 +43,8 @@ struct FormFieldTestOperator: Codable, Equatable {
         public func encode(to encoder: Encoder) throws {
             switch self {
                 case .formFieldConditionTestEmpty(let wrapped):
+                    try wrapped.encode(to: encoder)
+                case .formFieldConditionTestHasChanged(let wrapped):
                     try wrapped.encode(to: encoder)
                 case .formFieldConditionTestMatchBooleanValue(let wrapped):
                     try wrapped.encode(to: encoder)

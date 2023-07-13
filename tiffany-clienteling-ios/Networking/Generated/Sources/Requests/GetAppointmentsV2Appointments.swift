@@ -10,29 +10,17 @@ import Moya
 /// @summary Get appointments for the current logged in user
 /// @description Get appointments for the current logged in user
 struct GetAppointmentsV2Appointments: TargetType {
-    ///The advisor ID of the advisor which assigned to the appointment.
-    let advisorId: String?
     ///The client ID of the client for whom the appointment is scheduled.
     let clientId: String?
-    ///The territory owner ID of the territory at which the appointment will take place. If the appointment is virtual, the territory ID will be the same territory in which the advisor is working at.
-    let territoryOwnerId: String?
-    ///The territory ID at which the appointment will take place. If the appointment is virtual, the territory ID will be the same territory in which the advisor is working at.
-    let territoryId: String?
     ///The date representation of the appointment's starting time.
     let startDate: UTCDate?
     ///The date representation of the appointment's ending time.
     let endDate: UTCDate?
-    ///The type of the appointment.
-    let type: String?
 
-    init(advisorId: String?, clientId: String?, territoryOwnerId: String?, territoryId: String?, startDate: UTCDate?, endDate: UTCDate?, type: String?) {
-        self.advisorId = advisorId
+    init(clientId: String?, startDate: UTCDate?, endDate: UTCDate?) {
         self.clientId = clientId
-        self.territoryOwnerId = territoryOwnerId
-        self.territoryId = territoryId
         self.startDate = startDate
         self.endDate = endDate
-        self.type = type
     }
 
     var headers: [String: String]? {
@@ -52,20 +40,8 @@ struct GetAppointmentsV2Appointments: TargetType {
         // each parameter individually. So we always format the value beforehand and then pass it into the url encoder
         let queryEncoder = URLQueryEncoder()
         queryEncoder.dateEncodingStrategy = .formatted(DateFormatter.iso8601Full)
-        queryEncoder.encode(self.advisorId,
-                            forKey: "advisorId",
-                            explode: true,
-                            isDeepObject: false)
         queryEncoder.encode(self.clientId,
                             forKey: "clientId",
-                            explode: true,
-                            isDeepObject: false)
-        queryEncoder.encode(self.territoryOwnerId,
-                            forKey: "territoryOwnerId",
-                            explode: true,
-                            isDeepObject: false)
-        queryEncoder.encode(self.territoryId,
-                            forKey: "territoryId",
                             explode: true,
                             isDeepObject: false)
         queryEncoder.encode(self.startDate,
@@ -74,10 +50,6 @@ struct GetAppointmentsV2Appointments: TargetType {
                             isDeepObject: false)
         queryEncoder.encode(self.endDate,
                             forKey: "endDate",
-                            explode: true,
-                            isDeepObject: false)
-        queryEncoder.encode(self.type,
-                            forKey: "type",
                             explode: true,
                             isDeepObject: false)
         // We pass in empty parameters because they are encoded by URLQueryEncoder

@@ -120,7 +120,7 @@ extension SpendingBreakdownDisplayable.GraphCard {
             let title = $0.title.isEmpty ? Localization.Strings.notAvailable : MKLocalizedString($0.title,
                                                                                                  comment: "title of the stat")
             return SpendingBreakdownDisplayable.GraphItem(title: title,
-                                                          subtitle: $0.subtitle,
+                                                          subtitle: MKLocalizedStringOptional($0.subtitle, comment: ""),
                                                           color: Color(hex: $0.color),
                                                           value: $0.value)
         })

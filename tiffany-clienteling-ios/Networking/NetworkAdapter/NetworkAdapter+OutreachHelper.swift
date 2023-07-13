@@ -10,8 +10,9 @@ extension NetworkAdapter {
     func getOutreachChannels(clientId: String, channelTypes: [OutreachChannels]) -> AnyPublisher<Result<OutreachSelectionDisplayable, ErrorDisplayable>, Error> {
         return self.networking.clientsControllerFindOutreachOne(clientId: clientId, channels: channelTypes)
             .unwrapDefaultSuccessResponse()
+            .map(\.data.result.channels)
             .mapToResultViewModel { channels in
-                return OutreachSelectionDisplayable(entries: channels.data.result.channels.compactMap { OutreachSelectionEntry(channel: $0) })
+                return OutreachSelectionDisplayable(entries: channels.compactMap { OutreachSelectionEntry(channel: $0) })
             }
     }
 
@@ -20,8 +21,15 @@ extension NetworkAdapter {
                                    additionalEntries: [OutreachSelectionEntry] = []) -> AnyPublisher<Result<OutreachSelectionDisplayable, ErrorDisplayable>, Error> {
         return self.networking.clientsControllerFindOutreachOne(clientId: clientID, channels: channelTypes)
             .unwrapDefaultSuccessResponse()
+            .map(\.data.result.channels)
             .mapToResultViewModel { channels in
-                let givenEntries = channels.data.result.channels.compactMap { OutreachSelectionEntry(channel: $0) }
+                var givenEntries = channels.compactMap { OutreachSelectionEntry(channel: $0) }
+                if let index = channels.firstIndex(where: { $0.type == .email }) {
+                    let channel = channels[index]
+                    if let recipients = channel.recipients {
+                        givenEntries.insert(.outlook(recipients: recipients, isPreferred: channel.isPreferred), at: index+1)
+                    }
+                }
                 return OutreachSelectionDisplayable(entries: givenEntries + additionalEntries)
             }
     }

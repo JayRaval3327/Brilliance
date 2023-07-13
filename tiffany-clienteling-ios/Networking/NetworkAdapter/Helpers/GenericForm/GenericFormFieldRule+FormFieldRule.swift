@@ -7,32 +7,34 @@ extension GenericForm.Field.Rule where Object == AnyFormData {
      init?(rule: FormFieldRule) {
          switch rule.action {
          case .formFieldDisableAction:
-             self = .disable(if: { object, _  in
-                 return Self.createCondition(from: rule.condition)(object)
+             self = .disable(if: { current, previous  in
+                 return Self.createCondition(from: rule.condition)(current, previous)
              })
          case .formFieldHideAction:
-             self = .hide(if: { object, _  in
-                 return Self.createCondition(from: rule.condition)(object)
+             self = .hide(if: { current, previous  in
+                 return Self.createCondition(from: rule.condition)(current, previous)
              })
+         case .formFieldReloadAction(let action):
+             return nil
          }
      }
 
-     private static func createCondition(from condition: FormFieldOperationCondition) -> (Object) -> Bool {
+     private static func createCondition(from condition: FormFieldOperationCondition) -> (Object, Object?) -> Bool {
          switch condition {
          case .formFieldAndOperator(let andOperator):
-             return { object in
-                 return createCondition(from: andOperator.operandA)(object) && createCondition(from: andOperator.operandB)(object)
+             return { current, previous in
+                 return createCondition(from: andOperator.operandA)(current, previous) && createCondition(from: andOperator.operandB)(current, previous)
              }
          case .formFieldNotOperator(let notOperator):
-             return { object in
-                 return !createCondition(from: notOperator.operand)(object)
+             return { current, previous in
+                 return !createCondition(from: notOperator.operand)(current, previous)
              }
          case .formFieldOrOperator(let orOperator):
-             return { object in
-                 return createCondition(from: orOperator.operandA)(object) || createCondition(from: orOperator.operandB)(object)
+             return {  current, previous in
+                 return createCondition(from: orOperator.operandA)(current, previous) || createCondition(from: orOperator.operandB)(current, previous)
              }
          case .formFieldTestOperator(let test):
-             return { object in
+             return { object, previous in
                  switch test.test {
                  case .formFieldConditionTestEmpty:
                      let asEmptyState = object[dynamicMember: test.target] as EmptyStateRepresentable?
@@ -42,7 +44,6 @@ extension GenericForm.Field.Rule where Object == AnyFormData {
                      let asBoolean = object[dynamicMember: test.target] as Bool
                      return asBoolean == boolean.valueToMatch
                  case .formFieldConditionTestMatchStringValues(let value):
-                     
                      let asString = {
                          if let id = (object[dynamicMember: test.target] as SelectionListItem?)?.id {
                              return id
@@ -50,6 +51,11 @@ extension GenericForm.Field.Rule where Object == AnyFormData {
                          return object[dynamicMember: test.target] as String
                      }()
                      return value.valuesToMatch.contains(asString)
+                 case .formFieldConditionTestHasChanged:
+                     guard let previous else { return false }
+                     let currentValue = object[dynamicMember: test.target] as String
+                     let previousValue = previous[dynamicMember: test.target] as String
+                     return currentValue != previousValue
                  }
              }
          }

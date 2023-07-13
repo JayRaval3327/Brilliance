@@ -24,7 +24,7 @@ extension ChooseAssetsItem {
 
 final class OutreachAssetSelectionViewModel: ObservableObject {
 
-    @Inject private var adapter: CustomOutreachAdapter
+    @Inject private var adapter: AssetSelectionAdapter
     private let onDone: ([URL]) -> Void
     
     @Published var assetsToggledOff: Bool = false
