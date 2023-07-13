@@ -18,7 +18,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module { self.networkAdapter as ClientsAdapter }
         Module { self.networkAdapter as UserAdapter }
         Module { self.networkAdapter as OutreachAdapter }
-        Module { self.networkAdapter as CustomOutreachAdapter }
+        Module { self.networkAdapter as AssetSelectionAdapter }
         Module { self.networkAdapter as ClientListAdapter }
         Module { self.networkAdapter as Client360Adapter }
         Module { self.networkAdapter as JewelryBoxAdapter }
@@ -28,7 +28,6 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module { self.networkAdapter as TransactionAdapter }
         Module { self.networkAdapter as LocalizationAdapter }
         Module { self.networkAdapter as ClientAddressBookAdapter }
-        Module { self.networkAdapter as AppointmentsAdapter }
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
     }
 

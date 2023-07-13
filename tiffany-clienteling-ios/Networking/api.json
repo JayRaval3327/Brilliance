@@ -29,36 +29,17 @@
   ],
   "paths": {
     "/appointments/v1/appointments": {
-      "get": {
-        "summary": "Get appointments for the current logged in user",
-        "description": "Get appointments for the current logged in user",
-        "responses": {
-          "200": {
-            "description": "Successful request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetAppointmentsResponseV1"
-                }
-              }
-            }
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Appointments"
-        ]
-      },
       "post": {
         "summary": "Create an appointment for the currently logged in user",
         "description": "Create an appointment for the currently logged in user",
         "requestBody": {
-          "$ref": "#/components/requestBodies/CreateAppointmentBody"
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAppointmentEventBody"
+              }
+            }
+          }
         },
         "responses": {
           "201": {
@@ -180,14 +161,6 @@
         "description": "Get appointments for the current logged in user",
         "parameters": [
           {
-            "name": "advisorId",
-            "description": "The advisor ID of the advisor which assigned to the appointment.",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "clientId",
             "description": "The client ID of the client for whom the appointment is scheduled.",
             "in": "query",
@@ -196,19 +169,10 @@
             }
           },
           {
-            "$ref": "#/components/parameters/AppointmentFilterTerritoryOwnerId"
-          },
-          {
-            "$ref": "#/components/parameters/AppointmentFilterTerritoryId"
-          },
-          {
             "$ref": "#/components/parameters/AppointmentFilterStartDate"
           },
           {
             "$ref": "#/components/parameters/AppointmentFilterEndDate"
-          },
-          {
-            "$ref": "#/components/parameters/AppointmentFilterType"
           }
         ],
         "responses": {
@@ -217,7 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GetAppointmentsResponseV2"
+                  "$ref": "#/components/schemas/GetAppointmentsEventResponseV2"
                 }
               }
             }
@@ -241,39 +205,6 @@
       }
     },
     "/appointments/v1/appointments/{appointmentId}": {
-      "get": {
-        "summary": "Get appointment by id",
-        "description": "Get appointment by id",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AppointmentIdPathParam"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AppointmentDetail"
-                }
-              }
-            }
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Appointments"
-        ]
-      },
       "patch": {
         "summary": "Edit an appointment",
         "description": "Edit an appointment",
@@ -283,34 +214,14 @@
           }
         ],
         "requestBody": {
-          "$ref": "#/components/requestBodies/EditAppointmentBody"
-        },
-        "responses": {
-          "204": {
-            "$ref": "#/components/responses/NoContentResponse"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditAppointmentEventBody"
+              }
+            }
           }
         },
-        "tags": [
-          "Appointments"
-        ]
-      },
-      "delete": {
-        "summary": "Delete an appointment",
-        "description": "Delete an appointment",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AppointmentIdPathParam"
-          }
-        ],
         "responses": {
           "204": {
             "$ref": "#/components/responses/NoContentResponse"
@@ -460,6 +371,56 @@
             "description": "The deadline for booking an appointment",
             "in": "query",
             "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ISO8601DateString"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetAppointmentTimeSlotsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Appointments"
+        ]
+      }
+    },
+    "/appointments/v1/appointments/timeslots": {
+      "get": {
+        "summary": "Get available timeslots for the currently logged in user",
+        "description": "Get available timeslots for the currently logged in user\n\nThis endpoint takes two optional parameters: `beginPeriod` and `endPeriod`. These two params form a pair, that means if one is specified, you need to specify the other.\nIn case you only provide one of these parameters, you'll receive a 400 bad request asking to provide the other parameter.\n",
+        "parameters": [
+          {
+            "name": "beginPeriod",
+            "description": "The date from which you wanna book an appointment",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ISO8601DateString"
+            }
+          },
+          {
+            "name": "endPeriod",
+            "description": "The deadline for booking an appointment",
+            "in": "query",
+            "required": true,
             "schema": {
               "$ref": "#/components/schemas/ISO8601DateString"
             }
@@ -1230,6 +1191,42 @@
         "tags": [
           "Opportunities"
         ]
+      },
+      "delete": {
+        "operationId": "OpportunitiesController_deleteOpportunity",
+        "summary": "Delete an opportunity.",
+        "description": "Delete an opportunity.",
+        "parameters": [
+          {
+            "name": "opportunityId",
+            "description": "The ID of the opportunity",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContentResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Opportunities"
+        ]
       }
     },
     "/client360/v2/opportunities/{opportunityId}/products": {
@@ -1316,6 +1313,53 @@
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Opportunities"
+        ]
+      }
+    },
+    "/client360/v2/opportunities/{opportunityId}/products/{opportunityProductId}": {
+      "delete": {
+        "operationId": "OpportunitiesController_deleteProduct",
+        "summary": "Delete an opportunity product.",
+        "description": "Delete an opportunity product.",
+        "parameters": [
+          {
+            "name": "opportunityId",
+            "description": "The ID of the opportunity",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "opportunityProductId",
+            "description": "The ID of the opportunity line item",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContentResponse"
           },
           "400": {
             "$ref": "#/components/responses/BadRequestError"
@@ -3982,7 +4026,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/NpsFeedbackDetails1"
+                  "$ref": "#/components/schemas/NpsFeedbackDetails"
                 }
               }
             }
@@ -5600,7 +5644,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TransactionsV24"
+                  "$ref": "#/components/schemas/TransactionsV2"
                 }
               }
             }
@@ -6857,32 +6901,21 @@
           "startTime"
         ]
       },
-      "RegistrationTokenResponse": {
-        "title": "RegistrationTokenResponse",
+      "AppointmentEventV2": {
         "type": "object",
         "properties": {
-          "token": {
+          "id": {
             "type": "string",
-            "example": "8278961f51f"
-          }
-        }
-      },
-      "GetConnectLinkByExternalId": {
-        "type": "object",
-        "properties": {
-          "connectLinkId": {
-            "type": "string",
-            "description": "Connect link id"
+            "description": "Appointment id"
           },
-          "agentLink": {
-            "type": "string",
-            "format": "uri",
-            "description": "URL for agent to start one to one in a browser"
+          "advisor": {
+            "$ref": "#/components/schemas/Advisor"
           },
-          "clientLink": {
-            "type": "string",
-            "format": "uri",
-            "description": "URL for client to connect to one to one in a browser"
+          "client": {
+            "$ref": "#/components/schemas/Client"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Store"
           },
           "startTime": {
             "$ref": "#/components/schemas/ISO8601DateTimeString"
@@ -6890,75 +6923,144 @@
           "endTime": {
             "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
-          "activeTime": {
-            "description": "Indicates at what time the users can connect to the consultation link",
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "externalId": {
+          "type": {
             "type": "string",
-            "description": "Related id for which this link has been created."
+            "description": "Appointment type"
           },
-          "title": {
+          "comments": {
             "type": "string",
-            "description": "Meeting title"
+            "description": "Comments regarding the appointment"
+          },
+          "category": {
+            "type": "string",
+            "description": "Appointment category"
           }
         },
         "required": [
-          "connectLinkId",
-          "agentLink",
-          "clientLink",
-          "startTime",
-          "endTime",
-          "activeTime",
-          "externalId"
-        ]
-      },
-      "GetConnectLinkByExternalIdResponse": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/GetConnectLinkByExternalId"
-        }
-      },
-      "CreateConnectLinkBody": {
-        "type": "object",
-        "properties": {
-          "startTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "endTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "externalId": {
-            "type": "string",
-            "description": "Related id to create a link for. Can be either an interaction id, an appointment id, etc..."
-          },
-          "title": {
-            "type": "string",
-            "description": "Meeting title"
-          }
-        },
-        "required": [
-          "externalId"
-        ]
-      },
-      "UpdateConnectLinkBody": {
-        "type": "object",
-        "properties": {
-          "startTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "endTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "title": {
-            "type": "string",
-            "description": "Meeting title"
-          }
-        },
-        "required": [
+          "id",
+          "advisor",
           "startTime",
           "endTime"
         ]
+      },
+      "AppointmentEventDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Appointment id"
+          },
+          "advisor": {
+            "$ref": "#/components/schemas/Advisor"
+          },
+          "client": {
+            "$ref": "#/components/schemas/Client"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Store"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "type": {
+            "type": "string",
+            "description": "Appointment type"
+          },
+          "comments": {
+            "type": "string",
+            "description": "Comments regarding the appointment"
+          },
+          "category": {
+            "type": "string",
+            "description": "Appointment category"
+          },
+          "isEditable": {
+            "type": "boolean",
+            "description": "Whether the user is allowed do edit the appointment or not",
+            "example": true
+          }
+        },
+        "required": [
+          "id",
+          "advisor",
+          "startTime",
+          "endTime",
+          "isEditable"
+        ]
+      },
+      "GetAppointmentsEventResponseV2": {
+        "type": "object",
+        "properties": {
+          "appointments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppointmentEventV2"
+            }
+          }
+        },
+        "required": [
+          "appointments"
+        ]
+      },
+      "CreateAppointmentEventBody": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AppointmentEventBody",
+            "required": [
+              "storeId",
+              "clientId",
+              "endTime",
+              "startTime",
+              "category",
+              "type"
+            ]
+          }
+        ]
+      },
+      "EditAppointmentEventBody": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AppointmentEventBody"
+          },
+          {
+            "type": "object",
+            "minProperties": 1
+          }
+        ]
+      },
+      "AppointmentEventBody": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "Client id"
+          },
+          "storeId": {
+            "type": "string",
+            "description": "Store id"
+          },
+          "type": {
+            "type": "string",
+            "description": "Appointment type"
+          },
+          "comments": {
+            "type": "string",
+            "description": "Comments regarding the appointment"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "category": {
+            "type": "string",
+            "description": "Appointment category"
+          }
+        }
       },
       "PicklistOptionsItem": {
         "type": "object",
@@ -9288,7 +9390,7 @@
           "transactions": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/TransactionV22"
+              "$ref": "#/components/schemas/TransactionV2"
             }
           }
         },
@@ -10148,6 +10250,9 @@
               },
               {
                 "$ref": "#/components/schemas/FormFieldConditionTestMatchBooleanValue"
+              },
+              {
+                "$ref": "#/components/schemas/FormFieldConditionTestHasChanged"
               }
             ],
             "discriminator": {
@@ -10155,7 +10260,8 @@
               "mapping": {
                 "empty": "#/components/schemas/FormFieldConditionTestEmpty",
                 "matchStrings": "#/components/schemas/FormFieldConditionTestMatchStringValues",
-                "matchBoolean": "#/components/schemas/FormFieldConditionTestMatchBooleanValue"
+                "matchBoolean": "#/components/schemas/FormFieldConditionTestMatchBooleanValue",
+                "hasChanged": "#/components/schemas/FormFieldConditionTestHasChanged"
               }
             }
           }
@@ -10289,6 +10395,22 @@
           "valueToMatch"
         ]
       },
+      "FormFieldConditionTestHasChanged": {
+        "description": "Test if the field value has changed.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "hasChanged"
+            ],
+            "description": "The type of the condition."
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
       "FormFieldAction": {
         "oneOf": [
           {
@@ -10296,13 +10418,17 @@
           },
           {
             "$ref": "#/components/schemas/FormFieldDisableAction"
+          },
+          {
+            "$ref": "#/components/schemas/FormFieldReloadAction"
           }
         ],
         "discriminator": {
           "propertyName": "type",
           "mapping": {
             "hide": "#/components/schemas/FormFieldHideAction",
-            "disable": "#/components/schemas/FormFieldDisableAction"
+            "disable": "#/components/schemas/FormFieldDisableAction",
+            "reload": "#/components/schemas/FormFieldReloadAction"
           }
         }
       },
@@ -10329,6 +10455,21 @@
             "type": "string",
             "enum": [
               "disable"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "FormFieldReloadAction": {
+        "type": "object",
+        "description": "Action to reload the complete form. The reload is triggered as any other action by a match condition.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "reload"
             ]
           }
         },
@@ -12509,6 +12650,109 @@
       },
       "FiltersQueryParam": {
         "type": "string"
+      },
+      "RegistrationTokenResponse": {
+        "title": "RegistrationTokenResponse",
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "example": "8278961f51f"
+          }
+        }
+      },
+      "GetConnectLinkByExternalId": {
+        "type": "object",
+        "properties": {
+          "connectLinkId": {
+            "type": "string",
+            "description": "Connect link id"
+          },
+          "agentLink": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for agent to start one to one in a browser"
+          },
+          "clientLink": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for client to connect to one to one in a browser"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "activeTime": {
+            "description": "Indicates at what time the users can connect to the consultation link",
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "Related id for which this link has been created."
+          },
+          "title": {
+            "type": "string",
+            "description": "Meeting title"
+          }
+        },
+        "required": [
+          "connectLinkId",
+          "agentLink",
+          "clientLink",
+          "startTime",
+          "endTime",
+          "activeTime",
+          "externalId"
+        ]
+      },
+      "GetConnectLinkByExternalIdResponse": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GetConnectLinkByExternalId"
+        }
+      },
+      "CreateConnectLinkBody": {
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "Related id to create a link for. Can be either an interaction id, an appointment id, etc..."
+          },
+          "title": {
+            "type": "string",
+            "description": "Meeting title"
+          }
+        },
+        "required": [
+          "externalId"
+        ]
+      },
+      "UpdateConnectLinkBody": {
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "title": {
+            "type": "string",
+            "description": "Meeting title"
+          }
+        },
+        "required": [
+          "startTime",
+          "endTime"
+        ]
       },
       "ProductCurationItem": {
         "type": "object",
@@ -15669,102 +15913,6 @@
           "payload"
         ]
       },
-      "TransactionsV21": {
-        "type": "object",
-        "properties": {
-          "transactions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionV21"
-            }
-          }
-        },
-        "required": [
-          "transactions"
-        ]
-      },
-      "TransactionV21": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Transaction Id.",
-            "example": "00000001"
-          },
-          "datetime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "totalPrice": {
-            "$ref": "#/components/schemas/Price"
-          },
-          "status": {
-            "$ref": "#/components/schemas/TransactionStatus"
-          },
-          "store": {
-            "$ref": "#/components/schemas/Store"
-          },
-          "advisorName": {
-            "type": "string",
-            "example": "John Doe"
-          },
-          "products": {
-            "type": "array",
-            "description": "Array of transaction items.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionItemV2"
-            }
-          },
-          "additionalData": {
-            "type": "array",
-            "description": "Array of transaction additional data.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionAdditionalData"
-            }
-          },
-          "subtotal": {
-            "description": "Subtotal amount.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "tax": {
-            "description": "Total amount of taxes.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "paymentId": {
-            "type": "string",
-            "description": "ID of the payment if it exists (deprecated, use payments[].id)",
-            "example": "00000001",
-            "deprecated": true
-          },
-          "payments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionPayment"
-            }
-          },
-          "shippingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "billingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "client": {
-            "$ref": "#/components/schemas/Client"
-          }
-        },
-        "required": [
-          "id",
-          "datetime",
-          "totalPrice",
-          "status",
-          "advisorName",
-          "products",
-          "additionalData",
-          "subtotal",
-          "tax",
-          "payments",
-          "client"
-        ]
-      },
       "PatchNotificationBody": {
         "type": "object",
         "properties": {
@@ -15798,232 +15946,6 @@
         "required": [
           "userDeviceToken",
           "notificationTypes"
-        ]
-      },
-      "NpsFeedbackDetails1": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "00U3M000001phBFUAL"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name associated to the feedback",
-            "example": "8/10 - Did you enjoy this swagger?"
-          },
-          "client": {
-            "$ref": "#/components/schemas/Client"
-          },
-          "datetime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "comment": {
-            "type": "string",
-            "description": "The comment left by the client when submitting the survey",
-            "example": "This experience was really impressive"
-          },
-          "answers": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/NpsFeedbackAnswer"
-            }
-          },
-          "eventSource": {
-            "$ref": "#/components/schemas/NpsEventSource"
-          },
-          "order": {
-            "$ref": "#/components/schemas/TransactionV22"
-          },
-          "score": {
-            "$ref": "#/components/schemas/NpsFeedbackAnswerScore"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "datetime",
-          "answers",
-          "eventSource",
-          "score"
-        ]
-      },
-      "TransactionV22": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Transaction Id.",
-            "example": "00000001"
-          },
-          "datetime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "totalPrice": {
-            "$ref": "#/components/schemas/Price"
-          },
-          "status": {
-            "$ref": "#/components/schemas/TransactionStatus"
-          },
-          "store": {
-            "$ref": "#/components/schemas/Store"
-          },
-          "advisorName": {
-            "type": "string",
-            "example": "John Doe"
-          },
-          "products": {
-            "type": "array",
-            "description": "Array of transaction items.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionItemV2"
-            }
-          },
-          "additionalData": {
-            "type": "array",
-            "description": "Array of transaction additional data.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionAdditionalData"
-            }
-          },
-          "subtotal": {
-            "description": "Subtotal amount.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "tax": {
-            "description": "Total amount of taxes.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "paymentId": {
-            "type": "string",
-            "description": "ID of the payment if it exists (deprecated, use payments[].id)",
-            "example": "00000001",
-            "deprecated": true
-          },
-          "payments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionPayment"
-            }
-          },
-          "shippingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "billingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "client": {
-            "$ref": "#/components/schemas/Client"
-          }
-        },
-        "required": [
-          "id",
-          "datetime",
-          "totalPrice",
-          "status",
-          "advisorName",
-          "products",
-          "additionalData",
-          "subtotal",
-          "tax",
-          "payments",
-          "client"
-        ]
-      },
-      "TransactionsV22": {
-        "type": "object",
-        "properties": {
-          "transactions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionV23"
-            }
-          }
-        },
-        "required": [
-          "transactions"
-        ]
-      },
-      "TransactionV23": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Transaction Id.",
-            "example": "00000001"
-          },
-          "datetime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "totalPrice": {
-            "$ref": "#/components/schemas/Price"
-          },
-          "status": {
-            "$ref": "#/components/schemas/TransactionStatus"
-          },
-          "store": {
-            "$ref": "#/components/schemas/Store"
-          },
-          "advisorName": {
-            "type": "string",
-            "example": "John Doe"
-          },
-          "products": {
-            "type": "array",
-            "description": "Array of transaction items.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionItemV2"
-            }
-          },
-          "additionalData": {
-            "type": "array",
-            "description": "Array of transaction additional data.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionAdditionalData"
-            }
-          },
-          "subtotal": {
-            "description": "Subtotal amount.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "tax": {
-            "description": "Total amount of taxes.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "paymentId": {
-            "type": "string",
-            "description": "ID of the payment if it exists (deprecated, use payments[].id)",
-            "example": "00000001",
-            "deprecated": true
-          },
-          "payments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionPayment"
-            }
-          },
-          "shippingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "billingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "client": {
-            "$ref": "#/components/schemas/Client"
-          }
-        },
-        "required": [
-          "id",
-          "datetime",
-          "totalPrice",
-          "status",
-          "advisorName",
-          "products",
-          "additionalData",
-          "subtotal",
-          "tax",
-          "payments",
-          "client"
         ]
       },
       "OrderCreationBody": {
@@ -16106,20 +16028,6 @@
             }
           }
         }
-      },
-      "TransactionsV23": {
-        "type": "object",
-        "properties": {
-          "transactions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionV2"
-            }
-          }
-        },
-        "required": [
-          "transactions"
-        ]
       },
       "CreateInteraction": {
         "type": "object",
@@ -16686,20 +16594,6 @@
             "picklist": "#/components/schemas/TypedValuePicklist"
           }
         }
-      },
-      "TransactionsV24": {
-        "type": "object",
-        "properties": {
-          "transactions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionV2"
-            }
-          }
-        },
-        "required": [
-          "transactions"
-        ]
       },
       "TranslationItem": {
         "type": "object",
@@ -17801,7 +17695,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/TransactionV23"
+              "$ref": "#/components/schemas/TransactionV2"
             }
           }
         }

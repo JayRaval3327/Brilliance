@@ -14,6 +14,11 @@ extension GenericForm.Field.Rule where Object == AnyFormData {
              self = .hide(if: { object, _  in
                  return Self.createCondition(from: rule.condition)(object)
              })
+         case .formFieldReloadAction(let action):
+//             self = .reload(fieldID: action.type.rawValue, if: { current, previous in
+//                 return Self.createCondition(from: rule.condition)(current)
+//             })
+             return nil
          }
      }
 
@@ -50,6 +55,9 @@ extension GenericForm.Field.Rule where Object == AnyFormData {
                          return object[dynamicMember: test.target] as String
                      }()
                      return value.valuesToMatch.contains(asString)
+                 case .formFieldConditionTestHasChanged:
+//                     let
+                     return true
                  }
              }
          }

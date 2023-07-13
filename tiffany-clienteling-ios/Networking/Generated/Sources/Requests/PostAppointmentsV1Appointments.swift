@@ -11,11 +11,11 @@ import Moya
 /// @description Create an appointment for the currently logged in user
 struct PostAppointmentsV1Appointments: TargetType {
     let contentType: String
-    let createAppointmentBody: CreateAppointmentBody
+    let body: CreateAppointmentEventBody?
 
-    init(contentType: String = "application/json", createAppointmentBody: CreateAppointmentBody) {
+    init(contentType: String = "application/json", body: CreateAppointmentEventBody?) {
         self.contentType = contentType
-        self.createAppointmentBody = createAppointmentBody
+        self.body = body
     }
 
     var headers: [String: String]? {
@@ -33,7 +33,7 @@ struct PostAppointmentsV1Appointments: TargetType {
     }
 
     var task: Task {
-        return .requestCustomJSONEncodable(self.createAppointmentBody, encoder: JSONEncoder.withISO8601Date)
+        return .requestCustomJSONEncodable(self.body, encoder: JSONEncoder.withISO8601Date)
     }
 
     var baseURL: URL {
