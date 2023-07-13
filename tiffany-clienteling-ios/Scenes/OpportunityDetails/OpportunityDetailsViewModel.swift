@@ -60,6 +60,8 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
                 self?.opportunityId = opportunityID
                 self?.fetchForm()
             }
+        } onDelete: { [weak self] in
+            self?.onDelete(.delete(success: true))
         }
     }
     

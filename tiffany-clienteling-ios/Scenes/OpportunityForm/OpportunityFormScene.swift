@@ -13,15 +13,18 @@ struct OpportunityFormScene: Scene {
     private let clientId: String
     private let onCancel: ((UIViewController) -> Void)
     private let onDone: (_ didSave: Bool, _ opportunityID: String) -> Void
+    private let onDelete: () -> Void
     
     init(clientId: String,
          opportunityId: String? = nil,
          onCancel: @escaping ((UIViewController) -> Void),
-         onDone: @escaping (_ didSave: Bool, _ opportunityID: String) -> Void) {
+         onDone: @escaping (_ didSave: Bool, _ opportunityID: String) -> Void,
+         onDelete: @escaping () -> Void = {}) {
         self.opportunityId = opportunityId
         self.clientId = clientId
         self.onCancel = onCancel
         self.onDone = onDone
+        self.onDelete = onDelete
     }
     
     func createViewController() -> OpportunityFormViewController {
@@ -47,7 +50,7 @@ struct OpportunityFormScene: Scene {
                 case .save(success: let success, opportunityID: let opportunityID):
                     self.onDone(success, opportunityID)
                 case .delete:
-                    break
+                    self.onDelete()
                 }
             }
         }

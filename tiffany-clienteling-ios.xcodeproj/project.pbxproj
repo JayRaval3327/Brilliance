@@ -2078,12 +2078,12 @@
 		93B32F652A5D2ABE00565103 /* OpportunityDetails */ = {
 			isa = PBXGroup;
 			children = (
+				93B32F6A2A5D2ABE00565103 /* View */,
 				93B32FB12A5F000E00565103 /* SwipeActions */,
 				93B32F662A5D2ABE00565103 /* OpportunityDetailsView.swift */,
 				93B32F672A5D2ABE00565103 /* OpportunityDetailsViewModel.swift */,
 				93B32F682A5D2ABE00565103 /* OpportunityDetailsViewController.swift */,
 				93B32F692A5D2ABE00565103 /* OpportunityDetailsScene.swift */,
-				93B32F6A2A5D2ABE00565103 /* View */,
 				93B32F6C2A5D2ABE00565103 /* OpportunityDetailsRouter.swift */,
 				93B32F6D2A5D2ABE00565103 /* OpportunityDetailsRouteDescriptor.swift */,
 				93B32FAD2A5DC10800565103 /* OpportunityProductsDisplayable.swift */,

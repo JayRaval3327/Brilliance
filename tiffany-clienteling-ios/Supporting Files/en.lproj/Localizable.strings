@@ -247,7 +247,7 @@
 /* Title for the alert when deleting a preference */
 "opprtunity-details.alert.delete-confirmation.title" = "Delete Opportunity";
 /* Text to show when the opportunity was deleted successfully */
-"opprtunity-details.delete.success" = "Delete preference successfully";
+"opprtunity-details.delete.success" = "Delete opportunity successfully";
 /* Message for the alert when deleting a opportunity product */
 "opprtunity-details.product.alert.delete-confirmation.message" = "Are you sure you want to delete this product?";
 /* Title for the alert when deleting a opportunity product */

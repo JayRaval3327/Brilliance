@@ -8,14 +8,17 @@
 import Foundation
 import MaisonKit
 import StylableSwiftUI
+import Combine
 
 final class OpportunityProductDetailsViewController: StylableViewController<OpportunityProductDetailsView> {
-
+    
     var viewModel: OpportunityProductDetailsViewModel! {
         didSet {
             self.childView = OpportunityProductDetailsView(viewModel: viewModel)
         }
     }
+    
+    private var cancellables = Set<AnyCancellable>()
     
     enum Labels {
         static let title = MKLocalizedString("product-details.title", comment: "")
@@ -23,7 +26,7 @@ final class OpportunityProductDetailsViewController: StylableViewController<Oppo
     }
     
     private var task: Task<Void, Never>?
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.title
@@ -32,15 +35,18 @@ final class OpportunityProductDetailsViewController: StylableViewController<Oppo
     }
     
     private func configureTrailingBarButtons() {
-        if viewModel.isSaving{
-            self.setRightBarButtonItem(.loading)
-        }
-        else{
-            self.setRightBarButtonItem(NavigationButton(title: .text(Labels.addTitle), action: { [weak self] in
-                self?.task = Task {
-                    await self?.viewModel.addProductToOpprtunity()
+        self.viewModel.$isSaving
+            .sink { [weak self] (isSaving) in
+                guard let self = self else { return }
+                if isSaving {
+                    self.setRightBarButtonItem(.loading)
+                } else {
+                    self.setRightBarButtonItem(NavigationButton(title: .text(Labels.addTitle), action: { [weak self] in
+                        self?.task = Task {
+                            await self?.viewModel.addProductToOpprtunity()
+                        }
+                    }))
                 }
-            }))
-        }
+            }.store(in: &self.cancellables)
     }
 }

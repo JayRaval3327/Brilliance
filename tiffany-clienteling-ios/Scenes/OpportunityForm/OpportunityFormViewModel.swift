@@ -80,7 +80,6 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func didTapDelete(){
-        self.onDone(.delete)
         let secondaryButton = AlertContext.Button(
             title: Labels.alertConfirmationDeleteButtonTitle,
             style: .destructive { [weak self] in self?.deleteOpprtunity() }
@@ -121,6 +120,6 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     private func deleteOpprtunity() {
-//        self.onDelete(.delete(success: true))
+        self.onDone(.delete)
     }
 }
