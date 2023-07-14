@@ -26,7 +26,7 @@ struct OpportunityItemView: View {
         
         amountWithCurrency = CurrencyConvertable(fractionalUnitAmount: Int(amount),
                                          numberOfFractionalUnitsInMonetaryUnit: 0,
-                                                 currencyCode: "EUR").toString()
+                                                 currencyCode: "USD").toString()
     }
     
     var body: some View {

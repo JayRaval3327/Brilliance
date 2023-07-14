@@ -17,11 +17,11 @@ struct AddProductView: View {
     }
     
     @ObservedObject private var viewModel: AddProductViewModel
-
+    
     init(viewModel: AddProductViewModel) {
         self.viewModel = viewModel
     }
-
+    
     var body: some View {
         VStack(spacing: 5){
             Text(Labels.skuTextTitle)
@@ -36,11 +36,13 @@ struct AddProductView: View {
     @ViewBuilder
     private func buildScanProductButton() -> some View {
         Button(action: self.viewModel.didTapScanProduct) {
-            HStack {
-                Text(verbatim: Labels.scanButtonTitle)
-                    .foregroundColor(.black)
-                MaisonKitImage(source: .styledImage(identifier: "icon-scan-qr"))
-                    .frame(width: 20, height: 20)
+            StylableGroup("button-tertiary") {
+                HStack {
+                    Text(verbatim: Labels.scanButtonTitle)
+                        .foregroundColor(.black)
+                    MaisonKitImage(source: .styledImage(identifier: "icon-scan-qr"))
+                        .frame(width: 20, height: 20)
+                }
             }.contentShape(Rectangle())
                 .buttonStyle(.plain)
                 .padding()
@@ -49,7 +51,7 @@ struct AddProductView: View {
                     Rectangle()
                         .stroke(.black, lineWidth: 0.5)
                 )
-            .styleInputContent()
+                .styleInputContent()
         }
     }
 }

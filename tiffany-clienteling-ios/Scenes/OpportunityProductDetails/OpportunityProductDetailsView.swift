@@ -85,7 +85,7 @@ struct OpportunityProductDetailsView: View {
     private func getPriceWithCurrency(amount: Double) -> String {
         let price = CurrencyConvertable(fractionalUnitAmount: Int(amount),
                                          numberOfFractionalUnitsInMonetaryUnit: 0,
-                                         currencyCode: "EUR")
+                                         currencyCode: "USD")
         
         return price.toString()
     }

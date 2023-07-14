@@ -66,7 +66,7 @@ struct OpportunityDetailsView: View {
     
     @ViewBuilder
     private func buildProductsListHeader() -> some View {
-        SectionHeaderView(title: Labels.productTitle, utilityViews: {
+        SectionHeaderView(title: self.getProductsTitle(), utilityViews: {
             TertiaryButton(buttonData: ButtonData(label: Labels.addProductButtonTitle,
                                                   icon: "icon-add",
                                                   action: {
@@ -99,5 +99,12 @@ struct OpportunityDetailsView: View {
                                   title: Labels.emptyAttributeItemsTitle,
                                   subtitle: Labels.emptyAttributeItemsSubtitle)
     }
-    //String(format: Labels.emptyAttributeItemsSubtitle, self.viewModel.title)
+    
+    private func getProductsTitle() -> String{
+        var title = Labels.productTitle
+        if let productsCount = viewModel.opprtunityProducts.value?.products.count, productsCount > 0{
+            title += "(\(productsCount))"
+        }
+        return title
+    }
 }

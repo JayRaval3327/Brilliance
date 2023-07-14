@@ -30,7 +30,7 @@ struct ProductItemView: View {
     private func buildImageAndStockSection() -> some View {
         MaisonKitImage(source: .url(URL(string: product.imageURL ?? "https://i.postimg.cc/50DTqdPC/Rectangle-20.png")!))
             .aspectRatio(contentMode: .fit)
-            .frame(width: 110, height: 110)
+            .frame(width: 130, height: 130)
             .style("image/background")
             .unredacted()
     }
@@ -40,13 +40,15 @@ struct ProductItemView: View {
         
         let productPrice = CurrencyConvertable(fractionalUnitAmount: Int(product.totalPrice),
                                          numberOfFractionalUnitsInMonetaryUnit: 0,
-                                         currencyCode: "EUR")
+                                               currencyCode: product.currencyIsoCode)
         
         VStack(alignment: .leading, spacing: 10) {
             Text(verbatim: product.description ?? "Product").style("title")
                 .lineLimit(1)
-
-//            Text(verbatim: "NECKLACES").style("subtitle")
+            
+            if let category = product.category{
+                Text(verbatim: category.uppercased()).style("subtitle")
+            }
             
             StylableGroup("info-label") {
                 HStack(alignment: .top) {
