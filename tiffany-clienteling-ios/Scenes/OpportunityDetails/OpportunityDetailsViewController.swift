@@ -17,6 +17,10 @@ final class OpportunityDetailsViewController: StylableViewController<Opportunity
         }
     }
     
+    private enum Labels {
+        static let title = MKLocalizedString("opportunities.details.title", comment: "")
+    }
+    
     private var task: Task<Void, Never>?
 
     override func viewDidLoad() {
@@ -29,7 +33,7 @@ final class OpportunityDetailsViewController: StylableViewController<Opportunity
                                  self?.viewModel.presentEditOpportunityForm()
                              })
         ])
-        
+        self.title = Labels.title
         viewModel.fetchForm()
         viewModel.fetchProducts()
     }

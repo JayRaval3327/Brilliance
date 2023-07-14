@@ -37,52 +37,34 @@ struct ProductItemView: View {
     
     @ViewBuilder
     private func buildProductInformationSection() -> some View {
+        
+        let productPrice = CurrencyConvertable(fractionalUnitAmount: Int(product.totalPrice),
+                                         numberOfFractionalUnitsInMonetaryUnit: 0,
+                                         currencyCode: "EUR")
+        
         VStack(alignment: .leading, spacing: 10) {
             Text(verbatim: product.description ?? "Product").style("title")
                 .lineLimit(1)
 
-            Text(verbatim: "NECKLACES").style("subtitle")
+//            Text(verbatim: "NECKLACES").style("subtitle")
             
-            HStack(alignment: .top) {
-                Text(verbatim: "SKU:")
-                    .style("subtitle")
-                Text(verbatim: product.sku)
-                    .style("title")
-            }
-            
-            buildPricingSection(price: "", salePrice: "\(product.totalPrice)")
-        }
-    }
-    
-    @ViewBuilder
-    func buildPricingSection(price: String?, salePrice: String?) -> some View {
-        if price == nil, salePrice == nil {
-            EmptyView()
-        } else {
-            HStack(spacing: 5) {
-                if let primaryPrice = self.getPrimaryPrice(price: price, salePrice: salePrice) {
-                    Tag(title: primaryPrice, padded: true, variant: salePrice == nil ? nil : .highlighted)
-                        .tagStyle(.primary)
+            StylableGroup("info-label") {
+                HStack(alignment: .top) {
+                    Text(verbatim: "SKU:")
+                        .style("subtitle")
+                    Text(verbatim: product.sku)
+                        .style("title")
                 }
-                if let secondaryPrice = self.getSecondaryPrice(price: price, salePrice: salePrice) {
-                    Tag(title: secondaryPrice)
-                        .tagStyle(.secondary)
+                HStack(alignment: .top) {
+                    Text(verbatim: "Quantity:")
+                        .style("subtitle")
+                    Text(verbatim: String(format: "%.0f", product.quantity))
+                        .style("title")
                 }
             }
+            
+            Tag(title: productPrice.toString(), padded: true, variant: .highlighted)
+                .tagStyle(.primary)
         }
-    }
-
-    private func getPrimaryPrice(price: String?, salePrice: String?) -> String? {
-        if let salePrice = salePrice {
-            return salePrice
-        }
-        return price
-    }
-
-    private func getSecondaryPrice(price: String?, salePrice: String?) -> String? {
-        if salePrice == nil {
-            return nil
-        }
-        return price
     }
 }

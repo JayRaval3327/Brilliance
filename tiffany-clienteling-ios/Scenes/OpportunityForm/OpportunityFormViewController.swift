@@ -26,7 +26,7 @@ final class OpportunityFormViewController: StylableViewController<OpportunityFor
     
     private var task: Task<Void, Never>?
     private var savingTask: Task<Void, Never>?
-    private var cancellabes = Set<AnyCancellable>()
+    private var cancellables = Set<AnyCancellable>()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -52,7 +52,7 @@ final class OpportunityFormViewController: StylableViewController<OpportunityFor
                     self?.viewModel.didTapClose()
                 }))
             }
-            .store(in: &self.cancellabes)
+            .store(in: &self.cancellables)
     }
     
     private func configureTrailingBarButtons() {
@@ -70,7 +70,7 @@ final class OpportunityFormViewController: StylableViewController<OpportunityFor
                                                                 action: self.didTapSave))
                 }
             }
-            .store(in: &self.cancellabes)
+            .store(in: &self.cancellables)
     }
     
     private func didTapSave() {

@@ -30,7 +30,7 @@ final class OpportunityProductDetailsViewController: StylableViewController<Oppo
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.title
-        
+        self.isModalInPresentation = true
         self.configureTrailingBarButtons()
     }
     

@@ -16,12 +16,17 @@ struct OpportunityItemView: View {
     private let subTitle: String
     private let amount: Double
     private let tag: String
+    private let amountWithCurrency : String
     
     init(title: String, subTitle: String, amount: Double, tag: String) {
         self.title = title
         self.subTitle = subTitle
         self.amount = amount
         self.tag = tag
+        
+        amountWithCurrency = CurrencyConvertable(fractionalUnitAmount: Int(amount),
+                                         numberOfFractionalUnitsInMonetaryUnit: 0,
+                                                 currencyCode: "EUR").toString()
     }
     
     var body: some View {
@@ -49,7 +54,7 @@ struct OpportunityItemView: View {
                 HStack(spacing: 5.0){
                     MaisonKitImage(source: .disk(name: "icon-opportunity-product", bundle: .main))
                         .frame(width: 20, height: 20)
-                    Text(verbatim: "$ \(String(format: "%.1f", amount))")
+                    Text(verbatim: amountWithCurrency) // \(String(format: "%.1f", amount))
                         .style("title")
                     Spacer()
                 }

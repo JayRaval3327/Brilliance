@@ -243,6 +243,9 @@
 
 "opprtunity-details.product.title" = "Products";
 
+/* The title of the opportunity details screen */
+"opportunities.details.title" = "Opportunities Details";
+
 "opprtunity-details.add.product.button.title" = "Add";
 /* The title to show for empty attribute items in opportunity product attribute selection screen */
 "opportunity.product.attributes.selection.empty.title" = "No products";

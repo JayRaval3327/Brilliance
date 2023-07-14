@@ -26,9 +26,9 @@ struct OpportunityProductDetailsView: View {
                     .styleAsListRow(includeDivider: true)
                 buildProductInformationRow(title: "Line Description", value: viewModel.skuProduct.description)
                     .styleAsListRow(includeDivider: true)
-                buildProductInformationRow(title: "Sales Price", value: "$ 11,700.00")
+                buildProductInformationRow(title: "Sales Price", value: getPriceWithCurrency(amount: viewModel.skuProduct.price))
                     .styleAsListRow(includeDivider: true)
-                buildProductInformationRow(title: "Total Price", value: "\(viewModel.skuProduct.price)")
+                buildProductInformationRow(title: "Total Price", value: getPriceWithCurrency(amount: viewModel.totalPrice))
                     .styleAsListRow(includeDivider: true)
             }
             buildQuantityView()
@@ -80,5 +80,13 @@ struct OpportunityProductDetailsView: View {
             .padding(10)
             .style("background")
         }
+    }
+    
+    private func getPriceWithCurrency(amount: Double) -> String {
+        let price = CurrencyConvertable(fractionalUnitAmount: Int(amount),
+                                         numberOfFractionalUnitsInMonetaryUnit: 0,
+                                         currencyCode: "EUR")
+        
+        return price.toString()
     }
 }
