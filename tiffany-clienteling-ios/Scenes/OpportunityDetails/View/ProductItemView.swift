@@ -44,7 +44,7 @@ struct ProductItemView: View {
         
         VStack(alignment: .leading, spacing: 10) {
             Text(verbatim: product.description ?? "Product").style("title")
-                .lineLimit(1)
+                .lineLimit(2)
             
             if let category = product.category{
                 Text(verbatim: category.uppercased()).style("subtitle")

@@ -23,8 +23,7 @@ protocol OpportunitiesAdapter {
 extension NetworkAdapter: OpportunitiesAdapter {
     
     func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        let publisher = self.updateclientOpportunities(for: clientID)
-        return publisher
+        return self.updateclientOpportunities(for: clientID)
             .mapToResultViewModel { result in
                 switch result {
                 case .success(let opportunity):
@@ -57,8 +56,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<OpportunityProductsDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        let publisher = updateOpportunityProducts(for: opportunityID)
-        return publisher
+        return updateOpportunityProducts(for: opportunityID)
             .mapToResultViewModel { result in
                 switch result {
                 case .success(let opportunity):
@@ -106,9 +104,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     func searchProduct(sku: String) -> AnyPublisher<Result<OpportunityProductDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        let publisher = self.getProduct(from: sku)
-        
-        return publisher
+        self.getProduct(for: sku)
             .mapToResultViewModel { result in
                 switch result{
                 case .success(let product):
@@ -146,8 +142,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     
-    @discardableResult
-    func getProduct(from sku: String) -> AnyPublisher<Result<Product, ErrorDisplayable>, Never> {
+    private func getProduct(for sku: String) -> AnyPublisher<Result<Product, ErrorDisplayable>, Never> {
         let publisher = networking.productsControllerScanProductBySKU(sku: sku)
             .unwrapDefaultSuccessResponse()
             .map { $0.data.result }
@@ -155,7 +150,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     @discardableResult
-    func updateclientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunities, ErrorDisplayable>, Never> {
+    private func updateclientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunities, ErrorDisplayable>, Never> {
         let publisher = self.networking
             .clientControllerFindOpportunitiesOne(clientId: clientID)
             .unwrapDefaultSuccessResponse()
@@ -165,7 +160,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     @discardableResult
-    func updateOpportunityProducts(for opportunityID: String) -> AnyPublisher<Result<OpportunityProducts, ErrorDisplayable>, Never> {
+    private func updateOpportunityProducts(for opportunityID: String) -> AnyPublisher<Result<OpportunityProducts, ErrorDisplayable>, Never> {
         let publisher = self.networking
             .opportunitiesControllerGetProducts(opportunityId: opportunityID,
                                                 acceptLanguage: nil)

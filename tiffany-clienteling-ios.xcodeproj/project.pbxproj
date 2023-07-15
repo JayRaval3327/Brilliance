@@ -3197,12 +3197,12 @@
 		F28F3D6929FAD61B00CF9D78 /* Scenes */ = {
 			isa = PBXGroup;
 			children = (
-				93B32FB42A60239500565103 /* AddProduct */,
-				93B32FC72A60239600565103 /* MKSearchController */,
 				93B32FBC2A60239500565103 /* Opportunities */,
-				93B32FCB2A60239600565103 /* OpportunityDetails */,
 				93B32FD82A60239600565103 /* OpportunityForm */,
+				93B32FCB2A60239600565103 /* OpportunityDetails */,
+				93B32FB42A60239500565103 /* AddProduct */,
 				93B32FDF2A60239600565103 /* OpportunityProductDetails */,
+				93B32FC72A60239600565103 /* MKSearchController */,
 				F202E9C02A2361AF0005C741 /* OutreachScenes */,
 				F23C7DAA2A1A3C8A00EF22C5 /* SMSComposer */,
 				F28F3D6A29FAD61B00CF9D78 /* EmptyScene.swift */,
