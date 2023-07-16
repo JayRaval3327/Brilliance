@@ -4,16 +4,18 @@ import Foundation
 import SwiftUI
 import StylableSwiftUI
 
-public struct MKToggle: View {
+public struct MKToggle<Label: View>: View {
     @EnvironmentObject private var container: UIKitStyleContainer
-    @Binding private var isOn: Bool
+    private let toggle: () -> Toggle<Label>
 
-    public init(isOn: Binding<Bool>) {
-        self._isOn = isOn
+    public init(isOn: Binding<Bool>, @ViewBuilder label: @escaping () -> Label) {
+        self.toggle = {
+            Toggle(isOn: isOn, label: label)
+        }
     }
 
     public var body: some View {
-        Toggle("", isOn: $isOn)
+        self.toggle()
             .tint(self.toggleTintColor)
     }
 
@@ -22,6 +24,13 @@ public struct MKToggle: View {
     }
 }
 
+extension MKToggle where Label == Text {
+    public init(_ titleKey: LocalizedStringKey, isOn: Binding<Bool>) {
+        self.toggle = {
+            Toggle(titleKey, isOn: isOn)
+        }
+    }
+}
 /// The default form type toggle style.
 /// Shows a system toggle on the trailing edge of the view
 public struct DefaultFormTypeToggleStyle: FormTypeToggleStyle {
@@ -37,7 +46,7 @@ public struct DefaultFormTypeToggleStyle: FormTypeToggleStyle {
                 self.createTitleAndBadge(configuration: configuration)
                 Spacer()
                 self.createSubtitle(configuration: configuration)
-                MKToggle(isOn: configuration.$value)
+                MKToggle("", isOn: configuration.$value)
                 self.createTrailingIcon(configuration: configuration)
             }
         }

@@ -58,7 +58,7 @@ extension ClientListDisplayable {
         let subtitle = MKLocalizedStringOptional(iClientList.header.description, comment: "")
         let imageURL = iClientList.header.imageURL
         let listType = listType ?? iClientList.header.listType
-        let isEditable = [.manager, .personal].contains(iClientList.header.listLevel)
+        let isEditable = iClientList.isEditable
         let backgroundImage = imageURL.map { ImageSource.url($0) } ?? .disk(name: "list-placeholder")
         let listInfo = ListInfo(title: title,
                                 subtitle: subtitle,
