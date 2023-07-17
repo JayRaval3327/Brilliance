@@ -42,9 +42,8 @@ final class AddProductViewModel: ObservableObject {
     }
     
     func didTapScanProduct() {
-        self.router.presentScanBarcode { [router] reference in
-            self.fetchProduct(sku: reference)
-            //            router.presentProductDetails(context: .product(productId: reference, masterId: nil))
+        self.router.presentScanBarcode { [weak self] reference in
+            self?.fetchProduct(sku: reference)
         }
     }
     

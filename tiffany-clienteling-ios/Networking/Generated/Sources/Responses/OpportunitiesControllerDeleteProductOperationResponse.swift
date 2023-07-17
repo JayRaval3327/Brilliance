@@ -7,14 +7,15 @@
 import Foundation
 import Combine
 
-enum DeleteAppointmentsV1AppointmentsAppointmentIdResponses {
+enum OpportunitiesControllerDeleteProductResponses {
     case noContentResponse(Void)
+    case badRequestError(JSON)
     case unauthorizedError(JSON)
     case notFoundError(JSON)
     case internalServerError(JSON)
 }
 
-extension Publisher where Output == DeleteAppointmentsV1AppointmentsAppointmentIdResponses {
+extension Publisher where Output == OpportunitiesControllerDeleteProductResponses {
     func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, Void> {
         self.tryMap { response in
             switch response {

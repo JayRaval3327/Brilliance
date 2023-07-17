@@ -23,6 +23,8 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     @Published var alertContext: AlertContext?
     
+    private var opportunityDeleteTask: Task<Void, Never>?
+    
     enum EditResult {
         case save(success: Bool, opportunityID: String)
         case delete
@@ -40,6 +42,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
                                                                     comment: "Title for the alert when deleting a preference")
         static let alertConfirmationDeleteMessage = MKLocalizedString("opprtunity-details.alert.delete-confirmation.message",
                                                                       comment: "Message for the alert when deleting a preference")
+        static let opportunityDeleteFailText = MKLocalizedString("opprtunity.delete.fail", comment: "Text to show when the product deletion fails")
     }
     
     init(router: OpportunityFormRouter,
@@ -80,7 +83,6 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func didTapDelete(){
-        self.onDone(.delete)
         let secondaryButton = AlertContext.Button(
             title: Labels.alertConfirmationDeleteButtonTitle,
             style: .destructive { [weak self] in self?.deleteOpprtunity() }
@@ -121,6 +123,19 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     private func deleteOpprtunity() {
-//        self.onDelete(.delete(success: true))
+        guard let opportunityID else { return }
+        self.opportunityDeleteTask = Task { @MainActor in
+            do {
+                defer {
+                    ToastView.show(text: Labels.opportunityDeleteFailText, style: .error)
+                }
+                try await self.adapter.deleteOpportunity(opportunityID: opportunityID, clientID: self.clientId).value
+                self.onDone(.delete)
+            } catch {
+                print(error)
+            }
+            self.opportunityDeleteTask = nil
+        }
+        
     }
 }

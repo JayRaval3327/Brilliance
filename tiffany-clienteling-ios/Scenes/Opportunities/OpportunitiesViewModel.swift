@@ -20,7 +20,7 @@ final class OpportunitiesViewModel: ObservableObject {
     
     private enum Labels {
         static let deleteSuccessText = MKLocalizedString("opprtunity-details.delete.success",
-                                                         comment: "Text to show when the preference was deleted successfully")
+                                                         comment: "Text to show when the opportunity was deleted successfully")
     }
     
     private var task: Task<Void, Never>?

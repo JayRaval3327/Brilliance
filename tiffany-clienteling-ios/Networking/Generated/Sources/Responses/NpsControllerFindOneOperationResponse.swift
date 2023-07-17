@@ -8,7 +8,7 @@ import Foundation
 import Combine
 
 enum NpsControllerFindOneResponses {
-    case status200(NpsFeedbackDetails1)
+    case status200(NpsFeedbackDetails)
     case badRequestError(JSON)
     case unauthorizedError(JSON)
     case notFoundError(JSON)
@@ -16,7 +16,7 @@ enum NpsControllerFindOneResponses {
 }
 
 extension Publisher where Output == NpsControllerFindOneResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, NpsFeedbackDetails1> {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, NpsFeedbackDetails> {
         self.tryMap { response in
             switch response {
             case .status200(let value):

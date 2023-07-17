@@ -16,10 +16,13 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
     let skuProduct: Product
     private let onDone: () -> Void
     @Published var quantity: Int
-    
+    @Published var totalPrice: Double = 0.0
+
     @Inject private var adapter: OpportunitiesAdapter
     
     @Published var isSaving = false
+    private var cancellables = Set<AnyCancellable>()
+
     
     enum AddResult {
         case save(success: Bool)
@@ -35,6 +38,17 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
         self.quantity = quantity
         self.skuProduct = skuProduct
         self.onDone = onDone
+        
+        calculateTotalPrice()
+    }
+    
+    func calculateTotalPrice(){
+        $quantity
+                .map {[weak self] quantity in
+                    return Double(quantity) * (self?.skuProduct.price ?? 1)
+                }
+                .assign(to: \.totalPrice, on: self)
+                .store(in: &cancellables)
     }
     
     @MainActor

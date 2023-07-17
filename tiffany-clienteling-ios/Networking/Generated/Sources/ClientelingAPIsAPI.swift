@@ -1384,33 +1384,6 @@ extension ClientelingAPIsAPI {
             .eraseToAnyPublisher()
     }
 
-    /// @summary Delete an appointment
-    /// @description Delete an appointment
-    func deleteAppointmentsV1AppointmentsAppointmentId(appointmentId: String) -> AnyPublisher<DeleteAppointmentsV1AppointmentsAppointmentIdResponses, MoyaError> {
-        let target = DeleteAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentId)
-        return self.buildRequest(for: target)
-            .tryMap { response in
-                switch response.statusCode {
-                case 204:
-                    let val: Void = ()
-                    return .noContentResponse(val)
-                case 401:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .unauthorizedError(val)
-                case 404:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .notFoundError(val)
-                case 500:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .internalServerError(val)
-                default:
-                    throw MoyaError.statusCode(response)
-                }
-            }
-            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
-            .eraseToAnyPublisher()
-    }
-
     /// @summary Unregister agent's token(s) when the user logs out of the app.
     /// @description Unregister agent's tokens when the user logs out of the app (Sightcall).
     func deleteConsultationV1ConsultationVideoToken() -> AnyPublisher<DeleteConsultationV1ConsultationVideoTokenResponses, MoyaError> {
@@ -1482,30 +1455,6 @@ extension ClientelingAPIsAPI {
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
                     return .badRequestError(val)
-                case 401:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .unauthorizedError(val)
-                case 500:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .internalServerError(val)
-                default:
-                    throw MoyaError.statusCode(response)
-                }
-            }
-            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
-            .eraseToAnyPublisher()
-    }
-
-    /// @summary Get appointments for the current logged in user
-    /// @description Get appointments for the current logged in user
-    func getAppointmentsV1Appointments() -> AnyPublisher<GetAppointmentsV1AppointmentsResponses, MoyaError> {
-        let target = GetAppointmentsV1Appointments()
-        return self.buildRequest(for: target)
-            .tryMap { response in
-                switch response.statusCode {
-                case 200:
-                    let val = try response.mkMap(GetAppointmentsResponseV1.self, using: JSONDecoder.withISO8601Date)
-                    return .status200(val)
                 case 401:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
                     return .unauthorizedError(val)
@@ -1598,6 +1547,36 @@ extension ClientelingAPIsAPI {
             .eraseToAnyPublisher()
     }
 
+    /// @summary Get available timeslots for the currently logged in user
+    /// @description Get available timeslots for the currently logged in user
+    /// 
+    /// This endpoint takes two optional parameters: `beginPeriod` and `endPeriod`. These two params form a pair, that means if one is specified, you need to specify the other.
+    /// In case you only provide one of these parameters, you'll receive a 400 bad request asking to provide the other parameter.
+    func getAppointmentsV1AppointmentsTimeslots(beginPeriod: ISO8601DateString, endPeriod: ISO8601DateString) -> AnyPublisher<GetAppointmentsV1AppointmentsTimeslotsResponses, MoyaError> {
+        let target = GetAppointmentsV1AppointmentsTimeslots(beginPeriod: beginPeriod, endPeriod: endPeriod)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(GetAppointmentTimeSlotsResponse.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
     /// @summary Get appointment topics
     /// @description Get appointment topics
     func getAppointmentsV1AppointmentsTopics() -> AnyPublisher<GetAppointmentsV1AppointmentsTopicsResponses, MoyaError> {
@@ -1646,42 +1625,15 @@ extension ClientelingAPIsAPI {
             .eraseToAnyPublisher()
     }
 
-    /// @summary Get appointment by id
-    /// @description Get appointment by id
-    func getAppointmentsV1AppointmentsAppointmentId(appointmentId: String) -> AnyPublisher<GetAppointmentsV1AppointmentsAppointmentIdResponses, MoyaError> {
-        let target = GetAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentId)
-        return self.buildRequest(for: target)
-            .tryMap { response in
-                switch response.statusCode {
-                case 200:
-                    let val = try response.mkMap(AppointmentDetail.self, using: JSONDecoder.withISO8601Date)
-                    return .status200(val)
-                case 401:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .unauthorizedError(val)
-                case 404:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .notFoundError(val)
-                case 500:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .internalServerError(val)
-                default:
-                    throw MoyaError.statusCode(response)
-                }
-            }
-            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
-            .eraseToAnyPublisher()
-    }
-
     /// @summary Get appointments for the current logged in user
     /// @description Get appointments for the current logged in user
-    func getAppointmentsV2Appointments(advisorId: String?, clientId: String?, territoryOwnerId: String?, territoryId: String?, startDate: UTCDate?, endDate: UTCDate?, type: String?) -> AnyPublisher<GetAppointmentsV2AppointmentsResponses, MoyaError> {
-        let target = GetAppointmentsV2Appointments(advisorId: advisorId, clientId: clientId, territoryOwnerId: territoryOwnerId, territoryId: territoryId, startDate: startDate, endDate: endDate, type: type)
+    func getAppointmentsV2Appointments(clientId: String?, startDate: UTCDate?, endDate: UTCDate?) -> AnyPublisher<GetAppointmentsV2AppointmentsResponses, MoyaError> {
+        let target = GetAppointmentsV2Appointments(clientId: clientId, startDate: startDate, endDate: endDate)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(GetAppointmentsResponseV2.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(GetAppointmentsEventResponseV2.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
@@ -1825,7 +1777,7 @@ extension ClientelingAPIsAPI {
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(TransactionV23.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(TransactionV2.self, using: JSONDecoder.withISO8601Date)
                     return .getOrderByIdResponseV2(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
@@ -2623,7 +2575,7 @@ extension ClientelingAPIsAPI {
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(NpsFeedbackDetails1.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(NpsFeedbackDetails.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
@@ -2673,6 +2625,66 @@ extension ClientelingAPIsAPI {
                 case 500:
                     let val = try response.mkMap(RecordUpdateOrCreationInternalServerError.self, using: JSONDecoder.withISO8601Date)
                     return .status500(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Delete an opportunity.
+    /// @description Delete an opportunity.
+    func opportunitiesControllerDeleteOpportunity(opportunityId: String) -> AnyPublisher<OpportunitiesControllerDeleteOpportunityResponses, MoyaError> {
+        let target = OpportunitiesControllerDeleteOpportunity(opportunityId: opportunityId)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 204:
+                    let val: Void = ()
+                    return .noContentResponse(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Delete an opportunity product.
+    /// @description Delete an opportunity product.
+    func opportunitiesControllerDeleteProduct(opportunityId: String, opportunityProductId: String) -> AnyPublisher<OpportunitiesControllerDeleteProductResponses, MoyaError> {
+        let target = OpportunitiesControllerDeleteProduct(opportunityId: opportunityId, opportunityProductId: opportunityProductId)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 204:
+                    let val: Void = ()
+                    return .noContentResponse(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
                 default:
                     throw MoyaError.statusCode(response)
                 }
@@ -2866,8 +2878,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Edit an appointment
     /// @description Edit an appointment
-    func patchAppointmentsV1AppointmentsAppointmentId(appointmentId: String, contentType: String = "application/json", editAppointmentBody: EditAppointmentBody) -> AnyPublisher<PatchAppointmentsV1AppointmentsAppointmentIdResponses, MoyaError> {
-        let target = PatchAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentId, contentType: contentType, editAppointmentBody: editAppointmentBody)
+    func patchAppointmentsV1AppointmentsAppointmentId(appointmentId: String, contentType: String = "application/json", body: EditAppointmentEventBody?) -> AnyPublisher<PatchAppointmentsV1AppointmentsAppointmentIdResponses, MoyaError> {
+        let target = PatchAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentId, contentType: contentType, body: body)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2893,8 +2905,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Create an appointment for the currently logged in user
     /// @description Create an appointment for the currently logged in user
-    func postAppointmentsV1Appointments(contentType: String = "application/json", createAppointmentBody: CreateAppointmentBody) -> AnyPublisher<PostAppointmentsV1AppointmentsResponses, MoyaError> {
-        let target = PostAppointmentsV1Appointments(contentType: contentType, createAppointmentBody: createAppointmentBody)
+    func postAppointmentsV1Appointments(contentType: String = "application/json", body: CreateAppointmentEventBody?) -> AnyPublisher<PostAppointmentsV1AppointmentsResponses, MoyaError> {
+        let target = PostAppointmentsV1Appointments(contentType: contentType, body: body)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -3492,7 +3504,7 @@ extension ClientelingAPIsAPI {
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(TransactionsV24.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(TransactionsV2.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)

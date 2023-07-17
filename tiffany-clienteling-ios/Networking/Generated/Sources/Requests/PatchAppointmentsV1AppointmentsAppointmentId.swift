@@ -13,12 +13,12 @@ struct PatchAppointmentsV1AppointmentsAppointmentId: TargetType {
     ///Appointment id.
     let appointmentId: String
     let contentType: String
-    let editAppointmentBody: EditAppointmentBody
+    let body: EditAppointmentEventBody?
 
-    init(appointmentId: String, contentType: String = "application/json", editAppointmentBody: EditAppointmentBody) {
+    init(appointmentId: String, contentType: String = "application/json", body: EditAppointmentEventBody?) {
         self.appointmentId = appointmentId
         self.contentType = contentType
-        self.editAppointmentBody = editAppointmentBody
+        self.body = body
     }
 
     var headers: [String: String]? {
@@ -40,7 +40,7 @@ struct PatchAppointmentsV1AppointmentsAppointmentId: TargetType {
     }
 
     var task: Task {
-        return .requestCustomJSONEncodable(self.editAppointmentBody, encoder: JSONEncoder.withISO8601Date)
+        return .requestCustomJSONEncodable(self.body, encoder: JSONEncoder.withISO8601Date)
     }
 
     var baseURL: URL {

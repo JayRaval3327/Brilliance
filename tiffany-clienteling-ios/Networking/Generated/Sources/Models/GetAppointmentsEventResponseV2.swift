@@ -6,20 +6,20 @@
 
 import Foundation
 
-struct TransactionsV23: Codable, Equatable {
+struct GetAppointmentsEventResponseV2: Codable, Equatable {
 
-    let transactions: [TransactionV2]
+    let appointments: [AppointmentEventV2]
 
     enum CodingKeys: String, CodingKey {
-        case transactions = "transactions"
+        case appointments = "appointments"
     }
 
-    init(transactions: [TransactionV2]) {
-        self.transactions = transactions
+    init(appointments: [AppointmentEventV2]) {
+        self.appointments = appointments
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transactions = try container.mkDecode([TransactionV2].self, forKey: .transactions)
+        self.appointments = try container.mkDecode([AppointmentEventV2].self, forKey: .appointments)
     }
 }

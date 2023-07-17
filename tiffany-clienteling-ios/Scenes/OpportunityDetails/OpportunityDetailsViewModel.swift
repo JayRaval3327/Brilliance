@@ -24,6 +24,7 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private var task: Task<Void, Never>?
     private var productTask: Task<Void, Never>?
+    private var productDeleteTask: Task<Void, Never>?
     
     enum DeleteResult {
         case delete(success: Bool)
@@ -39,6 +40,7 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
                                                                     comment: "Title for the alert when deleting a preference")
         static let alertProductConfirmationDeleteMessage = MKLocalizedString("opprtunity-details.product.alert.delete-confirmation.message",
                                                                       comment: "Message for the alert when deleting a preference")
+        static let productDeleteFailText = MKLocalizedString("opprtunity.delete.product.fail", comment: "Text to show when the product deletion fails")
     }
     
     init(clientId: String,
@@ -60,6 +62,8 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
                 self?.opportunityId = opportunityID
                 self?.fetchForm()
             }
+        } onDelete: { [weak self] in
+            self?.onDelete(.delete(success: true))
         }
     }
     
@@ -80,10 +84,10 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         }
     }
     
-    func didTapDeleteProduct(at indexSet: IndexSet) {
+    func didTapDeleteProduct(at index: Int) {
         let confirmButton = AlertContext.Button(title: Labels.alertProductConfirmationDeleteButtonTitle,
                                                 style: .destructive(action: { [weak self] in
-//                                                    self?.deleteListMember(at: indexSet)
+                                                    self?.deleteProductItem(at: index)
                                                 }))
         self.alertContext = AlertContext(title: Labels.alertProductConfirmationDeleteTitle,
                                          message: Labels.alertProductConfirmationDeleteMessage,
@@ -126,8 +130,28 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         }
     }
     
+    private func deleteProductItem(at index: Int) {
+        guard let product = self.opprtunityProducts.value?.products[index] else {
+            return
+        }
+        self.productDeleteTask = Task { @MainActor in
+            do {
+                defer {
+                    ToastView.show(text: Labels.productDeleteFailText, style: .error)
+                }
+                try await self.adapter.deleteProduct(opportunityID: self.opportunityId,
+                                                                        productID: product.id).value
+                self.fetchProducts()
+            } catch {
+                print(error)
+            }
+            self.productDeleteTask = nil
+        }
+    }
+    
     deinit {
         self.productTask?.cancel()
         self.task?.cancel()
+        self.productDeleteTask?.cancel()
     }
 }

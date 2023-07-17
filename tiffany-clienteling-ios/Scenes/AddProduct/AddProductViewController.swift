@@ -36,8 +36,6 @@ final class AddProductViewController: StylableViewController<AddProductView> {
         }
     }
     
-    private var task: Task<Void, Never>?
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.title
@@ -45,19 +43,17 @@ final class AddProductViewController: StylableViewController<AddProductView> {
         self.searchController?.isPresentedInModalContext = true
         self.searchController?.styleSearchBar()
         
-//        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.nextTitle), action: { [weak self] in
-//            self?.viewModel.didTapSave()
-//            self?.viewModel.didTapNext()
-//        }))
+        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle), action: { [weak self] in
+            self?.viewModel.didTapClose()
+        }))
+        
+        self.isModalInPresentation = true
     }
 }
 
 extension AddProductViewController: UISearchBarDelegate{
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
-        self.task = Task {
-            await viewModel.getProduct(sku: viewModel.searchText)
-            task = nil
-        }
+        viewModel.getProduct(sku: viewModel.searchText)
     }
 }
 

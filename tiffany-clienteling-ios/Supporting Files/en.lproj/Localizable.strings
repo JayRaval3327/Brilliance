@@ -234,10 +234,23 @@
 "opprtunity.update.success" = "Updated opportunity successfully";
 /* Title for the toast shown when add product in opportunity success */
 "opprtunity.add.product.success" = "Product added to opportunity successfully";
+/* Title for the toast shown when product deletion in opportunity success */
+"opprtunity.delete.product.success" = "Product added to opportunity successfully";
+/* Title for the toast shown when product deletion in opportunity fails */
+"opprtunity.delete.product.fail" = "Failed to delete opportunity product";
+/* Title for the toast shown when opportunity deletion fails */
+"opprtunity.delete.fail" = "Failed to delete opportunity";
 
 "opprtunity-details.product.title" = "Products";
 
+/* The title of the opportunity details screen */
+"opportunities.details.title" = "Opportunities Details";
+
 "opprtunity-details.add.product.button.title" = "Add";
+/* The title to show for empty attribute items in opportunity product attribute selection screen */
+"opportunity.product.attributes.selection.empty.title" = "No products";
+/* The subtitle to show for empty attribute items in opportunity product attribute selection screen */
+"opportunity.product.attributes.selection.empty.subtitle" = "Products will appear here when you add them to this opportunity";
 
 "product.sku.search.fail" = "Product Not Found";
 /* Title for button when deleting a preference */
@@ -247,7 +260,7 @@
 /* Title for the alert when deleting a preference */
 "opprtunity-details.alert.delete-confirmation.title" = "Delete Opportunity";
 /* Text to show when the opportunity was deleted successfully */
-"opprtunity-details.delete.success" = "Delete preference successfully";
+"opprtunity-details.delete.success" = "Delete opportunity successfully";
 /* Message for the alert when deleting a opportunity product */
 "opprtunity-details.product.alert.delete-confirmation.message" = "Are you sure you want to delete this product?";
 /* Title for the alert when deleting a opportunity product */

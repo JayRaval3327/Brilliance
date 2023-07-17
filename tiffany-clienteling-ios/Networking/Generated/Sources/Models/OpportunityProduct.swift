@@ -7,7 +7,9 @@
 import Foundation
 
 struct OpportunityProduct: Codable, Equatable {
-
+    
+    let category: String?
+    let currencyIsoCode: String
     let department: Double?
     let description: String?
     let id: String
@@ -18,6 +20,8 @@ struct OpportunityProduct: Codable, Equatable {
     let unitPrice: Double
 
     enum CodingKeys: String, CodingKey {
+        case category = "category"
+        case currencyIsoCode = "CurrencyIsoCode"
         case department = "department"
         case description = "description"
         case id = "id"
@@ -28,7 +32,9 @@ struct OpportunityProduct: Codable, Equatable {
         case unitPrice = "unitPrice"
     }
 
-    init(department: Double? = nil, description: String? = nil, id: String, imageURL: String? = nil, quantity: Double, sku: String, totalPrice: Double, unitPrice: Double) {
+    init(category: String? = nil, currencyIsoCode: String, department: Double? = nil, description: String? = nil, id: String, imageURL: String? = nil, quantity: Double, sku: String, totalPrice: Double, unitPrice: Double) {
+        self.category = category
+        self.currencyIsoCode = currencyIsoCode
         self.department = department
         self.description = description
         self.id = id
@@ -41,6 +47,8 @@ struct OpportunityProduct: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.category = try container.mkDecodeIfPresent(String.self, forKey: .category)
+        self.currencyIsoCode = try container.mkDecode(String.self, forKey: .currencyIsoCode)
         self.department = try container.mkDecodeIfPresent(Double.self, forKey: .department)
         self.description = try container.mkDecodeIfPresent(String.self, forKey: .description)
         self.id = try container.mkDecode(String.self, forKey: .id)
