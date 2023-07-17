@@ -51,7 +51,7 @@ final class AddProductViewController: StylableViewController<AddProductView> {
     }
 }
 
-extension AddProductViewController: UISearchBarDelegate{
+extension AddProductViewController: UISearchBarDelegate {
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
         viewModel.getProduct(sku: viewModel.searchText)
     }

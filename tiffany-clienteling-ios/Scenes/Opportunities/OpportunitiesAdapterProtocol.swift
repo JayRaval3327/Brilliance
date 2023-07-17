@@ -9,12 +9,17 @@ import Foundation
 import MaisonKit
 import Combine
 
+struct ProductAddDisplayable {
+    let sku: String
+    let quantity: Int
+}
+
 protocol OpportunitiesAdapter {
     func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, ErrorDisplayable>, Error>
     func getOpprtunityForm(clientId: String, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
     func upsertOpportunity(clientID: String, opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
     func searchProduct(sku: String) -> AnyPublisher<Result<OpportunityProductDisplayable, ErrorDisplayable>, Error>
-    func addSKUProduct(opportunityID: String, opportunityProducts: PutOpportunityProducts) -> Future<String, MaisonKit.ErrorDisplayable>
+    func addProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
     func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<OpportunityProductsDisplayable, ErrorDisplayable>, Error>
     func deleteOpportunity(opportunityID: String, clientID: String) -> Future<Void, ErrorDisplayable>
     func deleteProduct(opportunityID: String, productID: String) -> Future<Void, ErrorDisplayable>
@@ -106,7 +111,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     func searchProduct(sku: String) -> AnyPublisher<Result<OpportunityProductDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         self.getProduct(for: sku)
             .mapToResultViewModel { result in
-                switch result{
+                switch result {
                 case .success(let product):
                     return OpportunityProductDisplayable(product: product)
                 case .failure(let failure):
@@ -115,11 +120,10 @@ extension NetworkAdapter: OpportunitiesAdapter {
             }
     }
     
-    func addSKUProduct(opportunityID: String,
-                       opportunityProducts: PutOpportunityProducts) -> Future<String, MaisonKit.ErrorDisplayable> {
+    func addProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> {
         return self.networking.opportunitiesControllerUpdateProducts(opportunityId: opportunityID,
                                                                      acceptLanguage: nil,
-                                                                     body: opportunityProducts)
+                                                                     body: products.map { UpdateProduct(quantity: Double($0.quantity), sku: $0.sku) })
         .unwrapDefaultSuccessResponse()
         .mapToFutureViewModel { response in
             return response.id

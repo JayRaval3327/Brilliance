@@ -12,7 +12,7 @@ import MaisonKit
 @MainActor
 final class AddProductViewModel: ObservableObject {
     
-    private var opportunityId : String
+    private var opportunityId: String
     private let router: AddProductRouter
     private let onCancel: () -> Void
     private let onDone: (EditResult) -> Void
@@ -31,7 +31,7 @@ final class AddProductViewModel: ObservableObject {
         static let productSearchFailText = MKLocalizedString("product.sku.search.fail", comment: "Text to show when the sku search fails")
     }
     
-    init(opportunityId : String,
+    init(opportunityId: String,
          router: AddProductRouter,
          onCancel: @escaping () -> Void,
          onDone: @escaping (_ result: EditResult) -> Void = { _ in }) {
@@ -52,25 +52,23 @@ final class AddProductViewModel: ObservableObject {
     }
     
     private func fetchProduct(sku: String) {
-        self.task = Task { @MainActor in
-            let stream = self.adapter.searchProduct(sku: sku)
-                .mapErrorToResult { .failure(ErrorDisplayable($0)) }
-                .values
-            for await result in stream {
-                self.handleResponse(productDisplayable: result.value)
-            }
-            self.task = nil
+        self.task?.cancel()
+        self.task = Task {
+            let publisher = self.adapter.searchProduct(sku: sku).mapErrorToResult { .failure(ErrorDisplayable($0)) }
+            let result = try? await publisher.getAsync()
+            if Task.isCancelled { return }
+            self.handleResponse(productDisplayable: result?.value)
         }
     }
     
-    func handleResponse(productDisplayable: OpportunityProductDisplayable?){
-        if let productDisplayable{
-            self.router.presentProductDetailsScreen(productDisplayable: productDisplayable, opportunityID: opportunityId) { _ in
-                self.onDone(.save(success: true))
-            }
-        }
-        else{
+    @MainActor
+    func handleResponse(productDisplayable: OpportunityProductDisplayable?) {
+        guard let productDisplayable else {
             ToastView.show(text: Labels.productSearchFailText, style: .error)
+            return
+        }
+        self.router.presentProductDetailsScreen(productDisplayable: productDisplayable, opportunityID: opportunityId) { _ in
+            self.onDone(.save(success: true))
         }
     }
     
@@ -78,7 +76,7 @@ final class AddProductViewModel: ObservableObject {
         self.onCancel()
     }
     
-    func didTapSave(){
+    func didTapSave() {
         self.onDone(.save(success: true))
     }
     

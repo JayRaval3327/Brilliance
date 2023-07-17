@@ -16,7 +16,7 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
     let skuProduct: Product
     private let onDone: () -> Void
     @Published var quantity: Int
-    @Published var totalPrice: Double = 0.0
+    @Published private(set) var totalPrice: Double = 0.0
 
     @Inject private var adapter: OpportunitiesAdapter
     
@@ -43,24 +43,23 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
     }
     
     func calculateTotalPrice(){
-        $quantity
-                .map {[weak self] quantity in
-                    return Double(quantity) * (self?.skuProduct.price ?? 1)
-                }
-                .assign(to: \.totalPrice, on: self)
-                .store(in: &cancellables)
+        self.$quantity
+            .map { [weak self] quantity in
+                return Double(quantity) * (self?.skuProduct.price ?? 1)
+            }
+            .assign(to: \.totalPrice, on: self)
+            .store(in: &self.cancellables)
     }
     
     @MainActor
     func addProductToOpprtunity() async {
-        let context = PutOpportunityProducts([UpdateProduct(quantity: Double(quantity), sku: skuProduct.sku)])
         self.isSaving = true
         do {
             defer{
                 self.isSaving = false
             }
-            _ = try await self.adapter.addSKUProduct(opportunityID: opportunityID,
-                                                                    opportunityProducts: context).value
+            _ = try await self.adapter.addProductsToOpportunity(opportunityID: self.opportunityID,
+                                                                products: [ProductAddDisplayable(sku: self.skuProduct.sku, quantity: self.quantity)]).value
             self.onDone()
         } catch {
             self.isSaving = false
