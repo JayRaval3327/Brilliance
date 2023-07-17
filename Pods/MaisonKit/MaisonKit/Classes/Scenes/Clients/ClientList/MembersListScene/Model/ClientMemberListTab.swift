@@ -13,7 +13,7 @@ public struct ClientMemberListTab: Identifiable {
     /// pages to be loaded and will return this cursor when requesting the next page. To disable pagination, pass `nil` here. If you have reached the last page, pass `nil` here.
     public var currentTabCursor: String?
     /// The total number of clients in this tab
-    public let totalNumberOfClients: Int
+    public var totalNumberOfClients: Int
 
     /// Creates a new `ClientMemberListTab`.
     /// - Parameters:
