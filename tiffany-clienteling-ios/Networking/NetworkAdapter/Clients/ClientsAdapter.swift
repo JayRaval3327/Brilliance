@@ -57,16 +57,3 @@ protocol ClientRowDisplayableInitializable {
 
 extension ClientWithSubtitle: ClientRowDisplayableInitializable { }
 extension ClientListMember: ClientRowDisplayableInitializable {}
-
-final class PaginationManager {
-    /// The current page to request for the product list
-    private(set) var currentPageIndex = 0
-
-    func incrementPageIndex() {
-        self.currentPageIndex += 1
-    }
-
-    func resetPagination() {
-        self.currentPageIndex = 0
-    }
-}

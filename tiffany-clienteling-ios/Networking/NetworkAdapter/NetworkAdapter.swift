@@ -9,7 +9,6 @@ import StylableSwiftUI
 /// A class like this must be implemented by every client of the library
 final class NetworkAdapter {
     let networking: MaisonKitNetworking
-    let paginationManager = PaginationManager()
     var cancellables = Set<AnyCancellable>()
 
     let appointmentStore = AdapterStore<[AppointmentV2]>()
