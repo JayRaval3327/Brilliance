@@ -6912,7 +6912,7 @@
             "$ref": "#/components/schemas/Advisor"
           },
           "client": {
-            "$ref": "#/components/schemas/Client"
+            "$ref": "#/components/schemas/AppointmentEventClient"
           },
           "store": {
             "$ref": "#/components/schemas/Store"
@@ -6954,7 +6954,7 @@
             "$ref": "#/components/schemas/Advisor"
           },
           "client": {
-            "$ref": "#/components/schemas/Client"
+            "$ref": "#/components/schemas/AppointmentEventClient"
           },
           "store": {
             "$ref": "#/components/schemas/Store"
@@ -6991,6 +6991,31 @@
           "isEditable"
         ]
       },
+      "AppointmentEventClient": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Client's id.",
+            "example": "80145000001rfPTAAY"
+          },
+          "name": {
+            "type": "string",
+            "description": "Client's full name.",
+            "example": "John Doe"
+          },
+          "is10kSpend": {
+            "type": "boolean",
+            "description": "True if client spend more than 10K",
+            "example": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "is10kSpend"
+        ]
+      },
       "GetAppointmentsEventResponseV2": {
         "type": "object",
         "properties": {
@@ -7010,7 +7035,7 @@
           {
             "$ref": "#/components/schemas/AppointmentEventBody",
             "required": [
-              "storeId",
+              "storeCode",
               "clientId",
               "endTime",
               "startTime",
@@ -7038,7 +7063,7 @@
             "type": "string",
             "description": "Client id"
           },
-          "storeId": {
+          "storeCode": {
             "type": "string",
             "description": "Store id"
           },
@@ -11434,6 +11459,9 @@
           },
           "quantity": {
             "type": "number"
+          },
+          "id": {
+            "type": "string"
           }
         },
         "required": [
@@ -11448,6 +11476,9 @@
             "type": "string"
           },
           "description": {
+            "type": "string"
+          },
+          "category": {
             "type": "string"
           },
           "price": {
@@ -11544,6 +11575,12 @@
           },
           "department": {
             "type": "number"
+          },
+          "category": {
+            "type": "string"
+          },
+          "currencyIsoCode": {
+            "type": "string"
           }
         },
         "required": [
@@ -11551,7 +11588,8 @@
           "sku",
           "quantity",
           "unitPrice",
-          "totalPrice"
+          "totalPrice",
+          "currencyIsoCode"
         ]
       },
       "ListType": {
@@ -11684,6 +11722,10 @@
           "description": {
             "type": "string",
             "example": "My clients"
+          },
+          "lastModified": {
+            "type": "string",
+            "format": "date"
           },
           "listType": {
             "$ref": "#/components/schemas/ListType"
@@ -12286,6 +12328,69 @@
                         "$ref": "#/components/schemas/ObjectFields"
                       },
                       "Currency_To": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "segment10k": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "segment10kflag": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "Lapsed": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "lapsing": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "ThankYou": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ClientListFilter"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "days": {
                         "$ref": "#/components/schemas/ObjectFields"
                       }
                     }

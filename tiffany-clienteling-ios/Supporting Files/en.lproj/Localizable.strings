@@ -24,6 +24,8 @@
 "client-list.create-list.button.title" = "client-list.create-list.button.title";
 /* Title of the create static list button */
 "client-list.create-static-list.button.title" = "client-list.create-static-list.button.title";
+/* The last modified date description for a client list header */
+"client-list.header.description.last-modified" = "Last modified on %@";
 /* The advisor subtitle */
 "client-list.subtitle.advisor" = "Advisor";
 /* The cart subtitle */

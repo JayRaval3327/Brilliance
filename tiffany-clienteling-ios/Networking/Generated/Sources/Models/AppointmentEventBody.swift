@@ -17,7 +17,7 @@ struct AppointmentEventBody: Codable, Equatable {
     let endTime: ISO8601DateTimeString?
     let startTime: ISO8601DateTimeString?
     /// Store id
-    let storeId: String?
+    let storeCode: String?
     /// Appointment type
     let type: String?
 
@@ -27,17 +27,17 @@ struct AppointmentEventBody: Codable, Equatable {
         case comments = "comments"
         case endTime = "endTime"
         case startTime = "startTime"
-        case storeId = "storeId"
+        case storeCode = "storeCode"
         case type = "type"
     }
 
-    init(category: String? = nil, clientId: String? = nil, comments: String? = nil, endTime: ISO8601DateTimeString? = nil, startTime: ISO8601DateTimeString? = nil, storeId: String? = nil, type: String? = nil) {
+    init(category: String? = nil, clientId: String? = nil, comments: String? = nil, endTime: ISO8601DateTimeString? = nil, startTime: ISO8601DateTimeString? = nil, storeCode: String? = nil, type: String? = nil) {
         self.category = category
         self.clientId = clientId
         self.comments = comments
         self.endTime = endTime
         self.startTime = startTime
-        self.storeId = storeId
+        self.storeCode = storeCode
         self.type = type
     }
 
@@ -48,7 +48,7 @@ struct AppointmentEventBody: Codable, Equatable {
         self.comments = try container.mkDecodeIfPresent(String.self, forKey: .comments)
         self.endTime = try container.mkDecodeIfPresent(ISO8601DateTimeString.self, forKey: .endTime)
         self.startTime = try container.mkDecodeIfPresent(ISO8601DateTimeString.self, forKey: .startTime)
-        self.storeId = try container.mkDecodeIfPresent(String.self, forKey: .storeId)
+        self.storeCode = try container.mkDecodeIfPresent(String.self, forKey: .storeCode)
         self.type = try container.mkDecodeIfPresent(String.self, forKey: .type)
     }
 }
