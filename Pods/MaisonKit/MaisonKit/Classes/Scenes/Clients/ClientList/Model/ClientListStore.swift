@@ -126,6 +126,7 @@ extension ClientListStore: ClientListStoring {
          return publisher
     }
 
+    // swiftlint:disable:next function_parameter_count
     public func fetchClientListMembers(clientListId: ListID,
                                        tabID: String?,
                                        sectionID: String?,
@@ -287,7 +288,7 @@ private extension ClientListSections {
             self.personal.clientLists[row].updateCursorIfNecessary(clientList: clientList, tabID: tabID)
         }
     }
-    // swiftlint:disable:next cyclomatic_complexity function_body_length
+
     mutating func revert(operation: ReversibleOperation) {
         switch operation {
         case .deletePersonalList(let index, let list):
@@ -336,27 +337,24 @@ private extension ClientListSections {
         case .tabbed: break
         }
     }
-    
+
     func findList(listIndex: Int, sectionIndex: Int? = nil) -> ClientListDisplayable {
         if let sectionIndex {
             return self.allSections[sectionIndex].clientListSectionDisplayable.clientLists[listIndex]
         }
         return self.personal.clientLists[listIndex]
     }
-    
+
     func findListIndex(listID: ListID, sectionIndex: Int?) -> Int? {
         let findIndex: ([ClientListDisplayable]) -> Int? = { lists in
             lists.firstIndex { $0.id == listID }
         }
-        if let listIndex = findIndex(self.personal.clientLists) {
-           return listIndex
+        if let sectionIndex {
+            return findIndex(self.allSections[sectionIndex].clientListSectionDisplayable.clientLists)
         }
-        if let sectionIndex, let listIndex = findIndex(self.allSections[sectionIndex].clientListSectionDisplayable.clientLists) {
-            return listIndex
-        }
-        return nil
+        return findIndex(self.personal.clientLists)
     }
-    
+
     mutating func setList(listIndex: Int, sectionIndex: Int? = nil, list: ClientListDisplayable) {
         if let sectionIndex {
             self.allSections[sectionIndex].clientListSectionDisplayable.clientLists[listIndex] = list

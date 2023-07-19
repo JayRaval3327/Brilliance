@@ -11,8 +11,10 @@ struct Messaging {
 
 /// Holds the informations related to a message
 public struct MessageData {
-    let recipients: [String]
-    let content: String
+    /// The recipients of the message
+    public let recipients: [String]
+    /// The content of the message
+    public let content: String
 
     /// Creates an instance of `MessageData`
     /// - Parameters:

@@ -19,6 +19,7 @@ public protocol LoadableClientListStoring {
     /// This publisher cannot fail; failures should be mapped to the `ErrorDisplayable` state of the `Result`
     func deleteClientList(listId: ListID) -> AnyPublisher<Result<Void, ErrorDisplayable>, Never>
 
+    // swiftlint:disable function_parameter_count
     /// Fetches the members of a given client list ordered by a given sort order, if available.
     /// - Parameters:
     ///   - clientListId: the ID of the list to fetch members from
@@ -38,6 +39,7 @@ public protocol LoadableClientListStoring {
                                 selectedFilters: SelectedFilters?,
                                 sortBy: SelectedSortValue?,
                                 cursor: String?) -> AnyPublisher<ResultState<ClientListMemberState, ErrorDisplayable>, Never>
+    // swiftlint:enable function_parameter_count
 
     /// Fetches all the members of a given client list ordered by a given sort order, if available.
     /// - Parameters:
@@ -119,6 +121,7 @@ public final class LoadableClientListStore: LoadableClientListStoring {
         }.eraseToAnyPublisher()
     }
 
+    // swiftlint:disable:next function_parameter_count
     public func fetchClientListMembers(clientListId: ListID,
                                        tabID: String?,
                                        sectionID: String?,

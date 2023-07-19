@@ -8,44 +8,48 @@ public protocol AppointmentsAdapter {
 
     /// Asks the implementer to create an appointment with the given data.
     /// - Parameter data: the data for book the appointment
-    /// - Returns: a publisher which will complete with appointment ID if successful, or an error
-    func createAppointment(data: BookAppointmentDisplayable) -> AnyPublisher<String, ErrorDisplayable>
-
-    /// Requests the client name by a given client ID for showing it in the appointment details
-    /// - Parameter clientId: the ID of the client for which the appointment are requested
-    /// - Returns: a publisher with the client name
-    func getAppointmentClientName(clientId: String) -> AnyPublisher<String, ErrorDisplayable>
-
-    /// Requests the topic options to show in the appointment form
-    /// - Returns: a publisher with the appointment topic options
-    func getAppointmentTopicOptions() -> AnyPublisher<[SelectionListItem], ErrorDisplayable>
-
-    /// Requests the appointment type options to show in the appointment form
-    /// - Returns: a publisher with the appointment type options
-    func getAppointmentTypeOptions() -> AnyPublisher<[SelectionListItem], ErrorDisplayable>
+    /// - Returns: a `Future`  which will complete with appointment ID if successful, or an error
+    func createAppointment(data: BookAppointmentDisplayable) -> Future<String, ErrorDisplayable>
 
     /// Requests the store options to show in the appointment form
-    /// - Parameter topicId: the topic id the stores should be related to
     /// - Returns: a publisher with the appointment store options
-    func getAppointmentStoreOptions(topicId: String) -> AnyPublisher<[SelectionListItem], ErrorDisplayable>
+    func getAppointmentStoreOptions() -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error>
+
+    /// Requests the appointment type options to show in the appointment form
+    /// - Parameter storeID: the store id the options should be related to
+    /// - Returns: a publisher with the appointment type options
+    func getAppointmentTypeOptions(storeID: String) -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error>
+
+    /// Requests the service options to show in the appointment form
+    /// - Parameter storeID: the store id the options should be related to
+    /// - Returns: a publisher with the appointment service options
+    func getAppointmentServiceOptions(storeID: String) -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error>
 
     /// Requests the available time slots to show in the appointment form
-    /// - Parameter topicId: the topic id the slots should be related to
-    /// - Parameter storeId: the store id the slots should be related to
+    /// - Parameters:
+    ///   - storeID: the store id the slots should be related to
+    ///   - serviceID: the service id the slots should be related to
     /// - Returns: a publisher with the available slots to book an appointment on
-    func getAvailableSlots(topicId: String, storeId: String) -> AnyPublisher<[Date: [CalendarSlot]], ErrorDisplayable>
+    func getAvailableSlots(storeID: String, serviceID: String) -> AnyPublisher<Result<[Date: [CalendarSlot]], ErrorDisplayable>, Error>
 
     /// Requests the appointment details
-    /// - Parameter appointmentId: the appointment id
+    /// - Parameter appointmentID: the appointment id
     /// - Returns: a publisher with the appointment details
-    func getAppointmentDetails(appointmentId: String) -> AnyPublisher<Result<AppointmentDetailsDisplayable, ErrorDisplayable>, Error>
+    func getAppointmentDetails(appointmentID: String) -> AnyPublisher<Result<AppointmentDetailsDisplayable, ErrorDisplayable>, Error>
 
     /// Requests the appointments for a given date
-    /// - Returns: a publisher with the the list of appointments
-    func getAppointments() -> AnyPublisher<Result<AppointmentsList, ErrorDisplayable>, Error>
+    /// - Parameter selectedFilters: The list of filters that the user has selected to filter the appointments list by.
+    /// - Returns: a publisher with the the filtered list of appointments
+    func getAppointments(selectedFilters: SelectedFilters) -> AnyPublisher<Result<AppointmentsList, ErrorDisplayable>, Error>
 
-    /// Asks the implementer to delete an appointment with the given appointment ID.
-    /// - Parameter appointmentId: the appointment id
-    /// - Returns: a publisher which will complete with no result if successful, or an error
-    func deleteAppointment(appointmentId: String) -> VoidResultPublisher
+    /// Asks the implementer to cancel an appointment with the given appointment ID.
+    /// - Parameter appointmentID: the appointment id
+    /// - Returns: a `Future` which will complete with no result if successful, or an error
+    func cancelAppointment(appointmentID: String) -> Future<Void, ErrorDisplayable>
+
+    /// Asks the implementer to edit the appointment notes.
+    /// - Parameter appointmentID: the appointment id
+    /// - Parameter notes: the appointment notes to update
+    /// - Returns: a `Future` which will complete with no result if successful, or an error
+    func editAppointment(appointmentID: String, notes: String) -> Future<Void, ErrorDisplayable>
 }

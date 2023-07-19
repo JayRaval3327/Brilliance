@@ -47,7 +47,7 @@ public struct AnyFilterDisplayView: FilterDisplayView {
     public init<FilterDisplay: FilterDisplayView>(filterDisplay: FilterDisplay) {
         self.filterId = filterDisplay.filterId
         self._makeBody = { selectedItems, totalItems, stylistHostingPath, onSelected in
-            return filterDisplay.makeBody(selectedItems: selectedItems, totalItems: totalItems, stylistHostingPath: stylistHostingPath,  onSelectedPresent: {
+            return filterDisplay.makeBody(selectedItems: selectedItems, totalItems: totalItems, stylistHostingPath: stylistHostingPath, onSelectedPresent: {
                 onSelected(AnyScene(scene: $0))
             }).eraseToAnyView()
         }

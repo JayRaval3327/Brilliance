@@ -9,6 +9,9 @@ public struct Heading: View {
     /// The Heading's title  will be styled with a `title` style.
     private let title: String
 
+    /// A value to control whether or not the divider should be shown
+    private let showDivider: Bool
+
     /// Optional. A variant to apply to the Heading.
     private let variant: HeadingVariant?
 
@@ -18,12 +21,15 @@ public struct Heading: View {
     /// Creates a new `Heading` with title and variant.
     /// - Parameters:
     ///   - title: Should be styled with `title` style.
+    ///   - showDivider: A value to control whether or not the divider should be shown. Defaults to `true`.
     ///   - buttons: The buttons to be added to the view. These buttons will be styled as `.tertiary`
     ///   - variant: Optional. MaisonKit ships with a default `.error` variant but you can create your own.
     public init<T: View>(title: String,
+                         showDivider: Bool = true,
                          buttons: [T],
                          variant: HeadingVariant? = nil) {
         self.title = title
+        self.showDivider = showDivider
         self.variant = variant
         self.accessory = {
             HStack(spacing: 10) {
@@ -37,12 +43,15 @@ public struct Heading: View {
     /// Creates a new `Heading` with title and variant.
     /// - Parameters:
     ///   - title: Should be styled with `title` style.
+    ///   - showDivider: A value to control whether or not the divider should be shown. Defaults to `true`.
     ///   - accessory: Accessory to display any type of views not only tertiary buttons
     ///   - variant: Optional. MaisonKit ships with a default `.error` variant but you can create your own.
     public init<T: View>(title: String,
+                         showDivider: Bool = true,
                          accessory: () -> T,
                          variant: HeadingVariant? = nil) {
         self.title = title
+        self.showDivider = showDivider
         self.variant = variant
         self.accessory = accessory()
     }
@@ -50,12 +59,15 @@ public struct Heading: View {
     /// Creates a new `Heading` with title, variant and no buttons nor accessories.
     /// - Parameters:
     ///   - title: Should be styled with `title` style.
+    ///   - showDivider: A value to control whether or not the divider should be shown. Defaults to `true`.
     ///   - variant: Optional. MaisonKit ships with a default `.error`
     ///   - alignment: Alignment sets the horizontal alignment of the texts inside the Heading.
     public init(title: String,
+                showDivider: Bool = true,
                 variant: HeadingVariant? = nil,
                 alignment: HorizontalAlignment = .leading) {
         self.title = title
+        self.showDivider = showDivider
         self.variant = variant
         self.accessory = nil
     }
@@ -73,7 +85,7 @@ public struct Heading: View {
                 }
                 .style("background")
                 .buttonStyle(.tertiary)
-                Divider()
+                Divider().opacity(self.showDivider ? 1 : 0)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, 8)
@@ -91,6 +103,7 @@ struct Heading_Previews: PreviewProvider {
                                                      Button(title: "Label", icon: .styledImage(identifier: "icon-trash"), action: { }),
                                                      Button(title: "Label", icon: .styledImage(identifier: "button-tertiary_icon-notes"), action: { })], variant: nil)
             Heading(title: "test accessory", accessory: { createMixedView() })
+            Heading(title: "test accessory", showDivider: false, accessory: { createMixedView() })
         }
         .fixedSize()
         .inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)

@@ -28,7 +28,7 @@ public struct FormTypeValue: View {
         StylableGroup("form-type-text") {
             HStack(alignment: .top) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(self.title)
+                    Text.title(self.title)
                     Spacer()
                     if let subtitle {
                         Text.subtitle(subtitle)

@@ -33,6 +33,7 @@ public struct FiltersView: View {
     ///   - errorFilterIds: the error filter ids to show a different style for these filter titles
     ///   - shouldShowToolbar: whether the view should show the toolbar. Defaults to `false`.
     ///   - presentFilterDetails: a closure that takes a `Scene` and is used to present the details for this view.
+    ///   - stylistHostingPath: the path for the stylist that will show 
     ///   - totalItems: The total items result state to show.
     public init(selectedFilters: Binding<SelectedFilters>,
                 filters: ResultState<[FilterData], ErrorDisplayable>,

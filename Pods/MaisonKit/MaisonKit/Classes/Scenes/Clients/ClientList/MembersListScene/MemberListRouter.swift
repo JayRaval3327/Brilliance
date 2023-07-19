@@ -32,7 +32,7 @@ public protocol MemberListRouter: ActionScenePresenterRouter {
     func presentMemberListSort(sortItems: [SortItem],
                                initialSortValue: String?,
                                onDone: @escaping (String?) -> Void)
-    
+
     ///  Presents the filter list scene
     /// - Parameter dataSource: the filters data source
     /// - Parameter onDone: a closure to invoke when the selection has been completed.
@@ -115,6 +115,5 @@ final class DefaultMemberListRouter: Router<MemberListViewController>, MemberLis
         })
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller)
-        
     }
 }

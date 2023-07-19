@@ -44,6 +44,7 @@ final class ProductCatalogViewController: TabBarRootViewController<CatalogView> 
 
         self.setupNavigationBarButtons()
         self.searchController?.isPresentedInModalContext = self.isModal
+        self.searchController?.stylistSection = self.stylistSection
         self.searchController?.styleSearchBar()
 
         self.barcodeDelegate = BarcodeDelegate(onTapBarcodeButton: self.viewModel.didTapScanBarcode)

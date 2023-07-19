@@ -20,7 +20,7 @@ final class DefaultAppointmentsRouter: Router<AppointmentsViewController>, Appoi
     func presentBookAppointment() {
         let descriptor = BookAppointmentRouteDescriptor(onDone: { doneData, controller in
             controller.dismiss(animated: true) {
-                if let doneData, Features.manager.isEnabled(.clientAwareness, defaultValue: true) {
+                if let doneData {
                     self.presentClientAwarenessScene(doneData: doneData)
                 }
             }
@@ -42,7 +42,7 @@ final class DefaultAppointmentsRouter: Router<AppointmentsViewController>, Appoi
     }
 
     private func pushAppointmentDetails(appointmentID: String) {
-        let scene = self.factory.retrieveScene(with: AppointmentDetailsRouteDescriptor(appointmentId: appointmentID))
+        let scene = self.factory.retrieveScene(with: AppointmentDetailsRouteDescriptor(appointmentID: appointmentID))
         let controller = self.factory.createViewController(scene)
         self.push(controller)
     }

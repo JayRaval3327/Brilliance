@@ -53,6 +53,7 @@ final class SearchClientsViewController: StylableViewController<SearchClientsSce
         }
 
         self.searchController?.isPresentedInModalContext = self.isModal
+        self.searchController?.stylistSection = self.stylistSection
         self.searchController?.styleSearchBar()
         self.monitorSearchText()
     }

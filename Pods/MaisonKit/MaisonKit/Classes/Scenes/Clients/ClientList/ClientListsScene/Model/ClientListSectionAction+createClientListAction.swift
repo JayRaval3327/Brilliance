@@ -11,7 +11,6 @@ public extension ClientListSectionAction {
                                                              comment: "Title of the create static list button")
         static var createDynamicListTitle = MKLocalizedString("client-list.create-dynamic-list.button.title",
                                                               comment: "Title of the create dynamic list button")
-        
     }
     /// Creates a new `ClientListSectionAction` that will be used to display the create static client list scene
     /// - Parameter title: Optional. The title of the action. If no title is passed in, defaults to `Labels.createButtonTitle`

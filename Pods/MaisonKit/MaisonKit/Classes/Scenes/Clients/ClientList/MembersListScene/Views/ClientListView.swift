@@ -38,6 +38,7 @@ public struct ClientListView: View {
     ///   - headerText: the text to show on the header of the list
     ///   - headerView: A view to display above the list. This is usually used to show a utility view like a tab switcher.
     ///   - onSortButtonTapped: an action to execute when the sort button is tapped.
+    ///   - onFilterButtonTapped: a closure to invoke when the filter button has been tapped.
     ///   - onDelete: an action to execute when a list row is asked to be deleted
     ///   - onSelect: an action to execute when a list row is selected. This will usually present the Client360 scene.
     ///   - onQuickActionTapped: Optional. A closure that takes an `ActionType` that represents a quick action selected from a context menu.
@@ -83,9 +84,9 @@ public struct ClientListView: View {
                     if let headerView {
                         headerView.eraseToAnyView()
                     }
+                    AuxiliaryView(viewModel: self.emptyMembersViewModel)
                     self.buildHeader(memberCount: 0)
                         .addStyledRowDivider()
-                    AuxiliaryView(viewModel: self.emptyMembersViewModel)
                 }
             }.buildContent { members in
                 return self.buildMainView(members: members)

@@ -15,6 +15,7 @@ public extension GenericForm.Field {
     ///   - placeHolder: The placeholder to show
     ///   - validator: An optional validation to know whether the field is valid
     ///   - keyboardType: The keyboard type of the field
+    ///   - shouldEnableAutocorrect: whether or not auto-correct should be enabled. Sometimes you would want to disable auto-correction based on the type of field (e.g. email).
     ///   - textInputAutocapitalization: Defines how this field should capitalize the text. Defaults to `nil`.
     ///   Usually you will use `.never` for fields like email where you don't want the system to automatically capitalize the text.
     ///   - keyPath: The data object key path the field value should be taken from
@@ -24,6 +25,7 @@ public extension GenericForm.Field {
                      placeHolder: String = "",
                      validator: Validation<String>? = nil,
                      keyboardType: UIKeyboardType = .default,
+                     shouldEnableAutocorrect: Bool = true,
                      textInputAutocapitalization: TextInputAutocapitalization? = nil,
                      keyPath: WritableKeyPath<Object, String>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
@@ -38,6 +40,7 @@ public extension GenericForm.Field {
                               placeholder: placeHolder,
                               keyboardType: keyboardType,
                               textInputAutocapitalization: textInputAutocapitalization,
+                              shouldEnableAutocorrect: shouldEnableAutocorrect,
                               keyPath: keyPath,
                               isMultiline: false,
                               error: error)
@@ -53,6 +56,7 @@ public extension GenericForm.Field {
     ///   - placeHolder: The placeholder to show
     ///   - validator: An optional validation to know whether the field is valid
     ///   - keyboardType: The keyboard type of the field
+    ///   - shouldEnableAutocorrect: whether or not auto-correct should be enabled. Sometimes you would want to disable auto-correction based on the type of field (e.g. email).
     ///   - textInputAutocapitalization: Defines how this field should capitalize the text. Defaults to `nil`.
     ///   Usually you will use `.never` for fields like email where you don't want the system to automatically capitalize the text.
     ///   - keyPath: The data object key path the field value should be taken from
@@ -62,6 +66,7 @@ public extension GenericForm.Field {
                          placeHolder: String = "",
                          validator: Validation<String>? = nil,
                          keyboardType: UIKeyboardType = .default,
+                         shouldEnableAutocorrect: Bool = true,
                          textInputAutocapitalization: TextInputAutocapitalization? = nil,
                          keyPath: WritableKeyPath<Object, String>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
@@ -76,6 +81,7 @@ public extension GenericForm.Field {
                               placeholder: placeHolder,
                               keyboardType: keyboardType,
                               textInputAutocapitalization: textInputAutocapitalization,
+                              shouldEnableAutocorrect: shouldEnableAutocorrect,
                               keyPath: keyPath,
                               isMultiline: true,
                               error: error)
@@ -92,6 +98,7 @@ public extension GenericForm.Field {
     ///   - required: Whether the field value could be empty or not.
     ///   - maximumCharacters: Optional. Limit the length of the text in this field by this value.
     ///   - keyboardType: The keyboard type of the field
+    ///   - shouldEnableAutocorrect: whether or not auto-correct should be enabled. Sometimes you would want to disable auto-correction based on the type of field (e.g. email).
     ///   - textInputAutocapitalization: Defines how this field should capitalize the text. Defaults to `nil`.
     ///   Usually you will use `.never` for fields like email where you don't want the system to automatically capitalize the text.
     ///   - keyPath: The data object key path the field value should be taken from
@@ -102,6 +109,7 @@ public extension GenericForm.Field {
                          required: Bool = false,
                          maximumCharacters: Int?,
                          keyboardType: UIKeyboardType = .default,
+                         shouldEnableAutocorrect: Bool = true,
                          textInputAutocapitalization: TextInputAutocapitalization? = nil,
                          keyPath: WritableKeyPath<Object, String>) -> GenericForm.Field<Object> {
         let validator: Validation<String>? = {
@@ -125,6 +133,7 @@ public extension GenericForm.Field {
                               placeholder: placeHolder,
                               keyboardType: keyboardType,
                               textInputAutocapitalization: textInputAutocapitalization,
+                              shouldEnableAutocorrect: shouldEnableAutocorrect,
                               maximumCharacters: maximumCharacters,
                               keyPath: keyPath,
                               isMultiline: true,

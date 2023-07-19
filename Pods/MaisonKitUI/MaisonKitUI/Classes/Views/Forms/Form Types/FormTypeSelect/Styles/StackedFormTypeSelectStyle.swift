@@ -7,8 +7,14 @@ import StylableSwiftUI
 /// The stacked style for `FormTypeSelect`.
 public struct StackedFormTypeSelectStyle: FormTypeSelectStyle {
 
+    /// The alignment for the title and badge views. Defaults to `.center`.
+    public let titleAndBadgeAlignment: VerticalAlignment
+
     /// Creates a new `StackedFormTypeSelectStyle`.
-    public init() { }
+    /// - Parameter titleAndBadgeAlignment: The alignment for the title and badge views. Defaults to `.center`.
+    public init(titleAndBadgeAlignment: VerticalAlignment = .center) {
+        self.titleAndBadgeAlignment = titleAndBadgeAlignment
+    }
 
     @ViewBuilder
     public func makeBody(configuration: Configuration) -> some View {
@@ -16,7 +22,10 @@ public struct StackedFormTypeSelectStyle: FormTypeSelectStyle {
             HStack(spacing: 0) {
                 configuration.selectIcon
                 configuration.image?.eraseToAnyView()
-                configuration.title
+                HStack(alignment: self.titleAndBadgeAlignment, spacing: 1) {
+                    configuration.title
+                    configuration.badge
+                }
                 Spacer()
                 configuration.tag?.eraseToAnyView()
             }

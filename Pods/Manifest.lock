@@ -140,7 +140,7 @@ PODS:
     - KeychainAccess
     - Kingfisher
     - MaisonKit/Full (= 0.26.1)
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/Appointments (0.26.1):
@@ -151,7 +151,7 @@ PODS:
     - MaisonKit/ClientsRouteDescriptors
     - MaisonKit/Core
     - MaisonKit/GenericForm
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/AppointmentsRouteDescriptors (0.26.1):
@@ -159,7 +159,7 @@ PODS:
     - KeychainAccess
     - Kingfisher
     - MaisonKit/Core
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/Authentication (0.26.1):
@@ -167,7 +167,7 @@ PODS:
     - KeychainAccess
     - Kingfisher
     - MaisonKit/Core
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/Catalog (0.26.1):
@@ -176,7 +176,7 @@ PODS:
     - Kingfisher
     - MaisonKit/Core
     - MaisonKit/Curator
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/Clients (0.26.1):
@@ -188,7 +188,7 @@ PODS:
     - MaisonKit/Core
     - MaisonKit/GenericForm
     - MaisonKit/Outreach
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/ClientsRouteDescriptors (0.26.1):
@@ -196,7 +196,7 @@ PODS:
     - KeychainAccess
     - Kingfisher
     - MaisonKit/Core
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/Core (0.26.1):
@@ -204,7 +204,7 @@ PODS:
     - KeychainAccess
     - Kingfisher
     - MaisonKit/Localization
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/Curator (0.26.1):
@@ -213,7 +213,7 @@ PODS:
     - Kingfisher
     - MaisonKit/Core
     - MaisonKit/OutreachRouteDescriptors
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/Dashboard (0.26.1):
@@ -222,7 +222,7 @@ PODS:
     - Kingfisher
     - MaisonKit/Core
     - MaisonKit/DashboardRouteDescriptors
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/DashboardRouteDescriptors (0.26.1):
@@ -230,7 +230,7 @@ PODS:
     - KeychainAccess
     - Kingfisher
     - MaisonKit/Core
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/Full (0.26.1):
@@ -251,7 +251,7 @@ PODS:
     - MaisonKit/Outreach
     - MaisonKit/PayByLink
     - MaisonKit/ProductShare
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/GenericForm (0.26.1):
@@ -260,14 +260,14 @@ PODS:
     - KeychainAccess
     - Kingfisher
     - MaisonKit/Core
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/Localization (0.26.1):
     - Biodag
     - KeychainAccess
     - Kingfisher
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/MKSettings (0.26.1):
@@ -275,7 +275,7 @@ PODS:
     - KeychainAccess
     - Kingfisher
     - MaisonKit/Core
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/NotificationCenter (0.26.1):
@@ -288,7 +288,7 @@ PODS:
     - MaisonKit/DashboardRouteDescriptors
     - MaisonKit/NotificationCenterRouteDescriptors
     - MaisonKit/NPSRouteDescriptors
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/NotificationCenterRouteDescriptors (0.26.1):
@@ -296,7 +296,7 @@ PODS:
     - KeychainAccess
     - Kingfisher
     - MaisonKit/Core
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/NPS (0.26.1):
@@ -306,7 +306,7 @@ PODS:
     - MaisonKit/ClientsRouteDescriptors
     - MaisonKit/Core
     - MaisonKit/NPSRouteDescriptors
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/NPSRouteDescriptors (0.26.1):
@@ -314,7 +314,7 @@ PODS:
     - KeychainAccess
     - Kingfisher
     - MaisonKit/Core
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/Outreach (0.26.1):
@@ -323,7 +323,7 @@ PODS:
     - Kingfisher
     - MaisonKit/Core
     - MaisonKit/OutreachRouteDescriptors
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/OutreachRouteDescriptors (0.26.1):
@@ -331,7 +331,7 @@ PODS:
     - KeychainAccess
     - Kingfisher
     - MaisonKit/Core
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/PayByLink (0.26.1):
@@ -343,7 +343,7 @@ PODS:
     - MaisonKit/Core
     - MaisonKit/OutreachRouteDescriptors
     - MaisonKit/PayByLinkRouteDescriptors
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/PayByLinkRouteDescriptors (0.26.1):
@@ -351,7 +351,7 @@ PODS:
     - KeychainAccess
     - Kingfisher
     - MaisonKit/Core
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKit/ProductShare (0.26.1):
@@ -360,13 +360,13 @@ PODS:
     - Kingfisher
     - MaisonKit/ClientsRouteDescriptors
     - MaisonKit/OutreachRouteDescriptors
-    - MaisonKitUI (= 0.0.18)
+    - MaisonKitUI (= 0.0.20)
     - nmbr-icu
     - StylableSwiftUI (= 4.2.0)
   - MaisonKitAuth (0.4.0):
     - AppAuth (~> 1.5)
     - KeychainAccess (= 4.2.2)
-  - MaisonKitUI (0.0.18):
+  - MaisonKitUI (0.0.20):
     - Kingfisher
     - StylableSwiftUI
   - Moya (15.0.0):
@@ -392,7 +392,7 @@ DEPENDENCIES:
   - Firebase/Messaging
   - Firebase/RemoteConfig
   - LVMHMoyaPlugins
-  - MaisonKit (from `https://github.com/lvmh-clienteling/maisonkit`, branch `MM-455-Filtering-in-static-lists`)
+  - MaisonKit (from `https://github.com/lvmh-clienteling/maisonkit`, branch `master`)
   - MaisonKitAuth (~> 0.4.0)
   - Moya/Combine (from `https://github.com/lvmh-clienteling/moya.git`, branch `master`)
 
@@ -430,7 +430,7 @@ SPEC REPOS:
 
 EXTERNAL SOURCES:
   MaisonKit:
-    :branch: MM-455-Filtering-in-static-lists
+    :branch: master
     :git: https://github.com/lvmh-clienteling/maisonkit
   Moya:
     :branch: master
@@ -438,7 +438,7 @@ EXTERNAL SOURCES:
 
 CHECKOUT OPTIONS:
   MaisonKit:
-    :commit: 196f50760ba42bb0211140e8588e31390239dec2
+    :commit: 14a659954c49e7a8eff6bd4db1105e035218683a
     :git: https://github.com/lvmh-clienteling/maisonkit
   Moya:
     :commit: 8afb23f670a197e113c10d37fbc1d7bead4678da
@@ -466,9 +466,9 @@ SPEC CHECKSUMS:
   KeychainAccess: c0c4f7f38f6fc7bbe58f5702e25f7bd2f65abf51
   Kingfisher: 63f677311d36a3473f6b978584f8a3845d023dc5
   LVMHMoyaPlugins: 54eb9c3eec4cc69ea4f377b7aacfa5e88b6fada8
-  MaisonKit: 8d02fe144383a6b8fe3482218d2c8476caedba8f
+  MaisonKit: 1f0f3f7973585feda5a97c91b6b222ed7f99d25e
   MaisonKitAuth: c984895eed0f0d4fbd11d5b9d1c055a21acd3367
-  MaisonKitUI: 1aba0a73daaea9431da4e16213877e2e4da545f9
+  MaisonKitUI: 0254fcdcdc8ccf566669b99ba334973320859f92
   Moya: d3845c0e01c21ae58c1ca96c5344768a115d77cd
   nanopb: b552cce312b6c8484180ef47159bc0f65a1f0431
   nmbr-icu: 18da300c10b8ac9ed891607c37bd05b77adb0d37
@@ -476,6 +476,6 @@ SPEC CHECKSUMS:
   PromisesSwift: cf9eb58666a43bbe007302226e510b16c1e10959
   StylableSwiftUI: ec29ece17b003f511de6d32a332f3809dd95e2f6
 
-PODFILE CHECKSUM: 0cb614466ebf20612fea0bd0216b8f38e11adb44
+PODFILE CHECKSUM: 5b749e3ef02f608cebe55202b7891d0dddeb408e
 
 COCOAPODS: 1.12.1

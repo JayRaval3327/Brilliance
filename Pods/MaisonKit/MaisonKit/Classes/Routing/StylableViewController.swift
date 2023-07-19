@@ -76,6 +76,7 @@ open class StylableViewController<ChildView: View>: UIViewController, Stylable, 
     }
 }
 
+extension UIKitStyleContainer: ObservableObject { }
 
 // MARK: - Right Bar button items
 public extension StylableViewController {

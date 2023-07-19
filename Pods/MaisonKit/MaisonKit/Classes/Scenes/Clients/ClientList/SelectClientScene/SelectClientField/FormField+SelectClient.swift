@@ -17,10 +17,10 @@ public extension GenericForm.Field {
     ///   - keyPath: The data object key path the field value should be taken from
     /// - Returns: a `GenericForm.Field` configured for a client selection field
     static func selectClient(id: FieldID,
-                              title: String,
-                              placeholder: String? = nil,
-                              validator: Validation<SelectedClient?>? = nil,
-                              keyPath: WritableKeyPath<Object, SelectedClient?>) -> GenericForm.Field<Object> {
+                             title: String,
+                             placeholder: String? = nil,
+                             validator: Validation<SelectedClient?>? = nil,
+                             keyPath: WritableKeyPath<Object, SelectedClient?>) -> GenericForm.Field<Object> {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error, onTap in
             if isReadOnly {

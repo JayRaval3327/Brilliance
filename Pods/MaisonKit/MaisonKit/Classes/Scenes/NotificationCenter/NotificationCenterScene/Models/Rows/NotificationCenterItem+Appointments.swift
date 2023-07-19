@@ -192,7 +192,7 @@ public extension NotificationCenterItem {
                                       date: date,
                                       isRead: isRead,
                                       action: .routeDescriptorProvider(routeDescriptorFactory: { _ in
-            return AppointmentDetailsRouteDescriptor(appointmentId: appointmentID)
+            return AppointmentDetailsRouteDescriptor(appointmentID: appointmentID)
         }, preferredPresentationStyle: .push))
     }
 }

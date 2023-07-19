@@ -55,7 +55,8 @@ public struct MainClientListView: View {
     private var personalListsEditAction: ClientListSectionAction {
         return .action(ContextualAction(localizedTitle: self.viewModel.isEditingPersonalLists ? Labels.editingTitle : Labels.doneTitle,
                                         imageIdentifier: self.viewModel.isEditingPersonalLists ? "icon-done" : "icon-edit",
-                                        isEnabled: true, action: {
+                                        isEnabled: true,
+                                        action: {
             self.viewModel.isEditingPersonalLists.toggle()
         }))
     }
@@ -77,7 +78,9 @@ public struct MainClientListView: View {
     private func buildLists(with sections: ClientListSections) -> some View {
         MKList {
             ForEach(self.getFilteredSections(for: sections), id: \.clientListSectionDisplayable.id) { section in
-                Heading(title: section.clientListSectionDisplayable.title, accessory: {
+                Heading(title: section.clientListSectionDisplayable.title,
+                        showDivider: false,
+                        accessory: {
                     self.buildActionItems(actions: section.clientListSectionDisplayable.actions)
                 })
                 .padding(.horizontal)
@@ -138,7 +141,7 @@ public struct MainClientListView: View {
     private func buildButton(title: String, image: StylistIdentifier?, action: @escaping () -> Void) -> some View {
         if let image {
             Button(title: title,
-                   icon: .styledImage(identifier: image),
+                   icon: { MaisonKitImage(source: .styledImage(identifier: image)).frame(width: 12, height: 12) },
                    action: action)
         } else {
             Button(title: title,

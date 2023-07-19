@@ -4,18 +4,18 @@ import Foundation
 
 struct AppointmentDetailsFormData {
 
-    var clientId: String
+    var clientID: String
     var clientName: String
-    var topic: String
+    var service: String
     var type: String
     var store: String
     var date: String
     var notes: String
 
     init(from displayable: AppointmentDetailsDisplayable) {
-        self.clientId = displayable.clientId
+        self.clientID = displayable.clientID
         self.clientName = displayable.clientName
-        self.topic = displayable.topic.title
+        self.service = displayable.service.title
         self.type = displayable.type.title
         self.store = displayable.store.title
         self.date = DateAndSlotFormatter().string(for: displayable.date) ?? ""
@@ -26,7 +26,7 @@ struct AppointmentDetailsFormData {
         let clientField: GenericForm.Field<AppointmentDetailsFormData> = {
             if shouldAllowClient360Navigation {
                 let action = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
-                    Client360RouteDescriptor(clientID: self.clientId, clientName: self.clientName)
+                    Client360RouteDescriptor(clientID: self.clientID, clientName: self.clientName)
                 }, preferredPresentationStyle: .push)
                 return .actionText(id: "clientName",
                                    title: AppointmentFormLabels.clientFieldTitle,
@@ -50,17 +50,17 @@ struct AppointmentDetailsFormData {
                 .text(id: "type",
                       title: AppointmentFormLabels.typeFieldTitle,
                       keyPath: \.type),
-                .text(id: "topic",
-                      title: AppointmentFormLabels.topicFieldTitle,
-                      keyPath: \.topic),
+                .text(id: "service",
+                      title: AppointmentFormLabels.serviceFieldTitle,
+                      keyPath: \.service),
                 .text(id: "date",
                       title: AppointmentFormLabels.dateFieldTitle,
                       keyPath: \.date)
             ]),
             .init(fields: [
-                .text(id: "notes",
-                      title: AppointmentFormLabels.notesFieldTitle,
-                      keyPath: \.notes)
+                .textArea(id: "notes",
+                          title: AppointmentFormLabels.notesFieldTitle,
+                          keyPath: \.notes)
             ])
         ]
 

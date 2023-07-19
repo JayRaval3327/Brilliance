@@ -13,7 +13,7 @@ final class ProductAttributeSelectionViewController: StylableViewController<Prod
     }
 
     override var stylistSection: String? {
-        return "products"
+        return "products/filters"
     }
 
     var viewModel: ProductAttributeSelectionViewModel! {
