@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import StylableSwiftUI
 
 struct PagedTabView<Item, ItemContent: View>: View {
     
@@ -31,13 +32,14 @@ struct PagedTabView<Item, ItemContent: View>: View {
             .frame(height: self.height)
             .indexViewStyle(.page(backgroundDisplayMode: .never))
             .tabViewStyle(.page(indexDisplayMode: .never))
-            PageIndicatorView(total: items.count, currentIndex: self.$selection)
+            if items.count > 1 {
+                PageIndicatorView(total: items.count, currentIndex: self.$selection)
+            }
         }
     }
 }
 
-import StylableSwiftUI
-
+#if DEBUG
 struct PagedTabView_Preview: PreviewProvider {
     static var previews: some View {
         PagedTabView(items: ["Hello", "World!"]) { text in
@@ -47,3 +49,4 @@ struct PagedTabView_Preview: PreviewProvider {
         .environmentObject(Stylist.create())
     }
 }
+#endif
