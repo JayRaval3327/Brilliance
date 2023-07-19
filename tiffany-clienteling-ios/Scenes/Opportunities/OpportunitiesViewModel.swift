@@ -35,8 +35,15 @@ final class OpportunitiesViewModel: ObservableObject {
         self.router.presentCreateNewOpportunityScreen(clientId: clientId){[weak self] didSave, opportunityID in
             guard let self = self else { return }
             if didSave{
-                self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
+                self.presentOpportunityProducts(opportunityID: opportunityID)
+//                self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
             }
+        }
+    }
+    
+    func presentOpportunityProducts(opportunityID: String) {
+        self.router.presentOpportunityProducts(opportunityID: opportunityID) {
+            self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
         }
     }
     

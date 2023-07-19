@@ -10,9 +10,12 @@ import MaisonKit
 struct OpportunitiyProductsScene: Scene {
     
     private var opportunityID : String
+    private let onCancel: ((UIViewController) -> Void)
     
-    init(opportunityID : String) {
+    init(opportunityID : String,
+         onCancel: @escaping ((UIViewController) -> Void)) {
         self.opportunityID = opportunityID
+        self.onCancel = onCancel
     }
 
     func createViewController() -> OpportunitiyProductsViewController {
@@ -22,7 +25,13 @@ struct OpportunitiyProductsScene: Scene {
     func configure(controller: OpportunitiyProductsViewController,
                    using factory: SceneFactory) {
         let router = DefaultOpportunitiyProductsRouter(controller: controller, factory: factory)
-        let viewModel = OpportunitiyProductsViewModel(router: router, opportunityID: opportunityID)
+        
+        let onCancelAction = { [weak controller] in
+            guard let controller else { return }
+            onCancel(controller)
+        }
+        
+        let viewModel = OpportunitiyProductsViewModel(router: router, opportunityID: opportunityID, onCancel: onCancelAction)
         controller.viewModel = viewModel
     }
 }

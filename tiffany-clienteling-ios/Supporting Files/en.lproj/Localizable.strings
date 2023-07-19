@@ -200,6 +200,8 @@
 "opportunities.title" = "Opportunities";
 /* The title of the opportunity form screen */
 "opportunity.form.title" = "New Opportunity";
+/* The title of the opportunity form screen */
+"opportunity.form.edit.title" = "Edit Opportunity";
 /* Title for the navigation bar button that saves the opportunity form */
 "opportunity.form.navigationBar.trailing.save.title" = "Save";
 /* Title for the navigation bar button that cancel the opportunity form */
@@ -254,6 +256,11 @@
 
 /* Title for the navigation bar button */
 "opportunity.product.navigationBar.trailing.save.title" = "Save";
+
+"opportunity.product.navigationBar.title" = "Opportunity Products";
+
+"opportunity.product.navigationBar.trailing.done.title" = "Done";
+
 /* Title for the navigation bar button that cancel the app product screen */
 "opportunity.product.navigationBar.leading.title" = "Cancel";
 

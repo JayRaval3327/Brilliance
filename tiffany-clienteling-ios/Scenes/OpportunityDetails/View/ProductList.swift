@@ -15,8 +15,12 @@ struct ProductList: View {
     private var productsTitle : String
     private var addButtonTitle : String
     private let onDelete: (Int) -> Void
+    private let onSelectProduct: (_ index: Int) -> Void
     private let onPresentAddScreen: () -> Void
     
+    private var isEditable: Bool {
+        return self.addButtonTitle == "Add"
+    }
     
     private enum Labels {
         static let alertDeleteButtonTitle = MKLocalizedString("opprtunity.edit.button.delete", comment: "Title of the delete list button")
@@ -32,10 +36,12 @@ struct ProductList: View {
          productsTitle : String,
          addButtonTitle : String = "Add",
          onDelete: @escaping (Int) -> Void,
+         onSelectProduct: @escaping (_ index: Int) -> Void = {index in },
          onPresentAddScreen: @escaping () -> Void){
         self.opprtunityProducts = opprtunityProducts
         self.productsTitle = productsTitle
         self.onDelete = onDelete
+        self.onSelectProduct = onSelectProduct
         self.onPresentAddScreen = onPresentAddScreen
         self.addButtonTitle = addButtonTitle
     }
@@ -86,19 +92,22 @@ struct ProductList: View {
     
     @ViewBuilder
     private func buildProductItems(product: OpportunityProduct, index: Int) -> some View {
-        
-        //        Button(action: {
-        //            self.viewModel.didTapOpportunity(opportunityID: opportunity.id)
-        //        },
-        //               label: {
-        ProductItemView(product: product)
+        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "client-row", variant: self.isEditable ? "swipe-left" : nil)) {
+            Button(action: {
+                self.onSelectProduct(index)
+            },
+                   label: {
+                ProductItemView(product: product)
+            })
+            .buttonStyle(.plain)
             .contentShape(Rectangle())
             .frame(maxWidth: .infinity, alignment: .leading)
             .styleAsListRow(includeDivider: true)
-            .addSwipeToDelete() {
+            .addSwipeToDelete(if: self.isEditable) {
                 self.onDelete(index)
             }
-        //        })
+            .allowsHitTesting(self.isEditable)
+        }
     }
     
     private func getEmptyAttributeItemsViewModel() -> AuxiliaryViewModel {

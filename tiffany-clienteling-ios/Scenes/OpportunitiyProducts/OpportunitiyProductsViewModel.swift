@@ -13,6 +13,8 @@ final class OpportunitiyProductsViewModel: ObservableObject {
 
     private let router: OpportunitiyProductsRouter
     private var opportunityID : String
+    private let onCancel: () -> Void
+    
     @Published private(set) var opprtunityProducts: ResultState<OpportunityProductsDisplayable, ErrorDisplayable> = .waiting{
         didSet{
             let productsCount = opprtunityProducts.value?.products.count ?? 0
@@ -42,9 +44,16 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     
     @Published var alertContext: AlertContext?
     
-    init(router: OpportunitiyProductsRouter, opportunityID : String) {
+    init(router: OpportunitiyProductsRouter,
+         opportunityID : String,
+         onCancel: @escaping () -> Void) {
         self.router = router
         self.opportunityID = opportunityID
+        self.onCancel = onCancel
+    }
+    
+    func didTapClose() {
+        self.onCancel()
     }
     
     func presentAddProductScreen() {
@@ -53,6 +62,15 @@ final class OpportunitiyProductsViewModel: ObservableObject {
                 ToastView.show(text: Labels.productAddSuccessText, style: .success)
                 self.fetchOpprtunityProducts()
             }
+        }
+    }
+    
+    func didSelectProduct(at index: Int) {
+        guard let product = self.opprtunityProducts.value?.products[index] else {
+            return
+        }
+        self.router.pushToProductDetails(productDisplayable: OpportunityProductDisplayable(opportunityProduct: product), opportunityID: opportunityID) { success in
+            
         }
     }
     

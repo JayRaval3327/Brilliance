@@ -10,6 +10,7 @@ import MaisonKit
 import Combine
 
 struct ProductAddDisplayable {
+    let id: String?
     let sku: String
     let quantity: Int
 }
@@ -19,7 +20,7 @@ protocol OpportunitiesAdapter {
     func getOpprtunityForm(clientId: String, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
     func upsertOpportunity(clientID: String, opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
     func searchProduct(sku: String) -> AnyPublisher<Result<OpportunityProductDisplayable, ErrorDisplayable>, Error>
-    func addProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
+    func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
     func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<OpportunityProductsDisplayable, ErrorDisplayable>, Error>
     func deleteOpportunity(opportunityID: String, clientID: String) -> Future<Void, ErrorDisplayable>
     func deleteProduct(opportunityID: String, productID: String) -> Future<Void, ErrorDisplayable>
@@ -120,12 +121,13 @@ extension NetworkAdapter: OpportunitiesAdapter {
             }
     }
     
-    func addProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> {
+    func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> {
         return self.networking.opportunitiesControllerUpdateProducts(opportunityId: opportunityID,
                                                                      acceptLanguage: nil,
-                                                                     body: products.map { UpdateProduct(quantity: Double($0.quantity), sku: $0.sku) })
+                                                                     body: products.map { UpdateProduct(id: $0.id, quantity: Double($0.quantity), sku: $0.sku) })
         .unwrapDefaultSuccessResponse()
-        .mapToFutureViewModel { response in
+        .mapToFutureViewModel {[weak self] response in
+            self?.updateOpportunityProducts(for: opportunityID)
             return response.id
         }
     }

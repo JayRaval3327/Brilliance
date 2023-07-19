@@ -9,10 +9,12 @@ import Foundation
 
 public struct OpportunityProductDisplayable {
     
-    let product: Product
+    let product: Product?
+    let opportunityProduct: OpportunityProduct?
     
-    init(product: Product) {
+    init(product: Product? = nil, opportunityProduct: OpportunityProduct? = nil) {
         self.product = product
+        self.opportunityProduct = opportunityProduct
     }
 
 }

@@ -13,6 +13,7 @@ final class OpportunityFormViewController: StylableViewController<OpportunityFor
     
     private enum Labels {
         static let title = MKLocalizedString("opportunity.form.title", comment: "")
+        static let editTitle = MKLocalizedString("opportunity.form.edit.title", comment: "")
         static let saveButtonTitle = MKLocalizedString("opportunity.form.navigationBar.trailing.save.title", comment: "")
         static let canceButtonlTitle = MKLocalizedString("opportunity.form.navigationBar.leading.title", comment: "")
         static let nextTitle = MKLocalizedString("opportunity.form.navigationBar.trailing.next.title", comment: "")
@@ -30,7 +31,7 @@ final class OpportunityFormViewController: StylableViewController<OpportunityFor
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.title = Labels.title
+        self.title = viewModel.isOpportunityEditable ? Labels.editTitle : Labels.title
         
         self.task = Task {
             await viewModel.fetchDynamicForm()

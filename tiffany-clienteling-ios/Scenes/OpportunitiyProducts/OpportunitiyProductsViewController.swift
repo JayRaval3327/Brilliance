@@ -19,16 +19,20 @@ final class OpportunitiyProductsViewController: StylableViewController<Opportuni
     private enum Labels {
         static let saveTitle = MKLocalizedString("opportunity.product.navigationBar.trailing.save.title", comment: "")
         static let cancelTitle = MKLocalizedString("opportunity.product.navigationBar.leading.title", comment: "")
+        static let doneTitle = MKLocalizedString("opportunity.product.navigationBar.trailing.done.title", comment: "")
+        static let title = MKLocalizedString("opportunity.product.navigationBar.title", comment: "")
     }
 
     override func viewDidLoad() {
         super.viewDidLoad()
         viewModel.fetchOpprtunityProducts()
+        self.title = Labels.title
+//        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle), action: { [weak self] in
+//            self?.viewModel.didTapClose()
+//        }))
         
-        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle), action: { [weak self] in
-        }))
-        
-        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveTitle), action: { [weak self] in
+        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.doneTitle), action: { [weak self] in
+            self?.viewModel.didTapClose()
         }))
     }
 }

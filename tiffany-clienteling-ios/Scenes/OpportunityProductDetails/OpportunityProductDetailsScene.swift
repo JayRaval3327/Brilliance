@@ -11,13 +11,19 @@ struct OpportunityProductDetailsScene: Scene {
     
     private let opportunityID: String
     private let skuProduct: Product
+    private let quantity: Int
+    private let productID: String?
     private let onDone: ((UIViewController) -> Void)
     
     init(skuProduct: Product,
+         quantity: Int = 1,
          opportunityID: String,
+         productID: String?,
          onDone: @escaping ((UIViewController) -> Void)) {
         self.skuProduct = skuProduct
         self.opportunityID = opportunityID
+        self.quantity = quantity
+        self.productID = productID
         self.onDone = onDone
     }
 
@@ -34,7 +40,7 @@ struct OpportunityProductDetailsScene: Scene {
             onDone(controller)
         }
         
-        let viewModel = OpportunityProductDetailsViewModel(router: router, opportunityID: opportunityID, skuProduct: skuProduct, quantity: 1,onDone: onDoneAction)
+        let viewModel = OpportunityProductDetailsViewModel(router: router, opportunityID: opportunityID, skuProduct: skuProduct, quantity: quantity, productID: productID,onDone: onDoneAction)
         controller.viewModel = viewModel
     }
 }

@@ -13,6 +13,7 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
 
     private let router: OpportunityProductDetailsRouter
     private let opportunityID: String
+    let productID: String?
     let skuProduct: Product
     private let onDone: () -> Void
     @Published var quantity: Int
@@ -36,13 +37,14 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
          opportunityID: String,
          skuProduct: Product,
          quantity: Int,
+         productID: String?,
          onDone: @escaping () -> Void) {
         self.router = router
         self.opportunityID = opportunityID
         self.quantity = quantity
         self.skuProduct = skuProduct
         self.onDone = onDone
-        
+        self.productID = productID
         calculateTotalPrice()
     }
     
@@ -62,8 +64,8 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
             defer{
                 self.isSaving = false
             }
-            _ = try await self.adapter.addProductsToOpportunity(opportunityID: self.opportunityID,
-                                                                products: [ProductAddDisplayable(sku: self.skuProduct.sku, quantity: self.quantity)]).value
+            _ = try await self.adapter.upsertProductsToOpportunity(opportunityID: self.opportunityID,
+                                                                products: [ProductAddDisplayable(id: productID, sku: self.skuProduct.sku, quantity: self.quantity)]).value
             self.onDone()
         } catch {
             self.isSaving = false

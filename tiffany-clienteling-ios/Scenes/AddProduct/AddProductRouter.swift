@@ -12,7 +12,6 @@ public protocol AddProductRouter : BarcodeScannerPresenterRouter {
 }
 
 final class DefaultAddProductRouter: Router<AddProductViewController>, AddProductRouter {
-    
     func presentScanBarcode(onDone: @escaping (MaisonKit.ProductReference) -> Void) {
         let scene = self.factory.retrieveScene(with: BarcodeScannerRouteDescriptor(onCancel: { controller in
             controller.dismiss(animated: true)
@@ -27,7 +26,7 @@ final class DefaultAddProductRouter: Router<AddProductViewController>, AddProduc
     }
     
     func presentProductDetailsScreen(productDisplayable: OpportunityProductDisplayable, opportunityID: String, onDone: @escaping (Bool) -> Void){
-        let scene = OpportunityProductDetailsScene(skuProduct: productDisplayable.product, opportunityID: opportunityID, onDone: { controller in
+        let scene = OpportunityProductDetailsScene(skuProduct: productDisplayable.product!, opportunityID: opportunityID, productID: nil, onDone: { controller in
             onDone(true)
             controller.dismiss(animated: true)
         })

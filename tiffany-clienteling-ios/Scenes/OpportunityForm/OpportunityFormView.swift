@@ -23,7 +23,7 @@ struct OpportunityFormView: View {
     var body: some View {
         GenericForm.FormView(viewModel: viewModel)
             .withFloatingActionView(fabContent: {
-            if self.viewModel.showDelete {
+            if self.viewModel.isOpportunityEditable {
                 self.buildDeleteButton()
                     .keyboardAdaptive()
             }

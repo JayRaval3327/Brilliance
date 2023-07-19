@@ -30,7 +30,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         case delete
     }
     
-    var showDelete: Bool {
+    var isOpportunityEditable: Bool {
         return self.opportunityID != nil
     }
     
@@ -76,9 +76,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
             let opprtunityID = try await self.adapter.upsertOpportunity(clientID: self.clientId,
                                                      opportunityId: self.opportunityID,
                                                      data: self.data.value).value
-            self.router.pushToOpportunityProducts(opportunityID: opprtunityID){
-                self.onDone(.save(success: true, opportunityID: opprtunityID))
-            }
+            self.onDone(.save(success: true, opportunityID: opprtunityID))
         } catch {
             print(error)
         }

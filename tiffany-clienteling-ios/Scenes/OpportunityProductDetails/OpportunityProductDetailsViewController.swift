@@ -23,6 +23,7 @@ final class OpportunityProductDetailsViewController: StylableViewController<Oppo
     enum Labels {
         static let title = MKLocalizedString("product-details.title", comment: "")
         static let addTitle = MKLocalizedString("product-details.navigationBar.trailing.add.title", comment: "")
+        static let saveTitle = MKLocalizedString("opportunity.product.navigationBar.trailing.save.title", comment: "")
     }
     
     private var task: Task<Void, Never>?
@@ -41,7 +42,7 @@ final class OpportunityProductDetailsViewController: StylableViewController<Oppo
                 if isSaving {
                     self.setRightBarButtonItem(.loading)
                 } else {
-                    self.setRightBarButtonItem(NavigationButton(title: .text(Labels.addTitle), action: { [weak self] in
+                    self.setRightBarButtonItem(NavigationButton(title: .text((viewModel.productID != nil) ? Labels.saveTitle : Labels.addTitle), action: { [weak self] in
                         self?.task = Task {
                             await self?.viewModel.addProductToOpprtunity()
                         }
