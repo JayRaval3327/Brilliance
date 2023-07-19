@@ -17,6 +17,10 @@ struct OpportunityProductDetailsView: View {
     init(viewModel: OpportunityProductDetailsViewModel) {
         self.viewModel = viewModel
     }
+    
+//    private enum Labels {
+//        static let sku = MKLocalizedString("opportunity.product.details.sku.title", comment: "Title For SKU")
+//    }
 
     var body: some View {
         VStack{

@@ -440,6 +440,62 @@ struct ClientListFilters: Codable, Equatable {
         }
     }
 
+    struct ClientListFiltersLapsed: Codable, Equatable {
+
+        struct ClientListFiltersLapsedFields: Codable, Equatable {
+
+            let lapsing: ObjectFields?
+
+            enum CodingKeys: String, CodingKey {
+                case lapsing = "lapsing"
+            }
+
+            init(lapsing: ObjectFields? = nil) {
+                self.lapsing = lapsing
+            }
+
+            init(from decoder: Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+                self.lapsing = try container.mkDecodeIfPresent(ObjectFields.self, forKey: .lapsing)
+            }
+        }
+
+        let fieldApi: String?
+        let fields: ClientListFiltersLapsedFields?
+        let isActive: Bool?
+        let isMulti: Bool?
+        let label: String?
+        let objectName: String?
+
+        enum CodingKeys: String, CodingKey {
+            case fieldApi = "fieldApi"
+            case fields = "fields"
+            case isActive = "isActive"
+            case isMulti = "isMulti"
+            case label = "label"
+            case objectName = "objectName"
+        }
+
+        init(fieldApi: String? = nil, fields: ClientListFiltersLapsedFields? = nil, isActive: Bool? = nil, isMulti: Bool? = nil, label: String? = nil, objectName: String? = nil) {
+            self.fieldApi = fieldApi
+            self.fields = fields
+            self.isActive = isActive
+            self.isMulti = isMulti
+            self.label = label
+            self.objectName = objectName
+        }
+
+        init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.fieldApi = try container.mkDecodeIfPresent(String.self, forKey: .fieldApi)
+            self.fields = try container.mkDecodeIfPresent(ClientListFiltersLapsedFields.self, forKey: .fields)
+            self.isActive = try container.mkDecodeIfPresent(Bool.self, forKey: .isActive)
+            self.isMulti = try container.mkDecodeIfPresent(Bool.self, forKey: .isMulti)
+            self.label = try container.mkDecodeIfPresent(String.self, forKey: .label)
+            self.objectName = try container.mkDecodeIfPresent(String.self, forKey: .objectName)
+        }
+    }
+
     struct ClientListFiltersLastContacted: Codable, Equatable {
 
         struct ClientListFiltersLastContactedFields: Codable, Equatable {
@@ -852,6 +908,62 @@ struct ClientListFilters: Codable, Equatable {
         }
     }
 
+    struct ClientListFiltersThankYou: Codable, Equatable {
+
+        struct ClientListFiltersThankYouFields: Codable, Equatable {
+
+            let days: ObjectFields?
+
+            enum CodingKeys: String, CodingKey {
+                case days = "days"
+            }
+
+            init(days: ObjectFields? = nil) {
+                self.days = days
+            }
+
+            init(from decoder: Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+                self.days = try container.mkDecodeIfPresent(ObjectFields.self, forKey: .days)
+            }
+        }
+
+        let fieldApi: String?
+        let fields: ClientListFiltersThankYouFields?
+        let isActive: Bool?
+        let isMulti: Bool?
+        let label: String?
+        let objectName: String?
+
+        enum CodingKeys: String, CodingKey {
+            case fieldApi = "fieldApi"
+            case fields = "fields"
+            case isActive = "isActive"
+            case isMulti = "isMulti"
+            case label = "label"
+            case objectName = "objectName"
+        }
+
+        init(fieldApi: String? = nil, fields: ClientListFiltersThankYouFields? = nil, isActive: Bool? = nil, isMulti: Bool? = nil, label: String? = nil, objectName: String? = nil) {
+            self.fieldApi = fieldApi
+            self.fields = fields
+            self.isActive = isActive
+            self.isMulti = isMulti
+            self.label = label
+            self.objectName = objectName
+        }
+
+        init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.fieldApi = try container.mkDecodeIfPresent(String.self, forKey: .fieldApi)
+            self.fields = try container.mkDecodeIfPresent(ClientListFiltersThankYouFields.self, forKey: .fields)
+            self.isActive = try container.mkDecodeIfPresent(Bool.self, forKey: .isActive)
+            self.isMulti = try container.mkDecodeIfPresent(Bool.self, forKey: .isMulti)
+            self.label = try container.mkDecodeIfPresent(String.self, forKey: .label)
+            self.objectName = try container.mkDecodeIfPresent(String.self, forKey: .objectName)
+        }
+    }
+
     struct ClientListFiltersWasCICCompleted: Codable, Equatable {
 
         struct ClientListFiltersWasCICCompletedFields: Codable, Equatable {
@@ -1052,6 +1164,62 @@ struct ClientListFilters: Codable, Equatable {
         }
     }
 
+    struct ClientListFiltersSegment10k: Codable, Equatable {
+
+        struct ClientListFiltersSegment10kFields: Codable, Equatable {
+
+            let segment10kflag: ObjectFields?
+
+            enum CodingKeys: String, CodingKey {
+                case segment10kflag = "segment10kflag"
+            }
+
+            init(segment10kflag: ObjectFields? = nil) {
+                self.segment10kflag = segment10kflag
+            }
+
+            init(from decoder: Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+                self.segment10kflag = try container.mkDecodeIfPresent(ObjectFields.self, forKey: .segment10kflag)
+            }
+        }
+
+        let fieldApi: String?
+        let fields: ClientListFiltersSegment10kFields?
+        let isActive: Bool?
+        let isMulti: Bool?
+        let label: String?
+        let objectName: String?
+
+        enum CodingKeys: String, CodingKey {
+            case fieldApi = "fieldApi"
+            case fields = "fields"
+            case isActive = "isActive"
+            case isMulti = "isMulti"
+            case label = "label"
+            case objectName = "objectName"
+        }
+
+        init(fieldApi: String? = nil, fields: ClientListFiltersSegment10kFields? = nil, isActive: Bool? = nil, isMulti: Bool? = nil, label: String? = nil, objectName: String? = nil) {
+            self.fieldApi = fieldApi
+            self.fields = fields
+            self.isActive = isActive
+            self.isMulti = isMulti
+            self.label = label
+            self.objectName = objectName
+        }
+
+        init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.fieldApi = try container.mkDecodeIfPresent(String.self, forKey: .fieldApi)
+            self.fields = try container.mkDecodeIfPresent(ClientListFiltersSegment10kFields.self, forKey: .fields)
+            self.isActive = try container.mkDecodeIfPresent(Bool.self, forKey: .isActive)
+            self.isMulti = try container.mkDecodeIfPresent(Bool.self, forKey: .isMulti)
+            self.label = try container.mkDecodeIfPresent(String.self, forKey: .label)
+            self.objectName = try container.mkDecodeIfPresent(String.self, forKey: .objectName)
+        }
+    }
+
     struct ClientListFiltersSpendLevel: Codable, Equatable {
 
         struct ClientListFiltersSpendLevelFields: Codable, Equatable {
@@ -1123,15 +1291,18 @@ struct ClientListFilters: Codable, Equatable {
     let holiday: ClientListFiltersHoliday?
     let includeAllClients: ClientListFiltersIncludeAllClients?
     let interests: ClientListFiltersInterests?
+    let lapsed: ClientListFiltersLapsed?
     let lastContacted: ClientListFiltersLastContacted?
     let merchandisePreference: ClientListFiltersMerchandisePreference?
     let profession: ClientListFiltersProfession?
     let purchaseHistoryPatterns: ClientListFiltersPurchaseHistoryPatterns?
     let specialDates: ClientListFiltersSpecialDates?
     let tRLevel: ClientListFiltersTRLevel?
+    let thankYou: ClientListFiltersThankYou?
     let wasCICCompleted: ClientListFiltersWasCICCompleted?
     let events: ClientListFiltersEvents?
     let opportunities: ClientListFiltersOpportunities?
+    let segment10k: ClientListFiltersSegment10k?
     let spendLevel: ClientListFiltersSpendLevel?
 
     enum CodingKeys: String, CodingKey {
@@ -1142,19 +1313,22 @@ struct ClientListFilters: Codable, Equatable {
         case holiday = "Holiday"
         case includeAllClients = "IncludeAllClients"
         case interests = "Interests"
+        case lapsed = "Lapsed"
         case lastContacted = "LastContacted"
         case merchandisePreference = "MerchandisePreference"
         case profession = "Profession"
         case purchaseHistoryPatterns = "PurchaseHistoryPatterns"
         case specialDates = "SpecialDates"
         case tRLevel = "TRLevel"
+        case thankYou = "ThankYou"
         case wasCICCompleted = "WasCICCompleted"
         case events = "events"
         case opportunities = "opportunities"
+        case segment10k = "segment10k"
         case spendLevel = "spendLevel"
     }
 
-    init(additionalClientInformation: ClientListFiltersAdditionalClientInformation? = nil, clientContactInformation: ClientListFiltersClientContactInformation? = nil, clientType: ClientListFiltersClientType? = nil, gaisho: ClientListFiltersGaisho? = nil, holiday: ClientListFiltersHoliday? = nil, includeAllClients: ClientListFiltersIncludeAllClients? = nil, interests: ClientListFiltersInterests? = nil, lastContacted: ClientListFiltersLastContacted? = nil, merchandisePreference: ClientListFiltersMerchandisePreference? = nil, profession: ClientListFiltersProfession? = nil, purchaseHistoryPatterns: ClientListFiltersPurchaseHistoryPatterns? = nil, specialDates: ClientListFiltersSpecialDates? = nil, tRLevel: ClientListFiltersTRLevel? = nil, wasCICCompleted: ClientListFiltersWasCICCompleted? = nil, events: ClientListFiltersEvents? = nil, opportunities: ClientListFiltersOpportunities? = nil, spendLevel: ClientListFiltersSpendLevel? = nil) {
+    init(additionalClientInformation: ClientListFiltersAdditionalClientInformation? = nil, clientContactInformation: ClientListFiltersClientContactInformation? = nil, clientType: ClientListFiltersClientType? = nil, gaisho: ClientListFiltersGaisho? = nil, holiday: ClientListFiltersHoliday? = nil, includeAllClients: ClientListFiltersIncludeAllClients? = nil, interests: ClientListFiltersInterests? = nil, lapsed: ClientListFiltersLapsed? = nil, lastContacted: ClientListFiltersLastContacted? = nil, merchandisePreference: ClientListFiltersMerchandisePreference? = nil, profession: ClientListFiltersProfession? = nil, purchaseHistoryPatterns: ClientListFiltersPurchaseHistoryPatterns? = nil, specialDates: ClientListFiltersSpecialDates? = nil, tRLevel: ClientListFiltersTRLevel? = nil, thankYou: ClientListFiltersThankYou? = nil, wasCICCompleted: ClientListFiltersWasCICCompleted? = nil, events: ClientListFiltersEvents? = nil, opportunities: ClientListFiltersOpportunities? = nil, segment10k: ClientListFiltersSegment10k? = nil, spendLevel: ClientListFiltersSpendLevel? = nil) {
         self.additionalClientInformation = additionalClientInformation
         self.clientContactInformation = clientContactInformation
         self.clientType = clientType
@@ -1162,15 +1336,18 @@ struct ClientListFilters: Codable, Equatable {
         self.holiday = holiday
         self.includeAllClients = includeAllClients
         self.interests = interests
+        self.lapsed = lapsed
         self.lastContacted = lastContacted
         self.merchandisePreference = merchandisePreference
         self.profession = profession
         self.purchaseHistoryPatterns = purchaseHistoryPatterns
         self.specialDates = specialDates
         self.tRLevel = tRLevel
+        self.thankYou = thankYou
         self.wasCICCompleted = wasCICCompleted
         self.events = events
         self.opportunities = opportunities
+        self.segment10k = segment10k
         self.spendLevel = spendLevel
     }
 
@@ -1183,15 +1360,18 @@ struct ClientListFilters: Codable, Equatable {
         self.holiday = try container.mkDecodeIfPresent(ClientListFiltersHoliday.self, forKey: .holiday)
         self.includeAllClients = try container.mkDecodeIfPresent(ClientListFiltersIncludeAllClients.self, forKey: .includeAllClients)
         self.interests = try container.mkDecodeIfPresent(ClientListFiltersInterests.self, forKey: .interests)
+        self.lapsed = try container.mkDecodeIfPresent(ClientListFiltersLapsed.self, forKey: .lapsed)
         self.lastContacted = try container.mkDecodeIfPresent(ClientListFiltersLastContacted.self, forKey: .lastContacted)
         self.merchandisePreference = try container.mkDecodeIfPresent(ClientListFiltersMerchandisePreference.self, forKey: .merchandisePreference)
         self.profession = try container.mkDecodeIfPresent(ClientListFiltersProfession.self, forKey: .profession)
         self.purchaseHistoryPatterns = try container.mkDecodeIfPresent(ClientListFiltersPurchaseHistoryPatterns.self, forKey: .purchaseHistoryPatterns)
         self.specialDates = try container.mkDecodeIfPresent(ClientListFiltersSpecialDates.self, forKey: .specialDates)
         self.tRLevel = try container.mkDecodeIfPresent(ClientListFiltersTRLevel.self, forKey: .tRLevel)
+        self.thankYou = try container.mkDecodeIfPresent(ClientListFiltersThankYou.self, forKey: .thankYou)
         self.wasCICCompleted = try container.mkDecodeIfPresent(ClientListFiltersWasCICCompleted.self, forKey: .wasCICCompleted)
         self.events = try container.mkDecodeIfPresent(ClientListFiltersEvents.self, forKey: .events)
         self.opportunities = try container.mkDecodeIfPresent(ClientListFiltersOpportunities.self, forKey: .opportunities)
+        self.segment10k = try container.mkDecodeIfPresent(ClientListFiltersSegment10k.self, forKey: .segment10k)
         self.spendLevel = try container.mkDecodeIfPresent(ClientListFiltersSpendLevel.self, forKey: .spendLevel)
     }
 }

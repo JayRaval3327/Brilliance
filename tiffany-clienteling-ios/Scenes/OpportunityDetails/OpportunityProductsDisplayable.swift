@@ -11,7 +11,7 @@ import MaisonKitUI
 
 struct OpportunityProductsDisplayable: Codable {
     
-    let products: [OpportunityProduct]
+    var products: [OpportunityProduct]
 
     public init(products: [OpportunityProduct] = []) {
         self.products = products

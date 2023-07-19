@@ -28,6 +28,10 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
         case save(success: Bool)
     }
     
+    private enum Labels {
+        static let productAddFail = MKLocalizedString("opprtunity.product.fail", comment: "Text to show when the product failed to add in the opportunity")
+    }
+    
     init(router: OpportunityProductDetailsRouter,
          opportunityID: String,
          skuProduct: Product,
@@ -64,6 +68,7 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
         } catch {
             self.isSaving = false
             print(error)
+            ToastView.show(text: Labels.productAddFail, style: .error)
         }
     }
 }

@@ -252,6 +252,11 @@
 /* The subtitle to show for empty attribute items in opportunity product attribute selection screen */
 "opportunity.product.attributes.selection.empty.subtitle" = "Products will appear here when you add them to this opportunity";
 
+/* Title for the navigation bar button */
+"opportunity.product.navigationBar.trailing.save.title" = "Save";
+/* Title for the navigation bar button that cancel the app product screen */
+"opportunity.product.navigationBar.leading.title" = "Cancel";
+
 "product.sku.search.fail" = "Product Not Found";
 /* Title for button when deleting a preference */
 "opprtunity-details.alert.delete-confirmation.button.title" = "Delete";

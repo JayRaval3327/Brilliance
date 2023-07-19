@@ -76,7 +76,9 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
             let opprtunityID = try await self.adapter.upsertOpportunity(clientID: self.clientId,
                                                      opportunityId: self.opportunityID,
                                                      data: self.data.value).value
-            self.onDone(.save(success: true, opportunityID: opprtunityID))
+            self.router.pushToOpportunityProducts(opportunityID: opprtunityID){
+                self.onDone(.save(success: true, opportunityID: opprtunityID))
+            }
         } catch {
             print(error)
         }
@@ -95,7 +97,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func presentAddProductScreen() {
-        self.router.presentAddProductScreen(opportunityId: opportunityID ?? ""){ didSave in
+        self.router.presentAddProductScreen(opportunityID: opportunityID ?? ""){ didSave in
             if didSave{
                 ToastView.show(text: Labels.productSuccessText, style: .success)
             }
@@ -136,6 +138,5 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
             }
             self.opportunityDeleteTask = nil
         }
-        
     }
 }

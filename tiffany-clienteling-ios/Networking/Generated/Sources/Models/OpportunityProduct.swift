@@ -7,7 +7,7 @@
 import Foundation
 
 struct OpportunityProduct: Codable, Equatable {
-    
+
     let category: String?
     let currencyIsoCode: String
     let department: Double?
@@ -21,7 +21,7 @@ struct OpportunityProduct: Codable, Equatable {
 
     enum CodingKeys: String, CodingKey {
         case category = "category"
-        case currencyIsoCode = "CurrencyIsoCode"
+        case currencyIsoCode = "currencyIsoCode"
         case department = "department"
         case description = "description"
         case id = "id"
