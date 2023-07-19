@@ -18,6 +18,8 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
     @Published var alertContext: AlertContext?
     
     private var deleteTask: Task<Void, Never>?
+    private var savingTask: Task<Void, Never>?
+    private var fetchTask: Task<Void, Never>?
     private let recordTypeID: String
     private let preferenceID: String?
     private let clientID: String
@@ -29,7 +31,6 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
     }
 
     private enum Labels {
-        
         static let alertConfirmationDeleteButtonTitle = MKLocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.button.title",
                                                                           comment: "Title for button when deleting a preference")
         static let alertConfirmationDeleteTitle = MKLocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.title",
@@ -54,24 +55,28 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
                    router: router)
     }
     
+    func fetchItems() {
+        self.fetchTask = Task {
+            await self.fetchDynamicForm()
+        }
+    }
+    
     @MainActor
-    func fetchDynamicForm() async {
-        let stream = self.adapter.fetchDynamicForm(recordTypeID: self.recordTypeID, preferenceID: self.preferenceID)
-            .mapErrorToResult { .failure(ErrorDisplayable($0)) }
-            .values
+    private func fetchDynamicForm() async {
         self.page = .loading(nil)
-        for await result in stream {
-            switch result {
-            case .success(let displayable):
-                if let page = displayable.structure.pages.first {
-                    self.page = .found(GenericForm.Page(id: page.id, sections: page.sections))
-                    self.title = page.title
-                }
-                self.data.value = displayable.data
-                self.rules = displayable.structure.rules
-            case .failure(let error):
-                self.page = .failed(error)
+        let publisher = self.adapter.fetchDynamicForm(recordTypeID: self.recordTypeID, preferenceID: self.preferenceID)
+            .mapErrorToResult { .failure(ErrorDisplayable($0)) }
+        guard let result = try? await publisher.getAsync() else { return }
+        switch result {
+        case .success(let displayable):
+            if let page = displayable.structure.pages.first {
+                self.page = .found(GenericForm.Page(id: page.id, sections: page.sections))
+                self.title = page.title
             }
+            self.data.value = displayable.data
+            self.rules = displayable.structure.rules
+        case .failure(let error):
+            self.page = .failed(error)
         }
     }
     
@@ -82,25 +87,26 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
     var showDelete: Bool {
         return self.preferenceID != nil
     }
-    
-    @MainActor
-    func didTapSave() async {
-        self.isSaving = true
-        self.page = .loading(self.page.value)
-        do {
-            defer {
-                self.isSaving = false
-                if let value = self.page.value {
-                    self.page = .found(value)
+
+    func didTapSave() {
+        self.savingTask = Task { @MainActor in
+            self.isSaving = true
+            self.page = .loading(self.page.value)
+            do {
+                defer {
+                    self.isSaving = false
+                    if let value = self.page.value {
+                        self.page = .found(value)
+                    }
                 }
+                try await self.adapter.upsertPrefernce(preferenceID: self.preferenceID,
+                                                       recordTypeID: self.recordTypeID,
+                                                       clientID: self.clientID,
+                                                       data: self.data.value).value
+                self.onDone(.save(success: true))
+            } catch {
+                print(error)
             }
-            try await self.adapter.upsertPrefernce(preferenceID: self.preferenceID,
-                                                   recordTypeID: self.recordTypeID,
-                                                   clientID: self.clientID,
-                                                   data: self.data.value).value
-            self.onDone(.save(success: true))
-        } catch {
-            print(error)
         }
     }
     
@@ -121,7 +127,6 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
         self.deleteTask = Task { @MainActor in
             do {
                 try await self.adapter.deletePreference(preferenceID: preferenceID, clientID: self.clientID).value
-                self.deleteTask = nil
                 self.onDone(.delete)
             } catch {
                 let title = String(format: Labels.toastPreferenceDeletionErrorTitleFormat, error.localizedDescription)
@@ -129,8 +134,10 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
             }
         }
     }
-    
-    deinit {
+
+    func viewWillDisappear() {
         self.deleteTask?.cancel()
+        self.savingTask?.cancel()
+        self.fetchTask?.cancel()
     }
 }
