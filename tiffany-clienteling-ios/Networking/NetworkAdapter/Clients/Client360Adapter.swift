@@ -124,7 +124,7 @@ extension NetworkAdapter: Client360Adapter {
                     actions.append(.addToAddressBook(clientID: clientId))
                 }
                 if Features.manager.isEnabled(.bookAnAppointment) {
-                    actions.append(.bookAppointmentAction(clientId: clientId))
+                    actions.append(.bookAppointmentAction(clientID: clientId))
                 }
                 return actions
             }

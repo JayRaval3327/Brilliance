@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import MaisonKitUI
+//import MaisonKitUI
 import StylableSwiftUI
 import MaisonKit
 
@@ -38,9 +38,7 @@ struct ListStatView: View {
                 ForEach(self.items, id: \.id) { item in
                     StylableGroup("stat-item") {
                         HStack(spacing: Constants.spacing) {
-                            if let content = item.content {
-                                self.buildHeroView(itemContent: content)
-                            }
+                            self.buildHeroView(item: item)
                             SubtitleStatView(text: item.title)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
@@ -52,14 +50,16 @@ struct ListStatView: View {
     }
     
     @ViewBuilder
-    private func buildHeroView(itemContent: SelectionListItem.Content) -> some View {
-        switch itemContent {
-        case .image(let source):
-            self.buildHeroViewForKnownContent(MaisonKitImage(source: source))
-        case .color(let color):
+    private func buildHeroView(item: SelectionListItem) -> some View {
+        if let image = item.image {
+            self.buildHeroViewForKnownContent(MaisonKitImage(source: image))
+        }
+        if let color = item.color {
             self.buildHeroViewForKnownContent(Rectangle().foregroundColor(color))
-        case .custom(let viewBuilder):
-            viewBuilder.makeBody()
+        }
+        if let viewBuilder = item.tag {
+            viewBuilder
+                .eraseToAnyView()
         }
     }
     
@@ -78,8 +78,8 @@ struct ListStatView_Preview: PreviewProvider {
     static var previews: some View {
         StylableGroup("block-stat") {
             ListStatView(title: "Country Shopped", items: [
-                .init(id: UUID().uuidString, title: "US", content: .color(.blue)),
-                .init(id: UUID().uuidString, title: "US", content: .color(.red))
+                .init(id: UUID().uuidString, title: "US", color: .blue),
+                .init(id: UUID().uuidString, title: "US", color: .red)
             ])
         }
         .environmentObject(Stylist.create())
