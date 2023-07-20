@@ -38,10 +38,17 @@ extension TypedField {
 
 // MARK: - TypedValue
 extension MaisonKit.TypedValue {
+    
+    private enum Labels {
+        static let yesTextValue = MKLocalizedString("typed-value.bool.yes", comment: "The value to show to a yes")
+        static let noTextValue = MKLocalizedString("typed-value.bool.no", comment: "The value to show to a no")
+
+    }
+    
     init(from typedValue: ITypedValue, dateFormatter: DateFormatter? = nil, currencyFormatter: CurrencyFormatterFactory? = nil) {
         switch typedValue {
         case .typedValueBoolean(let val):
-            self = .text(lines: [val.value.map { "\($0)" } ?? Localization.Strings.notAvailable])
+            self = .text(lines: [val.value.map { "\($0 ? Labels.yesTextValue : Labels.noTextValue)" } ?? Localization.Strings.notAvailable])
         case .typedValueCurrency(let val):
             self = Self.parseCurrency(from: val, currencyFormatter: currencyFormatter)
         case .typedValueDatetime(let val):

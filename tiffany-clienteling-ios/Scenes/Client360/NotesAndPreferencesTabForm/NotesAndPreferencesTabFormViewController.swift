@@ -31,7 +31,6 @@ final class NotesAndPreferencesTabFormViewController: StylableViewController<Not
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.title = Labels.navigationTitle
         self.viewModel.fetchItems()
         self.viewModel.$title
             .compactMap { $0 }

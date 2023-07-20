@@ -38,8 +38,9 @@ extension NetworkAdapter: Client360DetailsAdapter {
                 case .status200, .noContentResponse:
                     return
                 case .status400(let errors):
-                    throw ErrorDisplayable(localizedDescription: errors.first?.field ?? "",
-                                           localizedTitle: errors.first?.translationKey,
+                    guard let error = errors.first else { fallthrough }
+                    throw ErrorDisplayable(localizedDescription: error.field ?? "",
+                                           localizedTitle: MKLocalizedString(error.translationKey, comment: ""),
                                            image: nil)
                 default:
                     throw ErrorDisplayable.dataError
@@ -60,8 +61,9 @@ extension NetworkAdapter: Client360DetailsAdapter {
             case .status200, .status201, .noContentResponse:
                 return
             case .status400(let errors):
-                throw ErrorDisplayable(localizedDescription: errors.first?.field ?? "",
-                                       localizedTitle: errors.first?.translationKey,
+                guard let error = errors.first else { fallthrough }
+                throw ErrorDisplayable(localizedDescription: error.field ?? "",
+                                       localizedTitle: MKLocalizedString(error.translationKey, comment: ""),
                                        image: nil)
             default:
                 throw ErrorDisplayable.dataError
