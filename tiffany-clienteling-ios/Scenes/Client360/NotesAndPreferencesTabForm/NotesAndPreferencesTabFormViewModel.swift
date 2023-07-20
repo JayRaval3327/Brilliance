@@ -118,7 +118,7 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
         var modified = self.data.value
         guard let fields = self.page.value?.sections.first?.fields else { return modified }
         for field in fields {
-            if let item = modified[dynamicMember: field.id] as SelectionListItem?, item.id == "" {
+            if let item = modified[dynamicMember: field.id] as SelectionListItem?, item.isEmpty {
                 modified.updateValue(String?.none, forKey: field.id)
                 continue
             }
@@ -161,5 +161,11 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
         self.deleteTask?.cancel()
         self.savingTask?.cancel()
         self.fetchTask?.cancel()
+    }
+}
+
+extension SelectionListItem: EmptyStateRepresentable {
+    public var isEmpty: Bool {
+        self.id.isEmpty
     }
 }
