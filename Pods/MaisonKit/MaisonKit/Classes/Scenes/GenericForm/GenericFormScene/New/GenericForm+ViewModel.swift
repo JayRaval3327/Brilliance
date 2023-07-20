@@ -86,7 +86,8 @@ extension GenericForm {
 
         func bindingForErrorField(fieldID: FieldID) -> Binding<GenericForm.FieldError?> {
             return Binding<GenericForm.FieldError?> {
-                self.errors.first(where: { fieldID == $0.fieldID })
+                if self.fieldBypassesValidation(fieldID: fieldID) { return nil }
+                return self.errors.first(where: { fieldID == $0.fieldID })
             } set: { newValue in
                 // If we have an error in the array that is this field
                 if let index = self.errors.firstIndex(where: { fieldID == $0.fieldID }) {
@@ -100,6 +101,13 @@ extension GenericForm {
                         self.errors.append(newValue)
                     }
                 }
+            }
+        }
+
+        func fieldBypassesValidation(fieldID: FieldID) -> Bool {
+            guard let rules = self.rules[fieldID] else { return false }
+            return rules.contains { rule in
+                rule.condition(self.data.value, self.previousData) && rule.bypassesValidation
             }
         }
 
