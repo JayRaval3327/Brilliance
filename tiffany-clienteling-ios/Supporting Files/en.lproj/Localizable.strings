@@ -115,7 +115,7 @@
 /* Cancel button shown in the navigation bar of the notes and preferences form screen */
 "notes-and-preferences.form.navigation-bar.cancel.title" = "Cancel";
 /* Title shown in the navigation bar of the notes and preferences form screen */
-"notes-and-preferences.form.navigation-bar.title" = "Edit Preference";
+"notes-and-preferences.form.navigation-bar.title" = "";
 /* The title of the save button when creating/editing a preferences */
 "notes-and-preferences.form.navigation-bar.trailing.save" = "Save";
 /* The text of the button to add a new preferences */

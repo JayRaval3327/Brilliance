@@ -71,7 +71,7 @@ extension MaisonKit.TypedValue {
                 self = .text(lines: [Localization.Strings.notAvailable])
                 return
             }
-            let formatter: DateFormatter = components.year == nil ? DateFormatter.dayAndMonthFormatter : DateFormatter.medium
+            let formatter: DateFormatter = (components.year == nil || components.year == ResourceFieldChange.defaultBirthdayYear) ? DateFormatter.dayAndMonthFormatter : DateFormatter.medium
             self = .datetime(date, formatter)
         case .typedValuePercentage(let val):
             if var value = val.value {
