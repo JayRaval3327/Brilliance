@@ -33,11 +33,12 @@ public struct TextFilter: FilterDisplayView {
     @ViewBuilder
     public func makeBody(selectedItems: Binding<SelectedFilters>,
                          totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
-                         onSelectedPresent: @escaping (Never) -> Void) -> TextFilterView {
+                         stylistHostingPath: String?,
+                         onSelectedPresent: @escaping (Never) -> Void) -> some View {
         TextFilterView(
             filterItems: self.filterItems,
             selectedItemIds: selectedItems.wrappedValue[self.filterId] ?? [],
-            displayType: self.selectionMode == .single ? .plain : .checkMark,
+            selectionMode: self.selectionMode,
             onSelect: { item in
                 selectedItems.updateValueIfNecessary(self.filterId,
                                                      withItem: item.value,

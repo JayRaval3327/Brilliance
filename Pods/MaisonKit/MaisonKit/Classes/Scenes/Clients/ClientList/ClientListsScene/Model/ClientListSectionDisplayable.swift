@@ -4,7 +4,8 @@ import Foundation
 
 /// A container to hold the lists displayed in a section as well as the presenter for that section
 public struct ClientListSectionDisplayable: Identifiable {
-    public let id = UUID()
+    /// The identifier of the section
+    public let id: String
     /// The title of the section
     public let title: String
     /// Available actions related to this section
@@ -14,16 +15,19 @@ public struct ClientListSectionDisplayable: Identifiable {
     /// The type of list this is. This is a human-readable value, usually used for reporting and analytics.
     public let listTypeIdentifier: String
 
-    /// creates a new `ClientListSectionDisplayable` with given client lists and with a presenter
+    /// creates a new `ClientListSectionDisplayable` with given client lists and actions
     /// - Parameters:
+    ///   - id: The id of the section, if none provided, a random unique one is being set
     ///   - title: the title of the section
     ///   - actions: Available actions related to this section
     ///   - listTypeIdentifier: The type of list this is. This is a human-readable value, usually used for reporting and analytics.
     ///   - clientLists: the array of client lists that will be shown in this client list
-    public init(title: String,
+    public init(id: String = UUID().uuidString,
+                title: String,
                 actions: [ClientListSectionAction] = [],
                 listTypeIdentifier: String,
                 clientLists: [ClientListDisplayable]) {
+        self.id = id
         self.title = title
         self.actions = actions
         self.clientLists = clientLists

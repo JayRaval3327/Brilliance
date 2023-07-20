@@ -10,6 +10,7 @@ extension ClientListDisplayable {
                                                                               backgroundImage: .url(URL(string: "https://www.example.com")!),
                                                                               tag: nil),
                                      members: nil,
+                                     selectedFilters: [:],
                                      totalNumberOfClients: 300)
     }
 
@@ -20,6 +21,7 @@ extension ClientListDisplayable {
                                                                               backgroundImage: nil,
                                                                               tag: nil),
                                      members: nil,
+                                     selectedFilters: [:],
                                      totalNumberOfClients: 300)
     }
 }

@@ -45,40 +45,57 @@ public final class MemberListViewModel: ObservableObject {
     @Published private(set) var listName = ""
     @Published var alertContext: AlertContext?
     @Published var selectedTabID = ""
+    @Published var selectedFilters: SelectedFilters = [:]
     private var lastLoadedPageCursors: [String: String] = [:]
 
     private var cancellables = Set<AnyCancellable>()
     var shouldShowSortButton: Bool {
         return !self.sortItems.isEmpty && self.dataSource.value?.hasMembers == true
     }
-
+    var shouldShowFilterButton: Bool {
+        return !self.filters.isEmpty
+    }
     private var sortItems: [SortItem] {
         return self.dataSource.value?.sortItems ?? []
     }
-
+    private var filters: [FilterData] {
+        return self.dataSource.value?.filters ?? []
+    }
     private let listId: String
     @Inject private var store: LoadableClientListStoring
     private let listType: String
+    private let sectionID: String?
     private let router: MemberListRouter
     private let onDeleted: (() -> Void)?
 
     public init(listId: String,
                 listType: String,
+                sectionID: String?,
                 router: MemberListRouter,
                 onDeleted: (() -> Void)?) {
         self.listId = listId
         self.listType = listType
+        self.sectionID = sectionID
         self.router = router
         self.onDeleted = onDeleted
-
-        self.setupIsEditableListener()
         self.setupListNameListener()
+        self.setupIsEditableListener()
+        self.setupVariantListener()
     }
 
     private func setupIsEditableListener() {
         self.$dataSource.map {
             return $0.value?.isEditable ?? false
         }.assign(to: &self.$isEditable)
+    }
+
+    private func setupVariantListener() {
+        self.$dataSource
+            .compactMap { $0.value?.variant }
+            .removeDuplicates()
+            .sink(receiveValue: { newValue in
+                self.variant = newValue
+            }).store(in: &self.cancellables)
     }
 
     private func setupListNameListener() {
@@ -94,29 +111,26 @@ public final class MemberListViewModel: ObservableObject {
             return
         }
         // First load or reload, so there is no cursor to pass in.
-        self.store.fetchClientListMembers(clientListId: self.listId, tabID: nil, sortBy: sortCriteria, cursor: nil)
-            .handleEvents(receiveSubscription: { [weak self] _ in
-                guard let self = self else { return }
-                self.dataSource = .loading(self.dataSource.value)
-            }, receiveOutput: { [weak self] resultState in
-                guard let self = self else { return }
-                guard let value = resultState.value else { return }
-                switch value.mode {
-                case .classic: break
-                case .tabbed(let tabs):
-                    guard let firstTab = tabs?.first, self.selectedTabID.isEmpty else { return }
-                    self.selectedTabID = firstTab.id
-                }
-                switch value {
-                case .total:
-                    print("***TOTAL")
-                case .partial:
-                    print("***PARTIAL")
-                default:
-                    break
-                }
-            })
-            .assign(to: &self.$dataSource)
+        self.store.fetchClientListMembers(clientListId: self.listId,
+                                          tabID: nil,
+                                          sectionID: self.sectionID,
+                                          selectedFilters: self.selectedFilters,
+                                          sortBy: sortCriteria,
+                                          cursor: nil)
+        .handleEvents(receiveSubscription: { [weak self] _ in
+            guard let self = self else { return }
+            self.dataSource = .loading(self.dataSource.value)
+        }, receiveOutput: { [weak self] resultState in
+            guard let self = self else { return }
+            guard let value = resultState.value else { return }
+            switch value.mode {
+            case .classic: break
+            case .tabbed(let tabs):
+                guard let firstTab = tabs?.first, self.selectedTabID.isEmpty else { return }
+                self.selectedTabID = firstTab.id
+            }
+        })
+        .assign(to: &self.$dataSource)
     }
 
     func logViewAnalytics() {
@@ -139,6 +153,13 @@ public final class MemberListViewModel: ObservableObject {
                                          message: message,
                                          primaryButton: .cancel(),
                                          secondaryButton: confirmButton)
+    }
+
+    func presentFiltersScreen() {
+        self.router.presentFilters(dataSource: self) { [weak self] selectedFilters in
+            self?.selectedFilters = selectedFilters
+            self?.fetchClientListMembers(reload: true)
+        }
     }
 
     private func buildAlertConfirmationMessage(list: ClientListMemberState, index: Int) -> String {
@@ -167,6 +188,7 @@ public final class MemberListViewModel: ObservableObject {
             guard let member = list.mode.memberAtIndex(index, tabID: self.selectedTabID) else { continue }
 
             self.store.deleteClientListMember(listId: self.listId,
+                                              sectionID: self.sectionID,
                                               memberId: member.listMemberId)
                 .sink { result in
                     switch result {
@@ -205,6 +227,8 @@ public final class MemberListViewModel: ObservableObject {
                         } else {
                             _ = self.store.fetchClientListMembers(clientListId: self.listId,
                                                                   tabID: self.selectedTabID,
+                                                                  sectionID: self.sectionID,
+                                                                  selectedFilters: self.selectedFilters,
                                                                   sortBy: self.dataSource.value?.selectedSortValue,
                                                                   cursor: nil)
                         }
@@ -225,6 +249,8 @@ public final class MemberListViewModel: ObservableObject {
         self.lastLoadedPageCursors[tabID ?? self.listId] = cursor
         _ = self.store.fetchClientListMembers(clientListId: self.listId,
                                               tabID: tabID,
+                                              sectionID: self.sectionID,
+                                              selectedFilters: self.selectedFilters,
                                               sortBy: self.dataSource.value?.selectedSortValue,
                                               cursor: cursor)
     }
@@ -247,6 +273,7 @@ extension MemberListViewModel {
         guard let context = self.dataSource.value?.context else { return }
         self.router.presentEditList(listId: self.listId,
                                     listName: self.listName,
+                                    sectionID: self.sectionID,
                                     context: context,
                                     onDone: { [weak self] isBeingDeleted in
                                         if isBeingDeleted {
@@ -278,4 +305,18 @@ private extension ClientListMode {
             return members?[safe: index]
         }
     }
+}
+
+extension MemberListViewModel: FiltersDataSource {
+    public func onSelectedFiltersChange(selectedFilters: SelectedFilters) {}
+
+    public var filtersPublisher: AnyPublisher<ResultState<[FilterData], ErrorDisplayable>, Never> {
+        return self.$dataSource.map { $0.map(\.filters) }.eraseToAnyPublisher()
+    }
+
+    public var selectedFiltersPublisher: AnyPublisher<SelectedFilters, Never> {
+        self.$selectedFilters.eraseToAnyPublisher()
+    }
+
+    public var totalItemsPublisher: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>? { nil }
 }

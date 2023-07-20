@@ -9,13 +9,23 @@ import StylableSwiftUI
 /// A class like this must be implemented by every client of the library
 final class NetworkAdapter {
     let networking: MaisonKitNetworking
-
+    let paginationManager = PaginationManager()
     var cancellables = Set<AnyCancellable>()
 
     let appointmentStore = AdapterStore<[AppointmentV2]>()
     let clientDetailsStore = IdentifiedAdapterStore<ClientDetails, String>()
     let clientHeaderStore = IdentifiedAdapterStore<ClientHeader, String>()
     let clientTimelineStore = IdentifiedAdapterStore<ClientTimelineV3, String>()
+    let clientNotesAndPreferencesStore = IdentifiedAdapterStore<ClientPreferences, String>()
+    let clientListFormschemeStore = IdentifiedAdapterStore<ClientListsFormsJSendSuccess, String>()
+    let clientOpportunitiesStore = IdentifiedAdapterStore<ClientOpportunities, String>()
+    let clientOpportunityProductsStore = IdentifiedAdapterStore<OpportunityProducts, String>()
+    let searchProductSKUStore = IdentifiedAdapterStore<Product, String>()
+    let clientSpendingBreakdownStore = IdentifiedAdapterStore<JewelleryBoxSpendingBreakdown, String>()
+        
+    enum NetworkLabels {
+        static let generalServerError = MKLocalizedString("general-server-error", comment: "General server error to show")
+    }
 
     private enum Constants {
         static let currencyCodeKey = "UserDefaultsCurrencyCodeKey"

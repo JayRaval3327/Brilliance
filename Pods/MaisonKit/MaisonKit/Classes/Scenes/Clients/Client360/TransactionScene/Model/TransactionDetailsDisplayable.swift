@@ -56,7 +56,7 @@ public struct TransactionDetailsDisplayable {
                 items: [Item],
                 sectionFields: [OrderSectionField] = [],
                 additionalDetails: [AdditionalDetailsSection] = [],
-                pricingDataView: @escaping () -> any View) {
+                pricingDataView: @escaping () -> (any View)) {
         self.items = items
         self.header = header
         self.sectionFields = sectionFields

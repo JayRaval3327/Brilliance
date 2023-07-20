@@ -25,8 +25,7 @@ public struct Badge: View {
     public var body: some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "badge", variant: self.value == nil ? "dot" : nil)) {
             if let value {
-                Text(value)
-                    .style("title")
+                Text.title(value)
                     .accessibilityValue("Badge: \(value)")
                     .frame(minWidth: 16, minHeight: 16)
                     .padding(.horizontal, value.count > 2 ? 3 : 0)

@@ -2,6 +2,7 @@
 
 import MaisonKit
 import StylableSwiftUI
+import MaisonKitUI
 
 struct CurrencyFormatterFactory {
     let factory: ((String) -> NumberFormatter)
@@ -54,7 +55,7 @@ extension MaisonKit.TypedValue {
         case .typedValueNumber(let val):
             self = .text(lines: [val.value.map { "\($0)" } ?? "N/A"])
         case .typedValuePicklist(let val):
-            var value = val.value
+            var value = val.picklistOptions?.first { $0.value == val.value }?.label
             value = value?.replacingOccurrences(of: "field.emptyValue", with: Localization.Strings.notAvailable)
             self = .text(lines: [value ?? Localization.Strings.notAvailable])
         case .typedValueText(let val):
@@ -63,6 +64,13 @@ extension MaisonKit.TypedValue {
             self = .text(lines: [value ?? Localization.Strings.notAvailable])
         case .typedValueDate(let val):
             self = val.value.map { return .datetime($0.value, dateFormatter ?? .defaultUTC) } ?? .text(lines: [Localization.Strings.notAvailable])
+        case .typedValueBirthdayDate(let val):
+            self = val.value.map {
+                let day = Calendar.gregorian.component(.day, from: $0.value)
+                let month = Calendar.gregorian.component(.month, from: $0.value)
+                let birthday = Birthday(day: day, month: month, year: nil)
+                return .text(lines: [birthday.toString()])
+            } ?? .text(lines: [Localization.Strings.notAvailable])
         }
     }
 

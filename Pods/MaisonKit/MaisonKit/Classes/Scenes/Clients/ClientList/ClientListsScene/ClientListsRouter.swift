@@ -7,11 +7,9 @@ public protocol ClientListsRouter: ActionScenePresenterRouter {
     /// Pushes the view controller for the client lists members given a particular list ID onto the navigation stack
     /// - Parameters:
     ///   - listId: the client list ID
+    ///   - sectionID: The ID for the section the client list is inside of. optional.
     ///   - listType: a list type. This is a human readable component usually used for analytics and reporting. An example value of this would be "personal" or "featured".
-    func presentMemberList(listId: String, listType: String)
-
-    /// Presents a screen to create a new client list
-    func presentCreateNewList()
+    func presentMemberList(listId: String, sectionID: String?, listType: String)
 
     /// Present the client creation scene
     func presentCreateClient()
@@ -20,20 +18,12 @@ public protocol ClientListsRouter: ActionScenePresenterRouter {
 /// Default implementation of the `ClientListsRouter`
 final class DefaultClientListsRouter: Router<ClientListsViewController>, ClientListsRouter, DefaultActionScenePresenterRouter {
 
-    func presentMemberList(listId: String, listType: String) {
-        let scene = self.factory.retrieveScene(with: MemberListRouteDescriptor(listId: listId, listType: listType, onDeleted: { controller in
+    func presentMemberList(listId: String, sectionID: String?, listType: String) {
+        let scene = self.factory.retrieveScene(with: MemberListRouteDescriptor(listId: listId, listType: listType, sectionID: sectionID, onDeleted: { controller in
             controller.navigationController?.popViewController(animated: true)
         }))
         let controller = self.factory.createViewController(scene)
         self.push(controller)
-    }
-
-    func presentCreateNewList() {
-        let scene = self.factory.retrieveScene(with: CreateClientListsRouteDescriptor(context: .static, onDone: { controller in
-            controller.dismiss(animated: true, completion: nil)
-        }))
-        let controller = self.factory.createViewController(scene)
-        self.presentModally(controller)
     }
 
     func presentCreateClient() {

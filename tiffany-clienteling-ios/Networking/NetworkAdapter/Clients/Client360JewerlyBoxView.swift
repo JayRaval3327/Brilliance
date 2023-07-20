@@ -1,0 +1,71 @@
+//
+//  Client360JewerlyBoxView.swift
+//  tiffany-clienteling-ios
+//
+//  Created by Yona Harel on 25/06/2023.
+//
+
+import SwiftUI
+import MaisonKitUI
+import StylableSwiftUI
+import MaisonKit
+
+struct Client360JewerlyBoxView: View {
+    
+    private let items: [Client360Displayable.JewelryBoxItem]
+    private let performAction: () -> Void
+
+    private enum Labels {
+        static let title = MKLocalizedString("jewelry-box.title", comment: "The title of the jewelry box screen")
+    }
+    
+    init(items: [Client360Displayable.JewelryBoxItem],
+         performAction: @escaping () -> Void = {}) {
+        self.items = items
+        self.performAction = performAction
+    }
+    
+    var body: some View {
+        VStack {
+            SectionHeaderView(title: Labels.title) {
+                AccessoryViewFactory.disclosureIndicator(isHidden: false)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+            .onTapGesture(perform: performAction)
+            FormTypeGroupCarousel(scrollInset: 0) {
+                ForEach(self.items) { item in
+                    self.buildItemView(item)
+                }
+                .frame(height: 148, alignment: .top)
+            }
+        }
+        .padding(.horizontal)
+    }
+    
+    @ViewBuilder
+    private func buildItemView(_ item: Client360Displayable.JewelryBoxItem) -> some View {
+        StylableGroup("jewelry-box-tile") {
+            VStack {
+                MaisonKitImage(source: item.icon)
+                    .asImageBackground()
+                    .clipShape(Circle())
+                    .frame(width: 80, height: 80)
+                Text(item.title).style("title")
+                Text(item.subtitle).style("subtitle")
+            }
+            .style("background")
+        }
+        .padding(.horizontal, 10)
+    }
+}
+
+struct Client360JewerlyBoxView_Preview: PreviewProvider {
+    static var previews: some View {
+        Client360JewerlyBoxView(items: [
+            .init(title: "Example", subtitle: "Example", icon: .styledImage(identifier: "logo")),
+            .init(title: "Example", subtitle: "Example", icon: .styledImage(identifier: "logo")),
+            .init(title: "", subtitle: "Example", icon: .styledImage(identifier: "logo"))
+        ])
+        .environmentObject(Stylist.create())
+    }
+}

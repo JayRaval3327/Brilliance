@@ -23,7 +23,6 @@ struct MediaTypeView: View {
                 switch self.source {
                 case .image(let image):
                     MaisonKitImage(source: image)
-//                        .pinchToZoom(if: self.enableImageZoom)
                 case .video(let video, _):
                     MaisonKitVideo(source: video, isMuted: true)
                 }
@@ -58,4 +57,3 @@ struct MediaTypeView: View {
             .frame(width: 40, height: 40)
     }
 }
-

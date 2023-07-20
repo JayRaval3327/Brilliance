@@ -52,6 +52,7 @@ public final class Localization {
         for translation in translations {
             let filePath = self.createFolderIfDoesntExist(for: translation.languageCode).appendingPathComponent("Localizable.strings")
 
+            if translation.localizationValues.isEmpty { continue }
             let contents = builder.buildStringsFile(from: translation)
             self.createLocalizationFile(contents: contents, filePath: filePath)
         }
@@ -65,6 +66,7 @@ public final class Localization {
         for translation in translations {
             let filePath = self.createFolderIfDoesntExist(for: translation.languageCode).appendingPathComponent("Localizable.stringsdict")
 
+            if translation.localizationValues.isEmpty { continue }
             let contents = builder.buildStringsFile(from: translation)
             self.createLocalizationFile(contents: contents, filePath: filePath)
         }

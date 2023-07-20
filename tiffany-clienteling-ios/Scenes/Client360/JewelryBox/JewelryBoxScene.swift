@@ -7,7 +7,7 @@
 import MaisonKit
 struct JewelryBoxScene: Scene {
 
-    let clientId: String
+    let clientID: String
 
     func createViewController() -> JewelryBoxViewController {
         return JewelryBoxViewController()
@@ -16,7 +16,7 @@ struct JewelryBoxScene: Scene {
     func configure(controller: JewelryBoxViewController,
                    using factory: SceneFactory) {
         let router = DefaultJewelryBoxRouter(controller: controller, factory: factory)
-        let viewModel = JewelryBoxViewModel(clientId: self.clientId, router: router)
+        let viewModel = JewelryBoxViewModel(clientID: self.clientID, router: router)
         controller.viewModel = viewModel
     }
 }

@@ -12,49 +12,60 @@ import MaisonKit
 
 struct NotesAndPreferencesView: View {
 
+    private enum Labels {
+        static let addNewPreferencesButtonText = MKLocalizedString("notes-and-preferences.sections.buttons.add-preference.title", comment: "The text of the button to add a new preferences")
+    }
+
     @ObservedObject private var viewModel: NotesAndPreferencesViewModel
 
     init(viewModel: NotesAndPreferencesViewModel) {
         self.viewModel = viewModel
     }
-    
 
     var body: some View {
         mainView
-            .onAppear {
+            .task {
                 if PreviewManager.isRunningPreviews {
-                    self.viewModel.fetchItems()
+                   await self.viewModel.fetchItems()
                 }
             }
     }
     
     var mainView: some View {
         ResultStateViewBuilder(result: self.viewModel.notesAndPreferences)
-            .buildContent { notesAndPreferences in
-                VStack(spacing: 0) {
-                    self.buildTabs(notesAndPreferences.tabs)
-                    if let tab = self.viewModel.selectedTab {
-                        self.buildTabView(tab: tab)
-                    }
-                    Spacer()
-                }
+            .setLoadingView { displayable in
+                self.buildContent(notesAndPreferences: displayable ?? .loading)
             }
+            .buildContent(self.buildContent)
             .padding(.top)
+    }
+    
+    private func buildContent(notesAndPreferences: NotesAndPreferencesDisplayable) -> some View {
+        VStack(spacing: 0) {
+            self.buildTabs(notesAndPreferences.tabs)
+            if let tab = self.viewModel.selectedTab {
+                self.buildTabView(tab: tab)
+            }
+            Spacer()
+        }
     }
     
     @ViewBuilder
     private func buildTabView(tab: NotesAndPreferencesDisplayable.Tab) -> some View {
         MKList {
             ForEach(tab.sections) { section in
-                SectionHeaderView(title: section.title) {
-                    TertiaryButton(buttonData: ButtonData(label: "Add New",
-                                                          icon: "icon-add",
-                                                          action: {
-                        self.viewModel.didTapCreateNew(recordTypeId: section.id)
-                    }))
+                Group {
+                    if let title = section.title {
+                        SectionHeaderView(title: title) {
+                            self.buildAddButton(recordTypeId: section.id)
+                        }
+                    } else {
+                        self.buildAddButton(recordTypeId: section.id)
+                            .padding()
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .addStyledRowDivider(if: !section.title.isEmpty, dividerVariant: nil)
+                .addStyledRowDivider(if: section.title != nil, dividerVariant: nil)
                 .padding(.horizontal)
                 if let subtitle = section.subtitle {
                     Text(subtitle)
@@ -66,14 +77,22 @@ struct NotesAndPreferencesView: View {
                     .padding(.horizontal)
             }
         }
+        .refreshable {
+            await self.viewModel.fetchItems()
+        }
     }
     
+    @ViewBuilder
     private func buildRecords(section: NotesAndPreferencesDisplayable.Section) -> some View {
-        ForEach(section.records) { record in
-            Button {
-                self.viewModel.didTapEditPreference(recordTypeId: section.id, preferenceId: record.id)
-            } label: {
-                self.buildRecordItemView(record: record)
+        if section.records.isEmpty {
+            AuxiliaryView(viewModel: self.viewModel.getEmptyPreferencesViewModel(for: section.id))
+        } else {
+            ForEach(section.records) { record in
+                Button {
+                    self.viewModel.didTapEditPreference(recordTypeId: section.id, preferenceId: record.id)
+                } label: {
+                    self.buildRecordItemView(record: record)
+                }
             }
         }
     }
@@ -123,6 +142,14 @@ struct NotesAndPreferencesView: View {
         let isSelected = self.viewModel.isItemSelected(tabID: tabId)
         return StylistIdentifier.buildFullIdentifier(for: "button-tabs", variant: isSelected ? "selected" : nil)
     }
+    
+    private func buildAddButton(recordTypeId: String) -> some View {
+        TertiaryButton(buttonData: ButtonData(label: Labels.addNewPreferencesButtonText,
+                                              icon: "icon-add",
+                                              action: {
+            self.viewModel.didTapCreateNew(recordTypeId: recordTypeId)
+        }))
+    }
 }
 
 #if DEBUG
@@ -134,8 +161,8 @@ struct NotesAndPreferencesView_Previews: PreviewProvider {
     }
 
     struct PreviewRouter: NotesAndPreferencesRouter {
-        func presentCreateNewEntry(recordTypeId: String) {}
-        func presentEditNewEntry(recordTypeId: String, referenceId: String) {}
+        func presentCreateNewEntry(recordTypeId: String, clientID: String, onDone: @escaping (Bool) -> Void) {}
+        func presentEditNewEntry(recordTypeID recordTypeId: String, clientID: String, preferenceID preferenceId: String, onDone: @escaping (Bool) -> Void, onDelete: @escaping () -> Void) {}
     }
 }
 #endif

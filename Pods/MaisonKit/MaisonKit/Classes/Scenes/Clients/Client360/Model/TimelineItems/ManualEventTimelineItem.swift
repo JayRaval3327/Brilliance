@@ -41,6 +41,7 @@ public extension TimelineItemDisplayable {
     }
     // swiftlint:enable function_parameter_count
 
+    // swiftlint:disable function_parameter_count
     /// Creates a new `TimelineItemDisplayable` instance formatted for a manual transaction event item
     /// - Parameters:
     ///   - eventID: the ID of the event. This is so we can get the details if the item is tapped
@@ -53,7 +54,6 @@ public extension TimelineItemDisplayable {
     ///   - allowEdit: whether to allow to edit this item or not
     ///   - allowDelete: whether to allow to delete this item or not
     /// - Returns: A fully initialized timeline `Item`
-    // swiftlint:disable:next function_parameter_count
     static func transactionEventItem(id eventID: String,
                                      date: Date,
                                      showTime: Bool,
@@ -76,7 +76,9 @@ public extension TimelineItemDisplayable {
                                     allowEdit: allowEdit,
                                     allowDelete: allowDelete)
     }
+    // swiftlint:enable function_parameter_count
 
+    // swiftlint:disable function_parameter_count
     /// Creates a new `TimelineItemDisplayable` instance formatted for a manual consultation event item
     /// - Parameters:
     ///   - eventID: the ID of the event. This is so we can get the details if the item is tapped
@@ -89,7 +91,6 @@ public extension TimelineItemDisplayable {
     ///   - allowEdit: whether to allow to edit this item or not
     ///   - allowDelete: whether to allow to delete this item or not
     /// - Returns: A fully initialized timeline `Item`
-    // swiftlint:disable:next function_parameter_count
     static func consultationEventItem(id eventID: String,
                                       date: Date,
                                       showTime: Bool,
@@ -112,7 +113,9 @@ public extension TimelineItemDisplayable {
                                     allowEdit: allowEdit,
                                     allowDelete: allowDelete)
     }
+    // swiftlint:enable function_parameter_count
 
+    // swiftlint:disable function_parameter_count
     /// Creates a new `TimelineItemDisplayable` instance formatted for a manual event outreach item
     /// - Parameters:
     ///   - eventID: the ID of the event. This is so we can get the details if the item is tapped
@@ -127,7 +130,6 @@ public extension TimelineItemDisplayable {
     ///   - allowEdit: whether to allow to edit this item or not
     ///   - allowDelete: whether to allow to delete this item or not
     /// - Returns: A fully initialized timeline `Item`
-    // swiftlint:disable:next function_parameter_count
     static func manualEventItem(id eventID: String,
                                 filterID: TimelineFilterID,
                                 title: String,
@@ -152,4 +154,5 @@ public extension TimelineItemDisplayable {
                                        detail: Detail(attributes: attributes),
                                        action: action)
     }
+    // swiftlint:enable function_parameter_count
 }

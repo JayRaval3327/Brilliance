@@ -11,15 +11,19 @@ import Moya
 struct CurationControllerUpdateOne: TargetType {
     ///Curation ID to update curation information
     let curationId: String
+    let contentType: String
     let createOrUpdateCurationBody: CreateOrUpdateCurationBody
 
-    init(curationId: String, createOrUpdateCurationBody: CreateOrUpdateCurationBody) {
+    init(curationId: String, contentType: String = "application/json", createOrUpdateCurationBody: CreateOrUpdateCurationBody) {
         self.curationId = curationId
+        self.contentType = contentType
         self.createOrUpdateCurationBody = createOrUpdateCurationBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

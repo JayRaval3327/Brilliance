@@ -4,15 +4,15 @@ import Foundation
 
 struct AppointmentDetailsFormData {
 
-    var clientId: String = ""
-    var clientName: String = ""
-    var topic: String = ""
-    var type: String = ""
-    var store: String = ""
-    var date: String = ""
-    var notes: String = ""
+    var clientId: String
+    var clientName: String
+    var topic: String
+    var type: String
+    var store: String
+    var date: String
+    var notes: String
 
-    mutating func setData(displayable: AppointmentDetailsDisplayable) {
+    init(from displayable: AppointmentDetailsDisplayable) {
         self.clientId = displayable.clientId
         self.clientName = displayable.clientName
         self.topic = displayable.topic.title
@@ -22,38 +22,48 @@ struct AppointmentDetailsFormData {
         self.notes = displayable.notes ?? ""
     }
 
-    func getFields(shouldAllowClient360Navigation: Bool) -> [GFField<AppointmentDetailsFormData>] {
-        var clientFields = [GFField<AppointmentDetailsFormData>]()
+    func getPage(shouldAllowClient360Navigation: Bool) -> GenericForm.Page<AppointmentDetailsFormData> {
+        let clientField: GenericForm.Field<AppointmentDetailsFormData> = {
+            if shouldAllowClient360Navigation {
+                let action = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
+                    Client360RouteDescriptor(clientID: self.clientId, clientName: self.clientName)
+                }, preferredPresentationStyle: .push)
+                return .actionText(id: "clientName",
+                                   title: AppointmentFormLabels.clientFieldTitle,
+                                   actionType: action,
+                                   keyPath: \.clientName)
+            } else {
+                return .text(id: "clientName",
+                             title: AppointmentFormLabels.clientFieldTitle,
+                             keyPath: \.clientName)
+            }
+        }()
 
-        if shouldAllowClient360Navigation {
-            clientFields.append(
-                .text(title: AppointmentFormLabels.clientFieldTitle,
-                      value: self.clientName,
-                      actionType: .routeDescriptorProvider(routeDescriptorFactory: { _ in
-                          Client360RouteDescriptor(clientID: self.clientId, clientName: self.clientName)
-                      }, preferredPresentationStyle: .push))
-            )
-        } else {
-            clientFields.append(
-                .text(title: AppointmentFormLabels.clientFieldTitle,
-                      keyPath: \.clientName)
-            )
-        }
-
-        clientFields.append(contentsOf: [
-                .text(title: AppointmentFormLabels.topicFieldTitle,
-                      keyPath: \.topic),
-                .text(title: AppointmentFormLabels.typeFieldTitle,
+        let sections: [GenericForm.Section<AppointmentDetailsFormData>] = [
+            .init(fields: [
+                .text(id: "store",
+                      title: AppointmentFormLabels.storeFieldTitle,
+                      keyPath: \.store)
+            ]),
+            .init(fields: [
+                clientField,
+                .text(id: "type",
+                      title: AppointmentFormLabels.typeFieldTitle,
                       keyPath: \.type),
-                .text(title: AppointmentFormLabels.storeFieldTitle,
-                      keyPath: \.store),
-                .text(title: AppointmentFormLabels.dateFieldTitle,
-                      keyPath: \.date),
-                .textArea(title: AppointmentFormLabels.notesFieldTitle,
-                          keyPath: \.notes)
-            ]
-        )
+                .text(id: "topic",
+                      title: AppointmentFormLabels.topicFieldTitle,
+                      keyPath: \.topic),
+                .text(id: "date",
+                      title: AppointmentFormLabels.dateFieldTitle,
+                      keyPath: \.date)
+            ]),
+            .init(fields: [
+                .text(id: "notes",
+                      title: AppointmentFormLabels.notesFieldTitle,
+                      keyPath: \.notes)
+            ])
+        ]
 
-        return clientFields
+        return GenericForm.Page(id: UUID().uuidString, sections: sections)
     }
 }

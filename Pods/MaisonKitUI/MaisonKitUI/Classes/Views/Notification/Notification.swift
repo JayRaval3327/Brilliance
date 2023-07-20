@@ -81,8 +81,7 @@ public struct Notification: View {
                 }
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(alignment: .top) {
-                        Text(self.title)
-                            .style("title")
+                        Text.title(self.title)
                         Spacer()
                         HStack(spacing: 0) {
                             MaisonKitImage(source: .styledImage(identifier: "icon-bullet"))
@@ -92,26 +91,17 @@ public struct Notification: View {
                         }
                     }
                     if let subtitle {
-                        Text(subtitle)
-                            .style("subtitle")
+                        Text.subtitle(subtitle)
                     }
                     HStack(alignment: .bottom, spacing: 0) {
                         VStack(alignment: .leading, spacing: 1) {
                             ForEach(self.infos) { item in
-                                StylableGroup("info") {
-                                    HStack(spacing: 2) {
-                                        Text(item.title)
-                                            .style("subtitle")
-                                        Text(item.label)
-                                            .style("title")
-                                    }
-                                }
+                                Info(label: item.title, value: item.label)
                             }
                         }
                         .layoutPriority(1)
                         Spacer()
-                        Text(self.date)
-                            .style("body")
+                        Text.body(self.date)
                     }
                 }
             }

@@ -6,8 +6,20 @@
 //
 
 import Foundation
+import MaisonKit
+import MaisonKitUI
 
-
-struct ClientOpportunitiesDisplayable {
+struct ClientOpportunitiesDisplayable: Codable {
     
+    let opportunities: [ClientOpportunity]
+
+    public init(opportunities: [ClientOpportunity] = []) {
+        self.opportunities = opportunities
+    }
+}
+
+extension ClientOpportunitiesDisplayable {
+    static var loading: Self {
+        return ClientOpportunitiesDisplayable(opportunities: [ClientOpportunity(closeDate: UTCDate(value: .now), id: "loading Content", name: "loading Content")])
+    }
 }

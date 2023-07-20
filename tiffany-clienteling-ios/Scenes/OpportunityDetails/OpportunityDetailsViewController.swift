@@ -1,0 +1,46 @@
+// 
+//  OpportunityDetailsViewController.swift
+//  tiffany-clienteling-ios
+//
+//  Created by Jay Raval on 2023-06-23.
+//
+
+import UIKit
+import MaisonKit
+import StylableSwiftUI
+
+final class OpportunityDetailsViewController: StylableViewController<OpportunityDetailsView> {
+
+    var viewModel: OpportunityDetailsViewModel! {
+        didSet {
+            self.childView = OpportunityDetailsView(viewModel: viewModel)
+        }
+    }
+    
+    private enum Labels {
+        static let title = MKLocalizedString("opportunities.details.title", comment: "")
+    }
+    
+    private var task: Task<Void, Never>?
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        let iconIdentifier = self.buildStylistIdentifier(identifier: "icon-edit")
+        self.setRightBarButtonItems([
+            NavigationButton(title: .image(.styledImage(identifier: iconIdentifier)),
+                             action: { [weak self] in
+                                 self?.viewModel.presentEditOpportunityForm()
+                             })
+        ])
+        self.title = Labels.title
+        viewModel.fetchForm()
+        viewModel.fetchProducts()
+    }
+    
+    private func buildStylistIdentifier(identifier: String) -> StylistIdentifier {
+        let navBarIdentifier: String = StylistIdentifier.buildFullIdentifier(for: "navbar", variant: nil)
+        let path = StylistIdentifier.Path(navBarIdentifier)
+        return StylistIdentifier(identifier).within(path)
+    }
+}

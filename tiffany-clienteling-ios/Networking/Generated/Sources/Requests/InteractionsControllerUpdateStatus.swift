@@ -12,15 +12,19 @@ import Moya
 struct InteractionsControllerUpdateStatus: TargetType {
     ///Interaction id.
     let interactionId: String
+    let contentType: String
     let body: PatchInteractionBody
 
-    init(interactionId: String, body: PatchInteractionBody) {
+    init(interactionId: String, contentType: String = "application/json", body: PatchInteractionBody) {
         self.interactionId = interactionId
+        self.contentType = contentType
         self.body = body
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

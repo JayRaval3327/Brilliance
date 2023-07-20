@@ -65,8 +65,8 @@ public struct BadgeButton: View {
                                height: Constants.iconSize)
                         .offset(y: -Constants.iconSize/2)
                     Group {
-                        Text(verbatim: self.title).style("title")
-                        Text(verbatim: self.subtitle).style("subtitle")
+                        Text.title(self.title)
+                        Text.subtitle(self.subtitle)
                         MaisonKitImage(source: .styledImage(identifier: "icon-up"))
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 10, height: 10)

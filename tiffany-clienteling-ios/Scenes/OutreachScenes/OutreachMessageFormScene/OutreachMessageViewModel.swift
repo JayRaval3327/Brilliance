@@ -43,12 +43,12 @@ struct OutreachViewConfigurator {
 }
 
 final class OutreachMessageViewModel: ObservableObject {
-
+    
     private enum Labels {
         static let editEmailNoticeText = MKLocalizedString("outreach.template-preview.email-notice.title",
                                                            comment: "A title to show above the email to tell the user they can edit it on the next step")
     }
-
+    
     private let outreachType: OutreachType
     private let initialAssetURLs: [URL]
     private var assetURLs: [URL]
@@ -58,18 +58,18 @@ final class OutreachMessageViewModel: ObservableObject {
     private let onDone: OutreachCallback
     private var actionPerformer: OutreachActionPerformer?
     private let router: OutreachMessageFormRouter
-
+    
     @Published var subject: String
     @Published var message: String
     @Published private(set) var isValidForm = false
-   
+    
     private var viewConfigurator: OutreachViewConfigurator {
         if self.templateContentType == .html {
             return .htmlContentTypeViewConfigurator
         }
         return [.email, .outlook].contains(self.outreachType) ? .default : .noSubjectViewConfigurator
     }
-
+    
     private let template: Template?
     var templateContentType: Template.ContentType {
         return self.template?.contentType ?? .text
@@ -77,33 +77,33 @@ final class OutreachMessageViewModel: ObservableObject {
     var shouldShowSubject: Bool {
         return self.viewConfigurator.showSubject
     }
-
+    
     var messageFieldType: OutreachViewConfigurator.MessageType {
         return self.viewConfigurator.messageType
     }
-
+    
     var isSubjectEditable: Bool {
         return self.templateContentType == .text
     }
-
+    
     var isSubjectRequired: Bool {
         return self.validator.isSubjectRequired(for: self.outreachType, templateContentType: self.templateContentType)
     }
-
+    
     var isMessageRequired: Bool {
         return self.validator.isMessageRequired(for: self.outreachType)
     }
-
+    
     var noticeText: String? {
         let isHtml = self.template?.contentType == .html
         let isEmail = self.outreachType == .email
         return (isHtml && isEmail) ? Labels.editEmailNoticeText : nil
     }
-
+    
     var shouldPresentInstructions: Bool {
         return !self.outreachType.getInstructions(hasImagesToShare: !self.assetURLs.isEmpty).isEmpty
     }
-
+    
     var isBodyHTML: Bool {
         return self.templateContentType == .html
     }
@@ -129,7 +129,7 @@ final class OutreachMessageViewModel: ObservableObject {
         self.router = router
         self.setupValidFormListener()
     }
-
+    
     private func setupValidFormListener() {
         self.$message.combineLatest(self.$subject).flatMap { [weak self, outreachType] in
             Just($0)
@@ -143,7 +143,7 @@ final class OutreachMessageViewModel: ObservableObject {
         }
         .assign(to: &self.$isValidForm)
     }
-
+    
     func didTapSendMessage() {
         self.actionPerformer = OutreachActionPerformer(outreachType: self.outreachType,
                                                        template: self.template,
@@ -152,7 +152,7 @@ final class OutreachMessageViewModel: ObservableObject {
                                                        subject: self.subject,
                                                        message: self.message,
                                                        onDone: self.onDone)
-
+        
         if let outreachItem = self.actionPerformer?.performAction() {
             // present SMS/Mail
             let onDoneClosure: (CancellableResult) -> Void = { [outreachType, clientId, template, onDone] result in
@@ -170,7 +170,7 @@ final class OutreachMessageViewModel: ObservableObject {
                                                 onDone: onDoneClosure)
             case .sms(let message):
                 self.router.presentSMSComposer(messageData: MaisonKit.MessageData(recipients: [message.recipient],
-                                                                        content: message.message),
+                                                                                  content: message.message),
                                                onDone: onDoneClosure)
             }
         }
@@ -197,6 +197,7 @@ final class OutreachMessageViewModel: ObservableObject {
         self.router.presentAssetSelection { [weak self] urls in
             guard let self else { return }
             self.assetURLs = self.initialAssetURLs + urls
+            ImageCache.shared.saveCaches(self.assetURLs)
             self.goToNextScreen()
         }
     }

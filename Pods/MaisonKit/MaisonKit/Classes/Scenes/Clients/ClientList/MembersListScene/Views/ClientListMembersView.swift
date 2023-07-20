@@ -54,6 +54,7 @@ public struct ClientListMembersView: View {
                                emptyMembersViewModel: self.viewModel.getEmptyMembersViewModel(),
                                headerText: displayable.listInfo.subtitle,
                                onSortButtonTapped: self.viewModel.shouldShowSortButton ? self.viewModel.presentSortScreen : nil,
+                               onFilterButtonTapped: self.viewModel.shouldShowFilterButton ? self.viewModel.presentFiltersScreen : nil,
                                onDelete: self.viewModel.presentDeleteMemberConfirmation(at:),
                                onSelect: self.viewModel.didSelectListMember(_:),
                                onQuickActionTapped: self.viewModel.handleActionType(action:),
@@ -76,6 +77,7 @@ private extension ClientListView {
                        isEditable: false,
                        emptyMembersViewModel: AuxiliaryViewModel(),
                        onSortButtonTapped: nil,
+                       onFilterButtonTapped: nil,
                        onDelete: { _ in },
                        onSelect: nil,
                        onQuickActionTapped: nil)

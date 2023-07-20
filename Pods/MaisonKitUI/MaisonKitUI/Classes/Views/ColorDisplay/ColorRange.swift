@@ -41,9 +41,8 @@ public struct ColorRange: View {
                 }
                 if self.availableColors.count > self.numberOfItemsToDisplay {
                     StylableGroup("info") {
-                        Text(String(format: self.additionalItemsFormat,
-                                    "\(self.availableColors.count - self.numberOfItemsToDisplay)"))
-                            .style("title")
+                        Text.title(String(format: self.additionalItemsFormat,
+                                          "\(self.availableColors.count - self.numberOfItemsToDisplay)"))
                     }
                 }
             }

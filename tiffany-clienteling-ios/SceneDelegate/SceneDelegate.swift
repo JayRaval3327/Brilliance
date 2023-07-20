@@ -15,7 +15,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     var appCoordinator: AppCoordinator?
     var toastViewPresenter: ToastViewPresenter?
-    private var stylist: Stylist?
+    var stylist: Stylist?
+    var styleContainer: UIKitStyleContainer?
+    var alertPresenter: AlertPresenter?
 
     // To be removed. temporary code until we place notification center in the correct place.
     @Inject var notificationCenterAdapter: NotificationCenterAdapter
@@ -27,16 +29,23 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
         guard let windowScene = (scene as? UIWindowScene), !isRunningTests() else { return }
-        
+
         self.window = UIWindow(windowScene: windowScene)
-        
+
         let registry = SceneRegistry()
-        MaisonKit.initialize(sceneRegistry: registry, appGroup: AppGroup.identifier)
-    
+        MaisonKit.initialize(sceneRegistry: registry)
+
         self.setupFeatureFlags()
 
         let stylist = self.createStylist()
         let styleContainer = UIKitStyleContainer.create(with: stylist)
+
+        styleContainer.addProperty(identifier: "form-type-toggle/toggle") {
+            [.backgroundColor(UIColor(Color(hex: "0ABAB5")))]
+        }
+
+        self.styleContainer = styleContainer
+        
         let webstylist = self.setupWebStylist(with: stylist)
         
         let factory = SceneFactory(stylist: stylist, styleContainer: styleContainer, webStylist: webstylist, registry: registry)
@@ -48,7 +57,11 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                                           onDone: descriptor.onDone,
                                           onCancel: descriptor.onCancel)
         }
-        MaisonKitUser.currentLoggedInUser = MaisonKit.User(id: UUID().uuidString, email: "", name: "", role: nil, store: nil, contact: nil, displayFields: [])
+        
+        registry.registerScene { (descriptor: SMSComposerRouteDescriptor) in
+            return SMSComposerScene(messageData: MessageData(from: descriptor.messageData), onDone: descriptor.onDone)
+        }
+
         let createMainController: () -> UIViewController = {
             let controller = self.createMainController(factory: factory, styleContainer: styleContainer)
             // Configure the InboundItemHandler to handle notifications when the user is logged in only
@@ -60,26 +73,22 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let tokenEndpoint = URL(string: Config.default.tokenURL)!
         MaisonKitAuth.configure(withAuthURL: authorizationEndpoint, tokenURL: tokenEndpoint)
 
-//        let createLoginController: (AuthenticationDelegate) -> UIViewController = { delegate in
-//            return self.createLoginController(factory: factory, delegate: delegate)
-//        }
+        let createLoginController: (AuthenticationDelegate) -> UIViewController = { delegate in
+            return self.createLoginController(factory: factory, delegate: delegate)
+        }
 
         self.setupLogoutListeners()
         UNUserNotificationCenter.current().delegate = self
 
-//        self.appCoordinator = AppCoordinator(window: self.window,
-//                                             stylist: stylist,
-//                                             delegate: self,
-//                                             loginControllerFactory: createLoginController,
-//                                             mainControllerFactory: createMainController)
-
-        /// temporary code to remove once  authentication is established
-        self.window?.rootViewController = createMainController()
-        self.window?.makeKeyAndVisible()
-
-        if let window = self.window {
+        self.appCoordinator = AppCoordinator(window: self.window,
+                                             stylist: stylist,
+                                             delegate: self,
+                                             loginControllerFactory: createLoginController,
+                                             mainControllerFactory: createMainController)
+        if let window {
             self.toastViewPresenter = ToastViewPresenter(window: window, windowScene: windowScene, stylist: stylist, sceneFactory: factory)
             self.toastViewPresenter?.listenToToasts()
+            self.alertPresenter = AlertPresenter(windowScene: windowScene, sceneFactory: factory)
         }
 
         // Handle notifications when the app is launched from tapping a notification
@@ -105,13 +114,14 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let stylist = Stylist.create()
         self.stylist = stylist
         let currentTheme = UserDefaults.standard.string(forKey: .userDefaultsSelectedThemeKey)
-        if currentTheme == ThemeDisplayable.Theme.dark.identifier {
-            self.setDarkTheme()
-        } else if currentTheme == ThemeDisplayable.Theme.light.identifier {
-            self.setLightTheme()
-        } else {
-            self.setSystemDefaultTheme()
-        }
+        self.setLightTheme()
+//        if currentTheme == ThemeDisplayable.Theme.dark.identifier {
+//            self.setDarkTheme()
+//        } else if currentTheme == ThemeDisplayable.Theme.light.identifier {
+//            self.setLightTheme()
+//        } else {
+//            self.setSystemDefaultTheme()
+//        }
         return stylist
     }
 }
@@ -179,7 +189,7 @@ private extension SceneDelegate {
                 self.buildClientsTab(factory: factory),
 //                self.buildDashboardTab(factory: factory),
 //                self.buildCatalogTab(factory: factory),
-//                self.buildSettingsTab(factory: factory)
+                self.buildSettingsTab(factory: factory)
             ]
             if Features.manager.isEnabled(.bookAnAppointment) {
                 return [
@@ -245,5 +255,33 @@ extension SceneDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         self.handleNotification(content: response.notification.request.content)
         completionHandler()
+    }
+}
+
+extension Mirror {
+    static func match<T>(for thing: Any,
+                         name: String,
+                         matching: T.Type = T.self) -> T? {
+        return Mirror(reflecting: thing).children.first { $0.label == name }?.value as? T
+    }
+    func match<T>(name: String,
+                  matching: T.Type = T.self) -> T? {
+        self.children.first { $0.label == name }?.value as? T
+    }
+}
+
+extension MessageData {
+    private struct Constants {
+        static let messageContentKey = "content"
+        static let messageRecipientsKey = "recipients"
+    }
+    
+    init(from messageData: MaisonKit.MessageData) {
+        let reflection = Mirror(reflecting: messageData)
+        let message: String = reflection.match(name: Constants.messageContentKey) ?? ""
+        let recipients: [String] = reflection.match(name: Constants.messageRecipientsKey) ?? []
+        self.init(recipients: recipients,
+                  content: message,
+                  assets: ImageCache.shared.getCurrentImageDatas())
     }
 }

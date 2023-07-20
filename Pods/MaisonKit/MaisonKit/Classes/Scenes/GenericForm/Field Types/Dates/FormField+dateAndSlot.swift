@@ -120,10 +120,9 @@ private struct DateAndSlotFormField<Object>: View {
                                         error: self.error,
                                         noValue: self.subject.value[keyPath: self.keyPath] == nil),
                   message: self.availableSlotsStatus.errorDescription ?? self.error?.message) {
-            FormTypeValue(title: self.titleForValue(subject.value[keyPath: self.keyPath]),
-                          icon: .styledImage(identifier: "icon-right"))
+            FormTypePicklist(title: self.titleForValue(subject.value[keyPath: self.keyPath]),
+                             trailingIcon: .styledImage(identifier: "icon-right"))
             .padding(.horizontal, 10)
-            .contentShape(Rectangle())
             .onTapGesture {
                 if case .found(let availableSlotsData) = self.availableSlotsStatus {
                     self.presentScene(availableSlotsData: availableSlotsData)

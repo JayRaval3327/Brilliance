@@ -6,11 +6,13 @@ struct MemberListScene: Scene {
 
     let listId: String
     let listType: String
+    let sectionID: String?
     let onDeleted: ((UIViewController) -> Void)?
 
-    init(listId: String, listType: String, onDeleted: ((UIViewController) -> Void)?) {
+    init(listId: String, listType: String, sectionID: String?, onDeleted: ((UIViewController) -> Void)?) {
         self.listId = listId
         self.listType = listType
+        self.sectionID = sectionID
         self.onDeleted = onDeleted
     }
 
@@ -24,6 +26,7 @@ struct MemberListScene: Scene {
 
         controller.viewModel = MemberListViewModel(listId: self.listId,
                                                    listType: self.listType,
+                                                   sectionID: self.sectionID,
                                                    router: router,
                                                    onDeleted: { [weak controller] in
                                                     guard let controller = controller else { return }

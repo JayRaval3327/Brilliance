@@ -10,14 +10,18 @@ import Moya
 /// @summary Create a client list.
 /// @description Create a client list.
 struct ClientListsControllerCreate: TargetType {
+    let contentType: String
     let body: CreateClientList
 
-    init(body: CreateClientList) {
+    init(contentType: String = "application/json", body: CreateClientList) {
+        self.contentType = contentType
         self.body = body
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

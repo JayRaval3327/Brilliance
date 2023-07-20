@@ -7,7 +7,6 @@ import StylableSwiftUI
 public struct FormTypeSelect: View {
 
     @Environment(\.isEnabled) private var isEnabled
-    @Environment(\.formTypeSelectStyle) private var style
 
     private let title: String
     private let isSelected: Bool
@@ -15,6 +14,7 @@ public struct FormTypeSelect: View {
     private let image: (any View)?
     private let badge: String?
     private let tag: (any View)?
+    private let showDivider: Bool
     private let onTap: () -> Void
 
     /// Creates a new `FormTypeSelect` instance
@@ -25,6 +25,7 @@ public struct FormTypeSelect: View {
     ///   - image: optional. an image to show leading to the title
     ///   - badge: optional. a badge to show next to the title
     ///   - tag: the tag view builder to show at the row traling
+    ///   - showDivider: Whether or not to show a divider after this field. Defaults to `true` you might want to hide the divider if this is the last field in your form.
     ///   - onTap: a closure to invoke when this raw is tapped
     public init(title: String,
                 isSelected: Bool,
@@ -32,6 +33,7 @@ public struct FormTypeSelect: View {
                 image: ImageSource? = nil,
                 badge: String? = nil,
                 tag: (any View)? = nil,
+                showDivider: Bool = true,
                 onTap: @escaping () -> Void) {
         self.title = title
         self.isSelected = isSelected
@@ -40,6 +42,7 @@ public struct FormTypeSelect: View {
         self.badge = badge
         self.tag = tag
         self.onTap = onTap
+        self.showDivider = showDivider
     }
 
     /// Creates a new `FormTypeSelect` instance
@@ -50,6 +53,7 @@ public struct FormTypeSelect: View {
     ///   - color: color to show leading to the title
     ///   - badge: optional. a badge to show next to the title
     ///   - tag: the tag view builder to show at the row traling
+    ///   - showDivider: Whether or not to show a divider after this field. Defaults to `true` you might want to hide the divider if this is the last field in your form.
     ///   - onTap: a closure to invoke when this raw is tapped
     public init(title: String,
                 isSelected: Bool,
@@ -57,6 +61,7 @@ public struct FormTypeSelect: View {
                 color: Color,
                 badge: String? = nil,
                 tag: (any View)? = nil,
+                showDivider: Bool = true,
                 onTap: @escaping () -> Void) {
         self.title = title
         self.isSelected = isSelected
@@ -64,6 +69,7 @@ public struct FormTypeSelect: View {
         self.image = color
         self.badge = badge
         self.tag = tag
+        self.showDivider = showDivider
         self.onTap = onTap
     }
 
@@ -71,21 +77,19 @@ public struct FormTypeSelect: View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "form-type-select",
                                                             variant: FormTypeState.state(isEnabled: self.isEnabled,
                                                                                          isSelected: self.isSelected))) {
-            Button {
-                self.onTap()
-            } label: {
-                self.style.makeBody(configuration: FormTypeSelectStyleConfiguration(
-                    title: self.title,
-                    isSelected: self.isSelected,
-                    subtitle: self.subtitle,
-                    image: self.image,
-                    badge: self.badge,
-                    tag: self.tag))
-                .eraseToAnyView()
-                .contentShape(Rectangle())
-                .padding(.vertical, 7)
-                .style("background")
+            VStack(spacing: 0) {
+                FormTypeSelectLabel(title: self.title,
+                                    isSelected: self.isSelected,
+                                    subtitle: self.subtitle,
+                                    image: self.image,
+                                    badge: self.badge,
+                                    tag: self.tag,
+                                    onTap: self.onTap)
+                .padding(.vertical, 4)
+                Divider()
+                    .opacity(self.showDivider ? 1 : 0)
             }
+            .style("background")
         }
     }
 }
@@ -103,12 +107,16 @@ struct FormTypeSelect_Previews: PreviewProvider {
                                    badge: "(1)",
                                    tag: Tag(title: "Tag").tagStyle(.secondary),
                                    onTap: {})
-                    FormTypeSelect(title: "Very long title very long title",
+                    FormTypeSelect(title: "Very",
                                    isSelected: true,
                                    subtitle: "Description",
                                    image: .system(name: "star"),
                                    badge: "(1)",
-                                   tag: Tag(title: "Tag").tagStyle(.secondary),
+                                   tag: HStack {
+                        Tag(title: "Tag").tagStyle(.secondary)
+                        MaisonKitImage(source: .styledImage(identifier: "icon-check"))
+                            .frame(width: 20, height: 20)
+                    },
                                    onTap: {})
                     FormTypeSelect(title: "Very long title very long title",
                                    isSelected: false,
@@ -125,7 +133,7 @@ struct FormTypeSelect_Previews: PreviewProvider {
                                    tag: Tag(title: "Tag").tagStyle(.secondary),
                                    onTap: {})
                     .disabled(true)
-                    FormTypeSelect(title: "Title", isSelected: false, onTap: {})
+                    FormTypeSelect(title: "Title", isSelected: false, showDivider: false, onTap: {})
                 }
                 Section("Stack") {
                     FormTypeSelect(title: "Title",
@@ -152,6 +160,7 @@ struct FormTypeSelect_Previews: PreviewProvider {
                     .disabled(true)
                     FormTypeSelect(title: "Title",
                                    isSelected: false,
+                                   showDivider: false,
                                    onTap: {})
                 }
                 .formTypeSelectStyle(.stacked)

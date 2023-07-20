@@ -8,10 +8,14 @@ import Foundation
 
 struct DashboardSingleValueBar: Codable, Equatable {
 
+    enum DashboardSingleValueBarType: String, Codable, Equatable, CaseIterable {
+        case singleValueBar = "singleValueBar"
+    }
+
     let progressBarValue: DashboardSingleValueBarProgressValue
     let subtitle: String?
     let title: String
-    let type: DashboardType
+    let type: DashboardSingleValueBarType
     let value: TypedValue
 
     enum CodingKeys: String, CodingKey {
@@ -22,7 +26,7 @@ struct DashboardSingleValueBar: Codable, Equatable {
         case value = "value"
     }
 
-    init(progressBarValue: DashboardSingleValueBarProgressValue, subtitle: String? = nil, title: String, type: DashboardType, value: TypedValue) {
+    init(progressBarValue: DashboardSingleValueBarProgressValue, subtitle: String? = nil, title: String, type: DashboardSingleValueBarType, value: TypedValue) {
         self.progressBarValue = progressBarValue
         self.subtitle = subtitle
         self.title = title
@@ -35,7 +39,7 @@ struct DashboardSingleValueBar: Codable, Equatable {
         self.progressBarValue = try container.mkDecode(DashboardSingleValueBarProgressValue.self, forKey: .progressBarValue)
         self.subtitle = try container.mkDecodeIfPresent(String.self, forKey: .subtitle)
         self.title = try container.mkDecode(String.self, forKey: .title)
-        self.type = try container.mkDecode(DashboardType.self, forKey: .type)
+        self.type = try container.mkDecode(DashboardSingleValueBarType.self, forKey: .type)
         self.value = try container.mkDecode(TypedValue.self, forKey: .value)
     }
 }

@@ -10,14 +10,18 @@ import Moya
 /// @summary Create an appointment for the currently logged in user
 /// @description Create an appointment for the currently logged in user
 struct PostAppointmentsV1Appointments: TargetType {
-    let createAppointmentBody: CreateAppointmentBody
+    let contentType: String
+    let body: CreateAppointmentEventBody?
 
-    init(createAppointmentBody: CreateAppointmentBody) {
-        self.createAppointmentBody = createAppointmentBody
+    init(contentType: String = "application/json", body: CreateAppointmentEventBody?) {
+        self.contentType = contentType
+        self.body = body
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {
@@ -29,7 +33,7 @@ struct PostAppointmentsV1Appointments: TargetType {
     }
 
     var task: Task {
-        return .requestCustomJSONEncodable(self.createAppointmentBody, encoder: JSONEncoder.withISO8601Date)
+        return .requestCustomJSONEncodable(self.body, encoder: JSONEncoder.withISO8601Date)
     }
 
     var baseURL: URL {

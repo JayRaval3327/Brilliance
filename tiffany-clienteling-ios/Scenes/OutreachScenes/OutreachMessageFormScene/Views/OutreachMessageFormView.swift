@@ -88,10 +88,10 @@ struct OutreachMessageFormView: View {
                                text: self.$viewModel.message)
                 .frame(minHeight: 22)
         }
+        .styleInputContent(edges: [.top, .horizontal])
         .styleAsInputRow(isBlurred: self.viewModel.message.isEmpty)
     }
 }
-
 
 extension TextField where Label == Text {
     init(_ text: Binding<String>) {
@@ -184,4 +184,3 @@ extension View {
         self.styleAsInputRow(variant: isBlurred ? "blurred" : nil, includeDivider: includeDivider)
     }
 }
-

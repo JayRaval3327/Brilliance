@@ -203,17 +203,35 @@ private extension SelectionListItem {
 }
 
 private extension GenericForm.Field {
-    static func buildValidationClosureForDependentList<T, Value: Equatable, Key: Hashable>(validator: Validation<T>?,
-                                                                                           observedKeyPath: KeyPath<Object, Value?>,
-                                                                                           valueMap: @escaping ((Value) -> Key),
-                                                                                           itemDictionary: [Key: [SelectionListItem]],
-                                                                                           keyPath: KeyPath<Object, T>) -> ((Object) -> Bool)? {
+    static func buildValidationClosureForDependentList<Value: Equatable, Key: Hashable>(validator: Validation<SelectionListItem?>?,
+                                                                                        observedKeyPath: KeyPath<Object, Value?>,
+                                                                                        valueMap: @escaping ((Value) -> Key),
+                                                                                        itemDictionary: [Key: [SelectionListItem]],
+                                                                                        keyPath: KeyPath<Object, SelectionListItem?>) -> ((Object) -> Bool)? {
         guard let validator else { return nil }
         return { object in
             guard let value = object[keyPath: observedKeyPath] else { return true }
             let key = valueMap(value)
-            guard let available = itemDictionary[key] else { return false }
-            if available.isEmpty { return true }
+            guard let available = itemDictionary[key], !available.isEmpty else { return true }
+            let selectedValue = object[keyPath: keyPath]
+            if selectedValue == .dependentListNoItemSelected {
+                return validator.closure(nil)
+            } else {
+                return validator.closure(selectedValue)
+            }
+        }
+    }
+
+    static func buildValidationClosureForDependentList<Value: Equatable, Key: Hashable>(validator: Validation<[SelectionListItem]>?,
+                                                                                        observedKeyPath: KeyPath<Object, Value?>,
+                                                                                        valueMap: @escaping ((Value) -> Key),
+                                                                                        itemDictionary: [Key: [SelectionListItem]],
+                                                                                        keyPath: KeyPath<Object, [SelectionListItem]>) -> ((Object) -> Bool)? {
+        guard let validator else { return nil }
+        return { object in
+            guard let value = object[keyPath: observedKeyPath] else { return true }
+            let key = valueMap(value)
+            guard let available = itemDictionary[key], !available.isEmpty else { return true }
             let selectedValue = object[keyPath: keyPath]
             return validator.closure(selectedValue)
         }

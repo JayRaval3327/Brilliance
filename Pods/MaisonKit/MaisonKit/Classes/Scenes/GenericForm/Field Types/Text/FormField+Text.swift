@@ -82,7 +82,7 @@ public extension GenericForm.Field {
             }
         }
     }
-    
+
     /// Creates generic form text area with an ID
     /// - Parameters:
     ///   - id: The identifier for this field. This should be a unique identifier for the field in the form and usually is the field name.

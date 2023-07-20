@@ -12,7 +12,8 @@ import MaisonKit
 final class NotesAndPreferencesViewController: StylableViewController<NotesAndPreferencesView> {
 
     private enum Lables {
-        static let title = MKLocalizedString("Notes And Preferences", comment: "")
+        static let defaultNavigationBarTitle =  MKLocalizedString("client360.notes-and-preferences.navigationBar.title",
+                                                                  comment: "Title for the client 360 notes and preferences subview navigation bar")
     }
     
     var viewModel: NotesAndPreferencesViewModel! {
@@ -21,9 +22,19 @@ final class NotesAndPreferencesViewController: StylableViewController<NotesAndPr
         }
     }
 
+    private var task: Task<Void, Never>?
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.title = Lables.title
-        self.viewModel.fetchItems()
+        self.title = Lables.defaultNavigationBarTitle
+        self.task = Task {
+            await viewModel.fetchItems()
+            task = nil
+        }
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        self.task?.cancel()
     }
 }

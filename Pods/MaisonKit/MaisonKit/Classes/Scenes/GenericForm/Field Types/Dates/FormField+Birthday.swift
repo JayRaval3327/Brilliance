@@ -4,7 +4,7 @@ import Foundation
 import MaisonKitUI
 
 public extension GenericForm.Field {
-    
+
     /// Creates generic form birthday field. The birthday picker support only the Gregorian calendar.
     /// - Parameters:
     ///   - id:

@@ -104,6 +104,10 @@
 "calendar.todayButton.title" = "今天";
 /* An error to show when the device we are using does not have a camera but we are trying to show the camera feed */
 "camera.error.no-available-sources.title" = "此裝置沒有可用的攝影機，點擊任意位置關閉螢幕。";
+/* the title in a contextual menu to save all media when tapped */
+"catalog.contextual.menu.save.all.title" = "儲存所有媒體檔案";
+/* the title in a contextual menu to save only one media when tapped */
+"catalog.contextual.menu.save.one.title" = "儲存此媒體檔案";
 /* Title for the 'Filter all' button in the catalog view for showing the product list with the catalog products */
 "catalog.filter-all.button.title" = "全部篩選";
 /* The title for the catalog heading */
@@ -134,6 +138,12 @@
 "catalog.search.recently-searched.help.body" = "您可以使用產品名稱或產品 SKU 搜尋產品。";
 /* The navigation bar title on the global catalog search */
 "catalog.search.title" = "產品";
+/* Message to show on a toast view when a the pictures download has failed */
+"catalog.toast.error.pictures-download.title" = "儲存失敗";
+/* The title for the toast when a user has denied access to his photo library but the user change his mind and wants to open settings */
+"catalog.toast.instructions.settings.title" = "存取照片圖庫遭拒,請輕點以開啟設定";
+/* The title for the toast to tell the user saving is complete */
+"catalog.toast.saving.success.title" = "已成功儲存媒體檔案";
 /* Title for the 'View all' button in the catalog view for showing the product list based on the selected category */
 "catalog.view-all.button.title" = "查看全部";
 /* The action for the alert when a user has denied access to his photo but still want to save some in it */

@@ -10,8 +10,9 @@ extension NetworkAdapter {
     func getOutreachChannels(clientId: String, channelTypes: [OutreachChannels]) -> AnyPublisher<Result<OutreachSelectionDisplayable, ErrorDisplayable>, Error> {
         return self.networking.clientsControllerFindOutreachOne(clientId: clientId, channels: channelTypes)
             .unwrapDefaultSuccessResponse()
+            .map(\.data.result.channels)
             .mapToResultViewModel { channels in
-                return OutreachSelectionDisplayable(entries: channels.data.result.channels.compactMap { OutreachSelectionEntry(channel: $0) })
+                return OutreachSelectionDisplayable(entries: channels.compactMap { OutreachSelectionEntry(channel: $0) })
             }
     }
 
@@ -20,21 +21,28 @@ extension NetworkAdapter {
                                    additionalEntries: [OutreachSelectionEntry] = []) -> AnyPublisher<Result<OutreachSelectionDisplayable, ErrorDisplayable>, Error> {
         return self.networking.clientsControllerFindOutreachOne(clientId: clientID, channels: channelTypes)
             .unwrapDefaultSuccessResponse()
+            .map(\.data.result.channels)
             .mapToResultViewModel { channels in
-                let givenEntries = channels.data.result.channels.compactMap { OutreachSelectionEntry(channel: $0) }
+                var givenEntries = channels.compactMap { OutreachSelectionEntry(channel: $0) }
+                if let index = channels.firstIndex(where: { $0.type == .email }) {
+                    let channel = channels[index]
+                    if let recipients = channel.recipients {
+                        givenEntries.insert(.outlook(recipients: recipients, isPreferred: channel.isPreferred), at: index+1)
+                    }
+                }
                 return OutreachSelectionDisplayable(entries: givenEntries + additionalEntries)
             }
     }
 
-    func createInteraction(interaction: OutreachInteractionCreation, context: MKInteractionContext) -> VoidResultPublisher {
-        guard let dto = CreateInteractionV2(interaction: interaction, context: context) else {
+    func createOutreach(interaction: OutreachInteractionCreation) -> VoidResultPublisher {
+        guard let standartInteraction = CreateStandardInteraction(interaction: interaction) else {
             return Just(.failure(ErrorDisplayable(localizedDescription: MKLocalizedString("Unsupported interaction type",
                                                                                           comment: "Error to return when the interaction type is not supported"))))
-                .setFailureType(to: Error.self)
-                .eraseToAnyPublisher()
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
         }
-
-        return self.networking.interactionsControllerCreate(body: dto)
+        
+        return self.networking.interactionsControllerCreateV3(body: .createStandardInteraction(standartInteraction))
             .unwrapDefaultSuccessResponse()
             .onFinished { [weak self] in
                 self?.updateClientTimeline(for: interaction.clientId)
@@ -81,37 +89,21 @@ enum MKInteractionContext {
     case consultation
 }
 
-extension CreateInteractionV2 {
-    init?(interaction: OutreachInteractionCreation, context: MKInteractionContext) {
-        let metaData: InteractionV2CreationMetadata = {
-            switch context {
-            case .client360, .consultation:
-                return .interactionOutreachCreationMetadata(InteractionOutreachCreationMetadata(context: .outreachTemplate,
-                                                                             templateId: interaction.templateId))
-            case .productShare(let productId):
-                return .interactionProductShareCreationMetadata(InteractionProductShareCreationMetadata(context: .productShare,
-                                                                             productId: productId))
-            case .payByLink(let orderId):
-                return .interactionPayByLinkCreationMetadata(InteractionPayByLinkCreationMetadata(context: .paymentLink,
-                                                                         paymentLinkId: orderId))
-            case .curation(let curationID):
-                return .interactionProductCuratorCreationMetadata(InteractionProductCuratorCreationMetadata(context: .productCurator,
-                                                                                                            curationId: curationID,
-                                                                                                            productIds: []))
-            }
-        }()
+extension CreateStandardInteraction {
+    init?(interaction: OutreachInteractionCreation) {
 
-        guard let channel = InteractionChannel(interaction.channel) else {
+        guard let channel = StandardInteractionChannel(interaction.channel) else {
             return nil
         }
         self.init(channel: channel,
                   clientId: interaction.clientId,
                   datetime: ISO8601DateTime(value: interaction.date),
-                  metadata: metaData)
+                  metadata: .interactionOutreachCreationMetadata(InteractionOutreachCreationMetadata(context: .outreachTemplate)),
+                  type: .standardInteraction)
     }
 }
 
-extension InteractionChannel {
+extension StandardInteractionChannel {
     init?(_ from: OutreachType) {
         switch from {
         // TODO: Fix this when the server has support for facetime

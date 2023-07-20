@@ -40,6 +40,7 @@
 		<string>weixin</string>
 		<string>lineworks</string>
 		<string>line</string>
+		<string>ms-outlook</string>
 	</array>
 	<key>MAISON</key>
 	<string>$(MAISON)</string>
@@ -47,6 +48,18 @@
 	<dict>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>media.tiffany.com</key>
+			<dict>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+				<key>NSTemporaryExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+				<key>NSTemporaryExceptionMinimumTLSVersion</key>
+				<string>TLSv1.1</string>
+			</dict>
+		</dict>
 	</dict>
 	<key>RETURN_URL</key>
 	<string>$(RETURN_URL)</string>

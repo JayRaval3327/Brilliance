@@ -8,9 +8,13 @@ import Foundation
 
 struct DashboardMultiValueCircular: Codable, Equatable {
 
+    enum DashboardMultiValueCircularType: String, Codable, Equatable, CaseIterable {
+        case multiValueCircular = "multiValueCircular"
+    }
+
     let items: [DashboardMultiValueCircularItem]
     let title: String
-    let type: DashboardType
+    let type: DashboardMultiValueCircularType
 
     enum CodingKeys: String, CodingKey {
         case items = "items"
@@ -18,7 +22,7 @@ struct DashboardMultiValueCircular: Codable, Equatable {
         case type = "type"
     }
 
-    init(items: [DashboardMultiValueCircularItem], title: String, type: DashboardType) {
+    init(items: [DashboardMultiValueCircularItem], title: String, type: DashboardMultiValueCircularType) {
         self.items = items
         self.title = title
         self.type = type
@@ -28,6 +32,6 @@ struct DashboardMultiValueCircular: Codable, Equatable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.items = try container.mkDecode([DashboardMultiValueCircularItem].self, forKey: .items)
         self.title = try container.mkDecode(String.self, forKey: .title)
-        self.type = try container.mkDecode(DashboardType.self, forKey: .type)
+        self.type = try container.mkDecode(DashboardMultiValueCircularType.self, forKey: .type)
     }
 }

@@ -15,19 +15,23 @@ struct FormSchemaPage: Codable, Equatable {
     /// Translation key representing the form page title
     let pageTitle: String?
     let sections: [FormSchemaSection]
+    /// Inform if a page is skippable, meaning that all the fields on this page are optional or already pre-populated.
+    let skippable: Bool?
 
     enum CodingKeys: String, CodingKey {
         case pageId = "pageId"
         case pageSubtitle = "pageSubtitle"
         case pageTitle = "pageTitle"
         case sections = "sections"
+        case skippable = "skippable"
     }
 
-    init(pageId: Int, pageSubtitle: String? = nil, pageTitle: String? = nil, sections: [FormSchemaSection]) {
+    init(pageId: Int, pageSubtitle: String? = nil, pageTitle: String? = nil, sections: [FormSchemaSection], skippable: Bool? = nil) {
         self.pageId = pageId
         self.pageSubtitle = pageSubtitle
         self.pageTitle = pageTitle
         self.sections = sections
+        self.skippable = skippable
     }
 
     init(from decoder: Decoder) throws {
@@ -36,5 +40,6 @@ struct FormSchemaPage: Codable, Equatable {
         self.pageSubtitle = try container.mkDecodeIfPresent(String.self, forKey: .pageSubtitle)
         self.pageTitle = try container.mkDecodeIfPresent(String.self, forKey: .pageTitle)
         self.sections = try container.mkDecode([FormSchemaSection].self, forKey: .sections)
+        self.skippable = try container.mkDecodeIfPresent(Bool.self, forKey: .skippable)
     }
 }

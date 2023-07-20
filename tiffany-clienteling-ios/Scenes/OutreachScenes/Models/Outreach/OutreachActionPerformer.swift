@@ -140,7 +140,6 @@ struct OutreachActionPerformer {
     }
 }
 
-
 extension UIPasteboard {
 
     enum Labels {

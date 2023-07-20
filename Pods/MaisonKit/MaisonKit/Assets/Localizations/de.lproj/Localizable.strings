@@ -104,6 +104,10 @@
 "calendar.todayButton.title" = "Heute";
 /* An error to show when the device we are using does not have a camera but we are trying to show the camera feed */
 "camera.error.no-available-sources.title" = "Auf diesem Gerät ist keine Kamera verfügbar. Tippen Sie auf eine beliebige Stelle, um diesen Bildschirm zu schließen.";
+/* the title in a contextual menu to save all media when tapped */
+"catalog.contextual.menu.save.all.title" = "Alle Medien speichern";
+/* the title in a contextual menu to save only one media when tapped */
+"catalog.contextual.menu.save.one.title" = "Dieses Medium speichern";
 /* Title for the 'Filter all' button in the catalog view for showing the product list with the catalog products */
 "catalog.filter-all.button.title" = "Alle Filtern";
 /* The title for the catalog heading */
@@ -134,6 +138,12 @@
 "catalog.search.recently-searched.help.body" = "Sie können ein Produkt anhand seines Namens oder seiner SKU suchen.";
 /* The navigation bar title on the global catalog search */
 "catalog.search.title" = "Produkte";
+/* Message to show on a toast view when a the pictures download has failed */
+"catalog.toast.error.pictures-download.title" = "Speichern fehlgeschlagen";
+/* The title for the toast when a user has denied access to his photo library but the user change his mind and wants to open settings */
+"catalog.toast.instructions.settings.title" = "Zugriff auf den Fotoordner verweigert – tippen, um die Einstellungen zu öffnen";
+/* The title for the toast to tell the user saving is complete */
+"catalog.toast.saving.success.title" = "Medien erfolgreich gespeichert";
 /* Title for the 'View all' button in the catalog view for showing the product list based on the selected category */
 "catalog.view-all.button.title" = "Alle anzeigen";
 /* The action for the alert when a user has denied access to his photo but still want to save some in it */

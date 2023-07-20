@@ -87,3 +87,19 @@ struct PagedClientListsView: View {
         .padding(.horizontal)
     }
 }
+
+#if DEBUG
+struct PagedClientListsView_Preview: PreviewProvider {
+    static var previews: some View {
+        PagedClientListsView(clientLists: (1...7).map { index in
+            let image = ImageSource.url(MockData.getMockAssets().randomElement()!)
+            return ClientListDisplayable(id: "\(index)",
+                                         listInfo: .init(title: "Hello",
+                                                         subtitle: "world",
+                                                         backgroundImage: image,
+                                                         variant: nil))
+        }) { _ in }
+        .environmentObject(Stylist.create())
+    }
+}
+#endif

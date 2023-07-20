@@ -32,7 +32,7 @@ public struct Toast: View {
                     MaisonKitImage(source: icon)
                         .frame(width: 20, height: 20)
                 }
-                Text(self.message).style("title")
+                Text.title(self.message)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, 16)

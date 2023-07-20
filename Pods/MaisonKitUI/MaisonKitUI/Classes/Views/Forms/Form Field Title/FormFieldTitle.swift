@@ -46,8 +46,7 @@ public struct FormFieldTitle: View {
         StylableGroup("form-field-title") {
             HStack(spacing: 2) {
                 if let title {
-                    Text(title)
-                        .style("title")
+                    Text.title(title)
                 }
                 if self.showRequiredIndicator {
                     RequiredFieldIndicator()

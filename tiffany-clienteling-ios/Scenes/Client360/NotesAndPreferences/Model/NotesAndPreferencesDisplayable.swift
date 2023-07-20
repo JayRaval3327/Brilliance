@@ -17,7 +17,7 @@ struct NotesAndPreferencesDisplayable {
     
     struct Section: Identifiable {
         let id: String
-        let title: String
+        let title: String?
         let subtitle: String?
         let records: [Record]
     }
@@ -29,4 +29,16 @@ struct NotesAndPreferencesDisplayable {
     }
     
     let tabs: [Tab]
+}
+
+extension NotesAndPreferencesDisplayable {
+    static var loading: Self {
+        return NotesAndPreferencesDisplayable(tabs: [
+            Tab(id: "loading Content", title: "loading Content", sections: [
+                Section(id: "loading Content", title: "loading Content", subtitle: "loading Content", records: [
+                    Record(id: "loading Content", title: "loading Content", values: ["loading Content"])
+                ])
+            ])
+        ])
+    }
 }

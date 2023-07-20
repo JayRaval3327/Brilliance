@@ -19,7 +19,7 @@ public struct NestedFilter: FilterDisplayView {
     /// The title of the nested selection list page
     public let nestedListTitle: String
     /// The title format for the selected items
-    public let selectedItemsTitleFormat: String
+    public let selectedItemsTitleFormat: String?
     /// The empty title of the selected items.
     public let emptySelectedItemsTitle: String?
     /// Whether the text filter allows for more than one item to be selected at a time
@@ -39,7 +39,7 @@ public struct NestedFilter: FilterDisplayView {
     public init(id: FilterID,
                 filterItems: [NestedFilterListItem],
                 nestedListTitle: String,
-                selectedItemsTitleFormat: String,
+                selectedItemsTitleFormat: String?,
                 emptySelectedItemsTitle: String? = nil,
                 selectionMode: SelectionMode = .single,
                 required: Bool = false) {
@@ -55,18 +55,20 @@ public struct NestedFilter: FilterDisplayView {
     @ViewBuilder
     public func makeBody(selectedItems: Binding<SelectedFilters>,
                          totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
-                         onSelectedPresent: @escaping (SelectionListScene) -> Void) -> NestedFilterView {
-        NestedFilterView(
+                         stylistHostingPath: String?,
+                         onSelectedPresent: @escaping (AnyScene) -> Void) -> some View {
+        SelectionListItemNestedFilterView(
             filterItems: self.filterItems,
-            selectedItemIds: selectedItems.getFilterValues(filterId: self.filterId),
+            selectedItems: selectedItems.getFilterItems(filterId: self.filterId, options: self.filterItems),
             nestedListTitle: self.nestedListTitle,
-            selectedItemsTitle: self.getSelectedItemsTitle,
-            selectedItemsSubtitle: self.getSelectedItemsSubtitle,
+            selectedItemsTitle: self.getSelectedItemsTitle(selectedItems:),
+            selectedItemsSubtitle: self.getSelectedItemsSubtitle(selectedItems:),
             selectionMode: self.selectionMode,
             presentNestedSelectionList: {
                 let scene = self.getSelectionListScene(selectedItemIds: selectedItems.getFilterValues(filterId: self.filterId),
-                                                       totalItems: totalItems)
-                onSelectedPresent(scene)
+                                                       totalItems: totalItems,
+                                                       stylistHostingPath: stylistHostingPath)
+                onSelectedPresent(AnyScene(scene: scene))
             }
         )
     }
@@ -75,38 +77,44 @@ public struct NestedFilter: FilterDisplayView {
         return self.filterItems.filter { value.contains($0.id) }.map(\.title).first
     }
 
-    public func getSelectedItemsTitle(selectedItemIds: [FilterValue]) -> String? {
-        guard let firstValue = selectedItemIds.first,
-              let singular = self.getFilterItemTitle(value: firstValue) else {
+    private func getSelectedItemsTitle(selectedItems: [SelectionListItem]) -> String? {
+        guard let firstValue = selectedItems.first,
+              let singular = self.getFilterItemTitle(value: firstValue.id) else {
             return self.emptySelectedItemsTitle
         }
         // We want to show the title if it's only one, if it's more than one we show the format
-        if selectedItemIds.count == 1 {
+        if selectedItems.count == 1 {
             return singular
         } else {
-            return String(format: self.selectedItemsTitleFormat, selectedItemIds.count)
+            return self.selectedItemsTitleFormat.map { String(format: $0, selectedItems.count) }
         }
     }
 
-    public func getSelectedItemsSubtitle(selectedItemIds: [FilterValue]) -> String? {
-        guard selectedItemIds.count > 1 else {
+    private func getSelectedItemsSubtitle(selectedItems: [SelectionListItem]) -> String? {
+        // If there is only one selected item we don't show the subtitle
+        guard selectedItems.count > 1 else {
             return nil
         }
-        let selectedItemsTitles = self.filterItems.filter { selectedItemIds.contains($0.id) }.map(\.title)
-        return selectedItemsTitles.joined(separator: ", ")
+        let selectedItemsTitles = selectedItems.map(\.title)
+        return ListFormatter.localizedString(byJoining: selectedItemsTitles)
     }
 
     private func getSelectionListScene(selectedItemIds: Binding<[FilterValue]>,
-                                       totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?) -> SelectionListScene {
+                                       totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
+                                       stylistHostingPath: String?) -> StandardSelectionListScene {
         if let totalItems {
-            return self.getSelectionListSceneWithDataSource(selectedItemIds: selectedItemIds, totalItems: totalItems)
+            return self.getSelectionListSceneWithDataSource(selectedItemIds: selectedItemIds,
+                                                            totalItems: totalItems,
+                                                            stylistHostingPath: stylistHostingPath)
         } else {
-            return self.getSimpleSelectionListScene(selectedItemIds: selectedItemIds)
+            return self.getSimpleSelectionListScene(selectedItemIds: selectedItemIds,
+                                                    stylistHostingPath: stylistHostingPath)
         }
     }
 
-    private func getSimpleSelectionListScene(selectedItemIds: Binding<[FilterValue]>) -> SelectionListScene {
-        return SelectionListScene(
+    private func getSimpleSelectionListScene(selectedItemIds: Binding<[FilterValue]>,
+                                             stylistHostingPath: String?) -> StandardSelectionListScene {
+        return StandardSelectionListScene(
             items: self.filterItems,
             selection: Set(selectedItemIds.wrappedValue),
             selectionMode: self.selectionMode,
@@ -121,16 +129,13 @@ public struct NestedFilter: FilterDisplayView {
             },
             shouldShowToolbar: !self.required || self.selectionMode == .multiple,
             isRequired: self.required,
-            rowStylistIdentifier: { item in
-                let variant = item.isEnabled ? "radio-box-preview" : "radio-box-preview-disabled"
-                return StylistIdentifier.buildFullIdentifier(for: "input", variant: variant)
-            }
-        )
+            stylistHostingPath: stylistHostingPath)
     }
 
     private func getSelectionListSceneWithDataSource(selectedItemIds: Binding<[FilterValue]>,
-                                                     totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>) -> SelectionListScene {
-        return SelectionListScene(
+                                                     totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>,
+                                                     stylistHostingPath: String?) -> StandardSelectionListScene {
+        return StandardSelectionListScene(
             dataSource: NestedFilterDataSource(filterItems: self.filterItems,
                                                selectedItemIds: selectedItemIds,
                                                totalItems: totalItems),
@@ -146,11 +151,7 @@ public struct NestedFilter: FilterDisplayView {
             },
             shouldShowToolbar: !self.required || self.selectionMode == .multiple,
             isRequired: self.required,
-            rowStylistIdentifier: { item in
-                let variant = item.isEnabled ? "radio-box-preview" : "radio-box-preview-disabled"
-                return StylistIdentifier.buildFullIdentifier(for: "input", variant: variant)
-            }
-        )
+            stylistHostingPath: stylistHostingPath)
     }
 }
 
@@ -160,6 +161,14 @@ private extension Binding where Value == SelectedFilters {
             return self.wrappedValue[filterId] ?? []
         } set: { (newValue: [FilterValue]) in
             self.wrappedValue[filterId] = newValue
+        }
+    }
+
+    func getFilterItems(filterId: FilterID, options: [SelectionListItem]) -> Binding<[SelectionListItem]> {
+        return Binding<[SelectionListItem]> { () -> [SelectionListItem] in
+            return options.filter { self.wrappedValue[filterId]?.contains($0.id) ?? false }
+        } set: { (newValue: [SelectionListItem]) in
+            self.wrappedValue[filterId] = newValue.map { $0.id }
         }
     }
 }

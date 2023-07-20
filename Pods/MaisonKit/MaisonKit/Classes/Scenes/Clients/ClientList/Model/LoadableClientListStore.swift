@@ -24,6 +24,8 @@ public protocol LoadableClientListStoring {
     ///   - clientListId: the ID of the list to fetch members from
     ///   - tabID: the ID of the tab for which we want to load new members. Initially, this may be `nil` as we don't know if there
     ///   will be tabs or not when we request the data. However, after the first load, the tab ID may exist if we are loading the next page in a tab.
+    ///   - sectionID: Optional, A section identifier of the list.
+    ///   - selectedFilters: selectedFilters description
     ///   - sortBy: an optional order to order the members of the list by
     ///   - cursor: the cursor to use to aid in pagination. When a cursor is passed to the receiver, it should be used to fetch the page starting at that cursor.
     /// - Returns: A publisher that, when resolved, will return a `ResultState` of either `ClientListMemberState` or an `ErrorDisplayable`.
@@ -32,6 +34,8 @@ public protocol LoadableClientListStoring {
     @discardableResult
     func fetchClientListMembers(clientListId: ListID,
                                 tabID: String?,
+                                sectionID: String?,
+                                selectedFilters: SelectedFilters?,
                                 sortBy: SelectedSortValue?,
                                 cursor: String?) -> AnyPublisher<ResultState<ClientListMemberState, ErrorDisplayable>, Never>
 
@@ -45,17 +49,19 @@ public protocol LoadableClientListStoring {
     /// Note: This operation should only remove the client from the list and not delete the client itself.
     /// - Parameters:
     ///   - listId: The ID of the list we want to delete the member from
+    ///   - sectionID: The ID of the section, will exist if it's a non-personal list
     ///   - memberId: the ID of the client. This is not necessarily the "user ID" but most likely a unique identifier for the client in the given list.
     /// - Returns: A publisher that, when resolved, will return a `Result` of either `Void` or an `ErrorDisplayable`.
     /// This publisher cannot fail; failures should be mapped to the `ErrorDisplayable` state of the `Result`
-    func deleteClientListMember(listId: ListID, memberId: String) -> AnyPublisher<Result<Void, ErrorDisplayable>, Never>
+    func deleteClientListMember(listId: ListID, sectionID: String?, memberId: String) -> AnyPublisher<Result<Void, ErrorDisplayable>, Never>
 
     /// Update or create a client list with the given context. If the listId is also given, the list should be updated.
     /// - Parameters:
     ///   - listId: optional. the list ID to update.
+    ///   - sectionID: Optional, A section identifier of the upserted list
     ///   - context: The client list creation/edit context (static or otherwise)
     /// - Returns: a publisher whose output is a `Result` which contains the state of the client list after the upsert, or an error.
-    func upsertClientList(listId: ListID?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher
+    func upsertClientList(listId: ListID?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher
 
     /// Get the  cration form for a client list. If the listId is also given, the data should be filled as well.
     /// - Parameters:
@@ -115,6 +121,8 @@ public final class LoadableClientListStore: LoadableClientListStoring {
 
     public func fetchClientListMembers(clientListId: ListID,
                                        tabID: String?,
+                                       sectionID: String?,
+                                       selectedFilters: SelectedFilters?,
                                        sortBy: SelectedSortValue?,
                                        cursor: String?) -> AnyPublisher<ResultState<ClientListMemberState, ErrorDisplayable>, Never> {
         let storedValue = self.store.clientListsPublisher
@@ -128,7 +136,12 @@ public final class LoadableClientListStore: LoadableClientListStoring {
                 }
             }
 
-        let request = self.store.fetchClientListMembers(clientListId: clientListId, tabID: tabID, sortBy: sortBy, cursor: cursor)
+        let request = self.store.fetchClientListMembers(clientListId: clientListId,
+                                                        tabID: tabID,
+                                                        sectionID: sectionID,
+                                                        selectedFilters: selectedFilters,
+                                                        sortBy: sortBy,
+                                                        cursor: cursor)
             // We should be able to filter here by `isSuccess` but at the moment
             // when we create an empty list and then retrieve it, it doesn't return a
             // key for "members".
@@ -167,16 +180,16 @@ public final class LoadableClientListStore: LoadableClientListStoring {
             .eraseToAnyPublisher()
     }
 
-    public func deleteClientListMember(listId: ListID, memberId: String) -> AnyPublisher<Result<Void, ErrorDisplayable>, Never> {
+    public func deleteClientListMember(listId: ListID, sectionID: String?, memberId: String) -> AnyPublisher<Result<Void, ErrorDisplayable>, Never> {
         return self.store
-            .deleteClientListMember(listId: listId, memberId: memberId)
+            .deleteClientListMember(listId: listId, sectionID: sectionID, memberId: memberId)
             .catch { error in
                 return Just(.failure(ErrorDisplayable(error)))
         }.eraseToAnyPublisher()
     }
 
-    public func upsertClientList(listId: ListID?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
-        return self.store.upsertClientList(listId: listId, context: context)
+    public func upsertClientList(listId: ListID?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
+        return self.store.upsertClientList(listId: listId, sectionID: sectionID, context: context)
     }
 }
 

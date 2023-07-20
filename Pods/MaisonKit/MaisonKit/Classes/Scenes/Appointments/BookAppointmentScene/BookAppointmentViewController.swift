@@ -13,6 +13,8 @@ final class BookAppointmentViewController: StylableViewController<GenericFormVie
                                                          comment: "Title for the navigation bar button that cancel book an appointment form")
         static let nextButtonTitle = MKLocalizedString("book-appointment.navigationBar.trailing.next",
                                                        comment: "Title for the next button in book an appointment navigation bar")
+        static let saveButtonTitle = MKLocalizedString("book-appointment.navigationBar.trailing.save",
+                                                       comment: "Title for the save button in book an appointment navigation bar")
     }
 
     private var cancellables = Set<AnyCancellable>()
@@ -38,9 +40,21 @@ final class BookAppointmentViewController: StylableViewController<GenericFormVie
     }
 
     private func createSaveButton() {
-        self.viewModel.$isValidForm.sink { [weak self] isValid in
+        self.viewModel.$isValidForm.combineLatest(self.viewModel.$isSaving) .sink { [weak self] isValid, isSaving in
             guard let self = self else { return }
-            self.setRightBarButtonItem(NavigationButton(title: .text(Labels.nextButtonTitle), isEnabled: isValid, action: self.viewModel.didTapNext))
+            if self.viewModel.isClientAwarenessEnabled {
+                if isSaving {
+                    self.setRightBarButtonItem(.loading)
+                } else {
+                    self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveButtonTitle),
+                                                                isEnabled: isValid,
+                                                                action: self.viewModel.createAppointment))
+                }
+            } else {
+                self.setRightBarButtonItem(NavigationButton(title: .text(Labels.nextButtonTitle),
+                                                            isEnabled: isValid,
+                                                            action: self.viewModel.didTapNext))
+            }
         }.store(in: &self.cancellables)
     }
 }

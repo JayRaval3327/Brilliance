@@ -59,15 +59,18 @@ struct GaugeView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             BodyStatView(text: data.value ?? "")
+              
             TitleStatView(text: data.subtitle)
             HStack(alignment: .center, spacing: 46) {
                 CategoriesStatView(items: self.data.categories.map(\.category))
                 CircularProgressView(style: .multiValue(self.data.categories.map(\.circularProgressValue)), data: .init(lineWidth: self.lineWidth))
                     .frame(width: 129, height: 129)
             }
-            .padding(.horizontal)
+           
             .padding(.bottom, self.bottomPadding)
-        }.wrappedInStatView(variant: .circle)
+        }
+        .padding(.horizontal)
+        .wrappedInStatView(variant: .circle)
         
     }
 }
@@ -102,4 +105,3 @@ struct GaugeView_Previews: PreviewProvider {
         .environmentObject(Stylist.create())
     }
 }
-

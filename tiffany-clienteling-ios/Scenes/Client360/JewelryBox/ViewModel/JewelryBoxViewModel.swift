@@ -9,63 +9,102 @@ import Combine
 import MaisonKit
 import Biodag
 
-extension JewelryBoxDisplayable {
-    static var preview: Self {
-        let categories = ["All", "Necklaces", "Earrings", "Rings"].map { JewelryBoxDisplayable.Filter(id: $0, name: $0) }
-        return .init(filters: categories, purchases: [])
-    }
-}
-
 final class JewelryBoxViewModel: ObservableObject {
     
-    @Inject private var purchasesAdapter: ClientPurchasesAdapter
+    @Inject private var purchasesAdapter: JewelryBoxAdapter
     @Published private(set) var purchases = ResultState<JewelryBoxDisplayable, ErrorDisplayable>.waiting
-    @Published private(set) var stats = ResultState<JewelryBoxBreakdonDisplayable, ErrorDisplayable>.waiting
+    @Published private(set) var stats = ResultState<SpendingBreakdownDisplayable, ErrorDisplayable>.waiting
     @Published var selectedFilters: Set<JewelryBoxDisplayable.Filter> = []
     @Published private(set) var selectedSort: String?
 
-    private let clientId: String
+    private let clientID: String
     private let router: any JewelryBoxRouter
     
-    init(clientId: String, router: any JewelryBoxRouter) {
-        self.clientId = clientId
+    private var fetchTask: Task<Void, Never>?
+    
+    init(clientID: String, router: any JewelryBoxRouter) {
+        self.clientID = clientID
         self.router = router
+    }
+    
+    func fetchData() async {
+        self.fetchTask = Task {
+            await withThrowingTaskGroup(of: Void.self) { group in
+                group.addTask {
+                    try Task.checkCancellation()
+                    try await self.fetchStats()
+                }
+                group.addTask {
+                    try Task.checkCancellation()
+                    await self.fetchPurchases()
+                }
+            }
+        }
+        await fetchTask?.value
     }
     
     @MainActor
     func fetchPurchases() async {
         do {
-            try await Task.sleep(for: .seconds(1))
-            self.purchases = .found(.preview)
+            self.purchases = .loading(.loadingStateOrders)
+            let purchases = try await self.purchasesAdapter.getAllPurchasesForClient(filters: [],
+                                                                                     sort: self.selectedSort.map { .init(id: $0, title: "") },
+                                                                                     clientID: self.clientID)
+            self.purchases = .found(purchases)
         } catch {
             self.purchases = .failed(ErrorDisplayable(error))
         }
     }
     
     @MainActor
-    func fetchStats() async {
+    func fetchStats() async throws {
         do {
-//            try await Task.sleep(for: .milliseconds(500))
-            let breakdown = try await self.purchasesAdapter.getStatsForClient(clientId: self.clientId)
-            self.stats = .found(breakdown)
+            self.stats = .loading(.loadingStateDisplayable)
+            self.stats = try await .found(self.purchasesAdapter.getStatsForClient(clientID: self.clientID))
         } catch {
             self.stats = .failed(ErrorDisplayable(error))
         }
     }
     
+    func fetchAllData() {
+        self.fetchTask = Task {
+            await self.fetchData()
+            self.fetchTask = nil
+        }
+    }
+
     func openSortScreen() {
         self.router.presentPurchaseSort(
-            sortItems: (0...5).map { SortItem(id: "\($0)", title: "\($0)" ) },
+            sortItems: self.purchases.value?.sortItems ?? [],
             selectedSortValue: self.selectedSort) { [weak self] in
                 self?.selectedSort = $0
+                self?.fetchAllData()
             }
     }
     
+    var isSortEnabled: Bool {
+        guard let purchases = self.purchases.value else { return false }
+        return !purchases.sortItems.isEmpty
+    }
+
     func didTapFilter(_ filter: JewelryBoxDisplayable.Filter) {
         if self.selectedFilters.contains(filter) {
             self.selectedFilters.remove(filter)
         } else {
             self.selectedFilters.insert(filter)
         }
+    }
+    
+    func onDisappear() {
+        self.fetchTask?.cancel()
+    }
+    
+    func didTapOrder(order: JewelryBoxDisplayable.Order) {
+        self.router.presentOrderDetails(orderID: order.id)
+    }
+
+    deinit {
+//        self.fetchTask?.cancel()
+        print("VM DEINIT")
     }
 }

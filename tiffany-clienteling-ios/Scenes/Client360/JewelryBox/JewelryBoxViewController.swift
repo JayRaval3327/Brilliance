@@ -11,7 +11,8 @@ import MaisonKit
 final class JewelryBoxViewController: StylableViewController<JewelryBoxView> {
 
     enum Labels {
-        static let title = MKLocalizedString("jewelry-box.title", comment: "The title of the jewelry box screen")
+        static let title = MKLocalizedString("jewelry-box.title",
+                                             comment: "The title of the jewelry box screen")
     }
     
     var viewModel: JewelryBoxViewModel! {
@@ -23,5 +24,6 @@ final class JewelryBoxViewController: StylableViewController<JewelryBoxView> {
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.title
+        self.viewModel.fetchAllData()
     }
 }

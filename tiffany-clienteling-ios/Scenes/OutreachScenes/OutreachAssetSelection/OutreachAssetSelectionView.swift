@@ -37,11 +37,6 @@ struct OutreachAssetSelectionView: View {
             self.buildAssetSelection()
         }
         .edgesIgnoringSafeArea(.bottom)
-        .onAppear {
-            if PreviewManager.isRunningPreviews {
-                viewModel.fetchAssets()
-            }
-        }
     }
     
     private func buildAssetSelection() -> some View {
@@ -104,9 +99,77 @@ extension View {
     }
 }
 
+import Biodag
+import Combine
+
+// swiftlint:disable redundant_discardable_let
 struct OutreachAssetSelectionView_Previews: PreviewProvider {
     static var previews: some View {
-        OutreachAssetSelectionView(viewModel: OutreachAssetSelectionViewModel(onDone: { _ in }))
+        let _ = Features.manager.addFeatureFlag(Flag(name: .realtimeLocalizations, isEnabled: false))
+        let viewModel = OutreachAssetSelectionViewModel(onDone: { _ in })
+        OutreachAssetSelectionView(viewModel: viewModel)
             .environmentObject(Stylist.create())
+//            .inject {
+//                Module { MockAdapter() as CustomOutreachAdapter }
+//            }
+            .onAppear {
+                viewModel.fetchAssets()
+            }
+    }
+    
+    struct MockAdapter: AssetSelectionAdapter {
+        func getAssetLibrary() -> AnyPublisher<Result<MaisonKit.ChooseAssetsDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+            let urls = MockData.getMockImages()
+            return Just(
+                .success(
+                    ChooseAssetsDisplayable(
+                        assets: urls.map {
+                            .init(id: $0.absoluteString,
+                                  asset: .image(source: .url($0)))
+                        },
+                        selectedAssetsIds: [])
+                )
+            )
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
+        }
+    }
+}
+final class MockData {
+    static func getMockImages() -> [URL] {
+        return [
+            "https://i.postimg.cc/gjR5gS5B/Rectangle-14.png",
+            "https://i.postimg.cc/hjXNdP0n/Rectangle-15.png",
+            "https://i.postimg.cc/Sxq0v4mL/Rectangle-16.png",
+            "https://i.postimg.cc/nLcyn1jC/Rectangle-17.png",
+            "https://i.postimg.cc/YSnJ0mY8/Rectangle-18.png",
+            "https://i.postimg.cc/w38239ww/Rectangle-19.png",
+            "https://i.postimg.cc/50DTqdPC/Rectangle-20.png",
+            "https://i.postimg.cc/sgcFFL2k/Rectangle-21.png",
+            "https://i.postimg.cc/vH5FhTwH/Rectangle-22.png",
+            "https://i.postimg.cc/ryB25WbP/Rectangle-23.png",
+            "https://i.postimg.cc/59YMHpPz/Rectangle-24.png",
+            "https://i.postimg.cc/hv7MSX1J/Rectangle-25.png"
+        ]
+            .map { URL(string: $0)! }
+    }
+    
+    static func getMockAssets() -> [URL] {
+        return [
+            "https://i.postimg.cc/Pr2DJm2B/Rectangle-14.png",
+            "https://i.postimg.cc/XvTd34Qq/Rectangle-15.png",
+            "https://i.postimg.cc/SRGMW8qY/Rectangle-16.png",
+            "https://i.postimg.cc/6QG4MFtX/Rectangle-17.png",
+            "https://i.postimg.cc/Hsp5TS4w/Rectangle-18.png",
+            "https://i.postimg.cc/nhhvGdXF/Rectangle-19.png",
+            "https://i.postimg.cc/d1rdVpxB/Rectangle-20.png",
+            "https://i.postimg.cc/K8ptqnTn/Rectangle-21.png",
+            "https://i.postimg.cc/Vvwtr4yc/Rectangle-22.png",
+            "https://i.postimg.cc/y6hc4q96/Rectangle-23.png",
+            "https://i.postimg.cc/HLJXfV0F/Rectangle-24.png",
+            "https://i.postimg.cc/ZKZPCYZy/Rectangle-25.png"
+
+        ]
+            .map { URL(string: $0)! }
     }
 }

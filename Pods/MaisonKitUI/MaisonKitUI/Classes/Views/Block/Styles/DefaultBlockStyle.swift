@@ -16,6 +16,8 @@ public struct DefaultBlockStyle: BlockStyle {
             configuration.title
             configuration.subtitle
         }
+        // this was added previously on each Block element, and moved here since it's not relevant anymore for the .icon styleConfiguration.
+        .padding(5)
     }
 }
 

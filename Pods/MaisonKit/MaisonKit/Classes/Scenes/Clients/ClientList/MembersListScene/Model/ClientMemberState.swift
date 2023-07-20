@@ -47,6 +47,17 @@ public enum ClientListMemberState {
         }
     }
 
+    var variant: String? {
+        switch self {
+        case .error(let listInfo, _):
+            return listInfo.variant
+        case .partial(let listInfo):
+            return listInfo.variant
+        case .total(let clientListDisplayable):
+            return clientListDisplayable.listInfo.variant
+        }
+    }
+
     var mode: ClientListMode {
         switch self {
         case .error, .partial:
@@ -76,6 +87,15 @@ public enum ClientListMemberState {
         case .classic(let members, _, _):
             guard let members else { return false }
             return !members.isEmpty
+        }
+    }
+
+    var filters: [FilterData] {
+        switch self {
+        case .total(let clientListDisplayable):
+            return clientListDisplayable.filters
+        default:
+            return []
         }
     }
 }

@@ -88,6 +88,8 @@
 "book-appointment.navigationBar.title" = "Book an Appointment";
 /* Title for the next button in book an appointment navigation bar */
 "book-appointment.navigationBar.trailing.next" = "Next";
+/* Title for the save button in book an appointment navigation bar */
+"book-appointment.navigationBar.trailing.save" = "Save";
 /* Title for done state in the edit button */
 "button.edit.done.title" = "Done";
 /* Title for edit state in the edit button */
@@ -105,7 +107,7 @@
 /* An error to show when the device we are using does not have a camera but we are trying to show the camera feed */
 "camera.error.no-available-sources.title" = "There is no camera available on this device, tap anywhere to close this screen.";
 /* the title in a contextual menu to save all media when tapped */
-"catalog.contextual.menu.save.all.title" = "Save all the media";
+"catalog.contextual.menu.save.all.title" = "Save all media";
 /* the title in a contextual menu to save only one media when tapped */
 "catalog.contextual.menu.save.one.title" = "Save this media";
 /* Title for the 'Filter all' button in the catalog view for showing the product list with the catalog products */
@@ -139,11 +141,11 @@
 /* The navigation bar title on the global catalog search */
 "catalog.search.title" = "Products";
 /* Message to show on a toast view when a the pictures download has failed */
-"catalog.toast.error.pictures-download.title" = "Failed to save the media";
+"catalog.toast.error.pictures-download.title" = "Failed to save";
 /* The title for the toast when a user has denied access to his photo library but the user change his mind and wants to open settings */
 "catalog.toast.instructions.settings.title" = "Access to the photo library denied, tap to open settings";
 /* The title for the toast to tell the user saving is complete */
-"catalog.toast.saving.success.title" = "Media saved with success";
+"catalog.toast.saving.success.title" = "Media saved successfully";
 /* Title for the 'View all' button in the catalog view for showing the product list based on the selected category */
 "catalog.view-all.button.title" = "View all";
 /* The action for the alert when a user has denied access to his photo but still want to save some in it */
@@ -168,6 +170,22 @@
 "choose-assets.save.error.message" = "Saving assets failed. Please try again.";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "Saving failed";
+/* A title present in the navigation bar of the client awareness screen which give the ability to contact a client when a change is made to their bookings to inform them */
+"client-awareness.view-model.navigation.title" = "Book an Appointment";
+/* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
+"client-awareness.view.banner.title" = "Your client has not provided a contact channel, you will need to contact them manually.";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "Continue without notifying the client about their booking.";
+/* The title of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.title" = "Notify my client.";
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "Select and send a message to your client about the changes to the booking.";
+/* The title of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.title" = "Do not notify my client.";
+/* The title of the button that is used to validate selection in the screen */
+"client-awareness.view.button.next-screen" = "NEXT";
+/* The title that details the client awareness function about contacting client when a change is made to their bookings */
+"client-awareness.view.heading.title" = "Client Notification";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "Create dynamic list";
 /* Title of the create list button */
@@ -204,6 +222,10 @@
 "client-list.empty.non-editable.subtitle" = "There are no clients in this list";
 /* The title of the empty view when the member's list is not editable */
 "client-list.empty.non-editable.title" = "No clients found";
+/* The text to show for the filter done button in client lists */
+"client-list.filters.done.title" = "Apply";
+/* The text to show for the filter button in client lists */
+"client-list.filters.title" = "Filters";
 /* Title for button when deleting a client list */
 "client-list.form.alert.delete-confirmation.button.title" = "Delete list";
 /* Message for the alert when deleting a list */
@@ -228,6 +250,8 @@
 "client-list.navigationBar.trailing.save" = "Save";
 /* The text to show for the sort done button in client lists */
 "client-list.sort.done.title" = "Done";
+/* The text to show for the filter button in client lists */
+"client-list.toolbar.filters.title" = "Filter";
 /* The text to show for the sort button in client lists */
 "client-list.toolbar.sort.title" = "Sort";
 /* Empty view button title when there are no lists */
@@ -480,6 +504,12 @@
 "confirm-delete-appointment.title" = "Cancel Appointment?";
 /* The title of the curator share search client navigation bar */
 "curator-share.navigationBar.title" = "Share Curation";
+/* The title of the button that reloads the dashboard */
+"dashboard.empty.reload-button.title" = "Reload";
+/* The subtitle for when the dashboard has no sections and shows an empty message */
+"dashboard.empty.subtitle" = "There are no dashboards available to display. Tap below to reload.";
+/* The title for when the dashboard has no sections */
+"dashboard.empty.title" = "No dashboards to display";
 /* The title for the dashboard filters done button */
 "dashboard.filters.done" = "Done";
 /* The title for the dashboard filters */
@@ -562,6 +592,8 @@
 "generic-form.field.date-and-slots.options.error.title" = "Error loading data, tap to try again";
 /* The default placeholder for date field in generic form */
 "generic-form.field.date.placeholder" = "Select a date";
+/* A default error title to show when loading failed for a field in a form */
+"generic-form.field.error.loading.title" = "An error occurred. Tap to retry.";
 /* The title for clear button in inline picklist generic form field */
 "generic-form.field.inline-picklist.clear-button.title" = "Clear";
 /* The title for done button in inline picklist generic form field */
@@ -598,9 +630,11 @@
 "generic-form.save.error.message" = "Saving form failed. Please try again.";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "Saving failed";
+/* The default error message to show on a selected client form field when validation fails */
+"generic-form.select-client.validation.error.message" = "Invalid value";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "No clients selected";
-/* The default error message to show on a selectedClients form field when validation fails */
+/* The default error message to show on a selected clients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "Invalid value";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "Invalid value";

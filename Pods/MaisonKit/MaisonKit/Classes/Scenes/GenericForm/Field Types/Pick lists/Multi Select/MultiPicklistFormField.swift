@@ -19,6 +19,7 @@ struct MultiPicklistFormField<Object>: View {
 
     @State private var selection: [SelectionListItem] = []
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.isLoading) private var isLoading
 
     init(fieldID: FieldID,
          title: String?,
@@ -60,7 +61,14 @@ struct MultiPicklistFormField<Object>: View {
                 return nil
             },
                              title: self.selectionTitle,
-                             trailingIcon: self.trailingIcon)
+                             trailing: {
+                if self.isLoading {
+                    SpinnerView().unredacted()
+                } else {
+                    self.trailingIcon.map { MaisonKitImage(source: $0) }
+                }
+            })
+            .redacted(self.isLoading)
             .padding(.horizontal, 10)
         }).onReceive(self.subject) { object in
             self.selection = object[keyPath: self.keyPath]

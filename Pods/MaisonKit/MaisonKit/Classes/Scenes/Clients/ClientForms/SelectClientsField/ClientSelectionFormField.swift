@@ -56,10 +56,8 @@ struct ClientSelectionFormField<Object>: View {
                   state: FormFieldState(error: self.error, value: self.selectedClientIDs, isEnabled: self.isEnabled),
                   message: self.error?.message,
                   content: {
-            FormTypeText(value: .constant(self.selectionTitle), icon: .styledImage(identifier: "icon-right"))
-                .disabled(true)
-                .padding(.horizontal, 8)
-                .contentShape(Rectangle())
+            FormTypePicklist(title: self.selectionTitle, trailingIcon: .styledImage(identifier: "icon-right"))
+                .padding(.horizontal, 10)
                 .onTapGesture {
                     self.onTap(self.getClientSelectionAction())
                 }

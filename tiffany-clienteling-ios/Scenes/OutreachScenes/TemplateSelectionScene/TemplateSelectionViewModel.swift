@@ -85,7 +85,7 @@ final class TemplateSelectionViewModel: ObservableObject {
                 // If the newly-filtered templates don't have the selected template
                 // available, return the selection to the default
                 let containsSelectedTemplate = templateSelectionData.availableTemplates
-                    .contains{ $0.id == self?.selectedTemplateId }
+                    .contains { $0.id == self?.selectedTemplateId }
                 if !containsSelectedTemplate {
                     self?.selectedTemplateId = Template.blankTemplate.id
                 }

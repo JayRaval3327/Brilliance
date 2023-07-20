@@ -7,6 +7,12 @@ import StylableSwiftUI
 public struct DashboardView: View {
 
     private enum Labels {
+        static let dashboardEmptyTitle = MKLocalizedString("dashboard.empty.title",
+                                                           comment: "The title for when the dashboard has no sections")
+        static let dashboardEmptySubtitle = MKLocalizedString("dashboard.empty.subtitle",
+                                                           comment: "The subtitle for when the dashboard has no sections and shows an empty message")
+        static let dashboardReload = MKLocalizedString("dashboard.empty.reload-button.title",
+                                                       comment: "The title of the button that reloads the dashboard")
         static let dashboardHeadingFilterButton = MKLocalizedString("dashboard.heading.button.title",
                                                                     comment: "The title for default filter button on the dashboard heading")
     }
@@ -23,12 +29,23 @@ public struct DashboardView: View {
                 ResultStateViewBuilder(result: self.viewModel.dashboardRows)
                     .setErroredAction(ButtonData(label: GeneralErrorLabel.retryButtonTitle,
                                                  icon: "icon-retry",
-                                                 action: self.viewModel.fetchDashboard))
+                                                 action: { self.viewModel.fetchDashboard() }))
                     .setLoadingView {
-                        self.buildSectionHeader()
+                        self.filtersSection
                         self.buildDashboardView(dashboardItems: .buildLoadingItems())
-                    }.buildContent { dashboard in
-                        self.buildSectionHeader()
+                    }
+                    .setEmptyView {
+                        AuxiliaryView(viewModel: AuxiliaryViewModel.emptyDataModel(
+                            title: Labels.dashboardEmptyTitle,
+                            subtitle: Labels.dashboardEmptySubtitle,
+                            buttonData: ButtonData(label: Labels.dashboardReload,
+                                                   action: { self.viewModel.fetchDashboard(force: true) })
+                        ))
+                    }
+                    .buildContent { dashboard in
+                        if self.viewModel.hasFilters {
+                            self.filtersSection
+                        }
                         self.buildDashboardView(dashboardItems: dashboard)
                     }
             }
@@ -37,19 +54,17 @@ public struct DashboardView: View {
     }
 
     @ViewBuilder
-    private func buildSectionHeader() -> some View {
-        if self.viewModel.hasFilters {
-            SearchToolbarView(
-                title: self.viewModel.getToolbarTitle(),
-                utilityViews: {
-                    StyledButton(buttonData: ButtonData(label: Labels.dashboardHeadingFilterButton,
-                                                        icon: "icon-filters",
-                                                        action: self.viewModel.presentFilters),
-                                 style: "button-toolbar",
-                                 iconSize: .medium)
-                })
-                .addStyledRowDivider()
-        }
+    private var filtersSection: some View {
+        SearchToolbarView(
+            title: self.viewModel.getToolbarTitle(),
+            utilityViews: {
+                StyledButton(buttonData: ButtonData(label: Labels.dashboardHeadingFilterButton,
+                                                    icon: "icon-filters",
+                                                    action: self.viewModel.presentFilters),
+                             style: "button-toolbar",
+                             iconSize: .medium)
+            })
+        .addStyledRowDivider()
     }
 
     @ViewBuilder
@@ -71,7 +86,9 @@ public struct DashboardView: View {
         var views = [any View]()
 
         sections.forEach { section in
-            views.append(Heading(title: section.title))
+            if let title = section.title {
+                views.append(Heading(title: title))
+            }
             views.append(contentsOf: buildRows(from: section.items))
         }
 
@@ -104,7 +121,7 @@ public struct DashboardView: View {
 private extension Array where Element == DashboardDisplayable.Section {
     static func buildLoadingItems() -> [DashboardDisplayable.Section] {
         return [
-            DashboardDisplayable.Section(title: "", items: [
+            DashboardDisplayable.Section(title: "Loading dashboard", items: [
                 self.buildCoupleRow(),
                 [self.buildSingleRow()],
                 self.buildCoupleRow(),

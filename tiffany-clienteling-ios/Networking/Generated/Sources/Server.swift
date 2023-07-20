@@ -35,7 +35,7 @@ extension Server {
 
 extension Server {
     /// Development server
-    static let development = Server(url: URL(string: "https://apis.dev.lvmh.clienteling.lvmhda.com")!)
+    static let development = Server(url: URL(string: "https://dev-brilliance.tiffany.com")!)
     /// Staging server
     static let staging = Server(url: URL(string: "https://apis.staging.lvmh.clienteling.lvmhda.com")!)
     /// Production server

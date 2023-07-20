@@ -16,6 +16,7 @@ final class EditClientWizardViewModel: SecureFormViewModel<AnyFormData> {
                                                                    comment: "Message for alert shown when editing a client. An optional placeholder has defined for taking the message from the error localized description.")
         static let validationErrorAlertMessageFormat = MKLocalizedString("clients.edit-client.validation.error.message",
                                                                          comment: "Message for alert shown when validation has failed in edit client process. An optional placeholder has defined for taking the message from the error localized description.")
+        // swiftlint:enable line_length
         static let deviceAuthReasonOnOpen = MKLocalizedString("clients.edit-client.device-authentication.reason.open-edit-client",
                                                               comment: "The reason to show on the passcode authentication before editing a client")
         static let deviceAuthReasonOnClose = MKLocalizedString("clients.edit-client.device-authentication.reason.close-edit-client",

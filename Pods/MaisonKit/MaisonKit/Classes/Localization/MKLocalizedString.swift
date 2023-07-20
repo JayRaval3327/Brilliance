@@ -10,14 +10,14 @@ import SwiftUI
 ///   - comment: The comment that will be used to give context to the translators.
 /// - Returns: The localized string for the key,
 public func MKLocalizedString(_ key: String, defaultValue: String? = nil, comment: String) -> String {
-    /// There are three different localization bundles:
-    /// - The "dynamic" bundle that's loaded from an API
-    /// - The localization bundle shipped with MaisonKit
-    /// - The bundle shipped with the app
-    /// The order of preference to load translations from these bundles is:
-    /// 1. Dynamic bundle
-    /// 2. App bundle (so apps can override localization if they want)
-    /// 3. Localization bundle shipped with MaisonKit
+    // There are three different localization bundles:
+    // - The "dynamic" bundle that's loaded from an API
+    // - The localization bundle shipped with MaisonKit
+    // - The bundle shipped with the app
+    // The order of preference to load translations from these bundles is:
+    // 1. Dynamic bundle
+    // 2. App bundle (so apps can override localization if they want)
+    // 3. Localization bundle shipped with MaisonKit
 
     // 1. Find out if the dynamic bundle is available and it has the translation we're looking for
     if let bundle = Bundle.localization {

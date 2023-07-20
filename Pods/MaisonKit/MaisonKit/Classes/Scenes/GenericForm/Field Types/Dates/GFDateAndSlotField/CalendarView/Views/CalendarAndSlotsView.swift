@@ -14,8 +14,13 @@ public struct CalendarAndSlotsView: View {
 
     @State private var calendarHeight: CGFloat = 300
     @Binding private var selectedDate: Date?
+    /// `selectedSlot` is a single slot that will manged and passed into the view.
+    /// I will hold the interval of slot which the startdate will be the start time of the first slot and end date will be the endtime of the last slot.
     @Binding private var selectedSlot: CalendarSlot?
     private let availableSlots: [CalendarSlot]
+    /// `selectedSlots` represents the currently selected calendar slots.
+    ///  `@State`  allows the view to track and update the selected slots internally.
+    @State private var selectedSlots: [CalendarSlot] = []
     private let shouldDisableDate: ((Date) -> Bool)?
 
     /// Creates an instance of `CalendarAndSlotsView`
@@ -65,11 +70,55 @@ public struct CalendarAndSlotsView: View {
     @ViewBuilder
     private func buildSlot(slot: CalendarSlot) -> some View {
         StyledButton.fullWidthPaddedButton(
-            data: ButtonData(label: DateFormatter.shortTimeRangeFormatter.string(from: slot.startTime, to: slot.endTime),
-                             action: {
-                                 self.selectedSlot = slot == self.selectedSlot ? nil : slot
-                             }),
-            style: slot == self.selectedSlot ? .primary : .secondary
+            data: ButtonData(
+                label: DateFormatter.shortTimeRangeFormatter.string(from: slot.startTime, to: slot.endTime),
+                action: {
+                    self.toggleSlotSelection(slot)
+                }
+            ),
+            style: self.isSelected(slot) ? .primary : .secondary
         )
+    }
+
+    private func toggleSlotSelection(_ slot: CalendarSlot) {
+        if self.selectedSlots.contains(slot) {
+            self.handleDeselection(slot)
+        } else {
+            self.handleSelection(slot)
+        }
+    }
+
+    private func handleDeselection(_ slot: CalendarSlot) {
+        if let firstSlot = self.selectedSlots.first, let lastSlot = self.selectedSlots.last {
+            if slot == firstSlot || slot == lastSlot {
+                self.selectedSlots.removeAll { $0 == slot }
+            } else {
+                self.selectedSlots = [slot]
+            }
+        }
+        self.updateSelectedSlot()
+    }
+
+    private func handleSelection(_ slot: CalendarSlot) {
+        if let firstSlot = self.selectedSlots.first, let lastSlot = self.selectedSlots.last {
+            if slot.startTime != lastSlot.endTime && slot.endTime != firstSlot.startTime {
+                self.selectedSlots.removeAll()
+            }
+        }
+        self.selectedSlots.append(slot)
+        self.updateSelectedSlot()
+    }
+
+    private func isSelected(_ slot: CalendarSlot) -> Bool {
+        self.selectedSlots.contains(slot)
+    }
+
+    private func updateSelectedSlot() {
+        self.selectedSlots = self.selectedSlots.sorted(by: { slot1, slot2 in
+            slot1.startTime < slot2.startTime
+        })
+        if let firstSlot = self.selectedSlots.first, let lastSlot = self.selectedSlots.last {
+            self.selectedSlot = CalendarSlot(startTime: firstSlot.startTime, endTime: lastSlot.endTime)
+        }
     }
 }

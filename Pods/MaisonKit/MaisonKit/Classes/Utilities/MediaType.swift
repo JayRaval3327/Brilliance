@@ -25,17 +25,17 @@ extension MediaType {
         switch self {
         case .image(let source):
             switch source {
-                case .url(let url):
-                    return url
-                default:
-                    return nil
+            case .url(let url):
+                return url
+            default:
+                return nil
             }
         case .video(let source, _):
             switch source {
-                case .url(let url):
-                    return url
-                default:
-                    return nil
+            case .url(let url):
+                return url
+            default:
+                return nil
             }
         }
     }

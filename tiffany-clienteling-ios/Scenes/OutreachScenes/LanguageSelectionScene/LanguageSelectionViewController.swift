@@ -21,7 +21,6 @@ final class LanguageSelectionViewController: StylableViewController<LanguageSele
         return StylistIdentifier.buildFullIdentifier(for: "clients", variant: "outreach")
     }
     
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.navigationBarTitle

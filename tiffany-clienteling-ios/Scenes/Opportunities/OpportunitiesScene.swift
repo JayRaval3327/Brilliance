@@ -18,6 +18,7 @@ struct OpportunitiesScene: Scene {
         return OpportunitiesViewController()
     }
 
+    @MainActor
     func configure(controller: OpportunitiesViewController,
                    using factory: SceneFactory) {
         let router = DefaultOpportunitiesRouter(controller: controller, factory: factory)

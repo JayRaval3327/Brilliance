@@ -14,7 +14,7 @@ public struct DashboardDisplayable {
     /// `Section` describes a section of the DashboardDisplayable object.
     public struct Section {
         /// The title of the section.
-        public let title: String
+        public let title: String?
         /// All the `rows` stat items present inside the section.
         public let items: [any StatItemDisplayView]
 
@@ -22,7 +22,7 @@ public struct DashboardDisplayable {
         /// - Parameters:
         ///   - title: The title of the section that will be readable in the `Heading`.
         ///   - items: All the `rows` stat items present inside the section.
-        public init(title: String, items: [any StatItemDisplayView]) {
+        public init(title: String?, items: [any StatItemDisplayView]) {
             self.title = title
             self.items = items
         }

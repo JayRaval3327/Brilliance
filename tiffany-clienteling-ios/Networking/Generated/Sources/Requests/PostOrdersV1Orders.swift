@@ -10,15 +10,19 @@ import Moya
 /// @summary Create an order
 /// @description Create an order.
 struct PostOrdersV1Orders: TargetType {
+    let contentType: String
     ///Order creation body
     let orderCreationBody: OrderCreationBody
 
-    init(orderCreationBody: OrderCreationBody) {
+    init(contentType: String = "application/json", orderCreationBody: OrderCreationBody) {
+        self.contentType = contentType
         self.orderCreationBody = orderCreationBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

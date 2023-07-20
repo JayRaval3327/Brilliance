@@ -11,5 +11,4 @@ final class BookAppointmentRouter: Router<BookAppointmentViewController>, Defaul
         let controller = self.factory.createViewController(scene)
         self.push(controller)
     }
-
 }

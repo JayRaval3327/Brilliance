@@ -13,7 +13,7 @@ struct SMSComposerViewModel {
 
     func didFinish(with result: MessageComposeResult, for controller: MFMessageComposeViewController) {
         let cancellableResult = result.toCancellableResult()
-//        HapticGenerator.resultOccurred(cancellableResult)
+        HapticGenerator.resultOccurred(cancellableResult)
         self.onDone(controller, cancellableResult)
     }
 }

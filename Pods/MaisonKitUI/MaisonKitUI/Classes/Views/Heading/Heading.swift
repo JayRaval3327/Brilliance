@@ -51,8 +51,10 @@ public struct Heading: View {
     /// - Parameters:
     ///   - title: Should be styled with `title` style.
     ///   - variant: Optional. MaisonKit ships with a default `.error`
+    ///   - alignment: Alignment sets the horizontal alignment of the texts inside the Heading.
     public init(title: String,
-                variant: HeadingVariant? = nil) {
+                variant: HeadingVariant? = nil,
+                alignment: HorizontalAlignment = .leading) {
         self.title = title
         self.variant = variant
         self.accessory = nil
@@ -62,8 +64,7 @@ public struct Heading: View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "heading", variant: self.variant)) {
             VStack(alignment: .leading) {
                 HStack {
-                    Text(self.title)
-                        .style("title")
+                    Text.title(self.title)
                         .padding(.vertical, 13)
                         .frame(maxHeight: .infinity)
                     if let accessory {

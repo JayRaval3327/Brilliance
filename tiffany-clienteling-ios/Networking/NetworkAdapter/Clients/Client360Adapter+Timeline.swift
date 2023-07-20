@@ -19,7 +19,7 @@ extension TimelineItemDisplayable {
         case .timelineNewsletterEntry(let newsletter):
             self = Self.buildNewsletterItem(from: newsletter)
         case .timelineTransactionEntry(let transaction):
-            self = .inStoreTransactionItem(id: transaction.id,
+            self = .inStoreTransactionItem(id: transaction.id + "@\(UUID().uuidString)",
                                            date: transaction.datetime.value,
                                            totalAmount: CurrencyConvertable(fractionalUnitAmount: transaction.price.value,
                                                                             numberOfFractionalUnitsInMonetaryUnit: transaction.price.divisor,
@@ -29,14 +29,11 @@ extension TimelineItemDisplayable {
                                            productImages: [])
         case .timelineAppointmentEntry(let appointment):
             self = .buildAppointmentItem(appointment: appointment)
-        case .timelineNpsEntry(let nps):
-            self = .npsItem(id: nps.id,
-                            date: nps.datetime.value,
-                            score: NPSScore(value: nps.score.score,
-                                            maximumValue: nps.score.maximumValue,
-                                            identifierVariant: nps.score.stylistVariant),
-                            source: .inStorePayment)
-        case .timelineCaseEntry:
+        case .timelineBirthday(let birthday):
+            self = .importantDateItem(id: birthday.id,
+                                      date: birthday.date.value,
+                                      eventName: MKLocalizedString(birthday.subject, comment: ""))
+        default:
             return nil
         }
     }
