@@ -66,13 +66,12 @@ extension MaisonKit.TypedValue {
             self = val.value.map { return .datetime($0.value, dateFormatter ?? .defaultUTC) } ?? .text(lines: [Localization.Strings.notAvailable])
         case .typedValueBirthdayDate(let val):
             // These values are either "yyyy-MM-dd" or "MM-dd"
-            guard let components = val.value?.dateComponentsFromDateString, let date = Calendar.autoupdatingCurrent.date(from: components) else {
+            guard let components = val.value?.dateComponentsFromDateString,
+                  let date = Calendar.autoupdatingCurrent.date(from: components) else {
                 self = .text(lines: [Localization.Strings.notAvailable])
                 return
             }
-
             let formatter: DateFormatter = components.year == nil ? DateFormatter.dayAndMonthFormatter : DateFormatter.medium
-
             self = .datetime(date, formatter)
         case .typedValuePercentage(let val):
             if var value = val.value {
