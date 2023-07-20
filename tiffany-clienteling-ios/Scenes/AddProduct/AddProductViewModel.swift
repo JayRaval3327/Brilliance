@@ -62,7 +62,7 @@ final class AddProductViewModel: ObservableObject {
     }
     
     @MainActor
-    func handleResponse(productDisplayable: OpportunityProductDisplayable?) {
+    func handleResponse(productDisplayable: ProductOpportunityDisplayable?) {
         guard let productDisplayable else {
             ToastView.show(text: Labels.productSearchFailText, style: .error)
             return

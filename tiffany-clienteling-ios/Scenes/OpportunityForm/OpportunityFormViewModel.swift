@@ -43,6 +43,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         static let alertConfirmationDeleteMessage = MKLocalizedString("opprtunity-details.alert.delete-confirmation.message",
                                                                       comment: "Message for the alert when deleting a preference")
         static let opportunityDeleteFailText = MKLocalizedString("opprtunity.delete.fail", comment: "Text to show when the product deletion fails")
+        static let opportunityCreateFailText = MKLocalizedString("opprtunity.create.fail", comment: "Text to show when the opportunity creation fails")
     }
     
     init(router: OpportunityFormRouter,
@@ -78,7 +79,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
                                                      data: self.data.value).value
             self.onDone(.save(success: true, opportunityID: opprtunityID))
         } catch {
-            print(error)
+            ToastView.show(text: Labels.opportunityCreateFailText, style: .error)
         }
     }
     
@@ -126,13 +127,10 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         guard let opportunityID else { return }
         self.opportunityDeleteTask = Task { @MainActor in
             do {
-                defer {
-                    ToastView.show(text: Labels.opportunityDeleteFailText, style: .error)
-                }
                 try await self.adapter.deleteOpportunity(opportunityID: opportunityID, clientID: self.clientId).value
                 self.onDone(.delete)
             } catch {
-                print(error)
+                ToastView.show(text: Labels.opportunityDeleteFailText, style: .error)
             }
             self.opportunityDeleteTask = nil
         }

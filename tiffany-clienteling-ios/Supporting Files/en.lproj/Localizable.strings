@@ -242,6 +242,8 @@
 "opprtunity.delete.product.fail" = "Failed to delete opportunity product";
 /* Title for the toast shown when opportunity deletion fails */
 "opprtunity.delete.fail" = "Failed to delete opportunity";
+/* Title for the toast shown when opportunity create fails */
+"opprtunity.create.fail" = "Failed to create opportunity";
 
 "opprtunity-details.product.title" = "Products";
 
@@ -281,3 +283,11 @@
 "opprtunity-details.product.delete.success" = "Delete Product successfully";
 /* The default title to show on the timeline item for an important date */
 "client360.timeline.important-date.title" = "Special Date";
+/* Title For SKU */
+"opportunity.product.details.sku.title" = "SKU";
+/* Title For Line description */
+"opportunity.product.details.line.description.title" = "Line Description";
+/* Title For Sales Price */
+"opportunity.product.details.sales.price.title" = "Sales Price";
+/* Title For Total Price */
+"opportunity.product.details.total.price.title" = "Total Price";

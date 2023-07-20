@@ -12,9 +12,13 @@ import MaisonKitUI
 
 struct ProductItemView: View {
     private let product: OpportunityProduct
+    private let priceWithCurrency : String
     
     init(product: OpportunityProduct) {
         self.product = product
+        self.priceWithCurrency = CurrencyConvertable(fractionalUnitAmount: Int(product.totalPrice),
+                                                     numberOfFractionalUnitsInMonetaryUnit: 0,
+                                                     currencyCode: product.currencyIsoCode).toString()
     }
     
     var body: some View {
@@ -37,11 +41,6 @@ struct ProductItemView: View {
     
     @ViewBuilder
     private func buildProductInformationSection() -> some View {
-        
-        let productPrice = CurrencyConvertable(fractionalUnitAmount: Int(product.totalPrice),
-                                         numberOfFractionalUnitsInMonetaryUnit: 0,
-                                               currencyCode: product.currencyIsoCode)
-        
         VStack(alignment: .leading, spacing: 10) {
             Text(verbatim: product.description ?? "Product").style("title")
                 .lineLimit(2)
@@ -65,7 +64,7 @@ struct ProductItemView: View {
                 }
             }
             
-            Tag(title: productPrice.toString(), padded: true, variant: .highlighted)
+            Tag(title: priceWithCurrency, padded: true, variant: .highlighted)
                 .tagStyle(.primary)
         }
     }

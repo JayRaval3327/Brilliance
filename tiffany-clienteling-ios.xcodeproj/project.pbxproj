@@ -745,9 +745,10 @@
 		932E6AC32A670A78003AE9FE /* OpportunitiyProductsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 932E6ABD2A670A78003AE9FE /* OpportunitiyProductsView.swift */; };
 		932E6AC42A670A78003AE9FE /* OpportunitiyProductsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 932E6ABE2A670A78003AE9FE /* OpportunitiyProductsViewModel.swift */; };
 		932E6AC62A671F75003AE9FE /* ProductList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 932E6AC52A671F75003AE9FE /* ProductList.swift */; };
+		93724A3E2A696AC400E58411 /* ProductAddDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93724A3D2A696AC400E58411 /* ProductAddDisplayable.swift */; };
 		93B32FE82A60239600565103 /* AddProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B32FB52A60239500565103 /* AddProductView.swift */; };
 		93B32FE92A60239600565103 /* AddProductViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B32FB62A60239500565103 /* AddProductViewModel.swift */; };
-		93B32FEA2A60239600565103 /* OpportunityProductDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B32FB72A60239500565103 /* OpportunityProductDisplayable.swift */; };
+		93B32FEA2A60239600565103 /* ProductOpportunityDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B32FB72A60239500565103 /* ProductOpportunityDisplayable.swift */; };
 		93B32FEB2A60239600565103 /* AddProductRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B32FB82A60239500565103 /* AddProductRouter.swift */; };
 		93B32FEC2A60239600565103 /* AddProductViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B32FB92A60239500565103 /* AddProductViewController.swift */; };
 		93B32FED2A60239600565103 /* AddProductRouteDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B32FBA2A60239500565103 /* AddProductRouteDescriptor.swift */; };
@@ -1740,9 +1741,10 @@
 		932E6ABD2A670A78003AE9FE /* OpportunitiyProductsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpportunitiyProductsView.swift; sourceTree = "<group>"; };
 		932E6ABE2A670A78003AE9FE /* OpportunitiyProductsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpportunitiyProductsViewModel.swift; sourceTree = "<group>"; };
 		932E6AC52A671F75003AE9FE /* ProductList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductList.swift; sourceTree = "<group>"; };
+		93724A3D2A696AC400E58411 /* ProductAddDisplayable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductAddDisplayable.swift; sourceTree = "<group>"; };
 		93B32FB52A60239500565103 /* AddProductView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddProductView.swift; sourceTree = "<group>"; };
 		93B32FB62A60239500565103 /* AddProductViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddProductViewModel.swift; sourceTree = "<group>"; };
-		93B32FB72A60239500565103 /* OpportunityProductDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunityProductDisplayable.swift; sourceTree = "<group>"; };
+		93B32FB72A60239500565103 /* ProductOpportunityDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductOpportunityDisplayable.swift; sourceTree = "<group>"; };
 		93B32FB82A60239500565103 /* AddProductRouter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddProductRouter.swift; sourceTree = "<group>"; };
 		93B32FB92A60239500565103 /* AddProductViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddProductViewController.swift; sourceTree = "<group>"; };
 		93B32FBA2A60239500565103 /* AddProductRouteDescriptor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddProductRouteDescriptor.swift; sourceTree = "<group>"; };
@@ -2864,7 +2866,7 @@
 			children = (
 				93B32FB52A60239500565103 /* AddProductView.swift */,
 				93B32FB62A60239500565103 /* AddProductViewModel.swift */,
-				93B32FB72A60239500565103 /* OpportunityProductDisplayable.swift */,
+				93B32FB72A60239500565103 /* ProductOpportunityDisplayable.swift */,
 				93B32FB82A60239500565103 /* AddProductRouter.swift */,
 				93B32FB92A60239500565103 /* AddProductViewController.swift */,
 				93B32FBA2A60239500565103 /* AddProductRouteDescriptor.swift */,
@@ -2885,6 +2887,7 @@
 				93B32FC42A60239500565103 /* OpportunitiesRouter.swift */,
 				93B32FC52A60239500565103 /* OpportunitiesScene.swift */,
 				93B32FC62A60239500565103 /* OpportunitiesViewController.swift */,
+				93724A3D2A696AC400E58411 /* ProductAddDisplayable.swift */,
 			);
 			path = Opportunities;
 			sourceTree = "<group>";
@@ -4016,6 +4019,7 @@
 				932E6AAC2A66CEDB003AE9FE /* AttributesValues.swift in Sources */,
 				932E69422A66CEDB003AE9FE /* User.swift in Sources */,
 				932E6A0C2A66CEDB003AE9FE /* ClientTimelineActions.swift in Sources */,
+				93724A3E2A696AC400E58411 /* ProductAddDisplayable.swift in Sources */,
 				932E68762A66CEDA003AE9FE /* NotesControllerDeleteOperationResponse.swift in Sources */,
 				932E68E02A66CEDA003AE9FE /* CreateOrUpdateCurationBody.swift in Sources */,
 				932E69F32A66CEDB003AE9FE /* InteractionProductCuratorCreationMetadata.swift in Sources */,
@@ -4479,7 +4483,7 @@
 				932E68552A66CEDA003AE9FE /* PreferencesControllerDeleteOperationResponse.swift in Sources */,
 				F29F85592A24AAAE007F8938 /* NotesAndPreferencesViewController.swift in Sources */,
 				932E68CD2A66CEDA003AE9FE /* DashboardCircularStatCircularValue.swift in Sources */,
-				93B32FEA2A60239600565103 /* OpportunityProductDisplayable.swift in Sources */,
+				93B32FEA2A60239600565103 /* ProductOpportunityDisplayable.swift in Sources */,
 				F2E5D17B2A309F7F0000604D /* FormFieldTextValueUiVariation+keyboardType.swift in Sources */,
 				932E69EC2A66CEDB003AE9FE /* PluginErrorResponse.swift in Sources */,
 				F2C626792A40B0A3000215D0 /* LoadableClientListStore.swift in Sources */,

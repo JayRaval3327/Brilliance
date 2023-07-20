@@ -11,28 +11,31 @@ import StylableSwiftUI
 import MaisonKitUI
 
 struct OpportunityProductDetailsView: View {
-
+    
     @ObservedObject private var viewModel: OpportunityProductDetailsViewModel
-
+    
     init(viewModel: OpportunityProductDetailsViewModel) {
         self.viewModel = viewModel
     }
     
-//    private enum Labels {
-//        static let sku = MKLocalizedString("opportunity.product.details.sku.title", comment: "Title For SKU")
-//    }
-
+    private enum Labels {
+        static let sku = MKLocalizedString("opportunity.product.details.sku.title", comment: "Title For SKU")
+        static let lineDescription = MKLocalizedString("opportunity.product.details.line.description.title", comment: "Title For Line description")
+        static let salesPrice = MKLocalizedString("opportunity.product.details.sales.price.title", comment: "Title For Sales Price")
+        static let totalPrice = MKLocalizedString("opportunity.product.details.total.price.title", comment: "Title For Total Price")
+    }
+    
     var body: some View {
         VStack{
-            self.buildProductImageView(source: .url(URL(string: viewModel.skuProduct.imageURL ?? "")!))
+            self.buildProductImageView(source: .url(URL(string: viewModel.product.imageURL ?? "")!))
             Group {
-                buildProductInformationRow(title: "SKU", value: viewModel.skuProduct.sku)
+                buildProductInformationRow(title: Labels.sku, value: viewModel.product.sku)
                     .styleAsListRow(includeDivider: true)
-                buildProductInformationRow(title: "Line Description", value: viewModel.skuProduct.description)
+                buildProductInformationRow(title: Labels.lineDescription, value: viewModel.product.description ?? "")
                     .styleAsListRow(includeDivider: true)
-                buildProductInformationRow(title: "Sales Price", value: getPriceWithCurrency(amount: viewModel.skuProduct.price))
+                buildProductInformationRow(title: Labels.salesPrice, value: viewModel.product.priceWithCurrency ?? "")
                     .styleAsListRow(includeDivider: true)
-                buildProductInformationRow(title: "Total Price", value: getPriceWithCurrency(amount: viewModel.totalPrice))
+                buildProductInformationRow(title: Labels.totalPrice, value: viewModel.product.totalPriceWithCurrency ?? "")
                     .styleAsListRow(includeDivider: true)
             }
             buildQuantityView()
@@ -73,24 +76,16 @@ struct OpportunityProductDetailsView: View {
     private func buildQuantityView() -> some View {
         StylableGroup("product[quantity]") {
             HStack {
-                MKStepper(value: $viewModel.quantity, range: 1...Int.max)
+                MKStepper(value: $viewModel.product.quantity, range: 1...Int.max)
                 Spacer()
                 StylableGroup("info") {
                     Text("Quantity").style("subtitle")
-                    Text("\(viewModel.quantity)").style("title")
+                    Text("\(viewModel.product.quantity)").style("title")
                 }
             }
             .frame(height: 30)
             .padding(10)
             .style("background")
         }
-    }
-    
-    private func getPriceWithCurrency(amount: Double) -> String {
-        let price = CurrencyConvertable(fractionalUnitAmount: Int(amount),
-                                         numberOfFractionalUnitsInMonetaryUnit: 0,
-                                         currencyCode: "USD")
-        
-        return price.toString()
     }
 }

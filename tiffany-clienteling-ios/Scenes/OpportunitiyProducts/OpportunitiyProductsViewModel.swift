@@ -69,9 +69,9 @@ final class OpportunitiyProductsViewModel: ObservableObject {
         guard let product = self.opprtunityProducts.value?.products[index] else {
             return
         }
-        self.router.pushToProductDetails(productDisplayable: OpportunityProductDisplayable(opportunityProduct: product), opportunityID: opportunityID) { success in
-            
-        }
+        let productDisplayable = ProductOpportunityDisplayable(category:product.category,department: product.department, description: product.description, imageURL: product.imageURL,quantity: 1, sku: product.sku, unitPrice: product.unitPrice)
+        
+        self.router.pushToProductDetails(productDisplayable: productDisplayable, opportunityID: opportunityID)
     }
     
     func didTapDeleteProduct(at index: Int) {

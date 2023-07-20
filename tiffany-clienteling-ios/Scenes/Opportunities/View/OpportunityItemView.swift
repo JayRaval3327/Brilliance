@@ -54,7 +54,7 @@ struct OpportunityItemView: View {
                 HStack(spacing: 5.0){
                     MaisonKitImage(source: .disk(name: "icon-opportunity-product", bundle: .main))
                         .frame(width: 20, height: 20)
-                    Text(verbatim: amountWithCurrency) // \(String(format: "%.1f", amount))
+                    Text(verbatim: amountWithCurrency)
                         .style("title")
                     Spacer()
                 }

@@ -13,10 +13,9 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
 
     private let router: OpportunityProductDetailsRouter
     private let opportunityID: String
-    let productID: String?
-    let skuProduct: Product
+    @Published var product: ProductOpportunityDisplayable
     private let onDone: () -> Void
-    @Published var quantity: Int
+    
     @Published private(set) var totalPrice: Double = 0.0
 
     @Inject private var adapter: OpportunitiesAdapter
@@ -35,26 +34,12 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
     
     init(router: OpportunityProductDetailsRouter,
          opportunityID: String,
-         skuProduct: Product,
-         quantity: Int,
-         productID: String?,
+         product: ProductOpportunityDisplayable,
          onDone: @escaping () -> Void) {
         self.router = router
         self.opportunityID = opportunityID
-        self.quantity = quantity
-        self.skuProduct = skuProduct
+        self.product = product
         self.onDone = onDone
-        self.productID = productID
-        calculateTotalPrice()
-    }
-    
-    func calculateTotalPrice(){
-        self.$quantity
-            .map { [weak self] quantity in
-                return Double(quantity) * (self?.skuProduct.price ?? 1)
-            }
-            .assign(to: \.totalPrice, on: self)
-            .store(in: &self.cancellables)
     }
     
     @MainActor
@@ -65,7 +50,7 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
                 self.isSaving = false
             }
             _ = try await self.adapter.upsertProductsToOpportunity(opportunityID: self.opportunityID,
-                                                                products: [ProductAddDisplayable(id: productID, sku: self.skuProduct.sku, quantity: self.quantity)]).value
+                                                                   products: [ProductAddDisplayable(id: self.product.id, sku: self.product.sku, quantity: product.quantity)]).value
             self.onDone()
         } catch {
             self.isSaving = false

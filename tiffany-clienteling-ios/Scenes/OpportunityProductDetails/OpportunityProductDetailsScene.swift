@@ -10,17 +10,17 @@ import MaisonKit
 struct OpportunityProductDetailsScene: Scene {
     
     private let opportunityID: String
-    private let skuProduct: Product
+    private let product: ProductOpportunityDisplayable
     private let quantity: Int
     private let productID: String?
     private let onDone: ((UIViewController) -> Void)
     
-    init(skuProduct: Product,
+    init(product: ProductOpportunityDisplayable,
          quantity: Int = 1,
          opportunityID: String,
          productID: String?,
          onDone: @escaping ((UIViewController) -> Void)) {
-        self.skuProduct = skuProduct
+        self.product = product
         self.opportunityID = opportunityID
         self.quantity = quantity
         self.productID = productID
@@ -40,7 +40,7 @@ struct OpportunityProductDetailsScene: Scene {
             onDone(controller)
         }
         
-        let viewModel = OpportunityProductDetailsViewModel(router: router, opportunityID: opportunityID, skuProduct: skuProduct, quantity: quantity, productID: productID,onDone: onDoneAction)
+        let viewModel = OpportunityProductDetailsViewModel(router: router, opportunityID: opportunityID, product: product,onDone: onDoneAction)
         controller.viewModel = viewModel
     }
 }

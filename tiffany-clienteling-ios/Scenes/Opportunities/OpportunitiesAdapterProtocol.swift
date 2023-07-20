@@ -9,17 +9,11 @@ import Foundation
 import MaisonKit
 import Combine
 
-struct ProductAddDisplayable {
-    let id: String?
-    let sku: String
-    let quantity: Int
-}
-
 protocol OpportunitiesAdapter {
     func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, ErrorDisplayable>, Error>
     func getOpprtunityForm(clientId: String, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
     func upsertOpportunity(clientID: String, opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
-    func searchProduct(sku: String) -> AnyPublisher<Result<OpportunityProductDisplayable, ErrorDisplayable>, Error>
+    func searchProduct(sku: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, ErrorDisplayable>, Error>
     func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
     func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<OpportunityProductsDisplayable, ErrorDisplayable>, Error>
     func deleteOpportunity(opportunityID: String, clientID: String) -> Future<Void, ErrorDisplayable>
@@ -109,12 +103,12 @@ extension NetworkAdapter: OpportunitiesAdapter {
             }
     }
     
-    func searchProduct(sku: String) -> AnyPublisher<Result<OpportunityProductDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+    func searchProduct(sku: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         self.getProduct(for: sku)
             .mapToResultViewModel { result in
                 switch result {
                 case .success(let product):
-                    return OpportunityProductDisplayable(product: product)
+                    return ProductOpportunityDisplayable(category:product.category,department: product.department, description: product.description, imageURL: product.imageURL,quantity: 1, sku: product.sku, unitPrice: product.price)
                 case .failure(let failure):
                     throw failure
                 }
