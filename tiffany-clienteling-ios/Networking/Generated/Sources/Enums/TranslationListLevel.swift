@@ -7,7 +7,7 @@
 import Foundation
 
 enum TranslationListLevel: String, Codable, Equatable, CaseIterable {
-    case globalList = "Global List"
-    case myStoreList = "My Store List"
+    case globalLists = "Global Lists"
+    case myStoreLists = "My Store Lists"
     case myLists = "My Lists"
 }

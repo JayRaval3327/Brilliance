@@ -78,6 +78,8 @@
 "client360.notes-and-preferences.navigationBar.title" = "client360.notes-and-preferences.navigationBar.title";
 /* Text to show when the preference was updated successfully */
 "client360.notes-and-preferences.update.success" = "Updated preference successfully";
+/* Title for the important date filter type */
+"client360.timeline.filters.important-date.title" = "Special Date";
 /* The default title to show on the timeline item for an important date */
 "client360.timeline.important-date.title" = "Special Date";
 /* the alert message to show when adding to address book */

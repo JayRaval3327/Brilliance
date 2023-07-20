@@ -17,4 +17,6 @@ struct LocalizationOverride {
                                                     comment: "The title of the client lists screen")
     static let specialDateTitle = MKLocalizedString("client360.timeline.important-date.title",
                                                     comment: "The default title to show on the timeline item for an important date")
+    static let specialDateFilterTitle = MKLocalizedString("client360.timeline.filters.important-date.title",
+                                                          comment: "Title for the important date filter type")
 }

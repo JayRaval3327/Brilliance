@@ -13,7 +13,7 @@ struct DashboardMultiValueCircularV2: Codable, Equatable {
     }
 
     let items: [DashboardMultiValueCircularItemV2]
-    let title: String
+    let title: DashboardTranslation
     let type: DashboardMultiValueCircularV2Type
 
     enum CodingKeys: String, CodingKey {
@@ -22,7 +22,7 @@ struct DashboardMultiValueCircularV2: Codable, Equatable {
         case type = "type"
     }
 
-    init(items: [DashboardMultiValueCircularItemV2], title: String, type: DashboardMultiValueCircularV2Type) {
+    init(items: [DashboardMultiValueCircularItemV2], title: DashboardTranslation, type: DashboardMultiValueCircularV2Type) {
         self.items = items
         self.title = title
         self.type = type
@@ -31,7 +31,7 @@ struct DashboardMultiValueCircularV2: Codable, Equatable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.items = try container.mkDecode([DashboardMultiValueCircularItemV2].self, forKey: .items)
-        self.title = try container.mkDecode(String.self, forKey: .title)
+        self.title = try container.mkDecode(DashboardTranslation.self, forKey: .title)
         self.type = try container.mkDecode(DashboardMultiValueCircularV2Type.self, forKey: .type)
     }
 }

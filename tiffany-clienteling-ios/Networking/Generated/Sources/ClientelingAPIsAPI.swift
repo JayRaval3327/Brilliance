@@ -1356,8 +1356,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Return pre-configured dashboards
     /// @description Get pre-configured dashboards.
-    func dashboardsControllerGetDashboards(filters: JSON?, acceptLanguage: String?) -> AnyPublisher<DashboardsControllerGetDashboardsResponses, MoyaError> {
-        let target = DashboardsControllerGetDashboards(filters: filters, acceptLanguage: acceptLanguage)
+    func dashboardsControllerGetDashboards(filters: JSON?) -> AnyPublisher<DashboardsControllerGetDashboardsResponses, MoyaError> {
+        let target = DashboardsControllerGetDashboards(filters: filters)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {

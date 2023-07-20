@@ -65,12 +65,22 @@ extension MaisonKit.TypedValue {
         case .typedValueDate(let val):
             self = val.value.map { return .datetime($0.value, dateFormatter ?? .defaultUTC) } ?? .text(lines: [Localization.Strings.notAvailable])
         case .typedValueBirthdayDate(let val):
-            self = val.value.map {
-                let day = Calendar.gregorian.component(.day, from: $0.value)
-                let month = Calendar.gregorian.component(.month, from: $0.value)
-                let birthday = Birthday(day: day, month: month, year: nil)
-                return .text(lines: [birthday.toString()])
-            } ?? .text(lines: [Localization.Strings.notAvailable])
+            // These values are either "yyyy-MM-dd" or "MM-dd"
+            guard let components = val.value?.dateComponentsFromDateString, let date = Calendar.autoupdatingCurrent.date(from: components) else {
+                self = .text(lines: [Localization.Strings.notAvailable])
+                return
+            }
+
+            let formatter: DateFormatter = components.year == nil ? DateFormatter.dayAndMonthFormatter : DateFormatter.medium
+
+            self = .datetime(date, formatter)
+        case .typedValuePercentage(let val):
+            if var value = val.value {
+                value /= 100
+                self = .text(lines: [NumberFormatter.percentage.string(from: value as NSNumber) ?? Localization.Strings.notAvailable])
+            } else {
+                self = .text(lines: [ Localization.Strings.notAvailable ])
+            }
         }
     }
 

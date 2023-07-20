@@ -6,18 +6,18 @@
 
 import Foundation
 
-struct TypedValueBirthdayDate1: Codable, Equatable {
+struct TypedValuePercentage: Codable, Equatable {
 
-    enum TypedValueBirthdayDate1Type: String, Codable, Equatable, CaseIterable {
-        case birthdayDate = "birthdayDate"
+    enum TypedValuePercentageType: String, Codable, Equatable, CaseIterable {
+        case percentage = "percentage"
     }
 
     let apiName: String
     let copyable: Bool?
     let translationKey: String?
-    let type: TypedValueBirthdayDate1Type
-    /// Birthday date that matches the ISO date standard but the year is optional ("yyyy-MM-dd" or "MM-dd")
-    let value: String?
+    let type: TypedValuePercentageType
+    /// Represents a percentage value.
+    let value: Double?
 
     enum CodingKeys: String, CodingKey {
         case apiName = "apiName"
@@ -27,7 +27,7 @@ struct TypedValueBirthdayDate1: Codable, Equatable {
         case value = "value"
     }
 
-    init(apiName: String, copyable: Bool? = nil, translationKey: String? = nil, type: TypedValueBirthdayDate1Type, value: String? = nil) {
+    init(apiName: String, copyable: Bool? = nil, translationKey: String? = nil, type: TypedValuePercentageType, value: Double? = nil) {
         self.apiName = apiName
         self.copyable = copyable
         self.translationKey = translationKey
@@ -40,7 +40,7 @@ struct TypedValueBirthdayDate1: Codable, Equatable {
         self.apiName = try container.mkDecode(String.self, forKey: .apiName)
         self.copyable = try container.mkDecodeIfPresent(Bool.self, forKey: .copyable)
         self.translationKey = try container.mkDecodeIfPresent(String.self, forKey: .translationKey)
-        self.type = try container.mkDecode(TypedValueBirthdayDate1Type.self, forKey: .type)
-        self.value = try container.mkDecodeIfPresent(String.self, forKey: .value)
+        self.type = try container.mkDecode(TypedValuePercentageType.self, forKey: .type)
+        self.value = try container.mkDecodeIfPresent(Double.self, forKey: .value)
     }
 }

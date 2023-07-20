@@ -10,8 +10,8 @@ struct DashboardMultiValueCircularItemV2: Codable, Equatable {
 
     let color: String
     let icon: String?
-    let subtitle: String?
-    let title: String
+    let subtitle: DashboardTranslation?
+    let title: DashboardTranslation
     let value: Double
 
     enum CodingKeys: String, CodingKey {
@@ -22,7 +22,7 @@ struct DashboardMultiValueCircularItemV2: Codable, Equatable {
         case value = "value"
     }
 
-    init(color: String, icon: String? = nil, subtitle: String? = nil, title: String, value: Double) {
+    init(color: String, icon: String? = nil, subtitle: DashboardTranslation? = nil, title: DashboardTranslation, value: Double) {
         self.color = color
         self.icon = icon
         self.subtitle = subtitle
@@ -34,8 +34,8 @@ struct DashboardMultiValueCircularItemV2: Codable, Equatable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.color = try container.mkDecode(String.self, forKey: .color)
         self.icon = try container.mkDecodeIfPresent(String.self, forKey: .icon)
-        self.subtitle = try container.mkDecodeIfPresent(String.self, forKey: .subtitle)
-        self.title = try container.mkDecode(String.self, forKey: .title)
+        self.subtitle = try container.mkDecodeIfPresent(DashboardTranslation.self, forKey: .subtitle)
+        self.title = try container.mkDecode(DashboardTranslation.self, forKey: .title)
         self.value = try container.mkDecode(Double.self, forKey: .value)
     }
 }
