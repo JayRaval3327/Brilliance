@@ -33,6 +33,18 @@ extension NetworkAdapter: Client360DetailsAdapter {
                                                                      pageId: nil,
                                                                      acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                      patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
+            .tryMap({ responses in
+                switch responses {
+                case .status200, .noContentResponse:
+                    return
+                case .status400(let errors):
+                    throw ErrorDisplayable(localizedDescription: errors.first?.field ?? "",
+                                           localizedTitle: errors.first?.translationKey,
+                                           image: nil)
+                default:
+                    throw ErrorDisplayable.dataError
+                }
+            })
             .mapToFutureViewModel { _ in
                 self.updateClientNotesAndPreferences(for: clientID)
             }
@@ -43,6 +55,18 @@ extension NetworkAdapter: Client360DetailsAdapter {
                                                                      pageId: nil,
                                                                      acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                      patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
+        .tryMap({ responses in
+            switch responses {
+            case .status200, .status201, .noContentResponse:
+                return
+            case .status400(let errors):
+                throw ErrorDisplayable(localizedDescription: errors.first?.field ?? "",
+                                       localizedTitle: errors.first?.translationKey,
+                                       image: nil)
+            default:
+                throw ErrorDisplayable.dataError
+            }
+        })
         .mapToFutureViewModel { _ in
             self.updateClientNotesAndPreferences(for: clientID)
         }

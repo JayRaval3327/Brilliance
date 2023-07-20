@@ -73,7 +73,9 @@
 /* Title for the alert when deleting a preference */
 "client360.notes-and-preferences.form.alert.delete-confirmation.title" = "Delete Preference";
 /* Title for the toast shown when deleting a preference fails */
-"client360.notes-and-preferences.form.toast.error.title" = "Failed to delete preference";
+"client360.notes-and-preferences.form.delete.toast.error.title" = "Failed to delete preference";
+/* Title for the toast shown when saving a preference fails */
+"client360.notes-and-preferences.form.save.toast.error.title" = "Failed to update or save preference";
 /* Title for the client 360 notes and preferences subview navigation bar */
 "client360.notes-and-preferences.navigationBar.title" = "client360.notes-and-preferences.navigationBar.title";
 /* Text to show when the preference was updated successfully */

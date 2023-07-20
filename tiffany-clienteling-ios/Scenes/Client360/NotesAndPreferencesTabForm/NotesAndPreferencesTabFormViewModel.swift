@@ -37,8 +37,10 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
                                                                     comment: "Title for the alert when deleting a preference")
         static let alertConfirmationDeleteMessage = MKLocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.message",
                                                                       comment: "Message for the alert when deleting a preference")
-        static let toastPreferenceDeletionErrorTitleFormat = MKLocalizedString("client360.notes-and-preferences.form.toast.error.title",
+        static let toastPreferenceDeletionErrorTitleFormat = MKLocalizedString("client360.notes-and-preferences.form.delete.toast.error.title",
                                                                            comment: "Title for the toast shown when deleting a preference fails")
+        static let toastPreferenceSavingErrorTitle = MKLocalizedString("client360.notes-and-preferences.form.save.toast.error.title",
+                                                                           comment: "Title for the toast shown when saving a preference fails")
     }
     
     init(router: GenericFormRouter,
@@ -102,12 +104,32 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
                 try await self.adapter.upsertPrefernce(preferenceID: self.preferenceID,
                                                        recordTypeID: self.recordTypeID,
                                                        clientID: self.clientID,
-                                                       data: self.data.value).value
+                                                       data: self.stripDataFromHiddenFields()).value
                 self.onDone(.save(success: true))
+            } catch let error as ErrorDisplayable {
+                ToastView.show(text: error.localizedTitle ?? Labels.toastPreferenceSavingErrorTitle, style: .error)
             } catch {
-                print(error)
+                ToastView.show(text: Labels.toastPreferenceSavingErrorTitle, style: .error)
             }
         }
+    }
+
+    private func stripDataFromHiddenFields() -> AnyFormData {
+        var modified = self.data.value
+        guard let fields = self.page.value?.sections.first?.fields else { return modified }
+        for field in fields {
+            if let item = modified[dynamicMember: field.id] as SelectionListItem?, item.id == "" {
+                modified.updateValue(String?.none, forKey: field.id)
+                continue
+            }
+            guard let rules = self.rules[field.id] else { continue }
+            for rule in rules {
+                if rule.condition(self.data.value, nil), rule.bypassesValidation {
+                    modified.updateValue(String?.none, forKey: field.id)
+                }
+            }
+        }
+        return modified
     }
     
     func didTapDelete() {
