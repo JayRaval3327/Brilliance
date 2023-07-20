@@ -29,7 +29,7 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
         case save(success: Bool)
         case delete
     }
-
+    
     private enum Labels {
         static let alertConfirmationDeleteButtonTitle = MKLocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.button.title",
                                                                           comment: "Title for button when deleting a preference")
@@ -38,9 +38,9 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
         static let alertConfirmationDeleteMessage = MKLocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.message",
                                                                       comment: "Message for the alert when deleting a preference")
         static let toastPreferenceDeletionErrorTitleFormat = MKLocalizedString("client360.notes-and-preferences.form.delete.toast.error.title",
-                                                                           comment: "Title for the toast shown when deleting a preference fails")
+                                                                               comment: "Title for the toast shown when deleting a preference fails")
         static let toastPreferenceSavingErrorTitle = MKLocalizedString("client360.notes-and-preferences.form.save.toast.error.title",
-                                                                           comment: "Title for the toast shown when saving a preference fails")
+                                                                       comment: "Title for the toast shown when saving a preference fails")
     }
     
     init(router: GenericFormRouter,
@@ -89,7 +89,7 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
     var showDelete: Bool {
         return self.preferenceID != nil
     }
-
+    
     func didTapSave() {
         self.savingTask = Task { @MainActor in
             self.isSaving = true
@@ -113,12 +113,12 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
             }
         }
     }
-
+    
     private func stripDataFromHiddenFields() -> AnyFormData {
         var modified = self.data.value
         guard let fields = self.page.value?.sections.first?.fields else { return modified }
         for field in fields {
-            if let item = modified[dynamicMember: field.id] as SelectionListItem?, item.isEmpty {
+            if let item = modified[dynamicMember: field.id] as SelectionListItem?, item.id.isEmpty {
                 modified.updateValue(String?.none, forKey: field.id)
                 continue
             }
@@ -143,7 +143,7 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
             secondaryButton: secondaryButton
         )
     }
-
+    
     private func deleteClientPreference() {
         guard let preferenceID else { return }
         self.deleteTask = Task { @MainActor in
@@ -156,16 +156,10 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
             }
         }
     }
-
+    
     func viewWillDisappear() {
         self.deleteTask?.cancel()
         self.savingTask?.cancel()
         self.fetchTask?.cancel()
-    }
-}
-
-extension SelectionListItem: EmptyStateRepresentable {
-    public var isEmpty: Bool {
-        self.id.isEmpty
     }
 }
