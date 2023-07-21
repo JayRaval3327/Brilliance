@@ -24,7 +24,7 @@ final class DefaultOpportunitiyProductsRouter: Router<OpportunitiyProductsViewCo
     func pushToProductDetails(productDisplayable: ProductOpportunityDisplayable, opportunityID: String){
         
         let scene = OpportunityProductDetailsScene(product: productDisplayable,
-                                                   quantity: productDisplayable.quantity ?? 1,
+                                                   quantity: productDisplayable.quantity,
                                                    opportunityID: opportunityID,
                                                    productID: productDisplayable.id) { controller in
             controller.navigationController?.popViewController(animated: true)

@@ -14,11 +14,16 @@ struct ProductItemView: View {
     private let product: OpportunityProduct
     private let priceWithCurrency : String
     
+    private enum Labels {
+        static let sku = MKLocalizedString("opportunities.product.sku", comment: "product details sku title")
+        static let quantity = MKLocalizedString("opportunities.product.quantity", comment: "product details quantity title")
+    }
+    
     init(product: OpportunityProduct) {
         self.product = product
-        self.priceWithCurrency = CurrencyConvertable(fractionalUnitAmount: Int(product.totalPrice),
-                                                     numberOfFractionalUnitsInMonetaryUnit: 0,
-                                                     currencyCode: product.currencyIsoCode).toString()
+        self.priceWithCurrency = CurrencyConvertable(fractionalUnitAmount: product.totalPrice.value,
+                                                     numberOfFractionalUnitsInMonetaryUnit: product.totalPrice.divisor,
+                                                     currencyCode: product.totalPrice.currency).toString()
     }
     
     var body: some View {
@@ -51,15 +56,15 @@ struct ProductItemView: View {
             
             StylableGroup("info-label") {
                 HStack(alignment: .top) {
-                    Text(verbatim: "SKU:")
+                    Text(verbatim: "\(Labels.sku):")
                         .style("subtitle")
                     Text(verbatim: product.sku)
                         .style("title")
                 }
                 HStack(alignment: .top) {
-                    Text(verbatim: "Quantity:")
+                    Text(verbatim: "\(Labels.quantity):")
                         .style("subtitle")
-                    Text(verbatim: String(format: "%.0f", product.quantity))
+                    Text(verbatim: "\(product.quantity)")
                         .style("title")
                 }
             }

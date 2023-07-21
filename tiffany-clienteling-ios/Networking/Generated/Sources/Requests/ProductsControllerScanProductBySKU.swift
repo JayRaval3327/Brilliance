@@ -12,9 +12,12 @@ import Moya
 struct ProductsControllerScanProductBySKU: TargetType {
     ///The product SKU to get details of
     let sku: String
+    ///Opportunity ID
+    let opportunityId: String?
 
-    init(sku: String) {
+    init(sku: String, opportunityId: String?) {
         self.sku = sku
+        self.opportunityId = opportunityId
     }
 
     var headers: [String: String]? {
@@ -34,7 +37,17 @@ struct ProductsControllerScanProductBySKU: TargetType {
     }
 
     var task: Task {
-        return .requestPlain
+        // Formatting request parameters is tricky business because Moya (or Alamofire?) doesn't have the ability to format
+        // each parameter individually. So we always format the value beforehand and then pass it into the url encoder
+        let queryEncoder = URLQueryEncoder()
+        queryEncoder.dateEncodingStrategy = .formatted(DateFormatter.iso8601Full)
+        queryEncoder.encode(self.opportunityId,
+                            forKey: "opportunityId",
+                            explode: true,
+                            isDeepObject: false)
+        // We pass in empty parameters because they are encoded by URLQueryEncoder
+        return .requestParameters(parameters: [:],
+                                  encoding: queryEncoder)
     }
 
     var baseURL: URL {

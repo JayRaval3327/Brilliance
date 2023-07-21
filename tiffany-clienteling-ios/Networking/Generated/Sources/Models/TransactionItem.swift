@@ -13,9 +13,9 @@ struct TransactionItem: Codable, Equatable {
     let imageURL: URL?
     let imageURLs: [URL]?
     let name: String
-    let price: TypedValue1
+    let price: TypedValue
     let sku: String
-    let specifications: [TypedValue1]
+    let specifications: [TypedValue]
 
     enum CodingKeys: String, CodingKey {
         case headline = "headline"
@@ -28,7 +28,7 @@ struct TransactionItem: Codable, Equatable {
         case specifications = "specifications"
     }
 
-    init(headline: String, id: String, imageURL: URL? = nil, imageURLs: [URL]? = nil, name: String, price: TypedValue1, sku: String, specifications: [TypedValue1]) {
+    init(headline: String, id: String, imageURL: URL? = nil, imageURLs: [URL]? = nil, name: String, price: TypedValue, sku: String, specifications: [TypedValue]) {
         self.headline = headline
         self.id = id
         self.imageURL = imageURL
@@ -46,8 +46,8 @@ struct TransactionItem: Codable, Equatable {
         self.imageURL = try container.mkDecodeIfPresent(URL.self, forKey: .imageURL)
         self.imageURLs = try container.mkDecodeIfPresent([URL].self, forKey: .imageURLs)
         self.name = try container.mkDecode(String.self, forKey: .name)
-        self.price = try container.mkDecode(TypedValue1.self, forKey: .price)
+        self.price = try container.mkDecode(TypedValue.self, forKey: .price)
         self.sku = try container.mkDecode(String.self, forKey: .sku)
-        self.specifications = try container.mkDecode([TypedValue1].self, forKey: .specifications)
+        self.specifications = try container.mkDecode([TypedValue].self, forKey: .specifications)
     }
 }

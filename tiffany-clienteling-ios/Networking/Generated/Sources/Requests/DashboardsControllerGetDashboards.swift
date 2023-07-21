@@ -18,20 +18,13 @@ struct DashboardsControllerGetDashboards: TargetType {
     /// }
     /// ```
     let filters: JSON?
-    ///The returned content's expected language. 
-    /// The format is defined by RFC-4646: https://tools.ietf.org/html/rfc4646
-    /// If the server is unable to honour this language it will return the content in the default language.
-    let acceptLanguage: String?
 
-    init(filters: JSON?, acceptLanguage: String?) {
+    init(filters: JSON?) {
         self.filters = filters
-        self.acceptLanguage = acceptLanguage
     }
 
     var headers: [String: String]? {
-        return [
-            "Accept-Language": self.acceptLanguage
-        ].compactMapValues { $0 }
+        return nil
     }
 
     var path: String {

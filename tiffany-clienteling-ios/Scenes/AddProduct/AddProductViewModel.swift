@@ -54,7 +54,7 @@ final class AddProductViewModel: ObservableObject {
     private func fetchProduct(sku: String) {
         self.task?.cancel()
         self.task = Task {
-            let publisher = self.adapter.searchProduct(sku: sku).mapErrorToResult { .failure(ErrorDisplayable($0)) }
+            let publisher = self.adapter.searchProduct(sku: sku, opportunityID: opportunityId).mapErrorToResult { .failure(ErrorDisplayable($0)) }
             let result = try? await publisher.getAsync()
             if Task.isCancelled { return }
             self.handleResponse(productDisplayable: result?.value)

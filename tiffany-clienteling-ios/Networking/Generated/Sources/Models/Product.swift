@@ -12,7 +12,7 @@ struct Product: Codable, Equatable {
     let department: Double?
     let description: String
     let imageURL: String?
-    let price: Double
+    let price: Price
     let sku: String
 
     enum CodingKeys: String, CodingKey {
@@ -24,7 +24,7 @@ struct Product: Codable, Equatable {
         case sku = "sku"
     }
 
-    init(category: String? = nil, department: Double? = nil, description: String, imageURL: String? = nil, price: Double, sku: String) {
+    init(category: String? = nil, department: Double? = nil, description: String, imageURL: String? = nil, price: Price, sku: String) {
         self.category = category
         self.department = department
         self.description = description
@@ -39,7 +39,7 @@ struct Product: Codable, Equatable {
         self.department = try container.mkDecodeIfPresent(Double.self, forKey: .department)
         self.description = try container.mkDecode(String.self, forKey: .description)
         self.imageURL = try container.mkDecodeIfPresent(String.self, forKey: .imageURL)
-        self.price = try container.mkDecode(Double.self, forKey: .price)
+        self.price = try container.mkDecode(Price.self, forKey: .price)
         self.sku = try container.mkDecode(String.self, forKey: .sku)
     }
 }

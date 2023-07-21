@@ -7,11 +7,11 @@
 import Foundation
 
 enum DashboardComponent: Codable, Equatable {
-    case dashboardCircularStat(DashboardCircularStat)
-    case dashboardMultiValueBar(DashboardMultiValueBar)
+    case dashboardCircularStatV2(DashboardCircularStatV2)
+    case dashboardMultiValueBarV2(DashboardMultiValueBarV2)
     case dashboardMultiValueCircularV2(DashboardMultiValueCircularV2)
-    case dashboardSimpleStat(DashboardSimpleStat)
-    case dashboardSingleValueBar(DashboardSingleValueBar)
+    case dashboardSimpleStatV2(DashboardSimpleStatV2)
+    case dashboardSingleValueBarV2(DashboardSingleValueBarV2)
 
     enum CodingKeys: String, CodingKey {
         case type = "type"
@@ -22,15 +22,15 @@ enum DashboardComponent: Codable, Equatable {
         let discriminator = try container.decode(String.self, forKey: .type)
         switch discriminator {
             case "circularStat":
-                self = try .dashboardCircularStat(DashboardCircularStat(from: decoder))
+                self = try .dashboardCircularStatV2(DashboardCircularStatV2(from: decoder))
             case "multiValueBar":
-                self = try .dashboardMultiValueBar(DashboardMultiValueBar(from: decoder))
+                self = try .dashboardMultiValueBarV2(DashboardMultiValueBarV2(from: decoder))
             case "multiValueCircular":
                 self = try .dashboardMultiValueCircularV2(DashboardMultiValueCircularV2(from: decoder))
             case "simpleStat":
-                self = try .dashboardSimpleStat(DashboardSimpleStat(from: decoder))
+                self = try .dashboardSimpleStatV2(DashboardSimpleStatV2(from: decoder))
             case "singleValueBar":
-                self = try .dashboardSingleValueBar(DashboardSingleValueBar(from: decoder))
+                self = try .dashboardSingleValueBarV2(DashboardSingleValueBarV2(from: decoder))
             default:
                 throw DecodingError.typeMismatch(DashboardComponent.self, 
                                                     DecodingError.Context(codingPath: [], debugDescription: "Could not find discriminator for item"))
@@ -39,15 +39,15 @@ enum DashboardComponent: Codable, Equatable {
 
     public func encode(to encoder: Encoder) throws {
         switch self {
-            case .dashboardCircularStat(let wrapped):
+            case .dashboardCircularStatV2(let wrapped):
                 try wrapped.encode(to: encoder)
-            case .dashboardMultiValueBar(let wrapped):
+            case .dashboardMultiValueBarV2(let wrapped):
                 try wrapped.encode(to: encoder)
             case .dashboardMultiValueCircularV2(let wrapped):
                 try wrapped.encode(to: encoder)
-            case .dashboardSimpleStat(let wrapped):
+            case .dashboardSimpleStatV2(let wrapped):
                 try wrapped.encode(to: encoder)
-            case .dashboardSingleValueBar(let wrapped):
+            case .dashboardSingleValueBarV2(let wrapped):
                 try wrapped.encode(to: encoder)
         }
     }

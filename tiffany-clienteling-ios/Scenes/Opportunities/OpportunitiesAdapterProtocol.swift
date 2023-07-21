@@ -13,7 +13,7 @@ protocol OpportunitiesAdapter {
     func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, ErrorDisplayable>, Error>
     func getOpprtunityForm(clientId: String, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
     func upsertOpportunity(clientID: String, opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
-    func searchProduct(sku: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, ErrorDisplayable>, Error>
+    func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, ErrorDisplayable>, Error>
     func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
     func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<OpportunityProductsDisplayable, ErrorDisplayable>, Error>
     func deleteOpportunity(opportunityID: String, clientID: String) -> Future<Void, ErrorDisplayable>
@@ -103,8 +103,8 @@ extension NetworkAdapter: OpportunitiesAdapter {
             }
     }
     
-    func searchProduct(sku: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        self.getProduct(for: sku)
+    func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        self.getProduct(for: sku, opportunityID: opportunityID)
             .mapToResultViewModel { result in
                 switch result {
                 case .success(let product):
@@ -118,7 +118,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> {
         return self.networking.opportunitiesControllerUpdateProducts(opportunityId: opportunityID,
                                                                      acceptLanguage: nil,
-                                                                     body: products.map { UpdateProduct(id: $0.id, quantity: Double($0.quantity), sku: $0.sku) })
+                                                                     body: products.map { UpdateProduct(id: $0.id, quantity: $0.quantity, sku: $0.sku) })
         .unwrapDefaultSuccessResponse()
         .mapToFutureViewModel {[weak self] response in
             self?.updateOpportunityProducts(for: opportunityID)
@@ -142,10 +142,10 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     
-    private func getProduct(for sku: String) -> AnyPublisher<Result<Product, ErrorDisplayable>, Never> {
-        let publisher = networking.productsControllerScanProductBySKU(sku: sku)
+    private func getProduct(for sku: String, opportunityID : String) -> AnyPublisher<Result<Product, ErrorDisplayable>, Never> {
+        let publisher = networking.productsControllerScanProductBySKU(sku: sku, opportunityId: opportunityID)
             .unwrapDefaultSuccessResponse()
-            .map { $0.data.result }
+            .map { $0.data.result.product }
         return self.searchProductSKUStore.update(objectID: sku, from: publisher)
     }
     

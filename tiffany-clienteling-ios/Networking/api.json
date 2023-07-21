@@ -1393,6 +1393,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "opportunityId",
+            "description": "Opportunity ID",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -3478,9 +3487,6 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/filtersQueryParam"
-          },
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
           }
         ],
         "responses": {
@@ -7365,7 +7371,6 @@
             "properties": {
               "value": {
                 "type": "string",
-                "format": "date",
                 "example": "03-21",
                 "description": "Birthday date that matches the ISO date standard but the year is optional (\"yyyy-MM-dd\" or \"MM-dd\")"
               },
@@ -7373,6 +7378,32 @@
                 "type": "string",
                 "enum": [
                   "birthdayDate"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "TypedValuePercentage": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/TypedValueBasicProperties"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "example": 24.43,
+                "description": "Represents a percentage value."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "percentage"
                 ]
               }
             },
@@ -7433,6 +7464,9 @@
           },
           {
             "$ref": "#/components/schemas/TypedValuePicklist"
+          },
+          {
+            "$ref": "#/components/schemas/TypedValuePercentage"
           }
         ],
         "discriminator": {
@@ -7447,7 +7481,8 @@
             "date": "#/components/schemas/TypedValueDate",
             "currency": "#/components/schemas/TypedValueCurrency",
             "multiPicklist": "#/components/schemas/TypedValueMultiPicklist",
-            "picklist": "#/components/schemas/TypedValuePicklist"
+            "picklist": "#/components/schemas/TypedValuePicklist",
+            "percentage": "#/components/schemas/TypedValuePercentage"
           }
         }
       },
@@ -9307,12 +9342,12 @@
             "example": "Bracelet"
           },
           "price": {
-            "$ref": "#/components/schemas/TypedValue1"
+            "$ref": "#/components/schemas/TypedValue"
           },
           "specifications": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/TypedValue1"
+              "$ref": "#/components/schemas/TypedValue"
             }
           }
         },
@@ -9386,7 +9421,7 @@
             "type": "object",
             "properties": {
               "price": {
-                "$ref": "#/components/schemas/TypedValue1"
+                "$ref": "#/components/schemas/TypedValue"
               }
             }
           }
@@ -11458,7 +11493,8 @@
             "type": "string"
           },
           "quantity": {
-            "type": "number"
+            "format": "int32",
+            "type": "integer"
           },
           "id": {
             "type": "string"
@@ -11482,7 +11518,7 @@
             "type": "string"
           },
           "price": {
-            "type": "number"
+            "$ref": "#/components/schemas/Price"
           },
           "department": {
             "type": "number"
@@ -11559,13 +11595,14 @@
             "type": "string"
           },
           "quantity": {
-            "type": "number"
+            "format": "int32",
+            "type": "integer"
           },
           "unitPrice": {
-            "type": "number"
+            "$ref": "#/components/schemas/Price"
           },
           "totalPrice": {
-            "type": "number"
+            "$ref": "#/components/schemas/Price"
           },
           "description": {
             "type": "string"
@@ -11590,6 +11627,22 @@
           "unitPrice",
           "totalPrice",
           "currencyIsoCode"
+        ]
+      },
+      "ScanProductResponse": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "$ref": "#/components/schemas/Product"
+          },
+          "quantity": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "product",
+          "quantity"
         ]
       },
       "ListType": {
@@ -12711,8 +12764,8 @@
       "TranslationListLevel": {
         "type": "string",
         "enum": [
-          "Global List",
-          "My Store List",
+          "Global Lists",
+          "My Store Lists",
           "My Lists"
         ]
       },
@@ -14672,55 +14725,6 @@
           "filters"
         ]
       },
-      "DashboardComponent": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/DashboardMultiValueBar"
-          },
-          {
-            "$ref": "#/components/schemas/DashboardSingleValueBar"
-          },
-          {
-            "$ref": "#/components/schemas/DashboardSimpleStat"
-          },
-          {
-            "$ref": "#/components/schemas/DashboardCircularStat"
-          },
-          {
-            "$ref": "#/components/schemas/DashboardMultiValueCircularV2"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "multiValueBar": "#/components/schemas/DashboardMultiValueBar",
-            "singleValueBar": "#/components/schemas/DashboardSingleValueBar",
-            "simpleStat": "#/components/schemas/DashboardSimpleStat",
-            "circularStat": "#/components/schemas/DashboardCircularStat",
-            "multiValueCircular": "#/components/schemas/DashboardMultiValueCircularV2"
-          }
-        }
-      },
-      "Dashboard": {
-        "type": "object",
-        "description": "Dashboard object containing components and filters.",
-        "properties": {
-          "components": {
-            "type": "array",
-            "description": "Represent dashboard components build from Salesforce reports.",
-            "items": {
-              "$ref": "#/components/schemas/DashboardComponent"
-            }
-          },
-          "title": {
-            "type": "string",
-            "description": "Dashboard translated title"
-          }
-        },
-        "required": [
-          "components"
-        ]
-      },
       "DashboardMultiValueBarBarsProgressValue": {
         "type": "object",
         "properties": {
@@ -14940,32 +14944,6 @@
           "title"
         ]
       },
-      "DashboardMultiValueCircularItemV2": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "number",
-            "example": 0.55
-          },
-          "icon": {
-            "type": "string"
-          },
-          "color": {
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          },
-          "subtitle": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "value",
-          "color",
-          "title"
-        ]
-      },
       "DashboardMultiValueCircular": {
         "type": "object",
         "properties": {
@@ -14982,31 +14960,6 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DashboardMultiValueCircularItem"
-            }
-          }
-        },
-        "required": [
-          "title",
-          "type",
-          "items"
-        ]
-      },
-      "DashboardMultiValueCircularV2": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "multiValueCircular"
-            ]
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DashboardMultiValueCircularItemV2"
             }
           }
         },
@@ -15199,6 +15152,285 @@
           "isMultiSelect"
         ]
       },
+      "DashboardComponent": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/DashboardMultiValueBarV2"
+          },
+          {
+            "$ref": "#/components/schemas/DashboardSingleValueBarV2"
+          },
+          {
+            "$ref": "#/components/schemas/DashboardSimpleStatV2"
+          },
+          {
+            "$ref": "#/components/schemas/DashboardCircularStatV2"
+          },
+          {
+            "$ref": "#/components/schemas/DashboardMultiValueCircularV2"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "multiValueBar": "#/components/schemas/DashboardMultiValueBarV2",
+            "singleValueBar": "#/components/schemas/DashboardSingleValueBarV2",
+            "simpleStat": "#/components/schemas/DashboardSimpleStatV2",
+            "circularStat": "#/components/schemas/DashboardCircularStatV2",
+            "multiValueCircular": "#/components/schemas/DashboardMultiValueCircularV2"
+          }
+        }
+      },
+      "DashboardMultiValueBarBarsV2": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          },
+          "progressBarValues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardMultiValueBarBarsProgressValueV2"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "progressBarValues"
+        ]
+      },
+      "DashboardMultiValueBarBarsProgressValueV2": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "color": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          },
+          "displayValue": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          }
+        },
+        "required": [
+          "value",
+          "color",
+          "name",
+          "displayValue"
+        ]
+      },
+      "DashboardMultiValueBarV2": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "multiValueBar"
+            ]
+          },
+          "value": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          },
+          "bars": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardMultiValueBarBarsV2"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "value",
+          "bars"
+        ]
+      },
+      "DashboardSingleValueBarV2": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "singleValueBar"
+            ]
+          },
+          "value": {
+            "$ref": "#/components/schemas/TypedValue"
+          },
+          "subtitle": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          },
+          "progressBarValue": {
+            "$ref": "#/components/schemas/DashboardSingleValueBarProgressValue"
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "value",
+          "progressBarValue"
+        ]
+      },
+      "DashboardSimpleStatV2": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "simpleStat"
+            ]
+          },
+          "value": {
+            "$ref": "#/components/schemas/TypedValue"
+          },
+          "subtitle": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "value"
+        ]
+      },
+      "DashboardCircularStatV2": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "circularStat"
+            ]
+          },
+          "value": {
+            "$ref": "#/components/schemas/TypedValue"
+          },
+          "subtitle": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          },
+          "circularBarValues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardCircularStatCircularValueV2"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "value",
+          "subtitle",
+          "circularBarValues"
+        ]
+      },
+      "DashboardCircularStatCircularValueV2": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "color": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "displayValue": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          }
+        },
+        "required": [
+          "value",
+          "color",
+          "name",
+          "displayValue"
+        ]
+      },
+      "DashboardMultiValueCircularV2": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "multiValueCircular"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardMultiValueCircularItemV2"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "items"
+        ]
+      },
+      "DashboardMultiValueCircularItemV2": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "example": 0.55
+          },
+          "icon": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "title": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          },
+          "subtitle": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          }
+        },
+        "required": [
+          "value",
+          "color",
+          "title"
+        ]
+      },
+      "Dashboard": {
+        "type": "object",
+        "description": "Dashboard object containing components and filters.",
+        "properties": {
+          "components": {
+            "type": "array",
+            "description": "Represent dashboard components build from Salesforce reports.",
+            "items": {
+              "$ref": "#/components/schemas/DashboardComponent"
+            }
+          },
+          "title": {
+            "$ref": "#/components/schemas/DashboardTranslation"
+          }
+        },
+        "required": [
+          "components"
+        ]
+      },
       "DashboardsV2": {
         "type": "object",
         "properties": {
@@ -15214,6 +15446,26 @@
         },
         "required": [
           "dashboards"
+        ]
+      },
+      "DashboardTranslation": {
+        "type": "object",
+        "description": "Represents a translation, which is a key and eventually data attached in case the key represents a template (\"Of ${counts} Clients\").",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The translation key.",
+            "example": "dashboard.total_active_clients.dimension_1"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypedValue"
+            }
+          }
+        },
+        "required": [
+          "key"
         ]
       },
       "CreateLinkResponse": {
@@ -16625,81 +16877,6 @@
           "storeCode"
         ]
       },
-      "TypedValueBirthdayDate1": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/TypedValueBasicProperties"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "value": {
-                "type": "string",
-                "example": "03-21",
-                "description": "Birthday date that matches the ISO date standard but the year is optional (\"yyyy-MM-dd\" or \"MM-dd\")"
-              },
-              "type": {
-                "type": "string",
-                "enum": [
-                  "birthdayDate"
-                ]
-              }
-            },
-            "required": [
-              "type"
-            ]
-          }
-        ]
-      },
-      "TypedValue1": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/TypedValueText"
-          },
-          {
-            "$ref": "#/components/schemas/TypedValueMultiText"
-          },
-          {
-            "$ref": "#/components/schemas/TypedValueNumber"
-          },
-          {
-            "$ref": "#/components/schemas/TypedValueBoolean"
-          },
-          {
-            "$ref": "#/components/schemas/TypedValueDate"
-          },
-          {
-            "$ref": "#/components/schemas/TypedValueDatetime"
-          },
-          {
-            "$ref": "#/components/schemas/TypedValueBirthdayDate1"
-          },
-          {
-            "$ref": "#/components/schemas/TypedValueCurrency"
-          },
-          {
-            "$ref": "#/components/schemas/TypedValueMultiPicklist"
-          },
-          {
-            "$ref": "#/components/schemas/TypedValuePicklist"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "text": "#/components/schemas/TypedValueText",
-            "multiText": "#/components/schemas/TypedValueMultiText",
-            "number": "#/components/schemas/TypedValueNumber",
-            "boolean": "#/components/schemas/TypedValueBoolean",
-            "datetime": "#/components/schemas/TypedValueDatetime",
-            "birthdayDate": "#/components/schemas/TypedValueBirthdayDate",
-            "date": "#/components/schemas/TypedValueDate",
-            "currency": "#/components/schemas/TypedValueCurrency",
-            "multiPicklist": "#/components/schemas/TypedValueMultiPicklist",
-            "picklist": "#/components/schemas/TypedValuePicklist"
-          }
-        }
-      },
       "TranslationItem": {
         "type": "object",
         "properties": {
@@ -17019,7 +17196,7 @@
           {
             "properties": {
               "result": {
-                "$ref": "#/components/schemas/Product"
+                "$ref": "#/components/schemas/ScanProductResponse"
               }
             },
             "required": [

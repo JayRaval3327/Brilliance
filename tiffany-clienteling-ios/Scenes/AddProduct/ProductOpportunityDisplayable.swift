@@ -19,22 +19,22 @@ public struct ProductOpportunityDisplayable {
     var quantity: Int
     let sku: String
     let totalPrice: Double
-    let unitPrice: Double
+    let unitPrice: Price?
     
     var priceWithCurrency: String? {
-        return CurrencyConvertable(fractionalUnitAmount: Int(unitPrice),
-                                         numberOfFractionalUnitsInMonetaryUnit: 0,
-                                   currencyCode: self.currencyIsoCode ?? "USD").toString()
+        return CurrencyConvertable(fractionalUnitAmount: unitPrice?.value ?? 0,
+                                   numberOfFractionalUnitsInMonetaryUnit: unitPrice?.divisor ?? 0,
+                                   currencyCode: unitPrice?.currency ?? "USD").toString()
     }
     
     var totalPriceWithCurrency: String? {
-        let totalPrice = Double(quantity) * (unitPrice)
-        return CurrencyConvertable(fractionalUnitAmount: Int(totalPrice),
-                                         numberOfFractionalUnitsInMonetaryUnit: 0,
-                                   currencyCode: self.currencyIsoCode ?? "USD").toString()
+        let totalPrice = quantity * (unitPrice?.value ?? 0)
+        return CurrencyConvertable(fractionalUnitAmount: totalPrice,
+                                   numberOfFractionalUnitsInMonetaryUnit: unitPrice?.divisor ?? 0,
+                                   currencyCode: unitPrice?.currency ?? "USD").toString()
     }
-        
-    public init(id: String = "", category: String? = nil, currencyIsoCode: String? = nil, department: Double? = nil, description: String? = nil, imageURL: String? = "", quantity: Int = 1, sku: String, totalPrice: Double = 0.0, unitPrice: Double = 0.0) {
+    
+    init(id: String = "", category: String? = nil, currencyIsoCode: String? = nil, department: Double? = nil, description: String? = nil, imageURL: String? = "", quantity: Int = 1, sku: String, totalPrice: Double = 0.0, unitPrice: Price? = nil) {
         self.id = id
         self.category = category
         self.currencyIsoCode = currencyIsoCode

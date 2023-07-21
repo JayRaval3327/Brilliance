@@ -12,15 +12,14 @@ struct Dashboard: Codable, Equatable {
 
     /// Represent dashboard components build from Salesforce reports.
     let components: [DashboardComponent]
-    /// Dashboard translated title
-    let title: String?
+    let title: DashboardTranslation?
 
     enum CodingKeys: String, CodingKey {
         case components = "components"
         case title = "title"
     }
 
-    init(components: [DashboardComponent], title: String? = nil) {
+    init(components: [DashboardComponent], title: DashboardTranslation? = nil) {
         self.components = components
         self.title = title
     }
@@ -28,6 +27,6 @@ struct Dashboard: Codable, Equatable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.components = try container.mkDecode([DashboardComponent].self, forKey: .components)
-        self.title = try container.mkDecodeIfPresent(String.self, forKey: .title)
+        self.title = try container.mkDecodeIfPresent(DashboardTranslation.self, forKey: .title)
     }
 }

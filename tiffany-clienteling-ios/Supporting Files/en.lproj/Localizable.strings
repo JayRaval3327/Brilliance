@@ -263,6 +263,10 @@
 
 "opportunity.product.navigationBar.trailing.done.title" = "Done";
 
+"opportunities.product.sku" = "SKU";
+
+"opportunities.product.quantity" = "Quantity";
+
 /* Title for the navigation bar button that cancel the app product screen */
 "opportunity.product.navigationBar.leading.title" = "Cancel";
 
