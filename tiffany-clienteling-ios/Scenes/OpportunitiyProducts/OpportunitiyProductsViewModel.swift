@@ -69,7 +69,14 @@ final class OpportunitiyProductsViewModel: ObservableObject {
         guard let product = self.opprtunityProducts.value?.products[index] else {
             return
         }
-        let productDisplayable = ProductOpportunityDisplayable(category:product.category,department: product.department, description: product.description, imageURL: product.imageURL,quantity: 1, sku: product.sku, unitPrice: product.unitPrice)
+        let productDisplayable = ProductOpportunityDisplayable(id: product.id,
+                                                               category: product.category,
+                                                               department: product.department,
+                                                               description: product.description,
+                                                               imageURL: product.imageURL,
+                                                               quantity: product.quantity,
+                                                               sku: product.sku,
+                                                               unitPrice: product.unitPrice)
         
         self.router.pushToProductDetails(productDisplayable: productDisplayable, opportunityID: opportunityID)
     }

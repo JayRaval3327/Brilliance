@@ -9,7 +9,7 @@ import Foundation
 struct ProductJSendSuccessProductJSendSuccessPluginResponse: Codable, Equatable {
 
     let actionId: String
-    let result: ScanProductResponse
+    let result: Product
     let source: String
 
     enum CodingKeys: String, CodingKey {
@@ -18,7 +18,7 @@ struct ProductJSendSuccessProductJSendSuccessPluginResponse: Codable, Equatable 
         case source = "source"
     }
 
-    init(actionId: String, result: ScanProductResponse, source: String) {
+    init(actionId: String, result: Product, source: String) {
         self.actionId = actionId
         self.result = result
         self.source = source
@@ -27,7 +27,7 @@ struct ProductJSendSuccessProductJSendSuccessPluginResponse: Codable, Equatable 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.actionId = try container.mkDecode(String.self, forKey: .actionId)
-        self.result = try container.mkDecode(ScanProductResponse.self, forKey: .result)
+        self.result = try container.mkDecode(Product.self, forKey: .result)
         self.source = try container.mkDecode(String.self, forKey: .source)
     }
 }
