@@ -754,6 +754,7 @@
 		937250072A6ACA6B00E58411 /* FiltersQueryParam.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93724D252A6ACA6900E58411 /* FiltersQueryParam.swift */; };
 		937250082A6ACA6B00E58411 /* URLQueryEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93724D262A6ACA6900E58411 /* URLQueryEncoder.swift */; };
 		937250092A6ACA6B00E58411 /* URLEncoding+MKDefault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93724D272A6ACA6900E58411 /* URLEncoding+MKDefault.swift */; };
+		93B20CCD2A6B03F400FADC18 /* OutreachReason.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B20CCC2A6B03F400FADC18 /* OutreachReason.swift */; };
 		93B32FE82A60239600565103 /* AddProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B32FB52A60239500565103 /* AddProductView.swift */; };
 		93B32FE92A60239600565103 /* AddProductViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B32FB62A60239500565103 /* AddProductViewModel.swift */; };
 		93B32FEA2A60239600565103 /* ProductOpportunityDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B32FB72A60239500565103 /* ProductOpportunityDisplayable.swift */; };
@@ -1758,6 +1759,7 @@
 		93724D252A6ACA6900E58411 /* FiltersQueryParam.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FiltersQueryParam.swift; sourceTree = "<group>"; };
 		93724D262A6ACA6900E58411 /* URLQueryEncoder.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = URLQueryEncoder.swift; sourceTree = "<group>"; };
 		93724D272A6ACA6900E58411 /* URLEncoding+MKDefault.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "URLEncoding+MKDefault.swift"; sourceTree = "<group>"; };
+		93B20CCC2A6B03F400FADC18 /* OutreachReason.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachReason.swift; sourceTree = "<group>"; };
 		93B32FB52A60239500565103 /* AddProductView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddProductView.swift; sourceTree = "<group>"; };
 		93B32FB62A60239500565103 /* AddProductViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddProductViewModel.swift; sourceTree = "<group>"; };
 		93B32FB72A60239500565103 /* ProductOpportunityDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductOpportunityDisplayable.swift; sourceTree = "<group>"; };
@@ -3089,6 +3091,7 @@
 				F202E9DB2A2361AF0005C741 /* AssetSelectionAdapter.swift */,
 				F202E9DC2A2361AF0005C741 /* External actions */,
 				F202E9E42A2361AF0005C741 /* OutreachActionPerformer.swift */,
+				93B20CCC2A6B03F400FADC18 /* OutreachReason.swift */,
 			);
 			path = Outreach;
 			sourceTree = "<group>";
@@ -4191,6 +4194,7 @@
 				93724E592A6ACA6900E58411 /* ClientListsJSendSuccessClientListsJSendSuccessPluginResponse.swift in Sources */,
 				93724E832A6ACA6900E58411 /* TimelineAppointmentEntry.swift in Sources */,
 				93724FEE2A6ACA6A00E58411 /* GetProductsV1ProductsMasterIdAttributesValues.swift in Sources */,
+				93B20CCD2A6B03F400FADC18 /* OutreachReason.swift in Sources */,
 				F2A8828B2A0A919D00EDCC5F /* JewelryBoxRouter.swift in Sources */,
 				93724DC22A6ACA6900E58411 /* DeleteConsultationV1ConsultationVideoTokenOperationResponse.swift in Sources */,
 				93724FC52A6ACA6A00E58411 /* CurationControllerAddProduct.swift in Sources */,

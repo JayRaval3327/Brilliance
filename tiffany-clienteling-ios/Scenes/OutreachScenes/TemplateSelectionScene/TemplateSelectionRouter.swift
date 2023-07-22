@@ -14,6 +14,10 @@ public protocol TemplateSelectionRouter {
     func presentLanguageSelection(languages: [TemplateLanguage],
                                   selectedLanguageId: TemplateLanguage.ID?,
                                   onSelectLanguage: @escaping (TemplateLanguage.ID) -> Void)
+    
+    func presentReasonsSelection(reasons: [OutreachReason],
+                                  selectedReasonId: OutreachReason.ID?,
+                                  onSelectReason: @escaping (OutreachReason.ID) -> Void)
 
     // swiftlint:disable function_parameter_count
     /// Present the outreach message form scene
@@ -64,5 +68,10 @@ final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewControll
                                                                                     validator: validator,
                                                                                     onDone: onDone))
         self.push(controller)
+    }
+    
+    
+    func presentReasonsSelection(reasons: [OutreachReason], selectedReasonId: OutreachReason.ID?, onSelectReason: @escaping (OutreachReason.ID) -> Void) {
+        
     }
 }

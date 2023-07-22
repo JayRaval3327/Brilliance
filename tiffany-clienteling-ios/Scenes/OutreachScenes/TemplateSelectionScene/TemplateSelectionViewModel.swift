@@ -13,6 +13,10 @@ struct TemplateSelectionData: Equatable {
     let availableLanguages: [TemplateLanguage]
     /// The selected language to filter templates by.
     let selectedLanguage: TemplateLanguage
+    /// The selected reason for the outreach.
+    let availableReasons: [OutreachReason]
+    
+    let selectedReason: OutreachReason
 }
 
 /// A view-model to handle the retrieval and display of templates.
@@ -79,7 +83,9 @@ final class TemplateSelectionViewModel: ObservableObject {
                 let selectedLanguage = originalData.availableLanguages.first { $0.code == selectedLanguageId }
                 return TemplateSelectionData(availableTemplates: availableTemplates,
                                              availableLanguages: originalData.availableLanguages,
-                                             selectedLanguage: selectedLanguage ?? .allLanguages)
+                                             selectedLanguage: selectedLanguage ?? .allLanguages,
+                                             availableReasons: OutreachReason.availableReasons,
+                                             selectedReason: .selectedReason)
             }
             .handleEvents(receiveOutput: { [weak self] templateSelectionData in
                 // If the newly-filtered templates don't have the selected template
@@ -117,7 +123,9 @@ final class TemplateSelectionViewModel: ObservableObject {
                     self?.originalTemplateData.send(TemplateSelectionData(
                         availableTemplates: templates,
                         availableLanguages: displayable.languages,
-                        selectedLanguage: .allLanguages
+                        selectedLanguage: .allLanguages,
+                        availableReasons: OutreachReason.availableReasons,
+                        selectedReason: .selectedReason
                     ))
                 }
             }).store(in: &self.cancellables)
@@ -129,6 +137,17 @@ final class TemplateSelectionViewModel: ObservableObject {
                                              onSelectLanguage: { [weak self] languageId in
                                                 self?.selectedLanguageId = languageId
                                              })
+    }
+    
+    func didTapReasons() {
+        self.router.presentReasonsSelection(reasons: self.templateData.value?.availableReasons ?? [],
+                                            selectedReasonId: "") { [weak self] reasonId in
+        }
+//        self.router.presentLanguageSelection(languages: self.templateData.value?.availableLanguages ?? [],
+//                                             selectedLanguageId: self.selectedLanguageId,
+//                                             onSelectLanguage: { [weak self] languageId in
+//                                                self?.selectedLanguageId = languageId
+//                                             })
     }
 
     func didTapNext() {
