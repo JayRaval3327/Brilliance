@@ -82,7 +82,6 @@ extension ClientListStore: ClientListStoring {
     }
 }
 
-
 private extension ClientListSections {
 
     mutating func updateList(clientList: ClientListDisplayable, sectionID: String?, tabID: String?, merge: Bool) {
@@ -116,9 +115,8 @@ private extension ClientListSections {
                         // Add the members to the list we found
                         section.clientListSectionDisplayable.clientLists[row].addMembersToList(members, tabID: tabID)
                     } else {
-                        // If we are not merging, replace all members
-                        let members = clientList.mode.getAllMembers(tabID: tabID)
-                        section.clientListSectionDisplayable.clientLists[row].setListMembers(members, tabID: tabID)
+                        // We are not merging so just replace the whole list
+                        section.clientListSectionDisplayable.clientLists[row] = clientList
                     }
                     // Update the cursor for whatever mode we are in
                     section.clientListSectionDisplayable.clientLists[row].updateCursorIfNecessary(clientList: clientList, tabID: tabID)

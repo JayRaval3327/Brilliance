@@ -24,6 +24,8 @@
 "client-list.create-list.button.title" = "client-list.create-list.button.title";
 /* Title of the create static list button */
 "client-list.create-static-list.button.title" = "client-list.create-static-list.button.title";
+/* The message to show when the list is still being generated */
+"client-list.header.description.being-generated" = "This client list is still being generated";
 /* The last modified date description for a client list header */
 "client-list.header.description.last-modified" = "Last modified on %@";
 /* The advisor subtitle */
@@ -117,7 +119,7 @@
 /* Cancel button shown in the navigation bar of the notes and preferences form screen */
 "notes-and-preferences.form.navigation-bar.cancel.title" = "Cancel";
 /* Title shown in the navigation bar of the notes and preferences form screen */
-"notes-and-preferences.form.navigation-bar.title" = "";
+"notes-and-preferences.form.navigation-bar.title" = "notes-and-preferences.form.navigation-bar.title";
 /* The title of the save button when creating/editing a preferences */
 "notes-and-preferences.form.navigation-bar.trailing.save" = "Save";
 /* The text of the button to add a new preferences */

@@ -65,7 +65,7 @@ extension NetworkAdapter: ClientListAdapter {
                 .unwrapDefaultSuccessResponse()
             }
             .mapToResultViewModel { list in
-                return try ClientListDisplayable(list.data.result)
+                return ClientListDisplayable(list.data.result)
             }
     }
 
@@ -81,7 +81,7 @@ extension NetworkAdapter: ClientListAdapter {
                                                             pageIndex: nil)
         .unwrapDefaultSuccessResponse()
         .mapToResultViewModel { response in
-            return try ClientListDisplayable(response.data.result)
+            return ClientListDisplayable(response.data.result)
         }
     }
 

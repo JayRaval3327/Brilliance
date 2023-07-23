@@ -47,18 +47,19 @@ extension FeaturedList: ClientListDisplayableInitializable {
 }
 
 extension ClientListDisplayable {
-    
     init(_ result: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult,
-         listType: ListType? = nil) throws {
-//        guard result.items.status == .generated else {
-//            throw ErrorDisplayable(localizedDescription: "The list has not been generated yet")
-//        }
+         listType: ListType? = nil) {
         let iClientList = result.items
         let id = iClientList.id
         let title = MKLocalizedString(iClientList.header.title, comment: "")
-        let subtitle = iClientList.header.lastModified.map {
-            String(format: Labels.lastModifiedDateString, $0.value.formatted(date: .abbreviated, time: .omitted))
-        }
+        let subtitle: String? = {
+            if let status = iClientList.status, status != .generated {
+                return Labels.listIsBeingGeneratedErrorTitle
+            }
+            return iClientList.header.lastModified.map {
+                String(format: Labels.lastModifiedDateString, $0.value.formatted(date: .abbreviated, time: .omitted))
+            }
+        }()
         let imageURL = iClientList.header.imageURL
         let listType = listType ?? iClientList.header.listType
         let isEditable = iClientList.isEditable
@@ -126,6 +127,7 @@ extension SelectionTextFilterView.Item {
 extension ClientListDisplayable {
     enum Labels {
         static let lastModifiedDateString = MKLocalizedString("client-list.header.description.last-modified", comment: "The last modified date description for a client list header")
+        static let listIsBeingGeneratedErrorTitle = MKLocalizedString("client-list.header.description.being-generated", comment: "The message to show when the list is still being generated")
     }
     
     init(_ clientList: ClientList, isEditable: Bool, listType: ListType? = nil) {
