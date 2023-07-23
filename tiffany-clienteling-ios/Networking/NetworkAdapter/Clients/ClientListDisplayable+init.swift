@@ -18,34 +18,6 @@ protocol ClientListDisplayableInitializable {
     var isEditable: Bool { get }
 }
 
-extension PersonalList: ClientListDisplayableInitializable {
-    var heroImageURL: URL? {
-        return nil
-    }
-
-    var tag: String? {
-        return nil
-    }
-
-    var isEditable: Bool {
-        return true
-    }
-}
-
-extension FeaturedList: ClientListDisplayableInitializable {
-    var heroImageURL: URL? {
-        return self.imageURL
-    }
-
-    var tag: String? {
-        return nil
-    }
-
-    var isEditable: Bool {
-        return false
-    }
-}
-
 extension ClientListDisplayable {
     init(_ result: ClientListJSendSuccessClientListJSendSuccessPluginResponseClientListJSendSuccessPluginResponseCommonQueryResult,
          listType: ListType? = nil) {
