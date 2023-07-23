@@ -81,7 +81,25 @@ extension NetworkAdapter {
 
         return self.clientHeaderStore.update(objectID: clientID, from: publisher)
     }
-
+    
+    @discardableResult
+    func updateClientListMembers(listID: String,
+                                 tabID: String? = nil,
+                                 filters: String? = nil,
+                                 apiSort: SortKeyValue? = nil,
+                                 cursor: String? = nil) -> AnyPublisher<Result<ClientListJSendSuccess, ErrorDisplayable>, Never> {
+        let publisher = self.networking.clientListsControllerFindOne(listId: listID,
+                                                            filters: filters,
+                                                            pageSize: 200,
+                                                            cursor: cursor,
+                                                            sort: apiSort,
+                                                            viewType: nil,
+                                                            tabId: tabID,
+                                                            pageIndex: nil)
+            .unwrapDefaultSuccessResponse()
+        return self.clientListStore.update(objectID: listID, from: publisher)
+    }
+    
     @discardableResult
     func updateClientNotesAndPreferences(for clientID: String) -> AnyPublisher<Result<ClientPreferences, ErrorDisplayable>, Never> {
         let publisher = self.networking
