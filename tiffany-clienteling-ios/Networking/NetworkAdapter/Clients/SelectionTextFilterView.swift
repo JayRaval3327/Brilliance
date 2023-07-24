@@ -73,26 +73,29 @@ struct SelectionTextFilterView: View {
         self.selectionMode = selectionMode
         self.onSelect = onSelect
     }
-    
+
     var body: some View {
-        switch self.selectionMode {
-        case .single:
-            SelectionListView(
-                items: self.filterItems,
-                selection: .constant(self.selectedItemIds.first),
-                rowStylistIdentifier: "form-type-select",
-                rowContent: self.buildItemView
-            )
-            .environment(\.editMode, .constant(.active))
-        case .multiple:
-            SelectionListView(
-                items: self.filterItems,
-                selection: .constant(Set(self.selectedItemIds)),
-                rowStylistIdentifier: "form-type-select",
-                rowContent: self.buildItemView
-            )
-            .environment(\.editMode, .constant(.active))
+        Group {
+            switch self.selectionMode {
+            case .single:
+                SelectionListView(
+                    items: self.filterItems,
+                    selection: .constant(self.selectedItemIds.first),
+                    rowStylistIdentifier: "form-type-select",
+                    rowContent: self.buildItemView
+                )
+                .environment(\.editMode, .constant(.active))
+            case .multiple:
+                SelectionListView(
+                    items: self.filterItems,
+                    selection: .constant(Set(self.selectedItemIds)),
+                    rowStylistIdentifier: "form-type-select",
+                    rowContent: self.buildItemView
+                )
+                .environment(\.editMode, .constant(.active))
+            }
         }
+        .offset(y: -25)
     }
 
     private func buildItemView(item: Item) -> some View {
