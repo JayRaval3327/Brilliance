@@ -12,8 +12,10 @@ struct TextFormField<Object>: View {
     }
 
     private enum Labels {
+        // swiftlint:disable line_length
         static var charactersCount: String { MKLocalizedString("generic-form.field.textarea.characters-count.title",
                                                                comment: "The title for count of characters in textarea generic form field. First placeholder is the current characters count and second is the maximum allowed characters.") }
+        // swiftlint:enable line_length
         static var validationErrorMessage: String { MKLocalizedString("generic-form.text.validation.error.message",
                                                                       comment: "The default error message to show on a toggle form field when validation fails") }
     }
@@ -27,11 +29,13 @@ struct TextFormField<Object>: View {
     private let keyPath: WritableKeyPath<Object, String>
     private let isMultiline: Bool
     private let textInputAutocapitalization: TextInputAutocapitalization?
+    private let shouldEnableAutocorrect: Bool
     private let maximumCharacters: Int?
 
     @Binding private var error: GenericForm.FieldError?
     @State private var value: String = ""
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.isLoading) private var isLoading
 
     init(fieldID: FieldID,
          subject: CurrentValueSubject<Object, Never>,
@@ -40,6 +44,7 @@ struct TextFormField<Object>: View {
          placeholder: String?,
          keyboardType: UIKeyboardType,
          textInputAutocapitalization: TextInputAutocapitalization?,
+         shouldEnableAutocorrect: Bool = true,
          maximumCharacters: Int? = nil,
          keyPath: WritableKeyPath<Object, String>,
          isMultiline: Bool,
@@ -51,6 +56,7 @@ struct TextFormField<Object>: View {
         self.placeholder = placeholder
         self.keyboardType = keyboardType
         self.textInputAutocapitalization = textInputAutocapitalization
+        self.shouldEnableAutocorrect = shouldEnableAutocorrect
         self.maximumCharacters = maximumCharacters
         self.keyPath = keyPath
         self.isMultiline = isMultiline
@@ -77,11 +83,16 @@ struct TextFormField<Object>: View {
             FormTypeText(value: self.$value,
                          multiline: self.isMultiline,
                          placeholder: self.placeholder,
-                         subtitle: nil,
-                         icon: nil)
+                         subtitle: nil) {
+                if self.isLoading {
+                    SpinnerView().unredacted()
+                }
+            }
+            .redacted(self.isLoading)
             .padding(.horizontal, 8)
             .keyboardType(self.keyboardType)
             .textInputAutocapitalization(self.textInputAutocapitalization)
+            .autocorrectionDisabled(!self.shouldEnableAutocorrect)
         }).onReceive(self.subject) { object in
             self.value = object[keyPath: self.keyPath]
         }.onChange(of: self.value, perform: { newValue in
@@ -90,7 +101,7 @@ struct TextFormField<Object>: View {
             let isValid = validator.closure(newValue)
             self.error = isValid ? nil : GenericForm.FieldError(fieldID: self.fieldID,
                                                                 variant: .error,
-                                                                message: Labels.validationErrorMessage,
+                                                                message: validator.errorMessage ?? Labels.validationErrorMessage,
                                                                 blocksNextPage: true)
         })
     }

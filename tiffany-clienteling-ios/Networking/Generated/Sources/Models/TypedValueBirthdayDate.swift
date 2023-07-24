@@ -17,7 +17,7 @@ struct TypedValueBirthdayDate: Codable, Equatable {
     let translationKey: String?
     let type: TypedValueBirthdayDateType
     /// Birthday date that matches the ISO date standard but the year is optional ("yyyy-MM-dd" or "MM-dd")
-    let value: UTCDate?
+    let value: String?
 
     enum CodingKeys: String, CodingKey {
         case apiName = "apiName"
@@ -27,7 +27,7 @@ struct TypedValueBirthdayDate: Codable, Equatable {
         case value = "value"
     }
 
-    init(apiName: String, copyable: Bool? = nil, translationKey: String? = nil, type: TypedValueBirthdayDateType, value: UTCDate? = nil) {
+    init(apiName: String, copyable: Bool? = nil, translationKey: String? = nil, type: TypedValueBirthdayDateType, value: String? = nil) {
         self.apiName = apiName
         self.copyable = copyable
         self.translationKey = translationKey
@@ -41,6 +41,6 @@ struct TypedValueBirthdayDate: Codable, Equatable {
         self.copyable = try container.mkDecodeIfPresent(Bool.self, forKey: .copyable)
         self.translationKey = try container.mkDecodeIfPresent(String.self, forKey: .translationKey)
         self.type = try container.mkDecode(TypedValueBirthdayDateType.self, forKey: .type)
-        self.value = try container.mkDecodeIfPresent(UTCDate.self, forKey: .value)
+        self.value = try container.mkDecodeIfPresent(String.self, forKey: .value)
     }
 }

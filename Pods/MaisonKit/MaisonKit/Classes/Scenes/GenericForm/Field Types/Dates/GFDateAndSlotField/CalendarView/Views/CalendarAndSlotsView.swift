@@ -3,7 +3,7 @@
 import SwiftUI
 
 /// Styled calendar and slots view. support monthly and weekly mode.
-public struct CalendarAndSlotsView: View {
+struct CalendarAndSlotsView: View {
 
     private enum Labels {
         static let emptyTitle = MKLocalizedString("calendar.slots.empty.title",
@@ -13,6 +13,7 @@ public struct CalendarAndSlotsView: View {
     }
 
     @State private var calendarHeight: CGFloat = 300
+    @State private var isCalendarExpanded = false
     @Binding private var selectedDate: Date?
     /// `selectedSlot` is a single slot that will manged and passed into the view.
     /// I will hold the interval of slot which the startdate will be the start time of the first slot and end date will be the endtime of the last slot.
@@ -29,24 +30,25 @@ public struct CalendarAndSlotsView: View {
     ///   - selectedSlot: Binded calendar slot to be selected
     ///   - availableSlots: Available slots to be shown on a specific date
     ///   - shouldDisableDate: Optional function to decide which date should be disabled
-    public init(selectedDate: Binding<Date?>,
-                selectedSlot: Binding<CalendarSlot?>,
-                availableSlots: [CalendarSlot],
-                shouldDisableDate: ((Date) -> Bool)? = nil) {
+    init(selectedDate: Binding<Date?>,
+         selectedSlot: Binding<CalendarSlot?>,
+         availableSlots: [CalendarSlot],
+         shouldDisableDate: ((Date) -> Bool)? = nil) {
         self._selectedDate = selectedDate
         self._selectedSlot = selectedSlot
         self.availableSlots = availableSlots
         self.shouldDisableDate = shouldDisableDate
     }
 
-    public var body: some View {
+    var body: some View {
         VStack(spacing: 0) {
             CalendarView(selectedDate: self.$selectedDate,
                          calendarHeight: self.$calendarHeight,
-                         shouldDisableDate: self.shouldDisableDate)
-                .addStyledRowDivider()
-                .padding(.top)
-                .padding(.horizontal)
+                         shouldDisableDate: self.shouldDisableDate,
+                         isCalendarExpanded: self.$isCalendarExpanded)
+            .addStyledRowDivider()
+            .padding(.top)
+            .padding(.horizontal)
             if self.availableSlots.isEmpty {
                 AuxiliaryView(viewModel: AuxiliaryViewModel(imageSource: .styledImage(identifier: "icon-lrg-appointment-booking"),
                                                             title: Labels.emptyTitle,
@@ -57,13 +59,25 @@ public struct CalendarAndSlotsView: View {
                         ForEach(self.availableSlots) { slot in
                             self.buildSlot(slot: slot)
                         }
+                    }.background {
+                        GeometryReader { proxy in
+                            Color.clear
+                                .onChange(of: proxy.frame(in: .named("scrollViewSpace")), perform: {_ in
+                                    if self.isCalendarExpanded {
+                                        self.isCalendarExpanded = false
+                                    }
+                                })
+                        }
                     }
                     .padding(.vertical, 10)
                     .padding(.horizontal)
-                }
+                }.coordinateSpace(name: "scrollViewSpace")
             }
         }
         .animation(.easeOut, value: self.calendarHeight)
+        .onChange(of: self.selectedDate, perform: {_ in
+            self.isCalendarExpanded = false
+        })
         .style("background")
     }
 
@@ -120,5 +134,6 @@ public struct CalendarAndSlotsView: View {
         if let firstSlot = self.selectedSlots.first, let lastSlot = self.selectedSlots.last {
             self.selectedSlot = CalendarSlot(startTime: firstSlot.startTime, endTime: lastSlot.endTime)
         }
+        self.isCalendarExpanded = false
     }
 }

@@ -53,7 +53,7 @@ struct MultiSelectImageCarouselFormField<Object>: View {
             let isValid = validator.closure(newValue)
             self.error = isValid ? nil : GenericForm.FieldError(fieldID: self.fieldID,
                                                                 variant: .error,
-                                                                message: PicklistFormFieldLabels.validationFailedErrorMessage,
+                                                                message: validator.errorMessage ?? PicklistFormFieldLabels.validationFailedErrorMessage,
                                                                 blocksNextPage: true)
         })
     }

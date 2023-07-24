@@ -37,6 +37,7 @@ final class ProductListViewController: StylableViewController<ProductListSceneVi
         self.viewModel.fetchProductsOnAppear()
         self.viewModel.logViewAnalytics()
         self.searchController?.isPresentedInModalContext = self.isModal
+        self.searchController?.stylistSection = self.stylistSection
         self.searchController?.styleSearchBar()
 
         if Features.manager.isEnabled(.productCurator) {

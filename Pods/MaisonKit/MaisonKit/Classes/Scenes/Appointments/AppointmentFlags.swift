@@ -3,10 +3,6 @@
 import Foundation
 
 public extension FlagName {
-    /// The flag to enable virtualConsultation
+    /// The flag to enable appointment booking
     static let bookAnAppointment: FlagName = "bookAnAppointment"
-}
-
-extension FlagName {
-    static let clientAwareness: FlagName = "clientAwareness"
 }

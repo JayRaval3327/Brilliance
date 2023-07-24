@@ -12,8 +12,10 @@ private enum Labels {
                                                                          comment: "the title in a contextual menu to save only one media when tapped")
     static let picturesDownloadFailedToastErrorTitle = MKLocalizedString("catalog.toast.error.pictures-download.title",
                                                                          comment: "Message to show on a toast view when a the pictures download has failed")
+    // swiftlint:disable line_length
     static let openSettingsToastTitle = MKLocalizedString("catalog.toast.instructions.settings.title",
                                                       comment: "The title for the toast when a user has denied access to his photo library but the user change his mind and wants to open settings")
+    // swiftlint:enable line_length
     static let photoSavedToastTitle = MKLocalizedString("catalog.toast.saving.success.title",
                                                       comment: "The title for the toast to tell the user saving is complete")
 }

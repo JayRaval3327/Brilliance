@@ -38,10 +38,17 @@ extension TypedField {
 
 // MARK: - TypedValue
 extension MaisonKit.TypedValue {
+    
+    private enum Labels {
+        static let yesTextValue = MKLocalizedString("typed-value.bool.yes", comment: "The value to show to a yes")
+        static let noTextValue = MKLocalizedString("typed-value.bool.no", comment: "The value to show to a no")
+
+    }
+    
     init(from typedValue: ITypedValue, dateFormatter: DateFormatter? = nil, currencyFormatter: CurrencyFormatterFactory? = nil) {
         switch typedValue {
         case .typedValueBoolean(let val):
-            self = .text(lines: [val.value.map { "\($0)" } ?? Localization.Strings.notAvailable])
+            self = .text(lines: [val.value.map { "\($0 ? Labels.yesTextValue : Labels.noTextValue)" } ?? Localization.Strings.notAvailable])
         case .typedValueCurrency(let val):
             self = Self.parseCurrency(from: val, currencyFormatter: currencyFormatter)
         case .typedValueDatetime(let val):
@@ -65,12 +72,21 @@ extension MaisonKit.TypedValue {
         case .typedValueDate(let val):
             self = val.value.map { return .datetime($0.value, dateFormatter ?? .defaultUTC) } ?? .text(lines: [Localization.Strings.notAvailable])
         case .typedValueBirthdayDate(let val):
-            self = val.value.map {
-                let day = Calendar.gregorian.component(.day, from: $0.value)
-                let month = Calendar.gregorian.component(.month, from: $0.value)
-                let birthday = Birthday(day: day, month: month, year: nil)
-                return .text(lines: [birthday.toString()])
-            } ?? .text(lines: [Localization.Strings.notAvailable])
+            // These values are either "yyyy-MM-dd" or "MM-dd"
+            guard let components = val.value?.dateComponentsFromDateString,
+                  let date = Calendar.autoupdatingCurrent.date(from: components) else {
+                self = .text(lines: [Localization.Strings.notAvailable])
+                return
+            }
+            let formatter: DateFormatter = (components.year == nil || components.year == ResourceFieldChange.defaultBirthdayYear) ? DateFormatter.dayAndMonthFormatter : DateFormatter.medium
+            self = .datetime(date, formatter)
+        case .typedValuePercentage(let val):
+            if var value = val.value {
+                value /= 100
+                self = .text(lines: [NumberFormatter.percentage.string(from: value as NSNumber) ?? Localization.Strings.notAvailable])
+            } else {
+                self = .text(lines: [ Localization.Strings.notAvailable ])
+            }
         }
     }
 

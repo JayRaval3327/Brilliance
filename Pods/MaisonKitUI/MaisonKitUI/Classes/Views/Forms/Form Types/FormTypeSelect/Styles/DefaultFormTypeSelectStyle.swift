@@ -7,15 +7,24 @@ import StylableSwiftUI
 /// The default form type Select style.
 public struct DefaultFormTypeSelectStyle: FormTypeSelectStyle {
 
+    /// The alignment for the title and badge views. Defaults to `.center`.
+    public let titleAndBadgeAlignment: VerticalAlignment
+
     /// Creates a new `DefaultFormTypeSelectStyle`.
-    public init() { }
+    /// - Parameter titleAndBadgeAlignment: The alignment for the title and badge views. Defaults to `.center`.
+    public init(titleAndBadgeAlignment: VerticalAlignment = .center) {
+        self.titleAndBadgeAlignment = titleAndBadgeAlignment
+    }
 
     @ViewBuilder
     public func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 0) {
             configuration.selectIcon
             configuration.image?.eraseToAnyView()
-            configuration.title
+            HStack(alignment: self.titleAndBadgeAlignment, spacing: 1) {
+                configuration.title
+                configuration.badge
+            }
             Spacer()
             configuration.subtitle?.eraseToAnyView()
                 .lineLimit(1)

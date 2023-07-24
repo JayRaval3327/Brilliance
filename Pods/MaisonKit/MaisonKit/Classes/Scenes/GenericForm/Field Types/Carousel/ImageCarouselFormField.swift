@@ -54,7 +54,7 @@ struct ImageCarouselFormField<Object>: View {
             let isValid = validator.closure(selected)
             self.error = isValid ? nil : GenericForm.FieldError(fieldID: self.fieldID,
                                                                 variant: .error,
-                                                                message: PicklistFormFieldLabels.validationFailedErrorMessage,
+                                                                message: validator.errorMessage ?? PicklistFormFieldLabels.validationFailedErrorMessage,
                                                                 blocksNextPage: true)
         })
     }

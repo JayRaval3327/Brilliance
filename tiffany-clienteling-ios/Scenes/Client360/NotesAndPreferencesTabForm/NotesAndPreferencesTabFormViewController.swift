@@ -27,24 +27,15 @@ final class NotesAndPreferencesTabFormViewController: StylableViewController<Not
         }
     }
     
-    private var task: Task<Void, Never>?
-    private var savingTask: Task<Void, Never>?
     private var cancellabes = Set<AnyCancellable>()
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.title = Labels.navigationTitle
-        
-        self.task = Task {
-            await viewModel.fetchDynamicForm()
-            task = nil
-        }
-        
-       self.viewModel.$title
+        self.viewModel.fetchItems()
+        self.viewModel.$title
             .compactMap { $0 }
             .weakAssign(to: \.title, on: self)
             .store(in: &self.cancellabes)
-        
         self.configureLeadingBarButton()
         self.configureTrailingBarButtons()
     }
@@ -75,21 +66,18 @@ final class NotesAndPreferencesTabFormViewController: StylableViewController<Not
                 } else {
                     self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveButtonTitle),
                                                                 isEnabled: isEnabled,
-                                                                action: self.didTapSave))
+                                                                action: { [weak self] in self?.didTapSave() }))
                 }
             }
             .store(in: &self.cancellabes)
     }
     
     private func didTapSave() {
-        self.savingTask = Task {
-            await self.viewModel.didTapSave()
-        }
+        self.viewModel.didTapSave()
     }
-    
+
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        self.task?.cancel()
-        self.savingTask?.cancel()
+        self.viewModel.viewWillDisappear()
     }
 }

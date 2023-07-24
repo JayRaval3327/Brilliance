@@ -8,19 +8,7 @@ import Foundation
     /// - Parameter registry: a `SceneRegistry` to register the routes onto.
     static func registerRoutes(onto registry: SceneRegistry) {
         registry.registerScene { (descriptor: BookAppointmentRouteDescriptor) in
-            return BookAppointmentScene(clientId: descriptor.clientId, onDone: descriptor.onDone)
-        }
-
-        registry.registerScene { (descriptor: ConfirmBookAppointmentRouteDescriptor) in
-            return ConfirmAppointmentScene(appointment: descriptor.appointment,
-                                           actionType: .create,
-                                           onDone: descriptor.onDone)
-        }
-
-        registry.registerScene { (descriptor: ConfirmDeleteAppointmentRouteDescriptor) in
-            return ConfirmAppointmentScene(appointment: descriptor.appointment,
-                                           actionType: .delete,
-                                           onDone: descriptor.didCancel)
+            return BookAppointmentScene(clientID: descriptor.clientID, onDone: descriptor.onDone)
         }
 
         registry.registerScene { (descriptor: ClientAwarenessRouteDescriptor) in
@@ -28,7 +16,7 @@ import Foundation
         }
 
         registry.registerScene { (descriptor: AppointmentDetailsRouteDescriptor) in
-            return AppointmentDetailsScene(appointmentId: descriptor.appointmentId, shouldAllowClient360Navigation: descriptor.shouldAllowClient360Navigation)
+            return AppointmentDetailsScene(appointmentID: descriptor.appointmentID, shouldAllowClient360Navigation: descriptor.shouldAllowClient360Navigation)
         }
 
         registry.registerScene { (_: AppointmentsRouteDescriptor) in
@@ -36,7 +24,8 @@ import Foundation
         }
 
         registry.registerScene { (descriptor: EditAppointmentRouteDescriptor) in
-            return EditAppointmentScene(appointmentId: descriptor.appointmentId,
+            return EditAppointmentScene(appointmentID: descriptor.appointmentID,
+                                        onDismiss: descriptor.onDismiss,
                                         didCancel: descriptor.didCancel)
         }
 
@@ -49,6 +38,10 @@ import Foundation
                                                                    comment: "The title for the done button in the navigation bar"),
                                 stylistHostingPath: "appointments",
                                 onDone: descriptor.onDone)
+        }
+
+        registry.registerScene { (descriptor: NotificationsPermissionsRouteDescriptor) in
+            return NotificationsPermissionsScene(onDone: descriptor.onDone)
         }
     }
 }

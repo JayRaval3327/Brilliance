@@ -16,12 +16,12 @@ public struct PayByLinkNotificationHandler: InboundItemRegistration {
 
     /// Attempts to handle an inbound item from pay by link to present a client 360 scene
     /// - Parameters:
-    ///   - identifier: the identifier. Must be `.confirmOrderNotification`
+    ///   - identifier: the identifier. Must be `.paymentMadeNotification` for this handler to execute.
     ///   - data: a dictionary containing data to be gathered to aid presentation of the scene
     ///   - onDone: A closure to invoke when the scene that has been returned has finished doing any work it required.
     /// - Returns: a wrapped `ProductDetailsScene` if we were able to parse the identifier and data, `nil` otherwise.
     public func handleInboundItem(identifier: InboundItemIdentifier, data: [String: Any], onDone: @escaping (UIViewController) -> Void) -> RouteDescriptor? {
-        guard [InboundItemIdentifier.paymentMadeNotification].contains(identifier) else { return nil }
+        guard InboundItemIdentifier.paymentMadeNotification == identifier else { return nil }
 
         guard let transactionId = data["transactionId"] as? String else { return nil }
 

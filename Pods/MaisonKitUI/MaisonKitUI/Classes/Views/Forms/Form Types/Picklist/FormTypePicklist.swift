@@ -172,7 +172,7 @@ public struct FormTypePicklist<Selection: Identifiable, TrailingIcon: View>: Vie
 }
 
 public extension FormTypePicklist where Selection == Never, TrailingIcon == MaisonKitImage {
-    /// Creates a new `FormTypePicklist` with the given static parameters without having the picklist optinos
+    /// Creates a new `FormTypePicklist` with the given static parameters without having the picklist options
     /// - Parameters:
     ///   - title: The title to display in the leading edge of the field.
     ///   - subtitle: The title to display.
@@ -191,6 +191,33 @@ public extension FormTypePicklist where Selection == Never, TrailingIcon == Mais
         self.icon = icon
         self.badge = badge
         self.trailingIcon = trailingIcon.map { MaisonKitImage(source: $0) }
+        self.hasOptions = false
+        self.isMultiSelect = false
+        self.options = []
+        self.titleForOption = { $0 }
+    }
+}
+
+public extension FormTypePicklist where Selection == Never {
+    /// Creates a new `FormTypePicklist` with the given static parameters without having the picklist options
+    /// - Parameters:
+    ///   - title: The title to display in the leading edge of the field.
+    ///   - subtitle: The title to display.
+    ///   - icon: Optional. An icon to display on the leading edge of the label. Defaults to `nil`.
+    ///   - badge: Optional. A badge displayed next to the title. Defaults to `nil`.
+    ///   - trailing: A view  to display on the trailing edge of the form type.
+    init(title: String,
+         subtitle: String? = nil,
+         icon: ImageSource? = nil,
+         badge: String? = nil,
+         @ViewBuilder trailing: (() -> TrailingIcon)) {
+        self._selection = .constant(nil)
+        self._multiSelection = .constant([])
+        self.title = title
+        self.titleForSelection = .static(subtitle)
+        self.icon = icon
+        self.badge = badge
+        self.trailingIcon = trailing()
         self.hasOptions = false
         self.isMultiSelect = false
         self.options = []

@@ -39,7 +39,7 @@ public extension TimelineDisplayable.Entry {
                                                                                         appointmentCategory: appointmentCategory,
                                                                                         advisorName: advisorName),
                                          action: .routeDescriptorProvider(routeDescriptorFactory: { _ in
-            return AppointmentDetailsRouteDescriptor(appointmentId: appointmentID)
+            return AppointmentDetailsRouteDescriptor(appointmentID: appointmentID)
         }))
     }
     // swiftlint:enable function_parameter_count

@@ -116,13 +116,14 @@ final class AlertPresenter {
     }
     
     private func handleActionType(actionType: ActionType) {
+        let onDone: OnDoneClosure = { $0.dismiss(animated: true) }
         switch actionType {
         case .routeDescriptorProvider(let routeDescriptorFactory, let style):
-            let scene = sceneFactory.retrieveScene(with: routeDescriptorFactory { $0.dismiss(animated: true) })
+            let scene = sceneFactory.retrieveScene(with: routeDescriptorFactory(onDone))
             self.presentScene(scene: scene, style: style)
         
         case .sceneProvider(let factory, let style):
-            let scene = factory { $0.dismiss(animated: true) }
+            let scene = factory(onDone)
             self.presentScene(scene: scene, style: style)
         
         case .actionExecutor(let action):
@@ -130,7 +131,7 @@ final class AlertPresenter {
         }
     }
     
-    private func presentScene<S: Scene>(scene: S, style: PresentationStyle) {
+    private func presentScene(scene: any Scene, style: PresentationStyle) {
         guard let topViewController else { return }
         let controller = sceneFactory.createViewController(scene)
         if case .modal(let embedInNavigationController, let detents) = style {

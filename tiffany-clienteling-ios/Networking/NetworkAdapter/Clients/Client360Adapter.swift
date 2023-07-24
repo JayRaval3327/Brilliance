@@ -124,7 +124,7 @@ extension NetworkAdapter: Client360Adapter {
                     actions.append(.addToAddressBook(clientID: clientId))
                 }
                 if Features.manager.isEnabled(.bookAnAppointment) {
-                    actions.append(.bookAppointmentAction(clientId: clientId))
+                    actions.append(.bookAppointmentAction(clientID: clientId))
                 }
                 return actions
             }
@@ -184,11 +184,15 @@ extension Client360Displayable.JewelryBoxItem {
 
 extension Client360Displayable.Header {
     fileprivate init(_ clientHeaderModel: ClientHeader) {
+        var tags = clientHeaderModel.labels?.map(TagFactory.init) ?? []
+        if clientHeaderModel.advisorId == MaisonKitUser.currentLoggedInUser?.id {
+            tags.insert(.mine, at: 0)
+        }
         self.init(
             clientId: clientHeaderModel.clientNumber ?? clientHeaderModel.clientId,
             clientName: "",
             clientLocalName: clientHeaderModel.clientName,
-            tags: clientHeaderModel.labels?.map(TagFactory.init) ?? [],
+            tags: tags,
             additionalInformation: clientHeaderModel.basicInfo?.map {
                 TypedField(from: $0)
             } ?? [])
@@ -230,7 +234,7 @@ extension Client360Displayable.Details {
                 // probably it's a birthday field with irrelevant year to show
                 if case .typedValueDate(let dateTypedValue) = item,
                    let date = dateTypedValue.value?.value,
-                   1901 == Calendar.gregorian.component(.year, from: date) {
+                   ResourceFieldChange.defaultBirthdayYear == Calendar.gregorian.component(.year, from: date) {
                     let day = Calendar.gregorian.component(.day, from: date)
                     let month = Calendar.gregorian.component(.month, from: date)
                     let birthday = Birthday(day: day, month: month, year: nil)

@@ -24,11 +24,6 @@ struct NotesAndPreferencesView: View {
 
     var body: some View {
         mainView
-            .task {
-                if PreviewManager.isRunningPreviews {
-                   await self.viewModel.fetchItems()
-                }
-            }
     }
     
     var mainView: some View {
@@ -85,7 +80,7 @@ struct NotesAndPreferencesView: View {
     @ViewBuilder
     private func buildRecords(section: NotesAndPreferencesDisplayable.Section) -> some View {
         if section.records.isEmpty {
-            AuxiliaryView(viewModel: self.viewModel.getEmptyPreferencesViewModel(for: section.id))
+            AuxiliaryView(viewModel: self.viewModel.getEmptyPreferencesViewModel())
         } else {
             ForEach(section.records) { record in
                 Button {
@@ -162,7 +157,7 @@ struct NotesAndPreferencesView_Previews: PreviewProvider {
 
     struct PreviewRouter: NotesAndPreferencesRouter {
         func presentCreateNewEntry(recordTypeId: String, clientID: String, onDone: @escaping (Bool) -> Void) {}
-        func presentEditNewEntry(recordTypeID recordTypeId: String, clientID: String, preferenceID preferenceId: String, onDone: @escaping (Bool) -> Void, onDelete: @escaping () -> Void) {}
+        func presentEditNewEntry(recordTypeID: String, clientID: String, preferenceID: String, onDone: @escaping (Bool) -> Void, onDelete: @escaping () -> Void) {}
     }
 }
 #endif

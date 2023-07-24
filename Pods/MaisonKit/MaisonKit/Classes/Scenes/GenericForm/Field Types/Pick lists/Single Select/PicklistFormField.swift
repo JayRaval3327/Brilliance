@@ -68,7 +68,13 @@ struct PicklistFormField<Object>: View {
                 if self.isLoading {
                     SpinnerView().unredacted()
                 } else if let error {
-                    error.icon.map { MaisonKitImage(source: $0) }
+                    // We can override the icon with the error if necessary
+                    // Otherwise, show the trailing icon
+                    if let errorIcon = error.icon {
+                        MaisonKitImage(source: errorIcon)
+                    } else {
+                        self.trailingIcon.map { MaisonKitImage(source: $0) }
+                    }
                 } else {
                     self.trailingIcon.map { MaisonKitImage(source: $0) }
                 }
@@ -84,7 +90,7 @@ struct PicklistFormField<Object>: View {
             let isValid = validator.closure(newValue)
             self.error = isValid ? nil : GenericForm.FieldError(fieldID: self.fieldID,
                                                                 variant: .error,
-                                                                message: PicklistFormFieldLabels.validationFailedErrorMessage,
+                                                                message: validator.errorMessage ?? PicklistFormFieldLabels.validationFailedErrorMessage,
                                                                 blocksNextPage: true)
         })
     }

@@ -79,6 +79,9 @@ public extension GFField {
 
 /// A struct to handle field validation by the field type.
 public struct Validation<T> {
+    /// Optional. A message to show when this validation fails. If this is not specified, the usual behaviour will be to
+    /// show a generic validation failed error.
+    public let errorMessage: String?
     /// A closure to define the field validation by the field value.
     public let closure: (T) -> Bool
     /// Whether to show the required field indicator or not.
@@ -88,8 +91,11 @@ public struct Validation<T> {
     /// - Parameters:
     ///   - closure: A closure to define the field validation by the field value.
     ///   - showIndicator: Whether to show the required field indicator or not.
-    public init(closure: @escaping (T) -> Bool, showIndicator: Bool) {
+    ///   - errorMessage: Optional. A message to show when this validation fails.
+    ///   If this is not specified, the usual behaviour will be to show a generic validation failed error.
+    public init(closure: @escaping (T) -> Bool, showIndicator: Bool, errorMessage: String? = nil) {
         self.closure = closure
         self.showIndicator = showIndicator
+        self.errorMessage = errorMessage
     }
 }

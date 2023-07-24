@@ -45,6 +45,7 @@ final class ShareDataViewController: StylableViewController<ShareDataView> {
         }
 
         self.searchController?.isPresentedInModalContext = self.isModal
+        self.searchController?.stylistSection = self.stylistSection
         self.searchController?.styleSearchBar()
         self.monitorSearchText()
     }
