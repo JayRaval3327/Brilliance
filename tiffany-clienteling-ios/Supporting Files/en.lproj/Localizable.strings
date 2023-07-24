@@ -295,3 +295,5 @@
 "opportunity.product.details.sales.price.title" = "Sales Price";
 /* Title For Total Price */
 "opportunity.product.details.total.price.title" = "Total Price";
+
+"outreach.reasons.navigationBar.title" = "Select reason";

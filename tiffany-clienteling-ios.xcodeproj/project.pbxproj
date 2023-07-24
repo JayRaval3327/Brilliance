@@ -755,6 +755,12 @@
 		937250082A6ACA6B00E58411 /* URLQueryEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93724D262A6ACA6900E58411 /* URLQueryEncoder.swift */; };
 		937250092A6ACA6B00E58411 /* URLEncoding+MKDefault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93724D272A6ACA6900E58411 /* URLEncoding+MKDefault.swift */; };
 		93B20CCD2A6B03F400FADC18 /* OutreachReason.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B20CCC2A6B03F400FADC18 /* OutreachReason.swift */; };
+		93B2129E2A6DC42700FADC18 /* OutreachReasonSelectionRouteDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212982A6DC42700FADC18 /* OutreachReasonSelectionRouteDescriptor.swift */; };
+		93B2129F2A6DC42700FADC18 /* OutreachReasonSelectionRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212992A6DC42700FADC18 /* OutreachReasonSelectionRouter.swift */; };
+		93B212A02A6DC42700FADC18 /* OutreachReasonSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B2129A2A6DC42700FADC18 /* OutreachReasonSelectionViewController.swift */; };
+		93B212A12A6DC42700FADC18 /* OutreachReasonSelectionScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B2129B2A6DC42700FADC18 /* OutreachReasonSelectionScene.swift */; };
+		93B212A22A6DC42700FADC18 /* OutreachReasonSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B2129C2A6DC42700FADC18 /* OutreachReasonSelectionView.swift */; };
+		93B212A32A6DC42700FADC18 /* OutreachReasonSelectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B2129D2A6DC42700FADC18 /* OutreachReasonSelectionViewModel.swift */; };
 		93B32FE82A60239600565103 /* AddProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B32FB52A60239500565103 /* AddProductView.swift */; };
 		93B32FE92A60239600565103 /* AddProductViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B32FB62A60239500565103 /* AddProductViewModel.swift */; };
 		93B32FEA2A60239600565103 /* ProductOpportunityDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B32FB72A60239500565103 /* ProductOpportunityDisplayable.swift */; };
@@ -1760,6 +1766,12 @@
 		93724D262A6ACA6900E58411 /* URLQueryEncoder.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = URLQueryEncoder.swift; sourceTree = "<group>"; };
 		93724D272A6ACA6900E58411 /* URLEncoding+MKDefault.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "URLEncoding+MKDefault.swift"; sourceTree = "<group>"; };
 		93B20CCC2A6B03F400FADC18 /* OutreachReason.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachReason.swift; sourceTree = "<group>"; };
+		93B212982A6DC42700FADC18 /* OutreachReasonSelectionRouteDescriptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachReasonSelectionRouteDescriptor.swift; sourceTree = "<group>"; };
+		93B212992A6DC42700FADC18 /* OutreachReasonSelectionRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachReasonSelectionRouter.swift; sourceTree = "<group>"; };
+		93B2129A2A6DC42700FADC18 /* OutreachReasonSelectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachReasonSelectionViewController.swift; sourceTree = "<group>"; };
+		93B2129B2A6DC42700FADC18 /* OutreachReasonSelectionScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachReasonSelectionScene.swift; sourceTree = "<group>"; };
+		93B2129C2A6DC42700FADC18 /* OutreachReasonSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachReasonSelectionView.swift; sourceTree = "<group>"; };
+		93B2129D2A6DC42700FADC18 /* OutreachReasonSelectionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachReasonSelectionViewModel.swift; sourceTree = "<group>"; };
 		93B32FB52A60239500565103 /* AddProductView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddProductView.swift; sourceTree = "<group>"; };
 		93B32FB62A60239500565103 /* AddProductViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddProductViewModel.swift; sourceTree = "<group>"; };
 		93B32FB72A60239500565103 /* ProductOpportunityDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductOpportunityDisplayable.swift; sourceTree = "<group>"; };
@@ -2887,6 +2899,19 @@
 			path = Aliases;
 			sourceTree = "<group>";
 		};
+		93B212972A6DC40A00FADC18 /* OutreachReasonSelection */ = {
+			isa = PBXGroup;
+			children = (
+				93B212982A6DC42700FADC18 /* OutreachReasonSelectionRouteDescriptor.swift */,
+				93B212992A6DC42700FADC18 /* OutreachReasonSelectionRouter.swift */,
+				93B2129A2A6DC42700FADC18 /* OutreachReasonSelectionViewController.swift */,
+				93B2129B2A6DC42700FADC18 /* OutreachReasonSelectionScene.swift */,
+				93B2129C2A6DC42700FADC18 /* OutreachReasonSelectionView.swift */,
+				93B2129D2A6DC42700FADC18 /* OutreachReasonSelectionViewModel.swift */,
+			);
+			path = OutreachReasonSelection;
+			sourceTree = "<group>";
+		};
 		93B32FB42A60239500565103 /* AddProduct */ = {
 			isa = PBXGroup;
 			children = (
@@ -3011,6 +3036,7 @@
 		F202E9C02A2361AF0005C741 /* OutreachScenes */ = {
 			isa = PBXGroup;
 			children = (
+				93B212972A6DC40A00FADC18 /* OutreachReasonSelection */,
 				F202E9E62A2361AF0005C741 /* OutreachAssetSelection */,
 				F202E9C12A2361AF0005C741 /* OutreachMessageFormScene */,
 				F202E9CC2A2361AF0005C741 /* TemplateSelectionScene */,
@@ -4318,6 +4344,7 @@
 				93724E8D2A6ACA6900E58411 /* SourceEventInstore.swift in Sources */,
 				93724EFF2A6ACA6A00E58411 /* InteractionsV1.swift in Sources */,
 				93724D6A2A6ACA6900E58411 /* PreferencesControllerCreatePreferenceOperationResponse.swift in Sources */,
+				93B212A22A6DC42700FADC18 /* OutreachReasonSelectionView.swift in Sources */,
 				93724EB92A6ACA6A00E58411 /* TypedValuePicklist.swift in Sources */,
 				93724EB42A6ACA6A00E58411 /* PicklistOptionsItem.swift in Sources */,
 				93724EF62A6ACA6A00E58411 /* PicklistOption.swift in Sources */,
@@ -4426,6 +4453,7 @@
 				F28F404829FAD61C00CF9D78 /* SceneDelegate+WebStylist.swift in Sources */,
 				93724D8F2A6ACA6900E58411 /* GetAppointmentsV1AppointmentsTerritoriesTimeslotsOperationResponse.swift in Sources */,
 				93724F0E2A6ACA6A00E58411 /* InteractionPayByLinkMetadata.swift in Sources */,
+				93B212A32A6DC42700FADC18 /* OutreachReasonSelectionViewModel.swift in Sources */,
 				93724DD82A6ACA6900E58411 /* OpportunitiesControllerDeleteProductOperationResponse.swift in Sources */,
 				93724F242A6ACA6A00E58411 /* DashboardSingleValueBarProgressValue.swift in Sources */,
 				93724F182A6ACA6A00E58411 /* AppointmentTerritory.swift in Sources */,
@@ -4568,6 +4596,7 @@
 				93724DA42A6ACA6900E58411 /* CurationControllerFindOneOperationResponse.swift in Sources */,
 				93724D9B2A6ACA6900E58411 /* AssetsControllerFindAllOperationResponse.swift in Sources */,
 				93724D8A2A6ACA6900E58411 /* GetOrdersV1OrdersOrderIdOperationResponse.swift in Sources */,
+				93B212A12A6DC42700FADC18 /* OutreachReasonSelectionScene.swift in Sources */,
 				93724F9F2A6ACA6A00E58411 /* PreferencesControllerCreatePreference.swift in Sources */,
 				F202EA0C2A2361AF0005C741 /* OutreachType+TemplateContentType.swift in Sources */,
 				F202E9F92A2361AF0005C741 /* TemplateSelectionView.swift in Sources */,
@@ -4842,6 +4871,7 @@
 				93724EDC2A6ACA6A00E58411 /* TimelineBirthday.swift in Sources */,
 				93724D962A6ACA6900E58411 /* ClientsControllerFindKpiOneOperationResponse.swift in Sources */,
 				937250072A6ACA6B00E58411 /* FiltersQueryParam.swift in Sources */,
+				93B212A02A6DC42700FADC18 /* OutreachReasonSelectionViewController.swift in Sources */,
 				93B330022A60239600565103 /* OpportunityDetailsRouteDescriptor.swift in Sources */,
 				F202EA012A2361AF0005C741 /* LanguageSelectionView.swift in Sources */,
 				93724F162A6ACA6A00E58411 /* ClientOutreach.swift in Sources */,
@@ -4912,8 +4942,10 @@
 				F28F42DC29FAD61E00CF9D78 /* InboundItemIdentifier+Init.swift in Sources */,
 				93724D3C2A6ACA6900E58411 /* InteractionChannel.swift in Sources */,
 				93B330102A60239600565103 /* OpportunityProductDetailsRouter.swift in Sources */,
+				93B2129F2A6DC42700FADC18 /* OutreachReasonSelectionRouter.swift in Sources */,
 				93724EEF2A6ACA6A00E58411 /* ProductStockResult.swift in Sources */,
 				93724F3D2A6ACA6A00E58411 /* PluginErrorResponse.swift in Sources */,
+				93B2129E2A6DC42700FADC18 /* OutreachReasonSelectionRouteDescriptor.swift in Sources */,
 				93724F622A6ACA6A00E58411 /* DashboardFilters.swift in Sources */,
 				93724F312A6ACA6A00E58411 /* Filters.swift in Sources */,
 				93724F7A2A6ACA6A00E58411 /* ClientsControllerFindTimelineActionsOneV2.swift in Sources */,

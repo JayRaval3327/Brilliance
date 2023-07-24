@@ -21,7 +21,7 @@ struct TemplateSelectionData: Equatable {
 
 /// A view-model to handle the retrieval and display of templates.
 final class TemplateSelectionViewModel: ObservableObject {
-
+    
     /// A subject that holds the template data that was retrieved from the data source. Defaults to `nil`.
     private let originalTemplateData = CurrentValueSubject<TemplateSelectionData?, Never>(nil)
     /// A store for subscriptions
@@ -36,14 +36,17 @@ final class TemplateSelectionViewModel: ObservableObject {
     let onDone: OutreachResultClosure
     /// The router for this viewmodel.
     private let router: TemplateSelectionRouter
-
+    
     /// Holds the currently selected language ID. This is used to filter templates.
     @Published var selectedLanguageId: TemplateLanguage.ID = TemplateLanguage.allLanguages.code
     /// Holds the currently selected template ID. This is used to show the correct text in the next screen.
     @Published var selectedTemplateId: Template.ID? = Template.blankTemplate.id
+    
+    @Published var selectedReasonId: OutreachReason.ID = OutreachReason.selectedReason.id
+    
     /// Holds the current representation of the UI.
     @Published private(set) var templateData: ResultState<TemplateSelectionData, ErrorDisplayable> = .waiting
-
+    
     /// Creates a new `TemplateSelectionViewMode` with the given `OutreachFlowItem`.
     /// - Parameter outreachFlowItem: The flow item that this view model represents.
     /// - Parameter assetURLs: The assets to share
@@ -61,31 +64,25 @@ final class TemplateSelectionViewModel: ObservableObject {
         self.onDone = onDone
         self.router = router
         self.setupSelectedLanguageSubscription()
+        self.setupSelectedReasonSubscription()
     }
-
+    
     private func setupSelectedLanguageSubscription() {
         // Get a stream of the datasource's template data, but only if it was not `nil`.
         let originalData = self.originalTemplateData.compactMap { $0 }
-
+        
         // When the selected language changes, we want to update the list of available templates
         self.$selectedLanguageId
             .combineLatest(originalData) // combine with the original non-nil source
             .map { selectedLanguageId, originalData in
-                // If we selected all languages, no filtering just return the original server data
+//                // If we selected all languages, no filtering just return the original server data
                 if selectedLanguageId == TemplateLanguage.allLanguages.code {
                     return originalData
                 }
-                // Get the templates based on the language we have chosen and the available supported template types
-                let availableTemplates = originalData.availableTemplates.filter {
-                    $0.languageCode == selectedLanguageId || $0.skipsFiltering
-                }
-                // Get the selected language based on the ID
+//                // Get the selected language based on the ID
                 let selectedLanguage = originalData.availableLanguages.first { $0.code == selectedLanguageId }
-                return TemplateSelectionData(availableTemplates: availableTemplates,
-                                             availableLanguages: originalData.availableLanguages,
-                                             selectedLanguage: selectedLanguage ?? .allLanguages,
-                                             availableReasons: OutreachReason.availableReasons,
-                                             selectedReason: .selectedReason)
+                return self.handleReasonLanguageChanges(selectedReasonID: self.selectedReasonId, selectedLanguageID: selectedLanguageId, originalData: originalData)
+
             }
             .handleEvents(receiveOutput: { [weak self] templateSelectionData in
                 // If the newly-filtered templates don't have the selected template
@@ -100,7 +97,41 @@ final class TemplateSelectionViewModel: ObservableObject {
             .weakAssign(to: \.templateData, on: self)
             .store(in: &self.cancellables)
     }
+    
+    private func setupSelectedReasonSubscription(){
+        let originalData = self.originalTemplateData.compactMap { $0 }
+        
+        self.$selectedReasonId
+            .combineLatest(originalData) // combine with the original non-nil source
+            .map { selectedReasonId, originalData in
+                let selectedReason = originalData.availableReasons.first { $0.code == selectedReasonId }
+                return self.handleReasonLanguageChanges(selectedReasonID: selectedReasonId, selectedLanguageID: self.selectedLanguageId, originalData: originalData)
+            }
 
+            .map { .found($0) }
+            .weakAssign(to: \.templateData, on: self)
+            .store(in: &self.cancellables)
+    }
+    
+    private func handleReasonLanguageChanges(selectedReasonID : String, selectedLanguageID: String, originalData: TemplateSelectionData) -> TemplateSelectionData{
+        // If we selected all languages, no filtering just return the original server data
+        
+        // Get the templates based on the language we have chosen and the available supported template types
+        let availableTemplates = originalData.availableTemplates.filter {
+            $0.languageCode == selectedLanguageId || $0.skipsFiltering
+        }
+        // Get the selected language based on the ID
+        let selectedLanguage = originalData.availableLanguages.first { $0.code == selectedLanguageID }
+        // Get the selected reason bases on the ID
+        let selectedReason = originalData.availableReasons.first { $0.code == selectedReasonID }
+        
+        return TemplateSelectionData(availableTemplates: availableTemplates,
+                                     availableLanguages: originalData.availableLanguages,
+                                     selectedLanguage: selectedLanguage ?? .allLanguages,
+                                     availableReasons: OutreachReason.availableReasons,
+                                     selectedReason: selectedReason ?? .selectedReason)
+    }
+    
     /// Fetches all templates and languages available, and updates the published variables to the fetched values
     func fetchTemplatesAndLanguages() {
         guard case .waiting = self.templateData else {
@@ -130,26 +161,22 @@ final class TemplateSelectionViewModel: ObservableObject {
                 }
             }).store(in: &self.cancellables)
     }
-
+    
     func didTapLanguages() {
         self.router.presentLanguageSelection(languages: self.templateData.value?.availableLanguages ?? [],
                                              selectedLanguageId: self.selectedLanguageId,
                                              onSelectLanguage: { [weak self] languageId in
-                                                self?.selectedLanguageId = languageId
-                                             })
+            self?.selectedLanguageId = languageId
+        })
     }
     
     func didTapReasons() {
         self.router.presentReasonsSelection(reasons: self.templateData.value?.availableReasons ?? [],
-                                            selectedReasonId: "") { [weak self] reasonId in
+                                            selectedReasonId: self.selectedReasonId) { [weak self] reasonId in
+            self?.selectedReasonId = reasonId
         }
-//        self.router.presentLanguageSelection(languages: self.templateData.value?.availableLanguages ?? [],
-//                                             selectedLanguageId: self.selectedLanguageId,
-//                                             onSelectLanguage: { [weak self] languageId in
-//                                                self?.selectedLanguageId = languageId
-//                                             })
     }
-
+    
     func didTapNext() {
         let selectedTemplate = self.originalTemplateData.value?
             .availableTemplates
@@ -165,7 +192,7 @@ final class TemplateSelectionViewModel: ObservableObject {
 }
 
 extension TemplateSelectionViewModel {
-
+    
     // Return `AuxiliaryViewModel` for empty templates
     func getEmptyTemplatesViewModel() -> AuxiliaryViewModel {
         return AuxiliaryViewModel.emptyDataModel(
@@ -193,7 +220,7 @@ extension Publisher where Failure == Never {
             object?[keyPath: keyPath] = value
         }
     }
-
+    
     func weakAssign<T: AnyObject>(
         to keyPath: ReferenceWritableKeyPath<T, Output?>,
         on object: T

@@ -72,6 +72,11 @@ final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewControll
     
     
     func presentReasonsSelection(reasons: [OutreachReason], selectedReasonId: OutreachReason.ID?, onSelectReason: @escaping (OutreachReason.ID) -> Void) {
+        let scene = OutreachReasonSelectionScene(reasons: reasons,
+                                                 selectedReasonId: selectedReasonId,
+                                                 onSelectReason: onSelectReason)
+        let controller = self.factory.createViewController(scene)
+        self.push(controller)
         
     }
 }
