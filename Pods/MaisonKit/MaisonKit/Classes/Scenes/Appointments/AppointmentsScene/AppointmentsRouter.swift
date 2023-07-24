@@ -13,6 +13,10 @@ public protocol AppointmentsRouter: ActionScenePresenterRouter {
     ///   - selectedFilters: A set of selected filters to initialise the scene with
     ///   - onDone: A closure to invoke when the user has finished filtering and wants to apply the newly selected filters
     func presentAppointmentsFilters(filters: [FilterData], selectedFilters: SelectedFilters, onDone: @escaping (SelectedFilters) -> Void)
+
+    /// Presents the notification permissions modal
+    /// - Parameter onDone: a closure invoked when the modal has finished its work. Receives one parameter (a boolean) indicating whether the user canceled the flow.
+    func presentNotificationPermissions(onDone: @escaping (_ cancelled: Bool) -> Void)
 }
 
 final class DefaultAppointmentsRouter: Router<AppointmentsViewController>, AppointmentsRouter, DefaultActionScenePresenterRouter {
@@ -54,6 +58,17 @@ final class DefaultAppointmentsRouter: Router<AppointmentsViewController>, Appoi
             controller.dismiss(animated: true)
             onDone(newFilters)
         }))
+        let controller = self.factory.createViewController(scene)
+        self.presentModally(controller)
+    }
+
+    func presentNotificationPermissions(onDone: @escaping (_ canceled: Bool) -> Void) {
+        let descriptor = NotificationsPermissionsRouteDescriptor(onDone: { controller, didCancel in
+            controller.dismiss(animated: true) {
+                onDone(didCancel)
+            }
+        })
+        let scene = self.factory.retrieveScene(with: descriptor)
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller)
     }

@@ -23,12 +23,9 @@ struct AppointmentDetailsFormView: View {
         GenericForm.FormView(viewModel: self.viewModel)
             .disabled(self.viewModel.isCancelled)
             .withFloatingActionView {
-                ResultStateViewBuilder(result: self.viewModel.displayable)
-                    .setLoadingView {
-                        self.buildCancelButton()
-                    }.buildContent { _ in
-                        self.buildCancelButton()
-                    }
+                if self.viewModel.displayable.isSuccess {
+                    self.buildCancelButton()
+                }
             }
             .withNoticeText(text: self.viewModel.isCancelled ? Labels.appointmentCencelled : nil,
                             variant: "alert")

@@ -37,7 +37,7 @@ struct BirthdayPickerFieldOptions {
     static var years: [LabelOptionalValue] = {
         let currentYear = Calendar.gregorian.component(.year, from: Date())
         let initialYear = currentYear-120
-        var arr = Array(initialYear...(currentYear + 5)).map { LabelOptionalValue(label: "\($0)", value: $0) }
+        var arr = Array(initialYear...currentYear).map { LabelOptionalValue(label: "\($0)", value: $0) }
         arr.append(LabelOptionalValue(label: "----", value: nil))
         return arr
     }()

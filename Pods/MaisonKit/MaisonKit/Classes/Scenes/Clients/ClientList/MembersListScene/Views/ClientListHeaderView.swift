@@ -36,6 +36,7 @@ struct ClientListHeaderView_Previews: PreviewProvider {
             GeometryReader { proxy in
                 ClientListHeaderView(listInfo:
                                         ClientListDisplayable.ListInfo(title: "List title",
+                                                                       header: "List Header",
                                                                        subtitle: "List subtitle",
                                                                        backgroundImage: nil,
                                                                        tag: "Some tag"),
@@ -44,6 +45,7 @@ struct ClientListHeaderView_Previews: PreviewProvider {
             GeometryReader { proxy in
                 ClientListHeaderView(listInfo:
                                         ClientListDisplayable.ListInfo(title: "List title",
+                                                                       header: "List Header",
                                                                        subtitle: nil,
                                                                        backgroundImage: nil,
                                                                        tag: "Some tag"),
@@ -52,6 +54,7 @@ struct ClientListHeaderView_Previews: PreviewProvider {
             GeometryReader { proxy in
                 ClientListHeaderView(listInfo:
                                         ClientListDisplayable.ListInfo(title: "List title",
+                                                                       header: "List Header",
                                                                        subtitle: "List subtitle",
                                                                        backgroundImage: nil,
                                                                        tag: nil),

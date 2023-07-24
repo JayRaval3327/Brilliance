@@ -32,10 +32,11 @@ public struct Heading: View {
         self.showDivider = showDivider
         self.variant = variant
         self.accessory = {
-            HStack(spacing: 10) {
+            HStack {
                 ForEach(0..<buttons.count, id: \.self) { index in
                     buttons[index]
                 }
+                Spacer()
             }.buttonStyle(.tertiary)
         }()
     }
@@ -48,7 +49,7 @@ public struct Heading: View {
     ///   - variant: Optional. MaisonKit ships with a default `.error` variant but you can create your own.
     public init<T: View>(title: String,
                          showDivider: Bool = true,
-                         accessory: () -> T,
+                         @ViewBuilder accessory: () -> T,
                          variant: HeadingVariant? = nil) {
         self.title = title
         self.showDivider = showDivider
@@ -74,17 +75,15 @@ public struct Heading: View {
 
     public var body: some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "heading", variant: self.variant)) {
-            VStack(alignment: .leading) {
+            VStack(alignment: .leading, spacing: 0) {
                 HStack {
                     Text.title(self.title)
                         .padding(.vertical, 13)
-                        .frame(maxHeight: .infinity)
                     if let accessory {
                         accessory.eraseToAnyView()
                     }
                 }
                 .style("background")
-                .buttonStyle(.tertiary)
                 Divider().opacity(self.showDivider ? 1 : 0)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

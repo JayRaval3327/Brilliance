@@ -52,4 +52,24 @@ public protocol AppointmentsAdapter {
     /// - Parameter notes: the appointment notes to update
     /// - Returns: a `Future` which will complete with no result if successful, or an error
     func editAppointment(appointmentID: String, notes: String) -> Future<Void, ErrorDisplayable>
+
+    // MARK: - Outreach from appointments
+
+    /// Asks the adapter to retrieve the available channels for a given client ID in the context of booking an appointment.
+    /// This usually means to retrieve the channels that are significant for contacting a user from the appointment
+    /// confirmation screens or appointment deletion screen.
+    /// - Parameter clientID: the client ID whose available channels should be fetched
+    /// - Returns: a publisher that, on success, will return a result containing either the required `OutreachSelectionDisplayable` or an error.
+    func getAppointmentClientOutreachChannels(clientID: String) -> AnyPublisher<Result<OutreachSelectionDisplayable, ErrorDisplayable>, Error>
+
+    /// Asks the adapter to retrieve the templates available for a given client ID in the context of book an appointment.
+    /// - Parameter clientId: the client ID to get the templates
+    /// - Returns: a publisher that will resolve to a `Result` type with either a `TemplatesDisplayable`
+    /// containing the templates to be displayed or an error to be shown to the user.
+    func getAppointmentTemplates(clientID: String) -> AnyPublisher<Result<TemplatesDisplayable, ErrorDisplayable>, Error>
+
+    /// Tells the adapter to create an interaction with the given interaction creation data
+    /// - Parameter interaction: the data to use to create an interaction
+    /// - Returns: a publisher that will resolve to a `Result` indicating whether the creation was successful or not.
+    func createAppointmentInteraction(interaction: OutreachInteractionCreation) -> VoidResultPublisher
 }

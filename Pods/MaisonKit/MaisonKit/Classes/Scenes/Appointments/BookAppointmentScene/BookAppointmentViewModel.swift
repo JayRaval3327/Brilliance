@@ -32,6 +32,7 @@ final class BookAppointmentViewModel: GenericForm.ViewModel<BookAppointmentFormD
                    rules: data.getRules(allowClientSelection: clientID == nil),
                    router: router)
 
+        self.observeData()
         self.observeFieldsToReload()
         self.observeStoreOptionsPublisher()
         self.observeTypeOptionsPublisher()
@@ -45,6 +46,20 @@ final class BookAppointmentViewModel: GenericForm.ViewModel<BookAppointmentFormD
 
     func onAppear() {
         self.loadingFields = [BookAppointmentFormData.FieldID.store]
+    }
+
+    func observeData() {
+        self.data.sink { [weak self] newData in
+            guard let self, self.previousData != nil else { return }
+            if self.previousData?.store != newData.store {
+                self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.type }
+                self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.service }
+            }
+            if self.previousData?.service != newData.service {
+                self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.date }
+            }
+        }
+        .store(in: &self.cancellables)
     }
 
     func observeFieldsToReload() {

@@ -168,9 +168,9 @@
 "choose-assets.save.error.message" = "Saving assets failed. Please try again.";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "Saving failed";
-/* A title present in the navigation bar of the client awareness screen which give the ability to contact a client when a change is made to their bookings to inform them */
+/* A title of the screen present in the navigation bar */
 "client-awareness.view-model.navigation.title" = "Book an Appointment";
-/* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
+/* A warning present in a Banner to tell that the user haven't provided an email address */
 "client-awareness.view.banner.title" = "Your client has not provided a contact channel, you will need to contact them manually.";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
 "client-awareness.view.button-action-row.do-notify.description" = "Continue without notifying the client about their booking.";
@@ -182,7 +182,7 @@
 "client-awareness.view.button-action-row.dont-notify.title" = "Do not notify my client.";
 /* The title of the button that is used to validate selection in the screen */
 "client-awareness.view.button.next-screen" = "NEXT";
-/* The title that details the client awareness function about contacting client when a change is made to their bookings */
+/* The title that details the screen function */
 "client-awareness.view.heading.title" = "Client Notification";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "Create dynamic list";
@@ -616,7 +616,7 @@
 "generic-form.select-client.validation.error.message" = "Invalid value";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "No clients selected";
-/* The default error message to show on a selected clients form field when validation fails */
+/* The default error message to show on a selectedClients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "Invalid value";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "Invalid value";
@@ -717,7 +717,7 @@
 /* The title for the permissions modal's navigation bar */
 "notifications.permission-modal.navigation-bar.title" = "Notifications";
 /* The body for the permissions modal view when we don't know if permissions have been granted. */
-"notifications.permission-modal.not-determined.body" = "Enabling push notificatiosn will allow you to stay updated";
+"notifications.permission-modal.not-determined.body" = "Enabling push notifications will allow you to stay updated";
 /* The title for the permissions modal view when we don't know if permissions have been granted. */
 "notifications.permission-modal.not-determined.title" = "Get notified!";
 /* The body for the permissions modal view when the user has previously declined permissions for notifications */
@@ -727,13 +727,13 @@
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "Open Settings";
 /* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-assigned.subtitle" = "You have have been assigned a new appointment on %@ at %@";
+"notifications.push-notification.appointment-assigned.subtitle" = "You have a new appointment on %@ at %@";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
-"notifications.push-notification.appointment-assigned.title" = "New appointment";
+"notifications.push-notification.appointment-assigned.title" = "An appointment has been assigned to you";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
-"notifications.push-notification.appointment-assigned.today.subtitle" = "You have have been assigned a new appointment today at %@";
+"notifications.push-notification.appointment-assigned.today.subtitle" = "You have been assigned a new appointment today at %@";
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
-"notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "You have have been assigned a new appointment tomorrow at %@";
+"notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "You have been assigned a new appointment tomorrow at %@";
 /* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
 "notifications.push-notification.appointment-cancelled.subtitle" = "Your appointment on %@ at %@ has been cancelled";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */

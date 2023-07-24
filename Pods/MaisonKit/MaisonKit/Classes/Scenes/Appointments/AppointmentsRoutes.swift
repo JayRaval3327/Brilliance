@@ -39,5 +39,9 @@ import Foundation
                                 stylistHostingPath: "appointments",
                                 onDone: descriptor.onDone)
         }
+
+        registry.registerScene { (descriptor: NotificationsPermissionsRouteDescriptor) in
+            return NotificationsPermissionsScene(onDone: descriptor.onDone)
+        }
     }
 }

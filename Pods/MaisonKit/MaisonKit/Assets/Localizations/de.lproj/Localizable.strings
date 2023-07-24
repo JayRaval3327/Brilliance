@@ -4,12 +4,16 @@
 "alert.buttons.cancel.title" = "Abbrechen";
 /* The default 'OK' button title */
 "alert.buttons.ok.title" = "OK";
+/* The title of a normally styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will dismiss the alert and do no change to the appointment when tapped */
+"appointment-details.appointment-cancelled.alert.button.no" = "NEIN";
+/* The title of a destructive styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will cancel the appointment when tapped */
+"appointment-details.appointment-cancelled.alert.button.yes" = "Ja";
+/* The title of an alert presented after a tap on the cancel button in the detail of an appointment that ask the user about it's intention of canceling the appointment or not */
+"appointment-details.appointment-cancelled.alert.title" = "Absage dieses Termins bestätigen?";
+/* The title of a red button in the detail of an appointment that cancel the appointment when tapped */
+"appointment-details.appointment-cancelled.button.label" = "Termin absagen";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "Termin wurde abgesagt";
-/* Title for the join virtual meeting button */
-"appointment-details.join-virtual-meeting.button.title" = "Virtueller Beratung beitreten";
-/* The description for how long before the meeting the virtual link is availiable */
-"appointment-details.join-virtual-meeting.description" = "Der Besprechungsraum wird %@ Minuten vor der Beratung aktiv sein";
 /* Title for appointment details edit button in the navigation bar */
 "appointment-details.navigationBar.edit-button.title" = "Bearbeiten";
 /* Title for appointment details navigation bar */
@@ -20,8 +24,6 @@
 "appointment-form.field.appointment-type.title" = "Termintyp";
 /* Placeholder for appointment form client field */
 "appointment-form.field.client.placeholder" = "-";
-/* The navigation bar title for selecting a client in appointment form client field */
-"appointment-form.field.client.select-page-title" = "Wählen Sie einen Kunden aus";
 /* Title for appointment form client field */
 "appointment-form.field.client.title" = "Kundenname";
 /* Placeholder for appointment form date field */
@@ -32,18 +34,16 @@
 "appointment-form.field.notes.placeholder" = "-";
 /* Title for appointment form notes field */
 "appointment-form.field.notes.title" = "Notizen";
+/* Placeholder for appointment form service field */
+"appointment-form.field.service.placeholder" = "-";
+/* Title for appointment form service field */
+"appointment-form.field.service.title" = "Terminservice";
 /* Placeholder for appointment form store field */
 "appointment-form.field.store.placeholder" = "-";
 /* Title for appointment form store field */
 "appointment-form.field.store.title" = "Geschäft";
-/* Placeholder for appointment form topic field */
-"appointment-form.field.topic.placeholder" = "-";
-/* Title for appointment form topic field */
-"appointment-form.field.topic.title" = "Thema";
 /* The text to show on a toast when an appointment has been successfully booked */
 "appointments.appointment-booked.toast.title" = "Termin erfolgreich gebucht";
-/* The title for the confirm appointment screen to be displayed in the navigation bar. */
-"appointments.confirm.navigation-bar.title" = "Termin buchen";
 /* The title for the done button in the navigation bar */
 "appointments.filters.navigation-bar.done.title" = "Fertig";
 /* The title for the navigation bar in the filters screen for appointments */
@@ -86,8 +86,8 @@
 "book-appointment.navigationBar.leading.cancel" = "Abbrechen";
 /* Title for book an appointment navigation bar */
 "book-appointment.navigationBar.title" = "Einen Termin ausmachen";
-/* Title for the next button in book an appointment navigation bar */
-"book-appointment.navigationBar.trailing.next" = "Weiter";
+/* Title for the save button in book an appointment navigation bar */
+"book-appointment.navigationBar.trailing.save" = "Speichern";
 /* Title for done state in the edit button */
 "button.edit.done.title" = "Fertig";
 /* Title for edit state in the edit button */
@@ -168,6 +168,22 @@
 "choose-assets.save.error.message" = "Speichern der Assets fehlgeschlagen. Bitte versuchen Sie es erneut.";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "Speichern fehlgeschlagen";
+/* A title of the screen present in the navigation bar */
+"client-awareness.view-model.navigation.title" = "Vereinbare einen Termin";
+/* A warning present in a Banner to tell that the user haven't provided an email address */
+"client-awareness.view.banner.title" = "Da Ihr Kunde keinen Kontaktkanal angegeben hat, müssen Sie ihn manuell kontaktieren.";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "Fortfahren, ohne den Kunden über seine Buchung zu informieren.";
+/* The title of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.title" = "Meinen Kunden benachrichtigen.";
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "Auswählen und Ihrem Kunden eine Nachricht betreffend die Änderungen an der Buchung zusenden.";
+/* The title of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.title" = "Meinen Kunden nicht benachrichtigen.";
+/* The title of the button that is used to validate selection in the screen */
+"client-awareness.view.button.next-screen" = "WEITER";
+/* The title that details the screen function */
+"client-awareness.view.heading.title" = "Kundenbenachrichtigung";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "Dynamische Liste erstellen";
 /* Title of the create list button */
@@ -204,6 +220,10 @@
 "client-list.empty.non-editable.subtitle" = "Die Liste enthält keine Kunden";
 /* The title of the empty view when the member's list is not editable */
 "client-list.empty.non-editable.title" = "Keine Kunden gefunden";
+/* The text to show for the filter done button in client lists */
+"client-list.filters.done.title" = "Anwenden";
+/* The text to show for the filter button in client lists */
+"client-list.filters.title" = "Filter";
 /* Title for button when deleting a client list */
 "client-list.form.alert.delete-confirmation.button.title" = "Liste löschen";
 /* Message for the alert when deleting a list */
@@ -228,6 +248,8 @@
 "client-list.navigationBar.trailing.save" = "Speichern";
 /* The text to show for the sort done button in client lists */
 "client-list.sort.done.title" = "Fertig";
+/* The text to show for the filter button in client lists */
+"client-list.toolbar.filters.title" = "Filter";
 /* The text to show for the sort button in client lists */
 "client-list.toolbar.sort.title" = "Sortieren";
 /* Empty view button title when there are no lists */
@@ -460,26 +482,14 @@
 "clients.welcome-client.welcome.subtitle" = "Vielen Dank, dass Sie sich uns angeschlossen haben %1$@, Sie sind jetzt ein Teil unseres Maison.";
 /* The title for welcome the new client. The placeholder is the client name. */
 "clients.welcome-client.welcome.title" = "Willkommen %1$@!";
-/* The title for the button in the instructions to confirm an appointment */
-"confirm-appointment.button.title" = "Bestätigen und Termin senden";
-/* The format for the instructions in the appointment. The first placeholder is the date of an appointment, the second placeholder is the time of the appointment and the third placeholder is a theme for the appointment. For example, in English: '12th June at 13:00\nCustomer Care'. */
-"confirm-appointment.instructions.format" = "%1$@ um %2$@\n%3$@";
-/* The title for the instructions to confirm an appointment */
-"confirm-appointment.instructions.title" = "Terminüberprüfung";
-/* The subtitle for the confirm appointment view */
-"confirm-appointment.subtitle" = "Durch die Bestätigung Ihres Termins wird eine Benachrichtigung an Ihren Gast mit den Einzelheiten des Ereignisses gesendet. Darüber hinaus werden in zeitlichen Abständen automatische Erinnerungen verschickt, die Anweisungen enthalten.";
-/* The title for the confirm appointment view */
-"confirm-appointment.title" = "Bestätigen und Senden!";
-/* The title for the button in the instructions to confirm delete an appointment */
-"confirm-delete-appointment.button.title" = "Termin absagen und Gast benachrichtigen";
-/* The title for the confirm delete appointment screen to be displayed in the navigation bar. */
-"confirm-delete-appointment.navigation-bar.title" = "Termin bearbeiten";
-/* The subtitle for the confirm delete appointment view */
-"confirm-delete-appointment.subtitle" = "Wenn Sie Ihren Termin absagen, wird auch eine Benachrichtigung an Ihren Gast gesendet.";
-/* The title for the confirm delete appointment view */
-"confirm-delete-appointment.title" = "Termin absagen?";
 /* The title of the curator share search client navigation bar */
 "curator-share.navigationBar.title" = "Kuration teilen";
+/* The title of the button that reloads the dashboard */
+"dashboard.empty.reload-button.title" = "Neu laden";
+/* The subtitle for when the dashboard has no sections and shows an empty message */
+"dashboard.empty.subtitle" = "Es sind keine Dashboards zum Anzeigen verfügbar. Tippen Sie unten, um neu zu laden.";
+/* The title for when the dashboard has no sections */
+"dashboard.empty.title" = "Keine Dashboards zum Anzeigen";
 /* The title for the dashboard filters done button */
 "dashboard.filters.done" = "Fertig";
 /* The title for the dashboard filters */
@@ -492,10 +502,12 @@
 "device-authentication.error.description" = "Wir müssen die Geräteauthentifizierung verwenden können, um diese Aktion auszuführen.";
 /* The error title to present when the device authentication has failed */
 "device-authentication.error.title" = "Geräteauthentifizierung fehlgeschlagen";
-/* Title for delete appointment button in edit appointment screen */
-"edit-appointment.delete-button.title" = "Termin löschen";
+/* Title for the navigation bar button to cancel the editing of an appointment */
+"edit-appointment.navigationBar.leading.cancel" = "Stornieren";
 /* Title for edit appointment navigation bar */
 "edit-appointment.navigationBar.title" = "Termin bearbeiten";
+/* Title for the save button in edit an appointment navigation bar */
+"edit-appointment.navigationBar.trailing.save" = "Anwenden";
 /* Title for a general error view */
 "error-view.title" = "Fehler bei der Datenübertragung";
 /* Description of an error due to connection fail */
@@ -562,6 +574,8 @@
 "generic-form.field.date-and-slots.options.error.title" = "Fehler beim Laden der Dateien, bitte tippen, um es erneut zu versuchen";
 /* The default placeholder for date field in generic form */
 "generic-form.field.date.placeholder" = "Ein Datum auswählen";
+/* A default error title to show when loading failed for a field in a form */
+"generic-form.field.error.loading.title" = "Es ist ein Fehler aufgetreten. Tippen Sie, um es erneut zu versuchen.";
 /* The title for clear button in inline picklist generic form field */
 "generic-form.field.inline-picklist.clear-button.title" = "Löschen";
 /* The title for done button in inline picklist generic form field */
@@ -598,6 +612,8 @@
 "generic-form.save.error.message" = "Speichern des Formulars fehlgeschlagen. Bitte versuchen Sie es erneut.";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "Speichern fehlgeschlagen";
+/* The default error message to show on a selected client form field when validation fails */
+"generic-form.select-client.validation.error.message" = "Ungültiger Wert";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "Keine Kunden ausgewählt";
 /* The default error message to show on a selectedClients form field when validation fails */
@@ -608,8 +624,12 @@
 "generic-form.time.default-placeholder" = "Wählen Sie eine Zeit";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.toggle.validation.error.message" = "Ungültiger Wert";
+/* The message to show when a field that is required has no value */
+"generic-form.validation.date-and-slot.error.message" = "Dieses Feld ist erforderlich";
 /* Title for alert shown when a general form validation error has happened */
 "generic-form.validation.error.title" = "Seitenvalidierung fehlgeschlagen";
+/* The message to show when a field that is required has no value */
+"generic-form.validation.list-selection.error.message" = "Dieses Feld ist erforderlich";
 /* The cancel button for the navigation bar in a form wizard */
 "generic-form.wizard.navigation-bar.cancel" = "Stornieren";
 /* The done button for the navigation bar in a form wizard */
@@ -706,6 +726,22 @@
 "notifications.permission-modal.not-permitted.title" = "Benachrichtigungen aktivieren";
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "Einstellungen öffnen";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-assigned.subtitle" = "Sie haben einen neuen Termin am %@ um %@";
+/* The title for a notification that is sent to the user when they have been assigned an appointment. */
+"notifications.push-notification.appointment-assigned.title" = "Ihnen wurde ein Termin zugewiesen";
+/* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-assigned.today.subtitle" = "Sie haben heute um %@ einen neuen Termin";
+/* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "Sie haben morgen um %@ einen neuen Termin";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-cancelled.subtitle" = "Ihr Termin am %@ um %@ wurde abgesagt";
+/* The title for a notification that is sent to the user when they have been assigned an appointment. */
+"notifications.push-notification.appointment-cancelled.title" = "Termin abgesagt";
+/* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-cancelled.today.subtitle" = "Ihr Termin heute um %@ wurde abgesagt";
+/* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-cancelled.tomorrow.subtitle" = "Ihr Termin morgen um %@ wurde abgesagt";
 /* The format for the payment made notification. This is displayed when a notification is received. The parameter is the amount of the transaction, in the currency given in the notification payload and formatted according to the information on the user's device. */
 "notifications.push-notification.payment-made.subtitle" = "%1$@! Ihr Kunde hat den Zahlungsvorgang über die Option „Per Link bezahlen“ abgeschlossen 🎉";
 /* The title for the payment made notification. */

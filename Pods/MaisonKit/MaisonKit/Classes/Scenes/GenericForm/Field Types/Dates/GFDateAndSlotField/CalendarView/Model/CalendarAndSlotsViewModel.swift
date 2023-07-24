@@ -21,9 +21,6 @@ final class CalendarAndSlotsViewModel: ObservableObject {
          shouldDisableDate: ((Date) -> Bool)?,
          onDismiss: @escaping () -> Void,
          onDone: @escaping ((DateAndSlot?) -> Void)) {
-        self.selectedDate = selectedDateAndSlot?.date
-        self.selectedSlot = selectedDateAndSlot?.slot
-        self.selectedDateAndSlot = selectedDateAndSlot
         self.pageTitle = pageTitle
         self.getAvailableSlots = getAvailableSlots
         self.shouldDisableDate = shouldDisableDate
@@ -37,6 +34,10 @@ final class CalendarAndSlotsViewModel: ObservableObject {
         self.$selectedSlot.sink { [weak self] slot in
             self?.setSelectedDateAndSlot(for: slot)
         }.store(in: &self.cancellables)
+
+        self.selectedDate = selectedDateAndSlot?.date ?? Calendar.current.startOfDay(for: Date())
+        self.selectedSlot = selectedDateAndSlot?.slot
+        self.selectedDateAndSlot = selectedDateAndSlot
     }
 
     func onDone() {

@@ -13,7 +13,7 @@ final class ClientAwarenessViewModel: ObservableObject {
         // swiftlint:enable line_length
     }
 
-    @Inject private var outreachAdapter: OutreachAdapter
+    @Inject private var appointmentsAdapter: AppointmentsAdapter
     private let router: ClientAwarenessRouter
     private let outreachHandler = OutreachPublisherHandler()
     private var outreachCacheResult: Result<OutreachSelectionDisplayable, ErrorDisplayable>?
@@ -29,6 +29,7 @@ final class ClientAwarenessViewModel: ObservableObject {
         case notifyButton
         case dontNotifyButton
     }
+
     private let onDone: () -> Void
     private(set) var cancellables: Set<AnyCancellable> = []
 
@@ -42,7 +43,7 @@ final class ClientAwarenessViewModel: ObservableObject {
 
     func fetchOutreachChannels() {
         self.outreachChannels = .loading(nil)
-        self.outreachAdapter.getClientOutreachChannels(clientID: self.clientID)
+        self.appointmentsAdapter.getAppointmentClientOutreachChannels(clientID: self.clientID)
             .handleEvents(receiveOutput: { res in
                 self.outreachCacheResult = res
             })
@@ -142,8 +143,8 @@ final class ClientAwarenessViewModel: ObservableObject {
     }
 
     private func goToOutreachScene() {
-        self.router.presentOutreachScene(getOutreachActions: { [outreachAdapter, clientID] in
-            outreachAdapter.getClientOutreachChannels(clientID: clientID)
+        self.router.presentOutreachScene(getOutreachActions: { [appointmentsAdapter, clientID] in
+            appointmentsAdapter.getAppointmentClientOutreachChannels(clientID: clientID)
         }, onItemSelected: { [weak self] type, recipient in
             guard let self else { return }
             self.router.presentTemplateSelection(
@@ -151,7 +152,7 @@ final class ClientAwarenessViewModel: ObservableObject {
                                                    type: type,
                                                    recipient: recipient),
                 getTemplates: {
-                    self.outreachAdapter.getTemplates(clientId: self.clientID)
+                    self.appointmentsAdapter.getAppointmentTemplates(clientID: self.clientID)
                 },
                 onDone: { result in
                     self.handleOutreachResult(result)
@@ -165,7 +166,7 @@ final class ClientAwarenessViewModel: ObservableObject {
             // Create an Outreach Interaction Object to send to the server
             let interaction = OutreachInteractionCreation(result: result)
             // Call server to create The Interaction
-            let publisher = self.outreachAdapter.createInteraction(interaction: interaction)
+            let publisher = self.appointmentsAdapter.createAppointmentInteraction(interaction: interaction)
             self.outreachHandler.sinkPublisherWhenNeeded(publisher, onDone: nil)
             Analytics.log(OutreachActionPerformedEvent(type: result.outreachType,
                                                        templateUsed: result.templateName))

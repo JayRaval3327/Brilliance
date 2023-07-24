@@ -95,6 +95,7 @@ struct PagedClientListsView_Preview: PreviewProvider {
             let image = ImageSource.url(MockData.getMockAssets().randomElement()!)
             return ClientListDisplayable(id: "\(index)",
                                          listInfo: .init(title: "Hello",
+                                                         header: nil,
                                                          subtitle: "world",
                                                          backgroundImage: image,
                                                          variant: nil))

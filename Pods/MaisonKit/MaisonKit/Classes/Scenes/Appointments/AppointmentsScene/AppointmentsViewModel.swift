@@ -11,6 +11,7 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
         return self.router
     }
     private var cancellables = Set<AnyCancellable>()
+    private var appointmentsCancellable: AnyCancellable?
 
     @Published var selectedDate: Date?
     @Published var scrollToID: UUID?
@@ -24,6 +25,7 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
     private let dateToTimelineDictionary = CurrentValueSubject<Result<AppointmentsList, ErrorDisplayable>?, Error>(nil)
 
     @Inject private var adapter: AppointmentsAdapter
+    @Inject private var notificationsAdapter: NotificationsAdapter
 
     init(router: AppointmentsRouter) {
         self.router = router
@@ -120,7 +122,7 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
     }
 
     func fetchTimelineDetails(newFilters: SelectedFilters = [:]) {
-        self.adapter.getAppointments(selectedFilters: newFilters)
+        self.appointmentsCancellable = self.adapter.getAppointments(selectedFilters: newFilters)
             .handleEvents(receiveSubscription: { [weak self] _ in
                 self?.timelineDisplayable = .loading(nil)
                 self?.filters = .loading(nil)
@@ -137,11 +139,21 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
                 self?.refreshCalendarPublisher.send(())
                 self?.filters = .found(componentsResult.value?.filters ?? [])
                 self?.selectedFilters = componentsResult.value?.selectedFilters ?? [:]
-            }.store(in: &self.cancellables)
+            }
     }
 
     func presentBookAppointment() {
-        self.router.presentBookAppointment()
+        self.notificationsAdapter.hasNotificationsPermissions(completion: { [weak self] hasPermissions in
+            if hasPermissions {
+                self?.router.presentBookAppointment()
+            } else {
+                self?.router.presentNotificationPermissions(onDone: { cancelled in
+                    if !cancelled {
+                        self?.router.presentBookAppointment()
+                    }
+                })
+            }
+        })
     }
 
     func didTapFilter() {
