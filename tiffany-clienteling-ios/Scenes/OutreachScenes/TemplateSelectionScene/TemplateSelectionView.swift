@@ -3,6 +3,7 @@
 import SwiftUI
 import StylableSwiftUI
 import MaisonKit
+import MaisonKitUI
 
 /// A view that allows a user to select a template from a list of templates and filter that list from a list of languages.
 struct TemplateSelectionView: View {
@@ -109,9 +110,7 @@ struct TemplateSelectionView: View {
         .styleAsInputRow(includeDivider: true)
         .buttonStyle(.plain)// To enable tapping when in a list
     }
-    
-    
-    
+
     /// Builds the language selection input
     /// - Parameter data: the template selection data to build the language selection with
     /// - Returns: a view that will allow the selection of languages
