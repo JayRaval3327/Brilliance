@@ -33,9 +33,9 @@ struct OpportunityProductDetailsView: View {
                     .styleAsListRow(includeDivider: true)
                 buildProductInformationRow(title: Labels.lineDescription, value: viewModel.product.description ?? "")
                     .styleAsListRow(includeDivider: true)
-                buildProductInformationRow(title: Labels.salesPrice, value: viewModel.product.priceWithCurrency ?? "")
+                buildProductInformationRow(title: Labels.salesPrice, value: viewModel.product.priceWithCurrency.toString())
                     .styleAsListRow(includeDivider: true)
-                buildProductInformationRow(title: Labels.totalPrice, value: viewModel.product.totalPriceWithCurrency ?? "")
+                buildProductInformationRow(title: Labels.totalPrice, value: viewModel.totalPriceWithCurrency)
                     .styleAsListRow(includeDivider: true)
             }
             buildQuantityView()
@@ -76,11 +76,11 @@ struct OpportunityProductDetailsView: View {
     private func buildQuantityView() -> some View {
         StylableGroup("product[quantity]") {
             HStack {
-                MKStepper(value: $viewModel.product.quantity, range: 1...Int.max)
+                MKStepper(value: self.$viewModel.quantity, range: 1...Int.max)
                 Spacer()
                 StylableGroup("info") {
                     Text("Quantity").style("subtitle")
-                    Text("\(viewModel.product.quantity)").style("title")
+                    Text("\(viewModel.quantity)").style("title")
                 }
             }
             .frame(height: 30)

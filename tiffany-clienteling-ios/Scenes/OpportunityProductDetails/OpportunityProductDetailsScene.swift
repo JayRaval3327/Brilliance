@@ -11,18 +11,15 @@ struct OpportunityProductDetailsScene: Scene {
     
     private let opportunityID: String
     private let product: ProductOpportunityDisplayable
-    private let quantity: Int
     private let productID: String?
     private let onDone: ((UIViewController) -> Void)
     
     init(product: ProductOpportunityDisplayable,
-         quantity: Int = 1,
          opportunityID: String,
          productID: String?,
          onDone: @escaping ((UIViewController) -> Void)) {
         self.product = product
         self.opportunityID = opportunityID
-        self.quantity = quantity
         self.productID = productID
         self.onDone = onDone
     }

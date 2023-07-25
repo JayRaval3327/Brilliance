@@ -15,7 +15,7 @@ protocol OpportunitiesAdapter {
     func upsertOpportunity(clientID: String, opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
     func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, ErrorDisplayable>, Error>
     func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
-    func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<OpportunityProductsDisplayable, ErrorDisplayable>, Error>
+    func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error>
     func deleteOpportunity(opportunityID: String, clientID: String) -> Future<Void, ErrorDisplayable>
     func deleteProduct(opportunityID: String, productID: String) -> Future<Void, ErrorDisplayable>
 }
@@ -55,12 +55,21 @@ extension NetworkAdapter: OpportunitiesAdapter {
             }
     }
     
-    func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<OpportunityProductsDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+    func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error> {
         return updateOpportunityProducts(for: opportunityID)
             .mapToResultViewModel { result in
                 switch result {
                 case .success(let opportunity):
-                    return OpportunityProductsDisplayable(products: opportunity.products ?? [])
+                    return opportunity.products?.map { product in
+                        return ProductOpportunityDisplayable(id: product.id,
+                                                             category: product.category,
+                                                             department: product.department,
+                                                             description: product.description,
+                                                             imageURL: product.imageURL,
+                                                             quantity: product.quantity,
+                                                             sku: product.sku,
+                                                             priceWithCurrency: CurrencyConvertable(from: product.unitPrice))
+                    } ?? []
                 case .failure(let failure):
                     throw failure
                 }
@@ -108,7 +117,15 @@ extension NetworkAdapter: OpportunitiesAdapter {
             .mapToResultViewModel { result in
                 switch result {
                 case .success(let product):
-                    return ProductOpportunityDisplayable(category: product.category, department: product.department, description: product.description, imageURL: product.imageURL, quantity: product.quantity ?? 1, sku: product.sku, unitPrice: product.price)
+                    return ProductOpportunityDisplayable(
+                        category: product.category,
+                        department: product.department,
+                        description: product.description,
+                        imageURL: product.imageURL,
+                        quantity: product.quantity ?? 1,
+                        sku: product.sku,
+                        priceWithCurrency: CurrencyConvertable(from: product.price)
+                    )
                 case .failure(let failure):
                     throw failure
                 }
@@ -180,5 +197,11 @@ extension Publisher where Output == ClientControllerCreateOpportunityResponses {
                 throw DefaultAPIError()
             }
         }
+    }
+}
+
+extension CurrencyConvertable {
+    init(from price: Price) {
+        self.init(fractionalUnitAmount: price.value, numberOfFractionalUnitsInMonetaryUnit: price.divisor, currencyCode: price.currency)
     }
 }

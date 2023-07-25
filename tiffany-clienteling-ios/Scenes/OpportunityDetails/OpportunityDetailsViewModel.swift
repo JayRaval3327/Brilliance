@@ -12,9 +12,9 @@ import MaisonKit
 final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private let router: OpportunityDetailsRouter
-    @Published private(set) var opprtunityProducts: ResultState<OpportunityProductsDisplayable, ErrorDisplayable> = .waiting {
+    @Published private(set) var opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable> = .waiting {
         didSet {
-            let productsCount = opprtunityProducts.value?.products.count ?? 0
+            let productsCount = opprtunityProducts.value?.count ?? 0
             productsTitle = productsCount > 0 ? "Products (\(productsCount))" : "Products"
             addButtonTitle = productsCount > 0 ? "Edit" : "Add"
         }
@@ -85,7 +85,7 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func presentAddProductScreen() {
-        if let productCount = opprtunityProducts.value?.products.count, productCount > 0 {
+        if let productCount = opprtunityProducts.value?.count, productCount > 0 {
             self.router.presentOpportunityProducts(opportunityID: opportunityId) {
                 self.fetchProducts()
             }
@@ -146,7 +146,7 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     private func deleteProductItem(at index: Int) {
-        guard let product = self.opprtunityProducts.value?.products[index] else {
+        guard let product = self.opprtunityProducts.value?[index] else {
             return
         }
         self.productDeleteTask = Task { @MainActor in

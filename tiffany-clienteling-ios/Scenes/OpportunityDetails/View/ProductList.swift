@@ -11,8 +11,7 @@ import StylableSwiftUI
 
 struct ProductList: View {
     
-    private var opprtunityProducts: ResultState<OpportunityProductsDisplayable, ErrorDisplayable>
-    private var productsTitle: String
+    private var opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>
     private var addButtonTitle: String
     private let onDelete: (Int) -> Void
     private let onSelectProduct: (_ index: Int) -> Void
@@ -30,16 +29,16 @@ struct ProductList: View {
                                                                 comment: "The title to show for empty attribute items in product details attribute selection screen")
         static let emptyAttributeItemsSubtitle = MKLocalizedString("opportunity.product.attributes.selection.empty.subtitle",
                                                                    comment: "The subtitle to show for empty attribute items in product details attribute selection screen")
+        static let productsQuantityTitle = MKLocalizedString("opportunity.products.title.quantity", comment: "the quantity of products title")
+        static let emptyProductsTitle = MKLocalizedString("opportunity.products.title.empty", comment: "the title to show for empty products")
     }
     
-    init(opprtunityProducts: ResultState<OpportunityProductsDisplayable, ErrorDisplayable>,
-         productsTitle: String,
+    init(opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>,
          addButtonTitle: String = "Add",
          onDelete: @escaping (Int) -> Void,
          onSelectProduct: @escaping (_ index: Int) -> Void = {_ in },
          onPresentAddScreen: @escaping () -> Void) {
         self.opprtunityProducts = opprtunityProducts
-        self.productsTitle = productsTitle
         self.onDelete = onDelete
         self.onSelectProduct = onSelectProduct
         self.onPresentAddScreen = onPresentAddScreen
@@ -48,10 +47,6 @@ struct ProductList: View {
     
     var body: some View {
         ScrollView {
-            StylableGroup("heading") {
-                buildProductsListHeader()
-                    .padding()
-            }
             productList
         }
     }
@@ -59,28 +54,32 @@ struct ProductList: View {
     private var productList: some View {
         ResultStateViewBuilder(result: self.opprtunityProducts)
             .setEmptyView {
+                self.buildProductsListHeader(title: Labels.emptyProductsTitle) // String(format: Labels.productsQuantityTitle, products.count))
+                    .padding(.horizontal)
                 AuxiliaryView(viewModel: self.getEmptyAttributeItemsViewModel())
             }
-            .setLoadingView { displayable in
-                self.buildProductsList(displayable: displayable ?? .loading)
+            .setLoadingView { products in
+                self.buildProductsList(products: products ?? .loading)
             }
             .buildContent(self.buildProductsList)
             .padding(.top)
     }
-    
+
     @ViewBuilder
-    private func buildProductsList(displayable: OpportunityProductsDisplayable) -> some View {
+    private func buildProductsList(products: [ProductOpportunityDisplayable]) -> some View {
+        self.buildProductsListHeader(title: String(format: Labels.productsQuantityTitle, products.count))
+            .padding()
         MKList {
-            ForEach(Array(zip(displayable.products.indices, displayable.products)), id: \.1.id) { index, product in
+            ForEach(Array(zip(products.indices, products)), id: \.1.id) { index, product in
                 buildProductItems(product: product, index: index)
             }
         }
     }
     
     @ViewBuilder
-    private func buildProductsListHeader() -> some View {
+    private func buildProductsListHeader(title: String) -> some View {
         StylableGroup("heading") {
-            SectionHeaderView(title: self.productsTitle, utilityViews: {
+            SectionHeaderView(title: title, utilityViews: {
                 TertiaryButton(buttonData: ButtonData(label: self.addButtonTitle,
                                                       icon: "icon-add",
                                                       action: {
@@ -91,7 +90,7 @@ struct ProductList: View {
     }
     
     @ViewBuilder
-    private func buildProductItems(product: OpportunityProduct, index: Int) -> some View {
+    private func buildProductItems(product: ProductOpportunityDisplayable, index: Int) -> some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "client-row", variant: self.isEditable ? "swipe-left" : nil)) {
             Button(action: {
                 self.onSelectProduct(index)

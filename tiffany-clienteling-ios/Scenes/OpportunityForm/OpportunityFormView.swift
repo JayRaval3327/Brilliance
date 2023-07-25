@@ -21,13 +21,10 @@ struct OpportunityFormView: View {
     }
 
     var body: some View {
-        GenericForm.FormView(viewModel: viewModel)
-            .withFloatingActionView(fabContent: {
-            if self.viewModel.isOpportunityEditable {
-                self.buildDeleteButton()
-                    .keyboardAdaptive()
-            }
-        })
+        VStack {
+            GenericForm.FormView(viewModel: viewModel)
+            self.buildDeleteButton()
+        }
         .alert(alertContext: self.$viewModel.alertContext)
         .style("background")
         .edgesIgnoringSafeArea(.bottom)
@@ -36,9 +33,11 @@ struct OpportunityFormView: View {
     
     @ViewBuilder
     private func buildDeleteButton() -> some View {
-        AlertButton(buttonData: ButtonData(label: Labels.alertDeleteButtonTitle,
-                                           action: self.viewModel.didTapDelete))
-        .padding(.horizontal)
-        .padding(.vertical, 20)
+        if self.viewModel.isOpportunityEditable {
+            AlertButton(buttonData: ButtonData(label: Labels.alertDeleteButtonTitle,
+                                               action: self.viewModel.didTapDelete))
+            .padding(.horizontal)
+            .padding(.vertical, 20)
+        }
     }
 }

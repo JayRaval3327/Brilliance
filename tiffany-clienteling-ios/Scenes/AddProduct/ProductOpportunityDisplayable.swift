@@ -9,29 +9,19 @@ import Foundation
 import MaisonKit
 
 public struct ProductOpportunityDisplayable {
-    
     let id: String
     let category: String?
     let currencyIsoCode: String?
     let department: Double?
     let description: String?
     let imageURL: String?
-    var quantity: Int
+    private let quantity: Int
     let sku: String
     let totalPrice: Double
-    let unitPrice: Price?
+    let priceWithCurrency: CurrencyConvertable
     
-    var priceWithCurrency: String? {
-        return CurrencyConvertable(fractionalUnitAmount: unitPrice?.value ?? 0,
-                                   numberOfFractionalUnitsInMonetaryUnit: unitPrice?.divisor ?? 0,
-                                   currencyCode: unitPrice?.currency ?? "USD").toString()
-    }
-    
-    var totalPriceWithCurrency: String? {
-        let totalPrice = quantity * (unitPrice?.value ?? 0)
-        return CurrencyConvertable(fractionalUnitAmount: totalPrice,
-                                   numberOfFractionalUnitsInMonetaryUnit: unitPrice?.divisor ?? 0,
-                                   currencyCode: unitPrice?.currency ?? "USD").toString()
+    func getQuantity() -> Int {
+        return self.quantity
     }
     
     init(id: String = "",
@@ -43,7 +33,7 @@ public struct ProductOpportunityDisplayable {
          quantity: Int = 1,
          sku: String,
          totalPrice: Double = 0.0,
-         unitPrice: Price? = nil) {
+         priceWithCurrency: CurrencyConvertable) {
         self.id = id
         self.category = category
         self.currencyIsoCode = currencyIsoCode
@@ -53,6 +43,6 @@ public struct ProductOpportunityDisplayable {
         self.quantity = quantity
         self.sku = sku
         self.totalPrice = totalPrice
-        self.unitPrice = unitPrice
+        self.priceWithCurrency = priceWithCurrency
     }
 }

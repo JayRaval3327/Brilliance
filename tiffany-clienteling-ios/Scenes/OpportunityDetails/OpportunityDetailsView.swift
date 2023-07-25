@@ -20,8 +20,12 @@ struct OpportunityDetailsView: View {
     var body: some View {
         ScrollView {
             GenericForm.FormView(viewModel: viewModel)
-            
-            ProductList(opprtunityProducts: self.viewModel.opprtunityProducts, productsTitle: viewModel.productsTitle, addButtonTitle: viewModel.addButtonTitle, onDelete: viewModel.didTapDeleteProduct(at:), onPresentAddScreen: viewModel.presentAddProductScreen)
+            ProductList(
+                opprtunityProducts: self.viewModel.opprtunityProducts,
+                addButtonTitle: viewModel.addButtonTitle,
+                onDelete: viewModel.didTapDeleteProduct(at:),
+                onPresentAddScreen: viewModel.presentAddProductScreen
+            )
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         }
         .alert(alertContext: self.$viewModel.alertContext)

@@ -21,7 +21,7 @@
 		93B212E72A6EBCFD00FADC18 /* OpportunityDetailsScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212B02A6EBCFC00FADC18 /* OpportunityDetailsScene.swift */; };
 		93B212E82A6EBCFD00FADC18 /* ProductItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212B22A6EBCFC00FADC18 /* ProductItemView.swift */; };
 		93B212E92A6EBCFD00FADC18 /* ProductList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212B32A6EBCFC00FADC18 /* ProductList.swift */; };
-		93B212EA2A6EBCFD00FADC18 /* OpportunityProductsDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212B42A6EBCFC00FADC18 /* OpportunityProductsDisplayable.swift */; };
+		93B212EA2A6EBCFD00FADC18 /* ProductOpportunityDisplayable+LoadingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212B42A6EBCFC00FADC18 /* ProductOpportunityDisplayable+LoadingState.swift */; };
 		93B212EB2A6EBCFD00FADC18 /* OpportunityDetailsRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212B52A6EBCFC00FADC18 /* OpportunityDetailsRouter.swift */; };
 		93B212EC2A6EBCFD00FADC18 /* OpportunityDetailsRouteDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212B62A6EBCFC00FADC18 /* OpportunityDetailsRouteDescriptor.swift */; };
 		93B212ED2A6EBCFD00FADC18 /* SwipeActionModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212B82A6EBCFC00FADC18 /* SwipeActionModifier.swift */; };
@@ -1025,7 +1025,7 @@
 		93B212B02A6EBCFC00FADC18 /* OpportunityDetailsScene.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunityDetailsScene.swift; sourceTree = "<group>"; };
 		93B212B22A6EBCFC00FADC18 /* ProductItemView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductItemView.swift; sourceTree = "<group>"; };
 		93B212B32A6EBCFC00FADC18 /* ProductList.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductList.swift; sourceTree = "<group>"; };
-		93B212B42A6EBCFC00FADC18 /* OpportunityProductsDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunityProductsDisplayable.swift; sourceTree = "<group>"; };
+		93B212B42A6EBCFC00FADC18 /* ProductOpportunityDisplayable+LoadingState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "ProductOpportunityDisplayable+LoadingState.swift"; sourceTree = "<group>"; };
 		93B212B52A6EBCFC00FADC18 /* OpportunityDetailsRouter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunityDetailsRouter.swift; sourceTree = "<group>"; };
 		93B212B62A6EBCFC00FADC18 /* OpportunityDetailsRouteDescriptor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunityDetailsRouteDescriptor.swift; sourceTree = "<group>"; };
 		93B212B82A6EBCFC00FADC18 /* SwipeActionModifier.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SwipeActionModifier.swift; sourceTree = "<group>"; };
@@ -2101,7 +2101,7 @@
 				93B212AF2A6EBCFC00FADC18 /* OpportunityDetailsViewController.swift */,
 				93B212B02A6EBCFC00FADC18 /* OpportunityDetailsScene.swift */,
 				93B212B12A6EBCFC00FADC18 /* View */,
-				93B212B42A6EBCFC00FADC18 /* OpportunityProductsDisplayable.swift */,
+				93B212B42A6EBCFC00FADC18 /* ProductOpportunityDisplayable+LoadingState.swift */,
 				93B212B52A6EBCFC00FADC18 /* OpportunityDetailsRouter.swift */,
 				93B212B62A6EBCFC00FADC18 /* OpportunityDetailsRouteDescriptor.swift */,
 				93B212B72A6EBCFC00FADC18 /* SwipeActions */,
@@ -4859,7 +4859,7 @@
 				F255D4E02A69465A004BE9B7 /* TimelineTransactionEntry.swift in Sources */,
 				F255D49B2A69465A004BE9B7 /* UpdateManualDateTimeInteraction.swift in Sources */,
 				F255D4B02A69465A004BE9B7 /* ClientHeaderJSendSuccess.swift in Sources */,
-				93B212EA2A6EBCFD00FADC18 /* OpportunityProductsDisplayable.swift in Sources */,
+				93B212EA2A6EBCFD00FADC18 /* ProductOpportunityDisplayable+LoadingState.swift in Sources */,
 				F255D57E2A69465A004BE9B7 /* Transaction.swift in Sources */,
 				F255D4FF2A69465A004BE9B7 /* BaseNotification.swift in Sources */,
 				F255D4632A694659004BE9B7 /* AppointmentV2.swift in Sources */,
