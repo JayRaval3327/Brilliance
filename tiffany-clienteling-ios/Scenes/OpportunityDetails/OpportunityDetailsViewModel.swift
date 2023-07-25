@@ -12,8 +12,8 @@ import MaisonKit
 final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private let router: OpportunityDetailsRouter
-    @Published private(set) var opprtunityProducts: ResultState<OpportunityProductsDisplayable, ErrorDisplayable> = .waiting{
-        didSet{
+    @Published private(set) var opprtunityProducts: ResultState<OpportunityProductsDisplayable, ErrorDisplayable> = .waiting {
+        didSet {
             let productsCount = opprtunityProducts.value?.products.count ?? 0
             productsTitle = productsCount > 0 ? "Products (\(productsCount))" : "Products"
             addButtonTitle = productsCount > 0 ? "Edit" : "Add"
@@ -22,8 +22,8 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     
     @Published var alertContext: AlertContext?
     
-    private var clientId : String
-    private var opportunityId : String
+    private var clientId: String
+    private var opportunityId: String
     private let onDelete: (DeleteResult) -> Void
     
     @Inject private var adapter: OpportunitiesAdapter
@@ -61,12 +61,12 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         self.clientId = clientId
         self.onDelete = onDelete
         
-        super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])),isReadOnly: true ,router: router)
+        super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])), isReadOnly: true, router: router)
     }
     
     func presentEditOpportunityForm() {
-        self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId){ [weak self] didSave, opportunityID in
-            if didSave{
+        self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId) { [weak self] didSave, opportunityID in
+            if didSave {
                 ToastView.show(text: Labels.opportunityUpdateSuccessText, style: .success)
                 self?.opportunityId = opportunityID
                 self?.fetchForm()
@@ -76,23 +76,22 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         }
     }
     
-    func fetchForm(){
+    func fetchForm() {
         self.fetchDynamicForm()
     }
     
-    func fetchProducts(){
+    func fetchProducts() {
         self.fetchOpprtunityProducts()
     }
     
     func presentAddProductScreen() {
-        if let productCount = opprtunityProducts.value?.products.count, productCount > 0{
+        if let productCount = opprtunityProducts.value?.products.count, productCount > 0 {
             self.router.presentOpportunityProducts(opportunityID: opportunityId) {
                 self.fetchProducts()
             }
-        }
-        else{
-            self.router.presentAddProductScreen(opportunityId: opportunityId ){ didSave in
-                if didSave{
+        } else {
+            self.router.presentAddProductScreen(opportunityId: opportunityId ) { didSave in
+                if didSave {
                     ToastView.show(text: Labels.productAddSuccessText, style: .success)
                     self.fetchProducts()
                 }

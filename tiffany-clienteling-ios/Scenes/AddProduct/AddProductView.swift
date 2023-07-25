@@ -23,10 +23,10 @@ struct AddProductView: View {
     }
     
     var body: some View {
-        VStack(spacing: 5){
+        VStack(spacing: 5) {
             Text(Labels.skuTextTitle)
                 .style("body")
-                .frame(minWidth: 0, maxWidth: .infinity, maxHeight : 40, alignment: .leading)
+                .frame(minWidth: 0, maxWidth: .infinity, maxHeight: 40, alignment: .leading)
                 .padding()
             buildScanProductButton()
             Spacer()

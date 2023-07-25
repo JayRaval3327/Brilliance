@@ -26,7 +26,7 @@ struct OpportunityProductDetailsView: View {
     }
     
     var body: some View {
-        VStack{
+        VStack {
             self.buildProductImageView(source: .url(URL(string: viewModel.product.imageURL ?? "")!))
             Group {
                 buildProductInformationRow(title: Labels.sku, value: viewModel.product.sku)

@@ -34,7 +34,16 @@ public struct ProductOpportunityDisplayable {
                                    currencyCode: unitPrice?.currency ?? "USD").toString()
     }
     
-    init(id: String = "", category: String? = nil, currencyIsoCode: String? = nil, department: Double? = nil, description: String? = nil, imageURL: String? = "", quantity: Int = 1, sku: String, totalPrice: Double = 0.0, unitPrice: Price? = nil) {
+    init(id: String = "",
+         category: String? = nil,
+         currencyIsoCode: String? = nil,
+         department: Double? = nil,
+         description: String? = nil,
+         imageURL: String? = "",
+         quantity: Int = 1,
+         sku: String,
+         totalPrice: Double = 0.0,
+         unitPrice: Price? = nil) {
         self.id = id
         self.category = category
         self.currencyIsoCode = currencyIsoCode

@@ -12,8 +12,8 @@ import StylableSwiftUI
 struct ProductList: View {
     
     private var opprtunityProducts: ResultState<OpportunityProductsDisplayable, ErrorDisplayable>
-    private var productsTitle : String
-    private var addButtonTitle : String
+    private var productsTitle: String
+    private var addButtonTitle: String
     private let onDelete: (Int) -> Void
     private let onSelectProduct: (_ index: Int) -> Void
     private let onPresentAddScreen: () -> Void
@@ -33,11 +33,11 @@ struct ProductList: View {
     }
     
     init(opprtunityProducts: ResultState<OpportunityProductsDisplayable, ErrorDisplayable>,
-         productsTitle : String,
-         addButtonTitle : String = "Add",
+         productsTitle: String,
+         addButtonTitle: String = "Add",
          onDelete: @escaping (Int) -> Void,
-         onSelectProduct: @escaping (_ index: Int) -> Void = {index in },
-         onPresentAddScreen: @escaping () -> Void){
+         onSelectProduct: @escaping (_ index: Int) -> Void = {_ in },
+         onPresentAddScreen: @escaping () -> Void) {
         self.opprtunityProducts = opprtunityProducts
         self.productsTitle = productsTitle
         self.onDelete = onDelete
@@ -47,7 +47,7 @@ struct ProductList: View {
     }
     
     var body: some View {
-        ScrollView{
+        ScrollView {
             StylableGroup("heading") {
                 buildProductsListHeader()
                     .padding()
@@ -58,7 +58,7 @@ struct ProductList: View {
     
     private var productList: some View {
         ResultStateViewBuilder(result: self.opprtunityProducts)
-            .setEmptyView{
+            .setEmptyView {
                 AuxiliaryView(viewModel: self.getEmptyAttributeItemsViewModel())
             }
             .setLoadingView { displayable in
@@ -116,4 +116,3 @@ struct ProductList: View {
                                   subtitle: Labels.emptyAttributeItemsSubtitle)
     }
 }
-

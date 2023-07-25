@@ -9,7 +9,6 @@ import Foundation
 import StylableSwiftUI
 import MaisonKit
 
-
 extension SceneFactory {
     
     private var sceneDelegate: SceneDelegate? {
@@ -23,4 +22,3 @@ extension SceneFactory {
     }
     
 }
-

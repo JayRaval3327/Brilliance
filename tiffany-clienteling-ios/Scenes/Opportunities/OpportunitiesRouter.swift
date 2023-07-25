@@ -26,7 +26,7 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
     
     func presentOpportunityDetailsScreen(clientId: String,
                                          opportunityId: String,
-                                         onDelete: @escaping (Bool) -> Void){
+                                         onDelete: @escaping (Bool) -> Void) {
         let scene = OpportunityDetailsScene(clientId: clientId, opportunityId: opportunityId, onDelete: { success, controller in
             controller.navigationController?.popViewController(animated: true)
             onDelete(success)
@@ -35,7 +35,7 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
         self.push(controller)
     }
     
-    func presentOpportunityProducts(opportunityID: String, onDone: @escaping () -> Void){
+    func presentOpportunityProducts(opportunityID: String, onDone: @escaping () -> Void) {
         let scene = OpportunitiyProductsScene(opportunityID: opportunityID, onCancel: { controller in
             controller.dismiss(animated: true)
             onDone()

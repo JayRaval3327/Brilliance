@@ -40,7 +40,7 @@ struct OpportunityProductDetailsScene: Scene {
             onDone(controller)
         }
         
-        let viewModel = OpportunityProductDetailsViewModel(router: router, opportunityID: opportunityID, product: product,onDone: onDoneAction)
+        let viewModel = OpportunityProductDetailsViewModel(router: router, opportunityID: opportunityID, product: product, onDone: onDoneAction)
         controller.viewModel = viewModel
     }
 }

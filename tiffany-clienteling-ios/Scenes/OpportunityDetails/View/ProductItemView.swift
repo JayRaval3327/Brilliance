@@ -12,7 +12,7 @@ import MaisonKitUI
 
 struct ProductItemView: View {
     private let product: OpportunityProduct
-    private let priceWithCurrency : String
+    private let priceWithCurrency: String
     
     private enum Labels {
         static let sku = MKLocalizedString("opportunities.product.sku", comment: "product details sku title")
@@ -50,7 +50,7 @@ struct ProductItemView: View {
             Text(verbatim: product.description ?? "Product").style("title")
                 .lineLimit(2)
             
-            if let category = product.category{
+            if let category = product.category {
                 Text(verbatim: category.uppercased()).style("subtitle")
             }
             

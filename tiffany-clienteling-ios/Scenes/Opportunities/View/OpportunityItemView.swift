@@ -16,7 +16,7 @@ struct OpportunityItemView: View {
     private let subTitle: String
     private let amount: Double
     private let tag: String
-    private let amountWithCurrency : String
+    private let amountWithCurrency: String
     
     init(title: String, subTitle: String, amount: Double, tag: String) {
         self.title = title
@@ -35,7 +35,7 @@ struct OpportunityItemView: View {
                 HStack(spacing: 5.0) {
                     Text(verbatim: self.title)
                         .style("title")
-                    if !tag.isEmpty{
+                    if !tag.isEmpty {
                         Tag(title: self.tag)
                             .tagStyle(.secondary)
                     }
@@ -44,14 +44,14 @@ struct OpportunityItemView: View {
                     MaisonKitImage(source: .styledImage(identifier: "icon-right"))
                         .frame(width: 20, height: 20)
                 }
-                if !subTitle.isEmpty{
+                if !subTitle.isEmpty {
                     Text(verbatim: self.subTitle)
                         .multilineTextAlignment(.leading)
                         .style("body")
                         .minimumScaleFactor(0.8)
                 }
                 
-                HStack(spacing: 5.0){
+                HStack(spacing: 5.0) {
                     MaisonKitImage(source: .disk(name: "icon-opportunity-product", bundle: .main))
                         .frame(width: 20, height: 20)
                     Text(verbatim: amountWithCurrency)
@@ -59,12 +59,11 @@ struct OpportunityItemView: View {
                     Spacer()
                 }
             }
-            .padding(.bottom,5)
+            .padding(.bottom, 5)
         }
     }
     
 }
-
 
 struct OpportunityItemView_Preview: PreviewProvider {
     static var previews: some View {
@@ -75,5 +74,3 @@ struct OpportunityItemView_Preview: PreviewProvider {
         .environmentObject(Stylist.create())
     }
 }
-
-

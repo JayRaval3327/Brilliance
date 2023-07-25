@@ -23,7 +23,6 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
     @Published var isSaving = false
     private var cancellables = Set<AnyCancellable>()
 
-    
     enum AddResult {
         case save(success: Bool)
     }
@@ -46,7 +45,7 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
     func addProductToOpprtunity() async {
         self.isSaving = true
         do {
-            defer{
+            defer {
                 self.isSaving = false
             }
             _ = try await self.adapter.upsertProductsToOpportunity(opportunityID: self.opportunityID,

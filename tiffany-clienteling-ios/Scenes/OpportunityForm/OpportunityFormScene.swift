@@ -40,11 +40,10 @@ struct OpportunityFormScene: Scene {
             onCancel(controller)
         }
         
-        
         let viewModel = OpportunityFormViewModel(router: router,
                                                  clientId: self.clientId,
                                                  opportunityID: self.opportunityId,
-                                                 onCancel: onCancelAction){ [weak controller] result in
+                                                 onCancel: onCancelAction) { [weak controller] result in
             controller?.dismiss(animated: true) {
                 switch result {
                 case .save(success: let success, opportunityID: let opportunityID):

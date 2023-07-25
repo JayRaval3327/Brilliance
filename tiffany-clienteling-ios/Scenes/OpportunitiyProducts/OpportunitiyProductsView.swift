@@ -28,7 +28,7 @@ struct OpportunitiyProductsView: View {
     }
     
     var body: some View {
-        ProductList(opprtunityProducts: self.viewModel.opprtunityProducts, productsTitle: viewModel.productsTitle,onDelete: viewModel.didTapDeleteProduct(at:), onSelectProduct: viewModel.didSelectProduct(at:), onPresentAddScreen: viewModel.presentAddProductScreen)
+        ProductList(opprtunityProducts: self.viewModel.opprtunityProducts, productsTitle: viewModel.productsTitle, onDelete: viewModel.didTapDeleteProduct(at:), onSelectProduct: viewModel.didSelectProduct(at:), onPresentAddScreen: viewModel.presentAddProductScreen)
             .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .alert(alertContext: self.$viewModel.alertContext)
         .style("background")

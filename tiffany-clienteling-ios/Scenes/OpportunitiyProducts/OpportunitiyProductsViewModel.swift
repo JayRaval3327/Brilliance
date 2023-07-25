@@ -12,11 +12,11 @@ import MaisonKit
 final class OpportunitiyProductsViewModel: ObservableObject {
 
     private let router: OpportunitiyProductsRouter
-    private var opportunityID : String
+    private var opportunityID: String
     private let onCancel: () -> Void
     
-    @Published private(set) var opprtunityProducts: ResultState<OpportunityProductsDisplayable, ErrorDisplayable> = .waiting{
-        didSet{
+    @Published private(set) var opprtunityProducts: ResultState<OpportunityProductsDisplayable, ErrorDisplayable> = .waiting {
+        didSet {
             let productsCount = opprtunityProducts.value?.products.count ?? 0
             productsTitle = productsCount > 0 ? "Products (\(productsCount))" : "Products"
         }
@@ -45,7 +45,7 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     @Published var alertContext: AlertContext?
     
     init(router: OpportunitiyProductsRouter,
-         opportunityID : String,
+         opportunityID: String,
          onCancel: @escaping () -> Void) {
         self.router = router
         self.opportunityID = opportunityID
@@ -57,8 +57,8 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
     
     func presentAddProductScreen() {
-        self.router.presentAddProductScreen(opportunityId: opportunityID){ didSave in
-            if didSave{
+        self.router.presentAddProductScreen(opportunityId: opportunityID) { didSave in
+            if didSave {
                 ToastView.show(text: Labels.productAddSuccessText, style: .success)
                 self.fetchOpprtunityProducts()
             }
