@@ -92,7 +92,7 @@ extension TemplatesDisplayable {
                 languageCode: $0.languageCode,
                 subject: $0.subject,
                 preview: $0.preview,
-                content: $0.content,
+                content: $0.type == .html ? "<html>\($0.content)</html>" : $0.content,
                 contentType: Template.ContentType(type: $0.type)
             )
         }
