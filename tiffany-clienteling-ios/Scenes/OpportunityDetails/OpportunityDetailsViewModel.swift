@@ -138,14 +138,11 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         }
         self.productDeleteTask = Task { @MainActor in
             do {
-                defer {
-                    ToastView.show(text: Labels.productDeleteFailText, style: .error)
-                }
                 try await self.adapter.deleteProduct(opportunityID: self.opportunityId,
                                                                         productID: product.id).value
                 self.fetchProducts()
             } catch {
-                print(error)
+                ToastView.show(text: Labels.productDeleteFailText, style: .error)
             }
             self.productDeleteTask = nil
         }

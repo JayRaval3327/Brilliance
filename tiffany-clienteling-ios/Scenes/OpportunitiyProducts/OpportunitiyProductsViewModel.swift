@@ -97,14 +97,11 @@ final class OpportunitiyProductsViewModel: ObservableObject {
         }
         self.productDeleteTask = Task { @MainActor in
             do {
-                defer {
-                    ToastView.show(text: Labels.productDeleteFailText, style: .error)
-                }
                 try await self.adapter.deleteProduct(opportunityID: self.opportunityID,
                                                      productID: product.id).value
                 self.fetchOpprtunityProducts()
             } catch {
-                print(error)
+                ToastView.show(text: Labels.productDeleteFailText, style: .error)
             }
             self.productDeleteTask = nil
         }
