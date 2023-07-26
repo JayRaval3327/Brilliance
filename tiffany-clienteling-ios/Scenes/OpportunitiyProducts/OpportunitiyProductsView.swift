@@ -30,6 +30,7 @@ struct OpportunitiyProductsView: View {
     var body: some View {
         ProductList(
             opprtunityProducts: self.viewModel.opprtunityProducts,
+            isEditable: true,
             onDelete: viewModel.didTapDeleteProduct(at:),
             onSelectProduct: viewModel.didSelectProduct(at:),
             onPresentAddScreen: viewModel.presentAddProductScreen

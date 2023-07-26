@@ -2096,11 +2096,11 @@
 		93B212AC2A6EBCFC00FADC18 /* OpportunityDetails */ = {
 			isa = PBXGroup;
 			children = (
+				93B212B12A6EBCFC00FADC18 /* View */,
 				93B212AD2A6EBCFC00FADC18 /* OpportunityDetailsView.swift */,
 				93B212AE2A6EBCFC00FADC18 /* OpportunityDetailsViewModel.swift */,
 				93B212AF2A6EBCFC00FADC18 /* OpportunityDetailsViewController.swift */,
 				93B212B02A6EBCFC00FADC18 /* OpportunityDetailsScene.swift */,
-				93B212B12A6EBCFC00FADC18 /* View */,
 				93B212B42A6EBCFC00FADC18 /* ProductOpportunityDisplayable+LoadingState.swift */,
 				93B212B52A6EBCFC00FADC18 /* OpportunityDetailsRouter.swift */,
 				93B212B62A6EBCFC00FADC18 /* OpportunityDetailsRouteDescriptor.swift */,

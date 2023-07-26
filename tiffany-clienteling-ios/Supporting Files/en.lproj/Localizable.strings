@@ -186,6 +186,8 @@
 "opportunity.products.title.quantity" = "Products (%d)";
 /* Title of the add product button */
 "opprtunity-details.add.product.button.title" = "Add";
+/* Title of the edit product button */
+"opprtunity-details.edit.product.button.title" = "Edit";
 /* Title for button when deleting a preference */
 "opprtunity-details.alert.delete-confirmation.button.title" = "Delete";
 /* Message for the alert when deleting a preference */
@@ -306,3 +308,9 @@
 "typed-value.bool.no" = "No";
 /* The value to show to a yes */
 "typed-value.bool.yes" = "Yes";
+/* The subtitle to show for empty attribute items in opportunity screen */
+"opportunity.empty.subtitle" = "Opportunities will appear here when you add them to this client";
+/* The title to show for empty attribute items in opportunity screen */
+"opportunity.empty.title" = "No opportunity";
+
+"opportunity.empty.button.title" = "Add opportunity";

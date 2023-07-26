@@ -12,37 +12,35 @@ import StylableSwiftUI
 struct ProductList: View {
     
     private var opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>
-    private var addButtonTitle: String
     private let onDelete: (Int) -> Void
     private let onSelectProduct: (_ index: Int) -> Void
     private let onPresentAddScreen: () -> Void
     
-    private var isEditable: Bool {
-        return self.addButtonTitle == "Add"
-    }
+    private var isEditable: Bool
     
     private enum Labels {
         static let alertDeleteButtonTitle = MKLocalizedString("opprtunity.edit.button.delete", comment: "Title of the delete list button")
         static let productTitle = MKLocalizedString("opprtunity-details.product.title", comment: "")
         static let addProductButtonTitle = MKLocalizedString("opprtunity-details.add.product.button.title", comment: "Title of the add product button")
+        static let editProductButtonTitle = MKLocalizedString("opprtunity-details.edit.product.button.title", comment: "Title of the edit product button")
         static let emptyAttributeItemsTitle = MKLocalizedString("opportunity.product.attributes.selection.empty.title",
-                                                                comment: "The title to show for empty attribute items in product details attribute selection screen")
+                                                                comment: "The title to show for empty attribute items in product details screen")
         static let emptyAttributeItemsSubtitle = MKLocalizedString("opportunity.product.attributes.selection.empty.subtitle",
-                                                                   comment: "The subtitle to show for empty attribute items in product details attribute selection screen")
+                                                                   comment: "The subtitle to show for empty attribute items in product details screen")
         static let productsQuantityTitle = MKLocalizedString("opportunity.products.title.quantity", comment: "the quantity of products title")
         static let emptyProductsTitle = MKLocalizedString("opportunity.products.title.empty", comment: "the title to show for empty products")
     }
     
     init(opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>,
-         addButtonTitle: String = "Add",
+         isEditable: Bool = false,
          onDelete: @escaping (Int) -> Void,
          onSelectProduct: @escaping (_ index: Int) -> Void = {_ in },
          onPresentAddScreen: @escaping () -> Void) {
         self.opprtunityProducts = opprtunityProducts
+        self.isEditable = isEditable
         self.onDelete = onDelete
         self.onSelectProduct = onSelectProduct
         self.onPresentAddScreen = onPresentAddScreen
-        self.addButtonTitle = addButtonTitle
     }
     
     var body: some View {
@@ -54,21 +52,19 @@ struct ProductList: View {
     private var productList: some View {
         ResultStateViewBuilder(result: self.opprtunityProducts)
             .setEmptyView {
-                self.buildProductsListHeader(title: Labels.emptyProductsTitle) // String(format: Labels.productsQuantityTitle, products.count))
-                    .padding(.horizontal)
+                self.buildProductsListHeader(title: Labels.emptyProductsTitle, addButtonTitle: Labels.addProductButtonTitle)
                 AuxiliaryView(viewModel: self.getEmptyAttributeItemsViewModel())
             }
             .setLoadingView { products in
                 self.buildProductsList(products: products ?? .loading)
             }
             .buildContent(self.buildProductsList)
-            .padding(.top)
     }
 
     @ViewBuilder
     private func buildProductsList(products: [ProductOpportunityDisplayable]) -> some View {
-        self.buildProductsListHeader(title: String(format: Labels.productsQuantityTitle, products.count))
-            .padding()
+        self.buildProductsListHeader(title: String(format: Labels.productsQuantityTitle, products.count), addButtonTitle: Labels.editProductButtonTitle)
+            
         MKList {
             ForEach(Array(zip(products.indices, products)), id: \.1.id) { index, product in
                 buildProductItems(product: product, index: index)
@@ -77,15 +73,16 @@ struct ProductList: View {
     }
     
     @ViewBuilder
-    private func buildProductsListHeader(title: String) -> some View {
+    private func buildProductsListHeader(title: String, addButtonTitle: String) -> some View {
         StylableGroup("heading") {
             SectionHeaderView(title: title, utilityViews: {
-                TertiaryButton(buttonData: ButtonData(label: self.addButtonTitle,
+                TertiaryButton(buttonData: ButtonData(label: addButtonTitle,
                                                       icon: "icon-add",
                                                       action: {
                     self.onPresentAddScreen()
                 }))
             })
+            .padding(.horizontal)
         }
     }
     

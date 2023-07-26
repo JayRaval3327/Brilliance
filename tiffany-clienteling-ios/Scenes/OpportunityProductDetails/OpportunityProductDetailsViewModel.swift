@@ -20,13 +20,9 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
     @Published private(set) var totalPrice: Double = 0.0
     @Published var isSaving = false
     @Published var quantity: Int = 0
-    @Published var totalPriceWithCurrency: String = ""
+    @Published private(set) var totalPriceWithCurrency: String = ""
 
     private var cancellables = Set<AnyCancellable>()
-
-    enum AddResult {
-        case save(success: Bool)
-    }
     
     private enum Labels {
         static let productAddFail = MKLocalizedString("opprtunity.product.fail", comment: "Text to show when the product failed to add in the opportunity")
