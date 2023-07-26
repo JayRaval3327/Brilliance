@@ -15,17 +15,13 @@ final class AddProductViewModel: ObservableObject {
     private var opportunityId: String
     private let router: AddProductRouter
     private let onCancel: () -> Void
-    private let onDone: (EditResult) -> Void
+    private let onDone: (_ success: Bool) -> Void
     
     @Inject private var adapter: OpportunitiesAdapter
     
     @Published var searchText = ""
     
     private var task: Task<Void, Never>?
-    
-    enum EditResult {
-        case save(success: Bool)
-    }
     
     private enum Labels {
         static let productSearchFailText = MKLocalizedString("product.sku.search.fail", comment: "Text to show when the sku search fails")
@@ -34,7 +30,7 @@ final class AddProductViewModel: ObservableObject {
     init(opportunityId: String,
          router: AddProductRouter,
          onCancel: @escaping () -> Void,
-         onDone: @escaping (_ result: EditResult) -> Void = { _ in }) {
+         onDone: @escaping (_ result: Bool) -> Void = { _ in }) {
         self.opportunityId = opportunityId
         self.router = router
         self.onCancel = onCancel
@@ -68,16 +64,12 @@ final class AddProductViewModel: ObservableObject {
             return
         }
         self.router.presentProductDetailsScreen(productDisplayable: productDisplayable, opportunityID: opportunityId) { _ in
-            self.onDone(.save(success: true))
+            self.onDone(true)
         }
     }
     
     func didTapClose() {
         self.onCancel()
-    }
-    
-    func didTapSave() {
-        self.onDone(.save(success: true))
     }
     
     deinit {

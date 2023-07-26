@@ -172,7 +172,6 @@
 "opportunity.product.details.sku.title" = "SKU";
 /* Title For Total Price */
 "opportunity.product.details.total.price.title" = "Total Price";
-"opportunity.product.navigationBar.leading.title" = "Cancel";
 
 "opportunity.product.navigationBar.title" = "Opportunity Products";
 

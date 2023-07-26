@@ -63,7 +63,7 @@ struct ProductList: View {
 
     @ViewBuilder
     private func buildProductsList(products: [ProductOpportunityDisplayable]) -> some View {
-        self.buildProductsListHeader(title: String(format: Labels.productsQuantityTitle, products.count), addButtonTitle: Labels.editProductButtonTitle)
+        self.buildProductsListHeader(title: String(format: Labels.productsQuantityTitle, products.count), addButtonTitle: isEditable ? Labels.addProductButtonTitle : Labels.editProductButtonTitle)
             
         MKList {
             ForEach(Array(zip(products.indices, products)), id: \.1.id) { index, product in
