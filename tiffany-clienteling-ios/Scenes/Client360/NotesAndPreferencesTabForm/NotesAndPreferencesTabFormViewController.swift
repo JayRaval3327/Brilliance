@@ -38,6 +38,13 @@ final class NotesAndPreferencesTabFormViewController: StylableViewController<Not
             .store(in: &self.cancellabes)
         self.configureLeadingBarButton()
         self.configureTrailingBarButtons()
+        self.configureSwipeToDismiss()
+    }
+
+    private func configureSwipeToDismiss() {
+        self.viewModel.$isSaving
+            .weakAssign(to: \.isModalInPresentation, on: self)
+            .store(in: &self.cancellabes)
     }
     
     private func configureLeadingBarButton() {
@@ -49,7 +56,6 @@ final class NotesAndPreferencesTabFormViewController: StylableViewController<Not
                                                             action: { [weak self] in
                     self?.viewModel.didTapCancel()
                 }))
-                self?.isModalInPresentation = !isEnabled
             }
             .store(in: &self.cancellabes)
     }
