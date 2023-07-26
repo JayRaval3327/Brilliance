@@ -412,7 +412,9 @@ extension MenuAction {
         let title = MKLocalizedString("client360.actions.opportunities.title",
                                       comment: "The title of the opportunities button in the client 360 menu")
         return MenuAction(localizedTitle: title,
-                          imageIdentifier: "icon-opportunity") {}
+                          imageIdentifier: "icon-opportunity") { _ in
+            OpportunitiesScene(clientId: clientId)
+        }
     }
 
     static func jewelryBoxAction(clientID: String) -> MenuAction {

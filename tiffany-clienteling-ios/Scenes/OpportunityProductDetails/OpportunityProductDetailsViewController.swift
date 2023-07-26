@@ -1,0 +1,63 @@
+// 
+//  OpportunityProductDetailsViewController.swift
+//  tiffany-clienteling-ios
+//
+//  Created by Jay Raval on 2023-06-22.
+//
+
+import Foundation
+import MaisonKit
+import StylableSwiftUI
+import Combine
+
+final class OpportunityProductDetailsViewController: StylableViewController<OpportunityProductDetailsView> {
+    
+    var viewModel: OpportunityProductDetailsViewModel! {
+        didSet {
+            self.childView = OpportunityProductDetailsView(viewModel: viewModel)
+        }
+    }
+    
+    private var cancellables = Set<AnyCancellable>()
+    
+    enum Labels {
+        static let title = MKLocalizedString("product-details.title", comment: "")
+        static let addTitle = MKLocalizedString("product-details.navigationBar.trailing.add.title", comment: "")
+        static let saveTitle = MKLocalizedString("opportunity.product.navigationBar.trailing.save.title", comment: "")
+    }
+    
+    private var task: Task<Void, Never>?
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        self.title = Labels.title
+        self.isModalInPresentation = true
+        self.configureTrailingBarButtons()
+        self.configureBackButton()
+    }
+    
+    private func configureBackButton() {
+        self.viewModel.$isSaving
+            .sink { [weak self] isEnabled in
+                self?.navigationItem.setHidesBackButton(isEnabled, animated: isEnabled)
+                self?.navigationController?.interactivePopGestureRecognizer?.isEnabled = isEnabled
+            }
+            .store(in: &self.cancellables)
+    }
+    
+    private func configureTrailingBarButtons() {
+        self.viewModel.$isSaving
+            .sink { [weak self] (isSaving) in
+                guard let self = self else { return }
+                if isSaving {
+                    self.setRightBarButtonItem(.loading)
+                } else {
+                    self.setRightBarButtonItem(NavigationButton(title: .text(viewModel.product.id.isEmpty ? Labels.addTitle : Labels.saveTitle ), action: { [weak self] in
+                        self?.task = Task {
+                            await self?.viewModel.addProductToOpprtunity()
+                        }
+                    }))
+                }
+            }.store(in: &self.cancellables)
+    }
+}

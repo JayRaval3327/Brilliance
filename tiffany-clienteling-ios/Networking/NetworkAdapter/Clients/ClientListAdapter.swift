@@ -47,7 +47,7 @@ extension NetworkAdapter: ClientListAdapter {
                                                                    pageIndex: nil)
                 }
                 .unwrapDefaultSuccessResponse()
-                .handleEvents(receiveOutput: { [weak self] response in
+                .handleEvents(receiveOutput: { [weak self] _ in
                     self?.observeListStatus(listID: listId)
                 })
                 .mapToResultViewModel { list in

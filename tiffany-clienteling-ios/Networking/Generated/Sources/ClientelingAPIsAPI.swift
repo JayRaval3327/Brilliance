@@ -3234,8 +3234,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Get the product by its SKU
     /// @description Get the product by its SKU
-    func productsControllerScanProductBySKU(sku: String) -> AnyPublisher<ProductsControllerScanProductBySKUResponses, MoyaError> {
-        let target = ProductsControllerScanProductBySKU(sku: sku)
+    func productsControllerScanProductBySKU(sku: String, opportunityId: String?) -> AnyPublisher<ProductsControllerScanProductBySKUResponses, MoyaError> {
+        let target = ProductsControllerScanProductBySKU(sku: sku, opportunityId: opportunityId)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {

@@ -1,11 +1,11 @@
 //// Copyright © 2022 LVMH. All rights reserved.
 //
-//import Foundation
-//import Combine
-//import MaisonKit
-//import Moya
+// import Foundation
+// import Combine
+// import MaisonKit
+// import Moya
 //
-//extension NetworkAdapter: AppointmentsAdapter {
+// extension NetworkAdapter: AppointmentsAdapter {
 //
 //    func deleteAppointment(appointmentId: String) -> VoidResultPublisher {
 //        return self.networking.deleteAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentId)
@@ -182,9 +182,9 @@
 //                                                    appointmentLocation: appointment.territory.name)
 //        }
 //    }
-//}
+// }
 //
-//private extension AppointmentDetailsDisplayable {
+// private extension AppointmentDetailsDisplayable {
 //    init(from appointment: AppointmentDetail) {
 //        self.init(
 //            id: appointment.id,
@@ -206,4 +206,4 @@
 //            isEditable: appointment.isEditable && appointment.startTime.value > Date(),
 //            isCancelled: appointment.isCancelled)
 //    }
-//}
+// }

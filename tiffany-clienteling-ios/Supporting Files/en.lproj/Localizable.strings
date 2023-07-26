@@ -1,11 +1,27 @@
 /* The string to display when there is not client name */
 "No name" = "No name";
+/* Text to show when the opportunity was created successfully */
+"Product Added to opportunity" = "Product Added to opportunity";
 /* The title for filters */
 "Several filters" = "Several filters";
 /* Error to return when the interaction type is not supported */
 "Unsupported interaction type" = "Unsupported interaction type";
 /* The title for the timeline items that are upcoming */
 "Upcoming" = "Upcoming";
+"add-product.navigationBar.leading.title" = "Cancel";
+
+"add-product.navigationBar.trailing.next.title" = "Next";
+
+"add-product.navigationBar.trailing.save.title" = "Save";
+
+"add-product.scan.product.sku.title" = "Don't know the SKU?";
+
+"add-product.scan.product.title" = "Scan product";
+
+/* The placeholder for searching in add product */
+"add-product.search.placeholder" = "Search SKU";
+"add-product.title" = "Add product";
+
 /* the alert no button to show when presenting an alert */
 "alert-presenter.no-button.title" = "No";
 /* the alert yes button to show when presenting an alert */
@@ -88,6 +104,8 @@
 "client360.timeline.filters.important-date.title" = "Special Date";
 /* The default title to show on the timeline item for an important date */
 "client360.timeline.important-date.title" = "Special Date";
+/* The default title to show on the timeline item for an important date */
+"client360.timeline.important-date.title" = "Special Date";
 /* the alert message to show when adding to address book */
 "clients.actions.addToAdressBook.alert.message" = "Do you have permission from your manager to assign this client to your client book?";
 /* the alert title to show when adding to address book */
@@ -124,6 +142,80 @@
 "notes-and-preferences.form.navigation-bar.trailing.save" = "Save";
 /* The text of the button to add a new preferences */
 "notes-and-preferences.sections.buttons.add-preference.title" = "Add New";
+"opportunities.details.title" = "Opportunities Details";
+
+/* product details quantity title */
+"opportunities.product.quantity" = "Quantity";
+/* product details sku title */
+"opportunities.product.sku" = "SKU";
+"opportunities.title" = "Opportunities";
+
+"opportunity.form.edit.title" = "Edit Opportunity";
+
+"opportunity.form.navigationBar.leading.title" = "Cancel";
+
+"opportunity.form.navigationBar.trailing.next.title" = "Next";
+
+"opportunity.form.navigationBar.trailing.save.title" = "Save";
+
+"opportunity.form.title" = "New Opportunity";
+
+/* The subtitle to show for empty attribute items in product details attribute selection screen */
+"opportunity.product.attributes.selection.empty.subtitle" = "Products will appear here when you add them to this opportunity";
+/* The title to show for empty attribute items in product details attribute selection screen */
+"opportunity.product.attributes.selection.empty.title" = "No products";
+/* Title For Line description */
+"opportunity.product.details.line.description.title" = "Line Description";
+/* Title For Sales Price */
+"opportunity.product.details.sales.price.title" = "Sales Price";
+/* Title For SKU */
+"opportunity.product.details.sku.title" = "SKU";
+/* Title For Total Price */
+"opportunity.product.details.total.price.title" = "Total Price";
+"opportunity.product.navigationBar.leading.title" = "Cancel";
+
+"opportunity.product.navigationBar.title" = "Opportunity Products";
+
+"opportunity.product.navigationBar.trailing.done.title" = "Done";
+
+"opportunity.product.navigationBar.trailing.save.title" = "Save";
+
+/* the title to show for empty products */
+"opportunity.products.title.empty" = "No Products";
+/* the quantity of products title */
+"opportunity.products.title.quantity" = "Products (%d)";
+/* Title of the add product button */
+"opprtunity-details.add.product.button.title" = "Add";
+/* Title of the edit product button */
+"opprtunity-details.edit.product.button.title" = "Edit";
+/* Title for button when deleting a preference */
+"opprtunity-details.alert.delete-confirmation.button.title" = "Delete";
+/* Message for the alert when deleting a preference */
+"opprtunity-details.alert.delete-confirmation.message" = "Are you sure you want to delete this opportunity?";
+/* Title for the alert when deleting a preference */
+"opprtunity-details.alert.delete-confirmation.title" = "Delete Opportunity";
+/* Text to show when the opportunity was deleted successfully */
+"opprtunity-details.delete.success" = "Delete opportunity successfully";
+/* Message for the alert when deleting a preference */
+"opprtunity-details.product.alert.delete-confirmation.message" = "Are you sure you want to delete this product?";
+"opprtunity-details.product.alert.delete-confirmation.title" = "Delete Product";
+
+"opprtunity-details.product.title" = "Products";
+
+/* Text to show when the product was added successfully */
+"opprtunity.add.product.success" = "Product added to opportunity successfully";
+/* Text to show when the opportunity creation fails */
+"opprtunity.create.fail" = "Failed to create opportunity";
+/* Text to show when the product deletion fails */
+"opprtunity.delete.fail" = "Failed to delete opportunity";
+/* Text to show when the product deletion fails */
+"opprtunity.delete.product.fail" = "Failed to delete opportunity product";
+/* Title of the delete list button */
+"opprtunity.edit.button.delete" = "Delete Opportunity";
+/* Text to show when the product failed to add in the opportunity */
+"opprtunity.product.fail" = "opprtunity.product.fail";
+/* Text to show when the opportunity was updated successfully */
+"opprtunity.update.success" = "Updated opportunity successfully";
 /* Title for the navigation bar button that cancel the asset selection */
 "outreach.asset-selection.navigationBar.leading.title" = "Cancel";
 /* Title for the screen where the user selects assets */
@@ -180,10 +272,16 @@
 "payment-information.pay-by-link.title" = "Pay by link";
 /* Title of the delete list button */
 "preference.edit.button.delete" = "Delete Preference";
+"product-details.navigationBar.trailing.add.title" = "Add";
+
+"product-details.title" = "Product Details";
+
 /* The text to show for the sort done button in product lists */
 "product-list.sort.done.title" = "product-list.sort.done.title";
 /* The text to show for the sort button in product lists */
 "product-list.toolbar.sort.title" = "product-list.toolbar.sort.title";
+/* Text to show when the sku search fails */
+"product.sku.search.fail" = "Product Not Found";
 /* Sort ascending title */
 "sort.ascending.title" = "%@ (ascending)";
 /* Sort descending title */
@@ -210,3 +308,9 @@
 "typed-value.bool.no" = "No";
 /* The value to show to a yes */
 "typed-value.bool.yes" = "Yes";
+/* The subtitle to show for empty attribute items in opportunity screen */
+"opportunity.empty.subtitle" = "Opportunities will appear here when you add them to this client";
+/* The title to show for empty attribute items in opportunity screen */
+"opportunity.empty.title" = "No opportunity";
+
+"opportunity.empty.button.title" = "Add opportunity";

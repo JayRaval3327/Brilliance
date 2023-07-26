@@ -26,7 +26,9 @@ final class tiffany_clienteling_iosUITests: XCTestCase {
         // UI tests must launch the application that they test.
         let app = XCUIApplication()
         app.launch()
-
+        app.textFields[""]
+        app.textFields["listName"].typeText("Hello")
+        app.otherElements.matching(identifier: "listName") .firstMatch.textFields.firstMatch.typeText("Hello")
         // Use XCTAssert and related functions to verify your tests produce the correct results.
     }
 

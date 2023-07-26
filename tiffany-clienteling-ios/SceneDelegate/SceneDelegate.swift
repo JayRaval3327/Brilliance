@@ -15,8 +15,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     var appCoordinator: AppCoordinator?
     var toastViewPresenter: ToastViewPresenter?
+    var stylist: Stylist?
+    var styleContainer: UIKitStyleContainer?
     var alertPresenter: AlertPresenter?
-    private var stylist: Stylist?
 
     // To be removed. temporary code until we place notification center in the correct place.
     @Inject var notificationCenterAdapter: NotificationCenterAdapter
@@ -38,9 +39,13 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         let stylist = self.createStylist()
         let styleContainer = UIKitStyleContainer.create(with: stylist)
+
         styleContainer.addProperty(identifier: "form-type-toggle/toggle") {
             [.backgroundColor(UIColor(Color(hex: "0ABAB5")))]
         }
+
+        self.styleContainer = styleContainer
+        
         let webstylist = self.setupWebStylist(with: stylist)
         
         let factory = SceneFactory(stylist: stylist, styleContainer: styleContainer, webStylist: webstylist, registry: registry)

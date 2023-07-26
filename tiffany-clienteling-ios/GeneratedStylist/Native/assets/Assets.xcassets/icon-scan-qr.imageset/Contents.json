@@ -1,1 +1,15 @@
-{"images":[{"idiom":"universal","filename":"icon-scan-qr.pdf"}],"info":{"version":1,"author":"sketch-to-swiftui"},"properties":{"template-rendering-intent":"original"}}
+{
+  "images" : [
+    {
+      "filename" : "icon-scan-qr.pdf",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  },
+  "properties" : {
+    "template-rendering-intent" : "original"
+  }
+}

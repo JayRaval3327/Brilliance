@@ -16,8 +16,8 @@ struct OpportunityProduct: Codable, Equatable {
     let imageURL: String?
     let quantity: Int
     let sku: String
-    let totalPrice: Double
-    let unitPrice: Double
+    let totalPrice: Price
+    let unitPrice: Price
 
     enum CodingKeys: String, CodingKey {
         case category = "category"
@@ -32,7 +32,7 @@ struct OpportunityProduct: Codable, Equatable {
         case unitPrice = "unitPrice"
     }
 
-    init(category: String? = nil, currencyIsoCode: String, department: Double? = nil, description: String? = nil, id: String, imageURL: String? = nil, quantity: Int, sku: String, totalPrice: Double, unitPrice: Double) {
+    init(category: String? = nil, currencyIsoCode: String, department: Double? = nil, description: String? = nil, id: String, imageURL: String? = nil, quantity: Int, sku: String, totalPrice: Price, unitPrice: Price) {
         self.category = category
         self.currencyIsoCode = currencyIsoCode
         self.department = department
@@ -55,7 +55,7 @@ struct OpportunityProduct: Codable, Equatable {
         self.imageURL = try container.mkDecodeIfPresent(String.self, forKey: .imageURL)
         self.quantity = try container.mkDecode(Int.self, forKey: .quantity)
         self.sku = try container.mkDecode(String.self, forKey: .sku)
-        self.totalPrice = try container.mkDecode(Double.self, forKey: .totalPrice)
-        self.unitPrice = try container.mkDecode(Double.self, forKey: .unitPrice)
+        self.totalPrice = try container.mkDecode(Price.self, forKey: .totalPrice)
+        self.unitPrice = try container.mkDecode(Price.self, forKey: .unitPrice)
     }
 }
