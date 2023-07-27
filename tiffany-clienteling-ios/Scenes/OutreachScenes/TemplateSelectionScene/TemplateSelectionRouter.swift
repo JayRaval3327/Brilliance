@@ -43,11 +43,27 @@ final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewControll
     func presentLanguageSelection(languages: [TemplateLanguage],
                                   selectedLanguageId: TemplateLanguage.ID?,
                                   onSelectLanguage: @escaping (TemplateLanguage.ID) -> Void) {
-        let scene = self.factory.retrieveScene(with: LanguageSelectionRouteDescriptor(
-            languages: languages,
-            selectedLanguageId: selectedLanguageId,
-            onSelectLanguage: onSelectLanguage
-        ))
+//        let scene = self.factory.retrieveScene(with: LanguageSelectionRouteDescriptor(
+//            languages: languages,
+//            selectedLanguageId: selectedLanguageId,
+//            onSelectLanguage: onSelectLanguage
+//        ))
+//        let controller = self.factory.createViewController(scene)
+//        self.push(controller)
+        
+        let title = MKLocalizedString("outreach.languages.navigationBar.title",
+                                                          comment: "Title for the 'Select language' screen in outreach")
+        let items = languages.map { SelectionListItem(id: $0.id, title: $0.name) }
+        let scene = SelectionListScene.singleSelectionListScene(items: items,
+                                       selection: selectedLanguageId,
+                                       title: title,
+                                       doneButtonTitle: "Done"){ controller, selectedLanguageID in
+            controller.navigationController?.popViewController(animated: true)
+            if let selectedLanguageID {
+                onSelectLanguage(selectedLanguageID)
+            }
+        }
+
         let controller = self.factory.createViewController(scene)
         self.push(controller)
     }

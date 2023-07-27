@@ -42,7 +42,7 @@ final class TemplateSelectionViewModel: ObservableObject {
     /// Holds the currently selected template ID. This is used to show the correct text in the next screen.
     @Published var selectedTemplateId: Template.ID? = Template.blankTemplate.id
     
-    @Published var selectedReasonId: OutreachReason.ID = OutreachReason.selectedReason.id
+    @Published var selectedReasonID: OutreachReason.ID = OutreachReason.selectedReason.id
     
     /// Holds the current representation of the UI.
     @Published private(set) var templateData: ResultState<TemplateSelectionData, ErrorDisplayable> = .waiting
@@ -70,19 +70,13 @@ final class TemplateSelectionViewModel: ObservableObject {
     private func setupSelectedLanguageSubscription() {
         // Get a stream of the datasource's template data, but only if it was not `nil`.
         let originalData = self.originalTemplateData.compactMap { $0 }
-        
+
         // When the selected language changes, we want to update the list of available templates
         self.$selectedLanguageId
             .combineLatest(originalData) // combine with the original non-nil source
-            .map { selectedLanguageId, originalData in
-//                // If we selected all languages, no filtering just return the original server data
-                if selectedLanguageId == TemplateLanguage.allLanguages.code {
-                    return originalData
-                }
-//                // Get the selected language based on the ID
-                let selectedLanguage = originalData.availableLanguages.first { $0.code == selectedLanguageId }
-                return self.handleReasonLanguageChanges(selectedReasonID: self.selectedReasonId, selectedLanguageID: selectedLanguageId, originalData: originalData)
-
+            .map { [weak self] selectedLanguageId, originalData in
+                guard let self = self else{ return originalData }
+                return self.handleReasonLanguageChanges(originalData: originalData)
             }
             .handleEvents(receiveOutput: { [weak self] templateSelectionData in
                 // If the newly-filtered templates don't have the selected template
@@ -101,34 +95,40 @@ final class TemplateSelectionViewModel: ObservableObject {
     private func setupSelectedReasonSubscription(){
         let originalData = self.originalTemplateData.compactMap { $0 }
         
-        self.$selectedReasonId
+        self.$selectedReasonID
             .combineLatest(originalData) // combine with the original non-nil source
-            .map { selectedReasonId, originalData in
-                let selectedReason = originalData.availableReasons.first { $0.code == selectedReasonId }
-                return self.handleReasonLanguageChanges(selectedReasonID: selectedReasonId, selectedLanguageID: self.selectedLanguageId, originalData: originalData)
+            .map { [weak self] selectedReasonId, originalData in
+                guard let self = self else{ return originalData }
+                return self.handleReasonLanguageChanges(originalData: originalData)
             }
-
             .map { .found($0) }
             .weakAssign(to: \.templateData, on: self)
             .store(in: &self.cancellables)
     }
     
-    private func handleReasonLanguageChanges(selectedReasonID : String, selectedLanguageID: String, originalData: TemplateSelectionData) -> TemplateSelectionData{
-        // If we selected all languages, no filtering just return the original server data
+    private func handleReasonLanguageChanges(originalData: TemplateSelectionData) -> TemplateSelectionData{
         
+        let selectedReason = originalData.availableReasons.first { $0.code == self.selectedReasonID}
+        
+        // If we selected all languages, no filtering just return the original server data
+        if selectedLanguageId == TemplateLanguage.allLanguages.code {
+            return TemplateSelectionData(availableTemplates: originalData.availableTemplates,
+                                         availableLanguages: originalData.availableLanguages,
+                                         selectedLanguage: originalData.selectedLanguage,
+                                         availableReasons: originalData.availableReasons,
+                                         selectedReason: selectedReason ?? .selectedReason)
+        }
         // Get the templates based on the language we have chosen and the available supported template types
         let availableTemplates = originalData.availableTemplates.filter {
             $0.languageCode == selectedLanguageId || $0.skipsFiltering
         }
-        // Get the selected language based on the ID
-        let selectedLanguage = originalData.availableLanguages.first { $0.code == selectedLanguageID }
-        // Get the selected reason bases on the ID
-        let selectedReason = originalData.availableReasons.first { $0.code == selectedReasonID }
+        
+        let selectedLanguage = originalData.availableLanguages.first { $0.code == self.selectedLanguageId }
         
         return TemplateSelectionData(availableTemplates: availableTemplates,
                                      availableLanguages: originalData.availableLanguages,
                                      selectedLanguage: selectedLanguage ?? .allLanguages,
-                                     availableReasons: OutreachReason.availableReasons,
+                                     availableReasons: originalData.availableReasons,
                                      selectedReason: selectedReason ?? .selectedReason)
     }
     
@@ -172,8 +172,8 @@ final class TemplateSelectionViewModel: ObservableObject {
     
     func didTapReasons() {
         self.router.presentReasonsSelection(reasons: self.templateData.value?.availableReasons ?? [],
-                                            selectedReasonId: self.selectedReasonId) { [weak self] reasonId in
-            self?.selectedReasonId = reasonId
+                                            selectedReasonId: self.selectedReasonID) { [weak self] reasonID in
+            self?.selectedReasonID = reasonID
         }
     }
     
