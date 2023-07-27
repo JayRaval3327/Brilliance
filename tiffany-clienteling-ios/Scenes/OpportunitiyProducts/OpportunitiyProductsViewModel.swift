@@ -9,6 +9,8 @@ import Combine
 import Biodag
 import MaisonKit
 
+// TODO: batch saving
+
 final class OpportunitiyProductsViewModel: ObservableObject {
 
     private let router: OpportunitiyProductsRouter

@@ -13,17 +13,18 @@ extension ResourceFieldChange {
 
     static let defaultBirthdayYear = 1901
 
-    static func createChanges(from data: [String: Any?]) -> [ResourceFieldChange] {
+    static func createChanges(from data: [String: Any?], removeIfEmpty: Bool = false) -> [ResourceFieldChange] {
         data.compactMap { key, value in
-            Self.createChange(key: key, value: value)
+            Self.createChange(key: key, value: value, removeIfEmpty: removeIfEmpty)
         }
     }
     // swiftlint:disable:next cyclomatic_complexity
-    private static func createChange(key: String, value: Any?) -> ResourceFieldChange? {
+    private static func createChange(key: String, value: Any?, removeIfEmpty: Bool = false) -> ResourceFieldChange? {
+        if let value = value as? EmptyStateRepresentable, value.isEmpty, removeIfEmpty { return nil }
         switch value {
         case .none:
             // If the value is nil, it's a deletion
-            return ResourceFieldChange(fieldId: key)
+            return removeIfEmpty ? nil : ResourceFieldChange(fieldId: key)
 
         case let bool as Bool:
             return ResourceFieldChange(fieldId: key, value: .bool(bool))
@@ -42,18 +43,28 @@ extension ResourceFieldChange {
             return ResourceFieldChange(fieldId: key, value: .string(DateFormatter.utcDateOnly.string(from: date)))
 
         case let carousel as [ImageCarouselData]:
+            if carousel.isEmpty, removeIfEmpty {
+                return nil
+            }
             return ResourceFieldChange(fieldId: key, value: .stringArray(carousel.map { $0.id }))
 
         case let singleCarousel as ImageCarouselData:
             return ResourceFieldChange(fieldId: key, value: .string(singleCarousel.id))
 
         case let multiPicklist as [SelectionListItem]:
+            if multiPicklist.isEmpty, removeIfEmpty {
+                return nil
+            }
             return ResourceFieldChange(fieldId: key, value: .stringArray(multiPicklist.map { $0.id }))
 
         case let singlePicklist as SelectionListItem:
+            if singlePicklist.id.isEmpty, removeIfEmpty { return nil }
             return ResourceFieldChange(fieldId: key, value: .string(singlePicklist.id))
 
         case let text as String:
+            if text.isEmpty, removeIfEmpty {
+                return nil
+            }
             return ResourceFieldChange(fieldId: key, value: .string(text))
 
         case let number as Double:

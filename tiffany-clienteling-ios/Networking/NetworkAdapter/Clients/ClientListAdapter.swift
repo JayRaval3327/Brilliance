@@ -23,7 +23,7 @@ extension NetworkAdapter: ClientListAdapter {
                 let listName: String = data.listName
                 var data = data.data
                 data.removeValue(forKey: "listName")
-                return CreateClientList(criteria: ResourceFieldChange.createChanges(from: data),
+                return CreateClientList(criteria: ResourceFieldChange.createChanges(from: data, removeIfEmpty: true),
                                         listlevel: listLevel,
                                         name: listName)
             }
