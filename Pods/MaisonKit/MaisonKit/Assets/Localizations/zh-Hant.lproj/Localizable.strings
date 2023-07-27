@@ -4,12 +4,16 @@
 "alert.buttons.cancel.title" = "取消";
 /* The default 'OK' button title */
 "alert.buttons.ok.title" = "確定";
+/* The title of a normally styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will dismiss the alert and do no change to the appointment when tapped */
+"appointment-details.appointment-cancelled.alert.button.no" = "不";
+/* The title of a destructive styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will cancel the appointment when tapped */
+"appointment-details.appointment-cancelled.alert.button.yes" = "是的";
+/* The title of an alert presented after a tap on the cancel button in the detail of an appointment that ask the user about it's intention of canceling the appointment or not */
+"appointment-details.appointment-cancelled.alert.title" = "您確認要取消此筆預約嗎？";
+/* The title of a red button in the detail of an appointment that cancel the appointment when tapped */
+"appointment-details.appointment-cancelled.button.label" = "取消預約";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "已取消預約";
-/* Title for the join virtual meeting button */
-"appointment-details.join-virtual-meeting.button.title" = "加入虛擬諮詢";
-/* The description for how long before the meeting the virtual link is availiable */
-"appointment-details.join-virtual-meeting.description" = "會議室將在諮詢前 %@ 分鐘啟用";
 /* Title for appointment details edit button in the navigation bar */
 "appointment-details.navigationBar.edit-button.title" = "編輯";
 /* Title for appointment details navigation bar */
@@ -20,8 +24,6 @@
 "appointment-form.field.appointment-type.title" = "預約類型";
 /* Placeholder for appointment form client field */
 "appointment-form.field.client.placeholder" = "-";
-/* The navigation bar title for selecting a client in appointment form client field */
-"appointment-form.field.client.select-page-title" = "選取客戶";
 /* Title for appointment form client field */
 "appointment-form.field.client.title" = "客戶姓名";
 /* Placeholder for appointment form date field */
@@ -32,18 +34,16 @@
 "appointment-form.field.notes.placeholder" = "-";
 /* Title for appointment form notes field */
 "appointment-form.field.notes.title" = "備註";
+/* Placeholder for appointment form service field */
+"appointment-form.field.service.placeholder" = "-";
+/* Title for appointment form service field */
+"appointment-form.field.service.title" = "預約服務";
 /* Placeholder for appointment form store field */
 "appointment-form.field.store.placeholder" = "-";
 /* Title for appointment form store field */
 "appointment-form.field.store.title" = "商店";
-/* Placeholder for appointment form topic field */
-"appointment-form.field.topic.placeholder" = "-";
-/* Title for appointment form topic field */
-"appointment-form.field.topic.title" = "主題";
 /* The text to show on a toast when an appointment has been successfully booked */
 "appointments.appointment-booked.toast.title" = "預約成功";
-/* The title for the confirm appointment screen to be displayed in the navigation bar. */
-"appointments.confirm.navigation-bar.title" = "進行預約";
 /* The title for the done button in the navigation bar */
 "appointments.filters.navigation-bar.done.title" = "完成";
 /* The title for the navigation bar in the filters screen for appointments */
@@ -86,8 +86,8 @@
 "book-appointment.navigationBar.leading.cancel" = "取消";
 /* Title for book an appointment navigation bar */
 "book-appointment.navigationBar.title" = "預約";
-/* Title for the next button in book an appointment navigation bar */
-"book-appointment.navigationBar.trailing.next" = "下一個";
+/* Title for the save button in book an appointment navigation bar */
+"book-appointment.navigationBar.trailing.save" = "節省";
 /* Title for done state in the edit button */
 "button.edit.done.title" = "完成";
 /* Title for edit state in the edit button */
@@ -168,6 +168,22 @@
 "choose-assets.save.error.message" = "儲存資產失敗。請重試。";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "儲存失敗";
+/* A title of the screen present in the navigation bar */
+"client-awareness.view-model.navigation.title" = "預約";
+/* A warning present in a Banner to tell that the user haven't provided an email address */
+"client-awareness.view.banner.title" = "客戶未提供聯絡管道,您需要手動與他們聯絡。";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "繼續進行,不向客戶通知有關預訂的資訊。";
+/* The title of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.title" = "通知我的客戶。";
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "選擇並向您的客戶傳送有關預訂變更的訊息。";
+/* The title of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.title" = "不要通知我的客戶。";
+/* The title of the button that is used to validate selection in the screen */
+"client-awareness.view.button.next-screen" = "下一步";
+/* The title that details the screen function */
+"client-awareness.view.heading.title" = "客戶通知";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "建立動態清單";
 /* Title of the create list button */
@@ -204,6 +220,10 @@
 "client-list.empty.non-editable.subtitle" = "此清單中沒有客戶";
 /* The title of the empty view when the member's list is not editable */
 "client-list.empty.non-editable.title" = "沒有找到客戶";
+/* The text to show for the filter done button in client lists */
+"client-list.filters.done.title" = "套用";
+/* The text to show for the filter button in client lists */
+"client-list.filters.title" = "篩選條件";
 /* Title for button when deleting a client list */
 "client-list.form.alert.delete-confirmation.button.title" = "刪除清單";
 /* Message for the alert when deleting a list */
@@ -228,6 +248,8 @@
 "client-list.navigationBar.trailing.save" = "儲存";
 /* The text to show for the sort done button in client lists */
 "client-list.sort.done.title" = "完成";
+/* The text to show for the filter button in client lists */
+"client-list.toolbar.filters.title" = "篩選";
 /* The text to show for the sort button in client lists */
 "client-list.toolbar.sort.title" = "排序";
 /* Empty view button title when there are no lists */
@@ -460,26 +482,14 @@
 "clients.welcome-client.welcome.subtitle" = "感謝加入我們,%1$@,您現在已成為我們 Maison 的一份子。";
 /* The title for welcome the new client. The placeholder is the client name. */
 "clients.welcome-client.welcome.title" = "歡迎 %1$@！";
-/* The title for the button in the instructions to confirm an appointment */
-"confirm-appointment.button.title" = "確認並傳送預約";
-/* The format for the instructions in the appointment. The first placeholder is the date of an appointment, the second placeholder is the time of the appointment and the third placeholder is a theme for the appointment. For example, in English: '12th June at 13:00\nCustomer Care'. */
-"confirm-appointment.instructions.format" = "日期：%1$@，時間：%2$@\n主題：%3$@";
-/* The title for the instructions to confirm an appointment */
-"confirm-appointment.instructions.title" = "查看預約";
-/* The subtitle for the confirm appointment view */
-"confirm-appointment.subtitle" = "確認傳送活動詳細資訊的預約通知給您的客戶。同時每隔一段時間自動傳送包含說明的提醒。";
-/* The title for the confirm appointment view */
-"confirm-appointment.title" = "確認並傳送！";
-/* The title for the button in the instructions to confirm delete an appointment */
-"confirm-delete-appointment.button.title" = "取消預約並通知客戶";
-/* The title for the confirm delete appointment screen to be displayed in the navigation bar. */
-"confirm-delete-appointment.navigation-bar.title" = "編輯預約";
-/* The subtitle for the confirm delete appointment view */
-"confirm-delete-appointment.subtitle" = "取消您的預約時也會向您的客人傳送通知。";
-/* The title for the confirm delete appointment view */
-"confirm-delete-appointment.title" = "取消預約？";
 /* The title of the curator share search client navigation bar */
 "curator-share.navigationBar.title" = "分享展品";
+/* The title of the button that reloads the dashboard */
+"dashboard.empty.reload-button.title" = "重新載入";
+/* The subtitle for when the dashboard has no sections and shows an empty message */
+"dashboard.empty.subtitle" = "沒有可供顯示的儀表板,請輕觸下方來重新載入。";
+/* The title for when the dashboard has no sections */
+"dashboard.empty.title" = "沒有可顯示的儀表板";
 /* The title for the dashboard filters done button */
 "dashboard.filters.done" = "完成";
 /* The title for the dashboard filters */
@@ -492,10 +502,12 @@
 "device-authentication.error.description" = "我們需要使用裝置驗證來執行此動作。";
 /* The error title to present when the device authentication has failed */
 "device-authentication.error.title" = "裝置驗證失敗";
-/* Title for delete appointment button in edit appointment screen */
-"edit-appointment.delete-button.title" = "刪除預約";
+/* Title for the navigation bar button to cancel the editing of an appointment */
+"edit-appointment.navigationBar.leading.cancel" = "取消";
 /* Title for edit appointment navigation bar */
 "edit-appointment.navigationBar.title" = "編輯預約";
+/* Title for the save button in edit an appointment navigation bar */
+"edit-appointment.navigationBar.trailing.save" = "套用";
 /* Title for a general error view */
 "error-view.title" = "無法擷取資料";
 /* Description of an error due to connection fail */
@@ -562,6 +574,8 @@
 "generic-form.field.date-and-slots.options.error.title" = "加載資料錯誤，輕觸重試";
 /* The default placeholder for date field in generic form */
 "generic-form.field.date.placeholder" = "選擇日期";
+/* A default error title to show when loading failed for a field in a form */
+"generic-form.field.error.loading.title" = "發生錯誤,輕觸以重試。";
 /* The title for clear button in inline picklist generic form field */
 "generic-form.field.inline-picklist.clear-button.title" = "清除";
 /* The title for done button in inline picklist generic form field */
@@ -598,6 +612,8 @@
 "generic-form.save.error.message" = "儲存表格失敗。請重試。";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "儲存失敗";
+/* The default error message to show on a selected client form field when validation fails */
+"generic-form.select-client.validation.error.message" = "無效值";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "未選擇客戶";
 /* The default error message to show on a selectedClients form field when validation fails */
@@ -608,8 +624,12 @@
 "generic-form.time.default-placeholder" = "選擇時間";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.toggle.validation.error.message" = "無效值";
+/* The message to show when a field that is required has no value */
+"generic-form.validation.date-and-slot.error.message" = "此字段是必需的";
 /* Title for alert shown when a general form validation error has happened */
 "generic-form.validation.error.title" = "頁面驗證失敗";
+/* The message to show when a field that is required has no value */
+"generic-form.validation.list-selection.error.message" = "此字段是必需的";
 /* The cancel button for the navigation bar in a form wizard */
 "generic-form.wizard.navigation-bar.cancel" = "取消";
 /* The done button for the navigation bar in a form wizard */
@@ -706,6 +726,22 @@
 "notifications.permission-modal.not-permitted.title" = "啟用通知";
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "開啟設定";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-assigned.subtitle" = "您於 %@ 有一筆新預約,時間為 %@";
+/* The title for a notification that is sent to the user when they have been assigned an appointment. */
+"notifications.push-notification.appointment-assigned.title" = "有一筆預約已指派給您";
+/* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-assigned.today.subtitle" = "您已受指派一筆新預約,時間為今日 %@";
+/* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "您已受指派一筆新預約,時間為明日 %@";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-cancelled.subtitle" = "您定於 %@,時間為 %@ 的預約已取消";
+/* The title for a notification that is sent to the user when they have been assigned an appointment. */
+"notifications.push-notification.appointment-cancelled.title" = "預約已取消";
+/* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-cancelled.today.subtitle" = "您定於今日 %@ 的預約已取消";
+/* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-cancelled.tomorrow.subtitle" = "您定於明日 %@ 的預約已取消";
 /* The format for the payment made notification. This is displayed when a notification is received. The parameter is the amount of the transaction, in the currency given in the notification payload and formatted according to the information on the user's device. */
 "notifications.push-notification.payment-made.subtitle" = "%1$@ ！您的客戶透過連結付款結帳 🎉";
 /* The title for the payment made notification. */

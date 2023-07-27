@@ -99,7 +99,12 @@ private extension Binding where Value == SelectionListItem? {
 }
 
 public extension Validation where T == SelectionListItem? {
+
+    private static let requiredErrorMessage = MKLocalizedString("generic-form.validation.list-selection.error.message",
+                                                                comment: "The message to show when a field that is required has no value")
+
     /// Single selection field required validation
     static let required = Validation(closure: { item in return item != nil },
-                                     showIndicator: true)
+                                     showIndicator: true,
+                                     errorMessage: Self.requiredErrorMessage)
 }

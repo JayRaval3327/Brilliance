@@ -9,10 +9,10 @@ import MaisonKit
 
 struct OpportunitiyProductsScene: Scene {
     
-    private var opportunityID : String
+    private var opportunityID: String
     private let onCancel: ((UIViewController) -> Void)
     
-    init(opportunityID : String,
+    init(opportunityID: String,
          onCancel: @escaping ((UIViewController) -> Void)) {
         self.opportunityID = opportunityID
         self.onCancel = onCancel

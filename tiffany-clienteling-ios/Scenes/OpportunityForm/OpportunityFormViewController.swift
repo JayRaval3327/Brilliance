@@ -65,10 +65,10 @@ final class OpportunityFormViewController: StylableViewController<OpportunityFor
                 guard let self else { return }
                 if isSaving {
                     self.setRightBarButtonItem(.loading)
-                } else  {
+                } else {
                     self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveButtonTitle),
                                                                 isEnabled: isEnabled,
-                                                                action: self.didTapSave))
+                                                                action: { [weak self] in self?.didTapSave() }))
                 }
             }
             .store(in: &self.cancellables)

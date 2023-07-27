@@ -90,14 +90,9 @@ struct StandardSelectionListView: View {
                             FormTypeGroupList(variant: self.selectionStyle == .multiple ? .multi : nil) {
                                 let lastItem = self.items.last
                                 ForEach(self.items) { item in
-                                    FormTypeSelect(title: item.title,
-                                                   isSelected: isItemSelected(item),
-                                                   showDivider: item != lastItem,
-                                                   onTap: {
-                                        self.handleSelection(with: item)
-                                    })
-                                    .padding(.horizontal, 12)
-                                    .disabled(!self.isRowEnabled(item))
+                                    self.createEntry(for: item, isLast: item == lastItem)
+                                        .padding(.horizontal, 12)
+                                        .disabled(!self.isRowEnabled(item))
                                 }
                             }
                         }.style("background")
@@ -119,6 +114,33 @@ struct StandardSelectionListView: View {
             }
         }, trailingTitle: self.totalItems)
         .style("background")
+    }
+
+    @ViewBuilder
+    private func createEntry(for item: SelectionListItem, isLast: Bool) -> some View {
+        if let color = item.color {
+            FormTypeSelect(title: item.title,
+                           isSelected: isItemSelected(item),
+                           subtitle: item.subtitle,
+                           color: color,
+                           badge: item.badge,
+                           tag: item.tag,
+                           showDivider: !isLast,
+                           onTap: {
+                self.handleSelection(with: item)
+            })
+        } else {
+            FormTypeSelect(title: item.title,
+                           isSelected: isItemSelected(item),
+                           subtitle: item.subtitle,
+                           image: item.image,
+                           badge: item.badge,
+                           tag: item.tag,
+                           showDivider: !isLast,
+                           onTap: {
+                self.handleSelection(with: item)
+            })
+        }
     }
 
     // Returns whether an item is selected

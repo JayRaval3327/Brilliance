@@ -32,9 +32,9 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     func presentNewOpportunityForm() {
-        self.router.presentCreateNewOpportunityScreen(clientId: clientId){[weak self] didSave, opportunityID in
+        self.router.presentCreateNewOpportunityScreen(clientId: clientId) {[weak self] didSave, opportunityID in
             guard let self = self else { return }
-            if didSave{
+            if didSave {
                 self.presentOpportunityProducts(opportunityID: opportunityID)
 //                self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
             }
@@ -47,7 +47,7 @@ final class OpportunitiesViewModel: ObservableObject {
         }
     }
     
-    func getOpportunities(){
+    func getOpportunities() {
         fetchOpprtunities()
     }
     
@@ -55,8 +55,8 @@ final class OpportunitiesViewModel: ObservableObject {
         presentOpportunityDetailsScreen(opportunityID: opportunityID)
     }
     
-    func presentOpportunityDetailsScreen(opportunityID: String){
-        self.router.presentOpportunityDetailsScreen(clientId: clientId, opportunityId: opportunityID){[weak self] didDelete in
+    func presentOpportunityDetailsScreen(opportunityID: String) {
+        self.router.presentOpportunityDetailsScreen(clientId: clientId, opportunityId: opportunityID) {[weak self] didDelete in
             if didDelete {
                 self?.getOpportunities()
                 ToastView.show(text: Labels.deleteSuccessText, style: .success)

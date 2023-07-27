@@ -92,6 +92,7 @@ final class MemberListViewController: StylableViewController<ClientListMembersVi
 
     private func styleSearchController(asImage: Bool) {
         self.searchController?.navBarVariant = asImage ? nil : "image"
+        self.searchController?.stylistSection = self.stylistSection
         self.searchController?.isPresentedInModalContext = self.isModal
         self.searchController?.styleSearchBar()
     }

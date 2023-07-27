@@ -3,252 +3,266 @@
 import Combine
 import Biodag
 
-final class BookAppointmentViewModel: GenericFormViewModel<BookAppointmentFormData> {
+final class BookAppointmentViewModel: GenericForm.ViewModel<BookAppointmentFormData> {
 
+    private let clientID: String?
     private let onDone: (BookAppointmentDoneData?) -> Void
-    private var router: BookAppointmentRouter
+    private var router: GenericFormRouter
 
     @Inject private var adapter: AppointmentsAdapter
     private var cancellables = Set<AnyCancellable>()
+
+    @Published private var storeOptions: ResultState<[SelectionListItem], ErrorDisplayable> = .waiting
+    @Published private var typeOptions: ResultState<[SelectionListItem], ErrorDisplayable> = .waiting
+    @Published private var serviceOptions: ResultState<[SelectionListItem], ErrorDisplayable> = .waiting
     @Published private var availableSlots: ResultState<[Date: [CalendarSlot]], ErrorDisplayable> = .waiting
 
-    let isClientAwarenessEnabled = Features.manager.isEnabled(.clientAwareness, defaultValue: true)
-
-    init(clientId: String? = nil,
+    init(clientID: String? = nil,
          onDone: @escaping (BookAppointmentDoneData?) -> Void,
-         router: BookAppointmentRouter) {
+         router: GenericFormRouter) {
 
+        self.clientID = clientID
         self.onDone = onDone
         self.router = router
 
-        let data = BookAppointmentFormData(clientId: clientId)
-        super.init(
-            fieldsDataSource: data.$fields.eraseToAnyPublisher(),
-            data: data,
-            router: router)
+        let data = BookAppointmentFormData()
 
-        self.defineTopicPublisher()
-        self.defineStorePublisher()
-        self.defineAvailableSlotsPublisher()
+        super.init(page: data.getPage(),
+                   data: CurrentValueSubject(data),
+                   rules: data.getRules(allowClientSelection: clientID == nil),
+                   router: router)
+
+        self.observeData()
+        self.observeFieldsToReload()
+        self.observeStoreOptionsPublisher()
+        self.observeTypeOptionsPublisher()
+        self.observeServiceOptionsPublisher()
+        self.observeAvailableSlotsPublisher()
     }
 
     func didTapClose() {
         self.onDone(nil)
     }
 
-    func didTapNext() {
-        guard let displayable = self.data.getDisplayable() else {
-            return
-        }
-        self.router.presentAppointmentConfirmationScene(appointment: displayable) { [weak self] didSave in
-            // Since we are not going to open the appointment details or to open the client awareness screen we don't need these ids,
-            // we only need this to not be nil for keeping on the previous behavior until we remove it
-            self?.onDone(didSave ? BookAppointmentDoneData(appointmentID: "NOT RELEVANT ID", clientID: "NOT RELEVANT ID") : nil)
-        }
+    func onAppear() {
+        self.loadingFields = [BookAppointmentFormData.FieldID.store]
     }
 
-    override func onAppear() {
-        self.fetchClientName()
-        self.fetchTopicOptions()
-        self.fetchAppointmentTypeOptions()
-    }
-
-    private func defineTopicPublisher() {
-        self.data.$topic
-            .filter { [weak self] newValue -> Bool in
-                return self?.data.topic?.id != newValue?.id
+    func observeData() {
+        self.data.sink { [weak self] newData in
+            guard let self, self.previousData != nil else { return }
+            if self.previousData?.store != newData.store {
+                self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.type }
+                self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.service }
             }
-            .receive(on: DispatchQueue.main)
-            .sink(receiveValue: { [weak self] _ in
-                self?.fetchAppointmentStoreOptions()
-            })
-            .store(in: &self.cancellables)
-    }
-
-    private func defineStorePublisher() {
-        self.data.$store
-            .filter { [weak self] newValue -> Bool in
-                return self?.data.store?.id != newValue?.id
+            if self.previousData?.service != newData.service {
+                self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.date }
             }
-            .receive(on: DispatchQueue.main)
-            .sink(receiveValue: { [weak self] _ in
-                self?.fetchAvailableSlots()
-            })
-            .store(in: &self.cancellables)
+        }
+        .store(in: &self.cancellables)
     }
 
-    private func defineAvailableSlotsPublisher() {
-        self.$availableSlots
-            .receive(on: DispatchQueue.main)
-            .sink(receiveValue: { [weak self] result in
-                guard let self = self else { return }
-                switch result {
-                case .waiting:
-                    self.data.dataOptions.availableSlotsStatus = .waiting
-                case .loading:
-                    self.data.dataOptions.availableSlotsStatus = .loading(nil)
-                case .found:
-                    let availableSlotsData = AvailableSlotsData(availableSlotsClosure: self.getAvailableSlots,
-                                                                shouldDisableDate: self.shouldDisableDate)
-                    self.data.dataOptions.availableSlotsStatus = .found(availableSlotsData)
-                case .failed:
-                    self.data.dataOptions.availableSlotsStatus = .failed(AvailableSlotsStatusError(action: {
-                        self.fetchAvailableSlots()
-                    }))
+    func observeFieldsToReload() {
+        self.$loadingFields
+            .filter { !$0.isEmpty }
+            .sink { [weak self] fieldsToLoad in
+                if fieldsToLoad.contains(BookAppointmentFormData.FieldID.store) {
+                    self?.fetchAppointmentStoreOptions()
                 }
-            })
+                if fieldsToLoad.contains(BookAppointmentFormData.FieldID.type) {
+                    self?.fetchAppointmentTypeOptions()
+                }
+                if fieldsToLoad.contains(BookAppointmentFormData.FieldID.service) {
+                    self?.fetchServiceOptions()
+                }
+                if fieldsToLoad.contains(BookAppointmentFormData.FieldID.date) {
+                    self?.fetchAvailableSlots()
+                }
+            }
             .store(in: &self.cancellables)
+    }
+
+    private func setFieldStatus<Options>(for fieldID: FieldID,
+                                         by optionsResult: ResultState<Options, ErrorDisplayable>,
+                                         replaceField: @escaping (Options) -> GenericForm.Field<BookAppointmentFormData>) {
+        guard var newPage = self.page.value else { return }
+        switch optionsResult {
+        case .waiting:
+            // have a disable rule if needed
+            self.loadingFields.remove(fieldID)
+            self.errors = self.errors.filter { $0.fieldID != fieldID }
+        case .loading:
+            // already have the loading field
+            self.errors = self.errors.filter { $0.fieldID != fieldID }
+        case .found(let options):
+            self.loadingFields.remove(fieldID)
+            self.errors = self.errors.filter { $0.fieldID != fieldID }
+            newPage.replaceField(withID: fieldID, with: replaceField(options))
+            self.page = .found(newPage)
+        case .failed:
+            self.loadingFields.remove(fieldID)
+            self.errors = self.errors.filter { $0.fieldID != fieldID }
+            self.setLoadingError(for: fieldID)
+        }
     }
 
     func createAppointment() {
-        guard let appointment = self.data.getDisplayable() else {
+        guard let appointment = self.data.value.getDisplayable(clientID: self.clientID) else {
             return
         }
-        self.isSaving = true
+        self.isLoading = true
         self.adapter.createAppointment(data: appointment)
             .sink { [weak self] completion in
-                self?.isSaving = false
+                self?.isLoading = false
                 if case .failure(let error) = completion {
                     ToastView.show(text: error.localizedDescription, style: .error)
                 }
             } receiveValue: { [weak self] appointmentID in
-                self?.onDone(BookAppointmentDoneData(appointmentID: appointmentID, clientID: appointment.clientId))
+                self?.onDone(BookAppointmentDoneData(appointmentID: appointmentID, clientID: appointment.clientID))
             }
             .store(in: &self.cancellables)
     }
+}
 
-    private func fetchClientName() {
-        guard let clientId = self.data.clientId else {
-            return
+// Observe options methods
+private extension BookAppointmentViewModel {
+
+    func observeStoreOptionsPublisher() {
+        self.$storeOptions.sink { [weak self] options in
+            guard let self else { return }
+            self.data.value[keyPath: \.store] = options.value?.first
+            self.setFieldStatus(for: BookAppointmentFormData.FieldID.store,
+                                by: options,
+                                replaceField: self.data.value.getStoreField)
         }
-        self.adapter.getAppointmentClientName(clientId: clientId)
-            .sink(receiveCompletion: { _ in
-                // TODO: Show an error if needed
-            }, receiveValue: { clientName in
-                self.data.clientName = clientName
-            })
-            .store(in: &self.cancellables)
+        .store(in: &self.cancellables)
     }
 
-    private func fetchTopicOptions() {
-        self.data.dataOptions.topicOptions = .loading(nil)
-        self.adapter.getAppointmentTopicOptions()
-            .tryMap { items in
-                if items.isEmpty {
-                    throw EmptyDataError()
-                }
-                return items
+    func observeTypeOptionsPublisher() {
+        self.$typeOptions.sink { [weak self] options in
+            guard let self else { return }
+            if options.value?.count == 1 {
+                self.data.value[keyPath: \.type] = options.value?.first
             }
-            .sink(receiveCompletion: { completion in
-                switch completion {
-                case .finished:
-                    break
-                case .failure:
-                    self.data.dataOptions.topicOptions = .failed(PicklistOptionsStatusError(action: { [weak self] in
-                        self?.fetchTopicOptions()
-                    }))
-                }
-            }, receiveValue: { options in
-                self.data.dataOptions.topicOptions = .found(options)
-            })
-            .store(in: &self.cancellables)
-    }
-
-    private func fetchAppointmentTypeOptions() {
-        self.data.dataOptions.typeOptions = .loading(nil)
-        self.adapter.getAppointmentTypeOptions()
-            .tryMap { items in
-                if items.isEmpty {
-                    throw EmptyDataError()
-                }
-                return items
-            }
-            .sink(receiveCompletion: { completion in
-                switch completion {
-                case .finished:
-                    break
-                case .failure:
-                    self.data.dataOptions.typeOptions = .failed(PicklistOptionsStatusError(action: { [weak self] in
-                        self?.fetchAppointmentTypeOptions()
-                    }))
-                }
-            }, receiveValue: { options in
-                self.data.dataOptions.typeOptions = .found(options)
-            })
-            .store(in: &self.cancellables)
-    }
-
-    private func fetchAppointmentStoreOptions() {
-        self.data.store = nil
-        guard let topicId = self.data.topic?.id else {
-            self.data.dataOptions.storeOptions = .waiting
-            return
+            self.setFieldStatus(for: BookAppointmentFormData.FieldID.type,
+                                by: options,
+                                replaceField: self.data.value.getTypeField)
         }
-        self.data.dataOptions.storeOptions = .loading(nil)
-        self.adapter.getAppointmentStoreOptions(topicId: topicId)
+        .store(in: &self.cancellables)
+    }
+
+    func observeServiceOptionsPublisher() {
+        self.$serviceOptions.sink { [weak self] options in
+            guard let self else { return }
+            if options.value?.count == 1 {
+                self.data.value[keyPath: \.type] = options.value?.first
+            }
+            self.setFieldStatus(for: BookAppointmentFormData.FieldID.service,
+                                by: options,
+                                replaceField: self.data.value.getServiceField)
+        }
+        .store(in: &self.cancellables)
+    }
+
+    func observeAvailableSlotsPublisher() {
+        self.$availableSlots.sink { [weak self] options in
+            guard let self else { return }
+            self.setFieldStatus(for: BookAppointmentFormData.FieldID.date,
+                                by: options,
+                                replaceField: self.data.value.getDateField)
+        }
+        .store(in: &self.cancellables)
+    }
+}
+
+// Fetch methods
+private extension BookAppointmentViewModel {
+
+    func fetchAppointmentStoreOptions() {
+        self.storeOptions = .loading(nil)
+        self.adapter.getAppointmentStoreOptions()
             .tryMap { items in
-                if items.isEmpty {
+                if items.value?.isEmpty == true {
                     throw EmptyDataError()
                 }
                 return items
             }
-            .sink(receiveCompletion: { completion in
-                switch completion {
-                case .finished:
-                    break
-                case .failure:
-                    self.data.dataOptions.storeOptions = .failed(PicklistOptionsStatusError(action: { [weak self] in
-                        self?.fetchAppointmentStoreOptions()
-                    }))
-                }
-            }, receiveValue: { options in
-                self.data.dataOptions.storeOptions = .found(options)
-            })
-            .store(in: &self.cancellables)
+            .map(ResultState.fromResult)
+            .catch { error in
+                return Just(.failed(ErrorDisplayable(error)))
+            }
+            .assign(to: &self.$storeOptions)
     }
 
-    private func fetchAvailableSlots() {
-        self.data.date = nil
-        guard let topicId = self.data.topic?.id, let storeId = self.data.store?.id else {
+    func fetchAppointmentTypeOptions() {
+        guard let storeID = self.data.value.store?.id else { return }
+        self.typeOptions = .loading(nil)
+        self.adapter.getAppointmentTypeOptions(storeID: storeID)
+            .tryMap { items in
+                if items.value?.isEmpty == true {
+                    throw EmptyDataError()
+                }
+                return items
+            }
+            .map(ResultState.fromResult)
+            .catch { error in
+                return Just(.failed(ErrorDisplayable(error)))
+            }
+            .assign(to: &self.$typeOptions)
+    }
+
+    func fetchServiceOptions() {
+        guard let storeID = self.data.value.store?.id else { return }
+        self.serviceOptions = .loading(nil)
+        self.adapter.getAppointmentServiceOptions(storeID: storeID)
+            .tryMap { items in
+                if items.value?.isEmpty == true {
+                    throw EmptyDataError()
+                }
+                return items
+            }
+            .map(ResultState.fromResult)
+            .catch { error in
+                return Just(.failed(ErrorDisplayable(error)))
+            }
+            .assign(to: &self.$serviceOptions)
+    }
+
+    func fetchAvailableSlots() {
+        guard let storeID = self.data.value.store?.id,
+              let serviceID = self.data.value.service?.id else {
             self.availableSlots = .waiting
             return
         }
         self.availableSlots = .loading(nil)
-        self.adapter.getAvailableSlots(topicId: topicId, storeId: storeId)
-            .sink(receiveCompletion: { completion in
-                if case .failure(let error) = completion {
-                    self.availableSlots = .failed(error)
+        self.adapter.getAvailableSlots(storeID: storeID, serviceID: serviceID)
+            .tryMap { items in
+                if items.value?.values.flatMap({ $0 }).isEmpty == true {
+                    throw EmptyDataError()
                 }
-            }, receiveValue: { result in
-                self.availableSlots = .found(result)
-            })
-            .store(in: &self.cancellables)
-    }
-
-    private func getAvailableSlots(for date: Date) -> [CalendarSlot] {
-        return self.availableSlots.value?[date] ?? []
-    }
-
-    private func shouldDisableDate(date: Date) -> Bool {
-        return self.getAvailableSlots(for: date).isEmpty
+                return items
+            }
+            .map(ResultState.fromResult)
+            .catch { error in
+                return Just(.failed(ErrorDisplayable(error)))
+            }
+            .assign(to: &self.$availableSlots)
     }
 }
 
 private extension BookAppointmentFormData {
-    func getDisplayable() -> BookAppointmentDisplayable? {
-        guard let clientId = self.clientId,
-              let clientName = self.clientName,
-              let topic = self.topic,
-              let type = self.type,
+    func getDisplayable(clientID: String?) -> BookAppointmentDisplayable? {
+        guard let clientID = clientID ?? self.client?.id,
               let store = self.store,
+              let type = self.type,
+              let service = self.service,
               let date = self.date else {
             return nil
         }
-        return BookAppointmentDisplayable(clientId: clientId,
-                                          clientName: clientName,
-                                          topic: topic,
-                                          type: type,
+        return BookAppointmentDisplayable(clientID: clientID,
                                           store: store,
+                                          type: type,
+                                          service: service,
                                           date: date,
                                           notes: self.notes)
     }

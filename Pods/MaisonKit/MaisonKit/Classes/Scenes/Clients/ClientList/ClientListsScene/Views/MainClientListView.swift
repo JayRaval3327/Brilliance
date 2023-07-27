@@ -55,13 +55,17 @@ public struct MainClientListView: View {
     private var personalListsEditAction: ClientListSectionAction {
         return .action(ContextualAction(localizedTitle: self.viewModel.isEditingPersonalLists ? Labels.editingTitle : Labels.doneTitle,
                                         imageIdentifier: self.viewModel.isEditingPersonalLists ? "icon-done" : "icon-edit",
-                                        isEnabled: true, action: {
+                                        isEnabled: true,
+                                        action: {
             self.viewModel.isEditingPersonalLists.toggle()
-        }))
+        }), variant: self.viewModel.isEditingPersonalLists ? "highlighted" : nil)
     }
 
     private func getPersonalListsActions(for personal: ClientListSectionDisplayable) -> [ClientListSectionAction] {
-        guard !personal.clientLists.isEmpty else { return [] }
+        if personal.clientLists.isEmpty { return [] }
+
+        if self.viewModel.isEditingPersonalLists { return [self.personalListsEditAction] }
+
         let defaultActions: [ClientListSectionAction] = [.createStaticListsAction()]
         let actions = personal.actions.isEmpty ? defaultActions : personal.actions
         return [self.personalListsEditAction] + actions
@@ -77,7 +81,9 @@ public struct MainClientListView: View {
     private func buildLists(with sections: ClientListSections) -> some View {
         MKList {
             ForEach(self.getFilteredSections(for: sections), id: \.clientListSectionDisplayable.id) { section in
-                Heading(title: section.clientListSectionDisplayable.title, accessory: {
+                Heading(title: section.clientListSectionDisplayable.title,
+                        showDivider: false,
+                        accessory: {
                     self.buildActionItems(actions: section.clientListSectionDisplayable.actions)
                 })
                 .padding(.horizontal)
@@ -119,30 +125,28 @@ public struct MainClientListView: View {
         ForEach(0..<actions.count, id: \.self) { index in
             let actionType = actions[index]
             switch actionType {
-            case .action(let action):
+            case .action(let action, let variant):
                 self.buildButton(title: action.localizedTitle,
                                  image: action.imageIdentifier,
-                                 action: { self.viewModel.handleActionType(action: action.type) })
-            case .menuActions(let localizedTitle, let imageIdentifier, let actions):
+                                 action: { self.viewModel.handleActionType(action: action.type) },
+                                 variant: variant)
+            case .menuActions(let localizedTitle, let imageIdentifier, let actions, let variant):
                 MenuActions(actions: actions,
                             performActionType: self.viewModel.handleActionType,
                             label: self.buildButton(title: localizedTitle,
                                                     image: imageIdentifier,
-                                                    action: { }),
+                                                    action: { },
+                                                    variant: variant),
                             isMenuOpen: self.$isMenuOpen)
             }
         }
     }
 
     @ViewBuilder
-    private func buildButton(title: String, image: StylistIdentifier?, action: @escaping () -> Void) -> some View {
-        if let image {
-            Button(title: title,
-                   icon: .styledImage(identifier: image),
-                   action: action)
-        } else {
-            Button(title: title,
-                   action: action)
-        }
+    private func buildButton(title: String, image: StylistIdentifier?, action: @escaping () -> Void, variant: String?) -> some View {
+        TertiaryButton(buttonData: ButtonData(label: title,
+                                              icon: image,
+                                              action: action),
+                       variant: variant.map { ButtonVariantType(rawValue: $0) } ?? nil)
     }
 }

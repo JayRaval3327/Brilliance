@@ -70,7 +70,7 @@ struct ClientSelectionFormField<Object>: View {
             let isValid = validator.closure(Array(newValue))
             self.error = isValid ? nil : GenericForm.FieldError(fieldID: self.fieldID,
                                                                 variant: .error,
-                                                                message: Labels.validationErrorMessage,
+                                                                message: validator.errorMessage ?? Labels.validationErrorMessage,
                                                                 blocksNextPage: true)
         })
     }

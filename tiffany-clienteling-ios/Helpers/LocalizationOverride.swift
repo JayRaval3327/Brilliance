@@ -13,8 +13,12 @@ import MaisonKit
 /// `./scripts/localize.py "tiffany-clienteling-ios/Supporting Files/en.lproj/Localizable.strings" "./tiffany-clienteling-ios" --verbose`
 /// in terminal, it will generate these keys, then in Localizable file change to your translation.
 struct LocalizationOverride {
-    static let clientListsTitle = MKLocalizedString("client-lists.navigationBar.title",
+    let clientListsTitle = MKLocalizedString("client-lists.navigationBar.title",
                                                     comment: "The title of the client lists screen")
-    static let specialDateTitle = MKLocalizedString("client360.timeline.important-date.title",
+    let specialDateTitle = MKLocalizedString("client360.timeline.important-date.title",
                                                     comment: "The default title to show on the timeline item for an important date")
+    let specialDateFilterTitle = MKLocalizedString("client360.timeline.filters.important-date.title",
+                                                          comment: "Title for the important date filter type")
+    let additionalInfoTitle = MKLocalizedString("client360.actions.additional-information.title",
+                                  comment: "The title of the client 360 action for additional information")
 }

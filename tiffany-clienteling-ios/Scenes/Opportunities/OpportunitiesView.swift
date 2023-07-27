@@ -13,6 +13,15 @@ struct OpportunitiesView: View {
     
     @ObservedObject private var viewModel: OpportunitiesViewModel
     
+    private enum Labels {
+        static let emptyAttributeItemsTitle = MKLocalizedString("opportunity.empty.title",
+                                                                comment: "The title to show for empty attribute items in opportunity screen")
+        static let emptyAttributeItemsSubtitle = MKLocalizedString("opportunity.empty.subtitle",
+                                                                   comment: "The subtitle to show for empty attribute items in opportunity screen")
+        static let opportunityEmptyButtonTitle = MKLocalizedString("opportunity.empty.button.title",
+                                                                   comment: "The title of the button when the empty view is shown in a list")
+    }
+    
     init(viewModel: OpportunitiesViewModel) {
         self.viewModel = viewModel
     }
@@ -23,6 +32,9 @@ struct OpportunitiesView: View {
     
     var mainView: some View {
         ResultStateViewBuilder(result: self.viewModel.clientOpportunities)
+            .setEmptyView {
+                AuxiliaryView(viewModel: self.getEmptyAttributeItemsViewModel())
+            }
             .setLoadingView { displayable in
                 self.buildOpportunityList(clientOpprtunities: displayable ?? .loading)
             }
@@ -51,5 +63,16 @@ struct OpportunitiesView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .styleAsListRow(includeDivider: true)
         }).frame(height: 90)
+    }
+    
+    private func getEmptyAttributeItemsViewModel() -> AuxiliaryViewModel {
+        return AuxiliaryViewModel.emptyDataModel(title: Labels.emptyAttributeItemsTitle,
+                                                 subtitle: Labels.emptyAttributeItemsSubtitle,
+                                                 buttonData: ButtonData(
+                                                    label: Labels.opportunityEmptyButtonTitle,
+                                                    icon: StylistIdentifier("icon-add"),
+                                                    action: {
+                                                        self.viewModel.presentNewOpportunityForm()
+                                                    }))
     }
 }

@@ -23,7 +23,7 @@ extension NetworkAdapter: ClientListAdapter {
                 let listName: String = data.listName
                 var data = data.data
                 data.removeValue(forKey: "listName")
-                return CreateClientList(criteria: ResourceFieldChange.createChanges(from: data),
+                return CreateClientList(criteria: ResourceFieldChange.createChanges(from: data, removeIfEmpty: true),
                                         listlevel: listLevel,
                                         name: listName)
             }
@@ -32,6 +32,7 @@ extension NetworkAdapter: ClientListAdapter {
     }
     
     func upsertClientList(listId: String?, createListInterface: CreateClientList) -> ClientListDisplayableResultPublisher {
+        self.clientListStatusTask?.cancel()
         if let listId = listId {
             return self.networking.clientListsControllerPut(listId: listId, body: createListInterface)
                 .flatMap { [networking] _ in
@@ -46,8 +47,11 @@ extension NetworkAdapter: ClientListAdapter {
                                                                    pageIndex: nil)
                 }
                 .unwrapDefaultSuccessResponse()
+                .handleEvents(receiveOutput: { [weak self] _ in
+                    self?.observeListStatus(listID: listId)
+                })
                 .mapToResultViewModel { list in
-                    return try ClientListDisplayable(list.data.result)
+                    return ClientListDisplayable(list.data.result)
                 }
             }
 
@@ -64,30 +68,64 @@ extension NetworkAdapter: ClientListAdapter {
                                                                pageIndex: nil)
                 .unwrapDefaultSuccessResponse()
             }
+            .handleEvents(receiveOutput: { [weak self] response in
+                let list = response.data.result.items
+                self?.observeListStatus(listID: list.id)
+            })
             .mapToResultViewModel { list in
-                return try ClientListDisplayable(list.data.result)
+                return ClientListDisplayable(list.data.result)
             }
     }
 
     func getClientListMembers(listID: String, tabID: String?, filters: MaisonKit.SelectedFilters?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayableResultPublisher {
+        self.clientListStatusTask?.cancel()
         let apiSort: SortKeyValue? = sortBy.map { return SortKeyValue(string: $0) }
-        if cursor != nil {
-            self.paginationManager.incrementPageIndex()
-        } else {
-            self.paginationManager.resetPagination()
+        let apiFilters = filters?.first?.value.joined(separator: ",")
+        let publisher = self.updateClientListMembers(listID: listID,
+                                                     tabID: tabID,
+                                                     filters: apiFilters,
+                                                     apiSort: apiSort,
+                                                     cursor: cursor)
+        .tryMap { result in
+            switch result {
+            case .success(let success):
+                return success
+            case .failure(let failure):
+                throw failure
+            }
         }
-        return self.networking.clientListsControllerFindOne(listId: listID,
-                                                            filters: filters?.first?.value.joined(separator: ","),
-                                                            pageSize: 200,
-                                                            cursor: cursor,
-                                                            sort: apiSort,
-                                                            viewType: nil,
-                                                            tabId: tabID,
-                                                            pageIndex: nil)
-        .unwrapDefaultSuccessResponse()
-        .mapToResultViewModel { response in
-            return try ClientListDisplayable(response.data.result)
+        return publisher
+            .handleEvents(receiveOutput: { [weak self] response in
+                let list = response.data.result.items
+                if let status = list.status, status != .generated {
+                    self?.observeListStatus(listID: listID)
+                }
+            })
+            .mapToResultViewModel { response in
+                return ClientListDisplayable(response.data.result)
+            }
+    }
+
+    func observeListStatus(listID: ListID) {
+        self.clientListStatusTask?.cancel()
+        self.clientListStatusTask = Task { [weak self] in
+            let status = try? await self?.fetchListStatus(listID: listID)
+            if let status, status != .generated {
+                try? await Task.sleep(for: .seconds(3))
+                if Task.isCancelled { return }
+                self?.observeListStatus(listID: listID)
+            } else {
+                if Task.isCancelled { return }
+                self?.updateClientListMembers(listID: listID)
+            }
         }
+    }
+
+    func fetchListStatus(listID: ListID) async throws -> ListStatus {
+        try await self.networking.clientListsControllerGetClientlistStatus(listId: listID)
+            .unwrapDefaultSuccessResponse()
+            .getAsync()
+            .status
     }
 
     func getAllClientListMembers(listID: String) -> AnyPublisher<Result<[ClientMemberDisplayable], ErrorDisplayable>, Error> {

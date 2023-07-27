@@ -7,16 +7,16 @@ public struct AppointmentDetailsRouteDescriptor: RouteDescriptor {
     public static let identifier: Identifier = "AppointmentDetailsRouteDescriptor"
 
     /// The appointment ID to retrieve the data for
-    public let appointmentId: String
+    public let appointmentID: String
     /// Whether the navigation to Client360 should be allowed
     public let shouldAllowClient360Navigation: Bool
 
     /// Creates a new `AppointmentDetailsRouteDescriptor`
     /// - Parameters:
-    ///   - appointmentId: The appointment ID to retrieve the data for
+    ///   - appointmentID: The appointment ID to retrieve the data for
     ///   - shouldAllowClient360Navigation: Specify whether the navigation to Client360 should be allowed
-    public init(appointmentId: String, shouldAllowClient360Navigation: Bool = true) {
-        self.appointmentId = appointmentId
+    public init(appointmentID: String, shouldAllowClient360Navigation: Bool = true) {
+        self.appointmentID = appointmentID
         self.shouldAllowClient360Navigation = shouldAllowClient360Navigation
     }
 }

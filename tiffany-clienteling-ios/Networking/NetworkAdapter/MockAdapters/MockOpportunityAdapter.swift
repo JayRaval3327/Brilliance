@@ -32,15 +32,15 @@ struct MockOpportunityAdapter {
             sections: [
                 GenericForm.Section(title: nil, fields: [
                     .nestedSingleSelection(id: "selectType", title: "Select Type", items: [.init(id: "general", title: "General"), .init(id: "highJewellery", title: "High Jewellery"), .init(id: "le", title: "L&E")], placeholder: "Select Type", keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.type]),
-                    .text(id: "opportunityName", title: "Opportunity Name", validator: .required,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.name])
+                    .text(id: "opportunityName", title: "Opportunity Name", validator: .required, keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.name])
                 ]),
                 GenericForm.Section(title: "Details", fields: [
                     .date(id: "closeDate", title: "Close Date", placeholder: "Select close date", keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.closeDate]),
-                    .text(id: "amount", title: "Amount", placeHolder: "Enter Amount", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.amount]),
+                    .text(id: "amount", title: "Amount", placeHolder: "Enter Amount", validator: .none, keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.amount]),
                     .nestedSingleSelection(id: "stage", title: "Stage", items: [.init(id: "abc", title: "abc")], placeholder: "None", keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.stage]),
-                    .text(id: "lostReason", title: "Lost Reason", placeHolder: "Enter Reason", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.lostReason]),
-                    .text(id: "description", title: "Description", placeHolder: "Write your Comment Here", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.description])
-                ]),
+                    .text(id: "lostReason", title: "Lost Reason", placeHolder: "Enter Reason", validator: .none, keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.lostReason]),
+                    .text(id: "description", title: "Description", placeHolder: "Write your Comment Here", validator: .none, keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.description])
+                ])
             ])
     }
     
@@ -55,11 +55,11 @@ struct MockOpportunityAdapter {
                 ]),
                 GenericForm.Section(title: "Details", fields: [
                     .text(id: "closeDate", title: "Close Date", keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.closeDate]),
-                    .text(id: "amount", title: "Amount", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.amount]),
-                    .text(id: "stage", title: "Stage", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.stage]),
-                    .text(id: "lostReason", title: "Lost Reason", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.lostReason]),
-                    .text(id: "description", title: "Description", validator: .none,  keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.description])
-                ]),
+                    .text(id: "amount", title: "Amount", validator: .none, keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.amount]),
+                    .text(id: "stage", title: "Stage", validator: .none, keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.stage]),
+                    .text(id: "lostReason", title: "Lost Reason", validator: .none, keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.lostReason]),
+                    .text(id: "description", title: "Description", validator: .none, keyPath: \AnyFormData[dynamicMember: OpportunityFormFieldKeys.description])
+                ])
             ])
     }
     
@@ -67,7 +67,7 @@ struct MockOpportunityAdapter {
         
         var data = AnyFormData(data: [:])
         
-        if let opportunityId{
+        if let opportunityId {
             data = AnyFormData(data: [
                 OpportunityFormFieldKeys.name: "Title Test",
                 OpportunityFormFieldKeys.description: "Description Test",
@@ -109,8 +109,8 @@ struct MockOpportunityAdapter {
             OpportunityFormFieldKeys.name: "Title Test",
             OpportunityFormFieldKeys.description: "Description Test",
             OpportunityFormFieldKeys.closeDate: "Sep 17, 2021",
-            OpportunityFormFieldKeys.stage : "-",
-            OpportunityFormFieldKeys.lostReason : "-",
+            OpportunityFormFieldKeys.stage: "-",
+            OpportunityFormFieldKeys.lostReason: "-",
             OpportunityFormFieldKeys.amount: "1200"
         ])
         

@@ -8,7 +8,6 @@ import Foundation
 import MaisonKit
 import SwiftUI
 
-
 public struct DynamicOpportunityFormDisplayable {
     /// The page of the criteria form.
     public let page: GenericForm.Page<AnyFormData>

@@ -19,8 +19,8 @@ struct TimelineView: View {
     private let onSelectTimelineEntry: (TimelineDisplayable.Entry) -> Void
     private let emptyDataModel: AuxiliaryViewModel
     private let timelineItemConfirmationClosure: TimelineItemConfirmationClosure?
-
-    @Binding var selectedFilters: Set<TimelineDisplayable.Filter>
+    @Binding private var selectedFilters: Set<TimelineDisplayable.Filter>
+    private var elementScrolled: ((CGRect, TimelineDisplayable.Section) -> Void)?
 
     init(timelineInfo: ResultState<TimelineDisplayable, ErrorDisplayable>,
          selectedFilters: Binding<Set<TimelineDisplayable.Filter>>,
@@ -28,13 +28,15 @@ struct TimelineView: View {
          onSelectTimelineEntry: @escaping (TimelineDisplayable.Entry) -> Void,
          emptyDataModel: AuxiliaryViewModel = .emptyDataModel(title: Labels.emptyTimelineTitle,
                                                               subtitle: Labels.emptyTimelineSubtitle),
-         timelineItemConfirmationClosure: TimelineItemConfirmationClosure? = nil) {
+         timelineItemConfirmationClosure: TimelineItemConfirmationClosure? = nil,
+         elementScrolled: ((CGRect, TimelineDisplayable.Section) -> Void)? = nil) {
         self.timelineInfo = timelineInfo
         self._selectedFilters = selectedFilters
         self.filterTapped = filterTapped
         self.onSelectTimelineEntry = onSelectTimelineEntry
         self.emptyDataModel = emptyDataModel
         self.timelineItemConfirmationClosure = timelineItemConfirmationClosure
+        self.elementScrolled = elementScrolled
     }
 
     var body: some View {
@@ -47,7 +49,9 @@ struct TimelineView: View {
                 self.buildInteractionTimeline(timelineInfo: .loadingData)
             }
             .buildContent { timelineInfo in
-                self.buildFilters(filters: timelineInfo.filters)
+                if !timelineInfo.filters.isEmpty {
+                    self.buildFilters(filters: timelineInfo.filters)
+                }
                 self.buildInteractionTimeline(timelineInfo: timelineInfo)
             }
     }
@@ -66,6 +70,13 @@ struct TimelineView: View {
                     } else {
                         self.createTimelineCell(entry: entry)
                     }
+                }
+            }.background {
+                GeometryReader { proxy in
+                    Color.clear
+                        .onChange(of: proxy.frame(in: .global), perform: {
+                            self.elementScrolled?($0, section)
+                        })
                 }
             }
         }
@@ -120,17 +131,18 @@ extension TimelineDisplayable: EmptyStateRepresentable {
 private extension TimelineDisplayable {
     static var loadingData: TimelineDisplayable {
         return TimelineDisplayable(sections: [
-            Section(title: "Some title", items: (0..<4).map { _ in
-                return Entry(id: UUID().uuidString,
-                             filterId: "filter_id",
-                             cellProvider: .init(date: Date(), title: "Some title"),
-                             action: nil)
-            })
+            Section(title: "Some title",
+                    items: (0..<4).map { _ in
+                        return Entry(id: UUID().uuidString,
+                                     filterId: "filter_id",
+                                     cellProvider: .init(date: Date(), title: "Some title"),
+                                     action: nil)
+                    })
         ],
-        filters: [
-            TimelineDisplayable.Filter(id: TimelineFilterID(value: UUID().uuidString), name: "Example"),
-            TimelineDisplayable.Filter(id: TimelineFilterID(value: UUID().uuidString), name: "Loading")
-        ])
+                                   filters: [
+                                    TimelineDisplayable.Filter(id: TimelineFilterID(value: UUID().uuidString), name: "Example"),
+                                    TimelineDisplayable.Filter(id: TimelineFilterID(value: UUID().uuidString), name: "Loading")
+                                   ])
     }
 }
 

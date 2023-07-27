@@ -23,3 +23,9 @@ extension ClientOpportunitiesDisplayable {
         return ClientOpportunitiesDisplayable(opportunities: [ClientOpportunity(closeDate: UTCDate(value: .now), id: "loading Content", name: "loading Content")])
     }
 }
+
+extension ClientOpportunitiesDisplayable: EmptyStateRepresentable {
+    public var isEmpty: Bool {
+        return self.opportunities.isEmpty
+    }
+}

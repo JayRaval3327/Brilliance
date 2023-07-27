@@ -9,19 +9,16 @@ import Combine
 import Biodag
 import MaisonKit
 
+// TODO: batch saving
+
 final class OpportunitiyProductsViewModel: ObservableObject {
 
     private let router: OpportunitiyProductsRouter
-    private var opportunityID : String
+    private var opportunityID: String
     private let onCancel: () -> Void
     
-    @Published private(set) var opprtunityProducts: ResultState<OpportunityProductsDisplayable, ErrorDisplayable> = .waiting{
-        didSet{
-            let productsCount = opprtunityProducts.value?.products.count ?? 0
-            productsTitle = productsCount > 0 ? "Products (\(productsCount))" : "Products"
-        }
-    }
-    
+    @Published private(set) var opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable> = .waiting // {
+
     private enum Labels {
         static let opportunityUpdateSuccessText = MKLocalizedString("opprtunity.update.success", comment: "Text to show when the opportunity was updated successfully")
         static let productAddSuccessText = MKLocalizedString("opprtunity.add.product.success", comment: "Text to show when the product was added successfully")
@@ -45,7 +42,7 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     @Published var alertContext: AlertContext?
     
     init(router: OpportunitiyProductsRouter,
-         opportunityID : String,
+         opportunityID: String,
          onCancel: @escaping () -> Void) {
         self.router = router
         self.opportunityID = opportunityID
@@ -57,8 +54,8 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
     
     func presentAddProductScreen() {
-        self.router.presentAddProductScreen(opportunityId: opportunityID){ didSave in
-            if didSave{
+        self.router.presentAddProductScreen(opportunityId: opportunityID) { didSave in
+            if didSave {
                 ToastView.show(text: Labels.productAddSuccessText, style: .success)
                 self.fetchOpprtunityProducts()
             }
@@ -66,12 +63,10 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
     
     func didSelectProduct(at index: Int) {
-        guard let product = self.opprtunityProducts.value?.products[index] else {
+        guard let product = self.opprtunityProducts.value?[index] else {
             return
         }
-        let productDisplayable = ProductOpportunityDisplayable(category:product.category,department: product.department, description: product.description, imageURL: product.imageURL,quantity: 1, sku: product.sku, unitPrice: product.unitPrice)
-        
-        self.router.pushToProductDetails(productDisplayable: productDisplayable, opportunityID: opportunityID)
+        self.router.pushToProductDetails(productDisplayable: product, opportunityID: opportunityID)
     }
     
     func didTapDeleteProduct(at index: Int) {
@@ -99,19 +94,16 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
     
     private func deleteProductItem(at index: Int) {
-        guard let product = self.opprtunityProducts.value?.products[index] else {
+        guard let product = self.opprtunityProducts.value?[index] else {
             return
         }
         self.productDeleteTask = Task { @MainActor in
             do {
-                defer {
-                    ToastView.show(text: Labels.productDeleteFailText, style: .error)
-                }
                 try await self.adapter.deleteProduct(opportunityID: self.opportunityID,
-                                                                        productID: product.id).value
+                                                     productID: product.id).value
                 self.fetchOpprtunityProducts()
             } catch {
-                print(error)
+                ToastView.show(text: Labels.productDeleteFailText, style: .error)
             }
             self.productDeleteTask = nil
         }

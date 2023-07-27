@@ -8,11 +8,9 @@
 import MaisonKit
 
 struct NotesAndPreferencesTabFormScene: Scene {
-    
     private let clientID: String
     private let recordTypeID: String
     private let preferenceID: String?
-
     private let onDone: (_ didSave: Bool) -> Void
     private let onDelete: () -> Void
     init(clientID: String,

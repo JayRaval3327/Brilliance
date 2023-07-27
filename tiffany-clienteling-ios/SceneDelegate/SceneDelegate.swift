@@ -113,15 +113,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private func createStylist() -> Stylist {
         let stylist = Stylist.create()
         self.stylist = stylist
-        let currentTheme = UserDefaults.standard.string(forKey: .userDefaultsSelectedThemeKey)
         self.setLightTheme()
-//        if currentTheme == ThemeDisplayable.Theme.dark.identifier {
-//            self.setDarkTheme()
-//        } else if currentTheme == ThemeDisplayable.Theme.light.identifier {
-//            self.setLightTheme()
-//        } else {
-//            self.setSystemDefaultTheme()
-//        }
         return stylist
     }
 }
@@ -187,7 +179,7 @@ private extension SceneDelegate {
         let viewControllers: [UIViewController] = {
             let allControllers = [
                 self.buildClientsTab(factory: factory),
-//                self.buildDashboardTab(factory: factory),
+                self.buildDashboardTab(factory: factory),
 //                self.buildCatalogTab(factory: factory),
                 self.buildSettingsTab(factory: factory)
             ]

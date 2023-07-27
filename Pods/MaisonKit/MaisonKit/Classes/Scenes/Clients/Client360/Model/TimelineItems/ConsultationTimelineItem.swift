@@ -45,7 +45,7 @@ public extension TimelineItemDisplayable {
             return DateFormatter.shortTimeRangeFormatter.string(from: range.startTime, to: endTime)
         }
         let action = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
-            return AppointmentDetailsRouteDescriptor(appointmentId: consultationId, shouldAllowClient360Navigation: false)
+            return AppointmentDetailsRouteDescriptor(appointmentID: consultationId, shouldAllowClient360Navigation: false)
         })
         return TimelineItemDisplayable(id: consultationId,
                                        filterId: filterId,

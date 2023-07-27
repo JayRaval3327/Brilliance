@@ -23,13 +23,7 @@ extension NetworkAdapter {
             .unwrapDefaultSuccessResponse()
             .map(\.data.result.channels)
             .mapToResultViewModel { channels in
-                var givenEntries = channels.compactMap { OutreachSelectionEntry(channel: $0) }
-                if let index = channels.firstIndex(where: { $0.type == .email }) {
-                    let channel = channels[index]
-                    if let recipients = channel.recipients {
-                        givenEntries.insert(.outlook(recipients: recipients, isPreferred: channel.isPreferred), at: index+1)
-                    }
-                }
+                let givenEntries = channels.compactMap { OutreachSelectionEntry(channel: $0) }
                 return OutreachSelectionDisplayable(entries: givenEntries + additionalEntries)
             }
     }
@@ -62,7 +56,7 @@ extension OutreachSelectionEntry {
             self = .sms(recipients: recipients, isPreferred: channel.isPreferred)
         case .email:
             guard let recipients = channel.recipients else { return nil }
-            self = .email(recipients: recipients, isPreferred: channel.isPreferred)
+            self = .outlook(recipients: recipients, isPreferred: channel.isPreferred)
         case .whatsApp:
             guard let recipients = channel.recipients else { return nil }
             self = .whatsapp(recipients: recipients, isPreferred: channel.isPreferred)

@@ -32,7 +32,7 @@ final class DefaultOpportunityDetailsRouter: Router<OpportunityDetailsViewContro
         self.presentModally(controller, animated: true, completion: nil)
     }
     
-    func presentOpportunityProducts(opportunityID: String, onCancel: () -> Void){
+    func presentOpportunityProducts(opportunityID: String, onCancel: () -> Void) {
         let scene = OpportunitiyProductsScene(opportunityID: opportunityID, onCancel: { controller in
             controller.dismiss(animated: true)
         })

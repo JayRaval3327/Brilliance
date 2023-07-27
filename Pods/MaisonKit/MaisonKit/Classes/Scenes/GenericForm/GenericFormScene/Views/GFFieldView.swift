@@ -20,6 +20,7 @@ public struct GFFieldView<Content: View, Accessory: View>: View {
     ///   - title: The field title
     ///   - isRequired: Whether to show required indicator or not
     ///   - axis: The axis of how to place the title and the content.
+    ///   - tag: The tag to display on the trailign edge of the title
     ///   - content: The field contet view to show below the title
     ///   - accessory: The accessory views to display next to the content
     public init(title: String,
@@ -89,6 +90,7 @@ public extension GFFieldView where Accessory == Never {
     /// - Parameters:
     ///   - title: The field title
     ///   - isRequired: Whether to show required indicator or not
+    ///   - tag: The tag to display on the trailign edge of the title
     ///   - axis: The axis of how to place the title and the content.
     ///   - content: The field contet view to show below the title
     init(title: String, isRequired: Bool = false, tag: BadgeViewData? = nil, axis: Axis = .vertical, @ViewBuilder content: () -> Content) {

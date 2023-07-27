@@ -33,7 +33,7 @@ struct AddProductScene: Scene {
         }
         
         let router = DefaultAddProductRouter(controller: controller, factory: factory)
-        let viewModel = AddProductViewModel(opportunityId: opportunityId, router: router, onCancel: onCancelAction){ [weak controller] result in
+        let viewModel = AddProductViewModel(opportunityId: opportunityId, router: router, onCancel: onCancelAction) { [weak controller] result in
             controller?.dismiss(animated: true) {
                 switch result {
                 case .save(success: let success):

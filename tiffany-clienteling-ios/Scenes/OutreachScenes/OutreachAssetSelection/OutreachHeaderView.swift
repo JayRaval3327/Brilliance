@@ -7,6 +7,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct OutreachHeaderView: View {
     
@@ -21,10 +22,8 @@ struct OutreachHeaderView: View {
     var body: some View {
         StylableGroup("heading") {
             VStack {
-                Text(self.title)
-                    .style("title")
-                Text(self.subtitle)
-                    .style("subtitle")
+                Text.title(self.title)
+                Text.subtitle(self.subtitle)
             }
             .padding()
         }

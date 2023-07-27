@@ -40,11 +40,13 @@ extension GenericForm.Field where Object == AnyFormData {
         case .formFieldDateValue:
             self = .date(id: field.fieldId,
                          title: field.translationKey.map { MKLocalizedString($0, comment: "The text translation key") },
+                         placeholder: field.translatedPlaceholder,
                          validator: field.isRequired ? .required : nil,
                          keyPath: \AnyFormData[dynamicMember: field.fieldId])
         case .formFieldBirthdayDateValue:
             self = .birthday(id: field.fieldId,
                              title: field.translationKey.map { MKLocalizedString($0, comment: "The birthday translation key") },
+                             placeholder: field.translatedPlaceholder,
                              validator: field.isRequired ? .required : nil,
                              keyPath: \AnyFormData[dynamicMember: field.fieldId])
         case .formFieldMultiPicklistValue(let picklist):
@@ -60,10 +62,11 @@ extension GenericForm.Field where Object == AnyFormData {
                 }.sorted(by: { $0.title < $1.title })
                 if options.count > 5 {
                     self = .nestedMultipleSelection(id: field.fieldId,
-                                                  title: field.translationKey.map { MKLocalizedString($0, comment: "The picklist translation key") },
-                                                  items: options,
-                                                  validator: field.isRequired ? .required : nil,
-                                                  keyPath: \AnyFormData[dynamicMember: field.fieldId])
+                                                    title: field.title,
+                                                    items: options,
+                                                    placeholder: field.translatedPlaceholder,
+                                                    validator: field.isRequired ? .required : nil,
+                                                    keyPath: \AnyFormData[dynamicMember: field.fieldId])
                 } else {
                     self = .multiSelectionCloudFormField(id: field.fieldId,
                                                           title: field.title,
@@ -87,6 +90,7 @@ extension GenericForm.Field where Object == AnyFormData {
                     self = .nestedSingleSelection(id: field.fieldId,
                                                   title: field.translationKey.map { MKLocalizedString($0, comment: "The picklist translation key") },
                                                   items: options,
+                                                  placeholder: field.translatedPlaceholder,
                                                   validator: field.isRequired ? .required : nil,
                                                   keyPath: \AnyFormData[dynamicMember: field.fieldId])
                 } else {
@@ -120,6 +124,7 @@ extension GenericForm.Field where Object == AnyFormData {
         case .formFieldDateTimeValue:
             self = .dateTime(id: field.fieldId,
                              title: field.translationKey.map { MKLocalizedString($0, comment: "The text translation key") },
+                             placeholder: field.translatedPlaceholder,
                              validator: field.isRequired ? .required : nil,
                              keyPath: \AnyFormData[dynamicMember: field.fieldId])
         case .formFieldDependentMultiPicklistValue(let picklist):
@@ -129,6 +134,7 @@ extension GenericForm.Field where Object == AnyFormData {
             self = .dependentMultiSelection(id: field.fieldId,
                                             title: field.title,
                                             itemDictionary: dictionary,
+                                            placeholder: field.translatedPlaceholder,
                                             validator: field.isRequired ? .required : nil,
                                             observedKeyPath: \AnyFormData[dynamicMember: picklist.dependsOn],
                                             keyPath: \AnyFormData[dynamicMember: field.fieldId])
@@ -139,6 +145,7 @@ extension GenericForm.Field where Object == AnyFormData {
             self = .dependentSingleSelection(id: field.fieldId,
                                              title: field.title,
                                              itemDictionary: dictionary,
+                                             placeholder: field.translatedPlaceholder,
                                              validator: field.isRequired ? .required : nil,
                                              observedKeyPath: \AnyFormData[dynamicMember: picklist.dependsOn],
                                              keyPath: \AnyFormData[dynamicMember: field.fieldId])

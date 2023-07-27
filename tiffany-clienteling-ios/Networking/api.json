@@ -1393,15 +1393,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "opportunityId",
-            "description": "Opportunity ID",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -11518,7 +11509,7 @@
             "type": "string"
           },
           "price": {
-            "$ref": "#/components/schemas/Price"
+            "type": "number"
           },
           "department": {
             "type": "number"
@@ -11599,10 +11590,10 @@
             "type": "integer"
           },
           "unitPrice": {
-            "$ref": "#/components/schemas/Price"
+            "type": "number"
           },
           "totalPrice": {
-            "$ref": "#/components/schemas/Price"
+            "type": "number"
           },
           "description": {
             "type": "string"
@@ -11627,22 +11618,6 @@
           "unitPrice",
           "totalPrice",
           "currencyIsoCode"
-        ]
-      },
-      "ScanProductResponse": {
-        "type": "object",
-        "properties": {
-          "product": {
-            "$ref": "#/components/schemas/Product"
-          },
-          "quantity": {
-            "format": "int32",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "product",
-          "quantity"
         ]
       },
       "ListType": {
@@ -17196,7 +17171,7 @@
           {
             "properties": {
               "result": {
-                "$ref": "#/components/schemas/ScanProductResponse"
+                "$ref": "#/components/schemas/Product"
               }
             },
             "required": [

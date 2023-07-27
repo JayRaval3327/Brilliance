@@ -4,21 +4,23 @@ import Foundation
 
 struct AppointmentDetailsScene: Scene {
 
-    private let appointmentId: String
+    private let appointmentID: String
     private let shouldAllowClient360Navigation: Bool
 
-    init(appointmentId: String, shouldAllowClient360Navigation: Bool) {
-        self.appointmentId = appointmentId
+    init(appointmentID: String, shouldAllowClient360Navigation: Bool) {
+        self.appointmentID = appointmentID
         self.shouldAllowClient360Navigation = shouldAllowClient360Navigation
     }
 
-    func createViewController() -> AppointmentDetailsViewController {
-        return AppointmentDetailsViewController()
+    func createViewController() -> AppointmentDetailsFormViewController {
+        return AppointmentDetailsFormViewController()
     }
 
-    func configure(controller: AppointmentDetailsViewController, using factory: SceneFactory) {
+    func configure(controller: AppointmentDetailsFormViewController, using factory: SceneFactory) {
         let router = DefaultAppointmentDetailsRouter(controller: controller, factory: factory)
-        let viewModel = AppointmentDetailsViewModel(appointmentId: self.appointmentId, router: router, shouldAllowClient360Navigation: shouldAllowClient360Navigation)
+        let viewModel = AppointmentDetailsFormViewModel(appointmentID: self.appointmentID,
+                                                    mode: .read(shouldAllowClient360Navigation: self.shouldAllowClient360Navigation),
+                                                    router: router)
         controller.viewModel = viewModel
     }
 }

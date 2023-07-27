@@ -63,7 +63,7 @@ public struct CalendarView: View {
                     Spacer()
                     TertiaryButton(buttonData: ButtonData(label: "", icon: "icon-left", action: self.previousWeekOrMonth),
                                    variant: .highlighted)
-                    TertiaryButton(buttonData: ButtonData(label: Labels.todayButtonTitle, action: { self.currentPage = Date() }))
+                    TertiaryButton(buttonData: ButtonData(label: Labels.todayButtonTitle, action: { self.selectedDate = Date() }))
                     TertiaryButton(buttonData: ButtonData(label: "", icon: "icon-right", action: self.nextWeekOrMonth),
                                    variant: .highlighted)
                 }

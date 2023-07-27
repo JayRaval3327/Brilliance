@@ -93,7 +93,11 @@ public extension GFField {
 }
 
 public extension Validation where T == DateAndSlot? {
+
+    private static let requiredErrorMessage = MKLocalizedString("generic-form.validation.date-and-slot.error.message",
+                                                                comment: "The message to show when a field that is required has no value")
     /// Date and slot selection field required validation
     static let required = Validation(closure: { item in return item != nil },
-                                     showIndicator: true)
+                                     showIndicator: true,
+                                     errorMessage: requiredErrorMessage)
 }

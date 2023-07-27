@@ -26,6 +26,16 @@ public extension NumberFormatter {
                                                   precision: 2)
         return shortFormatter
     }()
+
+    /// A formatter for numbers that should be shown in percentage values
+    static let percentage: NumberFormatter = {
+        let formatter = NumberFormatter()
+        formatter.locale = .autoupdatingCurrent
+        formatter.maximumFractionDigits = 2
+        formatter.minimumFractionDigits = 0
+        formatter.numberStyle = .percent
+        return formatter
+    }()
 }
 
 private class ShortNumberFormatter: NumberFormatter {

@@ -11,19 +11,15 @@ import MaisonKit
 import MaisonKitUI
 
 struct ProductItemView: View {
-    private let product: OpportunityProduct
-    private let priceWithCurrency : String
+    private let product: ProductOpportunityDisplayable
     
     private enum Labels {
         static let sku = MKLocalizedString("opportunities.product.sku", comment: "product details sku title")
         static let quantity = MKLocalizedString("opportunities.product.quantity", comment: "product details quantity title")
     }
     
-    init(product: OpportunityProduct) {
+    init(product: ProductOpportunityDisplayable) {
         self.product = product
-        self.priceWithCurrency = CurrencyConvertable(fractionalUnitAmount: product.totalPrice.value,
-                                                     numberOfFractionalUnitsInMonetaryUnit: product.totalPrice.divisor,
-                                                     currencyCode: product.totalPrice.currency).toString()
     }
     
     var body: some View {
@@ -50,7 +46,7 @@ struct ProductItemView: View {
             Text(verbatim: product.description ?? "Product").style("title")
                 .lineLimit(2)
             
-            if let category = product.category{
+            if let category = product.category {
                 Text(verbatim: category.uppercased()).style("subtitle")
             }
             
@@ -64,12 +60,12 @@ struct ProductItemView: View {
                 HStack(alignment: .top) {
                     Text(verbatim: "\(Labels.quantity):")
                         .style("subtitle")
-                    Text(verbatim: "\(product.quantity)")
+                    Text(verbatim: "\(product.getQuantity())")
                         .style("title")
                 }
             }
             
-            Tag(title: priceWithCurrency, padded: true, variant: .highlighted)
+            Tag(title: product.priceWithCurrency.toString(), padded: true, variant: .highlighted)
                 .tagStyle(.primary)
         }
     }

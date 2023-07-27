@@ -6,7 +6,6 @@ import Combine
 
 public final class SelectionListViewController: StylableViewController<SelectionListSceneView> {
 
-
     var viewModel: SelectionListViewModel! {
         didSet {
             self.childView = SelectionListSceneView(viewModel: self.viewModel)

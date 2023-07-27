@@ -33,6 +33,19 @@ extension NetworkAdapter: Client360DetailsAdapter {
                                                                      pageId: nil,
                                                                      acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                      patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
+            .tryMap({ responses in
+                switch responses {
+                case .status200, .noContentResponse:
+                    return
+                case .status400(let errors):
+                    guard let error = errors.first else { fallthrough }
+                    throw ErrorDisplayable(localizedDescription: error.field ?? "",
+                                           localizedTitle: MKLocalizedString(error.translationKey, comment: ""),
+                                           image: nil)
+                default:
+                    throw ErrorDisplayable.dataError
+                }
+            })
             .mapToFutureViewModel { _ in
                 self.updateClientNotesAndPreferences(for: clientID)
             }
@@ -43,6 +56,19 @@ extension NetworkAdapter: Client360DetailsAdapter {
                                                                      pageId: nil,
                                                                      acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                      patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
+        .tryMap({ responses in
+            switch responses {
+            case .status200, .status201, .noContentResponse:
+                return
+            case .status400(let errors):
+                guard let error = errors.first else { fallthrough }
+                throw ErrorDisplayable(localizedDescription: error.field ?? "",
+                                       localizedTitle: MKLocalizedString(error.translationKey, comment: ""),
+                                       image: nil)
+            default:
+                throw ErrorDisplayable.dataError
+            }
+        })
         .mapToFutureViewModel { _ in
             self.updateClientNotesAndPreferences(for: clientID)
         }

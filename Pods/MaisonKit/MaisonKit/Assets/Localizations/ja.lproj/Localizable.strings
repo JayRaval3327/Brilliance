@@ -4,12 +4,16 @@
 "alert.buttons.cancel.title" = "キャンセル";
 /* The default 'OK' button title */
 "alert.buttons.ok.title" = "OK";
+/* The title of a normally styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will dismiss the alert and do no change to the appointment when tapped */
+"appointment-details.appointment-cancelled.alert.button.no" = "いいえ";
+/* The title of a destructive styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will cancel the appointment when tapped */
+"appointment-details.appointment-cancelled.alert.button.yes" = "はい";
+/* The title of an alert presented after a tap on the cancel button in the detail of an appointment that ask the user about it's intention of canceling the appointment or not */
+"appointment-details.appointment-cancelled.alert.title" = "本当にこの予約をキャンセルしますか？";
+/* The title of a red button in the detail of an appointment that cancel the appointment when tapped */
+"appointment-details.appointment-cancelled.button.label" = "予約をキャンセル";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "予約がキャンセルされました";
-/* Title for the join virtual meeting button */
-"appointment-details.join-virtual-meeting.button.title" = "バーチャルコンサルテーションに参加";
-/* The description for how long before the meeting the virtual link is availiable */
-"appointment-details.join-virtual-meeting.description" = "ミーティングルームはコンサルテーションの%@分前にアクティブになります";
 /* Title for appointment details edit button in the navigation bar */
 "appointment-details.navigationBar.edit-button.title" = "編集";
 /* Title for appointment details navigation bar */
@@ -20,8 +24,6 @@
 "appointment-form.field.appointment-type.title" = "予約のタイプ";
 /* Placeholder for appointment form client field */
 "appointment-form.field.client.placeholder" = "-";
-/* The navigation bar title for selecting a client in appointment form client field */
-"appointment-form.field.client.select-page-title" = "クライアントを選択";
 /* Title for appointment form client field */
 "appointment-form.field.client.title" = "クライアント名";
 /* Placeholder for appointment form date field */
@@ -32,18 +34,16 @@
 "appointment-form.field.notes.placeholder" = "-";
 /* Title for appointment form notes field */
 "appointment-form.field.notes.title" = "メモ";
+/* Placeholder for appointment form service field */
+"appointment-form.field.service.placeholder" = "-";
+/* Title for appointment form service field */
+"appointment-form.field.service.title" = "予約サービス";
 /* Placeholder for appointment form store field */
 "appointment-form.field.store.placeholder" = "-";
 /* Title for appointment form store field */
 "appointment-form.field.store.title" = "店";
-/* Placeholder for appointment form topic field */
-"appointment-form.field.topic.placeholder" = "-";
-/* Title for appointment form topic field */
-"appointment-form.field.topic.title" = "トピック";
 /* The text to show on a toast when an appointment has been successfully booked */
 "appointments.appointment-booked.toast.title" = "予約が正常に取れました";
-/* The title for the confirm appointment screen to be displayed in the navigation bar. */
-"appointments.confirm.navigation-bar.title" = "予約を取る";
 /* The title for the done button in the navigation bar */
 "appointments.filters.navigation-bar.done.title" = "完了";
 /* The title for the navigation bar in the filters screen for appointments */
@@ -86,8 +86,8 @@
 "book-appointment.navigationBar.leading.cancel" = "キャンセル";
 /* Title for book an appointment navigation bar */
 "book-appointment.navigationBar.title" = "予約する";
-/* Title for the next button in book an appointment navigation bar */
-"book-appointment.navigationBar.trailing.next" = "次";
+/* Title for the save button in book an appointment navigation bar */
+"book-appointment.navigationBar.trailing.save" = "保存";
 /* Title for done state in the edit button */
 "button.edit.done.title" = "完了";
 /* Title for edit state in the edit button */
@@ -168,6 +168,22 @@
 "choose-assets.save.error.message" = "アセットの保存に失敗しました。もう一度やり直してください。";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "保存に失敗しました";
+/* A title of the screen present in the navigation bar */
+"client-awareness.view-model.navigation.title" = "予約する";
+/* A warning present in a Banner to tell that the user haven't provided an email address */
+"client-awareness.view.banner.title" = "顧客は連絡チャネルを提供していないため,顧客には手動で連絡する必要があります。";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "予約に関して顧客に通知せずに続行します。";
+/* The title of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.title" = "顧客に通知する。";
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "選択して,予約の変更に関して顧客にメッセージを送信します。";
+/* The title of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.title" = "顧客に通知しない。";
+/* The title of the button that is used to validate selection in the screen */
+"client-awareness.view.button.next-screen" = "次へ";
+/* The title that details the screen function */
+"client-awareness.view.heading.title" = "顧客への通知";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "動的リストを作成";
 /* Title of the create list button */
@@ -204,6 +220,10 @@
 "client-list.empty.non-editable.subtitle" = "このリストにはクライアントがいません";
 /* The title of the empty view when the member's list is not editable */
 "client-list.empty.non-editable.title" = "クライアントが見つかりませんでした";
+/* The text to show for the filter done button in client lists */
+"client-list.filters.done.title" = "適用";
+/* The text to show for the filter button in client lists */
+"client-list.filters.title" = "フィルター";
 /* Title for button when deleting a client list */
 "client-list.form.alert.delete-confirmation.button.title" = "リストを削除";
 /* Message for the alert when deleting a list */
@@ -228,6 +248,8 @@
 "client-list.navigationBar.trailing.save" = "保存";
 /* The text to show for the sort done button in client lists */
 "client-list.sort.done.title" = "完了";
+/* The text to show for the filter button in client lists */
+"client-list.toolbar.filters.title" = "フィルター";
 /* The text to show for the sort button in client lists */
 "client-list.toolbar.sort.title" = "並べ替え";
 /* Empty view button title when there are no lists */
@@ -460,26 +482,14 @@
 "clients.welcome-client.welcome.subtitle" = "%1$@様,ご加入いただきありがとうございます。これでお客様はMaisonの一員となりました。";
 /* The title for welcome the new client. The placeholder is the client name. */
 "clients.welcome-client.welcome.title" = "ようこそ%1$@ 様！";
-/* The title for the button in the instructions to confirm an appointment */
-"confirm-appointment.button.title" = "予約を確認して送信";
-/* The format for the instructions in the appointment. The first placeholder is the date of an appointment, the second placeholder is the time of the appointment and the third placeholder is a theme for the appointment. For example, in English: '12th June at 13:00\nCustomer Care'. */
-"confirm-appointment.instructions.format" = "%1$@%3$@\n%2$@";
-/* The title for the instructions to confirm an appointment */
-"confirm-appointment.instructions.title" = "予約の確認";
-/* The subtitle for the confirm appointment view */
-"confirm-appointment.subtitle" = "予約を確認すると、イベントの詳細が記載された通知がゲストに送信されます。また自動リマインダーも、指示を含め、タイムリーな間隔で送信されます。";
-/* The title for the confirm appointment view */
-"confirm-appointment.title" = "確認して送信！";
-/* The title for the button in the instructions to confirm delete an appointment */
-"confirm-delete-appointment.button.title" = "予約をキャンセルしてゲストに通知";
-/* The title for the confirm delete appointment screen to be displayed in the navigation bar. */
-"confirm-delete-appointment.navigation-bar.title" = "予約を編集";
-/* The subtitle for the confirm delete appointment view */
-"confirm-delete-appointment.subtitle" = "予約をキャンセルすると,ゲストにも通知が送信されます。";
-/* The title for the confirm delete appointment view */
-"confirm-delete-appointment.title" = "予定をキャンセルしますか？";
 /* The title of the curator share search client navigation bar */
 "curator-share.navigationBar.title" = "キュレーションを共有する";
+/* The title of the button that reloads the dashboard */
+"dashboard.empty.reload-button.title" = "再読み込み";
+/* The subtitle for when the dashboard has no sections and shows an empty message */
+"dashboard.empty.subtitle" = "表示できるダッシュボードがありません。以下をタップして,再読み込みしてください。";
+/* The title for when the dashboard has no sections */
+"dashboard.empty.title" = "表示するダッシュボードがありません";
 /* The title for the dashboard filters done button */
 "dashboard.filters.done" = "完了";
 /* The title for the dashboard filters */
@@ -492,10 +502,12 @@
 "device-authentication.error.description" = "この操作を実行するには,端末認証を使用する必要があります。";
 /* The error title to present when the device authentication has failed */
 "device-authentication.error.title" = "端末認証に失敗しました";
-/* Title for delete appointment button in edit appointment screen */
-"edit-appointment.delete-button.title" = "予約を削除";
+/* Title for the navigation bar button to cancel the editing of an appointment */
+"edit-appointment.navigationBar.leading.cancel" = "キャンセル";
 /* Title for edit appointment navigation bar */
 "edit-appointment.navigationBar.title" = "予約を編集";
+/* Title for the save button in edit an appointment navigation bar */
+"edit-appointment.navigationBar.trailing.save" = "適用";
 /* Title for a general error view */
 "error-view.title" = "データを取得できませんでした";
 /* Description of an error due to connection fail */
@@ -562,6 +574,8 @@
 "generic-form.field.date-and-slots.options.error.title" = "データの読み込み中にエラーが発生しました。タップしてもう一度やり直してください";
 /* The default placeholder for date field in generic form */
 "generic-form.field.date.placeholder" = "日付を選択";
+/* A default error title to show when loading failed for a field in a form */
+"generic-form.field.error.loading.title" = "エラーが発生しました。タップして再試行してください。";
 /* The title for clear button in inline picklist generic form field */
 "generic-form.field.inline-picklist.clear-button.title" = "クリア";
 /* The title for done button in inline picklist generic form field */
@@ -598,6 +612,8 @@
 "generic-form.save.error.message" = "フォームの保存に失敗しました。もう一度やり直してください。";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "保存に失敗しました";
+/* The default error message to show on a selected client form field when validation fails */
+"generic-form.select-client.validation.error.message" = "無効な値";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "クライアントが選択されていません";
 /* The default error message to show on a selectedClients form field when validation fails */
@@ -608,8 +624,12 @@
 "generic-form.time.default-placeholder" = "時間を選択する";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.toggle.validation.error.message" = "無効な値";
+/* The message to show when a field that is required has no value */
+"generic-form.validation.date-and-slot.error.message" = "この項目は必須です";
 /* Title for alert shown when a general form validation error has happened */
 "generic-form.validation.error.title" = "ページの検証に失敗しました";
+/* The message to show when a field that is required has no value */
+"generic-form.validation.list-selection.error.message" = "この項目は必須です";
 /* The cancel button for the navigation bar in a form wizard */
 "generic-form.wizard.navigation-bar.cancel" = "キャンセル";
 /* The done button for the navigation bar in a form wizard */
@@ -706,6 +726,22 @@
 "notifications.permission-modal.not-permitted.title" = "通知を有効にする";
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "設定を開く";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-assigned.subtitle" = "%s日%s時に新しい予約が入っています";
+/* The title for a notification that is sent to the user when they have been assigned an appointment. */
+"notifications.push-notification.appointment-assigned.title" = "あなたに予約が割り当てられました";
+/* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-assigned.today.subtitle" = "今日%s時に新しい予約が割り当てられました";
+/* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "明日%s時に新しい予約が割り当てられました";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-cancelled.subtitle" = "%s日%s時の予約はキャンセルされました";
+/* The title for a notification that is sent to the user when they have been assigned an appointment. */
+"notifications.push-notification.appointment-cancelled.title" = "予約がキャンセルされました";
+/* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-cancelled.today.subtitle" = "今日%s時の予約はキャンセルされました";
+/* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-cancelled.tomorrow.subtitle" = "明日%sの予約はキャンセルされました";
 /* The format for the payment made notification. This is displayed when a notification is received. The parameter is the amount of the transaction, in the currency given in the notification payload and formatted according to the information on the user's device. */
 "notifications.push-notification.payment-made.subtitle" = "%1$@！クライアントはPay-by-Linkを使用してチェックアウトしました🎉";
 /* The title for the payment made notification. */

@@ -12,8 +12,8 @@ import MaisonKit
 final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private let router: OpportunityFormRouter
-    private var clientId : String
-    private var opportunityID : String?
+    private var clientId: String
+    private var opportunityID: String?
     private let onCancel: () -> Void
     private let onDone: (EditResult) -> Void
     
@@ -83,7 +83,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         }
     }
     
-    func didTapDelete(){
+    func didTapDelete() {
         let secondaryButton = AlertContext.Button(
             title: Labels.alertConfirmationDeleteButtonTitle,
             style: .destructive { [weak self] in self?.deleteOpprtunity() }
@@ -96,8 +96,8 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func presentAddProductScreen() {
-        self.router.presentAddProductScreen(opportunityID: opportunityID ?? ""){ didSave in
-            if didSave{
+        self.router.presentAddProductScreen(opportunityID: opportunityID ?? "") { didSave in
+            if didSave {
                 ToastView.show(text: Labels.productSuccessText, style: .success)
             }
         }

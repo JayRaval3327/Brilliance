@@ -12,7 +12,7 @@ struct OpportunityDetailsScene: Scene {
     private let clientId: String
     private let onDelete: (_ didDelete: Bool, _ controller: UIViewController) -> Void
     
-    init(clientId : String,
+    init(clientId: String,
          opportunityId: String,
          onDelete: @escaping (Bool, UIViewController) -> Void
     ) {
@@ -29,13 +29,9 @@ struct OpportunityDetailsScene: Scene {
                    using factory: SceneFactory) {
         let router = DefaultOpportunityDetailsRouter(controller: controller, factory: factory)
         
-        let viewModel = OpportunityDetailsViewModel(clientId: clientId, opportunityId: opportunityId, router: router)
-        { [weak controller] result in
+        let viewModel = OpportunityDetailsViewModel(clientId: clientId, opportunityId: opportunityId, router: router) { [weak controller] success in
             guard let controller else { return }
-            switch result {
-            case .delete(let success):
-                self.onDelete(success, controller)
-            }
+            self.onDelete(success, controller)
         }
         controller.viewModel = viewModel
     }

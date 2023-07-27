@@ -12,14 +12,14 @@ import MaisonKitUI
 struct ScrollableTabView<Item: Identifiable, Content: View>: View {
     private let items: [Item]
     private let showIndicators: Bool
-    @ViewBuilder private let viewForItem: (Item) -> Content
+    private let viewForItem: (Item) -> Content
     private let onItemSelected: (Item) -> Void
     private let showDivider: Bool
     
     init(items: [Item],
          showIndicators: Bool = false,
          showDivider: Bool = false,
-         viewForItem: @escaping (Item) -> Content,
+         @ViewBuilder viewForItem: @escaping (Item) -> Content,
          onItemSelected: @escaping (Item) -> Void) {
         self.items = items
         self.showIndicators = showIndicators

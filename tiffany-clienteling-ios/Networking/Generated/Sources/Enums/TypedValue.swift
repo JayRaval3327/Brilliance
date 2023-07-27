@@ -15,6 +15,7 @@ enum TypedValue: Codable, Equatable {
     case typedValueMultiPicklist(TypedValueMultiPicklist)
     case typedValueMultiText(TypedValueMultiText)
     case typedValueNumber(TypedValueNumber)
+    case typedValuePercentage(TypedValuePercentage)
     case typedValuePicklist(TypedValuePicklist)
     case typedValueText(TypedValueText)
 
@@ -42,6 +43,8 @@ enum TypedValue: Codable, Equatable {
                 self = try .typedValueMultiText(TypedValueMultiText(from: decoder))
             case "number":
                 self = try .typedValueNumber(TypedValueNumber(from: decoder))
+            case "percentage":
+                self = try .typedValuePercentage(TypedValuePercentage(from: decoder))
             case "picklist":
                 self = try .typedValuePicklist(TypedValuePicklist(from: decoder))
             case "text":
@@ -69,6 +72,8 @@ enum TypedValue: Codable, Equatable {
             case .typedValueMultiText(let wrapped):
                 try wrapped.encode(to: encoder)
             case .typedValueNumber(let wrapped):
+                try wrapped.encode(to: encoder)
+            case .typedValuePercentage(let wrapped):
                 try wrapped.encode(to: encoder)
             case .typedValuePicklist(let wrapped):
                 try wrapped.encode(to: encoder)

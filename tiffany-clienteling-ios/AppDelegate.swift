@@ -29,6 +29,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module { self.networkAdapter as TransactionAdapter }
         Module { self.networkAdapter as LocalizationAdapter }
         Module { self.networkAdapter as ClientAddressBookAdapter }
+        Module { self.networkAdapter as DashboardAdapter }
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
     }
 

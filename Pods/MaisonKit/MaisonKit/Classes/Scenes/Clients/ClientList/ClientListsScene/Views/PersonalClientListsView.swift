@@ -55,6 +55,6 @@ public struct PersonalClientListsView<EmptyListsView: View>: View {
         .buttonStyle(PlainButtonStyle())
         .animation(.spring(), value: self.isEditing) // For animating the edit mode in or out
         .animation(.spring(), value: self.clientLists.count) // For animating deleting a client list
-        .styleAsListRow(includeDivider: true)
+        .styleAsListRow(includeDivider: clientList.id != self.clientLists.last?.id)
     }
 }

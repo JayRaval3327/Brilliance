@@ -79,6 +79,7 @@
 		<string>Santral-Regular.ttf</string>
 		<string>Santral-Bold.ttf</string>
 		<string>Santral-SemiBold.ttf</string>
+		<string>SterlingText-Roman.otf</string>
 	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>

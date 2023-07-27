@@ -33,6 +33,16 @@ final class OpportunityProductDetailsViewController: StylableViewController<Oppo
         self.title = Labels.title
         self.isModalInPresentation = true
         self.configureTrailingBarButtons()
+        self.configureBackButton()
+    }
+    
+    private func configureBackButton() {
+        self.viewModel.$isSaving
+            .sink { [weak self] isEnabled in
+                self?.navigationItem.setHidesBackButton(isEnabled, animated: isEnabled)
+                self?.navigationController?.interactivePopGestureRecognizer?.isEnabled = isEnabled
+            }
+            .store(in: &self.cancellables)
     }
     
     private func configureTrailingBarButtons() {

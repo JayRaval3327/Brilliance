@@ -7,10 +7,12 @@ import MaisonKitUI
 struct ClientAwarenessView: View {
 
     private enum Labels {
+        // swiftlint:disable line_length
         static let errorBannerTitle = MKLocalizedString("client-awareness.view.banner.title",
                                                               comment: "A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings")
         static let screenHeadingTitle = MKLocalizedString("client-awareness.view.heading.title",
                                                               comment: "The title that details the client awareness function about contacting client when a change is made to their bookings")
+        // swiftlint:enable line_length
         static let buttonDontNotifyTitle = MKLocalizedString("client-awareness.view.button-action-row.dont-notify.title",
                                                               comment: "The title of a selectable button that is used to not notify the client about the appointment changes")
         static let buttonDontNotifyDesc = MKLocalizedString("client-awareness.view.button-action-row.dont-notify.description",

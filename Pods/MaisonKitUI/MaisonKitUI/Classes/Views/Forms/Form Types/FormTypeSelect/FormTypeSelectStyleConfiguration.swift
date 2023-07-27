@@ -22,7 +22,8 @@ public struct FormTypeSelectStyleConfiguration {
                 badge: String? = nil,
                 tag: (any View)? = nil) {
         self.selectIcon = SelectIcon()
-        self.title = Title(title: title, badge: badge)
+        self.title = Title(title: title)
+        self.badge = badge.map { TitleBadge(badge: $0) }
         self.subtitle = subtitle.map { Subtitle(subtitle: $0) }
         self.image = image.map { Image(content: $0) }
         self.tag = tag.map { Tag(content: $0) }
@@ -54,16 +55,10 @@ public struct FormTypeSelectStyleConfiguration {
     /// The row title with the badge next to it
     public struct Title: View {
         let title: String
-        let badge: String?
 
         public var body: some View {
-            HStack(spacing: 1) {
-                Text.title(self.title)
-                    .lineLimit(1)
-                if let badge {
-                    Badge(value: badge)
-                }
-            }
+            Text.title(self.title)
+                .lineLimit(1)
         }
     }
 
@@ -86,6 +81,15 @@ public struct FormTypeSelectStyleConfiguration {
         }
     }
 
+    /// The badge view
+    public struct TitleBadge: View {
+        let badge: String
+
+        public var body: some View {
+            Badge(value: self.badge)
+        }
+    }
+
     /// The select icon
     public let selectIcon: SelectIcon
 
@@ -100,4 +104,7 @@ public struct FormTypeSelectStyleConfiguration {
 
     /// The subtitle view
     public var subtitle: Subtitle?
+
+    /// The badge view
+    public var badge: TitleBadge?
 }
