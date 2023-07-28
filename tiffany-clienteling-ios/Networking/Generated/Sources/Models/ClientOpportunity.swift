@@ -8,7 +8,7 @@ import Foundation
 
 struct ClientOpportunity: Codable, Equatable {
 
-    let amount: Double?
+    let amount: Price?
     let closeDate: UTCDate
     let description: String?
     let id: String
@@ -28,7 +28,7 @@ struct ClientOpportunity: Codable, Equatable {
         case type = "type"
     }
 
-    init(amount: Double? = nil, closeDate: UTCDate, description: String? = nil, id: String, lostReason: String? = nil, name: String, stageName: String? = nil, type: String? = nil) {
+    init(amount: Price? = nil, closeDate: UTCDate, description: String? = nil, id: String, lostReason: String? = nil, name: String, stageName: String? = nil, type: String? = nil) {
         self.amount = amount
         self.closeDate = closeDate
         self.description = description
@@ -41,7 +41,7 @@ struct ClientOpportunity: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.mkDecodeIfPresent(Double.self, forKey: .amount)
+        self.amount = try container.mkDecodeIfPresent(Price.self, forKey: .amount)
         self.closeDate = try container.mkDecode(UTCDate.self, forKey: .closeDate)
         self.description = try container.mkDecodeIfPresent(String.self, forKey: .description)
         self.id = try container.mkDecode(String.self, forKey: .id)

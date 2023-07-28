@@ -15,9 +15,9 @@ public protocol TemplateSelectionRouter {
                                   selectedLanguageId: TemplateLanguage.ID?,
                                   onSelectLanguage: @escaping (TemplateLanguage.ID) -> Void)
     
-    func presentReasonsSelection(reasons: [OutreachReason],
-                                  selectedReasonId: OutreachReason.ID?,
-                                  onSelectReason: @escaping (OutreachReason.ID) -> Void)
+    func presentReasonsSelection(reasonsDisplayable: ReasonsDisplayable,
+                                  selectedReason: String,
+                                  onSelectReason: @escaping (String) -> Void)
 
     // swiftlint:disable function_parameter_count
     /// Present the outreach message form scene
@@ -86,18 +86,18 @@ final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewControll
         self.push(controller)
     }
     
-    func presentReasonsSelection(reasons: [OutreachReason], selectedReasonId: OutreachReason.ID?, onSelectReason: @escaping (OutreachReason.ID) -> Void) {
+    func presentReasonsSelection(reasonsDisplayable: ReasonsDisplayable, selectedReason: String, onSelectReason: @escaping (String) -> Void) {
 
         let title =  MKLocalizedString("outreach-selection.navigation-bar.title",
                                        comment: "Title shown in the navigation bar of the outreach selection screen")
-        let items = reasons.map { SelectionListItem(id: $0.id, title: $0.name) }
+        let items = reasonsDisplayable.reasons.map { SelectionListItem(id: $0.code, title: $0.displayName) }
         let scene = SelectionListScene.singleSelectionListScene(items: items,
-                                                                selection: selectedReasonId,
+                                                                selection: selectedReason,
                                                                 title: title,
-                                                                doneButtonTitle: "Done") { controller, selectedReasonID in
+                                                                doneButtonTitle: "Done") { controller, selectedReason in
             controller.navigationController?.popViewController(animated: true)
-            if let selectedReasonID {
-                onSelectReason(selectedReasonID)
+            if let selectedReason {
+                onSelectReason(selectedReason)
             }
         }
         let controller = self.factory.createViewController(scene)

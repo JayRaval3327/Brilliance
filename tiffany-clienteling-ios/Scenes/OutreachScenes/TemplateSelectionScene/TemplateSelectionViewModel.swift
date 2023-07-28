@@ -14,9 +14,9 @@ struct TemplateSelectionData: Equatable {
     /// The selected language to filter templates by.
     let selectedLanguage: TemplateLanguage
     /// The selected reason for the outreach.
-    let availableReasons: [OutreachReason]
+    let availableReasons: [OutreachReasons]
     
-    let selectedReason: OutreachReason
+    let selectedReason: OutreachReasons
 }
 
 /// A view-model to handle the retrieval and display of templates.
@@ -37,12 +37,14 @@ final class TemplateSelectionViewModel: ObservableObject {
     /// The router for this viewmodel.
     private let router: TemplateSelectionRouter
     
+    @Inject private var adapter: TemplateSelectionAdapter
+    
     /// Holds the currently selected language ID. This is used to filter templates.
     @Published var selectedLanguageId: TemplateLanguage.ID = TemplateLanguage.allLanguages.code
     /// Holds the currently selected template ID. This is used to show the correct text in the next screen.
     @Published var selectedTemplateId: Template.ID? = Template.blankTemplate.id
     
-    @Published var selectedReasonID: OutreachReason.ID = OutreachReason.selectedReason.id
+    @Published var selectedReason: String = ""
     
     /// Holds the current representation of the UI.
     @Published private(set) var templateData: ResultState<TemplateSelectionData, ErrorDisplayable> = .waiting
@@ -77,7 +79,7 @@ final class TemplateSelectionViewModel: ObservableObject {
             .map { [weak self] selectedLanguageId, originalData in
                 guard let self = self else{ return originalData }
                 return self.handleReasonLanguageChanges(selectedLanguageID: selectedLanguageId,
-                                                        selectedReasonID: self.selectedReasonID,
+                                                        selectedReason: self.selectedReason,
                                                         originalData: originalData)
             }
             .handleEvents(receiveOutput: { [weak self] templateSelectionData in
@@ -97,12 +99,12 @@ final class TemplateSelectionViewModel: ObservableObject {
     private func setupSelectedReasonSubscription(){
         let originalData = self.originalTemplateData.compactMap { $0 }
         
-        self.$selectedReasonID
+        self.$selectedReason
             .combineLatest(originalData) // combine with the original non-nil source
-            .map { [weak self] selectedReasonId, originalData in
+            .map { [weak self] selectedReason, originalData in
                 guard let self = self else{ return originalData }
                 return self.handleReasonLanguageChanges(selectedLanguageID: self.selectedLanguageId,
-                                                        selectedReasonID: selectedReasonId,
+                                                        selectedReason: selectedReason,
                                                         originalData: originalData)
             }
             .map { .found($0) }
@@ -110,9 +112,9 @@ final class TemplateSelectionViewModel: ObservableObject {
             .store(in: &self.cancellables)
     }
     
-    private func handleReasonLanguageChanges(selectedLanguageID: TemplateLanguage.ID, selectedReasonID : OutreachReason.ID, originalData: TemplateSelectionData) -> TemplateSelectionData{
+    private func handleReasonLanguageChanges(selectedLanguageID: TemplateLanguage.ID, selectedReason : String, originalData: TemplateSelectionData) -> TemplateSelectionData{
         
-        let selectedReason = originalData.availableReasons.first { $0.code == selectedReasonID}
+        let selectedReason = originalData.availableReasons.first { $0.code == selectedReason}
         
         // If we selected all languages, no filtering just return the original server data
         if selectedLanguageId == TemplateLanguage.allLanguages.code {
@@ -120,7 +122,7 @@ final class TemplateSelectionViewModel: ObservableObject {
                                          availableLanguages: originalData.availableLanguages,
                                          selectedLanguage: originalData.selectedLanguage,
                                          availableReasons: originalData.availableReasons,
-                                         selectedReason: selectedReason ?? .selectedReason)
+                                         selectedReason: selectedReason ?? originalData.availableReasons[0])
         }
         // Get the templates based on the language we have chosen and the available supported template types
         let availableTemplates = originalData.availableTemplates.filter {
@@ -133,37 +135,56 @@ final class TemplateSelectionViewModel: ObservableObject {
                                      availableLanguages: originalData.availableLanguages,
                                      selectedLanguage: selectedLanguage ?? .allLanguages,
                                      availableReasons: originalData.availableReasons,
-                                     selectedReason: selectedReason ?? .selectedReason)
+                                     selectedReason: selectedReason ?? originalData.availableReasons[0])
     }
     
     /// Fetches all templates and languages available, and updates the published variables to the fetched values
-    func fetchTemplatesAndLanguages() {
+    func fetchReasonTemplatesAndLanguages() {
         guard case .waiting = self.templateData else {
             return
         }
-        self.getTemplates()
+        
+        let reasonsPublisher = self.adapter.getReasons().mapErrorToResult { error in
+            return .failure(ErrorDisplayable(error))
+        }
+
+        let templatesPublisher = self.getTemplates().mapErrorToResult { error in
+            return .failure(ErrorDisplayable(error))
+        }
+
+        let combinedPublisher = Publishers.Zip(templatesPublisher, reasonsPublisher)
+
+        combinedPublisher
             .handleEvents(receiveSubscription: { [weak self] _ in
                 self?.templateData = .loading(nil)
             })
-            .mapErrorToResult { .failure(ErrorDisplayable($0)) }
-            .sink(receiveValue: { [weak self] result in
-                switch result {
-                case .failure(let error):
-                    self?.templateData = .failed(error)
-                case .success(let displayable):
-                    let contentTypes = self?.outreachFlowItem.type.supportedContentTypes ?? []
-                    let templates = displayable.templates.filter {
-                        contentTypes.contains($0.contentType) || $0.skipsFiltering
-                    }
-                    self?.originalTemplateData.send(TemplateSelectionData(
-                        availableTemplates: templates,
-                        availableLanguages: displayable.languages,
-                        selectedLanguage: .allLanguages,
-                        availableReasons: OutreachReason.availableReasons,
-                        selectedReason: .selectedReason
-                    ))
+            .sink(receiveValue: { [weak self] templatesResult, reasonsResult in
+            // Handle the combined values
+            switch (templatesResult, reasonsResult) {
+            case (.success(let templateDisplayable), .success(let reasonsDisplayable)):
+                let contentTypes = self?.outreachFlowItem.type.supportedContentTypes ?? []
+                let templates = templateDisplayable.templates.filter {
+                    contentTypes.contains($0.contentType) || $0.skipsFiltering
                 }
-            }).store(in: &self.cancellables)
+
+                self?.originalTemplateData.send(TemplateSelectionData(
+                    availableTemplates: templates,
+                    availableLanguages: templateDisplayable.languages,
+                    selectedLanguage: .allLanguages,
+                    availableReasons: reasonsDisplayable.reasons,
+                    selectedReason: reasonsDisplayable.reasons[0]
+                ))
+
+                break
+            case (.failure(let templatesError), .success):
+                self?.templateData = .failed(templatesError)
+            case (.success, .failure(let reasonsError)):
+                self?.templateData = .failed(reasonsError)
+            case (.failure(let templatesError), .failure(_)):
+                self?.templateData = .failed(templatesError)
+            }
+        }).store(in: &self.cancellables)
+
     }
     
     func didTapLanguages() {
@@ -175,9 +196,9 @@ final class TemplateSelectionViewModel: ObservableObject {
     }
     
     func didTapReasons() {
-        self.router.presentReasonsSelection(reasons: self.templateData.value?.availableReasons ?? [],
-                                            selectedReasonId: self.selectedReasonID) { [weak self] reasonID in
-            self?.selectedReasonID = reasonID
+        self.router.presentReasonsSelection(reasonsDisplayable: ReasonsDisplayable(reasons: self.originalTemplateData.value!.availableReasons),
+                                            selectedReason: self.selectedReason) { [weak self] reason in
+            self?.selectedReason = reason
         }
     }
     

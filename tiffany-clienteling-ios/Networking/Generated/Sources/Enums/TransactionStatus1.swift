@@ -8,6 +8,7 @@ import Foundation
 
 /// Transaction current status.
 enum TransactionStatus1: String, Codable, Equatable, CaseIterable {
+    case unknown = "unknown"
     case draft = "draft"
     case activated = "activated"
     case cancelled = "cancelled"

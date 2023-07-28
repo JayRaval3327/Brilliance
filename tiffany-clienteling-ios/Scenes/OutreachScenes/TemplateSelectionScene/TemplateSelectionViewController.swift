@@ -33,7 +33,7 @@ final class TemplateSelectionViewController: StylableViewController<TemplateSele
         super.viewDidLoad()
         self.title = Labels.navigationBarTitle
         self.addNavigationItems()
-        self.viewModel.fetchTemplatesAndLanguages()
+        self.viewModel.fetchReasonTemplatesAndLanguages()
     }
 
     private func addNavigationItems() {

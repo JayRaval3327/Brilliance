@@ -11,7 +11,7 @@ struct TransactionItemV21: Codable, Equatable {
     struct TransactionItemV21Price: Codable, Equatable {
 
         /// Item amount excluding the tax.
-        let excludingTax: Price
+        let excludingTax: Price?
         /// Item amount including the tax.
         let includingTax: Price
 
@@ -20,14 +20,14 @@ struct TransactionItemV21: Codable, Equatable {
             case includingTax = "includingTax"
         }
 
-        init(excludingTax: Price, includingTax: Price) {
+        init(excludingTax: Price? = nil, includingTax: Price) {
             self.excludingTax = excludingTax
             self.includingTax = includingTax
         }
 
         init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            self.excludingTax = try container.mkDecode(Price.self, forKey: .excludingTax)
+            self.excludingTax = try container.mkDecodeIfPresent(Price.self, forKey: .excludingTax)
             self.includingTax = try container.mkDecode(Price.self, forKey: .includingTax)
         }
     }
@@ -56,7 +56,7 @@ struct TransactionItemV21: Codable, Equatable {
     }
 
     let attributes: TransactionItemAttributes
-    let availability: ProductAvailabilityTag
+    let availability: ProductAvailabilityTag?
     let category: Category
     /// Image of product.
     let image: URL?
@@ -67,7 +67,7 @@ struct TransactionItemV21: Codable, Equatable {
     let quantity: Int
     /// ID of the product.
     let sku: String
-    let tax: TransactionItemV21Tax
+    let tax: TransactionItemV21Tax?
 
     enum CodingKeys: String, CodingKey {
         case attributes = "attributes"
@@ -81,7 +81,7 @@ struct TransactionItemV21: Codable, Equatable {
         case tax = "tax"
     }
 
-    init(attributes: TransactionItemAttributes, availability: ProductAvailabilityTag, category: Category, image: URL? = nil, name: String, price: TransactionItemV21Price, quantity: Int, sku: String, tax: TransactionItemV21Tax) {
+    init(attributes: TransactionItemAttributes, availability: ProductAvailabilityTag? = nil, category: Category, image: URL? = nil, name: String, price: TransactionItemV21Price, quantity: Int, sku: String, tax: TransactionItemV21Tax? = nil) {
         self.attributes = attributes
         self.availability = availability
         self.category = category
@@ -96,13 +96,13 @@ struct TransactionItemV21: Codable, Equatable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.attributes = try container.mkDecode(TransactionItemAttributes.self, forKey: .attributes)
-        self.availability = try container.mkDecode(ProductAvailabilityTag.self, forKey: .availability)
+        self.availability = try container.mkDecodeIfPresent(ProductAvailabilityTag.self, forKey: .availability)
         self.category = try container.mkDecode(Category.self, forKey: .category)
         self.image = try container.mkDecodeIfPresent(URL.self, forKey: .image)
         self.name = try container.mkDecode(String.self, forKey: .name)
         self.price = try container.mkDecode(TransactionItemV21Price.self, forKey: .price)
         self.quantity = try container.mkDecode(Int.self, forKey: .quantity)
         self.sku = try container.mkDecode(String.self, forKey: .sku)
-        self.tax = try container.mkDecode(TransactionItemV21Tax.self, forKey: .tax)
+        self.tax = try container.mkDecodeIfPresent(TransactionItemV21Tax.self, forKey: .tax)
     }
 }

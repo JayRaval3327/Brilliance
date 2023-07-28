@@ -6,28 +6,20 @@
 
 import Foundation
 
-struct OutreachTemplates1: Codable, Equatable {
+struct OutreachReasonsResponse: Codable, Equatable {
 
-    let languages: [TemplateLanguages]
     let reasons: [OutreachReasons]
-    let templates: [OutreachTemplatesContent]
 
     enum CodingKeys: String, CodingKey {
-        case languages = "languages"
         case reasons = "reasons"
-        case templates = "templates"
     }
 
-    init(languages: [TemplateLanguages], reasons: [OutreachReasons], templates: [OutreachTemplatesContent]) {
-        self.languages = languages
+    init(reasons: [OutreachReasons]) {
         self.reasons = reasons
-        self.templates = templates
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.languages = try container.mkDecode([TemplateLanguages].self, forKey: .languages)
         self.reasons = try container.mkDecode([OutreachReasons].self, forKey: .reasons)
-        self.templates = try container.mkDecode([OutreachTemplatesContent].self, forKey: .templates)
     }
 }
