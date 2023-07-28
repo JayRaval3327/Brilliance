@@ -6,24 +6,24 @@
 
 import Foundation
 
-struct ScanProductResponse: Codable, Equatable {
+struct OutreachReasons: Codable, Equatable {
 
-    let product: Product
-    let quantity: Int
+    let code: String
+    let displayName: String
 
     enum CodingKeys: String, CodingKey {
-        case product = "product"
-        case quantity = "quantity"
+        case code = "code"
+        case displayName = "displayName"
     }
 
-    init(product: Product, quantity: Int) {
-        self.product = product
-        self.quantity = quantity
+    init(code: String, displayName: String) {
+        self.code = code
+        self.displayName = displayName
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.product = try container.mkDecode(Product.self, forKey: .product)
-        self.quantity = try container.mkDecode(Int.self, forKey: .quantity)
+        self.code = try container.mkDecode(String.self, forKey: .code)
+        self.displayName = try container.mkDecode(String.self, forKey: .displayName)
     }
 }

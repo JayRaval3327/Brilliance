@@ -12,6 +12,7 @@ struct CreateStandardInteraction: Codable, Equatable {
     let clientId: String
     let datetime: ISO8601DateTime
     let metadata: InteractionV3CreationMetadata
+    let reason: String?
     let type: StandardInteractionType
 
     enum CodingKeys: String, CodingKey {
@@ -19,14 +20,16 @@ struct CreateStandardInteraction: Codable, Equatable {
         case clientId = "clientId"
         case datetime = "datetime"
         case metadata = "metadata"
+        case reason = "reason"
         case type = "type"
     }
 
-    init(channel: StandardInteractionChannel, clientId: String, datetime: ISO8601DateTime, metadata: InteractionV3CreationMetadata, type: StandardInteractionType) {
+    init(channel: StandardInteractionChannel, clientId: String, datetime: ISO8601DateTime, metadata: InteractionV3CreationMetadata, reason: String? = nil, type: StandardInteractionType) {
         self.channel = channel
         self.clientId = clientId
         self.datetime = datetime
         self.metadata = metadata
+        self.reason = reason
         self.type = type
     }
 
@@ -36,6 +39,7 @@ struct CreateStandardInteraction: Codable, Equatable {
         self.clientId = try container.mkDecode(String.self, forKey: .clientId)
         self.datetime = try container.mkDecode(ISO8601DateTime.self, forKey: .datetime)
         self.metadata = try container.mkDecode(InteractionV3CreationMetadata.self, forKey: .metadata)
+        self.reason = try container.mkDecodeIfPresent(String.self, forKey: .reason)
         self.type = try container.mkDecode(StandardInteractionType.self, forKey: .type)
     }
 }

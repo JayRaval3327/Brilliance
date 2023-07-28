@@ -76,7 +76,9 @@ final class TemplateSelectionViewModel: ObservableObject {
             .combineLatest(originalData) // combine with the original non-nil source
             .map { [weak self] selectedLanguageId, originalData in
                 guard let self = self else{ return originalData }
-                return self.handleReasonLanguageChanges(originalData: originalData)
+                return self.handleReasonLanguageChanges(selectedLanguageID: selectedLanguageId,
+                                                        selectedReasonID: self.selectedReasonID,
+                                                        originalData: originalData)
             }
             .handleEvents(receiveOutput: { [weak self] templateSelectionData in
                 // If the newly-filtered templates don't have the selected template
@@ -99,16 +101,18 @@ final class TemplateSelectionViewModel: ObservableObject {
             .combineLatest(originalData) // combine with the original non-nil source
             .map { [weak self] selectedReasonId, originalData in
                 guard let self = self else{ return originalData }
-                return self.handleReasonLanguageChanges(originalData: originalData)
+                return self.handleReasonLanguageChanges(selectedLanguageID: self.selectedLanguageId,
+                                                        selectedReasonID: selectedReasonId,
+                                                        originalData: originalData)
             }
             .map { .found($0) }
             .weakAssign(to: \.templateData, on: self)
             .store(in: &self.cancellables)
     }
     
-    private func handleReasonLanguageChanges(originalData: TemplateSelectionData) -> TemplateSelectionData{
+    private func handleReasonLanguageChanges(selectedLanguageID: TemplateLanguage.ID, selectedReasonID : OutreachReason.ID, originalData: TemplateSelectionData) -> TemplateSelectionData{
         
-        let selectedReason = originalData.availableReasons.first { $0.code == self.selectedReasonID}
+        let selectedReason = originalData.availableReasons.first { $0.code == selectedReasonID}
         
         // If we selected all languages, no filtering just return the original server data
         if selectedLanguageId == TemplateLanguage.allLanguages.code {
@@ -123,7 +127,7 @@ final class TemplateSelectionViewModel: ObservableObject {
             $0.languageCode == selectedLanguageId || $0.skipsFiltering
         }
         
-        let selectedLanguage = originalData.availableLanguages.first { $0.code == self.selectedLanguageId }
+        let selectedLanguage = originalData.availableLanguages.first { $0.code == selectedLanguageID }
         
         return TemplateSelectionData(availableTemplates: availableTemplates,
                                      availableLanguages: originalData.availableLanguages,

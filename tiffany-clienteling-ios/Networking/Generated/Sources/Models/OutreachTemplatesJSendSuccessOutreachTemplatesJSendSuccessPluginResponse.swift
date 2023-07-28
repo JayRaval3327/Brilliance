@@ -9,7 +9,7 @@ import Foundation
 struct OutreachTemplatesJSendSuccessOutreachTemplatesJSendSuccessPluginResponse: Codable, Equatable {
 
     let actionId: String
-    let result: OutreachTemplates
+    let result: OutreachTemplates1
     let source: String
 
     enum CodingKeys: String, CodingKey {
@@ -18,7 +18,7 @@ struct OutreachTemplatesJSendSuccessOutreachTemplatesJSendSuccessPluginResponse:
         case source = "source"
     }
 
-    init(actionId: String, result: OutreachTemplates, source: String) {
+    init(actionId: String, result: OutreachTemplates1, source: String) {
         self.actionId = actionId
         self.result = result
         self.source = source
@@ -27,7 +27,7 @@ struct OutreachTemplatesJSendSuccessOutreachTemplatesJSendSuccessPluginResponse:
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.actionId = try container.mkDecode(String.self, forKey: .actionId)
-        self.result = try container.mkDecode(OutreachTemplates.self, forKey: .result)
+        self.result = try container.mkDecode(OutreachTemplates1.self, forKey: .result)
         self.source = try container.mkDecode(String.self, forKey: .source)
     }
 }

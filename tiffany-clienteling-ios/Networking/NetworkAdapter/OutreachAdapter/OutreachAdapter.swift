@@ -84,7 +84,7 @@ extension ClientOutreachChannel.ClientOutreachChannelSupportedTemplateTypes {
 }
 
 extension TemplatesDisplayable {
-    init(_ templateResponse: OutreachTemplates, placeholders: [TemplatePlaceholder] = [], localTemplates: [Template] = []) {
+    init(_ templateResponse: OutreachTemplates1, placeholders: [TemplatePlaceholder] = [], localTemplates: [Template] = [], reasons: [OutreachReasons] = []) {
         var templates = templateResponse.templates.map {
             Template(
                 id: $0.id,

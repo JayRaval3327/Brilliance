@@ -14,7 +14,8 @@ struct StandardInteraction: Codable, Equatable {
     let clientId: String
     let datetime: ISO8601DateTime
     let id: String
-    let metadata: InteractionV3Metadata
+    let metadata: InteractionV3Metadata1
+    let reason: String?
     let shouldValidate: Bool
     let type: StandardInteractionType
 
@@ -26,11 +27,12 @@ struct StandardInteraction: Codable, Equatable {
         case datetime = "datetime"
         case id = "id"
         case metadata = "metadata"
+        case reason = "reason"
         case shouldValidate = "shouldValidate"
         case type = "type"
     }
 
-    init(advisorName: String, advisorStore: Store, channel: StandardInteractionChannel, clientId: String, datetime: ISO8601DateTime, id: String, metadata: InteractionV3Metadata, shouldValidate: Bool, type: StandardInteractionType) {
+    init(advisorName: String, advisorStore: Store, channel: StandardInteractionChannel, clientId: String, datetime: ISO8601DateTime, id: String, metadata: InteractionV3Metadata1, reason: String? = nil, shouldValidate: Bool, type: StandardInteractionType) {
         self.advisorName = advisorName
         self.advisorStore = advisorStore
         self.channel = channel
@@ -38,6 +40,7 @@ struct StandardInteraction: Codable, Equatable {
         self.datetime = datetime
         self.id = id
         self.metadata = metadata
+        self.reason = reason
         self.shouldValidate = shouldValidate
         self.type = type
     }
@@ -50,7 +53,8 @@ struct StandardInteraction: Codable, Equatable {
         self.clientId = try container.mkDecode(String.self, forKey: .clientId)
         self.datetime = try container.mkDecode(ISO8601DateTime.self, forKey: .datetime)
         self.id = try container.mkDecode(String.self, forKey: .id)
-        self.metadata = try container.mkDecode(InteractionV3Metadata.self, forKey: .metadata)
+        self.metadata = try container.mkDecode(InteractionV3Metadata1.self, forKey: .metadata)
+        self.reason = try container.mkDecodeIfPresent(String.self, forKey: .reason)
         self.shouldValidate = try container.mkDecode(Bool.self, forKey: .shouldValidate)
         self.type = try container.mkDecode(StandardInteractionType.self, forKey: .type)
     }
