@@ -175,7 +175,7 @@
 
 "opportunity.product.navigationBar.title" = "Opportunity Products";
 
-"opportunity.product.navigationBar.trailing.done.title" = "Done";
+"opportunity.product.navigationBar.trailing.cancel.title" = "Cancel";
 
 "opportunity.product.navigationBar.trailing.save.title" = "Save";
 

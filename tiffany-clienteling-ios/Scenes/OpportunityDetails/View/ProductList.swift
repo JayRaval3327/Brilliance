@@ -64,7 +64,6 @@ struct ProductList: View {
     @ViewBuilder
     private func buildProductsList(products: [ProductOpportunityDisplayable]) -> some View {
         self.buildProductsListHeader(title: String(format: Labels.productsQuantityTitle, products.count), addButtonTitle: isEditable ? Labels.addProductButtonTitle : Labels.editProductButtonTitle)
-            
         MKList {
             ForEach(Array(zip(products.indices, products)), id: \.1.id) { index, product in
                 buildProductItems(product: product, index: index)
@@ -77,7 +76,7 @@ struct ProductList: View {
         StylableGroup("heading") {
             SectionHeaderView(title: title, utilityViews: {
                 TertiaryButton(buttonData: ButtonData(label: addButtonTitle,
-                                                      icon: "icon-add",
+                                                      icon: isEditable ? "icon-add" : "icon-edit",
                                                       action: {
                     self.onPresentAddScreen()
                 }))
@@ -88,7 +87,7 @@ struct ProductList: View {
     
     @ViewBuilder
     private func buildProductItems(product: ProductOpportunityDisplayable, index: Int) -> some View {
-        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "client-row", variant: self.isEditable ? "swipe-left" : nil)) {
+        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "client-row", variant: "swipe-left")) {
             Button(action: {
                 self.onSelectProduct(index)
             },
@@ -99,10 +98,9 @@ struct ProductList: View {
             .contentShape(Rectangle())
             .frame(maxWidth: .infinity, alignment: .leading)
             .styleAsListRow(includeDivider: true)
-            .addSwipeToDelete(if: self.isEditable) {
+            .addSwipeToDelete() {
                 self.onDelete(index)
             }
-            .allowsHitTesting(self.isEditable)
         }
     }
     

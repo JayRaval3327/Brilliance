@@ -12,10 +12,13 @@ import Biodag
 final class OpportunityProductDetailsViewModel: ObservableObject {
     private let router: OpportunityProductDetailsRouter
     private let opportunityID: String
-    private let onDone: () -> Void
+    let performAdd: Bool
+    private let onDone: (_ product: ProductOpportunityDisplayable?,_ update: Bool) -> Void
     var product: ProductOpportunityDisplayable
 
     @Inject private var adapter: OpportunitiesAdapter
+    
+    
 
     @Published private(set) var totalPrice: Double = 0.0
     @Published var isSaving = false
@@ -30,10 +33,12 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
     
     init(router: OpportunityProductDetailsRouter,
          opportunityID: String,
+         performAdd: Bool,
          product: ProductOpportunityDisplayable,
-         onDone: @escaping () -> Void) {
+         onDone: @escaping (_ product: ProductOpportunityDisplayable?,_ update: Bool) -> Void) {
         self.router = router
         self.opportunityID = opportunityID
+        self.performAdd = performAdd
         self.product = product
         self.onDone = onDone
         self.quantity = product.getQuantity()
@@ -54,6 +59,18 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
 
     @MainActor
     func addProductToOpprtunity() async {
+        if !self.performAdd{
+            self.onDone(ProductOpportunityDisplayable(id: product.id,
+                                                      category: product.category,
+                                                      department: product.department,
+                                                      description: product.description,
+                                                      imageURL: product.imageURL,
+                                                      quantity: self.quantity,
+                                                      sku: product.sku,
+                                                      priceWithCurrency: product.priceWithCurrency), true)
+            return
+            
+        }
         self.isSaving = true
         do {
             defer {
@@ -63,7 +80,7 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
                                                                    products: [ProductAddDisplayable(id: self.product.id,
                                                                                                     sku: self.product.sku,
                                                                                                     quantity: self.quantity)]).value
-            self.onDone()
+            self.onDone(nil, false)
         } catch {
             self.isSaving = false
             print(error)

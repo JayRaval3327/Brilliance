@@ -29,7 +29,7 @@ struct OpportunitiyProductsView: View {
     
     var body: some View {
         ProductList(
-            opprtunityProducts: self.viewModel.opprtunityProducts,
+            opprtunityProducts: self.viewModel.opportunityProducts,
             isEditable: true,
             onDelete: viewModel.didTapDeleteProduct(at:),
             onSelectProduct: viewModel.didSelectProduct(at:),

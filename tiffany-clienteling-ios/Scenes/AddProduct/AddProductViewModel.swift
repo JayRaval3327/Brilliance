@@ -13,9 +13,10 @@ import MaisonKit
 final class AddProductViewModel: ObservableObject {
     
     private var opportunityId: String
+    private let performAdd: Bool
     private let router: AddProductRouter
     private let onCancel: () -> Void
-    private let onDone: (_ success: Bool) -> Void
+    private let onDone: (_ product: ProductOpportunityDisplayable?, _ update: Bool) -> Void
     
     @Inject private var adapter: OpportunitiesAdapter
     
@@ -28,10 +29,12 @@ final class AddProductViewModel: ObservableObject {
     }
     
     init(opportunityId: String,
+         performAdd: Bool,
          router: AddProductRouter,
          onCancel: @escaping () -> Void,
-         onDone: @escaping (_ result: Bool) -> Void = { _ in }) {
+         onDone: @escaping (_ product: ProductOpportunityDisplayable?, _ update: Bool) -> Void = { _,_  in }) {
         self.opportunityId = opportunityId
+        self.performAdd = performAdd
         self.router = router
         self.onCancel = onCancel
         self.onDone = onDone
@@ -63,8 +66,10 @@ final class AddProductViewModel: ObservableObject {
             ToastView.show(text: Labels.productSearchFailText, style: .error)
             return
         }
-        self.router.presentProductDetailsScreen(productDisplayable: productDisplayable, opportunityID: opportunityId) { _ in
-            self.onDone(true)
+        self.router.presentProductDetailsScreen(productDisplayable: productDisplayable,
+                                                opportunityID: opportunityId,
+                                                performAdd: self.performAdd) { product, update in
+            self.onDone(product, update)
         }
     }
     

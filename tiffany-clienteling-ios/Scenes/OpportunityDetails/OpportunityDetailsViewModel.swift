@@ -73,12 +73,10 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     
     func presentAddProductScreen() {
         if let productCount = opportunityProducts.value?.count, productCount > 0 {
-            self.router.presentOpportunityProducts(opportunityID: opportunityId) {
-                self.fetchProducts()
-            }
+            self.router.presentOpportunityProducts(opportunityID: opportunityId)
         } else {
-            self.router.presentAddProductScreen(opportunityId: opportunityId ) { didSave in
-                if didSave {
+            self.router.presentAddProductScreen(opportunityId: opportunityId ) { _, update in
+                if !update {
                     ToastView.show(text: Labels.productAddSuccessText, style: .success)
                     self.fetchProducts()
                 }

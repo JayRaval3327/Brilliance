@@ -15,7 +15,7 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     private var opportunityID: String
     private let onCancel: () -> Void
     
-    @Published private(set) var opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable> = .waiting // {
+    @Published private(set) var opportunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable> = .waiting // {
 
     private enum Labels {
         static let opportunityUpdateSuccessText = MKLocalizedString("opprtunity.update.success", comment: "Text to show when the opportunity was updated successfully")
@@ -35,7 +35,6 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     @Published private(set) var productsTitle = "Products"
     
     private var productTask: Task<Void, Never>?
-    private var productDeleteTask: Task<Void, Never>?
     
     @Published var alertContext: AlertContext?
     
@@ -52,19 +51,28 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
     
     func presentAddProductScreen() {
-        self.router.presentAddProductScreen(opportunityId: opportunityID) { didSave in
-            if didSave {
+        self.router.presentAddProductScreen(opportunityId: opportunityID) { product, update in
+            if update {
                 ToastView.show(text: Labels.productAddSuccessText, style: .success)
-                self.fetchOpprtunityProducts()
+                self.fetchOpportunityProducts()
             }
         }
     }
     
     func didSelectProduct(at index: Int) {
-        guard let product = self.opprtunityProducts.value?[index] else {
+        guard let product = self.opportunityProducts.value?[index] else {
             return
         }
-        self.router.pushToProductDetails(productDisplayable: product, opportunityID: opportunityID)
+        self.router.pushToProductDetails(productDisplayable: product, opportunityID: opportunityID, onDone: { [weak self] product, update in
+            if update{
+                if case .found(var array) = self?.opportunityProducts {
+                    if array.indices.contains(index) {
+                        array[index] = product!
+                        self?.opportunityProducts = .found(array)
+                    }
+                }
+            }
+        })
     }
     
     func didTapDeleteProduct(at index: Int) {
@@ -78,37 +86,29 @@ final class OpportunitiyProductsViewModel: ObservableObject {
                                          secondaryButton: confirmButton)
     }
     
-    func fetchOpprtunityProducts() {
-        self.opprtunityProducts = .loading(self.opprtunityProducts.value)
+    func fetchOpportunityProducts() {
+        self.opportunityProducts = .loading(self.opportunityProducts.value)
         self.productTask = Task { @MainActor in
             let stream = self.adapter.fetchOpportunityProducts(opportunityID: self.opportunityID)
                 .mapErrorToResult { .failure(ErrorDisplayable($0)) }
                 .values
             for await result in stream {
-                self.opprtunityProducts = .fromResult(result: result)
+                self.opportunityProducts = .fromResult(result: result)
             }
             self.productTask = nil
         }
     }
     
     private func deleteProductItem(at index: Int) {
-        guard let product = self.opprtunityProducts.value?[index] else {
+        guard let product = self.opportunityProducts.value?[index] else {
             return
         }
-        self.productDeleteTask = Task { @MainActor in
-            do {
-                try await self.adapter.deleteProduct(opportunityID: self.opportunityID,
-                                                     productID: product.id).value
-                self.fetchOpprtunityProducts()
-            } catch {
-                ToastView.show(text: Labels.productDeleteFailText, style: .error)
-            }
-            self.productDeleteTask = nil
+        if case .found(let array) = self.opportunityProducts {
+            self.opportunityProducts = .found(array.filter { $0.id != product.id })
         }
     }
     
     deinit {
         self.productTask?.cancel()
-        self.productDeleteTask?.cancel()
     }
 }

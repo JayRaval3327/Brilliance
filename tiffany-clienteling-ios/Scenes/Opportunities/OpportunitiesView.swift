@@ -58,7 +58,7 @@ struct OpportunitiesView: View {
             self.viewModel.didTapOpportunity(opportunityID: opportunity.id)
         },
                label: {
-            OpportunityItemView(title: opportunity.name, subTitle: opportunity.description ?? "N/A", amount: opportunity.amount ?? 0, tag: opportunity.type ?? "")
+            OpportunityItemView(clientOpportunity: opportunity)
                 .contentShape(Rectangle())
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .styleAsListRow(includeDivider: true)
