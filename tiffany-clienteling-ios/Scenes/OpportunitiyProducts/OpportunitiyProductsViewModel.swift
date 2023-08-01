@@ -66,10 +66,7 @@ final class OpportunitiyProductsViewModel: ObservableObject {
         }
     }
     
-    func didSelectProduct(at index: Int) {
-        guard let product = self.opportunityProducts.value?[index] else {
-            return
-        }
+    func didSelectProduct(product: ProductOpportunityDisplayable) {
         self.router.pushToProductDetails(productDisplayable: product, opportunityID: opportunityID, onDone: { [weak self] product, update in
             if update{
                 if case .found(var array) = self?.opportunityProducts {
@@ -80,10 +77,10 @@ final class OpportunitiyProductsViewModel: ObservableObject {
         })
     }
     
-    func didTapDeleteProduct(at index: Int) {
+    func didTapDeleteProduct(product: ProductOpportunityDisplayable) {
         let confirmButton = AlertContext.Button(title: Labels.alertProductConfirmationDeleteButtonTitle,
                                                 style: .destructive(action: { [weak self] in
-            self?.deleteProductItem(at: index)
+            self?.deleteProductItem(item: product)
         }))
         self.alertContext = AlertContext(title: Labels.alertProductConfirmationDeleteTitle,
                                          message: Labels.alertProductConfirmationDeleteMessage,
@@ -104,10 +101,7 @@ final class OpportunitiyProductsViewModel: ObservableObject {
         }
     }
     
-    private func deleteProductItem(at index: Int) {
-        guard let product = self.opportunityProducts.value?[index] else {
-            return
-        }
+    private func deleteProductItem(item product: ProductOpportunityDisplayable) {
         if case .found(var array) = self.opportunityProducts {
             array.removeElement(element: product)
             self.opportunityProducts = .found(array)

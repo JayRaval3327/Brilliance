@@ -31,8 +31,8 @@ struct OpportunitiyProductsView: View {
         ProductList(
             opprtunityProducts: self.viewModel.opportunityProducts,
             isEditable: true,
-            onDelete: viewModel.didTapDeleteProduct(at:),
-            onSelectProduct: viewModel.didSelectProduct(at:),
+            onDelete: viewModel.didTapDeleteProduct(product:),
+            onSelectProduct: viewModel.didSelectProduct(product:),
             onPresentAddScreen: viewModel.presentAddProductScreen
         )
             .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)

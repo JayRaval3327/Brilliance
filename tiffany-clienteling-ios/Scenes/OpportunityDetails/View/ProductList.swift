@@ -12,8 +12,8 @@ import StylableSwiftUI
 struct ProductList: View {
     
     private var opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>
-    private let onDelete: (Int) -> Void
-    private let onSelectProduct: (_ index: Int) -> Void
+    private let onDelete: (ProductOpportunityDisplayable) -> Void
+    private let onSelectProduct: (_ product: ProductOpportunityDisplayable) -> Void
     private let onPresentAddScreen: () -> Void
     
     private var isEditable: Bool
@@ -33,8 +33,8 @@ struct ProductList: View {
     
     init(opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>,
          isEditable: Bool = false,
-         onDelete: @escaping (Int) -> Void,
-         onSelectProduct: @escaping (_ index: Int) -> Void = {_ in },
+         onDelete: @escaping (ProductOpportunityDisplayable) -> Void,
+         onSelectProduct: @escaping (_ product: ProductOpportunityDisplayable) -> Void = {_ in },
          onPresentAddScreen: @escaping () -> Void) {
         self.opprtunityProducts = opprtunityProducts
         self.isEditable = isEditable
@@ -89,7 +89,7 @@ struct ProductList: View {
     private func buildProductItems(product: ProductOpportunityDisplayable, index: Int) -> some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "client-row", variant: "swipe-left")) {
             Button(action: {
-                self.onSelectProduct(index)
+                self.onSelectProduct(product)
             },
                    label: {
                 ProductItemView(product: product)
@@ -99,7 +99,7 @@ struct ProductList: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .styleAsListRow(includeDivider: true)
             .addSwipeToDelete() {
-                self.onDelete(index)
+                self.onDelete(product)
             }
         }
     }

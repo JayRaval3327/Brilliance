@@ -22,7 +22,7 @@ struct OpportunityDetailsView: View {
             GenericForm.FormView(viewModel: viewModel)
             ProductList(
                 opprtunityProducts: self.viewModel.opportunityProducts,
-                onDelete: viewModel.didTapDeleteProduct(at:),
+                onDelete: viewModel.didTapDeleteProduct(product:),
                 onPresentAddScreen: viewModel.presentAddProductScreen
             )
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)

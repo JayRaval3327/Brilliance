@@ -88,10 +88,10 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         }
     }
     
-    func didTapDeleteProduct(at index: Int) {
+    func didTapDeleteProduct(product: ProductOpportunityDisplayable) {
         let confirmButton = AlertContext.Button(title: Labels.alertProductConfirmationDeleteButtonTitle,
                                                 style: .destructive(action: { [weak self] in
-            self?.deleteProductItem(at: index)
+            self?.deleteProductItem(item: product)
         }))
         self.alertContext = AlertContext(title: Labels.alertProductConfirmationDeleteTitle,
                                          message: Labels.alertProductConfirmationDeleteMessage,
@@ -134,10 +134,7 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         }
     }
     
-    private func deleteProductItem(at index: Int) {
-        guard let product = self.opportunityProducts.value?[index] else {
-            return
-        }
+    private func deleteProductItem(item product: ProductOpportunityDisplayable) {
         self.productDeleteTask = Task { @MainActor in
             do {
                 try await self.adapter.deleteProduct(opportunityID: self.opportunityId,
