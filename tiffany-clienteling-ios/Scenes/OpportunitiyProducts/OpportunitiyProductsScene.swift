@@ -11,10 +11,13 @@ struct OpportunitiyProductsScene: Scene {
     
     private var opportunityID: String
     private let onCancel: ((UIViewController) -> Void)
+    private let onDone: ((Bool) -> Void)
     
     init(opportunityID: String,
+         onDone: @escaping ((Bool) -> Void) = { _ in },
          onCancel: @escaping ((UIViewController) -> Void)) {
         self.opportunityID = opportunityID
+        self.onDone = onDone
         self.onCancel = onCancel
     }
 
@@ -31,7 +34,7 @@ struct OpportunitiyProductsScene: Scene {
             onCancel(controller)
         }
         
-        let viewModel = OpportunitiyProductsViewModel(router: router, opportunityID: opportunityID, onCancel: onCancelAction)
+        let viewModel = OpportunitiyProductsViewModel(router: router, opportunityID: opportunityID, onDone: onDone, onCancel: onCancelAction)
         controller.viewModel = viewModel
     }
 }

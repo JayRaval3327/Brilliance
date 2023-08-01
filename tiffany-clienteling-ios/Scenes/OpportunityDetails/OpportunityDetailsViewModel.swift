@@ -73,7 +73,11 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     
     func presentAddProductScreen() {
         if let productCount = opportunityProducts.value?.count, productCount > 0 {
-            self.router.presentOpportunityProducts(opportunityID: opportunityId)
+            self.router.presentOpportunityProducts(opportunityID: opportunityId){ success in
+                if success{
+                    self.fetchProducts()
+                }
+            }
         } else {
             self.router.presentAddProductScreen(opportunityId: opportunityId ) { _, update in
                 if !update {

@@ -9,7 +9,7 @@ import MaisonKit
 public protocol OpportunityDetailsRouter: GenericFormRouter {
     func presentEditOpportunityScreen(clientId: String, opportunityId: String, onDone: @escaping (Bool, String) -> Void, onDelete: @escaping () -> Void)
     func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
-    func presentOpportunityProducts(opportunityID: String)
+    func presentOpportunityProducts(opportunityID: String, onDone: @escaping (Bool) -> Void)
 }
 
 final class DefaultOpportunityDetailsRouter: Router<OpportunityDetailsViewController>, OpportunityDetailsRouter, DefaultGenericFormPresenterRouter {
@@ -34,8 +34,10 @@ final class DefaultOpportunityDetailsRouter: Router<OpportunityDetailsViewContro
         self.presentModally(controller, animated: true, completion: nil)
     }
     
-    func presentOpportunityProducts(opportunityID: String) {
-        let scene = OpportunitiyProductsScene(opportunityID: opportunityID, onCancel: { controller in
+    func presentOpportunityProducts(opportunityID: String, onDone: @escaping (Bool) -> Void) {
+        let scene = OpportunitiyProductsScene(opportunityID: opportunityID, onDone: { success in
+            onDone(success)
+        } , onCancel: { controller in
             controller.dismiss(animated: true)
         })
         let controller = self.factory.createViewController(scene)
