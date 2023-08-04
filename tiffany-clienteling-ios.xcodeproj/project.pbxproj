@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		371B181D6AB7ECB8FAD11C79 /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 637EBD6A91A31C142520AA4D /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework */; };
+		936098632A7D44CC00C01060 /* MultilineTextField2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 936098622A7D44CC00C01060 /* MultilineTextField2.swift */; };
 		93B212DD2A6EBCFD00FADC18 /* AddProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212A52A6EBCFC00FADC18 /* AddProductView.swift */; };
 		93B212DE2A6EBCFD00FADC18 /* AddProductViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212A62A6EBCFC00FADC18 /* AddProductViewModel.swift */; };
 		93B212DF2A6EBCFD00FADC18 /* AddProductRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212A72A6EBCFC00FADC18 /* AddProductRouter.swift */; };
@@ -1012,6 +1013,7 @@
 		8401523D8F102FF4EBE91525 /* Pods-tiffany-clienteling-ios.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.dev.xcconfig"; sourceTree = "<group>"; };
 		861D721386413DC8D229E8F2 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig"; sourceTree = "<group>"; };
 		8E060B622BCC06A63F2E3212 /* Pods-tiffany-clienteling-ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.release.xcconfig"; sourceTree = "<group>"; };
+		936098622A7D44CC00C01060 /* MultilineTextField2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultilineTextField2.swift; sourceTree = "<group>"; };
 		93B212A52A6EBCFC00FADC18 /* AddProductView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddProductView.swift; sourceTree = "<group>"; };
 		93B212A62A6EBCFC00FADC18 /* AddProductViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddProductViewModel.swift; sourceTree = "<group>"; };
 		93B212A72A6EBCFC00FADC18 /* AddProductRouter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddProductRouter.swift; sourceTree = "<group>"; };
@@ -2242,6 +2244,7 @@
 			isa = PBXGroup;
 			children = (
 				F202E9C72A2361AF0005C741 /* MultilineTextField.swift */,
+				936098622A7D44CC00C01060 /* MultilineTextField2.swift */,
 				F202E9C82A2361AF0005C741 /* OutreachMessageFormView.swift */,
 				F202E9C92A2361AF0005C741 /* KeyboardAdaptive.swift */,
 				F202E9CA2A2361AF0005C741 /* BackgroundScrollViewModifier.swift */,
@@ -4732,6 +4735,7 @@
 				F202E9FE2A2361AF0005C741 /* LanguageSelectionViewController.swift in Sources */,
 				F255D5012A69465A004BE9B7 /* ClientPreferencesTabSectionRecord.swift in Sources */,
 				F255D4E42A69465A004BE9B7 /* ResourceFieldChange.swift in Sources */,
+				936098632A7D44CC00C01060 /* MultilineTextField2.swift in Sources */,
 				F255D3A82A694659004BE9B7 /* ListType.swift in Sources */,
 				F255D4B12A69465A004BE9B7 /* DashboardMultiValueCircularItem.swift in Sources */,
 				F255D64C2A69465B004BE9B7 /* InteractionsControllerDelete.swift in Sources */,
