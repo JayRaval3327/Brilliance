@@ -64,7 +64,7 @@ struct TextView: UIViewRepresentable {
     }
     
     private func makeBoldIfNeeded(word: String) -> NSMutableAttributedString {
-        let font = styleContainer.font(for: "input/title") ?? .systemFont(ofSize: 20)
+        let font = self.styleContainer.font(for: "input/title") ?? .systemFont(ofSize: 20)
         let boldFont = UIFont(descriptor: font.fontDescriptor.withSymbolicTraits(.traitBold)!, size: font.pointSize)
         let boldAttributes = [NSAttributedString.Key.font: boldFont]
         let regularAttributes = [NSAttributedString.Key.font: font]
