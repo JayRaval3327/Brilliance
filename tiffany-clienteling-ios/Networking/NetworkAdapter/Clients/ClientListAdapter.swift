@@ -215,20 +215,22 @@ extension ClientListSections {
                                                                  actions: section.isEditable ? [.createStaticAndDynamicListsMenuAction(sectionID: sectionID)] : [],
                                                                  listTypeIdentifier: sectionID,
                                                                  clientLists: section.clientLists.map {
-                ClientListDisplayable($0, isEditable: section.isEditable)
+                ClientListDisplayable($0)
             })
             return ClientListSectionPresentable(clientListSectionDisplayable: clientListSection,
-                                                builder: section.listLevel == .hq ? .paged() : .featured)
+                                                builder: section.listLevel == .hq ? .paged : .featured)
         }
-        let personalLists = result.clientLists.first { $0.listLevel == .personal }?.clientLists.map { list in
-            ClientListDisplayable(list, isEditable: true)
-        } ?? []
-        self.init(
-            personal: ClientListSectionDisplayable(title: "My Lists",
-                                                   actions: [.createStaticAndDynamicListsMenuAction()],
-                                                   listTypeIdentifier: "personal",
-                                                   clientLists: personalLists),
-            allSections: clientListSections
-        )
+        let personalLists = result.personal.map { ClientListDisplayable($0) }
+        let personal = ClientListSectionDisplayable(title: "My Lists",
+                                                    actions: [.createStaticAndDynamicListsMenuAction()],
+                                                    listTypeIdentifier: "personal",
+                                                    clientLists: personalLists)
+        self.init(personal: personal, allSections: clientListSections)
+    }
+}
+
+extension ClientListsResult {
+    var personal: [ClientList] {
+        self.clientLists.first { $0.listLevel == .personal }?.clientLists ?? []
     }
 }

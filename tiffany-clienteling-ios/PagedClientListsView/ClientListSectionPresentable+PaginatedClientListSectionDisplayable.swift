@@ -33,4 +33,8 @@ public extension ClientListSectionBuilder where Self == PaginatedClientListSecti
     static func paged(numberOfItemsPerPage: Int = 4) -> any ClientListSectionBuilder {
         PaginatedClientListSection(numberOfItemsPerPage: numberOfItemsPerPage)
     }
+    
+    static var paged: any ClientListSectionBuilder {
+        PaginatedClientListSection(numberOfItemsPerPage: 4)
+    }
 }
