@@ -178,11 +178,8 @@ final class OutreachMessageViewModel: ObservableObject {
     
     private func goToNextScreen() {
         if self.shouldPresentInstructions {
-            
-            if self.outreachType == .outlook && !self.assetURLs.isEmpty{
-                let imgTag = "<img src=\(self.assetURLs[0])/></html>"
-//                message = message.replacingOccurrences(of: "</html>", with: imgTag)
-                message = attachAssettoMessage(self.assetURLs[0], in: message)
+            if self.outreachType == .outlook, let assetURL = self.assetURLs.first {
+                self.attachAssettoMessage(assetURL)
             }
             
             let instructionsData = InstructionsData(outreachType: self.outreachType,
@@ -209,13 +206,9 @@ final class OutreachMessageViewModel: ObservableObject {
         }
     }
     
-    private func attachAssettoMessage(_ assetToInsert: URL , in htmlString: String) -> String {
+    private func attachAssettoMessage(_ assetToInsert: URL) {
         let imageTag = "<img src=\(assetToInsert)/>"
-        guard let range = htmlString.range(of: "</html>") else {
-            return htmlString
-        }
-
-        let modifiedHtmlString = htmlString.replacingCharacters(in: range, with: imageTag + "</html>")
-        return modifiedHtmlString
+        guard let range = self.message.range(of: "</html>") else { return }
+        self.message = self.message.replacingCharacters(in: range, with: imageTag + "</html>")
     }
 }
