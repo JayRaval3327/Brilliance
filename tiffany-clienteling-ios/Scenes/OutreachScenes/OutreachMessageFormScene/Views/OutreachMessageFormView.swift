@@ -84,7 +84,7 @@ struct OutreachMessageFormView: View {
     @ViewBuilder
     private func buildMessageField() -> some View {
         FormFieldView(subtitle: Labels.outreachMessageInputMessageTitle, isRequired: self.viewModel.isMessageRequired) {
-            MultilineTextField2(Labels.outreachMessageInputMessagePlaceholder,
+            BoldMultilineTextField(Labels.outreachMessageInputMessagePlaceholder,
                                text: self.$viewModel.message)
                 .frame(minHeight: 22)
         }

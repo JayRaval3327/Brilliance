@@ -1,5 +1,5 @@
 //
-//  MultilineTextField2.swift
+//  BoldMultilineTextField.swift
 //  tiffany-clienteling-ios
 //
 //  Created by Mark Ho on 2023-08-01.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct MultilineTextField2: View {
+struct BoldMultilineTextField: View {
     private let placeholder: String
     private let minimumHeight: Double
 
@@ -41,12 +41,6 @@ struct MultilineTextField2: View {
                 .padding(.top, 12)
                 .disabled(true)
         }
-    }
-}
-
-struct MultilineTextField2_Previews: PreviewProvider {
-    static var previews: some View {
-        MultilineTextField2(text: .constant("Hello World!"))
     }
 }
 
