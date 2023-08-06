@@ -4,7 +4,8 @@
 //
 //  Created by Mark Ho on 2023-08-01.
 //
-
+import StylableSwiftUI
+import MaisonKit
 import SwiftUI
 
 struct BoldMultilineTextField: View {
@@ -47,7 +48,7 @@ struct BoldMultilineTextField: View {
 struct TextView: UIViewRepresentable {
  
     @Binding var text: String
- 
+    @EnvironmentObject private var styleContainer: UIKitStyleContainer
     func makeUIView(context: Context) -> UITextView {
         let textView = UITextView()
         textView.delegate = context.coordinator
@@ -55,14 +56,19 @@ struct TextView: UIViewRepresentable {
         return textView
     }
  
-    func updateUIView(_ uiView: UITextView, context: Context) {
-        let attrs = [NSAttributedString.Key.font: UIFont.boldSystemFont(ofSize: uiView.font?.pointSize ?? 11)]
-        
+    func updateUIView(_ textView: UITextView, context: Context) {
         let boldText = text.components(separatedBy: " ")
-            .map({ isPlaceHolder($0) ? NSMutableAttributedString(string: $0, attributes: attrs) : NSMutableAttributedString(string: $0) })
+            .map { makeBoldIfNeeded(word: $0) }
             .joined(with: " ")
-        
-        uiView.attributedText = boldText
+        textView.attributedText = boldText
+    }
+    
+    private func makeBoldIfNeeded(word: String) -> NSMutableAttributedString {
+        let font = styleContainer.font(for: "input/title") ?? .systemFont(ofSize: 20)
+        let boldFont = UIFont(descriptor: font.fontDescriptor.withSymbolicTraits(.traitBold)!, size: font.pointSize)
+        let boldAttributes = [NSAttributedString.Key.font: boldFont]
+        let regularAttributes = [NSAttributedString.Key.font: font]
+        return NSMutableAttributedString(string: word, attributes: self.isPlaceHolder(word) ? boldAttributes : regularAttributes)
     }
     
     func makeCoordinator() -> Coordinator {
