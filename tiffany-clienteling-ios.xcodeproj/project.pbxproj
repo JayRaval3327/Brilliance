@@ -3953,7 +3953,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\necho ${CONFIGURATION}\nif [ \"${CONFIGURATION}\" == \"Dev\" ]; then\ncp -r \"${PROJECT_DIR}/${PRODUCT_NAME}/Config/Dev/GoogleService-Info-Dev.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelif [ \"${CONFIGURATION}\" == \"Staging\" ] || [ \"${CONFIGURATION}\" == \"Staging Release\" ]; then\ncp -r \"${PROJECT_DIR}/${PRODUCT_NAME}/Config/Staging/GoogleService-Info-Staging.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelse\ncp -r \"${PROJECT_DIR}/${PRODUCT_NAME}/Config/Prod/GoogleService-Info-Prod.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nfi\n";
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\necho ${CONFIGURATION}\nif [ \"${CONFIGURATION}\" == \"Dev\" ] || [ \"${CONFIGURATION}\" == \"Dev Release\" ] ; then\ncp -r \"${PROJECT_DIR}/${PRODUCT_NAME}/Config/Dev/GoogleService-Info-Dev.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelif [ \"${CONFIGURATION}\" == \"Staging\" ] || [ \"${CONFIGURATION}\" == \"Staging Release\" ]; then\ncp -r \"${PROJECT_DIR}/${PRODUCT_NAME}/Config/Staging/GoogleService-Info-Staging.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelse\ncp -r \"${PROJECT_DIR}/${PRODUCT_NAME}/Config/Prod/GoogleService-Info-Prod.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nfi\n";
 			showEnvVarsInLog = 0;
 		};
 		F2A604EE2A4C3BE600495639 /* SwiftLint */ = {

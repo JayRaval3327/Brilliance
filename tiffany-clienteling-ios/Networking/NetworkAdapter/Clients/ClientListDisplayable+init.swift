@@ -103,7 +103,7 @@ extension ClientListDisplayable {
         static let listIsBeingGeneratedErrorTitle = MKLocalizedString("client-list.header.description.being-generated", comment: "The message to show when the list is still being generated")
     }
     
-    init(_ clientList: ClientList, isEditable: Bool, listType: ListType? = nil) {
+    init(_ clientList: ClientList, listType: ListType? = nil) {
         let id = clientList.id
         let title = MKLocalizedString(clientList.header.title, comment: "")
         let header = clientList.header.lastModified.map { String(format: Labels.lastModifiedDateString, $0.value.formatted(date: .abbreviated, time: .omitted)) }
@@ -112,9 +112,9 @@ extension ClientListDisplayable {
                                 header: header,
                                 subtitle: nil,
                                 backgroundImage: clientList.listLevel == .personal ? nil : backgroundImage,
-                                context: listType == ._static ? .static : .dynamic,
+                                context: clientList.header.listType == ._static ? .static : .dynamic,
                                 variant: clientList.listLevel == .personal ? "mylist" : "featured",
-                                isEditable: isEditable)
+                                isEditable: clientList.isEditable)
         if let tabs = clientList.tabs {
             let tabs = tabs.map { ClientMemberListTab(id: $0.id,
                                                       name: MKLocalizedString($0.title, comment: "The title of the list tab"),
