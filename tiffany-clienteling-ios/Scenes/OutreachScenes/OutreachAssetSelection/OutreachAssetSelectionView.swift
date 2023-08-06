@@ -84,10 +84,11 @@ struct OutreachAssetSelectionView: View {
     private func buildAsset(item: ChooseAssetsItem, width: Double, height: Double) -> some View {
         AssetView(item: item,
                   isSelected: self.viewModel.isItemSelected(item),
-                  contentMode: .fit,
+                  contentMode: .fill,
                   onTap: { self.viewModel.didSelect(item: item) },
                   checkBoxIdentifier: Constants.checkBoxIdentifier)
         .frame(width: width, height: height)
+        .clipped()
         .asImageBackground()
     }
 }

@@ -10,7 +10,7 @@ import MaisonKit
 import StylableSwiftUI
 
 struct AssetView: View {
-
+    
     let item: ChooseAssetsItem
     let isSelected: Bool
     let contentMode: ContentMode
@@ -21,11 +21,12 @@ struct AssetView: View {
         let identifierString = self.isSelected ? ("\(self.checkBoxIdentifier)-selected") : self.checkBoxIdentifier
         return StylistIdentifier(identifierString)
     }
-
+    
     private var backgroundMedia: some View {
         MediaTypeView(source: self.item.asset)
+            .aspectRatio(contentMode: self.contentMode)
     }
-
+    
     private var mainBody: some View {
         VStack {
             HStack {
@@ -37,7 +38,7 @@ struct AssetView: View {
             Spacer()
         }.contentShape(Rectangle())
     }
-
+    
     var body: some View {
         Button(action: self.onTap) {
             self.mainBody
