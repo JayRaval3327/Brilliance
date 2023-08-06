@@ -11,7 +11,8 @@ import MaisonKit
 final class OpportunitiesViewController: StylableViewController<OpportunitiesView> {
 
     private enum Labels {
-        static let title = MKLocalizedString("opportunities.title", comment: "")
+        static let title = MKLocalizedString("opportunities.title",
+                                             comment: "The title of the opportunities navigation title in the client 360 menu")
     }
     
     var viewModel: OpportunitiesViewModel! {
