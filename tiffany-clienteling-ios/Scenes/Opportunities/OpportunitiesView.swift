@@ -32,7 +32,7 @@ struct OpportunitiesView: View {
     
     var mainView: some View {
         ResultStateViewBuilder(result: self.viewModel.clientOpportunities)
-            .setEmptyView{
+            .setEmptyView {
                 AuxiliaryView(viewModel: self.getEmptyAttributeItemsViewModel())
             }
             .setLoadingView { displayable in
