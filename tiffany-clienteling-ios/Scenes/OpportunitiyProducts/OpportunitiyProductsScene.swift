@@ -11,20 +11,20 @@ struct OpportunitiyProductsScene: Scene {
     
     private var opportunityID: String
     private let onCancel: ((UIViewController) -> Void)
-    private let onDone: ((Bool) -> Void)
+    private let onDone: ((UIViewController, Bool) -> Void)
     
     init(opportunityID: String,
-         onDone: @escaping ((Bool) -> Void) = { _ in },
+         onDone: @escaping ((UIViewController, Bool) -> Void) = { _ , _ in },
          onCancel: @escaping ((UIViewController) -> Void)) {
         self.opportunityID = opportunityID
         self.onDone = onDone
         self.onCancel = onCancel
     }
-
+    
     func createViewController() -> OpportunitiyProductsViewController {
         return OpportunitiyProductsViewController()
     }
-
+    
     func configure(controller: OpportunitiyProductsViewController,
                    using factory: SceneFactory) {
         let router = DefaultOpportunitiyProductsRouter(controller: controller, factory: factory)
@@ -34,7 +34,10 @@ struct OpportunitiyProductsScene: Scene {
             onCancel(controller)
         }
         
-        let viewModel = OpportunitiyProductsViewModel(router: router, opportunityID: opportunityID, onDone: onDone, onCancel: onCancelAction)
+        let viewModel = OpportunitiyProductsViewModel(router: router, opportunityID: opportunityID, onDone: { [weak controller] update in
+            guard let controller else { return }
+            onDone(controller, update)
+        }, onCancel: onCancelAction)
         controller.viewModel = viewModel
     }
 }

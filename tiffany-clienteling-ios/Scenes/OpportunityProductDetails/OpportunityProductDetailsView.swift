@@ -27,7 +27,7 @@ struct OpportunityProductDetailsView: View {
     
     var body: some View {
         VStack {
-            self.buildProductImageView(source: .url(URL(string: viewModel.product.imageURL ?? "")!))
+            self.buildProductImageView(source: self.getImageSource())
             Group {
                 buildProductInformationRow(title: Labels.sku, value: viewModel.product.sku)
                     .styleAsListRow(includeDivider: true)
@@ -87,5 +87,12 @@ struct OpportunityProductDetailsView: View {
             .padding(10)
             .style("background")
         }
+    }
+    
+    private func getImageSource() -> ImageSource{
+        guard let urlString = viewModel.product.imageURL, let imageURL = URL(string: urlString) else {
+            return .disk(name: "list-placeholder")
+        }
+        return .url(imageURL)
     }
 }

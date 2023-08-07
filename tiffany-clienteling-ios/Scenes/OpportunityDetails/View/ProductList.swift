@@ -87,12 +87,13 @@ struct ProductList: View {
     
     @ViewBuilder
     private func buildProductItems(product: ProductOpportunityDisplayable, index: Int) -> some View {
-        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "client-row", variant: "swipe-left")) {
+        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "product[row]", variant: "swipe-left")) {
             Button(action: {
                 self.onSelectProduct(product)
             },
                    label: {
                 ProductItemView(product: product)
+                    .style("background")
             })
             .buttonStyle(.plain)
             .contentShape(Rectangle())

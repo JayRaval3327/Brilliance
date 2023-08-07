@@ -36,7 +36,10 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
     }
     
     func presentOpportunityProducts(opportunityID: String, onDone: @escaping () -> Void) {
-        let scene = OpportunitiyProductsScene(opportunityID: opportunityID, onCancel: { controller in
+        let scene = OpportunitiyProductsScene(opportunityID: opportunityID, onDone: { controller, success in
+            onDone()
+            controller.dismiss(animated: true)
+        }, onCancel: { controller in
             controller.dismiss(animated: true)
             onDone()
         })

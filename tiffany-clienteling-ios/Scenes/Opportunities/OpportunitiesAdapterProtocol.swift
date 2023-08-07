@@ -84,7 +84,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
             return self.networking.opportunitiesControllerUpdateClient(opportunityId: opportunityId,
                                                                        validationOnly: nil,
                                                                        pageId: nil,
-                                                                       acceptLanguage: nil,
+                                                                       acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                        patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
             .mapToFutureViewModel {[weak self] _ in
                 self?.updateclientOpportunities(for: clientID)
@@ -94,7 +94,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
         return self.networking.clientControllerCreateOpportunity(clientId: clientID,
                                                                  validationOnly: nil,
                                                                  pageId: nil,
-                                                                 acceptLanguage: nil,
+                                                                 acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                  patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
         .unwrapDefaultSuccessResponse()
         .mapToFutureViewModel {[weak self] response in
@@ -134,7 +134,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     
     func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> {
         return self.networking.opportunitiesControllerUpdateProducts(opportunityId: opportunityID,
-                                                                     acceptLanguage: nil,
+                                                                     acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                      body: products.map { UpdateProduct(id: $0.id, quantity: $0.quantity, sku: $0.sku) })
         .unwrapDefaultSuccessResponse()
         .mapToFutureViewModel {[weak self] response in
@@ -147,13 +147,13 @@ extension NetworkAdapter: OpportunitiesAdapter {
                                       opportunityId: String?) -> AnyPublisher<FormSchema, Error> {
         if let opportunityId {
             return self.networking.opportunitiesControllerGetFormSchemaByResourceId(opportunityId: opportunityId,
-                                                                                    acceptLanguage: nil)
+                                                                                    acceptLanguage: self.currentAcceptLanguageHeaderValue)
             .unwrapDefaultSuccessResponse()
             .eraseToAnyPublisher()
         }
         return self.networking.opportunitiesControllerGetFormSchema(cRMFieldName: nil,
                                                                     searchValue: nil,
-                                                                    acceptLanguage: nil)
+                                                                    acceptLanguage: self.currentAcceptLanguageHeaderValue)
         .unwrapDefaultSuccessResponse()
         .eraseToAnyPublisher()
     }
@@ -179,7 +179,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     private func updateOpportunityProducts(for opportunityID: String) -> AnyPublisher<Result<OpportunityProducts, ErrorDisplayable>, Never> {
         let publisher = self.networking
             .opportunitiesControllerGetProducts(opportunityId: opportunityID,
-                                                acceptLanguage: nil)
+                                                acceptLanguage: self.currentAcceptLanguageHeaderValue)
             .unwrapDefaultSuccessResponse()
             .map { $0 }
         

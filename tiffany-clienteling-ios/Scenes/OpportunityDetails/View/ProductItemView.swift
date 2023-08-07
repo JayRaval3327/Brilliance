@@ -23,17 +23,15 @@ struct ProductItemView: View {
     }
     
     var body: some View {
-        StylableGroup("product[row]") {
-            HStack(alignment: .top, spacing: 15) {
-                buildImageAndStockSection()
-                buildProductInformationSection()
-            }.padding([.bottom, .top])
-        }
+        HStack(alignment: .top, spacing: 15) {
+            buildImageAndStockSection()
+            buildProductInformationSection()
+        }.padding([.bottom, .top])
     }
     
     @ViewBuilder
     private func buildImageAndStockSection() -> some View {
-        MaisonKitImage(source: .url(URL(string: product.imageURL ?? "")!))
+        MaisonKitImage(source: self.getImageSource())
             .aspectRatio(contentMode: .fit)
             .frame(width: 130, height: 130)
             .style("image/background")
@@ -68,5 +66,12 @@ struct ProductItemView: View {
             Tag(title: product.priceWithCurrency.toString(), padded: true, variant: .highlighted)
                 .tagStyle(.primary)
         }
+    }
+    
+    private func getImageSource() -> ImageSource{
+        guard let urlString = product.imageURL, let imageURL = URL(string: urlString) else {
+            return .disk(name: "list-placeholder")
+        }
+        return .url(imageURL)
     }
 }
