@@ -136,7 +136,7 @@ class Fastfile: LaneFile {
     
     func executeLane(options: [String: String]?, releaseType: ReleaseType) {
         let releaseNotes = updateVersion(
-            version: "1.0.21",
+            version: options?["version"],
             for: releaseType
         )
         let appVersion = getVersionNumber()
@@ -165,7 +165,7 @@ class Fastfile: LaneFile {
     }
     func autocorrectLane(withOptions options: [String: String]?) {
         swiftlint(
-            mode: "autocorrect",
+            mode: "fix",
             ignoreExitStatus: true,
             raiseIfSwiftlintError: true
         )
