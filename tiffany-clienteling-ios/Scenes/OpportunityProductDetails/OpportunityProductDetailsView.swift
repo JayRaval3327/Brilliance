@@ -89,7 +89,7 @@ struct OpportunityProductDetailsView: View {
         }
     }
     
-    private func getImageSource() -> ImageSource{
+    private func getImageSource() -> ImageSource {
         guard let urlString = viewModel.product.imageURL, let imageURL = URL(string: urlString) else {
             return .disk(name: "list-placeholder")
         }

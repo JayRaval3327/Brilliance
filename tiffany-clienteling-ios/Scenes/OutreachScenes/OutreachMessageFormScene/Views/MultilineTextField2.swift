@@ -66,9 +66,8 @@ struct TextView: UIViewRepresentable {
     private func makeBoldIfNeeded(word: String) -> NSMutableAttributedString {
         let font = self.styleContainer.font(for: "input/title") ?? .systemFont(ofSize: 20)
         let boldFont = UIFont(descriptor: font.fontDescriptor.withSymbolicTraits(.traitBold)!, size: font.pointSize)
-        let boldAttributes = [NSAttributedString.Key.font: boldFont]
-        let regularAttributes = [NSAttributedString.Key.font: font]
-        return NSMutableAttributedString(string: word, attributes: self.isPlaceHolder(word) ? boldAttributes : regularAttributes)
+        let attributes = [NSAttributedString.Key.font: self.isPlaceHolder(word) ? boldFont : font]
+        return NSMutableAttributedString(string: word, attributes: attributes)
     }
     
     func makeCoordinator() -> Coordinator {

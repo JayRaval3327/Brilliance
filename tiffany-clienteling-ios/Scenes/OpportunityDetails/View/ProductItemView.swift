@@ -70,7 +70,7 @@ struct ProductItemView: View {
         }
     }
     
-    private func getImageSource() -> ImageSource{
+    private func getImageSource() -> ImageSource {
         guard let urlString = product.imageURL, let imageURL = URL(string: urlString) else {
             return .disk(name: "list-placeholder")
         }
