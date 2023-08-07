@@ -18,6 +18,12 @@ extension SceneDelegate {
         let controller = factory.createViewController(scene)
         return StylableNavigationController(rootViewController: controller)
     }
+    
+    func buildOpportunitiesTab(factory: SceneFactory) -> UIViewController {
+        let scene = OpportunitiesScene(clientId: "")//MyOpportunitiesScene()
+        let controller = factory.createViewController(scene)
+        return StylableNavigationController(rootViewController: controller)
+    }
 
     func buildDashboardTab(factory: SceneFactory) -> UIViewController {
         let scene = factory.retrieveScene(with: DashboardRouteDescriptor())

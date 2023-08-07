@@ -475,3 +475,5 @@
 "clientlist.placeholder.toTransaction" = "Enter max number of transactions";
 "clientlist.placeholder.days" = "Enter days...";
 "clientlist.placeholder.listName" = "Name your new List";
+"tab.opportunities.title" = "Opportunities";
+"my.opportunities.heading.title" = "My Opportunities";
