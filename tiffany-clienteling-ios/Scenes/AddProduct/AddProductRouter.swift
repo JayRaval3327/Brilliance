@@ -6,7 +6,7 @@
 //
 import MaisonKit
 
-public protocol AddProductRouter: BarcodeScannerPresenterRouter {
+protocol AddProductRouter: BarcodeScannerPresenterRouter {
     func presentScanBarcode(onDone: @escaping (MaisonKit.ProductReference) -> Void)
     func presentProductDetailsScreen(productDisplayable: ProductOpportunityDisplayable, opportunityID: String, performAdd: Bool, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
 }

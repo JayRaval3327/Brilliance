@@ -8,7 +8,7 @@
 import Foundation
 import MaisonKit
 
-public struct ProductOpportunityDisplayable {
+struct ProductOpportunityDisplayable: Identifiable {
     let id: String
     let category: String?
     let currencyIsoCode: String?

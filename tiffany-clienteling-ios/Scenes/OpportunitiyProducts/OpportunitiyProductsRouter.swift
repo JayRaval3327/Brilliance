@@ -7,7 +7,7 @@
 
 import MaisonKit
 
-public protocol OpportunitiyProductsRouter {
+protocol OpportunitiyProductsRouter {
     func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
     func pushToProductDetails(productDisplayable: ProductOpportunityDisplayable, opportunityID: String, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
 }

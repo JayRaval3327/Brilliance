@@ -6,7 +6,7 @@
 //
 import MaisonKit
 
-public protocol OpportunityDetailsRouter: GenericFormRouter {
+protocol OpportunityDetailsRouter: GenericFormRouter {
     func presentEditOpportunityScreen(clientId: String, opportunityId: String, onDone: @escaping (Bool, String) -> Void, onDelete: @escaping () -> Void)
     func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
     func presentOpportunityProducts(opportunityID: String, onDone: @escaping (Bool) -> Void)

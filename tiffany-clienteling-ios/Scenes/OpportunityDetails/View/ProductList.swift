@@ -44,9 +44,9 @@ struct ProductList: View {
     }
     
     var body: some View {
-        ScrollView {
+//        ScrollView {
             productList
-        }
+//        }
     }
     
     private var productList: some View {
@@ -65,8 +65,8 @@ struct ProductList: View {
     private func buildProductsList(products: [ProductOpportunityDisplayable]) -> some View {
         self.buildProductsListHeader(title: String(format: Labels.productsQuantityTitle, products.count), addButtonTitle: isEditable ? Labels.addProductButtonTitle : Labels.editProductButtonTitle)
         MKList {
-            ForEach(Array(zip(products.indices, products)), id: \.1.id) { index, product in
-                buildProductItems(product: product, index: index)
+            ForEach(products) {product  in
+                buildProductItems(product: product)
             }
         }
     }
@@ -86,7 +86,7 @@ struct ProductList: View {
     }
     
     @ViewBuilder
-    private func buildProductItems(product: ProductOpportunityDisplayable, index: Int) -> some View {
+    private func buildProductItems(product: ProductOpportunityDisplayable) -> some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "product[row]", variant: "swipe-left")) {
             Button(action: {
                 self.onSelectProduct(product)
