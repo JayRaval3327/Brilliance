@@ -70,10 +70,13 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     
     func didSelectProduct(product: ProductOpportunityDisplayable) {
         self.router.pushToProductDetails(productDisplayable: product, opportunityID: opportunityID, onDone: { [weak self] product, update in
-            if update{
-                if case .found(var array) = self?.opportunityProducts {
-                    array.replaceOrAppend(element: product!)
-                    self?.opportunityProducts = .found(array)
+            if update, case .found(let list) = self?.opportunityProducts {
+                var list = list
+                list.replaceOrAppend(element: product!)
+                self?.opportunityProducts = .loading(list)
+                // TODO: find a better way!
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.01) {
+                    self?.opportunityProducts = .found(list)
                 }
             }
         })
@@ -140,7 +143,6 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
 }
 
-
 extension Array where Element: Equatable {
     mutating func removeElement(element: Element) {
         if let index = self.firstIndex(of: element) {
@@ -151,9 +153,8 @@ extension Array where Element: Equatable {
     mutating func replaceOrAppend(element: Element) {
         if let index = self.firstIndex(of: element) {
             self[index] = element
-        }
-        else{
-            append(element)
+        } else {
+            self.append(element)
         }
     }
 }

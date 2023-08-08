@@ -35,7 +35,7 @@ struct OpportunitiyProductsView: View {
             onSelectProduct: viewModel.didSelectProduct(product:),
             onPresentAddScreen: viewModel.presentAddProductScreen
         )
-            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .alert(alertContext: self.$viewModel.alertContext)
         .style("background")
     }

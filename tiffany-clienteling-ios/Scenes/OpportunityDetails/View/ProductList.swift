@@ -44,9 +44,7 @@ struct ProductList: View {
     }
     
     var body: some View {
-//        ScrollView {
-            productList
-//        }
+        productList
     }
     
     private var productList: some View {
@@ -65,7 +63,7 @@ struct ProductList: View {
     private func buildProductsList(products: [ProductOpportunityDisplayable]) -> some View {
         self.buildProductsListHeader(title: String(format: Labels.productsQuantityTitle, products.count), addButtonTitle: isEditable ? Labels.addProductButtonTitle : Labels.editProductButtonTitle)
         MKList {
-            ForEach(products) {product  in
+            ForEach(products) { product in
                 buildProductItems(product: product)
             }
         }
@@ -99,7 +97,7 @@ struct ProductList: View {
             .contentShape(Rectangle())
             .frame(maxWidth: .infinity, alignment: .leading)
             .styleAsListRow(includeDivider: true)
-            .addSwipeToDelete() {
+            .addSwipeToDelete {
                 self.onDelete(product)
             }
         }

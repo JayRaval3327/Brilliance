@@ -30,8 +30,6 @@ final class OpportunitiyProductsViewController: StylableViewController<Opportuni
         super.viewDidLoad()
         viewModel.fetchOpportunityProducts()
         self.title = Labels.title
-        
-
         configureLeadingBarButtons()
         configureTrailingBarButtons()
         self.isModalInPresentation = true
