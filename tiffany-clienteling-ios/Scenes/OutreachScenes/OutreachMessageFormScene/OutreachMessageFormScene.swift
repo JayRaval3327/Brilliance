@@ -10,6 +10,7 @@ struct OutreachMessageFormScene: Scene {
     private let clientId: String
     private let recipient: String?
     private let template: Template?
+    private let reason: String
     private let validator: OutreachValidator?
     private let onDone: OutreachResultClosure
 
@@ -18,6 +19,7 @@ struct OutreachMessageFormScene: Scene {
          clientId: String,
          recipient: String?,
          template: Template?,
+         reason: String,
          validator: OutreachValidator?,
          onDone: @escaping OutreachResultClosure) {
         self.outreachType = outreachType
@@ -27,6 +29,7 @@ struct OutreachMessageFormScene: Scene {
         self.onDone = onDone
         self.validator = validator
         self.template = template
+        self.reason = reason
     }
 
     func createViewController() -> OutreachMessageFormViewController {
@@ -41,6 +44,7 @@ struct OutreachMessageFormScene: Scene {
                                                  clientId: self.clientId,
                                                  recipient: self.recipient,
                                                  template: self.template,
+                                                 reason: self.reason,
                                                  validator: self.validator ?? OutreachValidator(),
                                                  onDone: { [weak controller] result in
                                                     guard let controller = controller else { return }

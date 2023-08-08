@@ -34,6 +34,7 @@ public protocol TemplateSelectionRouter {
                                     clientId: String,
                                     recipient: String?,
                                     template: Template?,
+                                    reason: String,
                                     validator: OutreachValidator?,
                                     onDone: @escaping OutreachResultClosure)
     // swiftlint:enable function_parameter_count
@@ -74,6 +75,7 @@ final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewControll
                                     clientId: String,
                                     recipient: String?,
                                     template: Template?,
+                                    reason: String,
                                     validator: OutreachValidator?,
                                     onDone: @escaping OutreachResultClosure) {
         let controller = self.factory.createViewController(OutreachMessageFormScene(outreachType: outreachType,
@@ -81,6 +83,7 @@ final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewControll
                                                                                     clientId: clientId,
                                                                                     recipient: recipient,
                                                                                     template: template,
+                                                                                    reason: reason,
                                                                                     validator: validator,
                                                                                     onDone: onDone))
         self.push(controller)

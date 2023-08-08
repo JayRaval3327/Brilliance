@@ -54,6 +54,7 @@ final class OutreachMessageViewModel: ObservableObject {
     private var assetURLs: [URL]
     private let recipient: String?
     private let clientId: String
+    private let reason: String
     private let validator: OutreachValidator
     private let onDone: OutreachCallback
     private var actionPerformer: OutreachActionPerformer?
@@ -113,6 +114,7 @@ final class OutreachMessageViewModel: ObservableObject {
                 clientId: String,
                 recipient: String?,
                 template: Template?,
+                reason: String,
                 validator: OutreachValidator = OutreachValidator(),
                 onDone: @escaping OutreachCallback,
                 router: OutreachMessageFormRouter) {
@@ -127,6 +129,7 @@ final class OutreachMessageViewModel: ObservableObject {
         self.subject = template?.subject ?? ""
         self.template = template
         self.router = router
+        self.reason = reason
         self.setupValidFormListener()
     }
     
@@ -151,14 +154,17 @@ final class OutreachMessageViewModel: ObservableObject {
                                                        recipient: self.recipient,
                                                        subject: self.subject,
                                                        message: self.message,
+                                                       reason: self.reason,
                                                        onDone: self.onDone)
         
         if let outreachItem = self.actionPerformer?.performAction() {
             // present SMS/Mail
-            let onDoneClosure: (CancellableResult) -> Void = { [outreachType, clientId, template, onDone] result in
-                onDone(OutreachResult(outreachType: outreachType,
-                                      templateId: template?.id,
-                                      clientId: clientId,
+            let onDoneClosure: (CancellableResult) -> Void = { [weak self]  result in
+                //[outreachType, clientId, template, onDone]
+                guard let self = self else { return }
+                onDone(OutreachResult(outreachType: self.outreachType,
+                                      templateId: "\(template?.id ?? "")" + (self.reason.isEmpty ? "" : " # \(self.reason)"),
+                                      clientId: self.clientId,
                                       resultStatus: result))
             }
             switch outreachItem {

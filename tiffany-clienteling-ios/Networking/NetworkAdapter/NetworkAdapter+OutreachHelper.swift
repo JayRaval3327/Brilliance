@@ -89,10 +89,25 @@ extension CreateStandardInteraction {
         guard let channel = StandardInteractionChannel(interaction.channel) else {
             return nil
         }
+
+        var reason: String? = nil
+        
+        if let input = interaction.templateId,
+           let hashtagRange = input.range(of: "#"),
+           hashtagRange.upperBound < input.endIndex {
+            let extractedReasonRange = hashtagRange.upperBound..<input.endIndex
+            let extractedReason = input[extractedReasonRange].trimmingCharacters(in: .whitespacesAndNewlines)
+            
+            if !extractedReason.isEmpty {
+                reason = extractedReason
+            }
+        }
+
         self.init(channel: channel,
                   clientId: interaction.clientId,
                   datetime: ISO8601DateTime(value: interaction.date),
                   metadata: .interactionOutreachCreationMetadata(InteractionOutreachCreationMetadata(context: .outreachTemplate)),
+                  reason: reason,
                   type: .standardInteraction)
     }
 }

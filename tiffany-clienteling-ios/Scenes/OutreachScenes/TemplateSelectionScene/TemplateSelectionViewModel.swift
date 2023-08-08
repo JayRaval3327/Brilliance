@@ -166,7 +166,7 @@ final class TemplateSelectionViewModel: ObservableObject {
                 let templates = templateDisplayable.templates.filter {
                     contentTypes.contains($0.contentType) || $0.skipsFiltering
                 }
-
+                self?.selectedReason = reasonsDisplayable.reasons[0].code
                 self?.originalTemplateData.send(TemplateSelectionData(
                     availableTemplates: templates,
                     availableLanguages: templateDisplayable.languages,
@@ -211,6 +211,7 @@ final class TemplateSelectionViewModel: ObservableObject {
                                                clientId: self.outreachFlowItem.clientID,
                                                recipient: self.outreachFlowItem.recipient,
                                                template: selectedTemplate,
+                                               reason: self.selectedReason,
                                                validator: OutreachValidator(),
                                                onDone: self.onDone)
     }
