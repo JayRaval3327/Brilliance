@@ -46,3 +46,12 @@ public struct ProductOpportunityDisplayable {
         self.priceWithCurrency = priceWithCurrency
     }
 }
+
+extension ProductOpportunityDisplayable {
+    func getImageSource() -> ImageSource {
+        guard let imageURL, let url = URL(string: imageURL) else {
+            return .disk(name: "list-placeholder")
+        }
+        return .url(url)
+    }
+}

@@ -33,7 +33,7 @@ struct ProductItemView: View {
     
     @ViewBuilder
     private func buildImageAndStockSection() -> some View {
-        MaisonKitImage(source: .url(URL(string: product.imageURL ?? "")!))
+        MaisonKitImage(source: self.product.getImageSource())
             .aspectRatio(contentMode: .fit)
             .frame(width: 130, height: 130)
             .style("image/background")

@@ -120,11 +120,12 @@ class Fastfile: LaneFile {
         executeLane(options: options, releaseType: .dev)
     }
     
-    func buildApp(for releaseType: ReleaseType) {
+    func buildApp(for releaseType: ReleaseType, version: String) {
+        let name = "Brilliance \(releaseType.scheme) Version \(version).ipa"
         gym(workspace: .userDefined(Constants.XCWorkspaceName),
             scheme: .userDefined(releaseType.scheme),
             outputDirectory: "ipa/\(releaseType.rawValue)",
-            outputName: .userDefined(releaseType.scheme),
+            outputName: .userDefined(name),
             configuration: "\(releaseType.scheme) Release",
             silent: true,
             includeSymbols: .userDefined(false),
@@ -141,7 +142,7 @@ class Fastfile: LaneFile {
         let appVersion = getVersionNumber()
         let build = getBuildNumber()
         echo(message: "version number: \(appVersion)")
-        buildApp(for: releaseType)
+        buildApp(for: releaseType, version: appVersion)
         firebaseAppDistribution(app: releaseType.appId,
                                 groups: .userDefined(["testers"].joined(separator: ", ")),
                                 releaseNotes: .userDefined(releaseNotes))
@@ -164,7 +165,7 @@ class Fastfile: LaneFile {
     }
     func autocorrectLane(withOptions options: [String: String]?) {
         swiftlint(
-            mode: "autocorrect",
+            mode: "fix",
             ignoreExitStatus: true,
             raiseIfSwiftlintError: true
         )
@@ -199,14 +200,10 @@ class Fastfile: LaneFile {
     func updateVersion(version: String?, for releaseType: ReleaseType) -> String {
         let releaseNotes = prompt(text: "Please enter release notes", ciInput: "firebase release")
         if let version {
-            puts("you have put version \(version)")
-            incrementVersionNumberInXcodeproj(
-                versionNumber: .userDefined(version),
-                xcodeproj: .userDefined(Constants.XCProjectName),
-                target: .userDefined(releaseType.scheme)
-            )
+            echo(message: "you have put version \(version)")
+            incrementVersionNumberInXcodeproj(versionNumber: .userDefined(version))
         } else {
-            puts("incrementing version autmatically")
+            echo(message: "incrementing version autmatically")
             incrementVersionNumberInXcodeproj(bumpType: "patch", scheme: "Dev")
         }
         return releaseNotes
