@@ -7,6 +7,7 @@
 
 import UIKit
 import MaisonKit
+import StylableSwiftUI
 
 final class OpportunitiesViewController: StylableViewController<OpportunitiesView> {
 
@@ -25,10 +26,12 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = viewModel.isLoadMyOpportunity ? Labels.myOpportunityTitle : Labels.title
-        self.setRightBarButtonItem(NavigationButton(title: .image(.disk(name: "icon-add")), action: { [weak self] in
-            self?.viewModel.presentNewOpportunityForm()
-        }))
         
+        if !viewModel.isLoadMyOpportunity{
+            self.setRightBarButtonItem(NavigationButton(title: .image(.disk(name: "icon-add")), action: { [weak self] in
+                self?.viewModel.presentNewOpportunityForm()
+            }))
+        }
         viewModel.getOpportunities()
     }
 }

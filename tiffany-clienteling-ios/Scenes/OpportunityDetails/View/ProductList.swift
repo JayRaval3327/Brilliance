@@ -33,7 +33,7 @@ struct ProductList: View {
     
     init(opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>,
          isEditable: Bool = false,
-         onDelete: @escaping (ProductOpportunityDisplayable) -> Void,
+         onDelete: @escaping (ProductOpportunityDisplayable) -> Void = {_ in },
          onSelectProduct: @escaping (_ product: ProductOpportunityDisplayable) -> Void = {_ in },
          onPresentAddScreen: @escaping () -> Void) {
         self.opprtunityProducts = opprtunityProducts
@@ -97,9 +97,10 @@ struct ProductList: View {
             .contentShape(Rectangle())
             .frame(maxWidth: .infinity, alignment: .leading)
             .styleAsListRow(includeDivider: true)
-            .addSwipeToDelete {
+            .addSwipeToDelete(if: isEditable) {
                 self.onDelete(product)
             }
+            .allowsHitTesting(self.isEditable)
         }
     }
     

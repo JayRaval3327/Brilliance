@@ -51,10 +51,7 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     func getOpportunities() {
-        if isLoadMyOpportunity{}
-        else{
-            self.fetchClientOpprtunities()
-        }
+        self.fetchClientOpprtunities()
     }
     
     func didTapOpportunity(opportunityID: String) {

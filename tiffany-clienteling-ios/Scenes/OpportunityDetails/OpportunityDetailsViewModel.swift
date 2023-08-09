@@ -11,20 +11,17 @@ import MaisonKit
 
 final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     
-    private let router: OpportunityDetailsRouter
     @Published private(set) var opportunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable> = .waiting
     
-    @Published var alertContext: AlertContext?
-    
+    private let router: OpportunityDetailsRouter
     private var clientId: String
     private var opportunityId: String
     private let onDelete: (_ success: Bool) -> Void
-    
-    @Inject private var adapter: OpportunitiesAdapter
-    
     private var task: Task<Void, Never>?
     private var productTask: Task<Void, Never>?
     private var productDeleteTask: Task<Void, Never>?
+    
+    @Inject private var adapter: OpportunitiesAdapter
     
     private enum Labels {
         static let opportunityUpdateSuccessText = MKLocalizedString("opprtunity.update.success", comment: "Text to show when the opportunity was updated successfully")
@@ -88,17 +85,6 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         }
     }
     
-    func didTapDeleteProduct(product: ProductOpportunityDisplayable) {
-        let confirmButton = AlertContext.Button(title: Labels.alertProductConfirmationDeleteButtonTitle,
-                                                style: .destructive(action: { [weak self] in
-            self?.deleteProductItem(item: product)
-        }))
-        self.alertContext = AlertContext(title: Labels.alertProductConfirmationDeleteTitle,
-                                         message: Labels.alertProductConfirmationDeleteMessage,
-                                         primaryButton: .cancel(),
-                                         secondaryButton: confirmButton)
-    }
-    
     private func fetchDynamicForm() {
         self.task = Task { @MainActor in
             let stream = self.adapter.getOpprtunityForm(clientId: self.clientId, opportunityId: self.opportunityId)
@@ -131,19 +117,6 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
                 self.opportunityProducts = .fromResult(result: result)
             }
             self.productTask = nil
-        }
-    }
-    
-    private func deleteProductItem(item product: ProductOpportunityDisplayable) {
-        self.productDeleteTask = Task { @MainActor in
-            do {
-                try await self.adapter.deleteProduct(opportunityID: self.opportunityId,
-                                                                        productID: product.id).value
-                self.fetchProducts()
-            } catch {
-                ToastView.show(text: Labels.productDeleteFailText, style: .error)
-            }
-            self.productDeleteTask = nil
         }
     }
     

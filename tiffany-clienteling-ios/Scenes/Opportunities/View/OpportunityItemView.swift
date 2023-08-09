@@ -11,8 +11,10 @@ import MaisonKit
 import MaisonKitUI
 
 struct OpportunityItemView: View {
+    
     private let clientOpportunity: ClientOpportunity
     private let amountWithCurrency: String
+    
     init(clientOpportunity: ClientOpportunity) {
         self.clientOpportunity = clientOpportunity
         

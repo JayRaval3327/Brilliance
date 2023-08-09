@@ -17,11 +17,10 @@ protocol OpportunitiesAdapter {
     func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
     func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error>
     func deleteOpportunity(opportunityID: String, clientID: String) -> Future<Void, ErrorDisplayable>
-    func deleteProduct(opportunityID: String, productID: String) -> Future<Void, ErrorDisplayable>
 }
 
 extension NetworkAdapter: OpportunitiesAdapter {
-    
+
     func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         return self.updateclientOpportunities(for: clientID)
             .mapToResultViewModel { result in
@@ -103,15 +102,6 @@ extension NetworkAdapter: OpportunitiesAdapter {
         }
     }
     
-    func deleteProduct(opportunityID: String, productID: String) -> Future<Void, ErrorDisplayable> {
-        let publisher = self.networking.opportunitiesControllerDeleteProduct(opportunityId: opportunityID, opportunityProductId: productID)
-        return publisher
-            .unwrapDefaultSuccessResponse()
-            .mapToFutureViewModel {[weak self]_ in
-                self?.updateOpportunityProducts(for: opportunityID)
-            }
-    }
-    
     func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         self.getProduct(for: sku, opportunityID: opportunityID)
             .mapToResultViewModel { result in
@@ -167,6 +157,14 @@ extension NetworkAdapter: OpportunitiesAdapter {
     
     @discardableResult
     private func updateclientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunities, ErrorDisplayable>, Never> {
+        if clientID.isEmpty{
+            let publisher = self.networking
+                .opportunityControllerFindOpportunities()
+                .unwrapDefaultSuccessResponse()
+                .map { $0.data.result }
+            
+            return self.clientOpportunitiesStore.update(objectID: clientID, from: publisher)
+        }
         let publisher = self.networking
             .clientControllerFindOpportunitiesOne(clientId: clientID)
             .unwrapDefaultSuccessResponse()
