@@ -47,6 +47,15 @@ struct ProductOpportunityDisplayable: Identifiable {
     }
 }
 
+extension ProductOpportunityDisplayable {
+    func getImageSource() -> ImageSource {
+        guard let imageURL, let url = URL(string: imageURL) else {
+            return .disk(name: "list-placeholder")
+        }
+        return .url(url)
+    }
+}
+
 extension ProductOpportunityDisplayable: Equatable {
     public static func == (lhs: ProductOpportunityDisplayable, rhs: ProductOpportunityDisplayable) -> Bool {
         return lhs.id == rhs.id

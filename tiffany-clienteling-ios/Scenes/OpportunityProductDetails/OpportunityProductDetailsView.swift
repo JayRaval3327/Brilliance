@@ -27,7 +27,7 @@ struct OpportunityProductDetailsView: View {
     
     var body: some View {
         VStack {
-            self.buildProductImageView(source: self.getImageSource())
+            self.buildProductImageView(source: self.viewModel.product.getImageSource())
             Group {
                 buildProductInformationRow(title: Labels.sku, value: viewModel.product.sku)
                     .styleAsListRow(includeDivider: true)
