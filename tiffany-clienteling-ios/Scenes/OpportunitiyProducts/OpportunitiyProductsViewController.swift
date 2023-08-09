@@ -37,16 +37,15 @@ final class OpportunitiyProductsViewController: StylableViewController<Opportuni
     
     private func configureLeadingBarButtons() {
         self.viewModel.$isSaving
-            .sink { [weak self] (isSaving) in
-                guard let self = self else { return }
-                if isSaving {
-                    self.setLeftBarButtonItem(.loading)
-                } else {
-                    self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle ), action: { [weak self] in
-                        self?.viewModel.didTapClose()
-                    }))
-                }
-            }.store(in: &self.cancellables)
+            .map { !$0 }
+            .sink { [weak self] isEnabled in
+                self?.setLeftBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle),
+                                                            isEnabled: isEnabled,
+                                                            action: { [weak self] in
+                    self?.viewModel.didTapClose()
+                }))
+            }
+            .store(in: &self.cancellables)
     }
     
     private func configureTrailingBarButtons() {
