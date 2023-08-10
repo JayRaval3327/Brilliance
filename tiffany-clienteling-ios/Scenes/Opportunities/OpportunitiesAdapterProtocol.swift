@@ -60,16 +60,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
             .mapToResultViewModel { result in
                 switch result {
                 case .success(let opportunity):
-                    return opportunity.products?.map { product in
-                        return ProductOpportunityDisplayable(id: product.id,
-                                                             category: product.category,
-                                                             department: product.department,
-                                                             description: product.description,
-                                                             imageURL: product.imageURL,
-                                                             quantity: product.quantity,
-                                                             sku: product.sku,
-                                                             priceWithCurrency: CurrencyConvertable(from: product.unitPrice))
-                    } ?? []
+                    return opportunity.products?.map(ProductOpportunityDisplayable.init) ?? []
                 case .failure(let failure):
                     throw failure
                 }
@@ -113,22 +104,10 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        self.getProduct(for: sku, opportunityID: opportunityID)
-            .mapToResultViewModel { result in
-                switch result {
-                case .success(let product):
-                    return ProductOpportunityDisplayable(
-                        category: product.category,
-                        department: product.department,
-                        description: product.description,
-                        imageURL: product.imageURL,
-                        quantity: product.quantity ?? 1,
-                        sku: product.sku,
-                        priceWithCurrency: CurrencyConvertable(from: product.price)
-                    )
-                case .failure(let failure):
-                    throw failure
-                }
+        self.networking.productsControllerScanProductBySKU(sku: sku, opportunityId: opportunityID)
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { response in
+                return ProductOpportunityDisplayable(from: response.data.result)
             }
     }
     
@@ -156,13 +135,6 @@ extension NetworkAdapter: OpportunitiesAdapter {
                                                                     acceptLanguage: nil)
         .unwrapDefaultSuccessResponse()
         .eraseToAnyPublisher()
-    }
-    
-    private func getProduct(for sku: String, opportunityID: String) -> AnyPublisher<Result<Product, ErrorDisplayable>, Never> {
-        let publisher = networking.productsControllerScanProductBySKU(sku: sku, opportunityId: opportunityID)
-            .unwrapDefaultSuccessResponse()
-            .map { $0.data.result }
-        return self.searchProductSKUStore.update(objectID: sku, from: publisher)
     }
     
     @discardableResult
@@ -203,5 +175,40 @@ extension Publisher where Output == ClientControllerCreateOpportunityResponses {
 extension CurrencyConvertable {
     init(from price: Price) {
         self.init(fractionalUnitAmount: price.value, numberOfFractionalUnitsInMonetaryUnit: price.divisor, currencyCode: price.currency)
+    }
+}
+
+protocol ProductConvertable {
+    var category: String? { get }
+    var department: Double? { get }
+    var productDescription: String { get }
+    var imageURL: String? { get }
+    var price: Price { get }
+    var sku: String { get }
+    var productQuantity: Int { get }
+}
+
+extension Product: ProductConvertable {
+    var productDescription: String { self.description  }
+    var productQuantity: Int { self.quantity ?? 1 }
+}
+
+extension OpportunityProduct: ProductConvertable {
+    var productDescription: String { self.description ?? "" }
+    var price: Price { self.unitPrice }
+    var productQuantity: Int { self.quantity }
+}
+
+extension ProductOpportunityDisplayable {
+    init(from product: ProductConvertable) {
+        self.init(
+            category: product.category,
+            department: product.department,
+            description: product.productDescription,
+            imageURL: product.imageURL,
+            quantity: product.productQuantity,
+            sku: product.sku,
+            priceWithCurrency: CurrencyConvertable(from: product.price)
+        )
     }
 }
