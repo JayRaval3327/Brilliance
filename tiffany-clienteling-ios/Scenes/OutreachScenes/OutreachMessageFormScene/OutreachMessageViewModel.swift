@@ -163,7 +163,7 @@ final class OutreachMessageViewModel: ObservableObject {
                 //[outreachType, clientId, template, onDone]
                 guard let self = self else { return }
                 onDone(OutreachResult(outreachType: self.outreachType,
-                                      templateId: "\(template?.id ?? "")" + (self.reason.isEmpty ? "" : " # \(self.reason)"),
+                                      templateId: "\(template?.id ?? "")" + ("#\(self.reason)"),
                                       clientId: self.clientId,
                                       resultStatus: result))
             }

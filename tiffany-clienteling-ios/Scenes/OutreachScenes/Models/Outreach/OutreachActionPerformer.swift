@@ -60,7 +60,7 @@ struct OutreachActionPerformer {
         let callback: (CancellableResult) -> Void = { result in
             self.showToast(for: result)
             let outreachResult = OutreachResult(outreachType: self.outreachType,
-                                                templateId: "\(self.template?.id ?? "")" + (self.reason.isEmpty ? "" : " # \(self.reason)"),
+                                                templateId: "\(self.template?.id ?? "")" + ("#\(self.reason)"),
                                                 templateName: self.template?.name,
                                                 clientId: self.clientId,
                                                 resultStatus: result)
