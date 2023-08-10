@@ -42,27 +42,14 @@ extension NetworkAdapter: OpportunitiesAdapter {
                 
                 let pages: [GenericForm.Page<AnyFormData>] = schema.pages.map { page in
                     var genericPage = GenericForm.Page(page: page)
-                    
-                    if clientId.isEmpty, opportunityId == nil{
-                        genericPage.insertField(withField: .inlineSingleSelection(id: "clientName", title: "Client Name", items: [
-                            SelectionListItem(id: "mr", title: "Jay"),
-                            SelectionListItem(id: "mrs", title: "Yona"),
-                            SelectionListItem(id: "ms", title: "Shlomo")
-                        ], keyPath: \AnyFormData.title), at: 0)
+                    if clientId.isEmpty, opportunityId == nil {
+                        genericPage.insertField(withField: .selectClient(id: "clientName", title: "Client Name", placeholder: "Client Name" ,validator: .required, keyPath: \AnyFormData.clientName), at: 0)
                     }
-                    
                     return genericPage
                 }
                 
-                if clientId.isEmpty{
-                    let items = [
-                        "Loaded! \(UUID().uuidString.prefix(4))",
-                        "New! \(UUID().uuidString.prefix(4))"
-                    ].map { SelectionListItem(id: $0, title: $0) }
-                }
-                
                 return AnyFormWizardDisplayable(
-                    structure: GenericForm.Structure(pages: pages,
+                    structure: GenericForm.Structure(pages: pages, //schema.pages.map(GenericForm.Page.init)
                                                      rules: .create(schema: schema)),
                     data: AnyFormData(data: schema.formFieldsAsDynamicData)
                 )
@@ -114,7 +101,16 @@ extension NetworkAdapter: OpportunitiesAdapter {
                 return opportunityId
             }
         }
-        return self.networking.clientControllerCreateOpportunity(clientId: clientID,
+        
+        var clientId = clientID
+        
+        if let selectedClient = data.data["clientName"] as? MaisonKit.SelectedClient??,
+           let clientInternal = selectedClient,
+           let client = clientInternal {
+            clientId = client.id
+        }
+         
+        return self.networking.clientControllerCreateOpportunity(clientId: clientId,
                                                                  validationOnly: nil,
                                                                  pageId: nil,
                                                                  acceptLanguage: self.currentAcceptLanguageHeaderValue,
