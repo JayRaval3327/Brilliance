@@ -22,6 +22,14 @@ protocol OpportunitiesAdapter {
 
 extension NetworkAdapter: OpportunitiesAdapter {
     
+    private enum Constant {
+        static let selectedClientKey = "selectedClient"
+    }
+    
+    private enum Labels {
+        static let clientNameFieldTitle = MKLocalizedString("opportunity.form-field.client-name.title", comment: "Title for the client name field in the form")
+    }
+    
     func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         return self.updateclientOpportunities(for: clientID)
             .mapToResultViewModel { result in
@@ -43,7 +51,8 @@ extension NetworkAdapter: OpportunitiesAdapter {
                 let pages: [GenericForm.Page<AnyFormData>] = schema.pages.map { page in
                     var genericPage = GenericForm.Page(page: page)
                     if clientId.isEmpty, opportunityId == nil {
-                        genericPage.insertField(withField: .selectClient(id: "clientName", title: "Client Name", placeholder: "Client Name" ,validator: .required, keyPath: \AnyFormData.clientName), at: 0)
+                        
+                        genericPage.insertField(withField: .selectClient(id: Constant.selectedClientKey, title: Labels.listClientNameFieldTitle, placeholder: Labels.listClientNameFieldTitle ,validator: .required, keyPath: \AnyFormData.clientName), at: 0)
                     }
                     return genericPage
                 }
@@ -103,6 +112,8 @@ extension NetworkAdapter: OpportunitiesAdapter {
         }
         
         var clientId = clientID
+        
+        //let selectedClient: MaisonKit.SelectedClient? = data.selectedClient
         
         if let selectedClient = data.data["clientName"] as? MaisonKit.SelectedClient??,
            let clientInternal = selectedClient,
