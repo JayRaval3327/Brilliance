@@ -12,17 +12,10 @@ struct DEV {
     static let appId: OptionalConfigValue = "1:817663004794:ios:324a8c80cc4bd362546bc3"
 }
 
-struct Staging {
+struct QA {
     static let appId: OptionalConfigValue = "1:817663004794:ios:645d5b828ee976fe546bc3"
 }
 
-struct PreProd {
-    static let appId: OptionalConfigValue = ""
-}
-
-struct Prod {
-    static let appId: OptionalConfigValue = ""
-}
 struct Constants {
 //    static let firebaseCLIToken = "1//03e8KO-LAFQsSCgYIARAAGAMSNwF-L9Irmxz3RGUVpsvsSw9e_xLLoYrnz1hlsJjszLutTwmY6Z9GYjcH2spT11RyfyDUef704oo"
     static let firebaseCLIToken = "1//03I3Li41c9sUjCgYIARAAGAMSNwF-L9IrdL445WkZxZzgsr7MAx4OJAFRqS11mT6QRkXlWh34uJiNpI72rCJ7fCyx7I9eImZW5yU"
@@ -30,7 +23,8 @@ struct Constants {
     static let XCProjectName = "tiffany-clienteling-ios.xcodeproj"
     static let exportOptions: [String: Any] = [
         "provisioningProfiles": [
-            "com.tiffany.brilliance.dev": "Tiffany Brilliance DEV - exp 2024Jun28"
+            "com.tiffany.brilliance.dev": "Tiffany Brilliance DEV - exp 2024Jun28",
+            "com.tiffany.brilliance.qa": "Tiffany Brilliance QA - exp 2024 Apr 26"
         ]
     ]
 }
@@ -71,16 +65,16 @@ extension ReleaseType {
         case .dev:
             return DEV.appId
         case .qa:
-            return Staging.appId
+            return QA.appId
         case .preprod:
-            return PreProd.appId
+            return nil
         case .prod:
-            return Prod.appId
+            return nil
         }
     }
     
     static var supportedTypes: String {
-        return [dev, preprod, qa, .prod].map(\.rawValue).joined(separator: ", ")
+        return [dev, qa].map(\.rawValue).joined(separator: ", ")
     }
 }
 
@@ -119,7 +113,12 @@ class Fastfile: LaneFile {
         desc("Push a new dev version")
         executeLane(options: options, releaseType: .dev)
     }
-    
+    // MARK: - QA Release Lane
+    func qaLane(withOptions options: [String: String]?) {
+        desc("Push a new dev version")
+        executeLane(options: options, releaseType: .qa)
+    }
+
     func buildApp(for releaseType: ReleaseType, version: String) {
         let name = "Brilliance \(releaseType.scheme) Version \(version).ipa"
         gym(workspace: .userDefined(Constants.XCWorkspaceName),
