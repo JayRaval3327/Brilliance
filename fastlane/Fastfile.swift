@@ -52,7 +52,7 @@ extension ReleaseType {
         case .dev:
             return "Dev"
         case .qa:
-            return "QA"
+            return "Staging"
         case .preprod:
             return "PreProd"
         case .prod:
@@ -161,6 +161,7 @@ class Fastfile: LaneFile {
             ignoreExitStatus: true,
             raiseIfSwiftlintError: true
         )
+//        ensureXcodeVersion(version: .fastlaneDefault(.ni), strict: <#T##OptionalConfigValue<Bool>#>)
     }
     func autocorrectLane(withOptions options: [String: String]?) {
         swiftlint(
