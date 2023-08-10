@@ -5168,6 +5168,155 @@
 			};
 			name = Staging;
 		};
+		F2536A852A85124F008F02D8 /* Staging Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F28F402B29FAD61C00CF9D78 /* ConfigStaging.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = "Staging Release";
+		};
+		F2536A862A85124F008F02D8 /* Staging Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B75E9E21B4A84F60B825BAF2 /* Pods-tiffany-clienteling-ios.staging.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-qa";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = KUNVX46TMX;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tiffany Clienteling Dev";
+				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Video Consultation requires access to your microphone";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "The app needs this access to add photos into your library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This app needs access to view your photos to share them via Virtual Consultation";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MACH_O_TYPE = mh_execute;
+				MARKETING_VERSION = 1.0.21;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tiffany.brilliance.qa;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Tiffany Brilliance DEV - exp 2024Jun28";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = "Staging Release";
+		};
+		F2536A872A85124F008F02D8 /* Staging Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BEBEBE7D8F08BFC692534FBA /* Pods-tiffany-clienteling-iosTests.staging.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 12;
+				DEVELOPMENT_TEAM = W8ZYKW4UT7;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MARKETING_VERSION = 1.0.21;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tiffany-clienteling-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tiffany-clienteling-ios";
+			};
+			name = "Staging Release";
+		};
+		F2536A882A85124F008F02D8 /* Staging Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1609CD0C43B145322B4F4B55 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.staging.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 12;
+				DEVELOPMENT_TEAM = W8ZYKW4UT7;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.21;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "tiffany-clienteling-ios";
+			};
+			name = "Staging Release";
+		};
 		F28F376629FACE4E00CF9D78 /* Dev */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = F28F403029FAD61C00CF9D78 /* ConfigDev.xcconfig */;
@@ -5616,6 +5765,7 @@
 				F28F376629FACE4E00CF9D78 /* Dev */,
 				F2C626582A405BDF000215D0 /* Dev Release */,
 				F221EBAF2A0289FB005355F6 /* Staging */,
+				F2536A852A85124F008F02D8 /* Staging Release */,
 				F28F376729FACE4E00CF9D78 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -5627,6 +5777,7 @@
 				F28F376929FACE4E00CF9D78 /* Dev */,
 				F2C626592A405BDF000215D0 /* Dev Release */,
 				F221EBB02A0289FB005355F6 /* Staging */,
+				F2536A862A85124F008F02D8 /* Staging Release */,
 				F28F376A29FACE4E00CF9D78 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -5638,6 +5789,7 @@
 				F28F376C29FACE4E00CF9D78 /* Dev */,
 				F2C6265A2A405BDF000215D0 /* Dev Release */,
 				F221EBB12A0289FB005355F6 /* Staging */,
+				F2536A872A85124F008F02D8 /* Staging Release */,
 				F28F376D29FACE4E00CF9D78 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -5649,6 +5801,7 @@
 				F28F376F29FACE4E00CF9D78 /* Dev */,
 				F2C6265B2A405BDF000215D0 /* Dev Release */,
 				F221EBB22A0289FB005355F6 /* Staging */,
+				F2536A882A85124F008F02D8 /* Staging Release */,
 				F28F377029FACE4E00CF9D78 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
