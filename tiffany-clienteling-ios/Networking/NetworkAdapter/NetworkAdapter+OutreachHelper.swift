@@ -90,18 +90,7 @@ extension CreateStandardInteraction {
             return nil
         }
 
-        var reason: String? = nil
-        
-        if let input = interaction.templateId,
-           let hashtagRange = input.range(of: "#"),
-           hashtagRange.upperBound < input.endIndex {
-            let extractedReasonRange = hashtagRange.upperBound..<input.endIndex
-            let extractedReason = input[extractedReasonRange].trimmingCharacters(in: .whitespacesAndNewlines)
-            
-            if !extractedReason.isEmpty {
-                reason = extractedReason
-            }
-        }
+        let reason = interaction.templateId?.components(separatedBy: "#").last
 
         self.init(channel: channel,
                   clientId: interaction.clientId,

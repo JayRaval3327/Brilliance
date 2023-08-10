@@ -1011,7 +1011,6 @@
 		F2F2DCCB2A8297B200614B24 /* URLQueryEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F2D9CB2A8297B000614B24 /* URLQueryEncoder.swift */; };
 		F2F2DCCC2A8297B200614B24 /* URLEncoding+MKDefault.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F2D9CC2A8297B000614B24 /* URLEncoding+MKDefault.swift */; };
 		F2F2DCCF2A8297FA00614B24 /* TemplateSelectionAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F2DCCD2A8297F900614B24 /* TemplateSelectionAdapter.swift */; };
-		F2F2DCD02A8297FA00614B24 /* ReasonsDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F2DCCE2A8297F900614B24 /* ReasonsDisplayable.swift */; };
 		F2FED5ED2A5ABC8600ED5147 /* HapticGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2FED5EC2A5ABC8600ED5147 /* HapticGenerator.swift */; };
 /* End PBXBuildFile section */
 
@@ -2083,7 +2082,6 @@
 		F2F2D9CB2A8297B000614B24 /* URLQueryEncoder.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = URLQueryEncoder.swift; sourceTree = "<group>"; };
 		F2F2D9CC2A8297B000614B24 /* URLEncoding+MKDefault.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "URLEncoding+MKDefault.swift"; sourceTree = "<group>"; };
 		F2F2DCCD2A8297F900614B24 /* TemplateSelectionAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TemplateSelectionAdapter.swift; path = Outreach/TemplateSelectionAdapter.swift; sourceTree = "<group>"; };
-		F2F2DCCE2A8297F900614B24 /* ReasonsDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ReasonsDisplayable.swift; path = Outreach/ReasonsDisplayable.swift; sourceTree = "<group>"; };
 		F2FED5EC2A5ABC8600ED5147 /* HapticGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticGenerator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -2353,7 +2351,6 @@
 		F202E9D82A2361AF0005C741 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				F2F2DCCE2A8297F900614B24 /* ReasonsDisplayable.swift */,
 				F2F2DCCD2A8297F900614B24 /* TemplateSelectionAdapter.swift */,
 				F202E9D92A2361AF0005C741 /* OutreachAction.swift */,
 				F202E9DA2A2361AF0005C741 /* Outreach */,
@@ -4238,7 +4235,6 @@
 				F2648B772A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift in Sources */,
 				F2F2DC9C2A8297B200614B24 /* InteractionsControllerCreateV3.swift in Sources */,
 				F2F2DC6E2A8297B200614B24 /* ClientListsControllerFindAll.swift in Sources */,
-				F2F2DCD02A8297FA00614B24 /* ReasonsDisplayable.swift in Sources */,
 				F28F42D729FAD61E00CF9D78 /* SceneDelegate+Tests.swift in Sources */,
 				F2F2D9D82A8297B000614B24 /* InteractionV3Metadata.swift in Sources */,
 				F2F2DC182A8297B100614B24 /* TextItems.swift in Sources */,

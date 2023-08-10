@@ -4,7 +4,7 @@ import Foundation
 import MaisonKit
 
 /// The router for the template selection scene
-public protocol TemplateSelectionRouter {
+protocol TemplateSelectionRouter {
 
     /// Presents the language selection scene
     /// - Parameters:
@@ -15,7 +15,7 @@ public protocol TemplateSelectionRouter {
                                   selectedLanguageId: TemplateLanguage.ID?,
                                   onSelectLanguage: @escaping (TemplateLanguage.ID) -> Void)
     
-    func presentReasonsSelection(reasonsDisplayable: ReasonsDisplayable,
+    func presentReasonsSelection(reasons: [OutreachReasons],
                                   selectedReason: String,
                                   onSelectReason: @escaping (String) -> Void)
 
@@ -89,11 +89,11 @@ final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewControll
         self.push(controller)
     }
     
-    func presentReasonsSelection(reasonsDisplayable: ReasonsDisplayable, selectedReason: String, onSelectReason: @escaping (String) -> Void) {
+    func presentReasonsSelection(reasons: [OutreachReasons], selectedReason: String, onSelectReason: @escaping (String) -> Void) {
 
         let title =  MKLocalizedString("outreach-selection.navigation-bar.title",
                                        comment: "Title shown in the navigation bar of the outreach selection screen")
-        let items = reasonsDisplayable.reasons.map { SelectionListItem(id: $0.code, title: $0.displayName) }
+        let items = reasons.map { SelectionListItem(id: $0.code, title: $0.displayName) }
         let scene = SelectionListScene.singleSelectionListScene(items: items,
                                                                 selection: selectedReason,
                                                                 title: title,

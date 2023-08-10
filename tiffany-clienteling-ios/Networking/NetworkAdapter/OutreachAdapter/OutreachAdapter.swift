@@ -6,15 +6,13 @@ import Combine
 import Moya
 
 extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter, TemplateSelectionAdapter {
-    
-    func getReasons() -> AnyPublisher<Result<ReasonsDisplayable, ErrorDisplayable>, Error> {
+    func getReasons() -> AnyPublisher<Result<[OutreachReasons], MaisonKit.ErrorDisplayable>, Error> {
         return networking.templatesControllerFindReasons()
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { response in
-                return ReasonsDisplayable(reasons: response.data.result.reasons)
+                response.data.result.reasons
             }
     }
-    
     
     func getAssetLibrary() -> AnyPublisher<Result<ChooseAssetsDisplayable, ErrorDisplayable>, Error> {
         return networking.assetsControllerFindAll()

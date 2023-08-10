@@ -161,18 +161,18 @@ final class TemplateSelectionViewModel: ObservableObject {
             .sink(receiveValue: { [weak self] templatesResult, reasonsResult in
             // Handle the combined values
             switch (templatesResult, reasonsResult) {
-            case (.success(let templateDisplayable), .success(let reasonsDisplayable)):
+            case (.success(let templateDisplayable), .success(let reasons)):
                 let contentTypes = self?.outreachFlowItem.type.supportedContentTypes ?? []
                 let templates = templateDisplayable.templates.filter {
                     contentTypes.contains($0.contentType) || $0.skipsFiltering
                 }
-                self?.selectedReason = reasonsDisplayable.reasons[0].code
+                self?.selectedReason = reasons.first!.code
                 self?.originalTemplateData.send(TemplateSelectionData(
                     availableTemplates: templates,
                     availableLanguages: templateDisplayable.languages,
                     selectedLanguage: .allLanguages,
-                    availableReasons: reasonsDisplayable.reasons,
-                    selectedReason: reasonsDisplayable.reasons[0]
+                    availableReasons: reasons,
+                    selectedReason: reasons.first!
                 ))
 
                 break
@@ -196,7 +196,7 @@ final class TemplateSelectionViewModel: ObservableObject {
     }
     
     func didTapReasons() {
-        self.router.presentReasonsSelection(reasonsDisplayable: ReasonsDisplayable(reasons: self.originalTemplateData.value!.availableReasons),
+        self.router.presentReasonsSelection(reasons: self.originalTemplateData.value!.availableReasons,
                                             selectedReason: self.selectedReason) { [weak self] reason in
             self?.selectedReason = reason
         }

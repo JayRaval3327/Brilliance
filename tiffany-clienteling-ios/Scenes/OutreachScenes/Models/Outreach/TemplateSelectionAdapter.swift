@@ -10,6 +10,6 @@ import Combine
 import MaisonKit
 
 /// A protocol to conform to to be able to retrieve outreach items
-public protocol TemplateSelectionAdapter {
-    func getReasons() -> AnyPublisher<Result<ReasonsDisplayable, ErrorDisplayable>, Error>
+protocol TemplateSelectionAdapter {
+    func getReasons() -> AnyPublisher<Result<[OutreachReasons], ErrorDisplayable>, Error>
 }
