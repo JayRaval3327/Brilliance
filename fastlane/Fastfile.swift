@@ -149,10 +149,11 @@ class Fastfile: LaneFile {
     }
     
     func addVersionTagLane(withOptions options: [String: String]?) {
-        let title = prompt(text: "provide title")
+        let title = prompt(text: "provide tag title")
+        let commitMessage = prompt(text: "Provide commite message")
         let appVersion = getVersionNumber()
         let build = getBuildNumber()
-        pushGit(title: title, version: appVersion, build: build)
+        pushGit(title: title, commitMessage: commitMessage, version: appVersion, build: build)
     }
     
     func lintLane(withOptions options: [String: String]?) {
@@ -161,8 +162,8 @@ class Fastfile: LaneFile {
             ignoreExitStatus: true,
             raiseIfSwiftlintError: true
         )
-//        ensureXcodeVersion(version: .fastlaneDefault(.ni), strict: <#T##OptionalConfigValue<Bool>#>)
     }
+
     func autocorrectLane(withOptions options: [String: String]?) {
         swiftlint(
             mode: "fix",
