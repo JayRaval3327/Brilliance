@@ -116,6 +116,7 @@
 		F23C7DB32A1A3CA900EF22C5 /* SMSComposerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */; };
 		F23C7DB42A1A3CA900EF22C5 /* SMSComposerScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */; };
 		F23C7DB62A1A3CA900EF22C5 /* SMSComposerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */; };
+		F2536A842A8508CB008F02D8 /* GoogleService-Info-Staging.plist in Resources */ = {isa = PBXBuildFile; fileRef = F2536A832A8508CB008F02D8 /* GoogleService-Info-Staging.plist */; };
 		F255D39F2A694659004BE9B7 /* DateFormatter+ISO8601.swift in Sources */ = {isa = PBXBuildFile; fileRef = F255D0B92A694658004BE9B7 /* DateFormatter+ISO8601.swift */; };
 		F255D3A02A694659004BE9B7 /* KeyedDecodingContainer+mkDecode.swift in Sources */ = {isa = PBXBuildFile; fileRef = F255D0BA2A694658004BE9B7 /* KeyedDecodingContainer+mkDecode.swift */; };
 		F255D3A12A694659004BE9B7 /* PathFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F255D0BB2A694658004BE9B7 /* PathFormatter.swift */; };
@@ -1124,6 +1125,7 @@
 		F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewController.swift; sourceTree = "<group>"; };
 		F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerScene.swift; sourceTree = "<group>"; };
 		F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewModel.swift; sourceTree = "<group>"; };
+		F2536A832A8508CB008F02D8 /* GoogleService-Info-Staging.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Staging.plist"; sourceTree = "<group>"; };
 		F255D0B92A694658004BE9B7 /* DateFormatter+ISO8601.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "DateFormatter+ISO8601.swift"; sourceTree = "<group>"; };
 		F255D0BA2A694658004BE9B7 /* KeyedDecodingContainer+mkDecode.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "KeyedDecodingContainer+mkDecode.swift"; sourceTree = "<group>"; };
 		F255D0BB2A694658004BE9B7 /* PathFormatter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PathFormatter.swift; sourceTree = "<group>"; };
@@ -3462,6 +3464,7 @@
 		F28F402A29FAD61C00CF9D78 /* Staging */ = {
 			isa = PBXGroup;
 			children = (
+				F2536A832A8508CB008F02D8 /* GoogleService-Info-Staging.plist */,
 				F28F402B29FAD61C00CF9D78 /* ConfigStaging.xcconfig */,
 			);
 			path = Staging;
@@ -3778,6 +3781,7 @@
 				F2BF98372A682A110006010B /* Avenir Next Regular.ttf in Resources */,
 				F28F42C729FAD61E00CF9D78 /* Localizable.strings in Resources */,
 				F2BF98392A682A110006010B /* Santral-Bold.ttf in Resources */,
+				F2536A842A8508CB008F02D8 /* GoogleService-Info-Staging.plist in Resources */,
 				F2BF983B2A682A110006010B /* Santral-SemiBold.ttf in Resources */,
 				F2BF98142A68289C0006010B /* Assets.xcassets in Resources */,
 				F28F42C829FAD61E00CF9D78 /* InfoPlist.strings in Resources */,

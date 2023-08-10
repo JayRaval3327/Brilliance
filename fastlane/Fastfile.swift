@@ -12,8 +12,8 @@ struct DEV {
     static let appId: OptionalConfigValue = "1:817663004794:ios:324a8c80cc4bd362546bc3"
 }
 
-struct UAT {
-    static let appId: OptionalConfigValue = ""
+struct Staging {
+    static let appId: OptionalConfigValue = "1:817663004794:ios:645d5b828ee976fe546bc3"
 }
 
 struct PreProd {
@@ -36,7 +36,7 @@ struct Constants {
 }
 
 enum ReleaseType: String {
-    case dev, uat, preprod, prod
+    case dev, qa, preprod, prod
 }
 
 extension ReleaseType {
@@ -44,8 +44,8 @@ extension ReleaseType {
         switch self {
         case .dev:
             return "firebase release DEV"
-        case .uat:
-            return "firebase release UAT"
+        case .qa:
+            return "firebase release QA"
         case .preprod:
             return "firebase release PreProd"
         case .prod:
@@ -57,8 +57,8 @@ extension ReleaseType {
         switch self {
         case .dev:
             return "Dev"
-        case .uat:
-            return "UAT"
+        case .qa:
+            return "QA"
         case .preprod:
             return "PreProd"
         case .prod:
@@ -70,8 +70,8 @@ extension ReleaseType {
         switch self {
         case .dev:
             return DEV.appId
-        case .uat:
-            return UAT.appId
+        case .qa:
+            return Staging.appId
         case .preprod:
             return PreProd.appId
         case .prod:
@@ -80,7 +80,7 @@ extension ReleaseType {
     }
     
     static var supportedTypes: String {
-        return [dev, preprod, uat, .prod].map(\.rawValue).joined(separator: ", ")
+        return [dev, preprod, qa, .prod].map(\.rawValue).joined(separator: ", ")
     }
 }
 

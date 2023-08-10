@@ -3,7 +3,7 @@
 // Configuration settings file format documentation can be found at:
 // https://help.apple.com/xcode/#/dev745c5c974
 
-URL_SCHEME=lvmhdev
+URL_SCHEME=brilliancedev
 CLIENT_ID=0oa7dequh2Md0aiFq417
 AUTH_URL=https:/$()/tiffany.okta.com/oauth2/aus7funrymZz1ut4o417/v1/authorize
 TOKEN_URL=https:/$()/tiffany.okta.com/oauth2/aus7funrymZz1ut4o417/v1/token
