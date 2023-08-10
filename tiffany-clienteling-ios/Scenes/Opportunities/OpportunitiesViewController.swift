@@ -27,11 +27,11 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
         super.viewDidLoad()
         self.title = viewModel.isLoadMyOpportunity ? Labels.myOpportunityTitle : Labels.title
         
-        if !viewModel.isLoadMyOpportunity{
+//        if !viewModel.isLoadMyOpportunity{
             self.setRightBarButtonItem(NavigationButton(title: .image(.disk(name: "icon-add")), action: { [weak self] in
                 self?.viewModel.presentNewOpportunityForm()
             }))
-        }
+//        }
         viewModel.getOpportunities()
     }
 }

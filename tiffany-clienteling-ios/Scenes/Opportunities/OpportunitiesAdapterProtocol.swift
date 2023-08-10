@@ -8,6 +8,7 @@
 import Foundation
 import MaisonKit
 import Combine
+import MaisonKitUI
 
 protocol OpportunitiesAdapter {
     func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, ErrorDisplayable>, Error>
@@ -20,7 +21,7 @@ protocol OpportunitiesAdapter {
 }
 
 extension NetworkAdapter: OpportunitiesAdapter {
-
+    
     func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         return self.updateclientOpportunities(for: clientID)
             .mapToResultViewModel { result in
@@ -39,14 +40,18 @@ extension NetworkAdapter: OpportunitiesAdapter {
             .mapToResultViewModel { schema in
                 
                 
-                print(schema)
                 let pages: [GenericForm.Page<AnyFormData>] = schema.pages.map { page in
                     var genericPage = GenericForm.Page(page: page)
                     
-                    genericPage.sections.second?.fields
-//                    print(page.sections)
-//                    print(GenericForm.Page(page: page))
-                    return GenericForm.Page(page: page)
+                    if clientId.isEmpty, opportunityId == nil{
+                        genericPage.insertField(withField: .inlineSingleSelection(id: "clientName", title: "Client Name", items: [
+                            SelectionListItem(id: "mr", title: "Jay"),
+                            SelectionListItem(id: "mrs", title: "Yona"),
+                            SelectionListItem(id: "ms", title: "Shlomo")
+                        ], keyPath: \AnyFormData.title), at: 0)
+                    }
+                    
+                    return genericPage
                 }
                 
                 if clientId.isEmpty{
@@ -54,18 +59,10 @@ extension NetworkAdapter: OpportunitiesAdapter {
                         "Loaded! \(UUID().uuidString.prefix(4))",
                         "New! \(UUID().uuidString.prefix(4))"
                     ].map { SelectionListItem(id: $0, title: $0) }
-//                    pages.insert(GenericForm.Field.inlineSingleSelection(id: "clientName",
-//                                                                        title: "Select reloaded",
-//                                                                        items: items,
-//                                                                        keyPath: \AnyFormData.loadableSection2), at: 0)
-//                    page.replaceField(withID: fieldID, with: GenericForm.Field.inlineSingleSelection(id: fieldID,
-//                                                                                                     title: "Select reloaded",
-//                                                                                                     items: items,
-//                                                                                                     keyPath: \AnyFormData.loadableSection2))
                 }
                 
                 return AnyFormWizardDisplayable(
-                    structure: GenericForm.Structure(pages: schema.pages.map(GenericForm.Page.init),
+                    structure: GenericForm.Structure(pages: pages,
                                                      rules: .create(schema: schema)),
                     data: AnyFormData(data: schema.formFieldsAsDynamicData)
                 )
@@ -232,9 +229,16 @@ extension CurrencyConvertable {
 }
 
 
-//public extension GenericForm.Section {
-//    mutating func insertField(withID fieldID: FieldID, withField newField: GenericForm.Field<Object>) {
-//        guard let index = self.fields.firstIndex(where: { $0.id == fieldID }) else { return }
-//        self.fields[index] = newField
-//    }
-//}
+extension GenericForm.Section {
+    mutating func insertField(withField newField: GenericForm.Field<Object>, at index: Int) {
+        self.fields.insert(newField, at: index)
+    }
+}
+
+extension GenericForm.Page {
+    mutating func insertField(withField newField: GenericForm.Field<Object>, at index: Int, at sectionIndex: Int = 0) {
+        var sectionToReplace = self.sections[sectionIndex]
+        sectionToReplace.insertField(withField: newField, at: index)
+        self.sections[sectionIndex] = sectionToReplace
+    }
+}
