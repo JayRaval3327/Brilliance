@@ -37,6 +37,33 @@ extension NetworkAdapter: OpportunitiesAdapter {
                            opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         self.buildSchemaPublisher(clientId: clientId, opportunityId: opportunityId)
             .mapToResultViewModel { schema in
+                
+                
+                print(schema)
+                let pages: [GenericForm.Page<AnyFormData>] = schema.pages.map { page in
+                    var genericPage = GenericForm.Page(page: page)
+                    
+                    genericPage.sections.second?.fields
+//                    print(page.sections)
+//                    print(GenericForm.Page(page: page))
+                    return GenericForm.Page(page: page)
+                }
+                
+                if clientId.isEmpty{
+                    let items = [
+                        "Loaded! \(UUID().uuidString.prefix(4))",
+                        "New! \(UUID().uuidString.prefix(4))"
+                    ].map { SelectionListItem(id: $0, title: $0) }
+//                    pages.insert(GenericForm.Field.inlineSingleSelection(id: "clientName",
+//                                                                        title: "Select reloaded",
+//                                                                        items: items,
+//                                                                        keyPath: \AnyFormData.loadableSection2), at: 0)
+//                    page.replaceField(withID: fieldID, with: GenericForm.Field.inlineSingleSelection(id: fieldID,
+//                                                                                                     title: "Select reloaded",
+//                                                                                                     items: items,
+//                                                                                                     keyPath: \AnyFormData.loadableSection2))
+                }
+                
                 return AnyFormWizardDisplayable(
                     structure: GenericForm.Structure(pages: schema.pages.map(GenericForm.Page.init),
                                                      rules: .create(schema: schema)),
@@ -203,3 +230,11 @@ extension CurrencyConvertable {
         self.init(fractionalUnitAmount: price.value, numberOfFractionalUnitsInMonetaryUnit: price.divisor, currencyCode: price.currency)
     }
 }
+
+
+//public extension GenericForm.Section {
+//    mutating func insertField(withID fieldID: FieldID, withField newField: GenericForm.Field<Object>) {
+//        guard let index = self.fields.firstIndex(where: { $0.id == fieldID }) else { return }
+//        self.fields[index] = newField
+//    }
+//}
