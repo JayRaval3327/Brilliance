@@ -19,7 +19,6 @@ final class NetworkAdapter {
     let clientListFormschemeStore = IdentifiedAdapterStore<ClientListsFormsJSendSuccess, String>()
     let clientOpportunitiesStore = IdentifiedAdapterStore<ClientOpportunities, String>()
     let clientOpportunityProductsStore = IdentifiedAdapterStore<OpportunityProducts, String>()
-    let searchProductSKUStore = IdentifiedAdapterStore<Product, String>()
     let clientSpendingBreakdownStore = IdentifiedAdapterStore<JewelleryBoxSpendingBreakdown, String>()
     let clientListStore = IdentifiedAdapterStore<ClientListJSendSuccess, String>()
     var clientListStatusTask: Task<Void, Never>?
