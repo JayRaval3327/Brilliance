@@ -117,7 +117,7 @@ final class TemplateSelectionViewModel: ObservableObject {
         let selectedReason = originalData.availableReasons.first { $0.code == selectedReason}
         
         // If we selected all languages, no filtering just return the original server data
-        if selectedLanguageId == TemplateLanguage.allLanguages.code {
+        if selectedLanguageID == TemplateLanguage.allLanguages.code {
             return TemplateSelectionData(availableTemplates: originalData.availableTemplates,
                                          availableLanguages: originalData.availableLanguages,
                                          selectedLanguage: originalData.selectedLanguage,

@@ -70,7 +70,7 @@ extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter, TemplateSelect
         } ?? []
         if let userStore = user.store {
             placeholders += [
-                TemplatePlaceholder.replace(placeholder: "{@Store.Name}", replaceWith: userStore.name)
+                TemplatePlaceholder.replace(placeholder: "{@Store.fullName}", replaceWith: userStore.name)
             ]
         }
         
