@@ -24,7 +24,7 @@ struct ProductOpportunityDisplayable: Identifiable {
         return self.quantity
     }
     
-    init(id: String = "",
+    init(id: String = UUID().uuidString,
          category: String? = nil,
          currencyIsoCode: String? = nil,
          department: Double? = nil,
@@ -58,6 +58,6 @@ extension ProductOpportunityDisplayable {
 
 extension ProductOpportunityDisplayable: Equatable {
     public static func == (lhs: ProductOpportunityDisplayable, rhs: ProductOpportunityDisplayable) -> Bool {
-        return lhs.id == rhs.id
+        return lhs.sku == rhs.sku
     }
 }

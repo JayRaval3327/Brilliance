@@ -13,12 +13,10 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
     private let router: OpportunityProductDetailsRouter
     private let opportunityID: String
     let performAdd: Bool
-    private let onDone: (_ product: ProductOpportunityDisplayable?,_ update: Bool) -> Void
+    private let onDone: (_ product: ProductOpportunityDisplayable?, _ update: Bool) -> Void
     var product: ProductOpportunityDisplayable
 
     @Inject private var adapter: OpportunitiesAdapter
-    
-    
 
     @Published private(set) var totalPrice: Double = 0.0
     @Published var isSaving = false
@@ -35,7 +33,7 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
          opportunityID: String,
          performAdd: Bool,
          product: ProductOpportunityDisplayable,
-         onDone: @escaping (_ product: ProductOpportunityDisplayable?,_ update: Bool) -> Void) {
+         onDone: @escaping (_ product: ProductOpportunityDisplayable?, _ update: Bool) -> Void) {
         self.router = router
         self.opportunityID = opportunityID
         self.performAdd = performAdd
@@ -59,7 +57,7 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
 
     @MainActor
     func addProductToOpprtunity() async {
-        if !self.performAdd{
+        if !self.performAdd {
             self.onDone(ProductOpportunityDisplayable(id: product.id,
                                                       category: product.category,
                                                       department: product.department,
@@ -77,9 +75,7 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
                 self.isSaving = false
             }
             _ = try await self.adapter.upsertProductsToOpportunity(opportunityID: self.opportunityID,
-                                                                   products: [ProductAddDisplayable(id: self.product.id,
-                                                                                                    sku: self.product.sku,
-                                                                                                    quantity: self.quantity)]).value
+                                                                   products: [ProductAddDisplayable(sku: self.product.sku, quantity: self.quantity)]).value
             self.onDone(nil, false)
         } catch {
             self.isSaving = false

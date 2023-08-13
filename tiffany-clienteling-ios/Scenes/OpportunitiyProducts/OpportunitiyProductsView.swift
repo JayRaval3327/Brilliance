@@ -29,8 +29,9 @@ struct OpportunitiyProductsView: View {
     
     var body: some View {
         ProductList(
-            opprtunityProducts: self.viewModel.opportunityProducts,
+            opprtunityProducts: .found(self.viewModel.opportunityProducts),
             isEditable: true,
+            addButtonIconIdentifier: "icon-add",
             onDelete: viewModel.didTapDeleteProduct(product:),
             onSelectProduct: viewModel.didSelectProduct(product:),
             onPresentAddScreen: viewModel.presentAddProductScreen

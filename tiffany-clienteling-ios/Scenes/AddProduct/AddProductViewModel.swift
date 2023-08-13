@@ -32,7 +32,7 @@ final class AddProductViewModel: ObservableObject {
          performAdd: Bool,
          router: AddProductRouter,
          onCancel: @escaping () -> Void,
-         onDone: @escaping (_ product: ProductOpportunityDisplayable?, _ update: Bool) -> Void = { _,_  in }) {
+         onDone: @escaping (_ product: ProductOpportunityDisplayable?, _ update: Bool) -> Void = { _, _  in }) {
         self.opportunityId = opportunityId
         self.performAdd = performAdd
         self.router = router

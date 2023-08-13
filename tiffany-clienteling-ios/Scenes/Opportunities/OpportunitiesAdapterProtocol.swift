@@ -104,7 +104,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> {
         return self.networking.opportunitiesControllerUpdateProducts(opportunityId: opportunityID,
                                                                      acceptLanguage: self.currentAcceptLanguageHeaderValue,
-                                                                     body: products.map { UpdateProduct(id: $0.id, quantity: $0.quantity, sku: $0.sku) })
+                                                                     body: products.map { UpdateProduct(id: nil, quantity: $0.quantity, sku: $0.sku) })
         .unwrapDefaultSuccessResponse()
         .mapToFutureViewModel {[weak self] response in
             self?.updateOpportunityProducts(for: opportunityID)
@@ -129,7 +129,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     
     @discardableResult
     private func updateclientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunities, ErrorDisplayable>, Never> {
-        if clientID.isEmpty{
+        if clientID.isEmpty {
             let publisher = self.networking
                 .opportunityControllerFindOpportunities()
                 .unwrapDefaultSuccessResponse()

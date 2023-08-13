@@ -11,11 +11,11 @@ import StylableSwiftUI
 
 struct ProductList: View {
     
-    private var opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>
+    private var products: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>
     private let onDelete: (ProductOpportunityDisplayable) -> Void
     private let onSelectProduct: (_ product: ProductOpportunityDisplayable) -> Void
     private let onPresentAddScreen: () -> Void
-    
+    private let addButtonIconIdentifier: StylistIdentifier
     private var isEditable: Bool
     
     private enum Labels {
@@ -33,22 +33,20 @@ struct ProductList: View {
     
     init(opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>,
          isEditable: Bool = false,
+         addButtonIconIdentifier: StylistIdentifier = "icon-add",
          onDelete: @escaping (ProductOpportunityDisplayable) -> Void = {_ in },
          onSelectProduct: @escaping (_ product: ProductOpportunityDisplayable) -> Void = {_ in },
          onPresentAddScreen: @escaping () -> Void) {
-        self.opprtunityProducts = opprtunityProducts
+        self.products = opprtunityProducts
         self.isEditable = isEditable
         self.onDelete = onDelete
         self.onSelectProduct = onSelectProduct
         self.onPresentAddScreen = onPresentAddScreen
+        self.addButtonIconIdentifier = addButtonIconIdentifier
     }
     
     var body: some View {
-        productList
-    }
-    
-    private var productList: some View {
-        ResultStateViewBuilder(result: self.opprtunityProducts)
+        ResultStateViewBuilder(result: self.products)
             .setEmptyView {
                 self.buildProductsListHeader(title: Labels.emptyProductsTitle, addButtonTitle: Labels.addProductButtonTitle)
                 AuxiliaryView(viewModel: self.getEmptyAttributeItemsViewModel())
@@ -64,7 +62,7 @@ struct ProductList: View {
         self.buildProductsListHeader(title: String(format: Labels.productsQuantityTitle, products.count), addButtonTitle: isEditable ? Labels.addProductButtonTitle : Labels.editProductButtonTitle)
         MKList {
             ForEach(products) { product in
-                buildProductItems(product: product)
+                self.buildProductItem(product: product)
             }
         }
     }
@@ -74,7 +72,7 @@ struct ProductList: View {
         StylableGroup("heading") {
             SectionHeaderView(title: title, utilityViews: {
                 TertiaryButton(buttonData: ButtonData(label: addButtonTitle,
-                                                      icon: isEditable ? "icon-add" : "icon-edit",
+                                                      icon: self.addButtonIconIdentifier,
                                                       action: {
                     self.onPresentAddScreen()
                 }))
@@ -84,7 +82,7 @@ struct ProductList: View {
     }
     
     @ViewBuilder
-    private func buildProductItems(product: ProductOpportunityDisplayable) -> some View {
+    private func buildProductItem(product: ProductOpportunityDisplayable) -> some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "product[row]", variant: "swipe-left")) {
             Button(action: {
                 self.onSelectProduct(product)
@@ -97,7 +95,7 @@ struct ProductList: View {
             .contentShape(Rectangle())
             .frame(maxWidth: .infinity, alignment: .leading)
             .styleAsListRow(includeDivider: true)
-            .addSwipeToDelete(if: isEditable) {
+            .addSwipeToDelete(if: self.isEditable) {
                 self.onDelete(product)
             }
             .allowsHitTesting(self.isEditable)
@@ -105,8 +103,7 @@ struct ProductList: View {
     }
     
     private func getEmptyAttributeItemsViewModel() -> AuxiliaryViewModel {
-        return AuxiliaryViewModel(imageSource: .styledImage(identifier: "icon-lrg-cart-empty"),
-                                  title: Labels.emptyAttributeItemsTitle,
-                                  subtitle: Labels.emptyAttributeItemsSubtitle)
+        return AuxiliaryViewModel.emptyDataModel(title: Labels.emptyAttributeItemsTitle,
+                                                 subtitle: Labels.emptyAttributeItemsSubtitle)
     }
 }

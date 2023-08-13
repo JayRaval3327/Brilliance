@@ -28,7 +28,6 @@ final class OpportunitiyProductsViewController: StylableViewController<Opportuni
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        viewModel.fetchOpportunityProducts()
         self.title = Labels.title
         configureLeadingBarButtons()
         configureTrailingBarButtons()

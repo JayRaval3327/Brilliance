@@ -67,11 +67,4 @@ struct ProductItemView: View {
                 .tagStyle(.primary)
         }
     }
-    
-    private func getImageSource() -> ImageSource{
-        guard let urlString = product.imageURL, let imageURL = URL(string: urlString) else {
-            return .disk(name: "list-placeholder")
-        }
-        return .url(imageURL)
-    }
 }

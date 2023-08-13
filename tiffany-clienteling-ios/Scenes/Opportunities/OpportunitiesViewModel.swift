@@ -18,7 +18,7 @@ final class OpportunitiesViewModel: ObservableObject {
     private let clientId: String
     @Inject private var adapter: OpportunitiesAdapter
     
-    var isLoadMyOpportunity: Bool{
+    var isLoadMyOpportunity: Bool {
         return clientId.isEmpty
     }
     
@@ -45,7 +45,7 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     func presentOpportunityProducts(opportunityID: String) {
-        self.router.presentOpportunityProducts(opportunityID: opportunityID) {
+        self.router.presentOpportunityProducts(opportunityID: opportunityID, products: []) {
             self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
         }
     }
