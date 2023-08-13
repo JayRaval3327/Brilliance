@@ -8,7 +8,7 @@ import Foundation
 import Combine
 
 enum TransactionsControllerFindAllV2Responses {
-    case status200(TransactionsV2)
+    case status200(TransactionsV21)
     case badRequestError(JSON)
     case unauthorizedError(JSON)
     case notFoundError(JSON)
@@ -16,7 +16,7 @@ enum TransactionsControllerFindAllV2Responses {
 }
 
 extension Publisher where Output == TransactionsControllerFindAllV2Responses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, TransactionsV2> {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, TransactionsV21> {
         self.tryMap { response in
             switch response {
             case .status200(let value):

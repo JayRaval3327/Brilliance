@@ -2665,8 +2665,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Delete an opportunity product.
     /// @description Delete an opportunity product.
-    func opportunitiesControllerDeleteProduct(opportunityId: String, opportunityProductId: String) -> AnyPublisher<OpportunitiesControllerDeleteProductResponses, MoyaError> {
-        let target = OpportunitiesControllerDeleteProduct(opportunityId: opportunityId, opportunityProductId: opportunityProductId)
+    func opportunitiesControllerDeleteProduct(opportunityId: String, ids: [String]) -> AnyPublisher<OpportunitiesControllerDeleteProductResponses, MoyaError> {
+        let target = OpportunitiesControllerDeleteProduct(opportunityId: opportunityId, ids: ids)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -2835,6 +2835,36 @@ extension ClientelingAPIsAPI {
                 case 500:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
                     return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Get my opportunities.
+    /// @description Get my opportunities.
+    func opportunityControllerFindOpportunities() -> AnyPublisher<OpportunityControllerFindOpportunitiesResponses, MoyaError> {
+        let target = OpportunityControllerFindOpportunities()
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(ClientOpportunitiesJSendSuccess.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendBadRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendNotFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
                 default:
                     throw MoyaError.statusCode(response)
                 }
@@ -3469,6 +3499,33 @@ extension ClientelingAPIsAPI {
             .eraseToAnyPublisher()
     }
 
+    /// @summary Get outreach reasons
+    /// @description Get outreach reasons
+    func templatesControllerFindReasons() -> AnyPublisher<TemplatesControllerFindReasonsResponses, MoyaError> {
+        let target = TemplatesControllerFindReasons()
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(OutreachReasonsJSendSuccess.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendBadRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
     /// @summary Get a list of transactions.
     /// @description Get a list of transactions.
     func transactionsControllerFindAll(clientId: String?) -> AnyPublisher<TransactionsControllerFindAllResponses, MoyaError> {
@@ -3504,7 +3561,7 @@ extension ClientelingAPIsAPI {
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(TransactionsV2.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(TransactionsV21.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
@@ -3705,6 +3762,54 @@ extension ClientelingAPIsAPI {
                 switch response.statusCode {
                 case 200:
                     let val = try response.mkMap(UserInfoJSendSuccess.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Get All the widgets for the connected user
+    /// @description Get all the widgets for the connected user
+    func usersControllerGetAllWidgets() -> AnyPublisher<UsersControllerGetAllWidgetsResponses, MoyaError> {
+        let target = UsersControllerGetAllWidgets()
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(WidgetsJSendSuccess.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Get a Specified Widget
+    /// @description Get a Specified Widget
+    func usersControllerGetOneWidget(widgetId: String) -> AnyPublisher<UsersControllerGetOneWidgetResponses, MoyaError> {
+        let target = UsersControllerGetOneWidget(widgetId: widgetId)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(WidgetJSendSuccess.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 401:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)

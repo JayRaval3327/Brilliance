@@ -16,6 +16,7 @@ struct ManualDateInteraction: Codable, Equatable {
     let isDeletable: Bool
     let isEditable: Bool
     let metadata: ManualDateInteractionMetadata
+    let reason: String?
     /// The translation key used at the creation to display the title of the interaction
     let titleTranslationKey: String
     let type: ManualDateInteractionType
@@ -29,11 +30,12 @@ struct ManualDateInteraction: Codable, Equatable {
         case isDeletable = "isDeletable"
         case isEditable = "isEditable"
         case metadata = "metadata"
+        case reason = "reason"
         case titleTranslationKey = "titleTranslationKey"
         case type = "type"
     }
 
-    init(advisorName: String, advisorStore: Store, clientId: String, date: UTCDate, id: String, isDeletable: Bool, isEditable: Bool, metadata: ManualDateInteractionMetadata, titleTranslationKey: String, type: ManualDateInteractionType) {
+    init(advisorName: String, advisorStore: Store, clientId: String, date: UTCDate, id: String, isDeletable: Bool, isEditable: Bool, metadata: ManualDateInteractionMetadata, reason: String? = nil, titleTranslationKey: String, type: ManualDateInteractionType) {
         self.advisorName = advisorName
         self.advisorStore = advisorStore
         self.clientId = clientId
@@ -42,6 +44,7 @@ struct ManualDateInteraction: Codable, Equatable {
         self.isDeletable = isDeletable
         self.isEditable = isEditable
         self.metadata = metadata
+        self.reason = reason
         self.titleTranslationKey = titleTranslationKey
         self.type = type
     }
@@ -56,6 +59,7 @@ struct ManualDateInteraction: Codable, Equatable {
         self.isDeletable = try container.mkDecode(Bool.self, forKey: .isDeletable)
         self.isEditable = try container.mkDecode(Bool.self, forKey: .isEditable)
         self.metadata = try container.mkDecode(ManualDateInteractionMetadata.self, forKey: .metadata)
+        self.reason = try container.mkDecodeIfPresent(String.self, forKey: .reason)
         self.titleTranslationKey = try container.mkDecode(String.self, forKey: .titleTranslationKey)
         self.type = try container.mkDecode(ManualDateInteractionType.self, forKey: .type)
     }

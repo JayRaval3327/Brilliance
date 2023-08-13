@@ -27,7 +27,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
             .mapToResultViewModel { result in
                 switch result {
                 case .success(let opportunity):
-                    return ClientOpportunitiesDisplayable(opportunities: opportunity.opportunities ?? [])
+                    return ClientOpportunitiesDisplayable(opportunities: opportunity.opportunities)
                 case .failure(let failure):
                     throw failure
                 }
@@ -50,7 +50,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
         let publisher = self.networking.opportunitiesControllerDeleteOpportunity(opportunityId: opportunityID)
         return publisher
             .unwrapDefaultSuccessResponse()
-            .mapToFutureViewModel {[weak self]_ in
+            .mapToFutureViewModel { [weak self] _ in
                 self?.updateclientOpportunities(for: clientID)
             }
     }
@@ -95,7 +95,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     func deleteProduct(opportunityID: String, productID: String) -> Future<Void, ErrorDisplayable> {
-        let publisher = self.networking.opportunitiesControllerDeleteProduct(opportunityId: opportunityID, opportunityProductId: productID)
+        let publisher = self.networking.opportunitiesControllerDeleteProduct(opportunityId: opportunityID, ids: [productID])
         return publisher
             .unwrapDefaultSuccessResponse()
             .mapToFutureViewModel {[weak self]_ in

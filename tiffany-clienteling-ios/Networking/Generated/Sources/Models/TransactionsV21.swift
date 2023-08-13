@@ -6,24 +6,20 @@
 
 import Foundation
 
-struct ScanProductResponse: Codable, Equatable {
+struct TransactionsV21: Codable, Equatable {
 
-    let product: Product
-    let quantity: Int
+    let transactions: [TransactionV2]
 
     enum CodingKeys: String, CodingKey {
-        case product = "product"
-        case quantity = "quantity"
+        case transactions = "transactions"
     }
 
-    init(product: Product, quantity: Int) {
-        self.product = product
-        self.quantity = quantity
+    init(transactions: [TransactionV2]) {
+        self.transactions = transactions
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.product = try container.mkDecode(Product.self, forKey: .product)
-        self.quantity = try container.mkDecode(Int.self, forKey: .quantity)
+        self.transactions = try container.mkDecode([TransactionV2].self, forKey: .transactions)
     }
 }

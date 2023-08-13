@@ -89,10 +89,14 @@ extension CreateStandardInteraction {
         guard let channel = StandardInteractionChannel(interaction.channel) else {
             return nil
         }
+
+        let reason = interaction.templateId?.components(separatedBy: "#").last
+
         self.init(channel: channel,
                   clientId: interaction.clientId,
                   datetime: ISO8601DateTime(value: interaction.date),
                   metadata: .interactionOutreachCreationMetadata(InteractionOutreachCreationMetadata(context: .outreachTemplate)),
+                  reason: reason,
                   type: .standardInteraction)
     }
 }
