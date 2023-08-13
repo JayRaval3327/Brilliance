@@ -6,10 +6,10 @@
 
 import Foundation
 
-struct UserInfoJSendSuccessAllWidgetsPluginResponse: Codable, Equatable {
+struct WidgetJSendSuccessOneWidgetsPluginResponse: Codable, Equatable {
 
     let actionId: String
-    let result: WidgetsPlaceholders
+    let result: Widget
     let source: String
 
     enum CodingKeys: String, CodingKey {
@@ -18,7 +18,7 @@ struct UserInfoJSendSuccessAllWidgetsPluginResponse: Codable, Equatable {
         case source = "source"
     }
 
-    init(actionId: String, result: WidgetsPlaceholders, source: String) {
+    init(actionId: String, result: Widget, source: String) {
         self.actionId = actionId
         self.result = result
         self.source = source
@@ -27,7 +27,7 @@ struct UserInfoJSendSuccessAllWidgetsPluginResponse: Codable, Equatable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.actionId = try container.mkDecode(String.self, forKey: .actionId)
-        self.result = try container.mkDecode(WidgetsPlaceholders.self, forKey: .result)
+        self.result = try container.mkDecode(Widget.self, forKey: .result)
         self.source = try container.mkDecode(String.self, forKey: .source)
     }
 }

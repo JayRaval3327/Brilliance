@@ -27,7 +27,7 @@ struct TransactionV2: Codable, Equatable {
     /// Subtotal amount.
     let subtotal: Price
     /// Total amount of taxes.
-    let tax: Price
+    let tax: Price?
     let totalPrice: Price
 
     enum CodingKeys: String, CodingKey {
@@ -48,7 +48,7 @@ struct TransactionV2: Codable, Equatable {
         case totalPrice = "totalPrice"
     }
 
-    init(additionalData: [TransactionAdditionalData], advisorName: String, billingAddress: Address? = nil, client: Client, datetime: ISO8601DateTimeString, id: String, paymentId: String? = nil, payments: [TransactionPayment], products: [TransactionItemV2], shippingAddress: Address? = nil, status: TransactionStatus, store: Store? = nil, subtotal: Price, tax: Price, totalPrice: Price) {
+    init(additionalData: [TransactionAdditionalData], advisorName: String, billingAddress: Address? = nil, client: Client, datetime: ISO8601DateTimeString, id: String, paymentId: String? = nil, payments: [TransactionPayment], products: [TransactionItemV2], shippingAddress: Address? = nil, status: TransactionStatus, store: Store? = nil, subtotal: Price, tax: Price? = nil, totalPrice: Price) {
         self.additionalData = additionalData
         self.advisorName = advisorName
         self.billingAddress = billingAddress
@@ -81,7 +81,7 @@ struct TransactionV2: Codable, Equatable {
         self.status = try container.mkDecode(TransactionStatus.self, forKey: .status)
         self.store = try container.mkDecodeIfPresent(Store.self, forKey: .store)
         self.subtotal = try container.mkDecode(Price.self, forKey: .subtotal)
-        self.tax = try container.mkDecode(Price.self, forKey: .tax)
+        self.tax = try container.mkDecodeIfPresent(Price.self, forKey: .tax)
         self.totalPrice = try container.mkDecode(Price.self, forKey: .totalPrice)
     }
 }
