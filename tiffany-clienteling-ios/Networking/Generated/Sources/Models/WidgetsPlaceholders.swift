@@ -6,20 +6,20 @@
 
 import Foundation
 
-struct ClientPreferences2: Codable, Equatable {
+struct WidgetsPlaceholders: Codable, Equatable {
 
-    let tabs: [ClientPreferencesTab]
+    let widgets: [WidgetPlaceholder]?
 
     enum CodingKeys: String, CodingKey {
-        case tabs = "tabs"
+        case widgets = "widgets"
     }
 
-    init(tabs: [ClientPreferencesTab]) {
-        self.tabs = tabs
+    init(widgets: [WidgetPlaceholder]? = nil) {
+        self.widgets = widgets
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tabs = try container.mkDecode([ClientPreferencesTab].self, forKey: .tabs)
+        self.widgets = try container.mkDecodeIfPresent([WidgetPlaceholder].self, forKey: .widgets)
     }
 }

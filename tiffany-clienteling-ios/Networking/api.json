@@ -13,7 +13,7 @@
     },
     {
       "x-name": "Staging",
-      "url": "https://apis.staging.lvmh.clienteling.lvmhda.com",
+      "url": "https://qa-brilliance.tiffany.com",
       "description": "Staging server"
     },
     {
@@ -1330,9 +1330,7 @@
         "tags": [
           "Opportunities"
         ]
-      }
-    },
-    "/client360/v2/opportunities/{opportunityId}/products/{opportunityProductId}": {
+      },
       "delete": {
         "operationId": "OpportunitiesController_deleteProduct",
         "summary": "Delete an opportunity product.",
@@ -1348,12 +1346,16 @@
             }
           },
           {
-            "name": "opportunityProductId",
-            "description": "The ID of the opportunity line item",
+            "name": "ids",
+            "description": "The opportunity line item ids to delete",
             "required": true,
-            "in": "path",
+            "in": "query",
             "schema": {
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string",
+                "example": "value"
+              }
             }
           }
         ],
@@ -1372,6 +1374,40 @@
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Opportunities"
+        ]
+      }
+    },
+    "/client360/v2/opportunities": {
+      "get": {
+        "operationId": "OpportunityController_findOpportunities",
+        "summary": "Get my opportunities.",
+        "description": "Get my opportunities.",
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientOpportunitiesJSendSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/JSendNotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
           }
         },
         "tags": [
@@ -4032,7 +4068,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/NpsFeedbackDetails1"
+                  "$ref": "#/components/schemas/NpsFeedbackDetails"
                 }
               }
             }
@@ -4933,7 +4969,7 @@
         ]
       }
     },
-    "/outreach/v1/reasons": {
+    "/outreach/v1/templates/reasons": {
       "get": {
         "operationId": "TemplatesController_findReasons",
         "summary": "Get outreach reasons",
@@ -5681,7 +5717,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TransactionsV24"
+                  "$ref": "#/components/schemas/TransactionsV21"
                 }
               }
             }
@@ -5725,7 +5761,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TransactionV24"
+                  "$ref": "#/components/schemas/TransactionV2"
                 }
               }
             }
@@ -6072,6 +6108,73 @@
         },
         "tags": [
           "Users"
+        ]
+      }
+    },
+    "/users/v1/widget": {
+      "get": {
+        "operationId": "UsersController_getAllWidgets",
+        "summary": "Get All the widgets for the connected user",
+        "description": "Get all the widgets for the connected user",
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WidgetsJSendSuccess"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Widgets"
+        ]
+      }
+    },
+    "/users/v1/widget/{widgetId}": {
+      "get": {
+        "operationId": "UsersController_getOneWidget",
+        "summary": "Get a Specified Widget",
+        "description": "Get a Specified Widget",
+        "parameters": [
+          {
+            "name": "widgetId",
+            "description": "The widget ID",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WidgetJSendSuccess"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Widgets"
         ]
       }
     }
@@ -8555,7 +8658,7 @@
                 "example": false
               },
               "metadata": {
-                "$ref": "#/components/schemas/InteractionV3Metadata"
+                "$ref": "#/components/schemas/InteractionV3Metadata1"
               }
             },
             "required": [
@@ -8866,7 +8969,7 @@
             "$ref": "#/components/schemas/PaymentStatus"
           },
           "orderStatus": {
-            "$ref": "#/components/schemas/TransactionStatus"
+            "$ref": "#/components/schemas/TransactionStatus1"
           }
         },
         "required": [
@@ -9321,49 +9424,6 @@
           "templates"
         ]
       },
-      "AEMAsset": {
-        "type": "object",
-        "properties": {
-          "folderPath": {
-            "type": "string",
-            "example": "brilliance/images"
-          },
-          "originalHeight": {
-            "type": "string",
-            "example": 3300
-          },
-          "size": {
-            "type": "string",
-            "example": "4.45 MB"
-          },
-          "url": {
-            "type": "string",
-            "example": "//media.tiffany.com/is/image/tiffanydmqaperf/HJ_731"
-          },
-          "originalWidth": {
-            "type": "string",
-            "example": 2550
-          },
-          "assetType": {
-            "type": "string",
-            "example": "image/jpeg"
-          }
-        }
-      },
-      "AEMAssetsV1": {
-        "type": "object",
-        "properties": {
-          "assets": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AEMAsset"
-            }
-          }
-        },
-        "required": [
-          "assets"
-        ]
-      },
       "TransactionItem": {
         "type": "object",
         "properties": {
@@ -9505,7 +9565,7 @@
           "transactions": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/TransactionV22"
+              "$ref": "#/components/schemas/TransactionV2"
             }
           }
         },
@@ -9590,7 +9650,6 @@
           "products",
           "additionalData",
           "subtotal",
-          "tax",
           "payments",
           "client"
         ]
@@ -9599,6 +9658,7 @@
         "type": "string",
         "description": "Transaction current status.",
         "enum": [
+          "unknown",
           "draft",
           "activated",
           "cancelled",
@@ -9649,7 +9709,6 @@
               }
             },
             "required": [
-              "excludingTax",
               "includingTax"
             ]
           },
@@ -9679,9 +9738,7 @@
           "name",
           "attributes",
           "quantity",
-          "price",
-          "availability",
-          "tax"
+          "price"
         ]
       },
       "TransactionAdditionalData": {
@@ -9791,326 +9848,6 @@
           "paymentPending",
           "cancelled",
           "refunded"
-        ]
-      },
-      "JewelleryBoxSpendingBreakdown": {
-        "type": "object",
-        "properties": {
-          "ecmId": {
-            "type": "string",
-            "description": "User ECM Id",
-            "example": 12458186
-          },
-          "spendingBreakdown": {
-            "type": "array",
-            "items": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/BreakdownMultiValueCircular"
-                },
-                {
-                  "$ref": "#/components/schemas/BreakdownListStat"
-                }
-              ],
-              "discriminator": {
-                "propertyName": "type",
-                "mapping": {
-                  "multiValueCircular": "#/components/schemas/BreakdownMultiValueCircular",
-                  "listStat": "#/components/schemas/BreakdownListStat"
-                }
-              }
-            }
-          }
-        }
-      },
-      "JewelleryBoxBreakdown": {
-        "type": "object",
-        "properties": {
-          "spendingBreakdown": {
-            "$ref": "#/components/schemas/JewelleryBoxSpendingBreakdown"
-          }
-        }
-      },
-      "BreakdownType": {
-        "type": "string",
-        "enum": [
-          "multiValueCircular",
-          "listStat"
-        ]
-      },
-      "BreakdownListStat": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "type": {
-            "$ref": "#/components/schemas/BreakdownType",
-            "example": "listStat"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BreakdownListStatItem"
-            }
-          }
-        },
-        "required": [
-          "title",
-          "type",
-          "items"
-        ]
-      },
-      "BreakdownListStatItem": {
-        "type": "object",
-        "properties": {
-          "icon": {
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "icon",
-          "title"
-        ]
-      },
-      "BreakdownMultiValueCircular": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "type": {
-            "$ref": "#/components/schemas/BreakdownType",
-            "example": "multiValueCircular"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BreakdownMultiValueCircularItem"
-            }
-          }
-        },
-        "required": [
-          "title",
-          "type",
-          "items"
-        ]
-      },
-      "BreakdownMultiValueCircularItem": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "number",
-            "example": 0.55
-          },
-          "icon": {
-            "type": "string"
-          },
-          "color": {
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          },
-          "subtitle": {
-            "type": "string"
-          },
-          "totalPrice": {
-            "$ref": "#/components/schemas/Price"
-          }
-        },
-        "required": [
-          "value",
-          "icon",
-          "color",
-          "title"
-        ]
-      },
-      "OrderLine": {
-        "type": "object",
-        "properties": {
-          "orderNumber": {
-            "type": "string",
-            "example": "01234567SK-1234567"
-          },
-          "orderLineKey": {
-            "type": "string",
-            "example": "01234567SK179552411000"
-          },
-          "derivedFromOrderLineKey": {
-            "type": "string",
-            "example": "01234567SK179552411000"
-          },
-          "orderLineStatus": {
-            "type": "string",
-            "example": "Closed"
-          },
-          "customerMessageStatus": {
-            "type": "string",
-            "example": "Closed"
-          },
-          "sku": {
-            "type": "string",
-            "example": 17955241
-          },
-          "productDescription": {
-            "type": "string",
-            "example": "AA FRAME 5X7"
-          },
-          "productImageURL": {
-            "type": "string",
-            "example": "http://media.example.com/is/image/stage/17955241_123456_ED?wid=250&amp;hei=250&amp;defaultImage=NoImageAvailable"
-          },
-          "productDepartment": {
-            "type": "string",
-            "example": "EARRINGS"
-          },
-          "discountUSD": {
-            "type": "number",
-            "example": 0
-          },
-          "discountLocal": {
-            "type": "number",
-            "example": 0
-          },
-          "unitPriceUSD": {
-            "type": "number",
-            "example": 0
-          },
-          "unitPriceLocal": {
-            "type": "number",
-            "example": 0
-          },
-          "quantity": {
-            "type": "integer",
-            "example": 0
-          },
-          "extnPriceLocal": {
-            "type": "number",
-            "example": 0
-          },
-          "extnPriceUSD": {
-            "type": "number",
-            "example": 0
-          },
-          "discountPercentage": {
-            "type": "string",
-            "example": "0.00%"
-          },
-          "groupName": {
-            "type": "string",
-            "example": "EARRINGS"
-          },
-          "groupDate": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2010-10-10T00:00:00.000Z"
-          },
-          "invoiceDate": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2010-10-10T00:00:00.000Z"
-          },
-          "derivedFromOrder": {
-            "type": "string"
-          },
-          "shipmentLine": {
-            "type": "string"
-          },
-          "repairCharge": {
-            "type": "string"
-          },
-          "accommodationFee": {
-            "type": "string"
-          },
-          "engravingFee": {
-            "type": "string"
-          },
-          "valuationFee": {
-            "type": "string"
-          },
-          "salesTax": {
-            "type": "string"
-          },
-          "shippingFee": {
-            "type": "string"
-          },
-          "transactionNumber": {
-            "type": "string"
-          },
-          "requestLine": {
-            "type": "string"
-          },
-          "closingTransactionDate": {
-            "type": "string"
-          },
-          "statusDate": {
-            "type": "string"
-          },
-          "creditType": {
-            "type": "string"
-          },
-          "expectedCompletionDate": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2010-10-10T00:00:00.000Z"
-          },
-          "deliveryCode": {
-            "type": "string"
-          },
-          "deliveryDesc": {
-            "type": "string",
-            "example": "Delivered"
-          },
-          "correspondenceCode": {
-            "type": "string"
-          },
-          "correspondenceDesc": {
-            "type": "string"
-          },
-          "priorityCode": {
-            "type": "string"
-          },
-          "priorityDescription": {
-            "type": "string",
-            "example": ""
-          }
-        }
-      },
-      "JewelleryBoxOrderline": {
-        "type": "object",
-        "properties": {
-          "clientId": {
-            "type": "string",
-            "description": "client SF Id",
-            "example": 12458186
-          },
-          "orderline": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OrderLine"
-            }
-          }
-        },
-        "required": [
-          "clientId",
-          "orderline"
-        ]
-      },
-      "OrderLineSortKeys": {
-        "type": "string",
-        "enum": [
-          "OrderNumber"
-        ]
-      },
-      "SortOrder": {
-        "type": "string",
-        "enum": [
-          "asc",
-          "desc"
         ]
       },
       "ClientLabel": {
@@ -11257,6 +10994,9 @@
           },
           "phone": {
             "type": "string"
+          },
+          "unassigned": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -11374,15 +11114,15 @@
       "ClientPreferences": {
         "type": "object",
         "properties": {
-          "preferences": {
+          "tabs": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/TypedValue"
+              "$ref": "#/components/schemas/ClientPreferencesTab"
             }
           }
         },
         "required": [
-          "preferences"
+          "tabs"
         ]
       },
       "SearchScope": {
@@ -11503,7 +11243,10 @@
               "$ref": "#/components/schemas/ClientOpportunity"
             }
           }
-        }
+        },
+        "required": [
+          "opportunities"
+        ]
       },
       "ClientOpportunity": {
         "type": "object",
@@ -11852,69 +11595,10 @@
           "listLevel"
         ]
       },
-      "ClientWithSubtitle1": {
-        "type": "object",
-        "properties": {
-          "clientId": {
-            "type": "string",
-            "example": "aZx0c1a6857dac"
-          },
-          "clientName": {
-            "type": "string",
-            "example": "Foo Bar"
-          },
-          "advisorId": {
-            "type": "string",
-            "example": "aZx0edda54771z"
-          },
-          "segments": {
-            "deprecated": true,
-            "example": [
-              "10K"
-            ],
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "labels": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientLabel"
-            }
-          },
-          "subtitle": {
-            "deprecated": true,
-            "description": "This field will be the first entry in detailsFields.",
-            "$ref": "#/components/schemas/TypedValue"
-          },
-          "detailsFields": {
-            "type": "array",
-            "description": "Additional fields depending on search.",
-            "items": {
-              "$ref": "#/components/schemas/TypedValue"
-            }
-          },
-          "email": {
-            "type": "string"
-          },
-          "phone": {
-            "type": "string"
-          },
-          "unassigned": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "clientId",
-          "segments",
-          "labels"
-        ]
-      },
       "ClientListMember": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/ClientWithSubtitle1"
+            "$ref": "#/components/schemas/ClientWithSubtitle"
           },
           {
             "type": "object",
@@ -12005,46 +11689,6 @@
           "id",
           "title",
           "members"
-        ]
-      },
-      "Clients1": {
-        "allOf": [
-          {
-            "properties": {
-              "interpretedSearchValue": {
-                "$ref": "#/components/schemas/InterpretedSearchValue"
-              },
-              "clients": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ClientWithSubtitle1"
-                }
-              }
-            },
-            "required": [
-              "clients"
-            ]
-          },
-          {
-            "$ref": "#/components/schemas/PaginationResponseProperties"
-          }
-        ],
-        "required": [
-          "clients"
-        ]
-      },
-      "ClientPreferences1": {
-        "type": "object",
-        "properties": {
-          "tabs": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientPreferencesTab"
-            }
-          }
-        },
-        "required": [
-          "tabs"
         ]
       },
       "SortKeyValue": {
@@ -12950,105 +12594,6 @@
       },
       "FiltersQueryParam": {
         "type": "string"
-      },
-      "ClientWithSubtitle2": {
-        "type": "object",
-        "properties": {
-          "clientId": {
-            "type": "string",
-            "example": "aZx0c1a6857dac"
-          },
-          "clientName": {
-            "type": "string",
-            "example": "Foo Bar"
-          },
-          "advisorId": {
-            "type": "string",
-            "example": "aZx0edda54771z"
-          },
-          "segments": {
-            "deprecated": true,
-            "example": [
-              "10K"
-            ],
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "labels": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientLabel"
-            }
-          },
-          "subtitle": {
-            "deprecated": true,
-            "description": "This field will be the first entry in detailsFields.",
-            "$ref": "#/components/schemas/TypedValue"
-          },
-          "detailsFields": {
-            "type": "array",
-            "description": "Additional fields depending on search.",
-            "items": {
-              "$ref": "#/components/schemas/TypedValue"
-            }
-          },
-          "email": {
-            "type": "string"
-          },
-          "phone": {
-            "type": "string"
-          },
-          "unassigned": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "clientId",
-          "segments",
-          "labels"
-        ]
-      },
-      "Clients2": {
-        "allOf": [
-          {
-            "properties": {
-              "interpretedSearchValue": {
-                "$ref": "#/components/schemas/InterpretedSearchValue"
-              },
-              "clients": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ClientWithSubtitle2"
-                }
-              }
-            },
-            "required": [
-              "clients"
-            ]
-          },
-          {
-            "$ref": "#/components/schemas/PaginationResponseProperties"
-          }
-        ],
-        "required": [
-          "clients"
-        ]
-      },
-      "ClientPreferences2": {
-        "type": "object",
-        "properties": {
-          "tabs": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClientPreferencesTab"
-            }
-          }
-        },
-        "required": [
-          "tabs"
-        ]
       },
       "RegistrationTokenResponse": {
         "title": "RegistrationTokenResponse",
@@ -16511,188 +16056,6 @@
           "payload"
         ]
       },
-      "TransactionsV21": {
-        "type": "object",
-        "properties": {
-          "transactions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionV21"
-            }
-          }
-        },
-        "required": [
-          "transactions"
-        ]
-      },
-      "TransactionV21": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Transaction Id.",
-            "example": "00000001"
-          },
-          "datetime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "totalPrice": {
-            "$ref": "#/components/schemas/Price"
-          },
-          "status": {
-            "$ref": "#/components/schemas/TransactionStatus1"
-          },
-          "store": {
-            "$ref": "#/components/schemas/Store"
-          },
-          "advisorName": {
-            "type": "string",
-            "example": "John Doe"
-          },
-          "products": {
-            "type": "array",
-            "description": "Array of transaction items.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionItemV21"
-            }
-          },
-          "additionalData": {
-            "type": "array",
-            "description": "Array of transaction additional data.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionAdditionalData"
-            }
-          },
-          "subtotal": {
-            "description": "Subtotal amount.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "tax": {
-            "description": "Total amount of taxes.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "paymentId": {
-            "type": "string",
-            "description": "ID of the payment if it exists (deprecated, use payments[].id)",
-            "example": "00000001",
-            "deprecated": true
-          },
-          "payments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionPayment"
-            }
-          },
-          "shippingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "billingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "client": {
-            "$ref": "#/components/schemas/Client"
-          }
-        },
-        "required": [
-          "id",
-          "datetime",
-          "totalPrice",
-          "status",
-          "advisorName",
-          "products",
-          "additionalData",
-          "subtotal",
-          "payments",
-          "client"
-        ]
-      },
-      "TransactionStatus1": {
-        "type": "string",
-        "description": "Transaction current status.",
-        "enum": [
-          "unknown",
-          "draft",
-          "activated",
-          "cancelled",
-          "paid",
-          "deliveryInProgress",
-          "deliveredToStore",
-          "deliveredToClient"
-        ]
-      },
-      "TransactionItemV21": {
-        "title": "TransactionItemV2",
-        "properties": {
-          "sku": {
-            "description": "ID of the product.",
-            "type": "string"
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "image": {
-            "description": "Image of product.",
-            "type": "string",
-            "format": "uri",
-            "example": "http://example.com/image1.jpg"
-          },
-          "name": {
-            "description": "Name of the item.",
-            "type": "string"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/TransactionItemAttributes"
-          },
-          "quantity": {
-            "description": "Number of items.",
-            "format": "int32",
-            "type": "integer"
-          },
-          "price": {
-            "type": "object",
-            "properties": {
-              "excludingTax": {
-                "description": "Item amount excluding the tax.",
-                "$ref": "#/components/schemas/Price"
-              },
-              "includingTax": {
-                "description": "Item amount including the tax.",
-                "$ref": "#/components/schemas/Price"
-              }
-            },
-            "required": [
-              "includingTax"
-            ]
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          },
-          "tax": {
-            "type": "object",
-            "properties": {
-              "amount": {
-                "$ref": "#/components/schemas/Price"
-              },
-              "percentage": {
-                "description": "Tax percentage, in minor units.",
-                "format": "int64",
-                "type": "integer"
-              }
-            },
-            "required": [
-              "amount"
-            ]
-          }
-        },
-        "required": [
-          "sku",
-          "category",
-          "name",
-          "attributes",
-          "quantity",
-          "price"
-        ]
-      },
       "PatchNotificationBody": {
         "type": "object",
         "properties": {
@@ -16726,404 +16089,6 @@
         "required": [
           "userDeviceToken",
           "notificationTypes"
-        ]
-      },
-      "NpsFeedbackDetails1": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "00U3M000001phBFUAL"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name associated to the feedback",
-            "example": "8/10 - Did you enjoy this swagger?"
-          },
-          "client": {
-            "$ref": "#/components/schemas/Client"
-          },
-          "datetime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "comment": {
-            "type": "string",
-            "description": "The comment left by the client when submitting the survey",
-            "example": "This experience was really impressive"
-          },
-          "answers": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/NpsFeedbackAnswer"
-            }
-          },
-          "eventSource": {
-            "$ref": "#/components/schemas/NpsEventSource"
-          },
-          "order": {
-            "$ref": "#/components/schemas/TransactionV22"
-          },
-          "score": {
-            "$ref": "#/components/schemas/NpsFeedbackAnswerScore"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "datetime",
-          "answers",
-          "eventSource",
-          "score"
-        ]
-      },
-      "TransactionV22": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Transaction Id.",
-            "example": "00000001"
-          },
-          "datetime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "totalPrice": {
-            "$ref": "#/components/schemas/Price"
-          },
-          "status": {
-            "$ref": "#/components/schemas/TransactionStatus2"
-          },
-          "store": {
-            "$ref": "#/components/schemas/Store"
-          },
-          "advisorName": {
-            "type": "string",
-            "example": "John Doe"
-          },
-          "products": {
-            "type": "array",
-            "description": "Array of transaction items.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionItemV22"
-            }
-          },
-          "additionalData": {
-            "type": "array",
-            "description": "Array of transaction additional data.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionAdditionalData"
-            }
-          },
-          "subtotal": {
-            "description": "Subtotal amount.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "tax": {
-            "description": "Total amount of taxes.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "paymentId": {
-            "type": "string",
-            "description": "ID of the payment if it exists (deprecated, use payments[].id)",
-            "example": "00000001",
-            "deprecated": true
-          },
-          "payments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionPayment"
-            }
-          },
-          "shippingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "billingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "client": {
-            "$ref": "#/components/schemas/Client"
-          }
-        },
-        "required": [
-          "id",
-          "datetime",
-          "totalPrice",
-          "status",
-          "advisorName",
-          "products",
-          "additionalData",
-          "subtotal",
-          "payments",
-          "client"
-        ]
-      },
-      "TransactionStatus2": {
-        "type": "string",
-        "description": "Transaction current status.",
-        "enum": [
-          "unknown",
-          "draft",
-          "activated",
-          "cancelled",
-          "paid",
-          "deliveryInProgress",
-          "deliveredToStore",
-          "deliveredToClient"
-        ]
-      },
-      "TransactionItemV22": {
-        "title": "TransactionItemV2",
-        "properties": {
-          "sku": {
-            "description": "ID of the product.",
-            "type": "string"
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "image": {
-            "description": "Image of product.",
-            "type": "string",
-            "format": "uri",
-            "example": "http://example.com/image1.jpg"
-          },
-          "name": {
-            "description": "Name of the item.",
-            "type": "string"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/TransactionItemAttributes"
-          },
-          "quantity": {
-            "description": "Number of items.",
-            "format": "int32",
-            "type": "integer"
-          },
-          "price": {
-            "type": "object",
-            "properties": {
-              "excludingTax": {
-                "description": "Item amount excluding the tax.",
-                "$ref": "#/components/schemas/Price"
-              },
-              "includingTax": {
-                "description": "Item amount including the tax.",
-                "$ref": "#/components/schemas/Price"
-              }
-            },
-            "required": [
-              "includingTax"
-            ]
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          },
-          "tax": {
-            "type": "object",
-            "properties": {
-              "amount": {
-                "$ref": "#/components/schemas/Price"
-              },
-              "percentage": {
-                "description": "Tax percentage, in minor units.",
-                "format": "int64",
-                "type": "integer"
-              }
-            },
-            "required": [
-              "amount"
-            ]
-          }
-        },
-        "required": [
-          "sku",
-          "category",
-          "name",
-          "attributes",
-          "quantity",
-          "price"
-        ]
-      },
-      "TransactionsV22": {
-        "type": "object",
-        "properties": {
-          "transactions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionV23"
-            }
-          }
-        },
-        "required": [
-          "transactions"
-        ]
-      },
-      "TransactionV23": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Transaction Id.",
-            "example": "00000001"
-          },
-          "datetime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "totalPrice": {
-            "$ref": "#/components/schemas/Price"
-          },
-          "status": {
-            "$ref": "#/components/schemas/TransactionStatus3"
-          },
-          "store": {
-            "$ref": "#/components/schemas/Store"
-          },
-          "advisorName": {
-            "type": "string",
-            "example": "John Doe"
-          },
-          "products": {
-            "type": "array",
-            "description": "Array of transaction items.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionItemV23"
-            }
-          },
-          "additionalData": {
-            "type": "array",
-            "description": "Array of transaction additional data.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionAdditionalData"
-            }
-          },
-          "subtotal": {
-            "description": "Subtotal amount.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "tax": {
-            "description": "Total amount of taxes.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "paymentId": {
-            "type": "string",
-            "description": "ID of the payment if it exists (deprecated, use payments[].id)",
-            "example": "00000001",
-            "deprecated": true
-          },
-          "payments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionPayment"
-            }
-          },
-          "shippingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "billingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "client": {
-            "$ref": "#/components/schemas/Client"
-          }
-        },
-        "required": [
-          "id",
-          "datetime",
-          "totalPrice",
-          "status",
-          "advisorName",
-          "products",
-          "additionalData",
-          "subtotal",
-          "payments",
-          "client"
-        ]
-      },
-      "TransactionStatus3": {
-        "type": "string",
-        "description": "Transaction current status.",
-        "enum": [
-          "unknown",
-          "draft",
-          "activated",
-          "cancelled",
-          "paid",
-          "deliveryInProgress",
-          "deliveredToStore",
-          "deliveredToClient"
-        ]
-      },
-      "TransactionItemV23": {
-        "title": "TransactionItemV2",
-        "properties": {
-          "sku": {
-            "description": "ID of the product.",
-            "type": "string"
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "image": {
-            "description": "Image of product.",
-            "type": "string",
-            "format": "uri",
-            "example": "http://example.com/image1.jpg"
-          },
-          "name": {
-            "description": "Name of the item.",
-            "type": "string"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/TransactionItemAttributes"
-          },
-          "quantity": {
-            "description": "Number of items.",
-            "format": "int32",
-            "type": "integer"
-          },
-          "price": {
-            "type": "object",
-            "properties": {
-              "excludingTax": {
-                "description": "Item amount excluding the tax.",
-                "$ref": "#/components/schemas/Price"
-              },
-              "includingTax": {
-                "description": "Item amount including the tax.",
-                "$ref": "#/components/schemas/Price"
-              }
-            },
-            "required": [
-              "includingTax"
-            ]
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          },
-          "tax": {
-            "type": "object",
-            "properties": {
-              "amount": {
-                "$ref": "#/components/schemas/Price"
-              },
-              "percentage": {
-                "description": "Tax percentage, in minor units.",
-                "format": "int64",
-                "type": "integer"
-              }
-            },
-            "required": [
-              "amount"
-            ]
-          }
-        },
-        "required": [
-          "sku",
-          "category",
-          "name",
-          "attributes",
-          "quantity",
-          "price"
         ]
       },
       "OrderCreationBody": {
@@ -17207,6 +16172,35 @@
           }
         }
       },
+      "InteractionV3Metadata1": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/InteractionProductShareMetadata"
+          },
+          {
+            "$ref": "#/components/schemas/InteractionPayByLinkMetadata"
+          },
+          {
+            "$ref": "#/components/schemas/InteractionProductCuratorMetadata"
+          },
+          {
+            "$ref": "#/components/schemas/InteractionConsultationMetadata"
+          },
+          {
+            "$ref": "#/components/schemas/InteractionOutreachMetadata"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "context",
+          "mapping": {
+            "paymentLink": "#/components/schemas/InteractionPayByLinkMetadata",
+            "productShare": "#/components/schemas/InteractionProductShareMetadata",
+            "outreachTemplate": "#/components/schemas/InteractionOutreachMetadata",
+            "consultation": "#/components/schemas/InteractionConsultationMetadata",
+            "productCurator": "#/components/schemas/InteractionProductCuratorMetadata"
+          }
+        }
+      },
       "BaseInteraction1": {
         "type": "object",
         "properties": {
@@ -17281,18 +16275,17 @@
           }
         ]
       },
-      "TransactionsV23": {
-        "type": "object",
-        "properties": {
-          "transactions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionV2"
-            }
-          }
-        },
-        "required": [
-          "transactions"
+      "TransactionStatus1": {
+        "type": "string",
+        "description": "Transaction current status.",
+        "enum": [
+          "draft",
+          "activated",
+          "cancelled",
+          "paid",
+          "deliveryInProgress",
+          "deliveredToStore",
+          "deliveredToClient"
         ]
       },
       "CreateInteraction": {
@@ -17798,6 +16791,49 @@
           "storeCode"
         ]
       },
+      "AEMAsset": {
+        "type": "object",
+        "properties": {
+          "folderPath": {
+            "type": "string",
+            "example": "brilliance/images"
+          },
+          "originalHeight": {
+            "type": "string",
+            "example": 3300
+          },
+          "size": {
+            "type": "string",
+            "example": "4.45 MB"
+          },
+          "url": {
+            "type": "string",
+            "example": "//media.tiffany.com/is/image/tiffanydmqaperf/HJ_731"
+          },
+          "originalWidth": {
+            "type": "string",
+            "example": 2550
+          },
+          "assetType": {
+            "type": "string",
+            "example": "image/jpeg"
+          }
+        }
+      },
+      "AEMAssetsV1": {
+        "type": "object",
+        "properties": {
+          "assets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AEMAsset"
+            }
+          }
+        },
+        "required": [
+          "assets"
+        ]
+      },
       "OutreachReasonsResponse": {
         "type": "object",
         "properties": {
@@ -17812,13 +16848,13 @@
           "reasons"
         ]
       },
-      "TransactionsV24": {
+      "TransactionsV21": {
         "type": "object",
         "properties": {
           "transactions": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/TransactionV24"
+              "$ref": "#/components/schemas/TransactionV2"
             }
           }
         },
@@ -17826,172 +16862,324 @@
           "transactions"
         ]
       },
-      "TransactionV24": {
+      "JewelleryBoxSpendingBreakdown": {
         "type": "object",
         "properties": {
-          "id": {
+          "ecmId": {
             "type": "string",
-            "description": "Transaction Id.",
-            "example": "00000001"
+            "description": "User ECM Id",
+            "example": 12458186
           },
-          "datetime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          "spendingBreakdown": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/BreakdownMultiValueCircular"
+                },
+                {
+                  "$ref": "#/components/schemas/BreakdownListStat"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "multiValueCircular": "#/components/schemas/BreakdownMultiValueCircular",
+                  "listStat": "#/components/schemas/BreakdownListStat"
+                }
+              }
+            }
+          }
+        }
+      },
+      "JewelleryBoxBreakdown": {
+        "type": "object",
+        "properties": {
+          "spendingBreakdown": {
+            "$ref": "#/components/schemas/JewelleryBoxSpendingBreakdown"
+          }
+        }
+      },
+      "BreakdownType": {
+        "type": "string",
+        "enum": [
+          "multiValueCircular",
+          "listStat"
+        ]
+      },
+      "BreakdownListStat": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/BreakdownType",
+            "example": "listStat"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BreakdownListStatItem"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "items"
+        ]
+      },
+      "BreakdownListStatItem": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "icon",
+          "title"
+        ]
+      },
+      "BreakdownMultiValueCircular": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/BreakdownType",
+            "example": "multiValueCircular"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BreakdownMultiValueCircularItem"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "items"
+        ]
+      },
+      "BreakdownMultiValueCircularItem": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "example": 0.55
+          },
+          "icon": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
           },
           "totalPrice": {
             "$ref": "#/components/schemas/Price"
-          },
-          "status": {
-            "$ref": "#/components/schemas/TransactionStatus4"
-          },
-          "store": {
-            "$ref": "#/components/schemas/Store"
-          },
-          "advisorName": {
-            "type": "string",
-            "example": "John Doe"
-          },
-          "products": {
-            "type": "array",
-            "description": "Array of transaction items.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionItemV24"
-            }
-          },
-          "additionalData": {
-            "type": "array",
-            "description": "Array of transaction additional data.",
-            "items": {
-              "$ref": "#/components/schemas/TransactionAdditionalData"
-            }
-          },
-          "subtotal": {
-            "description": "Subtotal amount.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "tax": {
-            "description": "Total amount of taxes.",
-            "$ref": "#/components/schemas/Price"
-          },
-          "paymentId": {
-            "type": "string",
-            "description": "ID of the payment if it exists (deprecated, use payments[].id)",
-            "example": "00000001",
-            "deprecated": true
-          },
-          "payments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionPayment"
-            }
-          },
-          "shippingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "billingAddress": {
-            "$ref": "#/components/schemas/Address"
-          },
-          "client": {
-            "$ref": "#/components/schemas/Client"
           }
         },
         "required": [
-          "id",
-          "datetime",
-          "totalPrice",
-          "status",
-          "advisorName",
-          "products",
-          "additionalData",
-          "subtotal",
-          "payments",
-          "client"
+          "value",
+          "icon",
+          "color",
+          "title"
         ]
       },
-      "TransactionStatus4": {
-        "type": "string",
-        "description": "Transaction current status.",
-        "enum": [
-          "unknown",
-          "draft",
-          "activated",
-          "cancelled",
-          "paid",
-          "deliveryInProgress",
-          "deliveredToStore",
-          "deliveredToClient"
-        ]
-      },
-      "TransactionItemV24": {
-        "title": "TransactionItemV2",
+      "OrderLine": {
+        "type": "object",
         "properties": {
-          "sku": {
-            "description": "ID of the product.",
-            "type": "string"
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "image": {
-            "description": "Image of product.",
+          "orderNumber": {
             "type": "string",
-            "format": "uri",
-            "example": "http://example.com/image1.jpg"
+            "example": "01234567SK-1234567"
           },
-          "name": {
-            "description": "Name of the item.",
-            "type": "string"
+          "orderLineKey": {
+            "type": "string",
+            "example": "01234567SK179552411000"
           },
-          "attributes": {
-            "$ref": "#/components/schemas/TransactionItemAttributes"
+          "derivedFromOrderLineKey": {
+            "type": "string",
+            "example": "01234567SK179552411000"
+          },
+          "orderLineStatus": {
+            "type": "string",
+            "example": "Closed"
+          },
+          "customerMessageStatus": {
+            "type": "string",
+            "example": "Closed"
+          },
+          "sku": {
+            "type": "string",
+            "example": 17955241
+          },
+          "productDescription": {
+            "type": "string",
+            "example": "AA FRAME 5X7"
+          },
+          "productImageURL": {
+            "type": "string",
+            "example": "http://media.example.com/is/image/stage/17955241_123456_ED?wid=250&amp;hei=250&amp;defaultImage=NoImageAvailable"
+          },
+          "productDepartment": {
+            "type": "string",
+            "example": "EARRINGS"
+          },
+          "discountUSD": {
+            "type": "number",
+            "example": 0
+          },
+          "discountLocal": {
+            "type": "number",
+            "example": 0
+          },
+          "unitPriceUSD": {
+            "type": "number",
+            "example": 0
+          },
+          "unitPriceLocal": {
+            "type": "number",
+            "example": 0
           },
           "quantity": {
-            "description": "Number of items.",
-            "format": "int32",
-            "type": "integer"
+            "type": "integer",
+            "example": 0
           },
-          "price": {
-            "type": "object",
-            "properties": {
-              "excludingTax": {
-                "description": "Item amount excluding the tax.",
-                "$ref": "#/components/schemas/Price"
-              },
-              "includingTax": {
-                "description": "Item amount including the tax.",
-                "$ref": "#/components/schemas/Price"
-              }
-            },
-            "required": [
-              "includingTax"
-            ]
+          "extnPriceLocal": {
+            "type": "number",
+            "example": 0
           },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
+          "extnPriceUSD": {
+            "type": "number",
+            "example": 0
           },
-          "tax": {
-            "type": "object",
-            "properties": {
-              "amount": {
-                "$ref": "#/components/schemas/Price"
-              },
-              "percentage": {
-                "description": "Tax percentage, in minor units.",
-                "format": "int64",
-                "type": "integer"
-              }
-            },
-            "required": [
-              "amount"
-            ]
+          "discountPercentage": {
+            "type": "string",
+            "example": "0.00%"
+          },
+          "groupName": {
+            "type": "string",
+            "example": "EARRINGS"
+          },
+          "groupDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2010-10-10T00:00:00.000Z"
+          },
+          "invoiceDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2010-10-10T00:00:00.000Z"
+          },
+          "derivedFromOrder": {
+            "type": "string"
+          },
+          "shipmentLine": {
+            "type": "string"
+          },
+          "repairCharge": {
+            "type": "string"
+          },
+          "accommodationFee": {
+            "type": "string"
+          },
+          "engravingFee": {
+            "type": "string"
+          },
+          "valuationFee": {
+            "type": "string"
+          },
+          "salesTax": {
+            "type": "string"
+          },
+          "shippingFee": {
+            "type": "string"
+          },
+          "transactionNumber": {
+            "type": "string"
+          },
+          "requestLine": {
+            "type": "string"
+          },
+          "closingTransactionDate": {
+            "type": "string"
+          },
+          "statusDate": {
+            "type": "string"
+          },
+          "creditType": {
+            "type": "string"
+          },
+          "expectedCompletionDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2010-10-10T00:00:00.000Z"
+          },
+          "deliveryCode": {
+            "type": "string"
+          },
+          "deliveryDesc": {
+            "type": "string",
+            "example": "Delivered"
+          },
+          "correspondenceCode": {
+            "type": "string"
+          },
+          "correspondenceDesc": {
+            "type": "string"
+          },
+          "priorityCode": {
+            "type": "string"
+          },
+          "priorityDescription": {
+            "type": "string",
+            "example": ""
+          }
+        }
+      },
+      "JewelleryBoxOrderline": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "client SF Id",
+            "example": 12458186
+          },
+          "orderline": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLine"
+            }
           }
         },
         "required": [
-          "sku",
-          "category",
-          "name",
-          "attributes",
-          "quantity",
-          "price"
+          "clientId",
+          "orderline"
+        ]
+      },
+      "OrderLineSortKeys": {
+        "type": "string",
+        "enum": [
+          "OrderNumber"
+        ]
+      },
+      "SortOrder": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
         ]
       },
       "TranslationItem": {
@@ -18103,6 +17291,75 @@
           "translations"
         ]
       },
+      "User1": {
+        "properties": {
+          "id": {
+            "example": "a0789DCZsdTU",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/UserRole"
+          },
+          "currencyCode": {
+            "example": "EUR",
+            "type": "string",
+            "description": "A currency code in ISO-4217. 3 letters, uppercase.",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "email": {
+            "example": "friend@example.com",
+            "type": "string",
+            "description": "The customer advisor's email"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "The customer first name",
+            "example": "John"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "The customer last name",
+            "example": "Doe"
+          },
+          "signature": {
+            "type": "string",
+            "description": "The HTML signature",
+            "example": "John Doe<br>CA"
+          }
+        },
+        "required": [
+          "id",
+          "currencyCode",
+          "email",
+          "lastName"
+        ],
+        "type": "object"
+      },
+      "UserInfo1": {
+        "properties": {
+          "contact": {
+            "$ref": "#/components/schemas/UserInfoContact"
+          },
+          "displayFields": {
+            "items": {
+              "$ref": "#/components/schemas/TypedValue"
+            },
+            "type": "array"
+          },
+          "store": {
+            "$ref": "#/components/schemas/UserInfoStore"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User1"
+          }
+        },
+        "required": [
+          "user",
+          "store",
+          "displayFields"
+        ],
+        "type": "object"
+      },
       "RegisterToNotificationsBody": {
         "title": "RegisterToNotificationsBody",
         "type": "object",
@@ -18131,6 +17388,142 @@
                   "$ref": "#/components/schemas/ISO8601DateTimeString"
                 }
               }
+            }
+          }
+        }
+      },
+      "AppointmentsWidget": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "appointments"
+            ]
+          },
+          "appointments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppointmentEventV2"
+            }
+          }
+        },
+        "required": [
+          "appointments"
+        ]
+      },
+      "News": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "content": {
+            "type": "string"
+          },
+          "pictureUrl": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "isActive",
+          "title",
+          "content"
+        ]
+      },
+      "NewsWidget": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "news"
+            ]
+          },
+          "news": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/News"
+            }
+          }
+        },
+        "required": [
+          "news"
+        ]
+      },
+      "UserKpisWidget": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "kpis"
+            ]
+          },
+          "userKpis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypedValue"
+            }
+          }
+        },
+        "required": [
+          "userKpis"
+        ]
+      },
+      "Widget": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AppointmentsWidget"
+          },
+          {
+            "$ref": "#/components/schemas/NewsWidget"
+          },
+          {
+            "$ref": "#/components/schemas/UserKpisWidget"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "appointments": "#/components/schemas/AppointmentsWidget",
+            "news": "#/components/schemas/NewsWidget",
+            "kpis": "#/components/schemas/UserKpisWidget"
+          }
+        }
+      },
+      "WidgetPlaceholder": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "appointments",
+              "news",
+              "kpis"
+            ]
+          },
+          "widgetId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "widgetId"
+        ]
+      },
+      "WidgetsPlaceholders": {
+        "properties": {
+          "widgets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WidgetPlaceholder"
             }
           }
         }
@@ -18516,7 +17909,7 @@
           {
             "properties": {
               "result": {
-                "$ref": "#/components/schemas/Clients2"
+                "$ref": "#/components/schemas/Clients"
               }
             },
             "required": [
@@ -18618,7 +18011,7 @@
           {
             "properties": {
               "result": {
-                "$ref": "#/components/schemas/ClientPreferences2"
+                "$ref": "#/components/schemas/ClientPreferences"
               }
             },
             "required": [
@@ -18992,7 +18385,7 @@
           {
             "properties": {
               "result": {
-                "$ref": "#/components/schemas/UserInfo"
+                "$ref": "#/components/schemas/UserInfo1"
               }
             },
             "required": [
@@ -19010,6 +18403,74 @@
             "properties": {
               "data": {
                 "$ref": "#/components/schemas/UserInfoJSendSuccessUserInfoPluginResponse"
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        ]
+      },
+      "WidgetsJSendSuccessAllWidgetsPluginResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PluginResponse"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/WidgetsPlaceholders"
+              }
+            },
+            "required": [
+              "result"
+            ]
+          }
+        ]
+      },
+      "WidgetsJSendSuccess": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/JSendSuccess"
+          },
+          {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/WidgetsJSendSuccessAllWidgetsPluginResponse"
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        ]
+      },
+      "WidgetJSendSuccessOneWidgetsPluginResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PluginResponse"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/Widget"
+              }
+            },
+            "required": [
+              "result"
+            ]
+          }
+        ]
+      },
+      "WidgetJSendSuccess": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/JSendSuccess"
+          },
+          {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/WidgetJSendSuccessOneWidgetsPluginResponse"
               }
             },
             "required": [
@@ -19128,7 +18589,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/TransactionV23"
+              "$ref": "#/components/schemas/TransactionV2"
             }
           }
         }
