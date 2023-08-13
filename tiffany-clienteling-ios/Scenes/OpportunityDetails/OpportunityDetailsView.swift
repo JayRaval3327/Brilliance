@@ -22,12 +22,18 @@ struct OpportunityDetailsView: View {
             GenericForm.FormView(viewModel: viewModel)
             ProductList(
                 opprtunityProducts: self.viewModel.opportunityProducts,
-                onDelete: viewModel.didTapDeleteProduct(at:),
+                addButtonIconIdentifier: self.getIconIdentifier(),
                 onPresentAddScreen: viewModel.presentAddProductScreen
             )
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         }
-        .alert(alertContext: self.$viewModel.alertContext)
         .style("background")
+    }
+    
+    private func getIconIdentifier() -> StylistIdentifier {
+        if self.viewModel.opportunityProducts.value?.isEmpty == true {
+            return "icon-add"
+        }
+        return "icon-edit"
     }
 }

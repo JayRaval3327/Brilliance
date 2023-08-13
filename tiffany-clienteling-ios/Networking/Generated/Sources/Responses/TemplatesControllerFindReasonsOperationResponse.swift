@@ -7,19 +7,18 @@
 import Foundation
 import Combine
 
-enum CurationControllerUpdateOneResponses {
-    case noContentResponse(Void)
-    case badRequestError(JSON)
+enum TemplatesControllerFindReasonsResponses {
+    case status200(OutreachReasonsJSendSuccess)
+    case jSendBadRequestError(JSendFail)
     case unauthorizedError(JSON)
-    case notFoundError(JSON)
-    case internalServerError(JSON)
+    case jSendInternalServerError(JSendError)
 }
 
-extension Publisher where Output == CurationControllerUpdateOneResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, Void> {
+extension Publisher where Output == TemplatesControllerFindReasonsResponses {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, OutreachReasonsJSendSuccess> {
         self.tryMap { response in
             switch response {
-            case .noContentResponse(let value):
+            case .status200(let value):
                 return value
             default:
                 throw DefaultAPIError()

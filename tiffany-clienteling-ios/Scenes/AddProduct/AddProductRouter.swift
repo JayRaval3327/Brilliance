@@ -6,9 +6,9 @@
 //
 import MaisonKit
 
-public protocol AddProductRouter: BarcodeScannerPresenterRouter {
+protocol AddProductRouter: BarcodeScannerPresenterRouter {
     func presentScanBarcode(onDone: @escaping (MaisonKit.ProductReference) -> Void)
-    func presentProductDetailsScreen(productDisplayable: ProductOpportunityDisplayable, opportunityID: String, onDone: @escaping (Bool) -> Void)
+    func presentProductDetailsScreen(productDisplayable: ProductOpportunityDisplayable, opportunityID: String, performAdd: Bool, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
 }
 
 final class DefaultAddProductRouter: Router<AddProductViewController>, AddProductRouter {
@@ -20,14 +20,18 @@ final class DefaultAddProductRouter: Router<AddProductViewController>, AddProduc
                 onDone(reference)
             })
         }))
-
+        
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, detents: [.medium(), .large()], animated: true, completion: nil)
     }
     
-    func presentProductDetailsScreen(productDisplayable: ProductOpportunityDisplayable, opportunityID: String, onDone: @escaping (Bool) -> Void) {
-        let scene = OpportunityProductDetailsScene(product: productDisplayable, opportunityID: opportunityID, productID: nil, onDone: { controller in
-            onDone(true)
+    func presentProductDetailsScreen(productDisplayable: ProductOpportunityDisplayable, opportunityID: String, performAdd: Bool, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void) {
+        let scene = OpportunityProductDetailsScene(product: productDisplayable,
+                                                   opportunityID: opportunityID,
+                                                   performAdd: performAdd,
+                                                   productID: nil,
+                                                   onDone: { controller, product, update in
+            onDone(product, update)
             controller.dismiss(animated: true)
         })
         let controller = self.factory.createViewController(scene)

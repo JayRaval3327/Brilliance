@@ -7,13 +7,14 @@
 import Foundation
 import Moya
 
-/// @summary Delete a curation by id.
-struct CurationControllerDelete: TargetType {
-    ///Curation ID to delete curation
-    let curationId: String
+/// @summary Get a Specified Widget
+/// @description Get a Specified Widget
+struct UsersControllerGetOneWidget: TargetType {
+    ///The widget ID
+    let widgetId: String
 
-    init(curationId: String) {
-        self.curationId = curationId
+    init(widgetId: String) {
+        self.widgetId = widgetId
     }
 
     var headers: [String: String]? {
@@ -21,15 +22,15 @@ struct CurationControllerDelete: TargetType {
     }
 
     var path: String {
-        var path = "/curations/v1/curations/{curationId}"
+        var path = "/users/v1/widget/{widgetId}"
         let formatter = PathFormatter()
-        let curationIdSafe = formatter.format(value: self.curationId)
-        path = path.replacingOccurrences(of: "{curationId}", with: curationIdSafe)
+        let widgetIdSafe = formatter.format(value: self.widgetId)
+        path = path.replacingOccurrences(of: "{widgetId}", with: widgetIdSafe)
         return path
     }
 
     var method: Moya.Method {
-        return .delete
+        return .get
     }
 
     var task: Task {
@@ -37,11 +38,11 @@ struct CurationControllerDelete: TargetType {
     }
 
     var baseURL: URL {
-        return Server.selectedServerForOperationName("CurationControllerDelete").url
+        return Server.selectedServerForOperationName("UsersControllerGetOneWidget").url
     }
 }
 
-extension CurationControllerDelete: AccessTokenAuthorizable {
+extension UsersControllerGetOneWidget: AccessTokenAuthorizable {
     var authorizationType: AuthorizationType? {
         return .bearer
     }

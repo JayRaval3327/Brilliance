@@ -10,16 +10,19 @@ import MaisonKit
 struct OpportunityProductDetailsScene: Scene {
     
     private let opportunityID: String
+    private let performAdd: Bool
     private let product: ProductOpportunityDisplayable
     private let productID: String?
-    private let onDone: ((UIViewController) -> Void)
+    private let onDone: ((UIViewController, ProductOpportunityDisplayable?, Bool) -> Void)
     
     init(product: ProductOpportunityDisplayable,
          opportunityID: String,
+         performAdd: Bool,
          productID: String?,
-         onDone: @escaping ((UIViewController) -> Void)) {
+         onDone: @escaping ((UIViewController, ProductOpportunityDisplayable?, Bool) -> Void)) {
         self.product = product
         self.opportunityID = opportunityID
+        self.performAdd = performAdd
         self.productID = productID
         self.onDone = onDone
     }
@@ -32,12 +35,14 @@ struct OpportunityProductDetailsScene: Scene {
                    using factory: SceneFactory) {
         let router = DefaultOpportunityProductDetailsRouter(controller: controller, factory: factory)
         
-        let onDoneAction = { [weak controller] in
+        let viewModel = OpportunityProductDetailsViewModel(router: router,
+                                                           opportunityID: opportunityID,
+                                                           performAdd: performAdd,
+                                                           product: product) { [weak controller] product, update in
             guard let controller else { return }
-            onDone(controller)
+            onDone(controller, product, update)
         }
         
-        let viewModel = OpportunityProductDetailsViewModel(router: router, opportunityID: opportunityID, product: product, onDone: onDoneAction)
         controller.viewModel = viewModel
     }
 }

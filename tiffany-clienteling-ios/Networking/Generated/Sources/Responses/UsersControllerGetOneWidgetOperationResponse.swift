@@ -7,16 +7,14 @@
 import Foundation
 import Combine
 
-enum CurationControllerFindOneResponses {
-    case status200(Curation)
-    case badRequestError(JSON)
+enum UsersControllerGetOneWidgetResponses {
+    case status200(WidgetJSendSuccess)
     case unauthorizedError(JSON)
-    case notFoundError(JSON)
-    case internalServerError(JSON)
+    case jSendInternalServerError(JSendError)
 }
 
-extension Publisher where Output == CurationControllerFindOneResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, Curation> {
+extension Publisher where Output == UsersControllerGetOneWidgetResponses {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, WidgetJSendSuccess> {
         self.tryMap { response in
             switch response {
             case .status200(let value):

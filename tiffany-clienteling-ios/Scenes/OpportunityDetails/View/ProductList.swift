@@ -11,11 +11,11 @@ import StylableSwiftUI
 
 struct ProductList: View {
     
-    private var opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>
-    private let onDelete: (Int) -> Void
-    private let onSelectProduct: (_ index: Int) -> Void
+    private var products: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>
+    private let onDelete: (ProductOpportunityDisplayable) -> Void
+    private let onSelectProduct: (_ product: ProductOpportunityDisplayable) -> Void
     private let onPresentAddScreen: () -> Void
-    
+    private let addButtonIconIdentifier: StylistIdentifier
     private var isEditable: Bool
     
     private enum Labels {
@@ -33,24 +33,20 @@ struct ProductList: View {
     
     init(opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>,
          isEditable: Bool = false,
-         onDelete: @escaping (Int) -> Void,
-         onSelectProduct: @escaping (_ index: Int) -> Void = {_ in },
+         addButtonIconIdentifier: StylistIdentifier = "icon-add",
+         onDelete: @escaping (ProductOpportunityDisplayable) -> Void = {_ in },
+         onSelectProduct: @escaping (_ product: ProductOpportunityDisplayable) -> Void = {_ in },
          onPresentAddScreen: @escaping () -> Void) {
-        self.opprtunityProducts = opprtunityProducts
+        self.products = opprtunityProducts
         self.isEditable = isEditable
         self.onDelete = onDelete
         self.onSelectProduct = onSelectProduct
         self.onPresentAddScreen = onPresentAddScreen
+        self.addButtonIconIdentifier = addButtonIconIdentifier
     }
     
     var body: some View {
-        ScrollView {
-            productList
-        }
-    }
-    
-    private var productList: some View {
-        ResultStateViewBuilder(result: self.opprtunityProducts)
+        ResultStateViewBuilder(result: self.products)
             .setEmptyView {
                 self.buildProductsListHeader(title: Labels.emptyProductsTitle, addButtonTitle: Labels.addProductButtonTitle)
                 AuxiliaryView(viewModel: self.getEmptyAttributeItemsViewModel())
@@ -63,11 +59,10 @@ struct ProductList: View {
 
     @ViewBuilder
     private func buildProductsList(products: [ProductOpportunityDisplayable]) -> some View {
-        self.buildProductsListHeader(title: String(format: Labels.productsQuantityTitle, products.count), addButtonTitle: Labels.editProductButtonTitle)
-            
+        self.buildProductsListHeader(title: String(format: Labels.productsQuantityTitle, products.count), addButtonTitle: isEditable ? Labels.addProductButtonTitle : Labels.editProductButtonTitle)
         MKList {
-            ForEach(Array(zip(products.indices, products)), id: \.1.id) { index, product in
-                buildProductItems(product: product, index: index)
+            ForEach(products) { product in
+                self.buildProductItem(product: product)
             }
         }
     }
@@ -77,7 +72,7 @@ struct ProductList: View {
         StylableGroup("heading") {
             SectionHeaderView(title: title, utilityViews: {
                 TertiaryButton(buttonData: ButtonData(label: addButtonTitle,
-                                                      icon: "icon-add",
+                                                      icon: self.addButtonIconIdentifier,
                                                       action: {
                     self.onPresentAddScreen()
                 }))
@@ -87,28 +82,28 @@ struct ProductList: View {
     }
     
     @ViewBuilder
-    private func buildProductItems(product: ProductOpportunityDisplayable, index: Int) -> some View {
-        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "client-row", variant: self.isEditable ? "swipe-left" : nil)) {
+    private func buildProductItem(product: ProductOpportunityDisplayable) -> some View {
+        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "product[row]", variant: "swipe-left")) {
             Button(action: {
-                self.onSelectProduct(index)
+                self.onSelectProduct(product)
             },
                    label: {
                 ProductItemView(product: product)
+                    .style("background")
             })
             .buttonStyle(.plain)
             .contentShape(Rectangle())
             .frame(maxWidth: .infinity, alignment: .leading)
             .styleAsListRow(includeDivider: true)
             .addSwipeToDelete(if: self.isEditable) {
-                self.onDelete(index)
+                self.onDelete(product)
             }
             .allowsHitTesting(self.isEditable)
         }
     }
     
     private func getEmptyAttributeItemsViewModel() -> AuxiliaryViewModel {
-        return AuxiliaryViewModel(imageSource: .styledImage(identifier: "icon-lrg-cart-empty"),
-                                  title: Labels.emptyAttributeItemsTitle,
-                                  subtitle: Labels.emptyAttributeItemsSubtitle)
+        return AuxiliaryViewModel.emptyDataModel(title: Labels.emptyAttributeItemsTitle,
+                                                 subtitle: Labels.emptyAttributeItemsSubtitle)
     }
 }

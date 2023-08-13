@@ -8,18 +8,18 @@ import Foundation
 
 struct ClientOpportunities: Codable, Equatable {
 
-    let opportunities: [ClientOpportunity]?
+    let opportunities: [ClientOpportunity]
 
     enum CodingKeys: String, CodingKey {
         case opportunities = "opportunities"
     }
 
-    init(opportunities: [ClientOpportunity]? = nil) {
+    init(opportunities: [ClientOpportunity]) {
         self.opportunities = opportunities
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.opportunities = try container.mkDecodeIfPresent([ClientOpportunity].self, forKey: .opportunities)
+        self.opportunities = try container.mkDecode([ClientOpportunity].self, forKey: .opportunities)
     }
 }

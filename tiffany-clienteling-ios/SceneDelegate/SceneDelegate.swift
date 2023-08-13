@@ -179,6 +179,7 @@ private extension SceneDelegate {
         let viewControllers: [UIViewController] = {
             let allControllers = [
                 self.buildClientsTab(factory: factory),
+                self.buildOpportunitiesTab(factory: factory),
                 self.buildDashboardTab(factory: factory),
 //                self.buildCatalogTab(factory: factory),
                 self.buildSettingsTab(factory: factory)

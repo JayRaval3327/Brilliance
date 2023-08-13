@@ -12,31 +12,26 @@ import MaisonKitUI
 
 struct OpportunityItemView: View {
     
-    private let title: String
-    private let subTitle: String
-    private let amount: Double
-    private let tag: String
+    private let clientOpportunity: ClientOpportunity
     private let amountWithCurrency: String
     
-    init(title: String, subTitle: String, amount: Double, tag: String) {
-        self.title = title
-        self.subTitle = subTitle
-        self.amount = amount
-        self.tag = tag
+    init(clientOpportunity: ClientOpportunity) {
+        self.clientOpportunity = clientOpportunity
         
-        amountWithCurrency = CurrencyConvertable(fractionalUnitAmount: Int(amount),
-                                         numberOfFractionalUnitsInMonetaryUnit: 0,
-                                                 currencyCode: "USD").toString()
+        amountWithCurrency = CurrencyConvertable(fractionalUnitAmount: self.clientOpportunity.amount?.value ?? 0,
+                                                 numberOfFractionalUnitsInMonetaryUnit: self.clientOpportunity.amount?.divisor ?? 0,
+                                                 currencyCode: self.clientOpportunity.amount?.currency ?? "USD").toString()
     }
     
     var body: some View {
         StylableGroup("list-row") {
             VStack(alignment: .leading, spacing: 5.0) {
                 HStack(spacing: 5.0) {
-                    Text(verbatim: self.title)
+                    Text(verbatim: self.clientOpportunity.name)
                         .style("title")
-                    if !tag.isEmpty {
-                        Tag(title: self.tag)
+                    
+                    if let tag = clientOpportunity.type {
+                        Tag(title: tag)
                             .tagStyle(.secondary)
                     }
                     
@@ -44,8 +39,9 @@ struct OpportunityItemView: View {
                     MaisonKitImage(source: .styledImage(identifier: "icon-right"))
                         .frame(width: 20, height: 20)
                 }
-                if !subTitle.isEmpty {
-                    Text(verbatim: self.subTitle)
+                
+                if let description = clientOpportunity.type {
+                    Text(description.isEmpty ? "N/A" : description)
                         .multilineTextAlignment(.leading)
                         .style("body")
                         .minimumScaleFactor(0.8)
@@ -63,14 +59,4 @@ struct OpportunityItemView: View {
         }
     }
     
-}
-
-struct OpportunityItemView_Preview: PreviewProvider {
-    static var previews: some View {
-        OpportunityItemView(title: "abcdefg",
-                            subTitle: "asdasd",
-                            amount: 1200,
-                            tag: "Intent to purchase")
-        .environmentObject(Stylist.create())
-    }
 }

@@ -6,20 +6,20 @@
 
 import Foundation
 
-struct Curations: Codable, Equatable {
+struct WidgetsPlaceholders: Codable, Equatable {
 
-    let curations: [Curation]
+    let widgets: [WidgetPlaceholder]?
 
     enum CodingKeys: String, CodingKey {
-        case curations = "curations"
+        case widgets = "widgets"
     }
 
-    init(curations: [Curation]) {
-        self.curations = curations
+    init(widgets: [WidgetPlaceholder]? = nil) {
+        self.widgets = widgets
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.curations = try container.mkDecode([Curation].self, forKey: .curations)
+        self.widgets = try container.mkDecodeIfPresent([WidgetPlaceholder].self, forKey: .widgets)
     }
 }

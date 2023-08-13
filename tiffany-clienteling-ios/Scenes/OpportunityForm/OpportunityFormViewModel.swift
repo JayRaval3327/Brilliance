@@ -35,7 +35,6 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     private enum Labels {
-        static let productSuccessText = MKLocalizedString("Product Added to opportunity", comment: "Text to show when the opportunity was created successfully")
         static let alertConfirmationDeleteButtonTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.button.title",
                                                                           comment: "Title for button when deleting a preference")
         static let alertConfirmationDeleteTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.title",
@@ -93,14 +92,6 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
             message: Labels.alertConfirmationDeleteMessage,
             secondaryButton: secondaryButton
         )
-    }
-    
-    func presentAddProductScreen() {
-        self.router.presentAddProductScreen(opportunityID: opportunityID ?? "") { didSave in
-            if didSave {
-                ToastView.show(text: Labels.productSuccessText, style: .success)
-            }
-        }
     }
     
     @MainActor

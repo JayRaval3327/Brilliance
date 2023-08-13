@@ -29,13 +29,14 @@ struct OpportunitiyProductsView: View {
     
     var body: some View {
         ProductList(
-            opprtunityProducts: self.viewModel.opprtunityProducts,
+            opprtunityProducts: .found(self.viewModel.opportunityProducts),
             isEditable: true,
-            onDelete: viewModel.didTapDeleteProduct(at:),
-            onSelectProduct: viewModel.didSelectProduct(at:),
+            addButtonIconIdentifier: "icon-add",
+            onDelete: viewModel.didTapDeleteProduct(product:),
+            onSelectProduct: viewModel.didSelectProduct(product:),
             onPresentAddScreen: viewModel.presentAddProductScreen
         )
-            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .alert(alertContext: self.$viewModel.alertContext)
         .style("background")
     }

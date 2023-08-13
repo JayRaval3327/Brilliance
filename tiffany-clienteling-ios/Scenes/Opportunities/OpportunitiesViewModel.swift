@@ -18,6 +18,10 @@ final class OpportunitiesViewModel: ObservableObject {
     private let clientId: String
     @Inject private var adapter: OpportunitiesAdapter
     
+    var isLoadMyOpportunity: Bool {
+        return clientId.isEmpty
+    }
+    
     private enum Labels {
         static let deleteSuccessText = MKLocalizedString("opprtunity-details.delete.success",
                                                          comment: "Text to show when the opportunity was deleted successfully")
@@ -36,19 +40,18 @@ final class OpportunitiesViewModel: ObservableObject {
             guard let self = self else { return }
             if didSave {
                 self.presentOpportunityProducts(opportunityID: opportunityID)
-//                self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
             }
         }
     }
     
     func presentOpportunityProducts(opportunityID: String) {
-        self.router.presentOpportunityProducts(opportunityID: opportunityID) {
+        self.router.presentOpportunityProducts(opportunityID: opportunityID, products: []) {
             self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
         }
     }
     
     func getOpportunities() {
-        fetchOpprtunities()
+        self.fetchClientOpprtunities()
     }
     
     func didTapOpportunity(opportunityID: String) {
@@ -64,7 +67,7 @@ final class OpportunitiesViewModel: ObservableObject {
         }
     }
     
-    private func fetchOpprtunities() {
+    private func fetchClientOpprtunities() {
         self.clientOpportunities = .loading(self.clientOpportunities.value)
         self.task = Task { @MainActor in
             let stream = self.adapter.fetchClientOpportunities(for: self.clientId)

@@ -6,20 +6,20 @@
 
 import Foundation
 
-struct AddProductsBody: Codable, Equatable {
+struct OutreachReasonsResponse: Codable, Equatable {
 
-    let items: [CreateProductCurationItem]
+    let reasons: [OutreachReasons]
 
     enum CodingKeys: String, CodingKey {
-        case items = "items"
+        case reasons = "reasons"
     }
 
-    init(items: [CreateProductCurationItem]) {
-        self.items = items
+    init(reasons: [OutreachReasons]) {
+        self.reasons = reasons
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.items = try container.mkDecode([CreateProductCurationItem].self, forKey: .items)
+        self.reasons = try container.mkDecode([OutreachReasons].self, forKey: .reasons)
     }
 }
