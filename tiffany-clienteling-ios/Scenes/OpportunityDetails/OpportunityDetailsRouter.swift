@@ -6,10 +6,10 @@
 //
 import MaisonKit
 
-public protocol OpportunityDetailsRouter: GenericFormRouter {
+protocol OpportunityDetailsRouter: GenericFormRouter {
     func presentEditOpportunityScreen(clientId: String, opportunityId: String, onDone: @escaping (Bool, String) -> Void, onDelete: @escaping () -> Void)
-    func presentAddProductScreen(opportunityId: String, onDone: @escaping (Bool) -> Void)
-    func presentOpportunityProducts(opportunityID: String, onCancel: () -> Void)
+    func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
+    func presentOpportunityProducts(opportunityID: String, products: [ProductOpportunityDisplayable], onDone: @escaping (Bool) -> Void)
 }
 
 final class DefaultOpportunityDetailsRouter: Router<OpportunityDetailsViewController>, OpportunityDetailsRouter, DefaultGenericFormPresenterRouter {
@@ -24,16 +24,23 @@ final class DefaultOpportunityDetailsRouter: Router<OpportunityDetailsViewContro
         self.presentModally(controller, animated: true, completion: nil)
     }
     
-    func presentAddProductScreen(opportunityId: String, onDone: @escaping (Bool) -> Void) {
-        let scene = AddProductScene(opportunityId: opportunityId, onCancel: { controller in
+    func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void) {
+        let scene = AddProductScene(opportunityId: opportunityId,
+                                    performAdd: true,
+                                    onCancel: { controller in
             controller.dismiss(animated: true)
         }, onDone: onDone)
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }
     
-    func presentOpportunityProducts(opportunityID: String, onCancel: () -> Void) {
-        let scene = OpportunitiyProductsScene(opportunityID: opportunityID, onCancel: { controller in
+    func presentOpportunityProducts(opportunityID: String, products: [ProductOpportunityDisplayable], onDone: @escaping (Bool) -> Void) {
+        let scene = OpportunitiyProductsScene(opportunityID: opportunityID,
+                                              products: products,
+                                              onDone: { controller, success in
+            onDone(success)
+            controller.dismiss(animated: true)
+        }, onCancel: { controller in
             controller.dismiss(animated: true)
         })
         let controller = self.factory.createViewController(scene)

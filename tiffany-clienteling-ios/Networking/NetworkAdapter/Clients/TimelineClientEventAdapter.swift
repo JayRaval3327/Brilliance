@@ -196,7 +196,7 @@ extension NetworkAdapter {
                     case .interactionPostalMetadata(let metadata):
                         data[dynamicMember: FormFieldKeys.comment] = metadata.note ?? ""
                     }
-                case .manualDateTimeInteraction1(let datetimeInteraction):
+                case .manualDateTimeInteraction(let datetimeInteraction):
                     clientID = datetimeInteraction.clientId
                     data[dynamicMember: FormFieldKeys.date] = datetimeInteraction.datetime.value
                     data[dynamicMember: FormFieldKeys.time] = datetimeInteraction.datetime.value

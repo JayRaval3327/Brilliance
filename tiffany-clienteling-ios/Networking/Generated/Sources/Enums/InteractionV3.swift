@@ -8,7 +8,7 @@ import Foundation
 
 enum InteractionV3: Codable, Equatable {
     case manualDateInteraction(ManualDateInteraction)
-    case manualDateTimeInteraction1(ManualDateTimeInteraction1)
+    case manualDateTimeInteraction(ManualDateTimeInteraction)
     case standardInteraction(StandardInteraction)
 
     enum CodingKeys: String, CodingKey {
@@ -21,6 +21,8 @@ enum InteractionV3: Codable, Equatable {
         switch discriminator {
             case "manualDateInteraction":
                 self = try .manualDateInteraction(ManualDateInteraction(from: decoder))
+            case "manualDateTimeInteraction":
+                self = try .manualDateTimeInteraction(ManualDateTimeInteraction(from: decoder))
             case "standardInteraction":
                 self = try .standardInteraction(StandardInteraction(from: decoder))
             default:
@@ -33,7 +35,7 @@ enum InteractionV3: Codable, Equatable {
         switch self {
             case .manualDateInteraction(let wrapped):
                 try wrapped.encode(to: encoder)
-            case .manualDateTimeInteraction1(let wrapped):
+            case .manualDateTimeInteraction(let wrapped):
                 try wrapped.encode(to: encoder)
             case .standardInteraction(let wrapped):
                 try wrapped.encode(to: encoder)

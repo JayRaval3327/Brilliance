@@ -160,7 +160,7 @@ final class OutreachMessageViewModel: ObservableObject {
         if let outreachItem = self.actionPerformer?.performAction() {
             // present SMS/Mail
             let onDoneClosure: (CancellableResult) -> Void = { [weak self]  result in
-                //[outreachType, clientId, template, onDone]
+                // [outreachType, clientId, template, onDone]
                 guard let self = self else { return }
                 onDone(OutreachResult(outreachType: self.outreachType,
                                       templateId: "\(template?.id ?? "")" + ("#\(self.reason)"),
@@ -208,8 +208,8 @@ final class OutreachMessageViewModel: ObservableObject {
         }
     }
     
-    private func getMessage() -> String{
-        guard self.outreachType == .outlook else{
+    private func getMessage() -> String {
+        guard self.outreachType == .outlook else {
             return message
         }
         let assetToInsert = self.assetURLs.isEmpty ? "" : self.assetURLs.first?.absoluteString ?? ""

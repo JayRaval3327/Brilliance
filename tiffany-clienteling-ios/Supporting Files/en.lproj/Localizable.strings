@@ -172,11 +172,10 @@
 "opportunity.product.details.sku.title" = "SKU";
 /* Title For Total Price */
 "opportunity.product.details.total.price.title" = "Total Price";
-"opportunity.product.navigationBar.leading.title" = "Cancel";
 
 "opportunity.product.navigationBar.title" = "Opportunity Products";
 
-"opportunity.product.navigationBar.trailing.done.title" = "Done";
+"opportunity.product.navigationBar.trailing.cancel.title" = "Cancel";
 
 "opportunity.product.navigationBar.trailing.save.title" = "Save";
 
@@ -508,3 +507,5 @@
 "timeline-client-event.fields.date.title" = "Date";
 /* The title of time field in timeline client event */
 "timeline-client-event.fields.time.title" = "Time";
+"tab.opportunities.title" = "Opportunities";
+"my.opportunities.heading.title" = "My Opportunities";

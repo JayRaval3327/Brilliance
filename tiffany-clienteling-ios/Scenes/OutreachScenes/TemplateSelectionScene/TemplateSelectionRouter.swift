@@ -58,7 +58,7 @@ final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewControll
         let scene = SelectionListScene.singleSelectionListScene(items: items,
                                        selection: selectedLanguageId,
                                        title: title,
-                                       doneButtonTitle: "Done"){ controller, selectedLanguageID in
+                                       doneButtonTitle: "Done") { controller, selectedLanguageID in
             controller.navigationController?.popViewController(animated: true)
             if let selectedLanguageID {
                 onSelectLanguage(selectedLanguageID)

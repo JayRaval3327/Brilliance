@@ -91,7 +91,6 @@ struct TemplateSelectionView: View {
             // The header is not in edit mode
         }.environment(\.editMode, .constant(.inactive))
     }
-    
 
     @ViewBuilder
     private func buildReasonSelectionInput(with data: TemplateSelectionData) -> some View {

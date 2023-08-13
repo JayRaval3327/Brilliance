@@ -7,6 +7,7 @@
 
 import UIKit
 import MaisonKit
+import Combine
 
 final class OpportunitiyProductsViewController: StylableViewController<OpportunitiyProductsView> {
 
@@ -16,23 +17,49 @@ final class OpportunitiyProductsViewController: StylableViewController<Opportuni
         }
     }
     
+    private var task: Task<Void, Never>?
+    private var cancellables = Set<AnyCancellable>()
+    
     private enum Labels {
         static let saveTitle = MKLocalizedString("opportunity.product.navigationBar.trailing.save.title", comment: "")
-        static let cancelTitle = MKLocalizedString("opportunity.product.navigationBar.leading.title", comment: "")
-        static let doneTitle = MKLocalizedString("opportunity.product.navigationBar.trailing.done.title", comment: "")
+        static let cancelTitle = MKLocalizedString("opportunity.product.navigationBar.trailing.cancel.title", comment: "")
         static let title = MKLocalizedString("opportunity.product.navigationBar.title", comment: "")
     }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        viewModel.fetchOpprtunityProducts()
         self.title = Labels.title
-//        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle), action: { [weak self] in
-//            self?.viewModel.didTapClose()
-//        }))
-        
-        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.doneTitle), action: { [weak self] in
-            self?.viewModel.didTapClose()
-        }))
+        configureLeadingBarButtons()
+        configureTrailingBarButtons()
+        self.isModalInPresentation = true
+    }
+    
+    private func configureLeadingBarButtons() {
+        self.viewModel.$isSaving
+            .map { !$0 }
+            .sink { [weak self] isEnabled in
+                self?.setLeftBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle),
+                                                            isEnabled: isEnabled,
+                                                            action: { [weak self] in
+                    self?.viewModel.didTapClose()
+                }))
+            }
+            .store(in: &self.cancellables)
+    }
+    
+    private func configureTrailingBarButtons() {
+        self.viewModel.$isSaving
+            .sink { [weak self] (isSaving) in
+                guard let self = self else { return }
+                if isSaving {
+                    self.setRightBarButtonItem(.loading)
+                } else {
+                    self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveTitle ), action: { [weak self] in
+                        self?.task = Task {
+                            await self?.viewModel.upsertProducts()
+                        }
+                    }))
+                }
+            }.store(in: &self.cancellables)
     }
 }

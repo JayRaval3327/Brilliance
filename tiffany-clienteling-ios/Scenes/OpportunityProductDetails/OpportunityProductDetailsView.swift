@@ -88,4 +88,11 @@ struct OpportunityProductDetailsView: View {
             .style("background")
         }
     }
+    
+    private func getImageSource() -> ImageSource {
+        guard let urlString = viewModel.product.imageURL, let imageURL = URL(string: urlString) else {
+            return .disk(name: "list-placeholder")
+        }
+        return .url(imageURL)
+    }
 }

@@ -77,7 +77,7 @@ final class TemplateSelectionViewModel: ObservableObject {
         self.$selectedLanguageId
             .combineLatest(originalData) // combine with the original non-nil source
             .map { [weak self] selectedLanguageId, originalData in
-                guard let self = self else{ return originalData }
+                guard let self = self else { return originalData }
                 return self.handleReasonLanguageChanges(selectedLanguageID: selectedLanguageId,
                                                         selectedReason: self.selectedReason,
                                                         originalData: originalData)
@@ -96,13 +96,13 @@ final class TemplateSelectionViewModel: ObservableObject {
             .store(in: &self.cancellables)
     }
     
-    private func setupSelectedReasonSubscription(){
+    private func setupSelectedReasonSubscription() {
         let originalData = self.originalTemplateData.compactMap { $0 }
         
         self.$selectedReason
             .combineLatest(originalData) // combine with the original non-nil source
             .map { [weak self] selectedReason, originalData in
-                guard let self = self else{ return originalData }
+                guard let self = self else { return originalData }
                 return self.handleReasonLanguageChanges(selectedLanguageID: self.selectedLanguageId,
                                                         selectedReason: selectedReason,
                                                         originalData: originalData)
@@ -112,7 +112,7 @@ final class TemplateSelectionViewModel: ObservableObject {
             .store(in: &self.cancellables)
     }
     
-    private func handleReasonLanguageChanges(selectedLanguageID: TemplateLanguage.ID, selectedReason : String, originalData: TemplateSelectionData) -> TemplateSelectionData{
+    private func handleReasonLanguageChanges(selectedLanguageID: TemplateLanguage.ID, selectedReason: String, originalData: TemplateSelectionData) -> TemplateSelectionData {
         
         let selectedReason = originalData.availableReasons.first { $0.code == selectedReason}
         
