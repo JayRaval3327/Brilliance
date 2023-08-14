@@ -47,18 +47,30 @@ extension NetworkAdapter: OpportunitiesAdapter {
         self.buildSchemaPublisher(clientId: clientId, opportunityId: opportunityId)
             .mapToResultViewModel { schema in
                 
-                
-                let pages: [GenericForm.Page<AnyFormData>] = schema.pages.map { page in
-                    var genericPage = GenericForm.Page(page: page)
-                    if clientId.isEmpty, opportunityId == nil {
-                        
-                        genericPage.insertField(withField: .selectClient(id: Constant.selectedClientKey, title: Labels.clientNameFieldTitle, placeholder: Labels.clientNameFieldTitle ,validator: .required, keyPath: \AnyFormData.clientName), at: 0)
+                let pages: [GenericForm.Page<AnyFormData>] = {
+                    guard let page = schema.pages.first else {
+                        return []
                     }
-                    return genericPage
-                }
+                    
+                    var genericPage = GenericForm.Page(page: page)
+                    
+                    if clientId.isEmpty, opportunityId == nil {
+                            genericPage.insertField(
+                                withField: .selectClient(
+                                    id: Constant.selectedClientKey,
+                                    title: Labels.clientNameFieldTitle,
+                                    placeholder: Labels.clientNameFieldTitle,
+                                    validator: .required,
+                                    keyPath: \AnyFormData.clientName
+                                ),
+                                at: 0
+                            )
+                        }
+                    return [genericPage]
+                }()
                 
                 return AnyFormWizardDisplayable(
-                    structure: GenericForm.Structure(pages: pages, //schema.pages.map(GenericForm.Page.init)
+                    structure: GenericForm.Structure(pages: pages,
                                                      rules: .create(schema: schema)),
                     data: AnyFormData(data: schema.formFieldsAsDynamicData)
                 )
