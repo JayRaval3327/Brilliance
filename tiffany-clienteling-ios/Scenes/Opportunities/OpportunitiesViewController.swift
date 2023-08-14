@@ -26,9 +26,8 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = viewModel.isLoadMyOpportunity ? Labels.myOpportunityTitle : Labels.title
-        
         if !viewModel.isLoadMyOpportunity {
-            self.setRightBarButtonItem(NavigationButton(title: .image(.disk(name: "icon-add")), action: { [weak self] in
+            self.setRightBarButtonItem(NavigationButton(title: .image(.styledImage(identifier: "icon-add")), action: { [weak self] in
                 self?.viewModel.presentNewOpportunityForm()
             }))
         }
