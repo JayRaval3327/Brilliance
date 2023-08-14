@@ -52,7 +52,7 @@ final class OpportunityProductDetailsViewController: StylableViewController<Oppo
                 if isSaving {
                     self.setRightBarButtonItem(.loading)
                 } else {
-                    self.setRightBarButtonItem(NavigationButton(title: .text(self.viewModel.product.id.isEmpty ? Labels.addTitle : Labels.saveTitle ), action: { [weak self] in
+                    self.setRightBarButtonItem(NavigationButton(title: .text(self.viewModel.performAdd ? Labels.addTitle : Labels.saveTitle), action: { [weak self] in
                         self?.task = Task {
                             await self?.viewModel.addProductToOpprtunity()
                         }

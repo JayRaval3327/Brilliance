@@ -58,14 +58,14 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
     @MainActor
     func addProductToOpprtunity() async {
         if !self.performAdd {
-            self.onDone(ProductOpportunityDisplayable(id: product.id,
-                                                      category: product.category,
-                                                      department: product.department,
-                                                      description: product.description,
-                                                      imageURL: product.imageURL,
+            self.onDone(ProductOpportunityDisplayable(id: self.product.id,
+                                                      category: self.product.category,
+                                                      department: self.product.department,
+                                                      description: self.product.description,
+                                                      imageURL: self.product.imageURL,
                                                       quantity: self.quantity,
-                                                      sku: product.sku,
-                                                      priceWithCurrency: product.priceWithCurrency), true)
+                                                      sku: self.product.sku,
+                                                      priceWithCurrency: self.product.priceWithCurrency), true)
             return
             
         }

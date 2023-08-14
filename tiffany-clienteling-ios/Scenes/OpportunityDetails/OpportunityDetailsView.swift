@@ -21,7 +21,7 @@ struct OpportunityDetailsView: View {
         ScrollView {
             GenericForm.FormView(viewModel: viewModel)
             ProductList(
-                opprtunityProducts: self.viewModel.opportunityProducts,
+                opportunityProducts: self.viewModel.opportunityProducts,
                 addButtonIconIdentifier: self.getIconIdentifier(),
                 onPresentAddScreen: viewModel.presentAddProductScreen
             )

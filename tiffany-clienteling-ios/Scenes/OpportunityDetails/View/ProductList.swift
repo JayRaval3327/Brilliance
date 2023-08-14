@@ -31,13 +31,13 @@ struct ProductList: View {
         static let emptyProductsTitle = MKLocalizedString("opportunity.products.title.empty", comment: "the title to show for empty products")
     }
     
-    init(opprtunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>,
+    init(opportunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>,
          isEditable: Bool = false,
          addButtonIconIdentifier: StylistIdentifier = "icon-add",
          onDelete: @escaping (ProductOpportunityDisplayable) -> Void = {_ in },
          onSelectProduct: @escaping (_ product: ProductOpportunityDisplayable) -> Void = {_ in },
          onPresentAddScreen: @escaping () -> Void) {
-        self.products = opprtunityProducts
+        self.products = opportunityProducts
         self.isEditable = isEditable
         self.onDelete = onDelete
         self.onSelectProduct = onSelectProduct
@@ -47,10 +47,7 @@ struct ProductList: View {
     
     var body: some View {
         ResultStateViewBuilder(result: self.products)
-            .setEmptyView {
-                self.buildProductsListHeader(title: Labels.emptyProductsTitle, addButtonTitle: Labels.addProductButtonTitle)
-                AuxiliaryView(viewModel: self.getEmptyAttributeItemsViewModel())
-            }
+            .setEmptyView(self.buildEmptyProductsView)
             .setLoadingView { products in
                 self.buildProductsList(products: products ?? .loading)
             }
@@ -58,12 +55,22 @@ struct ProductList: View {
     }
 
     @ViewBuilder
+    private func buildEmptyProductsView() -> some View {
+        self.buildProductsListHeader(title: Labels.emptyProductsTitle,
+                                     addButtonTitle: Labels.addProductButtonTitle)
+        AuxiliaryView(viewModel: self.getEmptyAttributeItemsViewModel())
+    }
+    
     private func buildProductsList(products: [ProductOpportunityDisplayable]) -> some View {
-        self.buildProductsListHeader(title: String(format: Labels.productsQuantityTitle, products.count), addButtonTitle: isEditable ? Labels.addProductButtonTitle : Labels.editProductButtonTitle)
-        MKList {
-            ForEach(products) { product in
-                self.buildProductItem(product: product)
-            }
+        VStack {
+            self.buildProductsListHeader(
+                title: String(format: Labels.productsQuantityTitle, products.count),
+                addButtonTitle: isEditable ? Labels.addProductButtonTitle : Labels.editProductButtonTitle
+            )
+            ProductsView(products: products,
+                         onDelete: self.onDelete,
+                         onSelect: self.onSelectProduct,
+                         isEditable: self.isEditable)
         }
     }
     
@@ -81,11 +88,42 @@ struct ProductList: View {
         }
     }
     
+    private func getEmptyAttributeItemsViewModel() -> AuxiliaryViewModel {
+        return AuxiliaryViewModel.emptyDataModel(title: Labels.emptyAttributeItemsTitle,
+                                                 subtitle: Labels.emptyAttributeItemsSubtitle)
+    }
+}
+
+struct ProductsView: View {
+
+    private let products: [ProductOpportunityDisplayable]
+    private let onDelete: ((ProductOpportunityDisplayable) -> Void)
+    private let onSelect: (ProductOpportunityDisplayable) -> Void
+    private let isEditable: Bool
+    
+    init(products: [ProductOpportunityDisplayable],
+         onDelete: @escaping (ProductOpportunityDisplayable) -> Void,
+         onSelect: @escaping (ProductOpportunityDisplayable) -> Void,
+         isEditable: Bool) {
+        self.products = products
+        self.onDelete = onDelete
+        self.onSelect = onSelect
+        self.isEditable = isEditable
+    }
+    
+    var body: some View {
+        MKList {
+            ForEach(self.products) { product in
+                self.buildProductItem(product: product)
+            }
+        }
+    }
+    
     @ViewBuilder
     private func buildProductItem(product: ProductOpportunityDisplayable) -> some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "product[row]", variant: "swipe-left")) {
             Button(action: {
-                self.onSelectProduct(product)
+                self.onSelect(product)
             },
                    label: {
                 ProductItemView(product: product)
@@ -100,10 +138,5 @@ struct ProductList: View {
             }
             .allowsHitTesting(self.isEditable)
         }
-    }
-    
-    private func getEmptyAttributeItemsViewModel() -> AuxiliaryViewModel {
-        return AuxiliaryViewModel.emptyDataModel(title: Labels.emptyAttributeItemsTitle,
-                                                 subtitle: Labels.emptyAttributeItemsSubtitle)
     }
 }

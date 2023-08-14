@@ -9,21 +9,18 @@ import MaisonKit
 
 struct OpportunityProductDetailsScene: Scene {
     
+    private let product: ProductOpportunityDisplayable
     private let opportunityID: String
     private let performAdd: Bool
-    private let product: ProductOpportunityDisplayable
-    private let productID: String?
     private let onDone: ((UIViewController, ProductOpportunityDisplayable?, Bool) -> Void)
     
     init(product: ProductOpportunityDisplayable,
          opportunityID: String,
          performAdd: Bool,
-         productID: String?,
-         onDone: @escaping ((UIViewController, ProductOpportunityDisplayable?, Bool) -> Void)) {
+         onDone: @escaping (UIViewController, ProductOpportunityDisplayable?, Bool) -> Void) {
         self.product = product
         self.opportunityID = opportunityID
         self.performAdd = performAdd
-        self.productID = productID
         self.onDone = onDone
     }
 

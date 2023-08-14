@@ -8,16 +8,21 @@
 import MaisonKit
 
 protocol OpportunitiyProductsRouter {
-    func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
-    func pushToProductDetails(productDisplayable: ProductOpportunityDisplayable, opportunityID: String, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
+    func presentAddProductScreen(opportunityId: String,
+                                 onCancel: @escaping () -> Void,
+                                 onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
+    func pushToProductDetails(productDisplayable: ProductOpportunityDisplayable,
+                              opportunityID: String,
+                              onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
 }
 
 final class DefaultOpportunitiyProductsRouter: Router<OpportunitiyProductsViewController>, OpportunitiyProductsRouter {
-    func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void) {
+    func presentAddProductScreen(opportunityId: String, onCancel: @escaping () -> Void, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void) {
         let scene = AddProductScene(opportunityId: opportunityId,
                                     performAdd: false,
                                     onCancel: { controller in
             controller.dismiss(animated: true)
+            onCancel()
         }, onDone: onDone)
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
@@ -27,8 +32,7 @@ final class DefaultOpportunitiyProductsRouter: Router<OpportunitiyProductsViewCo
         
         let scene = OpportunityProductDetailsScene(product: productDisplayable,
                                                    opportunityID: opportunityID,
-                                                   performAdd: false,
-                                                   productID: productDisplayable.id) { controller, product, update in
+                                                   performAdd: false) { controller, product, update in
             onDone(product, update)
             controller.navigationController?.popViewController(animated: true)
         }
