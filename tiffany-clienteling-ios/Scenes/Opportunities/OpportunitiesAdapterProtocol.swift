@@ -35,7 +35,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
             .mapToResultViewModel { result in
                 switch result {
                 case .success(let opportunity):
-                    return ClientOpportunitiesDisplayable(opportunities: opportunity.opportunities ?? [])
+                    return ClientOpportunitiesDisplayable(opportunities: opportunity.opportunities)
                 case .failure(let failure):
                     throw failure
                 }
@@ -52,7 +52,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
                     var genericPage = GenericForm.Page(page: page)
                     if clientId.isEmpty, opportunityId == nil {
                         
-                        genericPage.insertField(withField: .selectClient(id: Constant.selectedClientKey, title: Labels.listClientNameFieldTitle, placeholder: Labels.listClientNameFieldTitle ,validator: .required, keyPath: \AnyFormData.clientName), at: 0)
+                        genericPage.insertField(withField: .selectClient(id: Constant.selectedClientKey, title: Labels.clientNameFieldTitle, placeholder: Labels.clientNameFieldTitle ,validator: .required, keyPath: \AnyFormData.clientName), at: 0)
                     }
                     return genericPage
                 }
@@ -69,7 +69,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
         let publisher = self.networking.opportunitiesControllerDeleteOpportunity(opportunityId: opportunityID)
         return publisher
             .unwrapDefaultSuccessResponse()
-            .mapToFutureViewModel {[weak self]_ in
+            .mapToFutureViewModel { [weak self] _ in
                 self?.updateclientOpportunities(for: clientID)
             }
     }
@@ -79,16 +79,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
             .mapToResultViewModel { result in
                 switch result {
                 case .success(let opportunity):
-                    return opportunity.products?.map { product in
-                        return ProductOpportunityDisplayable(id: product.id,
-                                                             category: product.category,
-                                                             department: product.department,
-                                                             description: product.description,
-                                                             imageURL: product.imageURL,
-                                                             quantity: product.quantity,
-                                                             sku: product.sku,
-                                                             priceWithCurrency: CurrencyConvertable(from: product.unitPrice))
-                    } ?? []
+                    return opportunity.products?.map(ProductOpportunityDisplayable.init) ?? []
                 case .failure(let failure):
                     throw failure
                 }
@@ -134,29 +125,17 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        self.getProduct(for: sku, opportunityID: opportunityID)
-            .mapToResultViewModel { result in
-                switch result {
-                case .success(let product):
-                    return ProductOpportunityDisplayable(
-                        category: product.category,
-                        department: product.department,
-                        description: product.description,
-                        imageURL: product.imageURL,
-                        quantity: product.quantity ?? 1,
-                        sku: product.sku,
-                        priceWithCurrency: CurrencyConvertable(from: product.price)
-                    )
-                case .failure(let failure):
-                    throw failure
-                }
+        self.networking.productsControllerScanProductBySKU(sku: sku, opportunityId: opportunityID)
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { response in
+                return ProductOpportunityDisplayable(from: response.data.result)
             }
     }
     
     func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> {
         return self.networking.opportunitiesControllerUpdateProducts(opportunityId: opportunityID,
                                                                      acceptLanguage: self.currentAcceptLanguageHeaderValue,
-                                                                     body: products.map { UpdateProduct(id: $0.id, quantity: $0.quantity, sku: $0.sku) })
+                                                                     body: products.map { UpdateProduct(id: nil, quantity: $0.quantity, sku: $0.sku) })
         .unwrapDefaultSuccessResponse()
         .mapToFutureViewModel {[weak self] response in
             self?.updateOpportunityProducts(for: opportunityID)
@@ -179,16 +158,9 @@ extension NetworkAdapter: OpportunitiesAdapter {
         .eraseToAnyPublisher()
     }
     
-    private func getProduct(for sku: String, opportunityID: String) -> AnyPublisher<Result<Product, ErrorDisplayable>, Never> {
-        let publisher = networking.productsControllerScanProductBySKU(sku: sku, opportunityId: opportunityID)
-            .unwrapDefaultSuccessResponse()
-            .map { $0.data.result }
-        return self.searchProductSKUStore.update(objectID: sku, from: publisher)
-    }
-    
     @discardableResult
     private func updateclientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunities, ErrorDisplayable>, Never> {
-        if clientID.isEmpty{
+        if clientID.isEmpty {
             let publisher = self.networking
                 .opportunityControllerFindOpportunities()
                 .unwrapDefaultSuccessResponse()
@@ -235,7 +207,6 @@ extension CurrencyConvertable {
     }
 }
 
-
 extension GenericForm.Section {
     mutating func insertField(withField newField: GenericForm.Field<Object>, at index: Int) {
         self.fields.insert(newField, at: index)
@@ -247,5 +218,40 @@ extension GenericForm.Page {
         var sectionToReplace = self.sections[sectionIndex]
         sectionToReplace.insertField(withField: newField, at: index)
         self.sections[sectionIndex] = sectionToReplace
+    }
+}
+
+protocol ProductConvertable {
+    var category: String? { get }
+    var department: Double? { get }
+    var productDescription: String { get }
+    var imageURL: String? { get }
+    var price: Price { get }
+    var sku: String { get }
+    var productQuantity: Int { get }
+}
+
+extension Product: ProductConvertable {
+    var productDescription: String { self.description  }
+    var productQuantity: Int { self.quantity ?? 1 }
+}
+
+extension OpportunityProduct: ProductConvertable {
+    var productDescription: String { self.description ?? "" }
+    var price: Price { self.unitPrice }
+    var productQuantity: Int { self.quantity }
+}
+
+extension ProductOpportunityDisplayable {
+    init(from product: ProductConvertable) {
+        self.init(
+            category: product.category,
+            department: product.department,
+            description: product.productDescription,
+            imageURL: product.imageURL,
+            quantity: product.productQuantity,
+            sku: product.sku,
+            priceWithCurrency: CurrencyConvertable(from: product.price)
+        )
     }
 }

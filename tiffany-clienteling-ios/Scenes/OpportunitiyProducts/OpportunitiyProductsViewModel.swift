@@ -12,15 +12,6 @@ import MaisonKit
 // TODO: batch saving
 
 final class OpportunitiyProductsViewModel: ObservableObject {
-
-    private let router: OpportunitiyProductsRouter
-    private var opportunityID: String
-    private let onDone: (Bool) -> Void
-    private let onCancel: () -> Void
-    
-    @Published var isSaving = false
-    @Published private(set) var opportunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable> = .waiting // {
-
     private enum Labels {
         static let opportunityUpdateSuccessText = MKLocalizedString("opprtunity.update.success", comment: "Text to show when the opportunity was updated successfully")
         static let productAddSuccessText = MKLocalizedString("opprtunity.add.product.success", comment: "Text to show when the product was added successfully")
@@ -34,23 +25,35 @@ final class OpportunitiyProductsViewModel: ObservableObject {
         static let productDeleteFailText = MKLocalizedString("opprtunity.delete.product.fail", comment: "Text to show when the product deletion fails")
         static let productAddFail = MKLocalizedString("opprtunity.product.fail", comment: "Text to show when the product failed to add in the opportunity")
     }
+
+    private let router: OpportunitiyProductsRouter
+    private var opportunityID: String
+    private let onDone: (Bool) -> Void
+    private let onCancel: () -> Void
     
-    @Inject private var adapter: OpportunitiesAdapter
-    
+    @Published private(set) var opportunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable> = .waiting
+    private var products: CurrentValueSubject<[ProductOpportunityDisplayable], Never>
     @Published private(set) var productsTitle = "Products"
-    
-    private var productTask: Task<Void, Never>?
-    
+    @Published var isSaving = false
     @Published var alertContext: AlertContext?
     
+    @Inject private var adapter: OpportunitiesAdapter
+
     init(router: OpportunitiyProductsRouter,
          opportunityID: String,
+         products: [ProductOpportunityDisplayable],
          onDone: @escaping (Bool) -> Void,
          onCancel: @escaping () -> Void) {
         self.router = router
         self.opportunityID = opportunityID
         self.onCancel = onCancel
         self.onDone = onDone
+        self.products = CurrentValueSubject(products)
+        self.attachPublisher()
+    }
+    
+    private func attachPublisher() {
+        self.products.map { .found($0) }.assign(to: &self.$opportunityProducts)
     }
     
     func didTapClose() {
@@ -58,28 +61,27 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
     
     func presentAddProductScreen() {
-        self.router.presentAddProductScreen(opportunityId: opportunityID) { [weak self] product, update in
-            if update {
-                if case .found(var array) = self?.opportunityProducts {
-                    array.replaceOrAppend(element: product!)
-                    self?.opportunityProducts = .found(array)
-                }
+        self.opportunityProducts = .loading(self.products.value)
+        self.router.presentAddProductScreen(opportunityId: self.opportunityID) { [weak self] in
+            self?.onAppear()
+        } onDone: { [weak self] product, update in
+            if update, let product {
+                self?.products.value.replaceOrAppend(element: product)
             }
         }
     }
     
     func didSelectProduct(product: ProductOpportunityDisplayable) {
+        self.opportunityProducts = .loading(self.products.value)
         self.router.pushToProductDetails(productDisplayable: product, opportunityID: opportunityID, onDone: { [weak self] product, update in
-            if update, case .found(let list) = self?.opportunityProducts {
-                var list = list
-                list.replaceOrAppend(element: product!)
-                self?.opportunityProducts = .loading(list)
-                // TODO: find a better way!
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.01) {
-                    self?.opportunityProducts = .found(list)
-                }
+            if update, let product {
+                self?.products.value.replaceOrAppend(element: product)
             }
         })
+    }
+    
+    func onAppear() {
+        self.opportunityProducts = .found(self.products.value)
     }
     
     func didTapDeleteProduct(product: ProductOpportunityDisplayable) {
@@ -92,54 +94,29 @@ final class OpportunitiyProductsViewModel: ObservableObject {
                                          primaryButton: .cancel(),
                                          secondaryButton: confirmButton)
     }
-    
-    func fetchOpportunityProducts() {
-        self.opportunityProducts = .loading(self.opportunityProducts.value)
-        self.productTask = Task { @MainActor in
-            let stream = self.adapter.fetchOpportunityProducts(opportunityID: self.opportunityID)
-                .mapErrorToResult { .failure(ErrorDisplayable($0)) }
-                .values
-            for await result in stream {
-                self.opportunityProducts = .fromResult(result: result)
-            }
-            self.productTask = nil
-        }
-    }
-    
+
     private func deleteProductItem(item product: ProductOpportunityDisplayable) {
-        if case .found(var array) = self.opportunityProducts {
-            array.removeElement(element: product)
-            self.opportunityProducts = .found(array)
-        }
+        self.products.value.removeElement(element: product)
     }
     
     @MainActor
     func upsertProducts() async {
-        guard let products = self.opportunityProducts.value else {
-            return
-        }
-        
         self.isSaving = true
         do {
             defer {
                 self.isSaving = false
             }
             _ = try await self.adapter.upsertProductsToOpportunity(opportunityID: self.opportunityID,
-                                                                   products: products.map({
-                ProductAddDisplayable(id: $0.id,
-                                      sku: $0.sku,
+                                                                   products: self.products.value.map {
+                ProductAddDisplayable(sku: $0.sku,
                                       quantity: $0.getQuantity())
                 
-            })).value
+            }).value
             onDone(true)
         } catch {
             self.isSaving = false
             ToastView.show(text: Labels.productAddFail, style: .error)
         }
-    }
-    
-    deinit {
-        self.productTask?.cancel()
     }
 }
 

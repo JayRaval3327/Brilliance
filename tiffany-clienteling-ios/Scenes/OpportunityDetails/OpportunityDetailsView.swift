@@ -21,11 +21,19 @@ struct OpportunityDetailsView: View {
         ScrollView {
             GenericForm.FormView(viewModel: viewModel)
             ProductList(
-                opprtunityProducts: self.viewModel.opportunityProducts,
+                opportunityProducts: self.viewModel.opportunityProducts,
+                addButtonIconIdentifier: self.getIconIdentifier(),
                 onPresentAddScreen: viewModel.presentAddProductScreen
             )
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         }
         .style("background")
+    }
+    
+    private func getIconIdentifier() -> StylistIdentifier {
+        if self.viewModel.opportunityProducts.value?.isEmpty == true {
+            return "icon-add"
+        }
+        return "icon-edit"
     }
 }

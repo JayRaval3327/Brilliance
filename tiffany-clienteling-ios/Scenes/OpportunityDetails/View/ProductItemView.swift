@@ -34,7 +34,7 @@ struct ProductItemView: View {
         MaisonKitImage(source: self.product.getImageSource())
             .aspectRatio(contentMode: .fit)
             .frame(width: 130, height: 130)
-            .style("image/background")
+            .asImageBackground()
             .unredacted()
     }
     
@@ -66,12 +66,5 @@ struct ProductItemView: View {
             Tag(title: product.priceWithCurrency.toString(), padded: true, variant: .highlighted)
                 .tagStyle(.primary)
         }
-    }
-    
-    private func getImageSource() -> ImageSource{
-        guard let urlString = product.imageURL, let imageURL = URL(string: urlString) else {
-            return .disk(name: "list-placeholder")
-        }
-        return .url(imageURL)
     }
 }

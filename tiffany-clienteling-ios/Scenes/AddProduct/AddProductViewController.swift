@@ -12,12 +12,12 @@ import StylableSwiftUI
 final class AddProductViewController: StylableViewController<AddProductView> {
 
     private enum Labels {
-        static let title = MKLocalizedString("add-product.title", comment: "")
+        static let title = MKLocalizedString("add-product.title", comment: "Title for the add producct page")
         static let searchBarPlaceholder = MKLocalizedString("add-product.search.placeholder",
                                                             comment: "The placeholder for searching in add product")
-        static let saveTitle = MKLocalizedString("add-product.navigationBar.trailing.save.title", comment: "")
-        static let cancelTitle = MKLocalizedString("add-product.navigationBar.leading.title", comment: "")
-        static let nextTitle = MKLocalizedString("add-product.navigationBar.trailing.next.title", comment: "")
+        static let saveTitle = MKLocalizedString("add-product.navigationBar.trailing.save.title", comment: "The title for the save button of the add product screen")
+        static let cancelTitle = MKLocalizedString("add-product.navigationBar.leading.title", comment: "The title for the cancel button of the add product screen")
+        static let nextTitle = MKLocalizedString("add-product.navigationBar.trailing.next.title", comment: "The title for the next button of the add product screen")
     }
     
     var searchController: MKSearchController? {
@@ -25,6 +25,7 @@ final class AddProductViewController: StylableViewController<AddProductView> {
             self.searchController?.searchBarPlaceholder = Labels.searchBarPlaceholder
             self.searchController?.obscuresBackgroundDuringPresentation = false
             self.searchController?.searchResultsUpdater = self
+            self.searchController?.isModalInPresentation = true
             self.searchController?.searchBar.delegate = self
             self.navigationItem.searchController = self.searchController
         }

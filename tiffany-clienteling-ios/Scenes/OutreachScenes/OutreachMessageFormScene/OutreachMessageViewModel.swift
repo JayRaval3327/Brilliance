@@ -54,6 +54,7 @@ final class OutreachMessageViewModel: ObservableObject {
     private var assetURLs: [URL]
     private let recipient: String?
     private let clientId: String
+    private let reason: String
     private let validator: OutreachValidator
     private let onDone: OutreachCallback
     private var actionPerformer: OutreachActionPerformer?
@@ -113,6 +114,7 @@ final class OutreachMessageViewModel: ObservableObject {
                 clientId: String,
                 recipient: String?,
                 template: Template?,
+                reason: String,
                 validator: OutreachValidator = OutreachValidator(),
                 onDone: @escaping OutreachCallback,
                 router: OutreachMessageFormRouter) {
@@ -127,6 +129,7 @@ final class OutreachMessageViewModel: ObservableObject {
         self.subject = template?.subject ?? ""
         self.template = template
         self.router = router
+        self.reason = reason
         self.setupValidFormListener()
     }
     
@@ -150,15 +153,18 @@ final class OutreachMessageViewModel: ObservableObject {
                                                        clientId: self.clientId,
                                                        recipient: self.recipient,
                                                        subject: self.subject,
-                                                       message: self.message,
+                                                       message: getMessage(),
+                                                       reason: self.reason,
                                                        onDone: self.onDone)
         
         if let outreachItem = self.actionPerformer?.performAction() {
             // present SMS/Mail
-            let onDoneClosure: (CancellableResult) -> Void = { [outreachType, clientId, template, onDone] result in
-                onDone(OutreachResult(outreachType: outreachType,
-                                      templateId: template?.id,
-                                      clientId: clientId,
+            let onDoneClosure: (CancellableResult) -> Void = { [weak self]  result in
+                // [outreachType, clientId, template, onDone]
+                guard let self = self else { return }
+                onDone(OutreachResult(outreachType: self.outreachType,
+                                      templateId: "\(template?.id ?? "")" + ("#\(self.reason)"),
+                                      clientId: self.clientId,
                                       resultStatus: result))
             }
             switch outreachItem {
@@ -178,17 +184,13 @@ final class OutreachMessageViewModel: ObservableObject {
     
     private func goToNextScreen() {
         if self.shouldPresentInstructions {
-            if self.outreachType == .outlook, let assetURL = self.assetURLs.first {
-                self.attachAssettoMessage(assetURL)
-            }
-            
             let instructionsData = InstructionsData(outreachType: self.outreachType,
                                                     assetURLs: self.assetURLs,
                                                     template: self.template,
                                                     clientId: self.clientId,
                                                     recipient: self.recipient,
                                                     subject: self.subject,
-                                                    message: self.message,
+                                                    message: getMessage(),
                                                     urlOpener: UIApplication.shared,
                                                     onDone: self.onDone)
             self.router.presentInstructions(instructionsData: instructionsData)
@@ -206,9 +208,12 @@ final class OutreachMessageViewModel: ObservableObject {
         }
     }
     
-    private func attachAssettoMessage(_ assetToInsert: URL) {
-        let imageTag = "<img src=\(assetToInsert)/>"
-        guard let range = self.message.range(of: "</html>") else { return }
-        self.message = self.message.replacingCharacters(in: range, with: imageTag + "</html>")
+    private func getMessage() -> String {
+        guard self.outreachType == .outlook else {
+            return message
+        }
+        let assetToInsert = self.assetURLs.isEmpty ? "" : self.assetURLs.first?.absoluteString ?? ""
+        let tag = assetToInsert.isEmpty ? "" : "<img style= \"width: 100%\" src=\(assetToInsert)/>"
+        return self.message.replacingOccurrences(of: "{asset}", with: tag)
     }
 }
