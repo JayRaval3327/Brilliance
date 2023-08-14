@@ -29,7 +29,6 @@ final class DefaultAddProductRouter: Router<AddProductViewController>, AddProduc
         let scene = OpportunityProductDetailsScene(product: productDisplayable,
                                                    opportunityID: opportunityID,
                                                    performAdd: performAdd,
-                                                   productID: nil,
                                                    onDone: { controller, product, update in
             onDone(product, update)
             controller.dismiss(animated: true)

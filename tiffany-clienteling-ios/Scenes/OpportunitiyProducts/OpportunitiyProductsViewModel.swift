@@ -31,7 +31,8 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     private let onDone: (Bool) -> Void
     private let onCancel: () -> Void
     
-    @Published private(set) var opportunityProducts: [ProductOpportunityDisplayable]
+    @Published private(set) var opportunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable> = .waiting
+    private var products: CurrentValueSubject<[ProductOpportunityDisplayable], Never>
     @Published private(set) var productsTitle = "Products"
     @Published var isSaving = false
     @Published var alertContext: AlertContext?
@@ -47,7 +48,12 @@ final class OpportunitiyProductsViewModel: ObservableObject {
         self.opportunityID = opportunityID
         self.onCancel = onCancel
         self.onDone = onDone
-        self.opportunityProducts = products
+        self.products = CurrentValueSubject(products)
+        self.attachPublisher()
+    }
+    
+    private func attachPublisher() {
+        self.products.map { .found($0) }.assign(to: &self.$opportunityProducts)
     }
     
     func didTapClose() {
@@ -55,25 +61,27 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
     
     func presentAddProductScreen() {
-        self.router.presentAddProductScreen(opportunityId: opportunityID) { [weak self] product, update in
-            if update {
-                self?.opportunityProducts.replaceOrAppend(element: product!)
+        self.opportunityProducts = .loading(self.products.value)
+        self.router.presentAddProductScreen(opportunityId: self.opportunityID) { [weak self] in
+            self?.onAppear()
+        } onDone: { [weak self] product, update in
+            if update, let product {
+                self?.products.value.replaceOrAppend(element: product)
             }
         }
     }
     
     func didSelectProduct(product: ProductOpportunityDisplayable) {
+        self.opportunityProducts = .loading(self.products.value)
         self.router.pushToProductDetails(productDisplayable: product, opportunityID: opportunityID, onDone: { [weak self] product, update in
-            guard let self else { return }
             if update, let product {
-                var list = self.opportunityProducts
-                self.opportunityProducts = []
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                    list.replaceOrAppend(element: product)
-                    self.opportunityProducts = list
-                }
+                self?.products.value.replaceOrAppend(element: product)
             }
         })
+    }
+    
+    func onAppear() {
+        self.opportunityProducts = .found(self.products.value)
     }
     
     func didTapDeleteProduct(product: ProductOpportunityDisplayable) {
@@ -88,7 +96,7 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
 
     private func deleteProductItem(item product: ProductOpportunityDisplayable) {
-        self.opportunityProducts.removeElement(element: product)
+        self.products.value.removeElement(element: product)
     }
     
     @MainActor
@@ -99,7 +107,7 @@ final class OpportunitiyProductsViewModel: ObservableObject {
                 self.isSaving = false
             }
             _ = try await self.adapter.upsertProductsToOpportunity(opportunityID: self.opportunityID,
-                                                                   products: self.opportunityProducts.map {
+                                                                   products: self.products.value.map {
                 ProductAddDisplayable(sku: $0.sku,
                                       quantity: $0.getQuantity())
                 
