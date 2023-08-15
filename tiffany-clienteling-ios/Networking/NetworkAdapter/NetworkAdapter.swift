@@ -11,7 +11,7 @@ final class NetworkAdapter {
     let networking: MaisonKitNetworking
     var cancellables = Set<AnyCancellable>()
 
-    let appointmentStore = AdapterStore<[AppointmentV2]>()
+    let appointmentStore = AdapterStore<[AppointmentEventV2]>()
     let clientDetailsStore = IdentifiedAdapterStore<ClientDetails, String>()
     let clientHeaderStore = IdentifiedAdapterStore<ClientHeader, String>()
     let clientTimelineStore = IdentifiedAdapterStore<ClientTimelineV3, String>()

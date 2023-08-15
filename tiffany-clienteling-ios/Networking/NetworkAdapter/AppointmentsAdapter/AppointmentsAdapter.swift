@@ -1,94 +1,61 @@
-//// Copyright © 2022 LVMH. All rights reserved.
-//
-// import Foundation
-// import Combine
-// import MaisonKit
-// import Moya
-//
-// extension NetworkAdapter: AppointmentsAdapter {
-//
-//    func deleteAppointment(appointmentId: String) -> VoidResultPublisher {
-//        return self.networking.deleteAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentId)
-//            .onFinished { [weak self] in
-//                self?.updateAppointments()
-//            }
-//            .mapToResultViewModel { _ in }
-//    }
-//
-//    func getAppointmentDetails(appointmentId: String) -> AnyPublisher<Result<AppointmentDetailsDisplayable, ErrorDisplayable>, Error> {
-//        return self.networking.getAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentId)
-//            .unwrapDefaultSuccessResponse()
-//            .mapToResultViewModel { detail in
-//                return AppointmentDetailsDisplayable(from: detail)
-//            }
-//    }
-//    func createAppointment(data: BookAppointmentDisplayable) -> AnyPublisher<String, ErrorDisplayable> {
-//        guard let channel = ChannelKey(rawValue: data.type.id) else {
-//            return Fail(error: ErrorDisplayable(localizedDescription: "No correct channel found"))
-//                .eraseToAnyPublisher()
-//        }
-//        let appointment = CreateAppointmentBody(channel: channel,
-//                                                clientId: data.clientId,
-//                                                comments: data.notes,
-//                                                endTime: ISO8601DateTime(value: data.date.slot.endTime),
-//                                                startTime: ISO8601DateTime(value: data.date.slot.startTime),
-//                                                territoryId: data.store.id,
-//                                                topicId: data.topic.id)
-//        return self.networking
-//            .postAppointmentsV1Appointments(createAppointmentBody: appointment, body: <#CreateAppointmentEventBody?#>)
-//            .onFinished { [weak self] in
-//                self?.updateAppointments()
-//                self?.updateClientTimeline(for: data.clientId)
-//            }
-//            .unwrapDefaultSuccessResponse()
-//            .mapToViewModel { $0.id }
-//    }
-//
-//    func getAppointmentClientName(clientId: String) -> AnyPublisher<String, ErrorDisplayable> {
-//        return self.networking
-//            .clientsControllerFindHeaderOne(clientId: clientId)
-//            .unwrapDefaultSuccessResponse()
-//            .mapToViewModel { header in
-//                return header.data.result.clientName
-//            }
-//    }
-//
-//    func getAppointmentTopicOptions() -> AnyPublisher<[SelectionListItem], ErrorDisplayable> {
-//        return self.networking.getAppointmentsV1AppointmentsTopics()
-//            .unwrapDefaultSuccessResponse()
-//            .mapToViewModel { topics in
-//                return topics.topics.map {
-//                    SelectionListItem(id: $0.id, title: $0.title)
-//                }
-//            }
-//    }
-//
-//    func getAppointmentTypeOptions() -> AnyPublisher<[SelectionListItem], ErrorDisplayable> {
-//        return self.networking.getAppointmentsV1AppointmentsChannels()
-//            .unwrapDefaultSuccessResponse()
-//            .mapToViewModel { channels in
-//                return channels.channels.map {
-//                    SelectionListItem(id: $0.key.rawValue, title: $0.label)
-//                }
-//            }
-//    }
-//
-//    func getAppointmentStoreOptions(topicId: String) -> AnyPublisher<[SelectionListItem], ErrorDisplayable> {
-//        return self.networking.getAppointmentsV1AppointmentsTerritories(topicId: topicId)
-//            .unwrapDefaultSuccessResponse()
-//            .mapToViewModel { territories in
-//                return territories.territories.map {
-//                    SelectionListItem(id: $0.id, title: $0.name)
-//                }
-//            }
-//    }
-//
-//    func getAvailableSlots(topicId: String, storeId: String) -> AnyPublisher<[Date: [CalendarSlot]], ErrorDisplayable> {
-//        return self.networking.getAppointmentsV1AppointmentsTerritoriesTimeslots(territoryId: storeId,
-//                                                                                 topicId: topicId,
-//                                                                                 beginPeriod: nil,
-//                                                                                 endPeriod: nil)
-//        .unwrapDefaultSuccessResponse()
+// Copyright © 2022 LVMH. All rights reserved.
+
+ import Foundation
+ import Combine
+ import MaisonKit
+ import Moya
+
+extension NetworkAdapter: AppointmentsAdapter {
+    
+    func getAppointmentStoreOptions() -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error> {
+        return self.networking.getAppointmentsV1AppointmentsTerritories(topicId: "")
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { territories in
+                return territories.territories.map {
+                    SelectionListItem(id: $0.id, title: $0.name)
+                }
+            }
+    }
+    
+    func getAppointmentTypeOptions(storeID: String) -> AnyPublisher<Result<[MaisonKit.SelectionListItem], MaisonKit.ErrorDisplayable>, Error> {
+        return self.networking.getAppointmentsV1AppointmentsChannels()
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { channels in
+                return channels.channels.map {
+                    SelectionListItem(id: $0.key.rawValue, title: $0.label)
+                }
+            }
+    }
+    
+    
+    
+    func getAppointmentServiceOptions(storeID: String) -> AnyPublisher<Result<[MaisonKit.SelectionListItem], MaisonKit.ErrorDisplayable>, Error> {
+        return Just(.success([SelectionListItem(id: UUID().uuidString, title: "Product Try-on"),
+                              SelectionListItem(id: UUID().uuidString, title: "Repair"),
+                              SelectionListItem(id: UUID().uuidString, title: "Product Information"),
+                              SelectionListItem(id: UUID().uuidString, title: "Collection Discovery")]))
+        .delay(for: .seconds(1), scheduler: DispatchQueue.main)
+        .setFailureType(to: Error.self)
+        .eraseToAnyPublisher()
+    }
+    
+    func getAvailableSlots(storeID: String, serviceID: String) -> AnyPublisher<Result<[Date : [MaisonKit.CalendarSlot]], MaisonKit.ErrorDisplayable>, Error> {
+        self.networking.getAppointmentsV1AppointmentsTerritoriesTimeslots(territoryId: storeID,
+                                                                          topicId: serviceID,
+                                                                          beginPeriod: nil,
+                                                                          endPeriod: nil)
+        .unwrapDefaultSuccessResponse()
+//        .map { $0.timeslots }
+        .mapToResultViewModel { timeslots in
+            let slotsArray = timeslots.timeslots.map {
+                CalendarSlot(startTime: $0.startTime.value,
+                             endTime: $0.endTime.value)
+            }
+            return Dictionary(grouping: slotsArray) {
+                Calendar.current.startOfDay(for: $0.startTime)
+            }
+        }
+
 //        .mapToViewModel { timeslots in
 //            let slotsArray = timeslots.timeslots.map {
 //                CalendarSlot(startTime: $0.startTime.value,
@@ -98,112 +65,255 @@
 //                Calendar.current.startOfDay(for: $0.startTime)
 //            }
 //        }
-//    }
-//
-//    func getAppointments() -> AnyPublisher<Result<AppointmentsList, ErrorDisplayable>, Error> {
-//
-//        self.updateAppointments()
-//
-//        return self.appointmentStore.storedValue
-//            .mapToResultViewModel(responseMap: { response in
-//                switch response {
-//                case .success(let appointments):
-//                    return self.parseAppointments(appointments)
-//                case .failure(let error): throw error
-//                }
-//            })
-//    }
-//
-//    private func parseAppointments(_ appointments: [AppointmentV2]) -> AppointmentsList {
-//        let result = appointments.reduce([DateComponents: TimelineDisplayable.Section]()) { partialResult, appointment in
-//            var acc = partialResult
-//            guard let entry = self.entryFromAppointment(appointment) else { return partialResult }
-//
-//            let components = Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: appointment.startTime.value)
-//
-//            if let section = acc[components] {
-//                // TODO: Should sections be reordered?
-//                let items = section.items + CollectionOfOne(entry)
-//                acc[components] = TimelineDisplayable.Section(id: section.id,
-//                                                              title: section.title,
-//                                                              items: items)
-//            } else {
-//                guard let date = Calendar.autoupdatingCurrent.date(from: components) else { return acc }
-//                acc[components] = TimelineDisplayable.Section(title: DateFormatter.medium.string(from: date),
-//                                                              items: [entry])
-//            }
-//            return acc
-//        }
-//
-//        return AppointmentsList(appointments: result, filters: [])
-//    }
-//
-//    private func updateAppointments() {
-//        let startDate = Calendar.current.date(byAdding: .month, value: -1, to: Date()).map { UTCDate(value: $0) }
-//        let endDate = Calendar.current.date(byAdding: .month, value: 3, to: Date()).map { UTCDate(value: $0) }
-//        let publisher = self.networking.getAppointmentsV2Appointments(advisorId: nil,
-//                                                                      clientId: nil,
-//                                                                      territoryOwnerId: nil,
-//                                                                      territoryId: nil,
-//                                                                      startDate: startDate,
-//                                                                      endDate: endDate,
-//                                                                      type: nil)
-//            .unwrapDefaultSuccessResponse()
-//            .map { $0.appointments }
-//
-//        self.appointmentStore.update(from: publisher)
-//    }
-//
-//    private func entryFromAppointment(_ appointment: AppointmentV2) -> TimelineDisplayable.Entry? {
-//        switch appointment.channel.key {
-//        case .call:
-//            return .virtualAppointmentTimelineEntry(appointmentID: appointment.id,
-//                                                    typeIcon: .virtualAppointmentPhoneCallIcon,
-//                                                    startTime: appointment.startTime.value,
-//                                                    endTime: appointment.endTime.value,
-//                                                    clientName: appointment.client.name,
-//                                                    appointmentCategory: appointment.type,
-//                                                    advisorName: appointment.advisor.name)
-//        case .video:
-//            return .virtualAppointmentTimelineEntry(appointmentID: appointment.id,
-//                                                    typeIcon: .virtualAppointmentVideoIcon,
-//                                                    startTime: appointment.startTime.value,
-//                                                    endTime: appointment.endTime.value,
-//                                                    clientName: appointment.client.name,
-//                                                    appointmentCategory: appointment.type,
-//                                                    advisorName: appointment.advisor.name)
-//        case .people:
-//            return .inStoreAppointmentTimelineEntry(appointmentID: appointment.id,
-//                                                    startTime: appointment.startTime.value,
-//                                                    endTime: appointment.endTime.value,
-//                                                    clientName: appointment.client.name,
-//                                                    appointmentCategory: appointment.type,
-//                                                    advisorName: appointment.advisor.name,
-//                                                    appointmentLocation: appointment.territory.name)
-//        }
-//    }
-// }
-//
-// private extension AppointmentDetailsDisplayable {
-//    init(from appointment: AppointmentDetail) {
-//        self.init(
-//            id: appointment.id,
-//            clientId: appointment.client.id,
-//            clientName: appointment.client.name,
-//            topic: SelectionListItem(id: appointment.topic.id, title: appointment.topic.title),
-//            type: SelectionListItem(id: appointment.channel.key.rawValue, title: appointment.channel.label),
-//            store: SelectionListItem(id: appointment.territory.id, title: appointment.territory.name),
-//            date: DateAndSlot(date: appointment.startTime.value,
-//                              slot: CalendarSlot(startTime: appointment.startTime.value,
-//                                                 endTime: appointment.endTime.value)),
-//            notes: appointment.comments,
-//            virtualMeeting: appointment.consultation.map { consultation in
-//                return VirtualMeetingDisplayable(activeMeetingTime: consultation.activeTime.value,
-//                                                 joinAction: {
-//                    // TODO: What should we do here? (consultation.url)
-//                })
-//            },
-//            isEditable: appointment.isEditable && appointment.startTime.value > Date(),
-//            isCancelled: appointment.isCancelled)
-//    }
-// }
+    }
+    
+    func getAppointments(selectedFilters: MaisonKit.SelectedFilters) -> AnyPublisher<Result<MaisonKit.AppointmentsList, MaisonKit.ErrorDisplayable>, Error> {
+        self.updateAppointments()
+
+        return self.appointmentStore.storedValue
+            .mapToResultViewModel { response in
+                switch response {
+                case .success(let appointments):
+                    return self.parseAppointments(appointments)
+                case .failure(let error): throw error
+                }
+            }
+    }
+    
+    func getAppointmentTypeOptions() -> AnyPublisher<[SelectionListItem], ErrorDisplayable> {
+        return self.networking.getAppointmentsV1AppointmentsChannels()
+            .unwrapDefaultSuccessResponse()
+            .mapToViewModel { channels in
+                return channels.channels.map {
+                    SelectionListItem(id: $0.key.rawValue, title: $0.label)
+                }
+            }
+    }
+    
+    func cancelAppointment(appointmentID: String) -> Future<Void, MaisonKit.ErrorDisplayable> {
+        return Future { promise in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+//                self.appointmentDetailsSubject.send(buildAppointment(isCancelled: true))
+                promise(.success(()))
+            }
+        }
+    }
+    
+    func editAppointment(appointmentID: String, notes: String) -> Future<Void, MaisonKit.ErrorDisplayable> {
+        return Future { promise in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+//                self.appointmentDetailsSubject.send(buildAppointment(notes: notes))
+                promise(.success(()))
+            }
+        }
+    }
+    
+    func getAppointmentClientOutreachChannels(clientID: String) -> AnyPublisher<Result<MaisonKit.OutreachSelectionDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        return self.networking.clientsControllerFindOutreachOne(clientId: clientID, channels: [.voice, .text, .physical])
+            .unwrapDefaultSuccessResponse()
+            .map(\.data.result.channels)
+            .mapToResultViewModel { channels in
+                return OutreachSelectionDisplayable(entries: channels.compactMap { OutreachSelectionEntry(channel: $0) })
+            }
+    }
+    
+    func getAppointmentTemplates(clientID: String) -> AnyPublisher<Result<MaisonKit.TemplatesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        return Just(.success(TemplatesDisplayable(
+            templates: [.blankTemplate],
+            languages: [
+                TemplateLanguage(code: "en", name: "English"),
+                TemplateLanguage(code: "fr", name: "Francais"),
+                TemplateLanguage(code: "es", name: "Español"),
+                TemplateLanguage(code: "it", name: "Italiano")
+            ],
+            placeholders: [TemplatePlaceholder.replace(placeholder: "{@Client.name}", replaceWith: clientID)])))
+        .setFailureType(to: Error.self)
+        .eraseToAnyPublisher()
+    }
+    
+    func createAppointmentInteraction(interaction: MaisonKit.OutreachInteractionCreation) -> MaisonKit.VoidResultPublisher {
+        return Just(.success(()))
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
+    }
+    
+     
+     func createAppointment(data: BookAppointmentDisplayable) -> Future<String, ErrorDisplayable> {
+         guard let channel = ChannelKey(rawValue: data.type.id) else {
+             return Future { promise in
+                 promise(.failure(ErrorDisplayable(localizedDescription: "No correct channel found")))
+             }
+         }
+
+         let appointmentEvent = CreateAppointmentEventBody(category: data.service.id, //TODO: Check this
+                                                           clientId: data.clientID,
+                                                           comments: data.notes,
+                                                           endTime: ISO8601DateTime(value: data.date.slot.endTime),
+                                                           startTime: ISO8601DateTime(value: data.date.slot.startTime),
+                                                           storeCode: data.store.id,
+                                                           type: data.type.id)
+
+         return self.networking.postAppointmentsV1Appointments(body: appointmentEvent)
+             .onFinished { [weak self] in
+                 self?.updateAppointments()
+                 self?.updateClientTimeline(for: data.clientID)
+             }
+             .unwrapDefaultSuccessResponse()
+             .mapToFutureViewModel { res in
+                 return res.id
+             }
+     }
+
+     func getAppointments(selectedFilters: SelectedFilters) -> AnyPublisher<Result<AppointmentsList, ErrorDisplayable>, Error> {
+
+         self.updateAppointments()
+
+         return self.appointmentStore.storedValue
+             .mapToResultViewModel { response in
+                 switch response {
+                 case .success(let appointments):
+                     return self.parseAppointments(appointments)
+                 case .failure(let error): throw error
+                 }
+             }
+     }
+ 
+
+     
+     func getAppointmentStoreOptions(topicID: String) -> AnyPublisher<[SelectionListItem], ErrorDisplayable> {
+         return self.networking.getAppointmentsV1AppointmentsTerritories(topicId: topicID)
+             .unwrapDefaultSuccessResponse()
+             .mapToViewModel { territories in
+                 return territories.territories.map {
+                     SelectionListItem(id: $0.id, title: $0.name)
+                 }
+             }
+     }
+     
+     func getAppointmentTopicOptions() -> AnyPublisher<[SelectionListItem], ErrorDisplayable> {
+         return self.networking.getAppointmentsV1AppointmentsTopics()
+             .unwrapDefaultSuccessResponse()
+             .mapToViewModel { topics in
+                 return topics.topics.map {
+                     SelectionListItem(id: $0.id, title: $0.title)
+                 }
+             }
+     }
+     
+     func getAvailableSlots(topicID: String, storeID: String) -> AnyPublisher<[Date: [CalendarSlot]], ErrorDisplayable> {
+         return self.networking.getAppointmentsV1AppointmentsTerritoriesTimeslots(territoryId: storeID,
+                                                                                  topicId: topicID,
+                                                                                  beginPeriod: nil,
+                                                                                  endPeriod: nil)
+         .unwrapDefaultSuccessResponse()
+         .mapToViewModel { timeslots in
+             let slotsArray = timeslots.timeslots.map {
+                 CalendarSlot(startTime: $0.startTime.value,
+                              endTime: $0.endTime.value)
+             }
+             return Dictionary(grouping: slotsArray) {
+                 Calendar.current.startOfDay(for: $0.startTime)
+             }
+         }
+     }
+     
+     func getAppointmentDetails(appointmentID: String) -> AnyPublisher<Result<AppointmentDetailsDisplayable, ErrorDisplayable>, Error> {
+//         return self.networking.getAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentId)
+//             .unwrapDefaultSuccessResponse()
+//             .mapToResultViewModel { detail in
+//                 return AppointmentDetailsDisplayable(from: detail)
+//             }
+         
+         let appointmentDetailsSubject: CurrentValueSubject<AppointmentDetailsDisplayable, Never> = .init(buildAppointment())
+         return appointmentDetailsSubject
+             .map { .success($0) }
+             .delay(for: .seconds(1), scheduler: DispatchQueue.main)
+             .setFailureType(to: Error.self)
+             .eraseToAnyPublisher()
+     }
+
+     // MARK: - Private methods
+     private func updateAppointments() {
+         let startDate = Calendar.current.date(byAdding: .month, value: -1, to: Date()).map { UTCDate(value: $0) }
+         let endDate = Calendar.current.date(byAdding: .month, value: 3, to: Date()).map { UTCDate(value: $0) }
+
+         let publisher = self.networking.getAppointmentsV2Appointments(clientId: nil, startDate: startDate, endDate: endDate)
+             .unwrapDefaultSuccessResponse()
+             .map { $0.appointments }
+         self.appointmentStore.update(from: publisher)
+     }
+
+     private func parseAppointments(_ appointments: [AppointmentEventV2]) -> AppointmentsList {
+         let result = appointments.reduce([DateComponents: TimelineDisplayable.Section]()) { partialResult, appointment in
+             var acc = partialResult
+             guard let entry = self.entryFromAppointment(appointment) else { return partialResult }
+
+             let components = Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: appointment.startTime.value)
+
+             if let section = acc[components] {
+                 // TODO: Should sections be reordered?
+                 let items = section.items + CollectionOfOne(entry)
+                 acc[components] = TimelineDisplayable.Section(id: section.id,
+                                                               title: section.title,
+                                                               items: items)
+             } else {
+                 guard let date = Calendar.autoupdatingCurrent.date(from: components) else { return acc }
+                 acc[components] = TimelineDisplayable.Section(title: DateFormatter.medium.string(from: date),
+                                                               items: [entry])
+             }
+             return acc
+         }
+
+         return AppointmentsList(appointments: result, filters: [])
+     }
+
+     private func entryFromAppointment(_ appointment: AppointmentEventV2) -> TimelineDisplayable.Entry? {
+//         switch appointment.channel.key {
+//         case .call:
+         switch appointment.type {
+         case "virtual":
+             return .virtualAppointmentTimelineEntry(appointmentID: appointment.id,
+                                                     typeIcon: .virtualAppointmentPhoneCallIcon,
+                                                     startTime: appointment.startTime.value,
+                                                     endTime: appointment.endTime.value,
+                                                     clientName: appointment.client?.name ?? "",
+                                                     appointmentCategory: appointment.category ?? "",
+                                                     advisorName: appointment.advisor.name)
+             
+         case "people":
+             return .inStoreAppointmentTimelineEntry(appointmentID: appointment.id,
+                                                     startTime: appointment.startTime.value,
+                                                     endTime: appointment.endTime.value,
+                                                     clientName: appointment.client?.name ?? "",
+                                                     appointmentCategory: appointment.category ?? "",
+                                                     advisorName: appointment.advisor.name,
+                                                     appointmentLocation: appointment.store?.name ?? "" )
+         default:
+             return .virtualAppointmentTimelineEntry(appointmentID: appointment.id,
+                                                     typeIcon: .virtualAppointmentVideoIcon,
+                                                     startTime: appointment.startTime.value,
+                                                     endTime: appointment.endTime.value,
+                                                     clientName: appointment.client?.name ?? "",
+                                                     appointmentCategory: appointment.category ?? "",
+                                                     advisorName: appointment.advisor.name)
+         }
+     }
+     
+     private func buildAppointment(notes: String? = nil, isCancelled: Bool = false) -> AppointmentDetailsDisplayable {
+          AppointmentDetailsDisplayable(
+             id: UUID().uuidString,
+             clientID: UUID().uuidString,
+             clientName: "Sarah Materazzo",
+             store: SelectionListItem(id: UUID().uuidString, title: "The appointment store"),
+             type: SelectionListItem(id: UUID().uuidString, title: "The appointment type"),
+             service: SelectionListItem(id: UUID().uuidString, title: "The service"),
+             date: DateAndSlot(date: Date(),
+                               slot: CalendarSlot(id: UUID().uuidString,
+                                                  startTime: Date().addingTimeInterval(60*5),
+                                                  endTime: Date().addingTimeInterval(60*10))),
+             notes: notes ?? "The client is interested into the newesst collection, wants to buy a present for a relative.",
+             isEditable: true,
+             isCancellable: true,
+             isCancelled: isCancelled)
+     }
+ }
