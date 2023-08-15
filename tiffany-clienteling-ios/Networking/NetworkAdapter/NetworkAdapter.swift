@@ -29,6 +29,7 @@ final class NetworkAdapter {
     private enum Constants {
         static let currencyCodeKey = "UserDefaultsCurrencyCodeKey"
         static let storeCodeKey = "UserDefaultsStoreCodeKey"
+        static let userSignatureKey = "UserDefaultsUserSignatureKey"
     }
 
     static var currentCurrencyCode: String? {
@@ -46,6 +47,15 @@ final class NetworkAdapter {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.storeCodeKey)
+        }
+    }
+    
+    static var userSignature: String? {
+        get {
+            UserDefaults.standard.string(forKey: Constants.userSignatureKey)
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Constants.userSignatureKey)
         }
     }
 

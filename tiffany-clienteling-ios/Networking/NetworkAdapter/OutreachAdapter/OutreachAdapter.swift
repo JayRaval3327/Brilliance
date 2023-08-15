@@ -74,6 +74,12 @@ extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter, TemplateSelect
             ]
         }
         
+        if let userSignature = NetworkAdapter.userSignature {
+            placeholders += [
+                TemplatePlaceholder.replace(placeholder: "{@User.signature}", replaceWith: userSignature)
+            ]
+        }
+        
         return placeholders
     }
 }

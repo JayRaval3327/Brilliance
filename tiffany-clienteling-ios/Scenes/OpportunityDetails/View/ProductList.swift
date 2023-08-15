@@ -121,22 +121,30 @@ struct ProductsView: View {
     
     @ViewBuilder
     private func buildProductItem(product: ProductOpportunityDisplayable) -> some View {
-        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "product[row]", variant: "swipe-left")) {
-            Button(action: {
-                self.onSelect(product)
-            },
-                   label: {
-                ProductItemView(product: product)
-                    .style("background")
-            })
-            .buttonStyle(.plain)
-            .contentShape(Rectangle())
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .styleAsListRow(includeDivider: true)
-            .addSwipeToDelete(if: self.isEditable) {
-                self.onDelete(product)
-            }
-            .allowsHitTesting(self.isEditable)
+        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "product", variant: "row")) {
+            ProductItemView(product: product)
+                .onTapGesture {
+                    self.onSelect(product)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .style("background")
+                .contentShape(Rectangle())
+                .addSwipeToDelete(if: self.isEditable) {
+                    self.onDelete(product)
+                }
+                .allowsHitTesting(self.isEditable)
+                .padding(5)
+
         }
+    }
+}
+
+struct ProductsView_Preview: PreviewProvider {
+    static var previews: some View {
+        ProductsView(products: .loading,
+                     onDelete: { _ in },
+                     onSelect: { _ in },
+                     isEditable: false)
+        .environmentObject(Stylist.create())
     }
 }

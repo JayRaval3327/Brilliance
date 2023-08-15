@@ -30,7 +30,7 @@ struct OpportunityItemView: View {
                     Text(verbatim: self.clientOpportunity.name)
                         .style("title")
                     
-                    if let tag = clientOpportunity.type {
+                    if let tag = clientOpportunity.stageName {
                         Tag(title: tag)
                             .tagStyle(.secondary)
                     }

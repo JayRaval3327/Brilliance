@@ -13,6 +13,7 @@ extension NetworkAdapter: UserAdapter {
             .handleEvents(receiveOutput: { [weak self] userResponse in
                 NetworkAdapter.currentCurrencyCode = userResponse.data.result.user.currencyCode
                 NetworkAdapter.currentStoreCode = userResponse.data.result.store.code
+                NetworkAdapter.userSignature = userResponse.data.result.signature
                 self?.updateClientListFormSchema(for: userResponse.data.result.user.id)
                 Crashlytics.setMaisonKitKeysAndValues()
             }, receiveCompletion: { completion in

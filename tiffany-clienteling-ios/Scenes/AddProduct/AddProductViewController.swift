@@ -25,6 +25,7 @@ final class AddProductViewController: StylableViewController<AddProductView> {
             self.searchController?.searchBarPlaceholder = Labels.searchBarPlaceholder
             self.searchController?.obscuresBackgroundDuringPresentation = false
             self.searchController?.searchResultsUpdater = self
+            self.searchController?.isModalInPresentation = true
             self.searchController?.searchBar.delegate = self
             self.navigationItem.searchController = self.searchController
         }
