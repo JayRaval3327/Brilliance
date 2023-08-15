@@ -8,6 +8,7 @@
 import Foundation
 import MaisonKit
 import Combine
+import MaisonKitUI
 
 protocol OpportunitiesAdapter {
     func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, ErrorDisplayable>, Error>
@@ -20,7 +21,15 @@ protocol OpportunitiesAdapter {
 }
 
 extension NetworkAdapter: OpportunitiesAdapter {
-
+    
+    private enum Constant {
+        static let selectedClientKey = "selectedClient"
+    }
+    
+    private enum Labels {
+        static let clientNameFieldTitle = MKLocalizedString("opportunity.form-field.client-name.title", comment: "Title for the client name field in the form")
+    }
+    
     func fetchClientOpportunities(for clientID: String) -> AnyPublisher<Result<ClientOpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         return self.updateclientOpportunities(for: clientID)
             .mapToResultViewModel { result in
@@ -37,8 +46,31 @@ extension NetworkAdapter: OpportunitiesAdapter {
                            opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         self.buildSchemaPublisher(clientId: clientId, opportunityId: opportunityId)
             .mapToResultViewModel { schema in
+                
+                let pages: [GenericForm.Page<AnyFormData>] = {
+                    guard let page = schema.pages.first else {
+                        return []
+                    }
+                    
+                    var genericPage = GenericForm.Page(page: page)
+                    
+                    if clientId.isEmpty, opportunityId == nil {
+                            genericPage.insertField(
+                                withField: .selectClient(
+                                    id: Constant.selectedClientKey,
+                                    title: Labels.clientNameFieldTitle,
+                                    placeholder: Labels.clientNameFieldTitle,
+                                    validator: .required,
+                                    keyPath: \AnyFormData.clientName
+                                ),
+                                at: 0
+                            )
+                        }
+                    return [genericPage]
+                }()
+                
                 return AnyFormWizardDisplayable(
-                    structure: GenericForm.Structure(pages: schema.pages.map(GenericForm.Page.init),
+                    structure: GenericForm.Structure(pages: pages,
                                                      rules: .create(schema: schema)),
                     data: AnyFormData(data: schema.formFieldsAsDynamicData)
                 )
@@ -81,7 +113,18 @@ extension NetworkAdapter: OpportunitiesAdapter {
                 return opportunityId
             }
         }
-        return self.networking.clientControllerCreateOpportunity(clientId: clientID,
+        
+        var clientId = clientID
+        
+        //let selectedClient: MaisonKit.SelectedClient? = data.selectedClient
+        
+        if let selectedClient = data.data["clientName"] as? MaisonKit.SelectedClient??,
+           let clientInternal = selectedClient,
+           let client = clientInternal {
+            clientId = client.id
+        }
+         
+        return self.networking.clientControllerCreateOpportunity(clientId: clientId,
                                                                  validationOnly: nil,
                                                                  pageId: nil,
                                                                  acceptLanguage: self.currentAcceptLanguageHeaderValue,
@@ -173,6 +216,20 @@ extension Publisher where Output == ClientControllerCreateOpportunityResponses {
 extension CurrencyConvertable {
     init(from price: Price) {
         self.init(fractionalUnitAmount: price.value, numberOfFractionalUnitsInMonetaryUnit: price.divisor, currencyCode: price.currency)
+    }
+}
+
+extension GenericForm.Section {
+    mutating func insertField(withField newField: GenericForm.Field<Object>, at index: Int) {
+        self.fields.insert(newField, at: index)
+    }
+}
+
+extension GenericForm.Page {
+    mutating func insertField(withField newField: GenericForm.Field<Object>, at index: Int, at sectionIndex: Int = 0) {
+        var sectionToReplace = self.sections[sectionIndex]
+        sectionToReplace.insertField(withField: newField, at: index)
+        self.sections[sectionIndex] = sectionToReplace
     }
 }
 

@@ -509,3 +509,4 @@
 "timeline-client-event.fields.time.title" = "Time";
 "tab.opportunities.title" = "Opportunities";
 "my.opportunities.heading.title" = "My Opportunities";
+"opportunity.form-field.client-name.title" = "Client Name";
