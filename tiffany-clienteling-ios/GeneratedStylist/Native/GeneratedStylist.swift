@@ -3327,6 +3327,16 @@ extension Stylist {
             $0
                 .background(Color(red: 0, green: 0, blue: 0, opacity: 1))
         }
+        stylist.addStyle(identifier: "contactable/background") {
+            $0
+                .background(Color(red: 0.42, green: 0.6, blue: 0.04, opacity: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 25))
+        }
+        stylist.addStyle(identifier: "contactable[disabled]/background") {
+            $0
+                .background(Color(red: 0.93, green: 0, blue: 0, opacity: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 25))
+        }
         stylist.addStyle(identifier: "dashboard/button-filters[selected]/title") {
             $0
                 .styleText { text in
@@ -4837,7 +4847,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "login/background") {
             $0
-                .background(Image("bb96b0480228b9c0b7dec91d7c3184fe0c1a3579", bundle: nil).resizable().aspectRatio(contentMode: .fill))
+                .background(Image("a5d794a6e2e68323cfdf384f3f803d1371179103", bundle: nil).resizable().aspectRatio(contentMode: .fill))
         }
         stylist.addStyle(identifier: "login/background 2") {
             $0
@@ -8913,6 +8923,16 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "clients[search]/status-bar/background") {
                     return [
                             .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "contactable/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.4156862745098039, green: 0.6039215686274509, blue: 0.04313725490196078, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "contactable[disabled]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.9333333333333333, green: 0, blue: 0, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "dashboard/button-filters[selected]/title") {

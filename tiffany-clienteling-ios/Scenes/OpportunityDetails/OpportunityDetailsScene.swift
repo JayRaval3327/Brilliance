@@ -9,10 +9,10 @@ import MaisonKit
 struct OpportunityDetailsScene: Scene {
     
     private let opportunityId: String
-    private let clientId: String
+    private let clientId: String?
     private let onDelete: (_ didDelete: Bool, _ controller: UIViewController) -> Void
     
-    init(clientId: String,
+    init(clientId: String?,
          opportunityId: String,
          onDelete: @escaping (Bool, UIViewController) -> Void
     ) {

@@ -134,7 +134,6 @@ struct ProductsView: View {
                 }
                 .allowsHitTesting(self.isEditable)
                 .padding(5)
-
         }
     }
 }

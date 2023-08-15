@@ -28,7 +28,7 @@
 		93B212ED2A6EBCFD00FADC18 /* SwipeActionModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212B82A6EBCFC00FADC18 /* SwipeActionModifier.swift */; };
 		93B212EE2A6EBCFD00FADC18 /* SwipeToDelete.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212B92A6EBCFC00FADC18 /* SwipeToDelete.swift */; };
 		93B212EF2A6EBCFD00FADC18 /* OpportunitiesRouterDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212BB2A6EBCFC00FADC18 /* OpportunitiesRouterDescriptor.swift */; };
-		93B212F02A6EBCFD00FADC18 /* ClientOpportunitiesDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212BC2A6EBCFC00FADC18 /* ClientOpportunitiesDisplayable.swift */; };
+		93B212F02A6EBCFD00FADC18 /* OpportunityDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212BC2A6EBCFC00FADC18 /* OpportunityDisplayable.swift */; };
 		93B212F12A6EBCFD00FADC18 /* OpportunitiesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212BD2A6EBCFC00FADC18 /* OpportunitiesView.swift */; };
 		93B212F22A6EBCFD00FADC18 /* OpportunitiesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212BE2A6EBCFC00FADC18 /* OpportunitiesViewModel.swift */; };
 		93B212F32A6EBCFD00FADC18 /* ProductAddDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212BF2A6EBCFC00FADC18 /* ProductAddDisplayable.swift */; };
@@ -1021,7 +1021,7 @@
 		93B212B82A6EBCFC00FADC18 /* SwipeActionModifier.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SwipeActionModifier.swift; sourceTree = "<group>"; };
 		93B212B92A6EBCFC00FADC18 /* SwipeToDelete.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SwipeToDelete.swift; sourceTree = "<group>"; };
 		93B212BB2A6EBCFC00FADC18 /* OpportunitiesRouterDescriptor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesRouterDescriptor.swift; sourceTree = "<group>"; };
-		93B212BC2A6EBCFC00FADC18 /* ClientOpportunitiesDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ClientOpportunitiesDisplayable.swift; sourceTree = "<group>"; };
+		93B212BC2A6EBCFC00FADC18 /* OpportunityDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunityDisplayable.swift; sourceTree = "<group>"; };
 		93B212BD2A6EBCFC00FADC18 /* OpportunitiesView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesView.swift; sourceTree = "<group>"; };
 		93B212BE2A6EBCFC00FADC18 /* OpportunitiesViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesViewModel.swift; sourceTree = "<group>"; };
 		93B212BF2A6EBCFC00FADC18 /* ProductAddDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductAddDisplayable.swift; sourceTree = "<group>"; };
@@ -2109,7 +2109,7 @@
 			isa = PBXGroup;
 			children = (
 				93B212BB2A6EBCFC00FADC18 /* OpportunitiesRouterDescriptor.swift */,
-				93B212BC2A6EBCFC00FADC18 /* ClientOpportunitiesDisplayable.swift */,
+				93B212BC2A6EBCFC00FADC18 /* OpportunityDisplayable.swift */,
 				93B212BD2A6EBCFC00FADC18 /* OpportunitiesView.swift */,
 				93B212BE2A6EBCFC00FADC18 /* OpportunitiesViewModel.swift */,
 				93B212BF2A6EBCFC00FADC18 /* ProductAddDisplayable.swift */,
@@ -4061,7 +4061,7 @@
 				F20A7B992A8B71040049BD25 /* InteractionPayByLinkMetadata.swift in Sources */,
 				F20A7AEA2A8B71040049BD25 /* SourceEventEcomm.swift in Sources */,
 				F202EA052A2361AF0005C741 /* WechatOutreachAction.swift in Sources */,
-				93B212F02A6EBCFD00FADC18 /* ClientOpportunitiesDisplayable.swift in Sources */,
+				93B212F02A6EBCFD00FADC18 /* OpportunityDisplayable.swift in Sources */,
 				F20A7A132A8B71030049BD25 /* UsersControllerInsertToAddressBookOperationResponse.swift in Sources */,
 				F20A7B582A8B71040049BD25 /* TopicGroup.swift in Sources */,
 				F20A7C022A8B71050049BD25 /* Server.swift in Sources */,

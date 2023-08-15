@@ -10,12 +10,12 @@ import MaisonKit
 struct OpportunityFormScene: Scene {
     
     private let opportunityId: String?
-    private let clientId: String
+    private let clientId: String?
     private let onCancel: ((UIViewController) -> Void)
     private let onDone: (_ didSave: Bool, _ opportunityID: String) -> Void
     private let onDelete: () -> Void
     
-    init(clientId: String,
+    init(clientId: String?,
          opportunityId: String? = nil,
          onCancel: @escaping ((UIViewController) -> Void),
          onDone: @escaping (_ didSave: Bool, _ opportunityID: String) -> Void,
