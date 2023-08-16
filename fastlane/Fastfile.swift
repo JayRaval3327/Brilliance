@@ -205,7 +205,8 @@ class Fastfile: LaneFile {
             incrementVersionNumberInXcodeproj(versionNumber: .userDefined(version))
         } else {
             echo(message: "incrementing version autmatically")
-            incrementVersionNumberInXcodeproj(bumpType: "patch", scheme: "Dev")
+            incrementVersionNumberInXcodeproj(bumpType: "patch",
+                                              buildConfigurationName: .userDefined(releaseType.scheme + "Release"))
         }
         return releaseNotes
     }
