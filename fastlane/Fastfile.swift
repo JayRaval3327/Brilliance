@@ -34,7 +34,8 @@ struct Constants {
     static let XCProjectName = "tiffany-clienteling-ios.xcodeproj"
     static let exportOptions: [String: Any] = [
         "provisioningProfiles": [
-            "com.tiffany.brilliance.dev": "Tiffany Brilliance DEV - exp 2024Jun28"
+            "com.tiffany.brilliance.dev": "Tiffany Brilliance DEV - exp 2024Jun28",
+            "com.tiffany.brilliance.staff": "Tiffany Brilliance Staff exp 2024 April 27"
         ]
     ]
 }
@@ -59,6 +60,16 @@ extension ReleaseType {
         }
     }
     
+    var bundleID: String? {
+        switch self {
+        case .dev:
+            return "com.tiffany.brilliance.dev"
+        case .staff:
+            return "com.tiffany.brilliance.staff"
+        default: return nil
+        }
+    }
+    
     var scheme: String {
         switch self {
         case .dev, .staff:
@@ -69,6 +80,17 @@ extension ReleaseType {
             return "PreProd"
         case .prod:
             return "PROD"
+        }
+    }
+    
+    var releaseConfiguration: String {
+        switch self {
+        case .dev:
+            return "Dev Release"
+        case .staff:
+            return "Dev Staff Release"
+        default:
+            return ""
         }
     }
     
@@ -131,7 +153,7 @@ class Fastfile: LaneFile {
     // MARK: - Staff Release Lane
     func staffLane(withOptions options: [String: String]?) {
         desc("Push a new dev version")
-        executeLane(options: options, releaseType: .dev)
+        executeLane(options: options, releaseType: .staff)
     }
     
     func buildApp(for releaseType: ReleaseType, version: String) {
@@ -140,7 +162,7 @@ class Fastfile: LaneFile {
             scheme: .userDefined(releaseType.scheme),
             outputDirectory: "ipa/\(releaseType.rawValue)",
             outputName: .userDefined(name),
-            configuration: "\(releaseType.scheme) Release",
+            configuration: .userDefined(releaseType.releaseConfiguration),
             silent: true,
             includeSymbols: .userDefined(false),
             includeBitcode: .userDefined(false),
@@ -215,10 +237,12 @@ class Fastfile: LaneFile {
         let releaseNotes = prompt(text: "Please enter release notes", ciInput: "firebase release")
         if let version {
             echo(message: "you have put version \(version)")
-            incrementVersionNumberInXcodeproj(versionNumber: .userDefined(version))
+            incrementVersionNumberInXcodeproj(versionNumber: .userDefined(version),
+                                              buildConfigurationName: .userDefined(releaseType.releaseConfiguration))
         } else {
             echo(message: "incrementing version autmatically")
-            incrementVersionNumberInXcodeproj(bumpType: "patch", scheme: "Dev")
+            incrementVersionNumberInXcodeproj(bumpType: "patch",
+                                              buildConfigurationName: .userDefined(releaseType.releaseConfiguration))
         }
         return releaseNotes
     }
