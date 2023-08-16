@@ -12,15 +12,11 @@ import MaisonKit
 @MainActor
 final class OpportunitiesViewModel: ObservableObject {
     
-    @Published private(set) var clientOpportunities: ResultState<ClientOpportunitiesDisplayable, ErrorDisplayable> = .waiting
+    @Published private(set) var clientOpportunities: ResultState<[OpportunityDisplayable], ErrorDisplayable> = .waiting
     
     private let router: OpportunitiesRouter
-    private let clientId: String
+    private let clientId: String?
     @Inject private var adapter: OpportunitiesAdapter
-    
-    var isLoadMyOpportunity: Bool {
-        return clientId.isEmpty
-    }
     
     private enum Labels {
         static let deleteSuccessText = MKLocalizedString("opprtunity-details.delete.success",
@@ -30,7 +26,7 @@ final class OpportunitiesViewModel: ObservableObject {
     private var task: Task<Void, Never>?
     
     init(router: OpportunitiesRouter,
-         clientId: String) {
+         clientId: String?) {
         self.router = router
         self.clientId = clientId
     }

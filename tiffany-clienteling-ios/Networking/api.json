@@ -11437,6 +11437,9 @@
           },
           "id": {
             "type": "string"
+          },
+          "clientName": {
+            "type": "string"
           }
         },
         "required": [

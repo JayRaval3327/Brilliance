@@ -9,8 +9,6 @@ import Combine
 import Biodag
 import MaisonKit
 
-// TODO: batch saving
-
 final class OpportunitiyProductsViewModel: ObservableObject {
     private enum Labels {
         static let opportunityUpdateSuccessText = MKLocalizedString("opprtunity.update.success", comment: "Text to show when the opportunity was updated successfully")

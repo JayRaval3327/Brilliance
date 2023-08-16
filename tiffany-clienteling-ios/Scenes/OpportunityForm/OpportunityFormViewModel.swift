@@ -12,7 +12,7 @@ import MaisonKit
 final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private let router: OpportunityFormRouter
-    private var clientId: String
+    private var clientId: String?
     private var opportunityID: String?
     private let onCancel: () -> Void
     private let onDone: (EditResult) -> Void
@@ -46,7 +46,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     init(router: OpportunityFormRouter,
-         clientId: String,
+         clientId: String?,
          opportunityID: String? = nil,
          onCancel: @escaping () -> Void,
          onDone: @escaping (_ result: EditResult) -> Void = { _ in }) {
@@ -96,7 +96,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     @MainActor
     func fetchDynamicForm() async {
-        let stream = self.adapter.getOpprtunityForm(clientId: self.clientId, opportunityId: self.opportunityID)
+        let stream = self.adapter.getOpprtunityForm(clientID: self.clientId, opportunityId: self.opportunityID)
             .mapErrorToResult { .failure(ErrorDisplayable($0)) }
             .values
         self.page = .loading(nil)

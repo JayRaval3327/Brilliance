@@ -160,10 +160,9 @@ final class OutreachMessageViewModel: ObservableObject {
         if let outreachItem = self.actionPerformer?.performAction() {
             // present SMS/Mail
             let onDoneClosure: (CancellableResult) -> Void = { [weak self]  result in
-                // [outreachType, clientId, template, onDone]
                 guard let self = self else { return }
                 onDone(OutreachResult(outreachType: self.outreachType,
-                                      templateId: "\(template?.id ?? "")" + ("#\(self.reason)"),
+                                      templateId: "\(self.template?.id ?? "")" + ("#\(self.reason)"),
                                       clientId: self.clientId,
                                       resultStatus: result))
             }

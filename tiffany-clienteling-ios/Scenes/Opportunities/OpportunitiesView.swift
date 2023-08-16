@@ -36,24 +36,22 @@ struct OpportunitiesView: View {
                 AuxiliaryView(viewModel: self.getEmptyAttributeItemsViewModel())
             }
             .setLoadingView { displayable in
-                self.buildOpportunityList(clientOpprtunities: displayable ?? .loading)
+                self.buildOpportunityList(opportunities: displayable ?? .loading)
             }
             .buildContent(self.buildOpportunityList)
             .padding(.top)
     }
     
-    private func buildOpportunityList(clientOpprtunities: ClientOpportunitiesDisplayable) -> some View {
+    private func buildOpportunityList(opportunities: [OpportunityDisplayable]) -> some View {
         MKList {
-            ForEach(clientOpprtunities.opportunities, id: \.id) { opportunity in
-                self.buildOpportunityItems(opportunity: opportunity)
-            }
+            ForEach(opportunities, content: self.buildOpportunityItem)
         }.refreshable {
             self.viewModel.getOpportunities()
         }
     }
     
     @ViewBuilder
-    private func buildOpportunityItems(opportunity: ClientOpportunity) -> some View {
+    private func buildOpportunityItem(opportunity: OpportunityDisplayable) -> some View {
         Button(action: {
             self.viewModel.didTapOpportunity(opportunityID: opportunity.id)
         },
@@ -61,8 +59,7 @@ struct OpportunitiesView: View {
             OpportunityItemView(clientOpportunity: opportunity)
                 .contentShape(Rectangle())
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .styleAsListRow(includeDivider: true)
-        }).frame(height: 90)
+        })
     }
     
     private func getEmptyAttributeItemsViewModel() -> AuxiliaryViewModel {
