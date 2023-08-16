@@ -184,10 +184,7 @@ extension Client360Displayable.JewelryBoxItem {
 
 extension Client360Displayable.Header {
     fileprivate init(_ clientHeaderModel: ClientHeader) {
-        var tags = clientHeaderModel.labels?.map(TagFactory.init) ?? []
-        if clientHeaderModel.advisorId == MaisonKitUser.currentLoggedInUser?.id {
-            tags.insert(.mine, at: 0)
-        }
+        let tags = clientHeaderModel.labels?.map(TagFactory.init) ?? []
         self.init(
             clientId: clientHeaderModel.clientNumber ?? clientHeaderModel.clientId,
             clientName: "",

@@ -186,9 +186,6 @@ extension MemberRowDisplayable {
         } ?? []
 
         var tags = listMember.labels.map(TagFactory.init)
-        if listMember.advisorId == MaisonKitUser.currentLoggedInUser?.id {
-            tags.insert(.mine, at: 0)
-        }
         self.init(id: id,
                   title: title,
                   subtitles: memberFields,

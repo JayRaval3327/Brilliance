@@ -10,7 +10,7 @@ struct OpportunitiesScene: Scene {
 
     private let clientId: String?
     
-    init(clientId: String?) {
+    init(clientId: String? = nil) {
         self.clientId = clientId
     }
     

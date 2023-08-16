@@ -12,6 +12,10 @@ struct DEV {
     static let appId: OptionalConfigValue = "1:817663004794:ios:324a8c80cc4bd362546bc3"
 }
 
+struct Staff {
+    static let appID: OptionalConfigValue = "1:817663004794:ios:433e2c9991a232b4546bc3"
+}
+
 struct UAT {
     static let appId: OptionalConfigValue = ""
 }
@@ -36,7 +40,7 @@ struct Constants {
 }
 
 enum ReleaseType: String {
-    case dev, uat, preprod, prod
+    case dev, staff, uat, preprod, prod
 }
 
 extension ReleaseType {
@@ -44,6 +48,8 @@ extension ReleaseType {
         switch self {
         case .dev:
             return "firebase release DEV"
+        case .staff:
+            return "firebase release STAFF"
         case .uat:
             return "firebase release UAT"
         case .preprod:
@@ -55,7 +61,7 @@ extension ReleaseType {
     
     var scheme: String {
         switch self {
-        case .dev:
+        case .dev, .staff:
             return "Dev"
         case .uat:
             return "UAT"
@@ -76,11 +82,13 @@ extension ReleaseType {
             return PreProd.appId
         case .prod:
             return Prod.appId
+        case .staff:
+            return Staff.appID
         }
     }
     
     static var supportedTypes: String {
-        return [dev, preprod, uat, .prod].map(\.rawValue).joined(separator: ", ")
+        return [dev, preprod, uat, prod, staff].map(\.rawValue).joined(separator: ", ")
     }
 }
 
@@ -116,6 +124,12 @@ class Fastfile: LaneFile {
     
     // MARK: - DEV Release Lane
     func devLane(withOptions options: [String: String]?) {
+        desc("Push a new dev version")
+        executeLane(options: options, releaseType: .dev)
+    }
+
+    // MARK: - Staff Release Lane
+    func staffLane(withOptions options: [String: String]?) {
         desc("Push a new dev version")
         executeLane(options: options, releaseType: .dev)
     }
