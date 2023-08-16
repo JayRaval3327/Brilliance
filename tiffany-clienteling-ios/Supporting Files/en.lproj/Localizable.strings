@@ -275,7 +275,7 @@
 /* Title of the delete list button */
 "preference.edit.button.delete" = "Delete Preference";
 "product-details.navigationBar.trailing.add.title" = "Add";
-    
+
 "product-details.title" = "Product Details";
 
 /* The text to show for the sort done button in product lists */
