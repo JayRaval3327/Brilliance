@@ -18,6 +18,7 @@ protocol OpportunitiesAdapter {
     func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
     func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error>
     func deleteOpportunity(opportunityID: String, clientID: String?) -> Future<Void, ErrorDisplayable>
+    func updateOpportunities(clientID: String?)
 }
 
 extension NetworkAdapter: OpportunitiesAdapter {
@@ -28,6 +29,10 @@ extension NetworkAdapter: OpportunitiesAdapter {
     
     private enum Labels {
         static let clientNameFieldTitle = MKLocalizedString("opportunity.form-field.client-name.title", comment: "Title for the client name field in the form")
+    }
+    
+    func updateOpportunities(clientID: String?) {
+        self.updateclientOpportunities(for: clientID)
     }
     
     func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error> {
@@ -119,10 +124,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
                                                                  acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                  patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
         .unwrapDefaultSuccessResponse()
-        .mapToFutureViewModel {[weak self] response in
-            self?.updateclientOpportunities(for: clientID)
-            return response
-        }
+        .mapToFutureViewModel { $0 }
     }
     
     func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, MaisonKit.ErrorDisplayable>, Error> {

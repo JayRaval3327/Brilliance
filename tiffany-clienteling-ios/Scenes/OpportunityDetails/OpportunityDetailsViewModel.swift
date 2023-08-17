@@ -50,10 +50,12 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     
     func presentEditOpportunityForm() {
         self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId) { [weak self] didSave, opportunityID in
+            guard let self else { return}
             if didSave {
                 ToastView.show(text: Labels.opportunityUpdateSuccessText, style: .success)
-                self?.opportunityId = opportunityID
-                self?.fetchForm()
+                self.opportunityId = opportunityID
+                self.fetchForm()
+                self.adapter.updateOpportunities(clientID: self.clientId)
             }
         } onDelete: { [weak self] in
             self?.onDelete(true)
@@ -71,19 +73,27 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     func presentAddProductScreen() {
         if let products = opportunityProducts.value, !products.isEmpty {
             self.router.presentOpportunityProducts(opportunityID: self.opportunityId,
-                                                   products: products) { success in
+                                                   products: products) { [weak self] success in
+                guard let self else { return }
                 if success {
-                    self.fetchProducts()
+                    self.reloadAllData()
                 }
             }
         } else {
-            self.router.presentAddProductScreen(opportunityId: opportunityId ) { _, update in
+            self.router.presentAddProductScreen(opportunityId: opportunityId ) { [weak self] _, update in
+                guard let self else { return }
                 if !update {
                     ToastView.show(text: Labels.productAddSuccessText, style: .success)
-                    self.fetchProducts()
+                    self.reloadAllData()
                 }
             }
         }
+    }
+    
+    private func reloadAllData() {
+        self.fetchProducts()
+        self.fetchForm()
+        self.adapter.updateOpportunities(clientID: self.clientId)
     }
     
     private func fetchDynamicForm() {
