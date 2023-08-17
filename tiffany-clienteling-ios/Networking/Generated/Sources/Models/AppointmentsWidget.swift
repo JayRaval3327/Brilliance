@@ -12,7 +12,7 @@ struct AppointmentsWidget: Codable, Equatable {
         case appointments = "appointments"
     }
 
-    let appointments: [AppointmentEventV2]
+    let appointments: [AppointmentEventV21]
     let type: AppointmentsWidgetType?
 
     enum CodingKeys: String, CodingKey {
@@ -20,14 +20,14 @@ struct AppointmentsWidget: Codable, Equatable {
         case type = "type"
     }
 
-    init(appointments: [AppointmentEventV2], type: AppointmentsWidgetType? = nil) {
+    init(appointments: [AppointmentEventV21], type: AppointmentsWidgetType? = nil) {
         self.appointments = appointments
         self.type = type
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appointments = try container.mkDecode([AppointmentEventV2].self, forKey: .appointments)
+        self.appointments = try container.mkDecode([AppointmentEventV21].self, forKey: .appointments)
         self.type = try container.mkDecodeIfPresent(AppointmentsWidgetType.self, forKey: .type)
     }
 }

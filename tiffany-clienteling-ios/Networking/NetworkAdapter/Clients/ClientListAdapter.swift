@@ -193,9 +193,10 @@ extension NetworkAdapter: ClientListAdapter {
 // MARK: - Client List
 extension ClientMemberDisplayable {
     init(from iClientListMember: ClientListMember) {
-        var actions: [MenuAction] = [
-            .outreachMenuAction(clientId: iClientListMember.clientId)
-        ]
+        var actions: [MenuAction] = []
+        if iClientListMember.contactable == true {
+            actions.append(.outreachMenuAction(clientId: iClientListMember.clientId))
+        }
         if iClientListMember.unassigned == true {
             actions.append(.addToAddressBook(clientID: iClientListMember.clientId))
         }
@@ -232,5 +233,18 @@ extension ClientListSections {
 extension ClientListsResult {
     var personal: [ClientList] {
         self.clientLists.first { $0.listLevel == .personal }?.clientLists ?? []
+    }
+}
+
+extension ClientMemberDisplayable {
+    init(listMemberID: String, client: MemberRowDisplayable, quickActions: [MenuAction] = []) {
+       self.init(listMemberID: listMemberID,
+                 clientID: client.id,
+                 clientName: client.title,
+                 quickActions: quickActions,
+                 clientCell: { MemberRowView(client: client) })
+   }
+    init(id: String, clientName: String, client: MemberRowDisplayable, quickActions: [MenuAction] = []) {
+        self.init(listMemberID: id, client: client, quickActions: quickActions)
     }
 }
