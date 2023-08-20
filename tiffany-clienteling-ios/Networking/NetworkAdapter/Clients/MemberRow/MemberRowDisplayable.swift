@@ -40,13 +40,11 @@ struct MemberRowDisplayable: Identifiable {
     ///   a label of `Last contacted date` and the date at which the client was last contacted.
     ///   - tags: A set of tags to show for the client. This is usually indicators like for example whether the client is a VIP.
     ///   These tags are shown on the trailing edge of the `title`.
-    init(
-        id: String,
-        title: String,
-        subtitles: [LabeledValue] = [],
-        tags: [TagFactory] = [],
-        isContactable: Bool?
-    ) {
+    init(id: String,
+         title: String,
+         subtitles: [LabeledValue] = [],
+         tags: [TagFactory] = [],
+         isContactable: Bool?) {
         self.id = id
         self.title = title
         self.subtitles = subtitles

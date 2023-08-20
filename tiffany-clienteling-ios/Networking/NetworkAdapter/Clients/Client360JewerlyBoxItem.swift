@@ -14,6 +14,5 @@ extension Client360Displayable {
         let title: String
         let subtitle: String
         let icon: ImageSource
-    }
-    
+    }  
 }

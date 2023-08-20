@@ -123,6 +123,19 @@ class Fastfile: LaneFile {
         ]))
     }
     
+    func createReleaseLane(withOptions options: [String: String]?) {
+        let selection = prompt(text: "Choose options:\n1.Dev\n2.Staff")
+        let index = Int(selection)!
+        switch index {
+        case 1:
+            devLane(withOptions: options)
+        case 2:
+            staffLane(withOptions: options)
+        default:
+            fatalError("Wrong selection")
+        }
+    }
+    
     func releaseLane(withOptions options: [String: String]?) {
         desc("Release Lane")
         guard let target = options?["target"] else {
@@ -178,10 +191,14 @@ class Fastfile: LaneFile {
         let appVersion = getVersionNumber()
         let build = getBuildNumber()
         echo(message: "version number: \(appVersion)")
+        notification(title: appVersion,message: "Version number updated, starting building")
         buildApp(for: releaseType, version: appVersion)
+        notification(title: "Finished Building Brilliance \(releaseType.scheme)",
+                     message: "uploading to Fireabse")
         firebaseAppDistribution(app: releaseType.appId,
                                 groups: .userDefined(["testers"].joined(separator: ", ")),
                                 releaseNotes: .userDefined(releaseNotes))
+        notification(message: "uploaded IPA to Firebase")
         pushGit(type: releaseType, version: appVersion, build: build)
     }
     
