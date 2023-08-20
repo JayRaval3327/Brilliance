@@ -8,9 +8,23 @@ import Foundation
 
 struct AppointmentEventDetail: Codable, Equatable {
 
+    /// Appointment category
+    enum AppointmentEventDetailCategory: String, Codable, Equatable, CaseIterable {
+        case salesAll = "Sales_All"
+        case services = "Services"
+        case celebration = "Celebration"
+        case salesLE = "Sales_L&E"
+    }
+
+    /// Appointment type
+    enum AppointmentEventDetailType: String, Codable, Equatable, CaseIterable {
+        case inStoreAppointment = "In-Store Appointment"
+        case virtualAppointment = "Virtual Appointment"
+    }
+
     let advisor: Advisor
     /// Appointment category
-    let category: String?
+    let category: AppointmentEventDetailCategory?
     let client: AppointmentEventClient?
     /// Comments regarding the appointment
     let comments: String?
@@ -22,7 +36,7 @@ struct AppointmentEventDetail: Codable, Equatable {
     let startTime: ISO8601DateTimeString
     let store: Store?
     /// Appointment type
-    let type: String?
+    let type: AppointmentEventDetailType?
 
     enum CodingKeys: String, CodingKey {
         case advisor = "advisor"
@@ -37,7 +51,7 @@ struct AppointmentEventDetail: Codable, Equatable {
         case type = "type"
     }
 
-    init(advisor: Advisor, category: String? = nil, client: AppointmentEventClient? = nil, comments: String? = nil, endTime: ISO8601DateTimeString, id: String, isEditable: Bool, startTime: ISO8601DateTimeString, store: Store? = nil, type: String? = nil) {
+    init(advisor: Advisor, category: AppointmentEventDetailCategory? = nil, client: AppointmentEventClient? = nil, comments: String? = nil, endTime: ISO8601DateTimeString, id: String, isEditable: Bool, startTime: ISO8601DateTimeString, store: Store? = nil, type: AppointmentEventDetailType? = nil) {
         self.advisor = advisor
         self.category = category
         self.client = client
@@ -53,7 +67,7 @@ struct AppointmentEventDetail: Codable, Equatable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.advisor = try container.mkDecode(Advisor.self, forKey: .advisor)
-        self.category = try container.mkDecodeIfPresent(String.self, forKey: .category)
+        self.category = try container.mkDecodeIfPresent(AppointmentEventDetailCategory.self, forKey: .category)
         self.client = try container.mkDecodeIfPresent(AppointmentEventClient.self, forKey: .client)
         self.comments = try container.mkDecodeIfPresent(String.self, forKey: .comments)
         self.endTime = try container.mkDecode(ISO8601DateTimeString.self, forKey: .endTime)
@@ -61,6 +75,6 @@ struct AppointmentEventDetail: Codable, Equatable {
         self.isEditable = try container.mkDecode(Bool.self, forKey: .isEditable)
         self.startTime = try container.mkDecode(ISO8601DateTimeString.self, forKey: .startTime)
         self.store = try container.mkDecodeIfPresent(Store.self, forKey: .store)
-        self.type = try container.mkDecodeIfPresent(String.self, forKey: .type)
+        self.type = try container.mkDecodeIfPresent(AppointmentEventDetailType.self, forKey: .type)
     }
 }

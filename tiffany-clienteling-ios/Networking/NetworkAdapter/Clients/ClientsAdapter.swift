@@ -7,7 +7,11 @@ import MaisonKit
 extension NetworkAdapter: ClientsAdapter, ClientAddressBookAdapter {
     /// Gets a list of clients
     func searchClients(pageIndex: Int, searchText: String, clientListId: String? = nil) -> AnyPublisher<Result<[ClientSearchRowDisplayable], ErrorDisplayable>, Error> {
-        return self.networking.clientsControllerFindAll(query: searchText,
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        if query.count < self.minimumNumberOfSearchCharacters() {
+            return Just(.success([])).setFailureType(to: Error.self).eraseToAnyPublisher()
+        }
+        return self.networking.clientsControllerFindAll(query: query,
                                                         clientlistId: clientListId,
                                                         searchScope: .global,
                                                         pageIndex: pageIndex,
@@ -34,9 +38,10 @@ extension NetworkAdapter: ClientsAdapter, ClientAddressBookAdapter {
 private extension ClientSearchRowDisplayable {
     init(from client: ClientWithSubtitle) {
         let clientId = client.clientId
-        var actions: [MenuAction] = [
-            .outreachMenuAction(clientId: clientId)
-        ]
+        var actions: [MenuAction] = []
+        if client.contactable == true {
+            actions.append(.outreachMenuAction(clientId: clientId))
+        }
         if client.unassigned == true {
             actions.append(.addToAddressBook(clientID: clientId))
         }
@@ -53,7 +58,20 @@ protocol ClientRowDisplayableInitializable {
     var advisorId: String? { get }
     var detailsFields: [TypedValue]? { get }
     var labels: [ClientLabel] { get }
+    var contactable: Bool? { get }
 }
 
 extension ClientWithSubtitle: ClientRowDisplayableInitializable { }
 extension ClientListMember: ClientRowDisplayableInitializable {}
+
+extension ClientSearchRowDisplayable {
+    /// Creates a new `ClientSearchRowDisplayable`.
+    /// - Parameters:
+    ///   - id: The ID of the client. This ID is used when a user taps on the cell and we want to load details for the client or
+    ///   - clientName: the name of the client. This is used when showing confirmation alerts and other types of interaction that require the client's name
+    ///   - client: a displayable row that will be used to build the view that will display the client
+    ///   - quickActions: a list of possible QuickActions that can be performed on the client
+    init(id: String, clientName: String, client: MemberRowDisplayable, quickActions: [MenuAction] = []) {
+        self.init(cellProvider: ClientCellProvider(clientID: id, clientName: clientName, cellCreation: { MemberRowView(client: client) }, quickActions: quickActions))
+    }
+}

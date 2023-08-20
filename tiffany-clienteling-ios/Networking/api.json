@@ -6584,7 +6584,11 @@
           },
           "type": {
             "type": "string",
-            "description": "Appointment type"
+            "description": "Appointment type",
+            "enum": [
+              "In-Store Appointment",
+              "Virtual Appointment"
+            ]
           },
           "comments": {
             "type": "string",
@@ -6592,7 +6596,13 @@
           },
           "category": {
             "type": "string",
-            "description": "Appointment category"
+            "description": "Appointment category",
+            "enum": [
+              "Sales_All",
+              "Services",
+              "Celebration",
+              "Sales_L&E"
+            ]
           }
         },
         "required": [
@@ -6626,7 +6636,11 @@
           },
           "type": {
             "type": "string",
-            "description": "Appointment type"
+            "description": "Appointment type",
+            "enum": [
+              "In-Store Appointment",
+              "Virtual Appointment"
+            ]
           },
           "comments": {
             "type": "string",
@@ -6634,7 +6648,13 @@
           },
           "category": {
             "type": "string",
-            "description": "Appointment category"
+            "description": "Appointment category",
+            "enum": [
+              "Sales_All",
+              "Services",
+              "Celebration",
+              "Sales_L&E"
+            ]
           },
           "isEditable": {
             "type": "boolean",
@@ -6707,7 +6727,7 @@
       "EditAppointmentEventBody": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/AppointmentEventBody"
+            "$ref": "#/components/schemas/AppointmentEventBody1"
           },
           {
             "type": "object",
@@ -6728,7 +6748,11 @@
           },
           "type": {
             "type": "string",
-            "description": "Appointment type"
+            "description": "Appointment type",
+            "enum": [
+              "In-Store Appointment",
+              "Virtual Appointment"
+            ]
           },
           "comments": {
             "type": "string",
@@ -6742,7 +6766,13 @@
           },
           "category": {
             "type": "string",
-            "description": "Appointment category"
+            "description": "Appointment category",
+            "enum": [
+              "Sales_All",
+              "Services",
+              "Celebration",
+              "Sales_L&E"
+            ]
           }
         }
       },
@@ -11157,6 +11187,9 @@
             "type": "string"
           },
           "unassigned": {
+            "type": "boolean"
+          },
+          "contactable": {
             "type": "boolean"
           }
         },
@@ -16395,6 +16428,156 @@
         ],
         "type": "object"
       },
+      "AppointmentEventV21": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Appointment id"
+          },
+          "advisor": {
+            "$ref": "#/components/schemas/Advisor"
+          },
+          "client": {
+            "$ref": "#/components/schemas/AppointmentEventClient"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Store"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "type": {
+            "type": "string",
+            "description": "Appointment type"
+          },
+          "comments": {
+            "type": "string",
+            "description": "Comments regarding the appointment"
+          },
+          "category": {
+            "type": "string",
+            "description": "Appointment category"
+          }
+        },
+        "required": [
+          "id",
+          "advisor",
+          "startTime",
+          "endTime"
+        ]
+      },
+      "AppointmentEventDetail1": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Appointment id"
+          },
+          "advisor": {
+            "$ref": "#/components/schemas/Advisor"
+          },
+          "client": {
+            "$ref": "#/components/schemas/AppointmentEventClient"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Store"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "type": {
+            "type": "string",
+            "description": "Appointment type"
+          },
+          "comments": {
+            "type": "string",
+            "description": "Comments regarding the appointment"
+          },
+          "category": {
+            "type": "string",
+            "description": "Appointment category"
+          },
+          "isEditable": {
+            "type": "boolean",
+            "description": "Whether the user is allowed do edit the appointment or not",
+            "example": true
+          }
+        },
+        "required": [
+          "id",
+          "advisor",
+          "startTime",
+          "endTime",
+          "isEditable"
+        ]
+      },
+      "GetAppointmentsEventResponseV21": {
+        "type": "object",
+        "properties": {
+          "appointments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppointmentEventV21"
+            }
+          }
+        },
+        "required": [
+          "appointments"
+        ]
+      },
+      "CreateAppointmentEventBody1": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AppointmentEventBody1",
+            "required": [
+              "storeCode",
+              "clientId",
+              "endTime",
+              "startTime",
+              "category",
+              "type"
+            ]
+          }
+        ]
+      },
+      "AppointmentEventBody1": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "Client id"
+          },
+          "storeCode": {
+            "type": "string",
+            "description": "Store id"
+          },
+          "type": {
+            "type": "string",
+            "description": "Appointment type"
+          },
+          "comments": {
+            "type": "string",
+            "description": "Comments regarding the appointment"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "category": {
+            "type": "string",
+            "description": "Appointment category"
+          }
+        }
+      },
       "RegisterToNotificationsBody": {
         "title": "RegisterToNotificationsBody",
         "type": "object",
@@ -16439,7 +16622,7 @@
           "appointments": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/AppointmentEventV2"
+              "$ref": "#/components/schemas/AppointmentEventV21"
             }
           }
         },

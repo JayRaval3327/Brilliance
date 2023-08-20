@@ -102,6 +102,8 @@
 		F202EA122A2361AF0005C741 /* OutreachAssetSelectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F202E9EC2A2361AF0005C741 /* OutreachAssetSelectionViewModel.swift */; };
 		F202EA132A2361AF0005C741 /* OutreachAssetSelectionRouteDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F202E9ED2A2361AF0005C741 /* OutreachAssetSelectionRouteDescriptor.swift */; };
 		F202EA142A2361AF0005C741 /* OutreachHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F202E9EE2A2361AF0005C741 /* OutreachHeaderView.swift */; };
+		F20342722A9240310094612A /* MemberRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20342702A9240310094612A /* MemberRowView.swift */; };
+		F20342732A9240310094612A /* MemberRowDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20342712A9240310094612A /* MemberRowDisplayable.swift */; };
 		F20A79B82A8B71030049BD25 /* DateFormatter+ISO8601.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20A76DF2A8B71020049BD25 /* DateFormatter+ISO8601.swift */; };
 		F20A79B92A8B71030049BD25 /* KeyedDecodingContainer+mkDecode.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20A76E02A8B71020049BD25 /* KeyedDecodingContainer+mkDecode.swift */; };
 		F20A79BA2A8B71030049BD25 /* PathFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20A76E12A8B71020049BD25 /* PathFormatter.swift */; };
@@ -1102,6 +1104,8 @@
 		F202E9EC2A2361AF0005C741 /* OutreachAssetSelectionViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OutreachAssetSelectionViewModel.swift; sourceTree = "<group>"; };
 		F202E9ED2A2361AF0005C741 /* OutreachAssetSelectionRouteDescriptor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OutreachAssetSelectionRouteDescriptor.swift; sourceTree = "<group>"; };
 		F202E9EE2A2361AF0005C741 /* OutreachHeaderView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OutreachHeaderView.swift; sourceTree = "<group>"; };
+		F20342702A9240310094612A /* MemberRowView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MemberRowView.swift; sourceTree = "<group>"; };
+		F20342712A9240310094612A /* MemberRowDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MemberRowDisplayable.swift; sourceTree = "<group>"; };
 		F20A76DF2A8B71020049BD25 /* DateFormatter+ISO8601.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "DateFormatter+ISO8601.swift"; sourceTree = "<group>"; };
 		F20A76E02A8B71020049BD25 /* KeyedDecodingContainer+mkDecode.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "KeyedDecodingContainer+mkDecode.swift"; sourceTree = "<group>"; };
 		F20A76E12A8B71020049BD25 /* PathFormatter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PathFormatter.swift; sourceTree = "<group>"; };
@@ -2317,6 +2321,15 @@
 			path = OutreachAssetSelection;
 			sourceTree = "<group>";
 		};
+		F203426F2A9240310094612A /* MemberRow */ = {
+			isa = PBXGroup;
+			children = (
+				F20342702A9240310094612A /* MemberRowView.swift */,
+				F20342712A9240310094612A /* MemberRowDisplayable.swift */,
+			);
+			path = MemberRow;
+			sourceTree = "<group>";
+		};
 		F20A76DE2A8B71020049BD25 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
@@ -3301,6 +3314,7 @@
 		F28F3FBE29FAD61C00CF9D78 /* Clients */ = {
 			isa = PBXGroup;
 			children = (
+				F203426F2A9240310094612A /* MemberRow */,
 				F28F3FBF29FAD61C00CF9D78 /* ClientListAdapter.swift */,
 				F28F3FC029FAD61C00CF9D78 /* ClientsAdapter.swift */,
 				F28F3FC129FAD61C00CF9D78 /* Client360Adapter+UpdateClientDetails.swift */,
@@ -4665,6 +4679,7 @@
 				F20A7C1D2A8B71050049BD25 /* OpportunitiesControllerCreateClient.swift in Sources */,
 				F20A7B6D2A8B71040049BD25 /* FormSchemaField.swift in Sources */,
 				F20A7AC02A8B71040049BD25 /* ClientTimelineV2.swift in Sources */,
+				F20342722A9240310094612A /* MemberRowView.swift in Sources */,
 				F20A7C172A8B71050049BD25 /* PostConsultationV2ConsultationConnectLinks.swift in Sources */,
 				F20A7B7E2A8B71040049BD25 /* ClientKPIJSendSuccess.swift in Sources */,
 				F20A7A5D2A8B71030049BD25 /* OpportunitiesControllerDeleteOpportunityOperationResponse.swift in Sources */,
@@ -4755,6 +4770,7 @@
 				F2004B6C2A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift in Sources */,
 				F20A7AFA2A8B71040049BD25 /* UserInfoStore.swift in Sources */,
 				F2E5D1802A309F7F0000604D /* GenericFormSection+FormSchemaSection.swift in Sources */,
+				F20342732A9240310094612A /* MemberRowDisplayable.swift in Sources */,
 				F20A7BFA2A8B71050049BD25 /* RegistrationTokenResponse.swift in Sources */,
 				93B213122A6EC0A200FADC18 /* StylableStatusBarController.swift in Sources */,
 				F20A7B4A2A8B71040049BD25 /* ClientListJSendSuccess.swift in Sources */,

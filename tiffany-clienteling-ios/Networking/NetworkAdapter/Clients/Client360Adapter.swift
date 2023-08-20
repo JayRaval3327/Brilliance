@@ -170,28 +170,19 @@ extension MaisonKit.Scene {
 // MARK: - Client 360
 extension Client360Displayable.JewelryBoxItem {
     init(item: BreakdownMultiValueCircularItem) {
-//        let subtitle = item.totalPrice.map {
-//            CurrencyConvertable(fractionalUnitAmount: $0.value,
-//                                numberOfFractionalUnitsInMonetaryUnit: $0.divisor,
-//                                currencyCode: $0.currency)
-//        }?.toString() ?? ""
-//        
         self.init(title: item.title.isEmpty ? Localization.Strings.notAvailable : item.title,
-                  subtitle: NumberFormatter.percentFormatter.string(from: item.value as NSNumber) ?? "",
-                  icon: .styledImage(identifier: "jewelry-box"))
+                  subtitle: NumberFormatter.percentage.string(from: item.value as NSNumber) ?? "",
+                  icon: URL(string: item.icon).map { .url($0) } ?? .styledImage(identifier: ""))
     }
-}
+}   
 
 extension Client360Displayable.Header {
     fileprivate init(_ clientHeaderModel: ClientHeader) {
-        var tags = clientHeaderModel.labels?.map(TagFactory.init) ?? []
-        if clientHeaderModel.advisorId == MaisonKitUser.currentLoggedInUser?.id {
-            tags.insert(.mine, at: 0)
-        }
+        let tags = clientHeaderModel.labels?.map(TagFactory.init) ?? []
         self.init(
             clientId: clientHeaderModel.clientNumber ?? clientHeaderModel.clientId,
-            clientName: "",
-            clientLocalName: clientHeaderModel.clientName,
+            clientName: clientHeaderModel.clientName,
+            clientLocalName: clientHeaderModel.clientLocalName,
             tags: tags,
             additionalInformation: clientHeaderModel.basicInfo?.map {
                 TypedField(from: $0)

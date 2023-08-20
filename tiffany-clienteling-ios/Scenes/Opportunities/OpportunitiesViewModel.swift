@@ -41,7 +41,9 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     func presentOpportunityProducts(opportunityID: String) {
-        self.router.presentOpportunityProducts(opportunityID: opportunityID, products: []) {
+        self.router.presentOpportunityProducts(opportunityID: opportunityID, products: []) { [weak self] in
+            guard let self else { return }
+            self.fetchClientOpprtunities()
             self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
         }
     }

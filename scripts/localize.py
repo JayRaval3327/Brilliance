@@ -31,7 +31,7 @@ import plistlib
 
 
 ENCODINGS = ['utf16', 'utf8']
-CSV_SEPERATOR = '+ '
+CSV_SEPERATOR = ' + '
 
 class LocalizedString(object):
     ''' A localized string from a strings file '''
@@ -244,9 +244,9 @@ def generate_csv_line(localized_string):
     comment = localized_string.comment
     if localized_string.key == localized_string.value:
         return ""
-    if comment:
-        return localized_string.key + CSV_SEPERATOR + localized_string.value + CSV_SEPERATOR + comment
-    return localized_string.key + CSV_SEPERATOR + localized_string.value 
+    data = [localized_string.key, localized_string.value]
+    if comment: data.append(comment)
+    return CSV_SEPERATOR.join(data)
 
 def update_encoded_file_with_strings(
     file_path,
@@ -261,7 +261,7 @@ def update_encoded_file_with_strings(
     The file at file_path must exist or this function will raise an exception.
     '''
     output_strings = []
-    output_strings_for_csv = ["Translation Key + Value + Description"]
+    output_strings_for_csv = []
     keys = set()
     with codecs.open(file_path, 'r', encoding) as content:
         for line in content:
@@ -272,7 +272,7 @@ def update_encoded_file_with_strings(
                 if localized_string and key not in keys:
                     keys.add(key)
                     output_strings.append(str(localized_string))
-                    output_strings_for_csv.append(generate_csv_line(localized_string))
+                    output_strings_for_csv.append(localized_string)
 
     new_strings = []
     new_localized_strings = []
@@ -284,16 +284,18 @@ def update_encoded_file_with_strings(
     if len(new_strings) != 0:
         output_strings.extend(new_strings)
         output_strings.sort(key=lambda line: LocalizedString.from_line(line).key)
-        output_strings_for_csv.extend(map(generate_csv_line, new_localized_strings))
+        output_strings_for_csv.extend(new_localized_strings)
+        output_strings_for_csv.sort(key=lambda localized: localized.key)
 
     with codecs.open(file_path, 'w', encoding) as output:
         output.write('\n'.join(output_strings))
         # Always add a new line at the end of the file
         output.write('\n')
 
+    output_strings_for_csv = list(filter(lambda x: x != "", map(generate_csv_line, output_strings_for_csv)))
+    output_strings_for_csv.insert(0, "Translation Key + Value + Description")
     # Exporting to CSV
     with codecs.open("string.csv", 'w', encoding) as output2:
-        output_strings_for_csv = filter(lambda x: x != "", output_strings_for_csv)
         output2.write('\n'.join(output_strings_for_csv))
         # Always add a new line at the end of the file
         output2.write('\n')
