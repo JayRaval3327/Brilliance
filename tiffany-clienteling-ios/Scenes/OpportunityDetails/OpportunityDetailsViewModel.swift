@@ -49,7 +49,12 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func presentEditOpportunityForm() {
-        self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId) { [weak self] didSave, opportunityID in
+        let data = self.page.value.map { page in
+            return GenericFormData(page: page, data: self.data.value, rules: self.rules)
+        }
+        self.router.presentEditOpportunityScreen(clientId: self.clientId,
+                                                 opportunityId: self.opportunityId,
+                                                 data: data) { [weak self] didSave, opportunityID in
             guard let self else { return}
             if didSave {
                 ToastView.show(text: Labels.opportunityUpdateSuccessText, style: .success)

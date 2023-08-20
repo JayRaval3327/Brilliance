@@ -231,7 +231,7 @@
 /* Title for the outreach message form scene */
 "outreach.message.form.navigationBar.title" = "2 of 3";
 /* The heading title to show above the message form view */
-"outreach.message.heading.subtitle" = "Please ensure your message is polite";
+"outreach.message.heading.subtitle" = "Personalize a message to celebrate your connection";
 /* The heading title to show above the message form view */
 "outreach.message.heading.title" = "Write your message";
 /* Placeholder for message line when editing a message in outreach */

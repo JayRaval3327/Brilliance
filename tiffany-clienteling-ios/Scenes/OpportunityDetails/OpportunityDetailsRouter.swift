@@ -7,7 +7,11 @@
 import MaisonKit
 
 protocol OpportunityDetailsRouter: GenericFormRouter {
-    func presentEditOpportunityScreen(clientId: String?, opportunityId: String, onDone: @escaping (Bool, String) -> Void, onDelete: @escaping () -> Void)
+    func presentEditOpportunityScreen(clientId: String?,
+                                      opportunityId: String,
+                                      data: GenericFormData<AnyFormData>?,
+                                      onDone: @escaping (Bool, String) -> Void,
+                                      onDelete: @escaping () -> Void)
     func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
     func presentOpportunityProducts(opportunityID: String, products: [ProductOpportunityDisplayable], onDone: @escaping (Bool) -> Void)
 }
@@ -15,11 +19,17 @@ protocol OpportunityDetailsRouter: GenericFormRouter {
 final class DefaultOpportunityDetailsRouter: Router<OpportunityDetailsViewController>, OpportunityDetailsRouter, DefaultGenericFormPresenterRouter {
     func presentEditOpportunityScreen(clientId: String?,
                                       opportunityId: String,
+                                      data: GenericFormData<AnyFormData>?,
                                       onDone: @escaping (Bool, String) -> Void,
                                       onDelete: @escaping () -> Void) {
-        let scene = OpportunityFormScene(clientId: clientId, opportunityId: opportunityId, onCancel: { controller in
+        let scene = OpportunityFormScene(clientId: clientId,
+                                         opportunityId: opportunityId,
+                                         data: data,
+                                         onCancel: { controller in
             controller.dismiss(animated: true)
-        }, onDone: onDone, onDelete: onDelete)
+        },
+                                         onDone: onDone,
+                                         onDelete: onDelete)
         
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)

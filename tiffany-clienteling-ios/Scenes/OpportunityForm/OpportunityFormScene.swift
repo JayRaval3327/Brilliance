@@ -14,9 +14,11 @@ struct OpportunityFormScene: Scene {
     private let onCancel: ((UIViewController) -> Void)
     private let onDone: (_ didSave: Bool, _ opportunityID: String) -> Void
     private let onDelete: () -> Void
+    private let data: GenericFormData<AnyFormData>?
     
     init(clientId: String?,
          opportunityId: String? = nil,
+         data: GenericFormData<AnyFormData>? = nil,
          onCancel: @escaping ((UIViewController) -> Void),
          onDone: @escaping (_ didSave: Bool, _ opportunityID: String) -> Void,
          onDelete: @escaping () -> Void = {}) {
@@ -25,8 +27,9 @@ struct OpportunityFormScene: Scene {
         self.onCancel = onCancel
         self.onDone = onDone
         self.onDelete = onDelete
+        self.data = data
     }
-    
+
     func createViewController() -> OpportunityFormViewController {
         return OpportunityFormViewController()
     }
@@ -42,6 +45,7 @@ struct OpportunityFormScene: Scene {
         
         let viewModel = OpportunityFormViewModel(router: router,
                                                  clientId: self.clientId,
+                                                 formData: self.data,
                                                  opportunityID: self.opportunityId,
                                                  onCancel: onCancelAction) { [weak controller] result in
             controller?.dismiss(animated: true) {
