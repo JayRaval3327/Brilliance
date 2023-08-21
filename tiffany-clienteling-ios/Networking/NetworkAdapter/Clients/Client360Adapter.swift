@@ -171,7 +171,7 @@ extension MaisonKit.Scene {
 extension Client360Displayable.JewelryBoxItem {
     init(item: BreakdownMultiValueCircularItem) {
         self.init(title: item.title.isEmpty ? Localization.Strings.notAvailable : item.title,
-                  subtitle: NumberFormatter.percentage.string(from: item.value as NSNumber) ?? "",
+                  subtitle: NumberFormatter.percentFormatter.string(from: item.value as NSNumber) ?? "",
                   icon: URL(string: item.icon).map { .url($0) } ?? .styledImage(identifier: ""))
     }
 }   
