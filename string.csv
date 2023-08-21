@@ -98,7 +98,7 @@ outreach.asset-selection.navigationBar.title + 3 of 3 + Title for the screen whe
 outreach.asset-selection.navigationBar.trailing.title + Next + Title for the navigation bar button that moves from asset selection to instructions page
 outreach.asset-selection.navigationBar.trailing.title.finish + Send + Title for the navigation bar button that moves from asset selection to sending a message
 outreach.message.form.navigationBar.title + 2 of 3 + Title for the outreach message form scene
-outreach.message.heading.subtitle + Please ensure your message is polite + The heading title to show above the message form view
+outreach.message.heading.subtitle + Personalize a message to celebrate your connection + The heading title to show above the message form view
 outreach.message.heading.title + Write your message + The heading title to show above the message form view
 outreach.navigationBar.trailing.title + Next + Button for navigation bar in outreach 'Next'
 outreach.template-selection.heading.subtitle + Using a template is optional + The heading subtitle to show above the page
