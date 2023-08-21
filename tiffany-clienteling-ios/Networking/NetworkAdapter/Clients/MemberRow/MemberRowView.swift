@@ -103,7 +103,10 @@ struct MemberRowView: View {
     private func buildTags() -> some View {
         HStack(spacing: 5) {
             ForEach(self.tags) { tag in
-                tag.makeView().eraseToAnyView()
+                tag.makeView()
+                    .eraseToAnyView()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
             }
         }
     }

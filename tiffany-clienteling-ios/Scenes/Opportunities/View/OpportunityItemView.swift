@@ -19,11 +19,17 @@ struct OpportunityItemView: View {
     private enum Constants {
         static let iconWidth: CGFloat = 20
         static let iconHeight: CGFloat = 20
+        static let padding: CGFloat = 5
+    }
+    
+    private enum Labels {
+        static let clientNameLabel = MKLocalizedString("opportunity.client.label",
+                                                       comment: "The label for the client name in the opportunity item")
     }
     
     var body: some View {
         self.buildOpportunityView()
-            .padding(.vertical, 5)
+            .padding([.bottom, .vertical], Constants.padding)
             .styleAsListRow(includeDivider: true)
     }
     
@@ -46,23 +52,22 @@ struct OpportunityItemView: View {
                     .style("body")
                     .minimumScaleFactor(0.8)
             }
-            if let clientName = clientOpportunity.clientName {
-                HStack {
-                    MaisonKitImage(source: .styledImage(identifier: "dark_button-tabbar[disabled]_icon-clients"))
-                        .frame(width: Constants.iconWidth, height: Constants.iconHeight)
-                    Text(clientName)
-                        .multilineTextAlignment(.leading)
-                        .style("body")
-                        .minimumScaleFactor(0.8)
-                }
-            }
+            self.buildClientNameView()
             HStack(spacing: 5) {
-                MaisonKitImage(source: .disk(name: "icon-opportunity-product", bundle: .main))
+                MaisonKitImage(source: .styledImage(identifier: "icon-opportunity-product"))
                     .frame(width: Constants.iconWidth, height: Constants.iconHeight)
                 Text(verbatim: self.clientOpportunity.amount)
                     .style("title")
                 Spacer()
             }
+        }
+    }
+
+    @ViewBuilder
+    private func buildClientNameView() -> some View {
+        if let clientName = clientOpportunity.clientName {
+            LabeledValueView(values: [LabeledValue(label: Labels.clientNameLabel, value: clientName)])
+                .style("info-label")
         }
     }
 }

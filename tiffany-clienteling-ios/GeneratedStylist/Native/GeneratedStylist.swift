@@ -73,7 +73,6 @@ extension Stylist {
         stylist.addStyle(identifier: "@dark/block-stats/background") {
             $0
                 .background(Color(red: 0.18, green: 0.18, blue: 0.18, opacity: 1))
-                .clipShape(RoundedRectangle(cornerRadius: 8))
         }
         stylist.addStyle(identifier: "@dark/block-stats/body") {
             $0
@@ -2086,7 +2085,6 @@ extension Stylist {
         stylist.addStyle(identifier: "block-stats/background") {
             $0
                 .background(Color(red: 0.98, green: 0.98, blue: 0.98, opacity: 1))
-                .clipShape(RoundedRectangle(cornerRadius: 8))
         }
         stylist.addStyle(identifier: "block-stats/body") {
             $0
@@ -4738,8 +4736,7 @@ extension Stylist {
         stylist.addStyle(identifier: "jewelry-box/block-stats/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
-                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color(red: 0.93, green: 0.93, blue: 0.93, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
-                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.93, green: 0.93, blue: 0.93, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
                 .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.06), radius: 4, x: 0, y: 0)
         }
         stylist.addStyle(identifier: "jewelry-box/block-stats/title") {

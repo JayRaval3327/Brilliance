@@ -144,6 +144,8 @@
 "opportunities.product.sku" = "SKU";
 /* The title of the opportunities navigation title */
 "opportunities.title" = "Opportunities";
+/* The label for the client name in the opportunity item */
+"opportunity.client.label" = "Client";
 /* The title of the button when the empty view is shown in a list */
 "opportunity.empty.button.title" = "Add opportunity";
 /* The subtitle to show for empty attribute items in opportunity screen */
