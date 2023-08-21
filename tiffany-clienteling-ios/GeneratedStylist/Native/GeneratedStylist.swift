@@ -3468,7 +3468,7 @@ extension Stylist {
             $0
                 .background(Color(red: 0, green: 0, blue: 0, opacity: 0.2).overlay(LinearGradient(gradient: Gradient(stops:[.init(color: Color(red: 0, green: 0, blue: 0, opacity: 1), location: 0),.init(color: Color(red: 0, green: 0, blue: 0, opacity: 0), location: 1)]), startPoint: UnitPoint(x: 0.5, y: 1), endPoint: UnitPoint(x: 0.5, y: 0))))
         }
-        stylist.addStyle(identifier: "expandible/title") {
+        stylist.addStyle(identifier: "expandable/title") {
             $0
                 .font(Font.custom("SantralW01-SemiBold", size: 14))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))

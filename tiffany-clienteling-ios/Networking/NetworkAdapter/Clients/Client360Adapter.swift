@@ -403,7 +403,7 @@ extension MenuAction {
         let title = MKLocalizedString("client360.actions.opportunities.title",
                                       comment: "The title of the opportunities button in the client 360 menu")
         return MenuAction(localizedTitle: title,
-                          imageIdentifier: "icon-opportunity") { _ in
+                          imageIdentifier: "pulldown-item_icon-opportunity") { _ in
             OpportunitiesScene(clientId: clientId)
         }
     }
