@@ -8,13 +8,13 @@ import Foundation
 import Combine
 
 enum UsersControllerGetAllWidgetsResponses {
-    case status200(WidgetsJSendSuccess)
+    case status200(WidgetJSendSuccess)
     case unauthorizedError(JSON)
     case jSendInternalServerError(JSendError)
 }
 
 extension Publisher where Output == UsersControllerGetAllWidgetsResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, WidgetsJSendSuccess> {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, WidgetJSendSuccess> {
         self.tryMap { response in
             switch response {
             case .status200(let value):

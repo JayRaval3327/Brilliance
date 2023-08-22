@@ -61,8 +61,12 @@ protocol ClientRowDisplayableInitializable {
     var contactable: Bool? { get }
 }
 
-extension ClientWithSubtitle: ClientRowDisplayableInitializable { }
-extension ClientListMember: ClientRowDisplayableInitializable {}
+extension ClientWithSubtitle: ClientRowDisplayableInitializable {
+    var contactable: Bool? { nil }
+}
+extension ClientListMember: ClientRowDisplayableInitializable {
+    var contactable: Bool? { nil }
+}
 
 extension ClientSearchRowDisplayable {
     /// Creates a new `ClientSearchRowDisplayable`.

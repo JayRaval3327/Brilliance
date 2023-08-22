@@ -9,6 +9,7 @@ import Foundation
 struct ClientTimelineV3: Codable, Equatable {
 
     enum ClientTimelineV3Timeline: Codable, Equatable {
+        case clientOpportunity(ClientOpportunity)
         case manualDateInteraction(ManualDateInteraction)
         case manualDateTimeInteraction(ManualDateTimeInteraction)
         case standardInteraction(StandardInteraction)
@@ -41,6 +42,8 @@ struct ClientTimelineV3: Codable, Equatable {
                     self = try .timelineNewsletterEntry(TimelineNewsletterEntry(from: decoder))
                 case "nps":
                     self = try .timelineNpsEntry(TimelineNpsEntry(from: decoder))
+                case "opportunity":
+                    self = try .clientOpportunity(ClientOpportunity(from: decoder))
                 case "standardInteraction":
                     self = try .standardInteraction(StandardInteraction(from: decoder))
                 case "transaction":
@@ -53,6 +56,8 @@ struct ClientTimelineV3: Codable, Equatable {
 
         public func encode(to encoder: Encoder) throws {
             switch self {
+                case .clientOpportunity(let wrapped):
+                    try wrapped.encode(to: encoder)
                 case .manualDateInteraction(let wrapped):
                     try wrapped.encode(to: encoder)
                 case .manualDateTimeInteraction(let wrapped):
