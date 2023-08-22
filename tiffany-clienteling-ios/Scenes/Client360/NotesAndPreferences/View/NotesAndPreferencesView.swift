@@ -99,14 +99,12 @@ struct NotesAndPreferencesView: View {
             HStack {
                 VStack(alignment: .leading) {
                     ForEach(record.values, id: \.self) { value in
-                        Text(value)
+                        Text.title(value)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                MaisonKitImage(source: .styledImage(identifier: "icon-right"))
-                    .frame(width: 20, height: 20)
             }
-            .style("title")
+            .stackWithAccessory(if: true)
         }
         .padding(.bottom, 13)
         .styleAsInputRow(includeDivider: true)
