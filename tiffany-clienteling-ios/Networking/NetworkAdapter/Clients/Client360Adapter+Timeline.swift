@@ -8,7 +8,7 @@ import MaisonKit
 // - Interaction
 // - Newsletter
 extension TimelineItemDisplayable {
-    init?(item: ClientTimelineV3.ClientTimelineV3Timeline) {
+    init?(item: ClientTimelineV3.ClientTimelineV3Timeline, clientID: String) {
         switch item {
         case .standardInteraction(let interaction):
             self = .buildInteractionItem(interaction: interaction)
@@ -34,13 +34,7 @@ extension TimelineItemDisplayable {
                                       date: birthday.date.value,
                                       eventName: MKLocalizedString(birthday.subject, comment: ""))
         case .timelineOpportunityEntry(let opportunity):
-            self = .opportunityItem(id: opportunity.id,
-                                    title: opportunity.title,
-                                    date: opportunity.closeDate.value,
-                                    totalAmount: CurrencyConvertable(fractionalUnitAmount: opportunity.amount?.value ?? 0,
-                                                                     numberOfFractionalUnitsInMonetaryUnit: opportunity.amount?.divisor ?? 0,
-                                                                     currencyCode: opportunity.amount?.currency ?? "USD"),
-                                    clientName: opportunity.clientName ?? "")
+            self = .opportunityItem(opportunity: opportunity, clientID: clientID)
         default:
             return nil
         }
@@ -196,30 +190,38 @@ extension TimelineItemDisplayable {
                                subject: item.subject)
     }
     
-    private static func opportunityItem(id opportunityId: String,
-                                        title: String,
-                                        filterId: TimelineFilterID = .opportunity,
-                                        date: Date,
-                                        totalAmount: CurrencyConvertable,
-                                        clientName: String,
-                                        productImages: [ImageSource] = [],
-                                        shouldPresentDetailsPage: Bool = true) -> TimelineItemDisplayable {
+    private static func opportunityItem(opportunity: TimelineOpportunityEntry, clientID: String) -> TimelineItemDisplayable {
+        let opportunityAction = ActionType.sceneProvider(sceneFactory: { onDone in
+            let scene = OpportunityDetailsScene(clientId: clientID, opportunityId: opportunity.id) { _, controller in
+                onDone?(controller)
+            }
+            return AnyScene(scene: scene)
+        }, preferredPresentationStyle: .push)
         
-//        let opportunityAction = ActionType.sceneProvider(sceneFactory: { _ in
-//            OpportunityDetailsScene(clientId: <#T##String?#>, opportunityId: <#T##String#>, onDelete: <#T##(Bool, UIViewController) -> Void#>)
-//        }, preferredPresentationStyle: .push)
+        let amount = CurrencyConvertable(fractionalUnitAmount: opportunity.amount?.value ?? 0,
+                                        numberOfFractionalUnitsInMonetaryUnit: opportunity.amount?.divisor ?? 0,
+                                        currencyCode: opportunity.amount?.currency ?? "USD")
         
-        return TimelineItemDisplayable(id: opportunityId,
-                                       filterId: filterId,
-                                       date: date,
-                                       title: title,
-                                       subtitle: DateFormatter.timeOnlyFormatter.string(from: date),
-                                       footer: clientName,
-                                       mediaItems: productImages.map { .image(source: $0) },
+        let products: [MediaType] = (opportunity.skuImages ?? []).compactMap { imageUrlString in
+            if let imageUrl = URL(string: imageUrlString) {
+                let imageSource = ImageSource.url(imageUrl)
+                return MediaType.image(source: imageSource)
+            }
+            return nil
+        }
+        
+        return TimelineItemDisplayable(id: opportunity.id + "@\(UUID().uuidString)",
+                                       filterId: .opportunity,
+                                       date: Date(),
+                                       title: opportunity.title,
+                                       footer: opportunity.clientName,
+                                       tag: opportunity.stageName,
+                                       tagVariant: "highlighted",
+                                       mediaItems: products,
                                        detail: Detail(attributes: [
-                                        TypedField(value: .currency(totalAmount))
+                                        TypedField(value: .currency(amount), icon: "icon-opportunity-product")
                                        ]),
-                                       action: nil)
+                                       action: opportunityAction)
     }
 }
 

@@ -45,7 +45,7 @@ extension NetworkAdapter: Client360Adapter {
         return publisher.mapToResultViewModel(responseMap: { response in
             switch response {
             case .success(let timeline):
-                return TimelineDisplayable(timeline)
+                return TimelineDisplayable(timeline, clientID: clientId)
             case .failure(let error):
                 throw error
             }
@@ -243,8 +243,8 @@ extension Client360Displayable.Details {
 }
 
 extension TimelineDisplayable {
-    init(_ timeline: ClientTimelineV3) {
-        let sections = Section.buildSections(from: timeline.timeline)
+    init(_ timeline: ClientTimelineV3, clientID: String) {
+        let sections = Section.buildSections(from: timeline.timeline, clientID: clientID)
         self = TimelineDisplayable(sections: sections,
                                    filters: Filter.buildFilters(from: sections))
     }
@@ -292,13 +292,13 @@ extension Sequence where Iterator.Element: Hashable {
 }
 
 extension TimelineDisplayable.Section {
-    static func buildSections(from json: [ClientTimelineV3.ClientTimelineV3Timeline]) -> [Self] {
+    static func buildSections(from json: [ClientTimelineV3.ClientTimelineV3Timeline], clientID: String) -> [Self] {
         // Go through all items in the json array of timeline items and
         // for each item decide what section it belongs to, then insert it
         // into that section.
         let sections = json.reduce([Self]()) { acc, next in
             // First make sure the item is parseable, if it's not, skip it
-            guard let item = TimelineItemDisplayable(item: next) else {
+            guard let item = TimelineItemDisplayable(item: next, clientID: clientID) else {
                 return acc
             }
             // make the current accumulator mutable
@@ -407,8 +407,10 @@ extension MenuAction {
         let title = MKLocalizedString("client360.actions.opportunities.title",
                                       comment: "The title of the opportunities button in the client 360 menu")
         return MenuAction(localizedTitle: title,
-                          imageIdentifier: "pulldown-item_icon-opportunity") { _ in
-            OpportunitiesScene(clientId: clientId)
+                          imageIdentifier: "pulldown-item_icon-opportunity") { onClose in
+            OpportunityFormScene(clientId: clientId, addFromTimeLine: true) { controller in
+                onClose?(controller)
+            }
         }
     }
 

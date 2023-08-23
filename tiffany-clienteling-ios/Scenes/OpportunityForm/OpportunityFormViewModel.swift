@@ -14,7 +14,9 @@ struct GenericFormData<Object> {
     let data: Object
     let rules: FieldRuleDictionary<Object>
     
-    init(page: GenericForm.Page<Object>, data: Object, rules: FieldRuleDictionary<Object>) {
+    init(page: GenericForm.Page<Object>,
+         data: Object,
+         rules: FieldRuleDictionary<Object>) {
         self.page = page
         self.data = data
         self.rules = rules
@@ -90,6 +92,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
             let opprtunityID = try await self.adapter.upsertOpportunity(clientID: self.clientId,
                                                      opportunityId: self.opportunityID,
                                                      data: self.data.value).value
+            self.adapter.updateOpportunities(clientID: self.clientId)
             self.onDone(.save(success: true, opportunityID: opprtunityID))
         } catch {
             ToastView.show(text: Labels.opportunityCreateFailText, style: .error)
@@ -139,6 +142,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         self.opportunityDeleteTask = Task { @MainActor in
             do {
                 try await self.adapter.deleteOpportunity(opportunityID: opportunityID, clientID: self.clientId).value
+                self.adapter.updateOpportunities(clientID: self.clientId)
                 self.onDone(.delete)
             } catch {
                 ToastView.show(text: Labels.opportunityDeleteFailText, style: .error)

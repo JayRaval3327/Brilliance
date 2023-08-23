@@ -10,6 +10,7 @@ struct ClientTimelineV2: Codable, Equatable {
 
     enum ClientTimelineV2Timeline: Codable, Equatable {
         case timelineAppointmentEntry(TimelineAppointmentEntry)
+        case timelineBirthday(TimelineBirthday)
         case timelineCaseEntry(TimelineCaseEntry)
         case timelineInteractionEntry(TimelineInteractionEntry)
         case timelineNewsletterEntry(TimelineNewsletterEntry)
@@ -27,6 +28,8 @@ struct ClientTimelineV2: Codable, Equatable {
             switch discriminator {
                 case "appointment":
                     self = try .timelineAppointmentEntry(TimelineAppointmentEntry(from: decoder))
+                case "birthday":
+                    self = try .timelineBirthday(TimelineBirthday(from: decoder))
                 case "case":
                     self = try .timelineCaseEntry(TimelineCaseEntry(from: decoder))
                 case "interaction":
@@ -48,6 +51,8 @@ struct ClientTimelineV2: Codable, Equatable {
         public func encode(to encoder: Encoder) throws {
             switch self {
                 case .timelineAppointmentEntry(let wrapped):
+                    try wrapped.encode(to: encoder)
+                case .timelineBirthday(let wrapped):
                     try wrapped.encode(to: encoder)
                 case .timelineCaseEntry(let wrapped):
                     try wrapped.encode(to: encoder)

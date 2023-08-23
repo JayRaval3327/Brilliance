@@ -32,6 +32,9 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     func updateOpportunities(clientID: String?) {
+        if let clientID {
+            self.updateClientTimeline(for: clientID)
+        }
         self.updateclientOpportunities(for: clientID)
     }
     
