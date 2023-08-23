@@ -8,42 +8,48 @@
 extension NetworkAdapter: AppointmentsAdapter {
     
     func getAppointmentStoreOptions() -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error> {
-        return self.networking.getAppointmentsV1AppointmentsTerritories(topicId: "")
-            .unwrapDefaultSuccessResponse()
-            .mapToResultViewModel { territories in
-                return territories.territories.map {
-                    SelectionListItem(id: $0.id, title: $0.name)
-                }
-            }
+//        return self.networking.getAppointmentsV1AppointmentsTerritories(topicId: "")
+//            .unwrapDefaultSuccessResponse()
+//            .mapToResultViewModel { territories in
+//                return territories.territories.map {
+//                    SelectionListItem(id: $0.id, title: $0.name)
+//                }
+//            }
+        
+        return Just(.success([SelectionListItem(id: "00001", title: "New York City - 57th Street")]))
+        .delay(for: .seconds(1), scheduler: DispatchQueue.main)
+        .setFailureType(to: Error.self)
+        .eraseToAnyPublisher()
+
     }
     
-    func getAppointmentTypeOptions(storeID: String) -> AnyPublisher<Result<[MaisonKit.SelectionListItem], MaisonKit.ErrorDisplayable>, Error> {
-        return self.networking.getAppointmentsV1AppointmentsChannels()
-            .unwrapDefaultSuccessResponse()
-            .mapToResultViewModel { channels in
-                return channels.channels.map {
-                    SelectionListItem(id: $0.key.rawValue, title: $0.label)
-                }
-            }
+    func getAppointmentTypeOptions(storeID: String) -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error> {
+        return Just(.success([SelectionListItem(id: UUID().uuidString, title: "In-Store Appointment"),
+                              SelectionListItem(id: UUID().uuidString, title: "Virtual Appointment")]))
+        .delay(for: .seconds(1), scheduler: DispatchQueue.main)
+        .setFailureType(to: Error.self)
+        .eraseToAnyPublisher()
     }
     
     
     
-    func getAppointmentServiceOptions(storeID: String) -> AnyPublisher<Result<[MaisonKit.SelectionListItem], MaisonKit.ErrorDisplayable>, Error> {
-        return Just(.success([SelectionListItem(id: UUID().uuidString, title: "Product Try-on"),
-                              SelectionListItem(id: UUID().uuidString, title: "Repair"),
-                              SelectionListItem(id: UUID().uuidString, title: "Product Information"),
-                              SelectionListItem(id: UUID().uuidString, title: "Collection Discovery")]))
+    func getAppointmentServiceOptions(storeID: String) -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error> {
+        return Just(.success([SelectionListItem(id: "Sales_All", title: "Sales_All"),
+                              SelectionListItem(id: "Services", title: "Services"),
+                              SelectionListItem(id: "Celebration", title: "Celebration"),
+                              SelectionListItem(id: "Sales_L&E", title: "Sales_L&E")]))
         .delay(for: .seconds(1), scheduler: DispatchQueue.main)
         .setFailureType(to: Error.self)
         .eraseToAnyPublisher()
     }
     
     func getAvailableSlots(storeID: String, serviceID: String) -> AnyPublisher<Result<[Date : [MaisonKit.CalendarSlot]], MaisonKit.ErrorDisplayable>, Error> {
-        self.networking.getAppointmentsV1AppointmentsTerritoriesTimeslots(territoryId: storeID,
-                                                                          topicId: serviceID,
-                                                                          beginPeriod: nil,
-                                                                          endPeriod: nil)
+        return self.networking.getAppointmentsV1AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .now),
+                                                                      endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .weekOfYear, value: 1, to: Date())!))
+//        self.networking.getAppointmentsV1AppointmentsTerritoriesTimeslots(territoryId: storeID,
+//                                                                          topicId: serviceID,
+//                                                                          beginPeriod: nil,
+//                                                                          endPeriod: nil)
         .unwrapDefaultSuccessResponse()
 //        .map { $0.timeslots }
         .mapToResultViewModel { timeslots in
@@ -139,19 +145,19 @@ extension NetworkAdapter: AppointmentsAdapter {
     
      
      func createAppointment(data: BookAppointmentDisplayable) -> Future<String, ErrorDisplayable> {
-         guard let channel = ChannelKey(rawValue: data.type.id) else {
-             return Future { promise in
-                 promise(.failure(ErrorDisplayable(localizedDescription: "No correct channel found")))
-             }
-         }
+//         guard let channel = ChannelKey(rawValue: data.type.id) else {
+//             return Future { promise in
+//                 promise(.failure(ErrorDisplayable(localizedDescription: "No correct channel found")))
+//             }
+//         }
 
-         let appointmentEvent = CreateAppointmentEventBody(category: data.service.id, //TODO: Check this
+         let appointmentEvent = CreateAppointmentEventBody(category: data.service.title, //TODO: Check this
                                                            clientId: data.clientID,
                                                            comments: data.notes,
                                                            endTime: ISO8601DateTime(value: data.date.slot.endTime),
                                                            startTime: ISO8601DateTime(value: data.date.slot.startTime),
                                                            storeCode: data.store.id,
-                                                           type: data.type.id)
+                                                           type: data.type.title)
 
          return self.networking.postAppointmentsV1Appointments(body: appointmentEvent)
              .onFinished { [weak self] in
