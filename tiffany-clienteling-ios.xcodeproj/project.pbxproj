@@ -1018,6 +1018,8 @@
 		F2E5D1802A309F7F0000604D /* GenericFormSection+FormSchemaSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1722A309F7F0000604D /* GenericFormSection+FormSchemaSection.swift */; };
 		F2E5D1812A309F7F0000604D /* FormSchemaPage+toDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1732A309F7F0000604D /* FormSchemaPage+toDictionary.swift */; };
 		F2F2DCCF2A8297FA00614B24 /* TemplateSelectionAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F2DCCD2A8297F900614B24 /* TemplateSelectionAdapter.swift */; };
+		F2F46CFA2A9600FB001718A7 /* Taner Ardali - Santral Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2F46CF92A9600FB001718A7 /* Taner Ardali - Santral Regular.ttf */; };
+		F2F46CFC2A96010A001718A7 /* DashboardRefresher.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F46CFB2A96010A001718A7 /* DashboardRefresher.swift */; };
 		F2FC158E8F320714572D5369 /* AttributeMultipleValuesAdditional.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74D5A88A502FEBD86A86FA1 /* AttributeMultipleValuesAdditional.swift */; };
 		F2FED5ED2A5ABC8600ED5147 /* HapticGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2FED5EC2A5ABC8600ED5147 /* HapticGenerator.swift */; };
 		F31EA0B16A3A0E0F2A4ED770 /* RegistrationTokenResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15801B04A79ED24ED76698B3 /* RegistrationTokenResponse.swift */; };
@@ -2139,6 +2141,8 @@
 		F2E5D1722A309F7F0000604D /* GenericFormSection+FormSchemaSection.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GenericFormSection+FormSchemaSection.swift"; sourceTree = "<group>"; };
 		F2E5D1732A309F7F0000604D /* FormSchemaPage+toDictionary.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "FormSchemaPage+toDictionary.swift"; sourceTree = "<group>"; };
 		F2F2DCCD2A8297F900614B24 /* TemplateSelectionAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TemplateSelectionAdapter.swift; path = Outreach/TemplateSelectionAdapter.swift; sourceTree = "<group>"; };
+		F2F46CF92A9600FB001718A7 /* Taner Ardali - Santral Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Taner Ardali - Santral Regular.ttf"; sourceTree = "<group>"; };
+		F2F46CFB2A96010A001718A7 /* DashboardRefresher.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DashboardRefresher.swift; sourceTree = "<group>"; };
 		F2FED5EC2A5ABC8600ED5147 /* HapticGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticGenerator.swift; sourceTree = "<group>"; };
 		F4AE85F7596453CFD56C60ED /* FileUpload.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FileUpload.swift; sourceTree = "<group>"; };
 		F4E338E2D7C47E3D83042A94 /* InteractionConsultationMetadata.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InteractionConsultationMetadata.swift; sourceTree = "<group>"; };
@@ -3545,6 +3549,7 @@
 				F2C626782A40B0A3000215D0 /* LoadableClientListStore.swift */,
 				F2C6267A2A40B12C000215D0 /* ClientListSections+LoadingState.swift */,
 				F25732112A4880D100FC590E /* MKTypedValue.swift */,
+				F2F46CFB2A96010A001718A7 /* DashboardRefresher.swift */,
 			);
 			path = Networking;
 			sourceTree = "<group>";
@@ -3836,6 +3841,7 @@
 		F2BF98242A682A100006010B /* fonts */ = {
 			isa = PBXGroup;
 			children = (
+				F2F46CF92A9600FB001718A7 /* Taner Ardali - Santral Regular.ttf */,
 				F2BF98252A682A100006010B /* Avenir Next Demi Bold.ttf */,
 				F2BF98262A682A100006010B /* SF-Pro-Display-Regular.otf */,
 				F2BF98272A682A100006010B /* SF-Pro-Display-Bold.otf */,
@@ -4026,6 +4032,7 @@
 				F28F404729FAD61C00CF9D78 /* sketch.css in Resources */,
 				F28F429129FAD61D00CF9D78 /* api.json in Resources */,
 				F2B7BACA2A8A532A00CD059E /* GoogleService-Info-Staging.plist in Resources */,
+				F2F46CFA2A9600FB001718A7 /* Taner Ardali - Santral Regular.ttf in Resources */,
 				F2BF983A2A682A110006010B /* SterlingText-Roman.otf in Resources */,
 				F2BF98332A682A110006010B /* SF-Pro-Display-Bold.otf in Resources */,
 				F2BF98362A682A110006010B /* SF-Pro-Display-Semibold.otf in Resources */,
@@ -5253,6 +5260,7 @@
 				4B86E24F483AF95D5D2CB87E /* PutOpportunityProducts.swift in Sources */,
 				47D157434F5AD80556930A0F /* ColorAttribute.swift in Sources */,
 				4998B64126D11751CA8CEEC8 /* FiltersQueryParam.swift in Sources */,
+				F2F46CFC2A96010A001718A7 /* DashboardRefresher.swift in Sources */,
 				C108540F0572E3E1BA90F283 /* URLQueryEncoder.swift in Sources */,
 				BE31DF51B0305979EC38A482 /* URLEncoding+MKDefault.swift in Sources */,
 			);
