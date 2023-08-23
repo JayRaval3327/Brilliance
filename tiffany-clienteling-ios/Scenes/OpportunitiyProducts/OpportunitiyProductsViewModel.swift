@@ -29,9 +29,7 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     private let onDone: (Bool) -> Void
     private let onCancel: () -> Void
     
-    @Published private(set) var opportunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable> = .waiting
-    private var products: CurrentValueSubject<[ProductOpportunityDisplayable], Never>
-    @Published private(set) var productsTitle = "Products"
+    @Published private(set) var products: [ProductOpportunityDisplayable]
     @Published var isSaving = false
     @Published var alertContext: AlertContext?
     
@@ -46,12 +44,7 @@ final class OpportunitiyProductsViewModel: ObservableObject {
         self.opportunityID = opportunityID
         self.onCancel = onCancel
         self.onDone = onDone
-        self.products = CurrentValueSubject(products)
-        self.attachPublisher()
-    }
-    
-    private func attachPublisher() {
-        self.products.map { .found($0) }.assign(to: &self.$opportunityProducts)
+        self.products = products
     }
     
     func didTapClose() {
@@ -59,29 +52,23 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
     
     func presentAddProductScreen() {
-        self.opportunityProducts = .loading(self.products.value)
-        self.router.presentAddProductScreen(opportunityId: self.opportunityID) { [weak self] in
-            self?.onAppear()
-        } onDone: { [weak self] product, update in
+        self.router.presentAddProductScreen(opportunityId: self.opportunityID) { [weak self] product, update in
             if update, let product {
-                self?.products.value.replaceOrAppend(element: product)
+                self?.products.replaceOrAppend(element: product, compare: \.id)
             }
         }
     }
     
     func didSelectProduct(product: ProductOpportunityDisplayable) {
-        self.opportunityProducts = .loading(self.products.value)
-        self.router.pushToProductDetails(productDisplayable: product, opportunityID: opportunityID, onDone: { [weak self] product, update in
+        self.router.pushToProductDetails(productDisplayable: product,
+                                         opportunityID: self.opportunityID,
+                                         onDone: { [weak self] product, update in
             if update, let product {
-                self?.products.value.replaceOrAppend(element: product)
+                self?.products.replaceOrAppend(element: product, compare: \.id)
             }
         })
     }
-    
-    func onAppear() {
-        self.opportunityProducts = .found(self.products.value)
-    }
-    
+
     func didTapDeleteProduct(product: ProductOpportunityDisplayable) {
         let confirmButton = AlertContext.Button(title: Labels.alertProductConfirmationDeleteButtonTitle,
                                                 style: .destructive(action: { [weak self] in
@@ -94,7 +81,7 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
 
     private func deleteProductItem(item product: ProductOpportunityDisplayable) {
-        self.products.value.removeElement(element: product)
+        self.products.removeElement(element: product, compare: \.id)
     }
     
     @MainActor
@@ -105,7 +92,7 @@ final class OpportunitiyProductsViewModel: ObservableObject {
                 self.isSaving = false
             }
             _ = try await self.adapter.upsertProductsToOpportunity(opportunityID: self.opportunityID,
-                                                                   products: self.products.value.map {
+                                                                   products: self.products.map {
                 ProductAddDisplayable(sku: $0.sku,
                                       quantity: $0.getQuantity())
                 
@@ -118,15 +105,15 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
 }
 
-extension Array where Element: Equatable {
-    mutating func removeElement(element: Element) {
-        if let index = self.firstIndex(of: element) {
+extension Array {
+    mutating func removeElement<T: Equatable>(element: Element, compare keyPath: KeyPath<Element, T>) {
+        if let index = self.firstIndex(where: { $0[keyPath: keyPath] == element[keyPath: keyPath] }) {
             self.remove(at: index)
         }
     }
     
-    mutating func replaceOrAppend(element: Element) {
-        if let index = self.firstIndex(of: element) {
+    mutating func replaceOrAppend<T: Equatable>(element: Element, compare keyPath: KeyPath<Element, T>) {
+        if let index = self.firstIndex(where: { $0[keyPath: keyPath] == element[keyPath: keyPath] }) {
             self[index] = element
         } else {
             self.append(element)

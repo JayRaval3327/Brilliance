@@ -55,9 +55,3 @@ extension ProductOpportunityDisplayable {
         return .url(url)
     }
 }
-
-extension ProductOpportunityDisplayable: Equatable {
-    public static func == (lhs: ProductOpportunityDisplayable, rhs: ProductOpportunityDisplayable) -> Bool {
-        return lhs.sku == rhs.sku
-    }
-}

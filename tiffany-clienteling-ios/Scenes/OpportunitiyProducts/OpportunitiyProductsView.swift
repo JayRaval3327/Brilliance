@@ -19,7 +19,7 @@ struct OpportunitiyProductsView: View {
 
     var body: some View {
         ProductList(
-            opportunityProducts: self.viewModel.opportunityProducts,
+            opportunityProducts: .found(self.viewModel.products),
             isEditable: true,
             addButtonIconIdentifier: "icon-add",
             onDelete: viewModel.didTapDeleteProduct(product:),
@@ -29,6 +29,5 @@ struct OpportunitiyProductsView: View {
         .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .alert(alertContext: self.$viewModel.alertContext)
         .style("background")
-        .onAppear(perform: self.viewModel.onAppear)
     }
 }
