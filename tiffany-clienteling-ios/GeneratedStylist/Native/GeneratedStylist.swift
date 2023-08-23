@@ -3470,9 +3470,14 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "expandable/title") {
             $0
-                .font(Font.custom("SantralW01-SemiBold", size: 14))
+                .styleText { text in
+                    text
+                        .tracking(-0.2)
+                        .underline(true)
+                }
+                .font(Font.custom("Santral-Regular", size: 14))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
-                .lineSpacing(4)
+                .lineSpacing(6)
                 .withTextCase(.none)
         }
         stylist.addStyle(identifier: "fab/background") {
@@ -9040,11 +9045,12 @@ extension UIKitStyleContainer {
                             .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 0.2))
                     ]
                 }
-                container.addProperty(identifier: "expandible/title") {
+                container.addProperty(identifier: "expandable/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-SemiBold", size: 14)!),
-                            .textCase(.none)
+                            .font(UIFont(name: "Santral-Regular", size: 14)!),
+                            .textCase(.none),
+                            .kerning(-0.2)
                     ]
                 }
                 container.addProperty(identifier: "fab/divider/background") {

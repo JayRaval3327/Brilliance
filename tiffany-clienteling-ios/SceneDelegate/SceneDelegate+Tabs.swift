@@ -31,7 +31,11 @@ extension SceneDelegate {
     func buildDashboardTab(factory: SceneFactory) -> UIViewController {
         let scene = factory.retrieveScene(with: DashboardRouteDescriptor())
         let controller = factory.createViewController(scene)
-        return StylableNavigationController(rootViewController: controller)
+        let dashboardsController = StylableNavigationController(rootViewController: controller)
+        if let stylist {
+            self.dashboardManager = DashboardRefresher(controller: dashboardsController, stylist: stylist)
+        }
+        return dashboardsController
     }
 
     func buildSettingsTab(factory: SceneFactory) -> UIViewController {

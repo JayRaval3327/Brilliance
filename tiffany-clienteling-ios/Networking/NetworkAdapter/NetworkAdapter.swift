@@ -21,6 +21,7 @@ final class NetworkAdapter {
     let clientOpportunityProductsStore = IdentifiedAdapterStore<OpportunityProducts, String>()
     let clientSpendingBreakdownStore = IdentifiedAdapterStore<JewelleryBoxSpendingBreakdown, String>()
     let clientListStore = IdentifiedAdapterStore<ClientListJSendSuccess, String>()
+    let dashboardStore = IdentifiedAdapterStore<DashboardsV2, String>()
     var clientListStatusTask: Task<Void, Never>?
     enum NetworkLabels {
         static let generalServerError = MKLocalizedString("general-server-error", comment: "General server error to show")

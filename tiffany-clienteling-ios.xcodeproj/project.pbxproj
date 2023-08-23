@@ -975,6 +975,8 @@
 		F2E5D1802A309F7F0000604D /* GenericFormSection+FormSchemaSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1722A309F7F0000604D /* GenericFormSection+FormSchemaSection.swift */; };
 		F2E5D1812A309F7F0000604D /* FormSchemaPage+toDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1732A309F7F0000604D /* FormSchemaPage+toDictionary.swift */; };
 		F2F2DCCF2A8297FA00614B24 /* TemplateSelectionAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F2DCCD2A8297F900614B24 /* TemplateSelectionAdapter.swift */; };
+		F2F46CF62A94FA64001718A7 /* Taner Ardali - Santral Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2F46CF52A94FA64001718A7 /* Taner Ardali - Santral Regular.ttf */; };
+		F2F46CF82A95FEF4001718A7 /* DashboardRefresher.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F46CF72A95FEF4001718A7 /* DashboardRefresher.swift */; };
 		F2FED5ED2A5ABC8600ED5147 /* HapticGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2FED5EC2A5ABC8600ED5147 /* HapticGenerator.swift */; };
 		F3A0EDF3088F02EF0F94E0BB /* DashboardFilterItemDefault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 188EB57EBC04AF8BF1B7C7F3 /* DashboardFilterItemDefault.swift */; };
 		F3D66C71FC70D1879142E7EF /* TransactionsV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC7F8199019DE1274C964CF /* TransactionsV2.swift */; };
@@ -2048,6 +2050,8 @@
 		F2E5D1732A309F7F0000604D /* FormSchemaPage+toDictionary.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "FormSchemaPage+toDictionary.swift"; sourceTree = "<group>"; };
 		F2F2DCCD2A8297F900614B24 /* TemplateSelectionAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TemplateSelectionAdapter.swift; path = Outreach/TemplateSelectionAdapter.swift; sourceTree = "<group>"; };
 		F2F3FC0597A1C82E845272A0 /* Dashboard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Dashboard.swift; sourceTree = "<group>"; };
+		F2F46CF52A94FA64001718A7 /* Taner Ardali - Santral Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Taner Ardali - Santral Regular.ttf"; sourceTree = "<group>"; };
+		F2F46CF72A95FEF4001718A7 /* DashboardRefresher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardRefresher.swift; sourceTree = "<group>"; };
 		F2FED5EC2A5ABC8600ED5147 /* HapticGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticGenerator.swift; sourceTree = "<group>"; };
 		F405879BE3C22E6164F18B8E /* AEMAsset.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AEMAsset.swift; sourceTree = "<group>"; };
 		F44B419CED5E29224C4EF87A /* GetOrdersV2OrdersOrderIdOperationResponse.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GetOrdersV2OrdersOrderIdOperationResponse.swift; sourceTree = "<group>"; };
@@ -2135,7 +2139,6 @@
 				61BC17E0943C8D17C6DF7C62 /* ColorAttribute.swift */,
 				ECCD342FCDFBEACAC0D8AB9E /* FiltersQueryParam.swift */,
 			);
-			name = Aliases;
 			path = Aliases;
 			sourceTree = "<group>";
 		};
@@ -2202,7 +2205,6 @@
 				B9994E7E0F8A08034424BE1A /* URLQueryEncoder.swift */,
 				CEB01EEAB7DA0964799F7901 /* URLEncoding+MKDefault.swift */,
 			);
-			name = Sources;
 			path = Sources;
 			sourceTree = "<group>";
 		};
@@ -2351,7 +2353,6 @@
 				44004A8B04ED842347050A6F /* UsersControllerGetAllWidgets.swift */,
 				05A410A719F447EAD74D965B /* ClientsControllerUpdateClient.swift */,
 			);
-			name = Requests;
 			path = Requests;
 			sourceTree = "<group>";
 		};
@@ -2773,7 +2774,6 @@
 				D3FD2D977466CDE94647DDDF /* ClientsJSendSuccess.swift */,
 				7D7D8A355388FB5702C009D2 /* TypedValueDatetime.swift */,
 			);
-			name = Models;
 			path = Models;
 			sourceTree = "<group>";
 		};
@@ -2839,7 +2839,6 @@
 				08C104F834A73B8E994E75B1 /* BreakdownType.swift */,
 				F6659E7545A9ACF135D35EAD /* TransactionStatus.swift */,
 			);
-			name = Enums;
 			path = Enums;
 			sourceTree = "<group>";
 		};
@@ -3087,7 +3086,6 @@
 				BC239D47F19020B4435A47AD /* ProductsControllerScanProductBySKUOperationResponse.swift */,
 				7E214B26B7EC05888B742306 /* OpportunitiesControllerDeleteProductOperationResponse.swift */,
 			);
-			name = Responses;
 			path = Responses;
 			sourceTree = "<group>";
 		};
@@ -3404,6 +3402,7 @@
 				F2C626782A40B0A3000215D0 /* LoadableClientListStore.swift */,
 				F2C6267A2A40B12C000215D0 /* ClientListSections+LoadingState.swift */,
 				F25732112A4880D100FC590E /* MKTypedValue.swift */,
+				F2F46CF72A95FEF4001718A7 /* DashboardRefresher.swift */,
 			);
 			path = Networking;
 			sourceTree = "<group>";
@@ -3687,6 +3686,7 @@
 		F2BF98242A682A100006010B /* fonts */ = {
 			isa = PBXGroup;
 			children = (
+				F2F46CF52A94FA64001718A7 /* Taner Ardali - Santral Regular.ttf */,
 				F2BF98252A682A100006010B /* Avenir Next Demi Bold.ttf */,
 				F2BF98262A682A100006010B /* SF-Pro-Display-Regular.otf */,
 				F2BF98272A682A100006010B /* SF-Pro-Display-Bold.otf */,
@@ -3899,6 +3899,7 @@
 				F2BF98342A682A110006010B /* SF-Pro-Display-Medium.otf in Resources */,
 				F2BF98312A682A110006010B /* Avenir Next Demi Bold.ttf in Resources */,
 				F28F42CE29FAD61E00CF9D78 /* ConfigProd.xcconfig in Resources */,
+				F2F46CF62A94FA64001718A7 /* Taner Ardali - Santral Regular.ttf in Resources */,
 				F28F404929FAD61C00CF9D78 /* LaunchScreen.xib in Resources */,
 				F28F404629FAD61C00CF9D78 /* dark-sketch.css in Resources */,
 				F2BF98382A682A110006010B /* Santral-Regular.ttf in Resources */,
@@ -4475,6 +4476,7 @@
 				EF568D695162D39477C71A74 /* GetConsultationV1ConsultationVideoTokenOperationResponse.swift in Sources */,
 				7CFDF17232B0045C6074A1CB /* NpsControllerFindAllOperationResponse.swift in Sources */,
 				6D0B7CF4AAF69B7F7F60E3DC /* GetAppointmentsV2AppointmentsOperationResponse.swift in Sources */,
+				F2F46CF82A95FEF4001718A7 /* DashboardRefresher.swift in Sources */,
 				DF28FA7031D3D0B554947974 /* OpportunitiesControllerUpdateProductsOperationResponse.swift in Sources */,
 				2B52AA98488820CC0E129551 /* ClientListsControllerGetFormClientlistOperationResponse.swift in Sources */,
 				1226498C4FF24DB4DD203B35 /* ClientListsControllerFindOneOperationResponse.swift in Sources */,
