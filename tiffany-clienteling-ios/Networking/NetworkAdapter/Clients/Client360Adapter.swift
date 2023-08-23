@@ -434,3 +434,18 @@ protocol Sortable {
     associatedtype SortElement: Equatable
     var sortID: SortElement { get }
 }
+
+extension JSON {
+    private enum Constants {
+        static let errorsKey = "errors"
+        static let messageKey = "message"
+    }
+    func getErrorMessage() -> String? {
+        guard let errors = self.dictionaryValue[Constants.errorsKey],
+              let error = errors.arrayValue.first,
+              let message = error.dictionaryValue[Constants.messageKey] else {
+            return nil
+        }
+        return message.stringValue
+    }
+}

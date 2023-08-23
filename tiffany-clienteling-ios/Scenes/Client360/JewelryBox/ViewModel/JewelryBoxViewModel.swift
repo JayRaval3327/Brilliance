@@ -83,8 +83,9 @@ final class JewelryBoxViewModel: ObservableObject {
     }
     
     var isSortEnabled: Bool {
-        guard let purchases = self.purchases.value else { return false }
-        return !purchases.sortItems.isEmpty
+//        guard let purchases = self.purchases.value else { return false }
+//        return !purchases.sortItems.isEmpty
+        false
     }
 
     func didTapFilter(_ filter: JewelryBoxDisplayable.Filter) {
