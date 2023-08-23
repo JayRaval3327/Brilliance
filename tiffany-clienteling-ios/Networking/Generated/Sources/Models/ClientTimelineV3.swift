@@ -17,6 +17,7 @@ struct ClientTimelineV3: Codable, Equatable {
         case timelineCaseEntry(TimelineCaseEntry)
         case timelineNewsletterEntry(TimelineNewsletterEntry)
         case timelineNpsEntry(TimelineNpsEntry)
+        case timelineOpportunityEntry(TimelineOpportunityEntry)
         case timelineTransactionEntry(TimelineTransactionEntry)
 
         enum CodingKeys: String, CodingKey {
@@ -41,6 +42,8 @@ struct ClientTimelineV3: Codable, Equatable {
                     self = try .timelineNewsletterEntry(TimelineNewsletterEntry(from: decoder))
                 case "nps":
                     self = try .timelineNpsEntry(TimelineNpsEntry(from: decoder))
+                case "opportunity":
+                    self = try .timelineOpportunityEntry(TimelineOpportunityEntry(from: decoder))
                 case "standardInteraction":
                     self = try .standardInteraction(StandardInteraction(from: decoder))
                 case "transaction":
@@ -68,6 +71,8 @@ struct ClientTimelineV3: Codable, Equatable {
                 case .timelineNewsletterEntry(let wrapped):
                     try wrapped.encode(to: encoder)
                 case .timelineNpsEntry(let wrapped):
+                    try wrapped.encode(to: encoder)
+                case .timelineOpportunityEntry(let wrapped):
                     try wrapped.encode(to: encoder)
                 case .timelineTransactionEntry(let wrapped):
                     try wrapped.encode(to: encoder)

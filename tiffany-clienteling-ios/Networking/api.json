@@ -7333,6 +7333,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/TimelineCaseEntry"
+                },
+                {
+                  "$ref": "#/components/schemas/TimelineOpportunityEntry"
                 }
               ],
               "discriminator": {
@@ -7343,7 +7346,8 @@
                   "newsletter": "#/components/schemas/TimelineNewsletterEntry",
                   "appointment": "#/components/schemas/TimelineAppointmentEntry",
                   "nps": "#/components/schemas/TimelineNpsEntry",
-                  "case": "#/components/schemas/TimelineCaseEntry"
+                  "case": "#/components/schemas/TimelineCaseEntry",
+                  "opportunity": "#/components/schemas/TimelineOpportunityEntry"
                 }
               }
             }
@@ -7386,6 +7390,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/TimelineBirthday"
+                },
+                {
+                  "$ref": "#/components/schemas/TimelineOpportunityEntry"
                 }
               ],
               "discriminator": {
@@ -7399,7 +7406,8 @@
                   "appointment": "#/components/schemas/TimelineAppointmentEntry",
                   "nps": "#/components/schemas/TimelineNpsEntry",
                   "case": "#/components/schemas/TimelineCaseEntry",
-                  "birthday": "#/components/schemas/TimelineBirthday"
+                  "birthday": "#/components/schemas/TimelineBirthday",
+                  "opportunity": "#/components/schemas/TimelineOpportunityEntry"
                 }
               }
             }
@@ -11473,11 +11481,62 @@
           },
           "clientName": {
             "type": "string"
+          },
+          "createdDate": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
           }
         },
         "required": [
           "id",
           "name",
+          "closeDate"
+        ]
+      },
+      "TimelineOpportunityEntry": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "opportunity"
+            ]
+          },
+          "opportunityType": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "closeDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2022-02-01"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Price"
+          },
+          "stageName": {
+            "type": "string"
+          },
+          "lostReason": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "clientName": {
+            "type": "string"
+          },
+          "createdDate": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          }
+        },
+        "required": [
+          "id",
+          "title",
           "closeDate"
         ]
       },

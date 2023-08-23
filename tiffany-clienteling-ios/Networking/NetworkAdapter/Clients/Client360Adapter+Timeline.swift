@@ -33,11 +33,19 @@ extension TimelineItemDisplayable {
             self = .importantDateItem(id: birthday.id,
                                       date: birthday.date.value,
                                       eventName: MKLocalizedString(birthday.subject, comment: ""))
+        case .timelineOpportunityEntry(let opportunity):
+            self = .opportunityItem(id: opportunity.id,
+                                    title: opportunity.title,
+                                    date: opportunity.closeDate.value,
+                                    totalAmount: CurrencyConvertable(fractionalUnitAmount: opportunity.amount?.value ?? 0,
+                                                                     numberOfFractionalUnitsInMonetaryUnit: opportunity.amount?.divisor ?? 0,
+                                                                     currencyCode: opportunity.amount?.currency ?? "USD"),
+                                    clientName: opportunity.clientName ?? "")
         default:
             return nil
         }
     }
-
+    
     private static func buildInteractionItem(interaction: StandardInteraction) -> Self {
         switch interaction.metadata {
         case .interactionOutreachMetadata(let outreachMetadata):
@@ -81,7 +89,7 @@ extension TimelineItemDisplayable {
                                      storeName: interaction.advisorStore.name)
         }
     }
-
+    
     private static func buildManualItemAttributes(note: String?) -> [TypedField] {
         if let note, !note.isEmpty {
             return [TypedField(value: .text(lines: [note]), icon: "icon-template")]
@@ -89,7 +97,7 @@ extension TimelineItemDisplayable {
             return []
         }
     }
-
+    
     private static func buildManualDateEvent(event: ManualDateInteraction) -> Self {
         switch event.metadata {
         case .interactionPostalMetadata(let metadata):
@@ -103,7 +111,7 @@ extension TimelineItemDisplayable {
                 advisorName: event.advisorName)
         }
     }
-
+    
     private static func buildManualDateTimeEvent(event: ManualDateTimeInteraction) -> Self {
         switch event.metadata {
         case .interactionClientContactMetadata(let metadata):
@@ -135,7 +143,7 @@ extension TimelineItemDisplayable {
                 advisorName: event.advisorName)
         }
     }
-
+    
     private static func buildCuratorInteraction(_ interaction: StandardInteraction,
                                                 metadata: InteractionProductCuratorMetadata) -> Self {
         let assets = metadata.products
@@ -157,7 +165,7 @@ extension TimelineItemDisplayable {
                                      curationAssets: assets,
                                      requireConfirmation: interaction.shouldValidate)
     }
-
+    
     private static func buildAppointmentItem(appointment: TimelineAppointmentEntry) -> Self {
         switch appointment.channel {
         case .call, .video:
@@ -180,11 +188,49 @@ extension TimelineItemDisplayable {
                                      storeName: appointment.territory.name)
         }
     }
-
+    
     /// Create a `Detail` for `Newsletter` types
     private static func buildNewsletterItem(from item: TimelineNewsletterEntry) -> Self {
         return .newsletterItem(id: item.id,
                                date: item.datetime.value,
                                subject: item.subject)
     }
+    
+    private static func opportunityItem(id opportunityId: String,
+                                        title: String,
+                                        filterId: TimelineFilterID = .opportunity,
+                                        date: Date,
+                                        totalAmount: CurrencyConvertable,
+                                        clientName: String,
+                                        productImages: [ImageSource] = [],
+                                        shouldPresentDetailsPage: Bool = true) -> TimelineItemDisplayable {
+        
+//        let opportunityAction = ActionType.sceneProvider(sceneFactory: { _ in
+//            OpportunityDetailsScene(clientId: <#T##String?#>, opportunityId: <#T##String#>, onDelete: <#T##(Bool, UIViewController) -> Void#>)
+//        }, preferredPresentationStyle: .push)
+        
+        return TimelineItemDisplayable(id: opportunityId,
+                                       filterId: filterId,
+                                       date: date,
+                                       title: title,
+                                       subtitle: DateFormatter.timeOnlyFormatter.string(from: date),
+                                       footer: clientName,
+                                       mediaItems: productImages.map { .image(source: $0) },
+                                       detail: Detail(attributes: [
+                                        TypedField(value: .currency(totalAmount))
+                                       ]),
+                                       action: nil)
+    }
+}
+
+extension TimelineFilterID {
+    /// A convenience timeline filter ID for opportunity items
+    static let opportunity = TimelineFilterID(value: "opportunity")
+}
+
+extension TimelineDisplayable.Filter {
+    /// A convenience filter for the opportunity category
+    static let opportunity = Self(id: .opportunity,
+                                  name: MKLocalizedString("client360.timeline.filters.opportunity.title",
+                                                          comment: "Title for the opportunity filter type"))
 }

@@ -64,6 +64,8 @@
 "client-list.subtitle.timespan" = "Timespan";
 /* The title of the client lists screen */
 "client-lists.navigationBar.title" = "Clients";
+
+"client360.timeline.filters.opportunity.title" = "Opportunity";
 /* The title of the client 360 action for additional information */
 "client360.actions.additional-information.title" = "Client Details";
 /* The title of the jewelry box button in the client 360 menu */

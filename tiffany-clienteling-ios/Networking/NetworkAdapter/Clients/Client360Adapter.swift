@@ -273,6 +273,8 @@ extension TimelineDisplayable.Filter {
                 return .importantDate
             case .nps:
                 return .nps
+            case .opportunity:
+                return .opportunity
             default:
                 return TimelineDisplayable.Filter(id: id,
                                                   name: MKLocalizedString(id.value,
@@ -355,6 +357,8 @@ extension TimelineDisplayable.Section {
                 return entry.datetime.value
             case .timelineBirthday(let birthday):
                 return birthday.date.value
+            case .timelineOpportunityEntry(let opportunity):
+                return opportunity.createdDate?.value ?? Date()
             }
         }()
         guard datetime < Date() else {

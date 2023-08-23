@@ -11,6 +11,7 @@ struct ClientOpportunity: Codable, Equatable {
     let amount: Price?
     let clientName: String?
     let closeDate: UTCDate
+    let createdDate: ISO8601DateTimeString?
     let description: String?
     let id: String
     let lostReason: String?
@@ -22,6 +23,7 @@ struct ClientOpportunity: Codable, Equatable {
         case amount = "amount"
         case clientName = "clientName"
         case closeDate = "closeDate"
+        case createdDate = "createdDate"
         case description = "description"
         case id = "id"
         case lostReason = "lostReason"
@@ -30,10 +32,11 @@ struct ClientOpportunity: Codable, Equatable {
         case type = "type"
     }
 
-    init(amount: Price? = nil, clientName: String? = nil, closeDate: UTCDate, description: String? = nil, id: String, lostReason: String? = nil, name: String, stageName: String? = nil, type: String? = nil) {
+    init(amount: Price? = nil, clientName: String? = nil, closeDate: UTCDate, createdDate: ISO8601DateTimeString? = nil, description: String? = nil, id: String, lostReason: String? = nil, name: String, stageName: String? = nil, type: String? = nil) {
         self.amount = amount
         self.clientName = clientName
         self.closeDate = closeDate
+        self.createdDate = createdDate
         self.description = description
         self.id = id
         self.lostReason = lostReason
@@ -47,6 +50,7 @@ struct ClientOpportunity: Codable, Equatable {
         self.amount = try container.mkDecodeIfPresent(Price.self, forKey: .amount)
         self.clientName = try container.mkDecodeIfPresent(String.self, forKey: .clientName)
         self.closeDate = try container.mkDecode(UTCDate.self, forKey: .closeDate)
+        self.createdDate = try container.mkDecodeIfPresent(ISO8601DateTimeString.self, forKey: .createdDate)
         self.description = try container.mkDecodeIfPresent(String.self, forKey: .description)
         self.id = try container.mkDecode(String.self, forKey: .id)
         self.lostReason = try container.mkDecodeIfPresent(String.self, forKey: .lostReason)
