@@ -185,14 +185,12 @@ extension MemberRowDisplayable {
             }
         } ?? []
 
-        var tags = listMember.labels.map(TagFactory.init)
-        if listMember.advisorId == MaisonKitUser.currentLoggedInUser?.id {
-            tags.insert(.mine, at: 0)
-        }
+        let tags = listMember.labels.map(TagFactory.init)
         self.init(id: id,
                   title: title,
                   subtitles: memberFields,
-                  tags: tags)
+                  tags: tags,
+                  isContactable: listMember.contactable)
     }
 }
 

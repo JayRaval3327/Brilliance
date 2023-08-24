@@ -31,7 +31,13 @@ final class OpportunitiyProductsViewController: StylableViewController<Opportuni
         self.title = Labels.title
         configureLeadingBarButtons()
         configureTrailingBarButtons()
-        self.isModalInPresentation = true
+        self.configureSwipeToDismiss()
+    }
+	
+    private func configureSwipeToDismiss() {
+        self.viewModel.$isSaving
+            .weakAssign(to: \.isModalInPresentation, on: self)
+            .store(in: &self.cancellables)
     }
     
     private func configureLeadingBarButtons() {

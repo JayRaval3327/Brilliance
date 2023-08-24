@@ -14,7 +14,7 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     @Published private(set) var opportunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable> = .waiting
     
     private let router: OpportunityDetailsRouter
-    private var clientId: String
+    private var clientId: String?
     private var opportunityId: String
     private let onDelete: (_ success: Bool) -> Void
     private var task: Task<Void, Never>?
@@ -36,7 +36,7 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         static let productDeleteFailText = MKLocalizedString("opprtunity.delete.product.fail", comment: "Text to show when the product deletion fails")
     }
     
-    init(clientId: String,
+    init(clientId: String?,
          opportunityId: String,
          router: OpportunityDetailsRouter,
          onDelete: @escaping (_ result: Bool) -> Void = { _ in }) {
@@ -49,11 +49,18 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func presentEditOpportunityForm() {
-        self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId) { [weak self] didSave, opportunityID in
+        let data = self.page.value.map { page in
+            return GenericFormData(page: page, data: self.data.value, rules: self.rules)
+        }
+        self.router.presentEditOpportunityScreen(clientId: self.clientId,
+                                                 opportunityId: self.opportunityId,
+                                                 data: data) { [weak self] didSave, opportunityID in
+            guard let self else { return}
             if didSave {
                 ToastView.show(text: Labels.opportunityUpdateSuccessText, style: .success)
-                self?.opportunityId = opportunityID
-                self?.fetchForm()
+                self.opportunityId = opportunityID
+                self.fetchForm()
+                self.adapter.updateOpportunities(clientID: self.clientId)
             }
         } onDelete: { [weak self] in
             self?.onDelete(true)
@@ -71,24 +78,32 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     func presentAddProductScreen() {
         if let products = opportunityProducts.value, !products.isEmpty {
             self.router.presentOpportunityProducts(opportunityID: self.opportunityId,
-                                                   products: products) { success in
+                                                   products: products) { [weak self] success in
+                guard let self else { return }
                 if success {
-                    self.fetchProducts()
+                    self.reloadAllData()
                 }
             }
         } else {
-            self.router.presentAddProductScreen(opportunityId: opportunityId ) { _, update in
+            self.router.presentAddProductScreen(opportunityId: opportunityId ) { [weak self] _, update in
+                guard let self else { return }
                 if !update {
                     ToastView.show(text: Labels.productAddSuccessText, style: .success)
-                    self.fetchProducts()
+                    self.reloadAllData()
                 }
             }
         }
     }
     
+    private func reloadAllData() {
+        self.fetchProducts()
+        self.fetchForm()
+        self.adapter.updateOpportunities(clientID: self.clientId)
+    }
+    
     private func fetchDynamicForm() {
         self.task = Task { @MainActor in
-            let stream = self.adapter.getOpprtunityForm(clientId: self.clientId, opportunityId: self.opportunityId)
+            let stream = self.adapter.getOpprtunityForm(clientID: self.clientId, opportunityId: self.opportunityId)
                 .mapErrorToResult { .failure(ErrorDisplayable($0)) }
                 .values
             self.page = .loading(nil)

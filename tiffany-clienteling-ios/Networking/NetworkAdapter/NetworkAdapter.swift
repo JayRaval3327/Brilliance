@@ -21,6 +21,7 @@ final class NetworkAdapter {
     let clientOpportunityProductsStore = IdentifiedAdapterStore<OpportunityProducts, String>()
     let clientSpendingBreakdownStore = IdentifiedAdapterStore<JewelleryBoxSpendingBreakdown, String>()
     let clientListStore = IdentifiedAdapterStore<ClientListJSendSuccess, String>()
+    let dashboardStore = IdentifiedAdapterStore<DashboardsV2, String>()
     var clientListStatusTask: Task<Void, Never>?
     enum NetworkLabels {
         static let generalServerError = MKLocalizedString("general-server-error", comment: "General server error to show")
@@ -29,6 +30,7 @@ final class NetworkAdapter {
     private enum Constants {
         static let currencyCodeKey = "UserDefaultsCurrencyCodeKey"
         static let storeCodeKey = "UserDefaultsStoreCodeKey"
+        static let userSignatureKey = "UserDefaultsUserSignatureKey"
     }
 
     static var currentCurrencyCode: String? {
@@ -46,6 +48,15 @@ final class NetworkAdapter {
         }
         set {
             UserDefaults.standard.set(newValue, forKey: Constants.storeCodeKey)
+        }
+    }
+    
+    static var userSignature: String? {
+        get {
+            UserDefaults.standard.string(forKey: Constants.userSignatureKey)
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Constants.userSignatureKey)
         }
     }
 

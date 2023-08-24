@@ -11,7 +11,7 @@ struct CreateManualDateTimeInteraction: Codable, Equatable {
     let clientId: String
     let datetime: ISO8601DateTime
     let metadata: ManualDateTimeInteractionMetadata
-    let reason: String?
+    let reason: String
     let type: ManualDateTimeInteractionType
 
     enum CodingKeys: String, CodingKey {
@@ -22,7 +22,7 @@ struct CreateManualDateTimeInteraction: Codable, Equatable {
         case type = "type"
     }
 
-    init(clientId: String, datetime: ISO8601DateTime, metadata: ManualDateTimeInteractionMetadata, reason: String? = nil, type: ManualDateTimeInteractionType) {
+    init(clientId: String, datetime: ISO8601DateTime, metadata: ManualDateTimeInteractionMetadata, reason: String, type: ManualDateTimeInteractionType) {
         self.clientId = clientId
         self.datetime = datetime
         self.metadata = metadata
@@ -35,7 +35,7 @@ struct CreateManualDateTimeInteraction: Codable, Equatable {
         self.clientId = try container.mkDecode(String.self, forKey: .clientId)
         self.datetime = try container.mkDecode(ISO8601DateTime.self, forKey: .datetime)
         self.metadata = try container.mkDecode(ManualDateTimeInteractionMetadata.self, forKey: .metadata)
-        self.reason = try container.mkDecodeIfPresent(String.self, forKey: .reason)
+        self.reason = try container.mkDecode(String.self, forKey: .reason)
         self.type = try container.mkDecode(ManualDateTimeInteractionType.self, forKey: .type)
     }
 }

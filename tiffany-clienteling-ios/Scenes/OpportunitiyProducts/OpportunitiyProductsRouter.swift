@@ -9,7 +9,6 @@ import MaisonKit
 
 protocol OpportunitiyProductsRouter {
     func presentAddProductScreen(opportunityId: String,
-                                 onCancel: @escaping () -> Void,
                                  onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
     func pushToProductDetails(productDisplayable: ProductOpportunityDisplayable,
                               opportunityID: String,
@@ -17,12 +16,12 @@ protocol OpportunitiyProductsRouter {
 }
 
 final class DefaultOpportunitiyProductsRouter: Router<OpportunitiyProductsViewController>, OpportunitiyProductsRouter {
-    func presentAddProductScreen(opportunityId: String, onCancel: @escaping () -> Void, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void) {
+    func presentAddProductScreen(opportunityId: String,
+                                 onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void) {
         let scene = AddProductScene(opportunityId: opportunityId,
                                     performAdd: false,
                                     onCancel: { controller in
             controller.dismiss(animated: true)
-            onCancel()
         }, onDone: onDone)
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)

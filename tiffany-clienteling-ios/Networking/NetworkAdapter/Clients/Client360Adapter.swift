@@ -170,28 +170,19 @@ extension MaisonKit.Scene {
 // MARK: - Client 360
 extension Client360Displayable.JewelryBoxItem {
     init(item: BreakdownMultiValueCircularItem) {
-//        let subtitle = item.totalPrice.map {
-//            CurrencyConvertable(fractionalUnitAmount: $0.value,
-//                                numberOfFractionalUnitsInMonetaryUnit: $0.divisor,
-//                                currencyCode: $0.currency)
-//        }?.toString() ?? ""
-//        
         self.init(title: item.title.isEmpty ? Localization.Strings.notAvailable : item.title,
                   subtitle: NumberFormatter.percentFormatter.string(from: item.value as NSNumber) ?? "",
-                  icon: .styledImage(identifier: "jewelry-box"))
+                  icon: URL(string: item.icon).map { .url($0) } ?? .styledImage(identifier: ""))
     }
-}
+}   
 
 extension Client360Displayable.Header {
     fileprivate init(_ clientHeaderModel: ClientHeader) {
-        var tags = clientHeaderModel.labels?.map(TagFactory.init) ?? []
-        if clientHeaderModel.advisorId == MaisonKitUser.currentLoggedInUser?.id {
-            tags.insert(.mine, at: 0)
-        }
+        let tags = clientHeaderModel.labels?.map(TagFactory.init) ?? []
         self.init(
             clientId: clientHeaderModel.clientNumber ?? clientHeaderModel.clientId,
-            clientName: "",
-            clientLocalName: clientHeaderModel.clientName,
+            clientName: clientHeaderModel.clientName,
+            clientLocalName: clientHeaderModel.clientLocalName,
             tags: tags,
             additionalInformation: clientHeaderModel.basicInfo?.map {
                 TypedField(from: $0)
@@ -364,6 +355,8 @@ extension TimelineDisplayable.Section {
                 return entry.datetime.value
             case .timelineBirthday(let birthday):
                 return birthday.date.value
+            case .timelineOpportunityEntry(let opportunity):
+                return opportunity.closeDate.value
             }
         }()
         guard datetime < Date() else {
@@ -412,7 +405,7 @@ extension MenuAction {
         let title = MKLocalizedString("client360.actions.opportunities.title",
                                       comment: "The title of the opportunities button in the client 360 menu")
         return MenuAction(localizedTitle: title,
-                          imageIdentifier: "icon-opportunity") { _ in
+                          imageIdentifier: "pulldown-item_icon-opportunity") { _ in
             OpportunitiesScene(clientId: clientId)
         }
     }
@@ -440,4 +433,19 @@ extension Collection where Element: Sortable {
 protocol Sortable {
     associatedtype SortElement: Equatable
     var sortID: SortElement { get }
+}
+
+extension JSON {
+    private enum Constants {
+        static let errorsKey = "errors"
+        static let messageKey = "message"
+    }
+    func getErrorMessage() -> String? {
+        guard let errors = self.dictionaryValue[Constants.errorsKey],
+              let error = errors.arrayValue.first,
+              let message = error.dictionaryValue[Constants.messageKey] else {
+            return nil
+        }
+        return message.stringValue
+    }
 }

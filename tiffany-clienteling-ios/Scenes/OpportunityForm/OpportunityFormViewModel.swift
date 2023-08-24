@@ -9,13 +9,26 @@ import Combine
 import Biodag
 import MaisonKit
 
+struct GenericFormData<Object> {
+    let page: GenericForm.Page<Object>
+    let data: Object
+    let rules: FieldRuleDictionary<Object>
+    
+    init(page: GenericForm.Page<Object>, data: Object, rules: FieldRuleDictionary<Object>) {
+        self.page = page
+        self.data = data
+        self.rules = rules
+    }
+}
+
 final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private let router: OpportunityFormRouter
-    private var clientId: String
+    private var clientId: String?
     private var opportunityID: String?
     private let onCancel: () -> Void
     private let onDone: (EditResult) -> Void
+    private let genericFormData: GenericFormData<AnyFormData>?
     
     @Published private(set) var isSaving = false
     
@@ -46,7 +59,8 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     init(router: OpportunityFormRouter,
-         clientId: String,
+         clientId: String?,
+         formData: GenericFormData<AnyFormData>?,
          opportunityID: String? = nil,
          onCancel: @escaping () -> Void,
          onDone: @escaping (_ result: EditResult) -> Void = { _ in }) {
@@ -55,7 +69,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         self.clientId = clientId
         self.onCancel = onCancel
         self.onDone = onDone
-        
+        self.genericFormData = formData
         super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])), router: router)
         
     }
@@ -96,10 +110,16 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     @MainActor
     func fetchDynamicForm() async {
-        let stream = self.adapter.getOpprtunityForm(clientId: self.clientId, opportunityId: self.opportunityID)
+        let stream = self.adapter.getOpprtunityForm(clientID: self.clientId, opportunityId: self.opportunityID)
             .mapErrorToResult { .failure(ErrorDisplayable($0)) }
             .values
         self.page = .loading(nil)
+        if let genericFormData {
+            self.page = .found(genericFormData.page)
+            self.data.value = genericFormData.data
+            self.rules = genericFormData.rules
+            return
+        }
         for await result in stream {
             switch result {
             case .success(let displayable):

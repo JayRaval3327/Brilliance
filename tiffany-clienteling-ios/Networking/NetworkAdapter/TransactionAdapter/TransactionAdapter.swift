@@ -9,10 +9,31 @@ extension NetworkAdapter: TransactionAdapter {
     func getTransactionDetails(transactionId: String) -> AnyPublisher<Result<TransactionDetailsDisplayable, ErrorDisplayable>, Error> {
         let transactionId = transactionId.components(separatedBy: "@").first ?? transactionId
         return networking.transactionsControllerFindOneV2(transactionId: transactionId)
-            .unwrapDefaultSuccessResponse()
+            .unwrapResponse()
             .mapToResultViewModel { transaction in
                 return TransactionDetailsDisplayable(transaction)
             }
+    }
+}
+
+extension Publisher where Output == TransactionsControllerFindOneV2Responses {
+    func unwrapResponse() -> Publishers.TryMap<Self, TransactionV2> {
+        self.tryMap { response in
+            switch response {
+            case .status200(let response):
+                return response
+            case .internalServerError(let json),
+                    .notFoundError(let json),
+                    .badRequestError(let json),
+                    .unauthorizedError(let json):
+                if let message = json.getErrorMessage() {
+                    throw ErrorDisplayable(localizedDescription: message)
+                }
+                fallthrough
+            default:
+                throw DefaultAPIError()
+            }
+        }
     }
 }
 

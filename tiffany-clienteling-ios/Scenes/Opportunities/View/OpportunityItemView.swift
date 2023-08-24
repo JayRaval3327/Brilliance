@@ -8,55 +8,76 @@
 import SwiftUI
 import StylableSwiftUI
 import MaisonKit
-import MaisonKitUI
 
 struct OpportunityItemView: View {
+    private let clientOpportunity: OpportunityDisplayable
     
-    private let clientOpportunity: ClientOpportunity
-    private let amountWithCurrency: String
-    
-    init(clientOpportunity: ClientOpportunity) {
+    init(clientOpportunity: OpportunityDisplayable) {
         self.clientOpportunity = clientOpportunity
-        
-        amountWithCurrency = CurrencyConvertable(fractionalUnitAmount: self.clientOpportunity.amount?.value ?? 0,
-                                                 numberOfFractionalUnitsInMonetaryUnit: self.clientOpportunity.amount?.divisor ?? 0,
-                                                 currencyCode: self.clientOpportunity.amount?.currency ?? "USD").toString()
+    }
+    
+    private enum Constants {
+        static let iconWidth: CGFloat = 20
+        static let iconHeight: CGFloat = 20
+        static let padding: CGFloat = 5
+    }
+    
+    private enum Labels {
+        static let clientNameLabel = MKLocalizedString("opportunity.client.label",
+                                                       comment: "The label for the client name in the opportunity item")
     }
     
     var body: some View {
-        StylableGroup("list-row") {
-            VStack(alignment: .leading, spacing: 5.0) {
-                HStack(spacing: 5.0) {
-                    Text(verbatim: self.clientOpportunity.name)
-                        .style("title")
-                    
-                    if let tag = clientOpportunity.type {
-                        Tag(title: tag)
-                            .tagStyle(.secondary)
-                    }
-                    
-                    Spacer()
-                    MaisonKitImage(source: .styledImage(identifier: "icon-right"))
-                        .frame(width: 20, height: 20)
-                }
-                
-                if let description = clientOpportunity.type {
-                    Text(description.isEmpty ? "N/A" : description)
-                        .multilineTextAlignment(.leading)
-                        .style("body")
-                        .minimumScaleFactor(0.8)
-                }
-                
-                HStack(spacing: 5.0) {
-                    MaisonKitImage(source: .disk(name: "icon-opportunity-product", bundle: .main))
-                        .frame(width: 20, height: 20)
-                    Text(verbatim: amountWithCurrency)
-                        .style("title")
-                    Spacer()
-                }
-            }
-            .padding(.bottom, 5)
-        }
+        self.buildOpportunityView()
+            .padding([.bottom, .vertical], Constants.padding)
+            .styleAsListRow(includeDivider: true)
     }
     
+    private func buildOpportunityView() -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(spacing: 5) {
+                Text(verbatim: self.clientOpportunity.name)
+                    .style("title")
+                
+                if let tag = clientOpportunity.tag {
+                    tag.makeView().eraseToAnyView()
+                }
+                Spacer()
+                MaisonKitImage(source: .styledImage(identifier: "icon-right"))
+                    .frame(width: 20, height: 20)
+            }
+            if let description = clientOpportunity.type {
+                Text(description.isEmpty ? "N/A" : description)
+                    .multilineTextAlignment(.leading)
+                    .style("body")
+                    .minimumScaleFactor(0.8)
+            }
+            self.buildClientNameView()
+            HStack(spacing: 5) {
+                MaisonKitImage(source: .styledImage(identifier: "icon-opportunity-product"))
+                    .frame(width: Constants.iconWidth, height: Constants.iconHeight)
+                Text(verbatim: self.clientOpportunity.amount)
+                    .style("title")
+                Spacer()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func buildClientNameView() -> some View {
+        if let clientName = clientOpportunity.clientName {
+            LabeledValueView(values: [LabeledValue(label: Labels.clientNameLabel, value: clientName)])
+                .style("info-label")
+        }
+    }
+}
+
+struct OpportunityItemView_Preview: PreviewProvider {
+    static var previews: some View {
+        OpportunityItemView(clientOpportunity: .init(id: "123",
+                                                    amount: "123",
+                                                    name: "Opportunity",
+                                                    clientName: "Yona Harel"))
+            .environmentObject(Stylist.create())
+    }
 }

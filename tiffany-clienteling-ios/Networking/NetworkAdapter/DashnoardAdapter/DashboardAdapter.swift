@@ -5,13 +5,38 @@ import MaisonKit
 import Combine
 import SwiftUI
 
-extension NetworkAdapter: DashboardAdapter {
+protocol DashboardRefreshing {
+    func refreshDashboard(didFinish: @escaping () -> Void)
+}
+
+extension NetworkAdapter: DashboardAdapter, DashboardRefreshing {
     func getDashboardItems(filters: MaisonKit.SelectedFilters?) -> AnyPublisher<Result<DashboardDisplayable, ErrorDisplayable>, Error> {
-        return self.networking.dashboardsControllerGetDashboards(filters: filters.map { JSON($0) })
-            .unwrapDefaultSuccessResponse()
-            .mapToResultViewModel { dashboard in
-                return DashboardDisplayable(dashboard)
+        return self.updateDashboards(filters: filters)
+            .mapToResultViewModel { result in
+                switch result {
+                case .success(let dashboard):
+                    return DashboardDisplayable(dashboard)
+                case .failure(let failure):
+                    throw failure
+                }
             }
+    }
+
+    func refreshDashboard(didFinish: @escaping () -> Void) {
+        self.updateDashboards(didFinish: didFinish)
+    }
+    
+    @discardableResult
+    func updateDashboards(filters: MaisonKit.SelectedFilters? = nil,
+                          didFinish: (() -> Void)? = nil) -> AnyPublisher<Result<DashboardsV2, ErrorDisplayable>, Never> {
+        let publisher = self.networking
+            .dashboardsControllerGetDashboards(filters: filters.map { JSON($0) })
+            .unwrapDefaultSuccessResponse()
+            .handleEvents(receiveCompletion: { _ in
+                didFinish?()
+            })
+
+        return self.dashboardStore.update(objectID: "", from: publisher)
     }
 }
 

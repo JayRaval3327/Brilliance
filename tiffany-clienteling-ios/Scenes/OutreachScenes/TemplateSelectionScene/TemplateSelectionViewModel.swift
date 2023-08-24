@@ -114,7 +114,7 @@ final class TemplateSelectionViewModel: ObservableObject {
     
     private func handleReasonLanguageChanges(selectedLanguageID: TemplateLanguage.ID, selectedReason: String, originalData: TemplateSelectionData) -> TemplateSelectionData {
         
-        let selectedReason = originalData.availableReasons.first { $0.code == selectedReason}
+        let selectedReason = originalData.availableReasons.first { $0.code == selectedReason }
         
         // If we selected all languages, no filtering just return the original server data
         if selectedLanguageID == TemplateLanguage.allLanguages.code {
@@ -126,7 +126,7 @@ final class TemplateSelectionViewModel: ObservableObject {
         }
         // Get the templates based on the language we have chosen and the available supported template types
         let availableTemplates = originalData.availableTemplates.filter {
-            $0.languageCode == selectedLanguageId || $0.skipsFiltering
+            $0.languageCode == selectedLanguageID || $0.skipsFiltering
         }
         
         let selectedLanguage = originalData.availableLanguages.first { $0.code == selectedLanguageID }
@@ -174,8 +174,6 @@ final class TemplateSelectionViewModel: ObservableObject {
                     availableReasons: reasons,
                     selectedReason: reasons.first!
                 ))
-
-                break
             case (.failure(let templatesError), .success):
                 self?.templateData = .failed(templatesError)
             case (.success, .failure(let reasonsError)):

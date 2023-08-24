@@ -87,7 +87,7 @@ final class AlertPresenter {
         if let actions {
             for action in actions {
                 controller.addAction(UIAlertAction(title: action.title,
-                                                   style: .default) { _ in
+                                                   style: action.style) { _ in
                     self.handleActionType(actionType: action.type)
                 })
             }

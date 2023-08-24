@@ -8,9 +8,9 @@ import MaisonKit
 
 struct OpportunitiesScene: Scene {
 
-    private let clientId: String
+    private let clientId: String?
     
-    init(clientId: String) {
+    init(clientId: String? = nil) {
         self.clientId = clientId
     }
     
