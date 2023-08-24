@@ -123,6 +123,7 @@
 		2831A22D4BB07407DF51510D /* PreferencesControllerCreatePreferenceOperationResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37BF3A452670D1C7D15D11CE /* PreferencesControllerCreatePreferenceOperationResponse.swift */; };
 		286A04B67695D9F42863AA8F /* PutConsultationV2ConsultationConnectLinksExternalId.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FDDFA331529C06F756800B5 /* PutConsultationV2ConsultationConnectLinksExternalId.swift */; };
 		28865735A1A8423AB64AFA68 /* ClientelingAPIsAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60D45D896934066F6BD4509E /* ClientelingAPIsAPI.swift */; };
+		291B57102A97E33F00F87C9B /* GoogleService-Info-Staff.plist in Resources */ = {isa = PBXBuildFile; fileRef = 291B570F2A97E33F00F87C9B /* GoogleService-Info-Staff.plist */; };
 		293D68D54E84C3C6E848BC6B /* AppointmentEventDetail1.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31B1B4C8F6C8A0614D2390EE /* AppointmentEventDetail1.swift */; };
 		295997E6C2B04E5C292E197D /* OpportunitiesControllerGetFormSchemaByResourceId.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB484A9B48BC6860CB221149 /* OpportunitiesControllerGetFormSchemaByResourceId.swift */; };
 		298EAC0A98A48C4FE3728B78 /* FormFieldDependentMultiPicklistValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB63808862046F7A86A5E4B2 /* FormFieldDependentMultiPicklistValue.swift */; };
@@ -985,7 +986,6 @@
 		F2CC81D22A2F51AE0030DC17 /* NotesAndPreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CC81CD2A2F51AE0030DC17 /* NotesAndPreferencesView.swift */; };
 		F2CC81D32A2F51AE0030DC17 /* NotesAndPreferencesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CC81CF2A2F51AE0030DC17 /* NotesAndPreferencesViewModel.swift */; };
 		F2D8AD3E2A57108C006683E7 /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D8AD3D2A57108C006683E7 /* ImageCache.swift */; };
-		F2E570DB2A8D45620074FA8A /* GoogleService-Info-Staff.plist in Resources */ = {isa = PBXBuildFile; fileRef = F2E570DA2A8D45620074FA8A /* GoogleService-Info-Staff.plist */; };
 		F2E570DD2A8E053C0074FA8A /* MemberRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E570DC2A8E053C0074FA8A /* MemberRowView.swift */; };
 		F2E5D1742A309F7F0000604D /* GenericFormFieldRule+FormFieldRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1662A309F7F0000604D /* GenericFormFieldRule+FormFieldRule.swift */; };
 		F2E5D1752A309F7F0000604D /* FormSchemaField+Title.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1672A309F7F0000604D /* FormSchemaField+Title.swift */; };
@@ -1179,6 +1179,7 @@
 		26B697CDD8F9F17EE83B8154 /* InteractionsControllerDeleteV3.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InteractionsControllerDeleteV3.swift; sourceTree = "<group>"; };
 		28481DAFA5FAACAC7422B728 /* AppointmentConsultation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppointmentConsultation.swift; sourceTree = "<group>"; };
 		286ECEB6D5362D23A35D6232 /* ClientListFilter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClientListFilter.swift; sourceTree = "<group>"; };
+		291B570F2A97E33F00F87C9B /* GoogleService-Info-Staff.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Staff.plist"; sourceTree = "<group>"; };
 		293C7D7A4FBED066E62E485C /* ClientsControllerFindOutreachOne.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClientsControllerFindOutreachOne.swift; sourceTree = "<group>"; };
 		29F0F99736F0CF45E8275C6C /* FormFieldAndOperator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FormFieldAndOperator.swift; sourceTree = "<group>"; };
 		2A0AF0C8C694A0901082753B /* StandardInteractionType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StandardInteractionType.swift; sourceTree = "<group>"; };
@@ -2073,7 +2074,6 @@
 		F2CC81CD2A2F51AE0030DC17 /* NotesAndPreferencesView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesView.swift; sourceTree = "<group>"; };
 		F2CC81CF2A2F51AE0030DC17 /* NotesAndPreferencesViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesViewModel.swift; sourceTree = "<group>"; };
 		F2D8AD3D2A57108C006683E7 /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
-		F2E570DA2A8D45620074FA8A /* GoogleService-Info-Staff.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info-Staff.plist"; path = "../../../../../../../Downloads/GoogleService-Info-Staff.plist"; sourceTree = "<group>"; };
 		F2E570DC2A8E053C0074FA8A /* MemberRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberRowView.swift; sourceTree = "<group>"; };
 		F2E5D1662A309F7F0000604D /* GenericFormFieldRule+FormFieldRule.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GenericFormFieldRule+FormFieldRule.swift"; sourceTree = "<group>"; };
 		F2E5D1672A309F7F0000604D /* FormSchemaField+Title.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "FormSchemaField+Title.swift"; sourceTree = "<group>"; };
@@ -3644,7 +3644,7 @@
 		F28F402F29FAD61C00CF9D78 /* Dev */ = {
 			isa = PBXGroup;
 			children = (
-				F2E570DA2A8D45620074FA8A /* GoogleService-Info-Staff.plist */,
+				291B570F2A97E33F00F87C9B /* GoogleService-Info-Staff.plist */,
 				F23BF4D52A5704EF00130F38 /* GoogleService-Info-Dev.plist */,
 				F28F403029FAD61C00CF9D78 /* ConfigDev.xcconfig */,
 			);
@@ -3957,6 +3957,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				291B57102A97E33F00F87C9B /* GoogleService-Info-Staff.plist in Resources */,
 				F28F404729FAD61C00CF9D78 /* sketch.css in Resources */,
 				F2A6869F2A97B2F800AB06F1 /* Avenir Next Regular.ttf in Resources */,
 				F28F404529FAD61C00CF9D78 /* is-css.css in Resources */,
@@ -3988,7 +3989,6 @@
 				F221EBAC2A02878A005355F6 /* GoogleService-Info-Prod.plist in Resources */,
 				F23BF4D62A5704EF00130F38 /* GoogleService-Info-Dev.plist in Resources */,
 				F2A686982A97B2F800AB06F1 /* SF-Pro-Display-Regular.otf in Resources */,
-				F2E570DB2A8D45620074FA8A /* GoogleService-Info-Staff.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -5357,7 +5357,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.0.27;
+				MARKETING_VERSION = 1.0.28;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios.staging";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -5560,7 +5560,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.0.27;
+				MARKETING_VERSION = 1.0.28;
 				PRODUCT_BUNDLE_IDENTIFIER = com.balink.brilliance.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -5606,7 +5606,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.0.27;
+				MARKETING_VERSION = 1.0.28;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -5795,7 +5795,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.0.27;
+				MARKETING_VERSION = 1.0.28;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tiffany.brilliance.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -5948,7 +5948,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.0.27;
+				MARKETING_VERSION = 1.0.28;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tiffany.brilliance.staff;
 				PRODUCT_NAME = "$(TARGET_NAME)";
