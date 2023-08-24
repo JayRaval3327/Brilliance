@@ -15,12 +15,12 @@ struct OpportunityFormScene: Scene {
     private let onDone: (_ didSave: Bool, _ opportunityID: String) -> Void
     private let onDelete: () -> Void
     private let data: GenericFormData<AnyFormData>?
-    private let addFromTimeLine: Bool
+    private let isAddingFromTimeline: Bool
     
     init(clientId: String?,
          opportunityId: String? = nil,
          data: GenericFormData<AnyFormData>? = nil,
-         addFromTimeLine: Bool = false,
+         isAddingFromTimeline: Bool = false,
          onCancel: @escaping ((UIViewController) -> Void) = { _ in },
          onDone: @escaping (_ didSave: Bool, _ opportunityID: String) -> Void = { _, _ in },
          onDelete: @escaping () -> Void = {}) {
@@ -30,7 +30,7 @@ struct OpportunityFormScene: Scene {
         self.onDone = onDone
         self.onDelete = onDelete
         self.data = data
-        self.addFromTimeLine = addFromTimeLine
+        self.isAddingFromTimeline = isAddingFromTimeline
     }
 
     func createViewController() -> OpportunityFormViewController {
@@ -48,6 +48,7 @@ struct OpportunityFormScene: Scene {
         
         let viewModel = OpportunityFormViewModel(router: router,
                                                  clientId: self.clientId,
+                                                 isAddingFromTimeline: self.isAddingFromTimeline,
                                                  formData: self.data,
                                                  opportunityID: self.opportunityId,
                                                  onCancel: onCancelAction) { [weak controller] result in
@@ -55,7 +56,7 @@ struct OpportunityFormScene: Scene {
                 switch result {
                 case .save(success: let success, opportunityID: let opportunityID):
                     self.onDone(success, opportunityID)
-                    if self.addFromTimeLine { onCancelAction() }
+                    if self.isAddingFromTimeline { onCancelAction() }
                 case .delete:
                     self.onDelete()
                 }

@@ -219,7 +219,8 @@ extension TimelineItemDisplayable {
                                        tagVariant: "highlighted",
                                        mediaItems: products,
                                        detail: Detail(attributes: [
-                                        TypedField(value: .currency(amount), icon: "icon-opportunity-product")
+                                        TypedField(value: .text(lines: [opportunity.opportunityType ?? ""])),
+                                        TypedField(value: .currency(amount))
                                        ]),
                                        action: opportunityAction)
     }

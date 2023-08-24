@@ -73,8 +73,7 @@
 /* The title of the notes and preferences button in the client 360 menu */
 "client360.actions.notes-and-preferences.title" = "client360.actions.notes-and-preferences.title";
 /* The title of the opportunities button in the client 360 menu */
-//"client360.actions.opportunities.title" = "Opportunities";
-"client360.actions.opportunities.title" = "New Opportunity";
+"client360.actions.opportunities.title" = "Add Opportunity";
 /* Text to show when the preference was created successfully */
 "client360.notes-and-preferences.create.success" = "Created preference successfully";
 /* Text to show when the preference was deleted successfully */

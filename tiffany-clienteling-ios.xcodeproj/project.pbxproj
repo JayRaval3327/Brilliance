@@ -800,7 +800,7 @@
 		93B212F12A6EBCFD00FADC18 /* OpportunitiesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212BD2A6EBCFC00FADC18 /* OpportunitiesView.swift */; };
 		93B212F22A6EBCFD00FADC18 /* OpportunitiesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212BE2A6EBCFC00FADC18 /* OpportunitiesViewModel.swift */; };
 		93B212F32A6EBCFD00FADC18 /* ProductAddDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212BF2A6EBCFC00FADC18 /* ProductAddDisplayable.swift */; };
-		93B212F42A6EBCFD00FADC18 /* OpportunitiesAdapterProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212C02A6EBCFC00FADC18 /* OpportunitiesAdapterProtocol.swift */; };
+		93B212F42A6EBCFD00FADC18 /* OpportunitiesAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212C02A6EBCFC00FADC18 /* OpportunitiesAdapter.swift */; };
 		93B212F52A6EBCFD00FADC18 /* OpportunityItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212C22A6EBCFC00FADC18 /* OpportunityItemView.swift */; };
 		93B212F62A6EBCFD00FADC18 /* OpportunitiesRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212C32A6EBCFC00FADC18 /* OpportunitiesRouter.swift */; };
 		93B212F72A6EBCFD00FADC18 /* OpportunitiesScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B212C42A6EBCFC00FADC18 /* OpportunitiesScene.swift */; };
@@ -1839,7 +1839,7 @@
 		93B212BD2A6EBCFC00FADC18 /* OpportunitiesView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesView.swift; sourceTree = "<group>"; };
 		93B212BE2A6EBCFC00FADC18 /* OpportunitiesViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesViewModel.swift; sourceTree = "<group>"; };
 		93B212BF2A6EBCFC00FADC18 /* ProductAddDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductAddDisplayable.swift; sourceTree = "<group>"; };
-		93B212C02A6EBCFC00FADC18 /* OpportunitiesAdapterProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesAdapterProtocol.swift; sourceTree = "<group>"; };
+		93B212C02A6EBCFC00FADC18 /* OpportunitiesAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesAdapter.swift; sourceTree = "<group>"; };
 		93B212C22A6EBCFC00FADC18 /* OpportunityItemView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunityItemView.swift; sourceTree = "<group>"; };
 		93B212C32A6EBCFC00FADC18 /* OpportunitiesRouter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesRouter.swift; sourceTree = "<group>"; };
 		93B212C42A6EBCFC00FADC18 /* OpportunitiesScene.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesScene.swift; sourceTree = "<group>"; };
@@ -3033,7 +3033,6 @@
 				93B212BD2A6EBCFC00FADC18 /* OpportunitiesView.swift */,
 				93B212BE2A6EBCFC00FADC18 /* OpportunitiesViewModel.swift */,
 				93B212BF2A6EBCFC00FADC18 /* ProductAddDisplayable.swift */,
-				93B212C02A6EBCFC00FADC18 /* OpportunitiesAdapterProtocol.swift */,
 				93B212C32A6EBCFC00FADC18 /* OpportunitiesRouter.swift */,
 				93B212C42A6EBCFC00FADC18 /* OpportunitiesScene.swift */,
 				93B212C52A6EBCFC00FADC18 /* OpportunitiesViewController.swift */,
@@ -3420,6 +3419,7 @@
 		F28F3FBD29FAD61C00CF9D78 /* NetworkAdapter */ = {
 			isa = PBXGroup;
 			children = (
+				93B212C02A6EBCFC00FADC18 /* OpportunitiesAdapter.swift */,
 				F28F3FBE29FAD61C00CF9D78 /* Clients */,
 				F28F3FCF29FAD61C00CF9D78 /* UserAdapter */,
 				F28F3FD129FAD61C00CF9D78 /* SettingsAdapter.swift */,
@@ -4624,7 +4624,7 @@
 				930E73472A969B0F00DF0C09 /* ManualDateTimeInteraction.swift in Sources */,
 				930E71F02A969B0F00DF0C09 /* InteractionOutreachMetadata.swift in Sources */,
 				F29F85592A24AAAE007F8938 /* NotesAndPreferencesViewController.swift in Sources */,
-				93B212F42A6EBCFD00FADC18 /* OpportunitiesAdapterProtocol.swift in Sources */,
+				93B212F42A6EBCFD00FADC18 /* OpportunitiesAdapter.swift in Sources */,
 				F2E5D17B2A309F7F0000604D /* FormFieldTextValueUiVariation+keyboardType.swift in Sources */,
 				930E72622A969B0F00DF0C09 /* ClientListsResult.swift in Sources */,
 				930E73592A969B1000DF0C09 /* DashboardFilterItemDefault.swift in Sources */,

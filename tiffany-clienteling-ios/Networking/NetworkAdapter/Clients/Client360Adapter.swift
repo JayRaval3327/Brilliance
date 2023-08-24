@@ -407,8 +407,8 @@ extension MenuAction {
         let title = MKLocalizedString("client360.actions.opportunities.title",
                                       comment: "The title of the opportunities button in the client 360 menu")
         return MenuAction(localizedTitle: title,
-                          imageIdentifier: "pulldown-item_icon-opportunity") { onClose in
-            OpportunityFormScene(clientId: clientId, addFromTimeLine: true) { controller in
+                          imageIdentifier: "pulldown-item_icon-opportunity", preferredPresentationStyle: .modal) { onClose in
+            OpportunityFormScene(clientId: clientId, isAddingFromTimeline: true) { controller in
                 onClose?(controller)
             }
         }
