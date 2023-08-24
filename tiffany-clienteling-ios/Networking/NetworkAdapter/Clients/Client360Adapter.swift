@@ -172,7 +172,7 @@ extension Client360Displayable.JewelryBoxItem {
     init(item: BreakdownMultiValueCircularItem) {
         self.init(title: item.title.isEmpty ? Localization.Strings.notAvailable : item.title,
                   subtitle: NumberFormatter.percentFormatter.string(from: item.value as NSNumber) ?? "",
-                  icon: URL(string: item.icon).map { .url($0) } ?? .styledImage(identifier: ""))
+                  icon: URL(string: item.icon + "?fmt=png-alpha").map { .url($0) } ?? .styledImage(identifier: ""))
     }
 }   
 
@@ -355,7 +355,7 @@ extension TimelineDisplayable.Section {
                 return entry.datetime.value
             case .timelineBirthday(let birthday):
                 return birthday.date.value
-            case .clientOpportunity(let opportunity):
+            case .timelineOpportunityEntry(let opportunity):
                 return opportunity.closeDate.value
             }
         }()

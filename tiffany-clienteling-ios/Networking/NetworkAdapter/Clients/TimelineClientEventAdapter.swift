@@ -100,7 +100,7 @@ extension NetworkAdapter: TimelineClientEventAdapter {
         let interactionDate = date
         var interactionDateTime = Date()
         let comment: String? = data.getData(forKey: FormFieldKeys.comment)
-
+        let reason: String = data.reason
         if eventType.hasTime {
             guard let time: Date = data.getData(forKey: FormFieldKeys.time) else {
                 return Just(.failure(ErrorDisplayable(localizedDescription: "No enough data"))) // Shouldn't happen
@@ -115,6 +115,7 @@ extension NetworkAdapter: TimelineClientEventAdapter {
                                                                   clientID: clientID,
                                                                   interactionDate: interactionDate,
                                                                   interactionDateTime: interactionDateTime,
+                                                                  reason: reason,
                                                                   comment: comment)
         return self.networking.interactionsControllerCreateV3(body: createInteractionData)
             .unwrapDefaultSuccessResponse()
@@ -220,6 +221,7 @@ extension NetworkAdapter {
                                   clientID: String,
                                   interactionDate: Date,
                                   interactionDateTime: Date,
+                                  reason: String,
                                   comment: String?) -> CreateInteractionV3 {
         switch eventType {
         case .postal:
@@ -227,24 +229,28 @@ extension NetworkAdapter {
                 clientId: clientID,
                 date: .init(value: interactionDate),
                 metadata: .interactionPostalMetadata(InteractionPostalMetadata(context: .postal, note: comment)),
+                reason: reason,
                 type: .manualDateInteraction))
         case .clientContact:
             return .createManualDateTimeInteraction(CreateManualDateTimeInteraction(
                 clientId: clientID,
                 datetime: .init(value: interactionDateTime),
                 metadata: .interactionClientContactMetadata(InteractionClientContactMetadata(context: .clientContact, note: comment)),
+                reason: reason,
                 type: .manualDateTimeInteraction))
         case .storeVisit:
             return .createManualDateTimeInteraction(CreateManualDateTimeInteraction(
                 clientId: clientID,
                 datetime: .init(value: interactionDateTime),
                 metadata: .interactionStoreVisitMetadata(InteractionStoreVisitMetadata(context: .storeVisit, note: comment)),
+                reason: reason,
                 type: .manualDateTimeInteraction))
         case .storePickup:
             return .createManualDateTimeInteraction(CreateManualDateTimeInteraction(
                 clientId: clientID,
                 datetime: .init(value: interactionDateTime),
                 metadata: .interactionVisitPickUpMetadata(InteractionVisitPickUpMetadata(context: .visitPickUp, note: comment)),
+                reason: reason,
                 type: .manualDateTimeInteraction))
         }
     }

@@ -3554,6 +3554,45 @@
         ]
       }
     },
+    "/dashboards/v1/dashboards/refresh": {
+      "get": {
+        "operationId": "DashboardsController_refreshDashboards",
+        "summary": "Return refreshed dashboards",
+        "description": "Get Refreshed dashboards.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filtersQueryParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardsV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Dashboards"
+        ]
+      }
+    },
     "/dcm/v1/link/url": {
       "post": {
         "operationId": "LinkController_buildUniqueUrl",
@@ -7784,6 +7823,12 @@
                 },
                 {
                   "$ref": "#/components/schemas/TimelineCaseEntry"
+                },
+                {
+                  "$ref": "#/components/schemas/TimelineBirthday"
+                },
+                {
+                  "$ref": "#/components/schemas/TimelineOpportunityEntry"
                 }
               ],
               "discriminator": {
@@ -7794,7 +7839,9 @@
                   "newsletter": "#/components/schemas/TimelineNewsletterEntry",
                   "appointment": "#/components/schemas/TimelineAppointmentEntry",
                   "nps": "#/components/schemas/TimelineNpsEntry",
-                  "case": "#/components/schemas/TimelineCaseEntry"
+                  "case": "#/components/schemas/TimelineCaseEntry",
+                  "birthday": "#/components/schemas/TimelineBirthday",
+                  "opportunity": "#/components/schemas/TimelineOpportunityEntry"
                 }
               }
             }
@@ -7839,7 +7886,7 @@
                   "$ref": "#/components/schemas/TimelineBirthday"
                 },
                 {
-                  "$ref": "#/components/schemas/ClientOpportunity"
+                  "$ref": "#/components/schemas/TimelineOpportunityEntry"
                 }
               ],
               "discriminator": {
@@ -7854,7 +7901,7 @@
                   "nps": "#/components/schemas/TimelineNpsEntry",
                   "case": "#/components/schemas/TimelineCaseEntry",
                   "birthday": "#/components/schemas/TimelineBirthday",
-                  "opportunity": "#/components/schemas/ClientOpportunity"
+                  "opportunity": "#/components/schemas/TimelineOpportunityEntry"
                 }
               }
             }
@@ -9502,6 +9549,7 @@
           }
         },
         "required": [
+          "reason",
           "clientId",
           "type",
           "datetime",
@@ -9533,6 +9581,7 @@
           }
         },
         "required": [
+          "reason",
           "clientId",
           "type",
           "datetime",
@@ -9563,6 +9612,7 @@
           }
         },
         "required": [
+          "reason",
           "clientId",
           "type",
           "date",
@@ -11928,11 +11978,71 @@
           },
           "createdDate": {
             "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "skuImages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
           "id",
           "name",
+          "closeDate"
+        ]
+      },
+      "TimelineOpportunityEntry": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "opportunity"
+            ]
+          },
+          "opportunityType": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "closeDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2022-02-01"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Price"
+          },
+          "stageName": {
+            "type": "string"
+          },
+          "lostReason": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "clientName": {
+            "type": "string"
+          },
+          "createdDate": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "skuImages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
           "closeDate"
         ]
       },
@@ -12004,9 +12114,7 @@
             "example": "The subject of the newsletter"
           },
           "date": {
-            "type": "string",
-            "format": "date",
-            "example": "2020-07-23T00:00:00.000Z"
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
           "type": {
             "type": "string",

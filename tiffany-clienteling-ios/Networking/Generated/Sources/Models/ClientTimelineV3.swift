@@ -9,7 +9,6 @@ import Foundation
 struct ClientTimelineV3: Codable, Equatable {
 
     enum ClientTimelineV3Timeline: Codable, Equatable {
-        case clientOpportunity(ClientOpportunity)
         case manualDateInteraction(ManualDateInteraction)
         case manualDateTimeInteraction(ManualDateTimeInteraction)
         case standardInteraction(StandardInteraction)
@@ -18,6 +17,7 @@ struct ClientTimelineV3: Codable, Equatable {
         case timelineCaseEntry(TimelineCaseEntry)
         case timelineNewsletterEntry(TimelineNewsletterEntry)
         case timelineNpsEntry(TimelineNpsEntry)
+        case timelineOpportunityEntry(TimelineOpportunityEntry)
         case timelineTransactionEntry(TimelineTransactionEntry)
 
         enum CodingKeys: String, CodingKey {
@@ -43,7 +43,7 @@ struct ClientTimelineV3: Codable, Equatable {
                 case "nps":
                     self = try .timelineNpsEntry(TimelineNpsEntry(from: decoder))
                 case "opportunity":
-                    self = try .clientOpportunity(ClientOpportunity(from: decoder))
+                    self = try .timelineOpportunityEntry(TimelineOpportunityEntry(from: decoder))
                 case "standardInteraction":
                     self = try .standardInteraction(StandardInteraction(from: decoder))
                 case "transaction":
@@ -56,8 +56,6 @@ struct ClientTimelineV3: Codable, Equatable {
 
         public func encode(to encoder: Encoder) throws {
             switch self {
-                case .clientOpportunity(let wrapped):
-                    try wrapped.encode(to: encoder)
                 case .manualDateInteraction(let wrapped):
                     try wrapped.encode(to: encoder)
                 case .manualDateTimeInteraction(let wrapped):
@@ -73,6 +71,8 @@ struct ClientTimelineV3: Codable, Equatable {
                 case .timelineNewsletterEntry(let wrapped):
                     try wrapped.encode(to: encoder)
                 case .timelineNpsEntry(let wrapped):
+                    try wrapped.encode(to: encoder)
+                case .timelineOpportunityEntry(let wrapped):
                     try wrapped.encode(to: encoder)
                 case .timelineTransactionEntry(let wrapped):
                     try wrapped.encode(to: encoder)

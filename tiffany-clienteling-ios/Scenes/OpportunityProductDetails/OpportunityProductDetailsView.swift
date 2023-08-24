@@ -23,6 +23,7 @@ struct OpportunityProductDetailsView: View {
         static let lineDescription = MKLocalizedString("opportunity.product.details.line.description.title", comment: "Title For Line description")
         static let salesPrice = MKLocalizedString("opportunity.product.details.sales.price.title", comment: "Title For Sales Price")
         static let totalPrice = MKLocalizedString("opportunity.product.details.total.price.title", comment: "Title For Total Price")
+        static let quantityLabel = MKLocalizedString("opportunities.product.quantity", comment: "quantity of items label")
     }
     
     var body: some View {
@@ -79,8 +80,9 @@ struct OpportunityProductDetailsView: View {
                 MKStepper(value: self.$viewModel.quantity, range: 1...Int.max)
                 Spacer()
                 StylableGroup("info") {
-                    Text("Quantity").style("subtitle")
-                    Text("\(viewModel.quantity)").style("title")
+                    Text.subtitle(Labels.quantityLabel)
+                    Text(self.viewModel.quantity, format: .number)
+                        .style("title")
                 }
             }
             .frame(height: 30)
