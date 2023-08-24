@@ -1049,6 +1049,36 @@ extension ClientelingAPIsAPI {
             .eraseToAnyPublisher()
     }
 
+    /// @summary Return refreshed dashboards
+    /// @description Get Refreshed dashboards.
+    func dashboardsControllerRefreshDashboards(filters: JSON?) -> AnyPublisher<DashboardsControllerRefreshDashboardsResponses, MoyaError> {
+        let target = DashboardsControllerRefreshDashboards(filters: filters)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(DashboardsV2.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
     /// @summary Unregister agent's token(s) when the user logs out of the app.
     /// @description Unregister agent's tokens when the user logs out of the app (Sightcall).
     func deleteConsultationV1ConsultationVideoToken() -> AnyPublisher<DeleteConsultationV1ConsultationVideoTokenResponses, MoyaError> {
