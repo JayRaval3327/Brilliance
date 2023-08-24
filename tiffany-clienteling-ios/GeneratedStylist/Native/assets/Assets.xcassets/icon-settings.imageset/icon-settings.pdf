@@ -6,12 +6,6 @@
 /ca 1
 >>
 endobj
-9 0 obj
-<<
-/Type /ExtGState
-/CA 1
->>
-endobj
 7 0 obj
 <<
 /Type /Page
@@ -26,34 +20,33 @@ endobj
 /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /ExtGState <<
 /Gs1 8 0 R
-/Gs2 9 0 R
 >>
 >>
 endobj
 5 0 obj
 <<
-/Length 381
+/Length 187
 /Filter /FlateDecode
 >>
 stream
-xœÕRMKA½çWä˜NfçóÚ
-AA{ğ V±J[(ú÷M2³mÑ“Gvò&yù˜}Ãèd]±lŞá¸‡#°¹Ú.Ç#(ØƒW³SãÕv³…G<üNù³cqıúù>¾>¬—8Nà(ºXŠ¢¯9§€JÈ—Î¢.©$ŸCtµ¸¡â4`±ß¦Ë’«]Âáfu§q¯qG	¿€ŞJğC¾xzÎp@OAîÌ‘j5ÌYØ7”p™ªGNä*VŠÈX‘Åƒ¤n-]¡Ìse¥ª•hÁ*‹7b”»Yx„Æ×_-‰É\’7Ì,[Ğ“!ë« ÓP°ÑŠÍefÔIÀ\éDKsf:3ÚĞ2ËÜÂîeı?-Ù]ˆi“NşÎ,'‡YO%Í‚ŠcVÔb&©!Õ´ƒó›°gr~0¡ëªmº°Ò»+kS¨´T[›‡eÌ@56,ÔØ&ˆäÔ¥4i‡mh	fõ–ÇÕi†‚k/ÖhÚ ÷<kÛÖ7Î§ĞÓ
+xœ¥KÂ †÷s
+. e(º5&]ëÆ*&´ICâù^­Ñ¥!áÿ˜>@&h6)˜›aÌ¥²Sáë¸B‚dŠB¦¬ááÆ–ß+ÿºóôzºé:˜‹ù‚E·@7FdŠ¡äGúö…B¦>“jàAs9°E£ª@êÛ¹[Ùjn†Ík7¯mº:ĞÜÔ°ÅLTÕÃ»Wq$YšÓ…B%H5ò`Èœ×9CNCijz¸Ãåc½õZˆ
 endstream
+endobj
+10 0 obj
+(PDFKit)
 endobj
 11 0 obj
 (PDFKit)
 endobj
 12 0 obj
-(PDFKit)
+(D:20230824162831Z)
 endobj
-13 0 obj
-(D:20230824154153Z)
-endobj
-10 0 obj
+9 0 obj
 <<
-/Producer 11 0 R
-/Creator 12 0 R
-/CreationDate 13 0 R
+/Producer 10 0 R
+/Creator 11 0 R
+/CreationDate 12 0 R
 >>
 endobj
 4 0 obj
@@ -83,28 +76,27 @@ endobj
 >>
 endobj
 xref
-0 14
+0 13
 0000000000 65535 f 
-0000001009 00000 n 
-0000001066 00000 n 
-0000000947 00000 n 
-0000000926 00000 n 
-0000000311 00000 n 
-0000000205 00000 n 
-0000000103 00000 n 
-0000000015 00000 n 
+0000000759 00000 n 
+0000000816 00000 n 
+0000000697 00000 n 
+0000000676 00000 n 
+0000000256 00000 n 
+0000000161 00000 n 
 0000000059 00000 n 
-0000000850 00000 n 
-0000000764 00000 n 
-0000000789 00000 n 
-0000000814 00000 n 
+0000000015 00000 n 
+0000000601 00000 n 
+0000000515 00000 n 
+0000000540 00000 n 
+0000000565 00000 n 
 trailer
 <<
-/Size 14
+/Size 13
 /Root 3 0 R
-/Info 10 0 R
-/ID [<b75e24db5624e6e3e166a4ffb6c5df3b> <b75e24db5624e6e3e166a4ffb6c5df3b>]
+/Info 9 0 R
+/ID [<e5c08e77bcb5e0cc74cb47bbd3c79d54> <e5c08e77bcb5e0cc74cb47bbd3c79d54>]
 >>
 startxref
-1113
+863
 %%EOF

@@ -81,6 +81,10 @@
 		<string>Santral-SemiBold.ttf</string>
 		<string>SterlingText-Roman.otf</string>
 		<string>Taner Ardali - Santral Regular.ttf</string>
+		<string>Taner Ardali - Santral Book.ttf</string>
+		<string>SterlingSSm-Roman.ttf</string>
+		<string>Taner Ardali - Santral SemiBold.ttf</string>
+		<string>Taner Ardali - Santral Medium.ttf</string>
 	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
