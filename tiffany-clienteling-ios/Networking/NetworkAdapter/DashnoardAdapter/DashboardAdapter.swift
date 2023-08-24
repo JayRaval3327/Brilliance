@@ -136,12 +136,12 @@ extension MultiValueBarStatBlockView.Data {
             MultiValueBarStatBlockView.CategoriesSection(
                 title: $0.title.toLocalizedString(),
                 numberOfColumns: 2,
-                items: $0.progressBarValues.map {
+                items: $0.progressBarValues.enumerated().map { index, item in
                     MultiValueBarStatBlockView.Value(
-                        value: $0.value,
-                        color: Color(hex: $0.color),
-                        title: $0.name.toLocalizedString(),
-                        subtitle: $0.displayValue.toLocalizedString()
+                        value: item.value,
+                        color: Color(hex: colors[safe: index] ?? item.color),
+                        title: item.name.toLocalizedString(),
+                        subtitle: item.displayValue.toLocalizedString()
                     )
                 }
             )
@@ -188,12 +188,12 @@ extension CircularProgressStatBlockView.Data {
                                         dateFormatter: .short,
                                         currencyFormatter: .short).toString(),
             subtitle: data.subtitle.toLocalizedString(),
-            categories: data.circularBarValues.map {
+            categories: data.circularBarValues.enumerated().map { index, item in
                 CircularProgressStatBlockView.Value(
-                    value: $0.value,
-                    color: Color(hex: $0.color),
-                    title: $0.name,
-                    subtitle: $0.displayValue.toLocalizedString()
+                    value: item.value,
+                    color: Color(hex: colors[safe: index] ?? item.color),
+                    title: item.name,
+                    subtitle: item.displayValue.toLocalizedString()
                 )
             }
         )
@@ -204,15 +204,28 @@ extension MultiCircularStatBlockView.Data {
     init(_ data: DashboardMultiValueCircularV2) {
         self.init(
             title: data.title.toLocalizedString(),
-            items: data.items.map {
+            items: data.items.enumerated().map { index, item in
                 return MultiCircularStatBlockView.Value(
-                    value: CGFloat($0.value/100),
-                    color: Color(hex: $0.color),
-                    title: $0.title.toLocalizedString(),
+                    value: CGFloat(item.value/100),
+                    color: Color(hex: colors[safe: index] ?? item.color),
+                    title: item.title.toLocalizedString(),
                     // The last condition should never happen since $0.value is a double
-                    body: $0.subtitle?.toLocalizedString() ?? NumberFormatter.default.string(from: $0.value as NSNumber) ?? ""
+                    body: item.subtitle?.toLocalizedString() ?? NumberFormatter.default.string(from: item.value as NSNumber) ?? ""
                 )
             }
         )
     }
 }
+
+let colors = [
+    "009CAD",
+    "FFBBD9",
+    "F49726",
+    "10A15E",
+    "E01C20",
+    "EBC17D",
+    "7954A7",
+    "3FCBD8",
+    "426235",
+    "009CAD"
+]
