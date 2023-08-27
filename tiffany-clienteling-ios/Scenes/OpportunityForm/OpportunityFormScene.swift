@@ -50,7 +50,9 @@ struct OpportunityFormScene: Scene {
             case .save(let opportunityID):
                 self.onDone(opportunityID, controller)
             case .delete:
-                self.onDelete()
+                controller.dismiss(animated: true) {
+                    self.onDelete()
+                }
             }
             
         }
