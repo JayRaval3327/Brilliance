@@ -50,7 +50,7 @@ struct CalendarToolbar: View {
                         .frame(width: 20, height: 20)
                 }
             })
-            .padding(.leading, 12)
+            .padding(.leading, 6)
             Spacer()
             Button(icon: .styledImage(identifier: "icon-left"), action: {
                 self.onPreviousTapped()
@@ -62,8 +62,8 @@ struct CalendarToolbar: View {
                 self.onNextTapped()
             })
         }
+        .style("background")
         .buttonStyle(.tertiary)
-        .padding(.vertical, 17)
     }
 }
 

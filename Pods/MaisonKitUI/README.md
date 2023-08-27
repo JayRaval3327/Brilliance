@@ -44,8 +44,10 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [x] Badge
 - [x] Banners
 - [x] Block
+- [x] Block Action
 - [x] Block Stats
-- [ ] Button Action Row
+- [x] Button Action Row
+- [x] Button Label
 - [x] Button Alert
 - [x] Button Badge
 - [ ] Button Filter
@@ -63,7 +65,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [ ] Button Tabswitch
 - [x] Button Tertiary
 - [ ] Button Tertiary Center
-- [ ] Button Toolbar
+- [x] Button Toolbar
 - [x] Calendar
 - [ ] Carousel
 - [ ] Client Row
@@ -82,7 +84,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [ ] List
 - [ ] List Row
 - [ ] Message View
-- [ ] Note
+- [x] Note
 - [ ] Note Info
 - [x] Note Instructions
 - [x] Notification

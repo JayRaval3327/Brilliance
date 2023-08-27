@@ -48,16 +48,16 @@ struct NestedPicklistFormField<Object>: View {
                           error: self.$error,
                           trailingIcon: .styledImage(identifier: "icon-right"))
         .onPicklistTapped {
-            self.actionHandler(.routeDescriptorProvider(routeDescriptorFactory: { onDone in
+            self.actionHandler(.routeDescriptorProvider(routeDescriptorFactory: { actionTypeHandler in
                 return SingleSelectionListRouteDescriptor(
                     items: self.items,
                     selection: self.subject.value[keyPath: self.keyPath]?.id,
                     title: self.title ?? PicklistFormFieldLabels.selectTitle,
-                    onDismiss: onDone,
+                    onDismiss: actionTypeHandler.onDone,
                     doneButtonTitle: Localization.Keys.picklistDoneButtonTitle,
                     onDone: { controllerToDismiss, selection in
                         subject.value[keyPath: self.keyPath] = self.items.first(where: { $0.id == selection })
-                        onDone?(controllerToDismiss)
+                        actionTypeHandler.onDone?(controllerToDismiss)
                     },
                     shouldShowToolbar: true)
             },

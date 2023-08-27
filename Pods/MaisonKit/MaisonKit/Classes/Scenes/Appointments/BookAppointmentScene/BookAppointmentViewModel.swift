@@ -13,6 +13,7 @@ final class BookAppointmentViewModel: GenericForm.ViewModel<BookAppointmentFormD
     private var cancellables = Set<AnyCancellable>()
 
     @Published private var storeOptions: ResultState<[SelectionListItem], ErrorDisplayable> = .waiting
+    @Published private var advisorOptions: ResultState<[SelectedAvatar], ErrorDisplayable> = .waiting
     @Published private var typeOptions: ResultState<[SelectionListItem], ErrorDisplayable> = .waiting
     @Published private var serviceOptions: ResultState<[SelectionListItem], ErrorDisplayable> = .waiting
     @Published private var availableSlots: ResultState<[Date: [CalendarSlot]], ErrorDisplayable> = .waiting
@@ -29,7 +30,8 @@ final class BookAppointmentViewModel: GenericForm.ViewModel<BookAppointmentFormD
 
         super.init(page: data.getPage(),
                    data: CurrentValueSubject(data),
-                   rules: data.getRules(allowClientSelection: clientID == nil),
+                   rules: data.getRules(allowClientSelection: clientID == nil,
+                                        allowAdvisorSelection: Grants.manager.contains(.assignNewAppointment)),
                    router: router)
 
         self.observeData()
@@ -38,6 +40,7 @@ final class BookAppointmentViewModel: GenericForm.ViewModel<BookAppointmentFormD
         self.observeTypeOptionsPublisher()
         self.observeServiceOptionsPublisher()
         self.observeAvailableSlotsPublisher()
+        self.observeAdvisorsPublisher()
     }
 
     func didTapClose() {
@@ -54,6 +57,7 @@ final class BookAppointmentViewModel: GenericForm.ViewModel<BookAppointmentFormD
             if self.previousData?.store != newData.store {
                 self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.type }
                 self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.service }
+                self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.advisor }
             }
             if self.previousData?.service != newData.service {
                 self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.date }
@@ -77,6 +81,9 @@ final class BookAppointmentViewModel: GenericForm.ViewModel<BookAppointmentFormD
                 }
                 if fieldsToLoad.contains(BookAppointmentFormData.FieldID.date) {
                     self?.fetchAvailableSlots()
+                }
+                if fieldsToLoad.contains(BookAppointmentFormData.FieldID.advisor) {
+                    self?.fetchAdvisorOptions()
                 }
             }
             .store(in: &self.cancellables)
@@ -173,6 +180,16 @@ private extension BookAppointmentViewModel {
         }
         .store(in: &self.cancellables)
     }
+
+    func observeAdvisorsPublisher() {
+        self.$advisorOptions.sink { [weak self] options in
+            guard let self else { return }
+            self.setFieldStatus(for: BookAppointmentFormData.FieldID.advisor,
+                                by: options,
+                                replaceField: self.data.value.getAdvisorField)
+        }
+        .store(in: &self.cancellables)
+    }
 }
 
 // Fetch methods
@@ -247,6 +264,26 @@ private extension BookAppointmentViewModel {
                 return Just(.failed(ErrorDisplayable(error)))
             }
             .assign(to: &self.$availableSlots)
+    }
+
+    func fetchAdvisorOptions() {
+        guard let storeID = self.data.value.store?.id else {
+            self.advisorOptions = .waiting
+            return
+        }
+        self.advisorOptions = .loading(nil)
+        self.adapter.getAvailableAdvisors(storeID: storeID)
+            .tryMap { items in
+                if items.value?.isEmpty == true {
+                    throw EmptyDataError()
+                }
+                return items
+            }
+            .map(ResultState.fromResult)
+            .catch { error in
+                return Just(.failed(ErrorDisplayable(error)))
+            }
+            .assign(to: &self.$advisorOptions)
     }
 }
 

@@ -110,7 +110,7 @@ private extension ContextualAction {
                                    actionPublisher: @escaping CuratorAction) -> ContextualAction {
 
         let onTapNotificationAction: ActionType = .routeDescriptorProvider(routeDescriptorFactory: {
-            return ProductCuratorRouteDescriptor(onClose: $0 ?? { _ in })
+            return ProductCuratorRouteDescriptor(onClose: $0.onDone ?? { _ in })
         })
 
         let action = MenuAction(localizedTitle: actionTitle,

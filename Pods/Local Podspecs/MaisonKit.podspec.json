@@ -22,7 +22,7 @@
   "swift_versions": "5.7",
   "dependencies": {
     "StylableSwiftUI": [
-      "4.2.0"
+
     ],
     "Kingfisher": [
 
@@ -37,7 +37,7 @@
 
     ],
     "MaisonKitUI": [
-      "0.0.23"
+      "0.0.31"
     ]
   },
   "default_subspecs": "Full",
@@ -86,6 +86,9 @@
         ],
         "MaisonKit/NotificationCenter": [
 
+        ],
+        "MaisonKit/Home": [
+
         ]
       }
     },
@@ -110,6 +113,7 @@
         "MaisonKit/Classes/Shared Scenes/**/*{.swift}",
         "MaisonKit/Classes/Inbound Items/**/*{.swift}",
         "MaisonKit/Classes/Feature Flags/**/*{.swift}",
+        "MaisonKit/Classes/Grants/**/*{.swift}",
         "MaisonKit/Classes/Spotlight/**/*{.swift}",
         "MaisonKit/Classes/Formatters/**/*{.swift}",
         "MaisonKit/Classes/Shared Models/**/*{.swift}"
@@ -128,6 +132,21 @@
         "MaisonKit/Classes/Shared Models/**/*{.swift}",
         "MaisonKit/Classes/Feature Flags/**/*{.swift}"
       ]
+    },
+    {
+      "name": "Home",
+      "source_files": "MaisonKit/Classes/Scenes/Home/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/Appointments": [
+
+        ],
+        "MaisonKit/Clients": [
+
+        ]
+      }
     },
     {
       "name": "Outreach",

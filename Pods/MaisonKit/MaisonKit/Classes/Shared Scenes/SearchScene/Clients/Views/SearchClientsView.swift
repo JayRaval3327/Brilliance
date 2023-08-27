@@ -112,6 +112,7 @@ struct SearchClientsView: View {
         }, label: {
             self.rowContent(row).contentShape(Rectangle())
         })
+        .accessibilityIdentifier(row.id)
         .buttonStyle(PlainButtonStyle())
     }
 }

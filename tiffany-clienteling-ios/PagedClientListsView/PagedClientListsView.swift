@@ -117,7 +117,6 @@ struct PagedClientListsView_Preview: PreviewProvider {
             let string = String("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet volutpat elit. Fusce gravida sollicitudin elit ut vulputate. Fusce ipsum arcu, facilisis a justo egestas, vehicula venenatis purus.".prefix(letters))
             return ClientListDisplayable(id: "\(index)",
                                          listInfo: .init(title: string,
-                                                         header: nil,
                                                          subtitle: "world",
                                                          backgroundImage: image,
                                                          variant: nil))

@@ -15,26 +15,30 @@ public struct FormTypeGroupGrid<Content: View>: View {
     private let edgeInsets: EdgeInsets?
     private let variant: FormTypeGroupSelectionVariant?
     private let content: Content
+    private let itemAlignment: Alignment?
 
     /// Creates a new `FormTypeGroupGrid`. Use this initializer to create the scaffold around a grid group type.
     /// - Parameters:
     ///   - numberOfColumns: the number of columns to create in the grid. Defaults to 4.
     ///   - edgeInsets: A value for the inset to be added at the beginning and end of the scroll view
     ///   - variant: a variant to add to the stylist identifier wrappign this component
+    ///   - itemAlignment: The alignment of each item. Defaults to `nil` which will mean all items are centered.
     ///   - content: the content to display inside the group. Usually, this will be a `ForEach` with a list of items.
     public init(numberOfColumns: Int = 4,
                 edgeInsets: EdgeInsets? = nil,
                 variant: FormTypeGroupSelectionVariant? = nil,
+                itemAlignment: Alignment? = nil,
                 @ViewBuilder content: () -> Content) {
         self.numberOfColumns = numberOfColumns
         self.edgeInsets = edgeInsets
         self.variant = variant
+        self.itemAlignment = itemAlignment
         self.content = content()
     }
 
     private var columns: [GridItem] {
         return (0..<self.numberOfColumns).map { _ in
-            return GridItem(.flexible(), spacing: 1)
+            return GridItem(.flexible(), spacing: 1, alignment: self.itemAlignment)
         }
     }
 
@@ -59,13 +63,27 @@ struct FormTypeGroupGrid_Previews: PreviewProvider {
         "XL", "XXL", "XXXL"
     ]
 
+    private static var itemsState: [String: Bool] = Dictionary(uniqueKeysWithValues: items.map { ($0, false) })
+
     static var previews: some View {
-        FormTypeGroupGrid {
-            ForEach(0..<self.items.count, id: \.self) { index in
-                Text(self.items[index])
-                    .padding(4)
-                    .background(Color(UIColor.systemBackground))
-                    .foregroundColor(.primary)
+        Group {
+            FormTypeGroupGrid {
+                ForEach(0..<self.items.count, id: \.self) { index in
+                    Text(self.items[index])
+                        .padding(4)
+                        .background(Color(UIColor.systemBackground))
+                        .foregroundColor(.primary)
+                }
+            }
+            FormTypeGroupGrid {
+                ForEach(0..<self.items.count, id: \.self) { index in
+                    FormTypeImage(image: .url(URL(string: "https://api.dicebear.com/6.x/personas/png?seed=\(self.items[index])")!),
+                                  subtitle: self.items[index],
+                                  isSelected: self.itemsState[self.items[index]]!,
+                                  onTap: {
+                                      self.itemsState[self.items[index]]?.toggle()
+                                  })
+                }
             }
         }
         .inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)

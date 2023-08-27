@@ -37,7 +37,7 @@ public struct ContextualAction: Identifiable {
                 imageIdentifier: StylistIdentifier? = nil,
                 preferredPresentationStyle: PresentationStyle = .push,
                 isEnabled: Bool = true,
-                routeDescriptorFactory: @escaping (OnDoneClosure) -> RouteDescriptor) {
+                routeDescriptorFactory: @escaping (ActionTypeHandler) -> RouteDescriptor) {
         self.id = id
         self.localizedTitle = localizedTitle
         self.type = .routeDescriptorProvider(routeDescriptorFactory: routeDescriptorFactory,
@@ -85,7 +85,7 @@ public extension ContextualAction {
                    imageIdentifier: StylistIdentifier? = nil,
                    preferredPresentationStyle: PresentationStyle = .push,
                    isEnabled: Bool = true,
-                   sceneFactory: @escaping (OnDoneClosure) -> S) {
+                   sceneFactory: @escaping (ActionTypeHandler) -> S) {
         self.id = id
         self.localizedTitle = localizedTitle
         self.type = .sceneProvider(sceneFactory: { return AnyScene(scene: sceneFactory($0)) },

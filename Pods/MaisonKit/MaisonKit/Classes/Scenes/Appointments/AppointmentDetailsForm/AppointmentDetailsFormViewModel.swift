@@ -139,9 +139,15 @@ final class AppointmentDetailsFormViewModel: GenericForm.ViewModel<AppointmentDe
 extension AppointmentDetailsFormViewModel {
 
     private func getFormRules() -> FieldRuleDictionary<AppointmentDetailsFormData> {
-        let fieldIDs = self.page.value?.sections.map { $0.fields.map { $0.id }}.flatMap { $0 }.filter { $0 != "notes" } ?? []
-        let disableRule: GenericForm.Field<AppointmentDetailsFormData>.Rule = .disable(if: { _, _ in true })
-        return Dictionary(uniqueKeysWithValues: fieldIDs.map { ($0, [disableRule]) })
+        let rules: FieldRuleDictionary<AppointmentDetailsFormData> = [
+            "advisor": [
+                .hide(if: { _, _ in
+                    return !Grants.manager.contains(.reassignAppointment)
+                })
+            ]
+        ]
+
+        return rules
     }
 
     func saveAppointment() {
@@ -162,7 +168,6 @@ extension AppointmentDetailsFormViewModel {
     func didTapClose() {
         self.mode.onDismiss?()
     }
-
 }
 
 private extension AppointmentDetailsDisplayable {
@@ -170,6 +175,7 @@ private extension AppointmentDetailsDisplayable {
         AppointmentDetailsDisplayable(id: UUID().uuidString,
                                       clientID: "clientID",
                                       clientName: "clientName",
+                                      advisor: SelectedAvatar(id: UUID().uuidString, name: "advisorName", imageURL: nil),
                                       store: .init(id: UUID().uuidString, title: "title"),
                                       type: .init(id: UUID().uuidString, title: "title"),
                                       service: .init(id: UUID().uuidString, title: "title"),
