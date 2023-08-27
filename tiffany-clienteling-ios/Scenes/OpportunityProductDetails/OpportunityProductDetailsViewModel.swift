@@ -13,7 +13,7 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
     private let router: OpportunityProductDetailsRouter
     private let opportunityID: String
     let performAdd: Bool
-    private let onDone: (_ product: ProductOpportunityDisplayable?, _ update: Bool) -> Void
+    private let onDone: (_ product: ProductOpportunityDisplayable?) -> Void
     var product: ProductOpportunityDisplayable
 
     @Inject private var adapter: OpportunitiesAdapter
@@ -33,7 +33,7 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
          opportunityID: String,
          performAdd: Bool,
          product: ProductOpportunityDisplayable,
-         onDone: @escaping (_ product: ProductOpportunityDisplayable?, _ update: Bool) -> Void) {
+         onDone: @escaping (_ product: ProductOpportunityDisplayable?) -> Void) {
         self.router = router
         self.opportunityID = opportunityID
         self.performAdd = performAdd
@@ -57,15 +57,16 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
 
     @MainActor
     func addProductToOpprtunity() async {
+        let product = ProductOpportunityDisplayable(id: self.product.id,
+                                                    category: self.product.category,
+                                                    department: self.product.department,
+                                                    description: self.product.description,
+                                                    imageURL: self.product.imageURL,
+                                                    quantity: self.quantity,
+                                                    sku: self.product.sku,
+                                                    priceWithCurrency: self.product.priceWithCurrency)
         if !self.performAdd {
-            self.onDone(ProductOpportunityDisplayable(id: self.product.id,
-                                                      category: self.product.category,
-                                                      department: self.product.department,
-                                                      description: self.product.description,
-                                                      imageURL: self.product.imageURL,
-                                                      quantity: self.quantity,
-                                                      sku: self.product.sku,
-                                                      priceWithCurrency: self.product.priceWithCurrency), true)
+            self.onDone(product)
             return
             
         }
@@ -76,9 +77,8 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
             }
             _ = try await self.adapter.upsertProductsToOpportunity(opportunityID: self.opportunityID,
                                                                    products: [ProductAddDisplayable(sku: self.product.sku, quantity: self.quantity)]).value
-            self.onDone(nil, false)
+            self.onDone(product)
         } catch {
-            self.isSaving = false
             print(error)
             ToastView.show(text: Labels.productAddFail, style: .error)
         }

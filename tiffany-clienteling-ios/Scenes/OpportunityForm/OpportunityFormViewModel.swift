@@ -31,7 +31,6 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     private let onCancel: () -> Void
     private let onDone: (EditResult) -> Void
     private let genericFormData: GenericFormData<AnyFormData>?
-    private let isAddingFromTimeline: Bool
     
     @Published private(set) var isSaving = false
     
@@ -42,7 +41,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     private var opportunityDeleteTask: Task<Void, Never>?
     
     enum EditResult {
-        case save(success: Bool, opportunityID: String)
+        case save(opportunityID: String)
         case delete
     }
     
@@ -63,7 +62,6 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     init(router: OpportunityFormRouter,
          clientId: String?,
-         isAddingFromTimeline: Bool = false,
          formData: GenericFormData<AnyFormData>?,
          opportunityID: String? = nil,
          onCancel: @escaping () -> Void,
@@ -74,13 +72,14 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         self.onCancel = onCancel
         self.onDone = onDone
         self.genericFormData = formData
-        self.isAddingFromTimeline = isAddingFromTimeline
         super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])), router: router)
     }
     
     func didTapClose() {
         self.onCancel()
     }
+    
+    private var isCreating: Bool { self.opportunityID == nil }
     
     @MainActor
     func didTapSave() async {
@@ -92,21 +91,24 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
                 self.page = .found(self.page.value!)
             }
             let opprtunityID = try await self.adapter.upsertOpportunity(clientID: self.clientId,
-                                                     opportunityId: self.opportunityID,
-                                                     data: self.data.value).value
-            self.adapter.updateOpportunities(clientID: self.clientId)
-            if self.isAddingFromTimeline {
-                self.router.presentAddProductScreen(opportunityId: opprtunityID ) { [weak self] _, _ in
+                                                                        opportunityId: self.opportunityID,
+                                                                        data: self.data.value).value
+            if self.isCreating {
+                self.router.presentAddProductScreen(opportunityId: opprtunityID) { [weak self] _ in
                     guard let self else { return }
-                    self.adapter.updateOpportunities(clientID: self.clientId)
-                    self.onDone(.save(success: true, opportunityID: opprtunityID))
+                    self.save(opportunityID: opprtunityID)
                 }
             } else {
-                self.onDone(.save(success: true, opportunityID: opprtunityID))
+                self.save(opportunityID: opprtunityID)
             }
         } catch {
             ToastView.show(text: Labels.opportunityCreateFailText, style: .error)
         }
+    }
+    
+    func save(opportunityID: String) {
+        self.adapter.updateOpportunities(clientID: self.clientId)
+        self.onDone(.save(opportunityID: opportunityID))
     }
     
     func didTapDelete() {

@@ -54,9 +54,9 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         }
         self.router.presentEditOpportunityScreen(clientId: self.clientId,
                                                  opportunityId: self.opportunityId,
-                                                 data: data) { [weak self] didSave, opportunityID in
+                                                 data: data) { [weak self] opportunityID in
             guard let self else { return}
-            if didSave {
+            if let opportunityID {
                 ToastView.show(text: Labels.opportunityUpdateSuccessText, style: .success)
                 self.opportunityId = opportunityID
                 self.fetchForm()
@@ -85,9 +85,9 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
                 }
             }
         } else {
-            self.router.presentAddProductScreen(opportunityId: opportunityId ) { [weak self] _, update in
+            self.router.presentAddProductScreen(opportunityId: opportunityId ) { [weak self] product in
                 guard let self else { return }
-                if !update {
+                if product != nil {
                     ToastView.show(text: Labels.productAddSuccessText, style: .success)
                     self.reloadAllData()
                 }

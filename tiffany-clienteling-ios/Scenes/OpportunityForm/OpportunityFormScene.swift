@@ -11,26 +11,20 @@ struct OpportunityFormScene: Scene {
     
     private let opportunityId: String?
     private let clientId: String?
-    private let onCancel: ((UIViewController) -> Void)
-    private let onDone: (_ didSave: Bool, _ opportunityID: String) -> Void
+    private let onDone: (_ opportunityID: String?, UIViewController) -> Void
     private let onDelete: () -> Void
     private let data: GenericFormData<AnyFormData>?
-    private let isAddingFromTimeline: Bool
     
     init(clientId: String?,
          opportunityId: String? = nil,
          data: GenericFormData<AnyFormData>? = nil,
-         isAddingFromTimeline: Bool = false,
-         onCancel: @escaping ((UIViewController) -> Void) = { _ in },
-         onDone: @escaping (_ didSave: Bool, _ opportunityID: String) -> Void = { _, _ in },
+         onDone: @escaping (_ opportunityID: String?, UIViewController) -> Void,
          onDelete: @escaping () -> Void = {}) {
         self.opportunityId = opportunityId
         self.clientId = clientId
-        self.onCancel = onCancel
         self.onDone = onDone
         self.onDelete = onDelete
         self.data = data
-        self.isAddingFromTimeline = isAddingFromTimeline
     }
 
     func createViewController() -> OpportunityFormViewController {
@@ -43,24 +37,22 @@ struct OpportunityFormScene: Scene {
         
         let onCancelAction = { [weak controller] in
             guard let controller else { return }
-            onCancel(controller)
+            self.onDone(nil, controller)
         }
         
         let viewModel = OpportunityFormViewModel(router: router,
                                                  clientId: self.clientId,
-                                                 isAddingFromTimeline: self.isAddingFromTimeline,
                                                  formData: self.data,
                                                  opportunityID: self.opportunityId,
                                                  onCancel: onCancelAction) { [weak controller] result in
-            controller?.dismiss(animated: true) {
-                switch result {
-                case .save(success: let success, opportunityID: let opportunityID):
-                    self.onDone(success, opportunityID)
-                    if self.isAddingFromTimeline { onCancelAction() }
-                case .delete:
-                    self.onDelete()
-                }
+            guard let controller else { return }
+            switch result {
+            case .save(let opportunityID):
+                self.onDone(opportunityID, controller)
+            case .delete:
+                self.onDelete()
             }
+            
         }
         
         controller.viewModel = viewModel

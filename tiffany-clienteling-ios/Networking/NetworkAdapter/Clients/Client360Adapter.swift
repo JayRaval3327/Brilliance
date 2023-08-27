@@ -117,7 +117,7 @@ extension NetworkAdapter: Client360Adapter {
                 var actions: [MenuAction] = [
                     .additionalInformationAction(clientId: clientId, clientName: nil),
                     .notesAndPreferencesAction(clientId: clientId),
-                    .opportunitiesAction(clientId: clientId),
+                    .addOpportunityAction(clientId: clientId),
                     .jewelryBoxAction(clientID: clientId)
                 ]
                 if let header = result.value, header.unassigned == true {
@@ -403,12 +403,13 @@ extension MenuAction {
         }
     }
 
-    static func opportunitiesAction(clientId: String) -> MenuAction {
+    static func addOpportunityAction(clientId: String) -> MenuAction {
         let title = MKLocalizedString("client360.actions.opportunities.title",
                                       comment: "The title of the opportunities button in the client 360 menu")
         return MenuAction(localizedTitle: title,
-                          imageIdentifier: "pulldown-item_icon-opportunity", preferredPresentationStyle: .modal) { onClose in
-            OpportunityFormScene(clientId: clientId, isAddingFromTimeline: true) { controller in
+                          imageIdentifier: "pulldown-item_icon-opportunity",
+                          preferredPresentationStyle: .modal) { onClose in
+            OpportunityFormScene(clientId: clientId) { opportunityID, controller in
                 onClose?(controller)
             }
         }

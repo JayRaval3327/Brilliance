@@ -203,17 +203,13 @@ extension TimelineItemDisplayable {
                                         currencyCode: opportunity.amount?.currency ?? "USD")
         
         let products: [MediaType] = (opportunity.skuImages ?? []).compactMap { imageUrlString in
-            if let imageUrl = URL(string: imageUrlString) {
-                let imageSource = ImageSource.url(imageUrl)
-                return MediaType.image(source: imageSource)
-            }
-            return nil
+            return URL(string: imageUrlString).map { .image(source: .url($0)) }
         }
         
-        return TimelineItemDisplayable(id: opportunity.id + "@\(UUID().uuidString)",
+        return TimelineItemDisplayable(id: opportunity.id,
                                        filterId: .opportunity,
-                                       date: Date(),
-                                       title: opportunity.title,
+                                       date: opportunity.closeDate.value,
+                                       title: "\(Labels.opportunityItemTitle): \(opportunity.title)",
                                        footer: opportunity.clientName,
                                        tag: opportunity.stageName,
                                        tagVariant: "highlighted",
@@ -223,6 +219,10 @@ extension TimelineItemDisplayable {
                                         TypedField(value: .currency(amount))
                                        ]),
                                        action: opportunityAction)
+    }
+    
+    enum Labels {
+        static let opportunityItemTitle = MKLocalizedString("Opportunity", comment: "")
     }
 }
 
