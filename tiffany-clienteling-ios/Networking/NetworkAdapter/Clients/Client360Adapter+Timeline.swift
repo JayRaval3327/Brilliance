@@ -222,7 +222,7 @@ extension TimelineItemDisplayable {
     }
     
     enum Labels {
-        static let opportunityItemTitle = MKLocalizedString("Opportunity", comment: "")
+        static let opportunityItemTitle = MKLocalizedString("client360.timeline.opportunity-item", comment: "Prefix for the opportunity item's title in timeline")
     }
 }
 
