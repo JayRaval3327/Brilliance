@@ -12,12 +12,12 @@ struct OpportunityProductDetailsScene: Scene {
     private let product: ProductOpportunityDisplayable
     private let opportunityID: String
     private let performAdd: Bool
-    private let onDone: ((UIViewController, ProductOpportunityDisplayable?, Bool) -> Void)
+    private let onDone: ((ProductOpportunityDisplayable?) -> Void)
     
     init(product: ProductOpportunityDisplayable,
          opportunityID: String,
          performAdd: Bool,
-         onDone: @escaping (UIViewController, ProductOpportunityDisplayable?, Bool) -> Void) {
+         onDone: @escaping (ProductOpportunityDisplayable?) -> Void) {
         self.product = product
         self.opportunityID = opportunityID
         self.performAdd = performAdd
@@ -35,11 +35,8 @@ struct OpportunityProductDetailsScene: Scene {
         let viewModel = OpportunityProductDetailsViewModel(router: router,
                                                            opportunityID: opportunityID,
                                                            performAdd: performAdd,
-                                                           product: product) { [weak controller] product, update in
-            guard let controller else { return }
-            onDone(controller, product, update)
-        }
-        
+                                                           product: product,
+                                                           onDone: self.onDone)
         controller.viewModel = viewModel
     }
 }

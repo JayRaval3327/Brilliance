@@ -32,7 +32,10 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     func updateOpportunities(clientID: String?) {
-        self.updateclientOpportunities(for: clientID)
+        if let clientID {
+            self.updateClientTimeline(for: clientID)
+        }
+        self.updateclientOpportunities(for: nil)
     }
     
     func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error> {

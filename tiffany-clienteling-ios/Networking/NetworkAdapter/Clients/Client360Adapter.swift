@@ -7,6 +7,20 @@ import StylableSwiftUI
 import MaisonKitUI
 import SwiftUI
 
+class Client360Helper {
+    private static var executor: ((ActionType) -> Void)?
+    
+    static func perform(action: ActionType) {
+        if let executor {
+            executor(action)
+        }
+    }
+    
+    static func update(closure: ((ActionType) -> Void)?) {
+        self.executor = closure
+    }
+}
+
 extension NetworkAdapter: Client360Adapter {
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
         return self.updateClientHeader(for: clientId)
@@ -45,7 +59,7 @@ extension NetworkAdapter: Client360Adapter {
         return publisher.mapToResultViewModel(responseMap: { response in
             switch response {
             case .success(let timeline):
-                return TimelineDisplayable(timeline)
+                return TimelineDisplayable(timeline, clientID: clientId)
             case .failure(let error):
                 throw error
             }
@@ -98,12 +112,13 @@ extension NetworkAdapter: Client360Adapter {
                         return breakdownPricingItem?.items.map(Client360Displayable.JewelryBoxItem.init) ?? []
                     }
                 }()
-                
+                // swiftlint:disable redundant_discardable_let
                 return DynamicViewDisplayable { performAction in
+                    let _ = Client360Helper.update(closure: performAction)
                     if !items.isEmpty {
                         Client360JewerlyBoxView(items: items) {
                             performAction(pushJewelryBoxScene)
-                        }
+                       }
                     }
                 }
             }
@@ -117,7 +132,7 @@ extension NetworkAdapter: Client360Adapter {
                 var actions: [MenuAction] = [
                     .additionalInformationAction(clientId: clientId, clientName: nil),
                     .notesAndPreferencesAction(clientId: clientId),
-                    .opportunitiesAction(clientId: clientId),
+                    .addOpportunityAction(clientId: clientId),
                     .jewelryBoxAction(clientID: clientId)
                 ]
                 if let header = result.value, header.unassigned == true {
@@ -243,8 +258,8 @@ extension Client360Displayable.Details {
 }
 
 extension TimelineDisplayable {
-    init(_ timeline: ClientTimelineV3) {
-        let sections = Section.buildSections(from: timeline.timeline)
+    init(_ timeline: ClientTimelineV3, clientID: String) {
+        let sections = Section.buildSections(from: timeline.timeline, clientID: clientID)
         self = TimelineDisplayable(sections: sections,
                                    filters: Filter.buildFilters(from: sections))
     }
@@ -273,6 +288,8 @@ extension TimelineDisplayable.Filter {
                 return .importantDate
             case .nps:
                 return .nps
+            case .opportunity:
+                return .opportunity
             default:
                 return TimelineDisplayable.Filter(id: id,
                                                   name: MKLocalizedString(id.value,
@@ -290,13 +307,13 @@ extension Sequence where Iterator.Element: Hashable {
 }
 
 extension TimelineDisplayable.Section {
-    static func buildSections(from json: [ClientTimelineV3.ClientTimelineV3Timeline]) -> [Self] {
+    static func buildSections(from json: [ClientTimelineV3.ClientTimelineV3Timeline], clientID: String) -> [Self] {
         // Go through all items in the json array of timeline items and
         // for each item decide what section it belongs to, then insert it
         // into that section.
         let sections = json.reduce([Self]()) { acc, next in
             // First make sure the item is parseable, if it's not, skip it
-            guard let item = TimelineItemDisplayable(item: next) else {
+            guard let item = TimelineItemDisplayable(item: next, clientID: clientID) else {
                 return acc
             }
             // make the current accumulator mutable
@@ -356,7 +373,7 @@ extension TimelineDisplayable.Section {
             case .timelineBirthday(let birthday):
                 return birthday.date.value
             case .timelineOpportunityEntry(let opportunity):
-                return opportunity.closeDate.value
+                return opportunity.createdDate?.value ?? Date()
             }
         }()
         guard datetime < Date() else {
@@ -401,13 +418,30 @@ extension MenuAction {
         }
     }
 
-    static func opportunitiesAction(clientId: String) -> MenuAction {
+    static func addOpportunityAction(clientId: String) -> MenuAction {
         let title = MKLocalizedString("client360.actions.opportunities.title",
                                       comment: "The title of the opportunities button in the client 360 menu")
         return MenuAction(localizedTitle: title,
-                          imageIdentifier: "pulldown-item_icon-opportunity") { _ in
-            OpportunitiesScene(clientId: clientId)
+                          imageIdentifier: "pulldown-item_icon-opportunity",
+                          preferredPresentationStyle: .modal) { onClose in
+            OpportunityFormScene(clientId: clientId) { opportunityID, controller in
+                onClose?(controller)
+                if let opportunityID {
+                    self.pushOppportunityDetails(clientID: clientId, opportunityID: opportunityID)
+                }
+            }
         }
+    }
+    
+    static private func pushOppportunityDetails(clientID: String, opportunityID: String) {
+        Client360Helper.perform(action: .sceneProvider(sceneFactory: { onDone in
+            OpportunityDetailsScene(clientId: clientID,
+                                    opportunityId: opportunityID,
+                                    onDelete: { _, controller in
+                onDone?(controller)
+            })
+            .eraseToAnyScene()
+        }, preferredPresentationStyle: .push))
     }
 
     static func jewelryBoxAction(clientID: String) -> MenuAction {

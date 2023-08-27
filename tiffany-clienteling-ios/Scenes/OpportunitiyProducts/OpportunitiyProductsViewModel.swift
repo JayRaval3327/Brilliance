@@ -52,9 +52,9 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
     
     func presentAddProductScreen() {
-        self.router.presentAddProductScreen(opportunityId: self.opportunityID) { [weak self] product, update in
-            if update, let product {
-                self?.products.replaceOrAppend(element: product, compare: \.id)
+        self.router.presentAddProductScreen(opportunityId: self.opportunityID) { [weak self] product in
+            if let product {
+                self?.products.replaceOrAppend(element: product, compare: \.sku)
             }
         }
     }
@@ -62,9 +62,9 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     func didSelectProduct(product: ProductOpportunityDisplayable) {
         self.router.pushToProductDetails(productDisplayable: product,
                                          opportunityID: self.opportunityID,
-                                         onDone: { [weak self] product, update in
-            if update, let product {
-                self?.products.replaceOrAppend(element: product, compare: \.id)
+                                         onDone: { [weak self] product in
+            if let product {
+                self?.products.replaceOrAppend(element: product, compare: \.sku)
             }
         })
     }
@@ -81,7 +81,7 @@ final class OpportunitiyProductsViewModel: ObservableObject {
     }
 
     private func deleteProductItem(item product: ProductOpportunityDisplayable) {
-        self.products.removeElement(element: product, compare: \.id)
+        self.products.removeElement(element: product, compare: \.sku)
     }
     
     @MainActor
