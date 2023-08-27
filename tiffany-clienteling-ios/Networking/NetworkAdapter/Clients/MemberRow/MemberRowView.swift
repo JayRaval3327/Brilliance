@@ -70,7 +70,6 @@ struct MemberRowView: View {
                     self.buildIndicator()
                     Text(verbatim: self.title).style("title")
                         .frame(minHeight: 16)
-                    self.buildTags()
                     Spacer()
                 }.stackWithAccessory(if: !self.isInEditMode)
                 if let subtitle = self.subtitle {
@@ -78,6 +77,10 @@ struct MemberRowView: View {
                         subtitle
                     }
                 }
+                HStack(spacing: 5) {
+                    self.buildTags()
+                }
+
             }
             .padding(.vertical, 13)
         }
@@ -153,8 +156,15 @@ struct MemberRowView_Preview: PreviewProvider {
     static var previews: some View {
         MemberRowView(client: MemberRowDisplayable(id: "",
                                                    title: "Sarah Materazzo",
-                                                   subtitles: [],
-                                                   tags: [],
+                                                   subtitles: [
+                                                    LabeledValue(label: "Last Contacted", value: "September 26, 2023"),
+                                                    LabeledValue(label: "Last Purchase Date", value: "December 25, 2022")
+                                                   ],
+                                                   tags: [
+                                                    TagFactory(title: "Unassigned"),
+                                                    TagFactory(title: "Not Mine"),
+                                                    TagFactory.mine
+                                                   ],
                                                    isContactable: true))
         .padding()
             .environmentObject(Stylist.create())
