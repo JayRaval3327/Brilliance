@@ -50,8 +50,8 @@ struct Client360JewerlyBoxView: View {
                     .asImageBackground()
                     .clipShape(Circle())
                     .frame(width: 80, height: 80)
-                Text(item.title).style("title")
-                Text(item.subtitle).style("subtitle")
+                Text.title(item.title)
+                Text.subtitle(item.subtitle)
             }
             .style("background")
         }
@@ -61,11 +61,21 @@ struct Client360JewerlyBoxView: View {
 
 struct Client360JewerlyBoxView_Preview: PreviewProvider {
     static var previews: some View {
-        Client360JewerlyBoxView(items: [
-            .init(title: "Example", subtitle: "Example", icon: .styledImage(identifier: "logo")),
-            .init(title: "Example", subtitle: "Example", icon: .styledImage(identifier: "logo")),
-            .init(title: "", subtitle: "Example", icon: .styledImage(identifier: "logo"))
-        ])
+//        let icon = ImageSource.url(URL(string: "https://media.tiffany.com/is/image/tiffanydm/Watches")!)
+        let icon: ImageSource = .styledImage(identifier: "Watches")
+        Client360JewerlyBoxView(
+            items: [
+                .init(title: "Example",
+                      subtitle: "Example",
+                      icon: icon),
+                .init(title: "Example",
+                      subtitle: "Example",
+                      icon: icon),
+                .init(title: "",
+                      subtitle: "Example",
+                      icon: icon)
+            ]
+        )
         .environmentObject(Stylist.create())
     }
 }

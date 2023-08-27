@@ -171,8 +171,8 @@ extension MaisonKit.Scene {
 extension Client360Displayable.JewelryBoxItem {
     init(item: BreakdownMultiValueCircularItem) {
         self.init(title: item.title.isEmpty ? Localization.Strings.notAvailable : item.title,
-                  subtitle: NumberFormatter.percentage.string(from: item.value as NSNumber) ?? "",
-                  icon: URL(string: item.icon).map { .url($0) } ?? .styledImage(identifier: ""))
+                  subtitle: NumberFormatter.percentFormatter.string(from: item.value as NSNumber) ?? "",
+                  icon: URL(string: item.icon + "?fmt=png-alpha").map { .url($0) } ?? .styledImage(identifier: ""))
     }
 }   
 
@@ -437,4 +437,19 @@ extension Collection where Element: Sortable {
 protocol Sortable {
     associatedtype SortElement: Equatable
     var sortID: SortElement { get }
+}
+
+extension JSON {
+    private enum Constants {
+        static let errorsKey = "errors"
+        static let messageKey = "message"
+    }
+    func getErrorMessage() -> String? {
+        guard let errors = self.dictionaryValue[Constants.errorsKey],
+              let error = errors.arrayValue.first,
+              let message = error.dictionaryValue[Constants.messageKey] else {
+            return nil
+        }
+        return message.stringValue
+    }
 }

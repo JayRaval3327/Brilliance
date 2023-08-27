@@ -5,13 +5,38 @@ import MaisonKit
 import Combine
 import SwiftUI
 
-extension NetworkAdapter: DashboardAdapter {
+protocol DashboardRefreshing {
+    func refreshDashboard(didFinish: @escaping () -> Void)
+}
+
+extension NetworkAdapter: DashboardAdapter, DashboardRefreshing {
     func getDashboardItems(filters: MaisonKit.SelectedFilters?) -> AnyPublisher<Result<DashboardDisplayable, ErrorDisplayable>, Error> {
-        return self.networking.dashboardsControllerGetDashboards(filters: filters.map { JSON($0) })
-            .unwrapDefaultSuccessResponse()
-            .mapToResultViewModel { dashboard in
-                return DashboardDisplayable(dashboard)
+        return self.updateDashboards(filters: filters)
+            .mapToResultViewModel { result in
+                switch result {
+                case .success(let dashboard):
+                    return DashboardDisplayable(dashboard)
+                case .failure(let failure):
+                    throw failure
+                }
             }
+    }
+
+    func refreshDashboard(didFinish: @escaping () -> Void) {
+        self.updateDashboards(didFinish: didFinish)
+    }
+    
+    @discardableResult
+    func updateDashboards(filters: MaisonKit.SelectedFilters? = nil,
+                          didFinish: (() -> Void)? = nil) -> AnyPublisher<Result<DashboardsV2, ErrorDisplayable>, Never> {
+        let publisher = self.networking
+            .dashboardsControllerGetDashboards(filters: filters.map { JSON($0) })
+            .unwrapDefaultSuccessResponse()
+            .handleEvents(receiveCompletion: { _ in
+                didFinish?()
+            })
+
+        return self.dashboardStore.update(objectID: "", from: publisher)
     }
 }
 
@@ -111,12 +136,12 @@ extension MultiValueBarStatBlockView.Data {
             MultiValueBarStatBlockView.CategoriesSection(
                 title: $0.title.toLocalizedString(),
                 numberOfColumns: 2,
-                items: $0.progressBarValues.map {
+                items: $0.progressBarValues.enumerated().map { index, item in
                     MultiValueBarStatBlockView.Value(
-                        value: $0.value,
-                        color: Color(hex: $0.color),
-                        title: $0.name.toLocalizedString(),
-                        subtitle: $0.displayValue.toLocalizedString()
+                        value: item.value,
+                        color: Color(hex: colors[safe: index] ?? item.color),
+                        title: item.name.toLocalizedString(),
+                        subtitle: item.displayValue.toLocalizedString()
                     )
                 }
             )
@@ -163,12 +188,12 @@ extension CircularProgressStatBlockView.Data {
                                         dateFormatter: .short,
                                         currencyFormatter: .short).toString(),
             subtitle: data.subtitle.toLocalizedString(),
-            categories: data.circularBarValues.map {
+            categories: data.circularBarValues.enumerated().map { index, item in
                 CircularProgressStatBlockView.Value(
-                    value: $0.value,
-                    color: Color(hex: $0.color),
-                    title: $0.name,
-                    subtitle: $0.displayValue.toLocalizedString()
+                    value: item.value,
+                    color: Color(hex: colors[safe: index] ?? item.color),
+                    title: item.name,
+                    subtitle: item.displayValue.toLocalizedString()
                 )
             }
         )
@@ -179,15 +204,28 @@ extension MultiCircularStatBlockView.Data {
     init(_ data: DashboardMultiValueCircularV2) {
         self.init(
             title: data.title.toLocalizedString(),
-            items: data.items.map {
+            items: data.items.enumerated().map { index, item in
                 return MultiCircularStatBlockView.Value(
-                    value: CGFloat($0.value/100),
-                    color: Color(hex: $0.color),
-                    title: $0.title.toLocalizedString(),
+                    value: CGFloat(item.value/100),
+                    color: Color(hex: colors[safe: index] ?? item.color),
+                    title: item.title.toLocalizedString(),
                     // The last condition should never happen since $0.value is a double
-                    body: $0.subtitle?.toLocalizedString() ?? NumberFormatter.default.string(from: $0.value as NSNumber) ?? ""
+                    body: item.subtitle?.toLocalizedString() ?? NumberFormatter.default.string(from: item.value as NSNumber) ?? ""
                 )
             }
         )
     }
 }
+
+let colors = [
+    "009CAD",
+    "FFBBD9",
+    "F49726",
+    "10A15E",
+    "E01C20",
+    "EBC17D",
+    "7954A7",
+    "3FCBD8",
+    "426235",
+    "009CAD"
+]
