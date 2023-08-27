@@ -3554,11 +3554,11 @@
         ]
       }
     },
-    "/dashboards/v1/dashboards/refresh": {
+    "/dashboards/v1/dashboards/status": {
       "get": {
-        "operationId": "DashboardsController_refreshDashboards",
-        "summary": "Return refreshed dashboards",
-        "description": "Get Refreshed dashboards.",
+        "operationId": "DashboardsController_DashboardsStatus",
+        "summary": "Return the status of dashboards",
+        "description": "Get status of dashboards.",
         "parameters": [
           {
             "$ref": "#/components/parameters/filtersQueryParam"
@@ -3570,10 +3570,42 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DashboardsV2"
+                  "$ref": "#/components/schemas/RefreshStatus"
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Dashboards"
+        ]
+      }
+    },
+    "/dashboards/v1/dashboards/refresh": {
+      "put": {
+        "operationId": "DashboardsController_refreshDashboards",
+        "summary": "Return refreshed dashboards",
+        "description": "Get Refreshed dashboards.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filtersQueryParam"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful request"
           },
           "400": {
             "$ref": "#/components/responses/BadRequestError"
@@ -16017,6 +16049,18 @@
         },
         "required": [
           "key"
+        ]
+      },
+      "RefreshStatus": {
+        "type": "object",
+        "properties": {
+          "refreshed": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": [
+          "refreshed"
         ]
       },
       "CreateLinkResponse": {

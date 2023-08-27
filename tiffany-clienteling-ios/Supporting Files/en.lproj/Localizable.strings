@@ -110,6 +110,12 @@
 "clients.actions.addToAdressBook.success.title" = "Client added to your client book";
 /* The title of adding to address book action */
 "clients.actions.addToAdressBook.title" = "Add to my client book";
+/* A toast to show with a refresh fail message */
+"dashboards.toast.refresh-failed" = "Refreshing dashboards failed";
+/* A toast message to tell the user the refresh has finished */
+"dashboards.toast.refresh-finished" = "Dashboards have been refreshed";
+/* A toast to show when user starts refreshing */
+"dashboards.toast.refresh-started" = "Refresh may take a while, you will be notified once refreshing finishes";
 /* General server error to show */
 "general-server-error" = "general-server-error";
 /* A default message to show in a toast view when a value is copied to the pasteboard */
@@ -138,8 +144,8 @@
 "notes-and-preferences.sections.buttons.add-preference.title" = "Add New";
 "opportunities.details.title" = "Opportunities Details";
 
-/* product details quantity title */
 "opportunities.product.quantity" = "Quantity";
+
 /* product details sku title */
 "opportunities.product.sku" = "SKU";
 /* The title of the opportunities navigation title */

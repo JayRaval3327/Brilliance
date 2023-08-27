@@ -46,6 +46,9 @@ clients.actions.addToAdressBook.alert.title + Assign this client? + the alert ti
 clients.actions.addToAdressBook.error.title + Failed to add client to your client book + an error toast message to show when adding to address book failed
 clients.actions.addToAdressBook.success.title + Client added to your client book + a toast message to show when adding to address book is successfull
 clients.actions.addToAdressBook.title + Add to my client book + The title of adding to address book action
+dashboards.toast.refresh-failed + Refreshing dashboards failed + A toast to show with a refresh fail message
+dashboards.toast.refresh-finished + Dashboards have been refreshed + A toast message to tell the user the refresh has finished
+dashboards.toast.refresh-started + Refresh may take a while, you will be notified once refreshing finishes + A toast to show when user starts refreshing
 jewelry-box.title + Jewelry Box + The title of the jewelry box screen
 jewelry-box.toolbar.sort.title + Sort + The text to show on the sort button in jewelry box
 jewelry-box.toolbar.title + Client Purchases + The title of the jewelry box toolbar
@@ -55,7 +58,7 @@ notes-and-preferences.form.navigation-bar.title + Edit Preference + Title shown 
 notes-and-preferences.form.navigation-bar.trailing.save + Save + The title of the save button when creating/editing a preferences
 notes-and-preferences.sections.buttons.add-preference.title + Add New + The text of the button to add a new preferences
 opportunities.details.title + Opportunities Details
-opportunities.product.quantity + Quantity + product details quantity title
+opportunities.product.quantity + Quantity
 opportunities.product.sku + SKU + product details sku title
 opportunities.title + Opportunities + The title of the opportunities navigation title
 opportunity.client.label + Client + The label for the client name in the opportunity item
