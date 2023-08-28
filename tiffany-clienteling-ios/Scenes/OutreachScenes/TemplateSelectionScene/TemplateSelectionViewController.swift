@@ -39,7 +39,7 @@ final class TemplateSelectionViewController: StylableViewController<TemplateSele
     private func addNavigationItems() {
         self.setNextNavigationButton()
         self.viewModel.$templateData
-            .combineLatest(self.viewModel.$isValidResonSelection)
+            .combineLatest(self.viewModel.$isValidReasonSelection)
             .sink { [weak self] result, isValidReson in
                 let enable = result.isSuccess && isValidReson
                 self?.setNextNavigationButton(isEnabled: enable)

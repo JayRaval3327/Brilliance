@@ -97,7 +97,7 @@ struct TemplateSelectionView: View {
     @ViewBuilder
     private func buildReasonSelectionInput(with data: TemplateSelectionData) -> some View {
         Button(action: self.viewModel.didTapReasons) {
-            FormFieldView(subtitle: Labels.reasonFormTitle) {
+            FormFieldView(subtitle: Labels.reasonFormTitle, isRequired: true) {
                 HStack {
                     Text(verbatim: data.selectedReason.displayName)
                         .style("title")

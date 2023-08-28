@@ -46,7 +46,7 @@ final class TemplateSelectionViewModel: ObservableObject {
     
     @Published var selectedReason: String = ""
     
-    @Published private(set) var isValidResonSelection = false
+    @Published private(set) var isValidReasonSelection = false
     
     /// Holds the current representation of the UI.
     @Published private(set) var templateData: ResultState<TemplateSelectionData, ErrorDisplayable> = .waiting
@@ -117,7 +117,7 @@ final class TemplateSelectionViewModel: ObservableObject {
     private func handleReasonLanguageChanges(selectedLanguageID: TemplateLanguage.ID, selectedReason: String, originalData: TemplateSelectionData) -> TemplateSelectionData {
         
         let selectedReason = originalData.availableReasons.first { $0.code == selectedReason }
-        isValidResonSelection = selectedReason?.code != "__SELECT_REASON__"
+        self.isValidReasonSelection = selectedReason?.code != OutreachReasons.reasonPlaceholder.code
 
         // If we selected all languages, no filtering just return the original server data
         if selectedLanguageID == TemplateLanguage.allLanguages.code {
