@@ -95,7 +95,7 @@ struct SelectionTextFilterView: View {
                 .environment(\.editMode, .constant(.active))
             }
         }
-        .offset(y: -25)
+        .offset(y: -40)
     }
 
     private func buildItemView(item: Item) -> some View {

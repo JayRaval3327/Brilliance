@@ -17065,16 +17065,113 @@
           "status"
         ]
       },
+      "CreateManualDateInteraction1": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "example": "aX7652csaaB32"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Stay connected"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ManualDateInteractionType"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "example": "2020-07-23"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ManualDateInteractionMetadata"
+          }
+        },
+        "required": [
+          "reason",
+          "clientId",
+          "type",
+          "date",
+          "metadata"
+        ]
+      },
+      "CreateManualDateTimeInteraction1": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "example": "aX7652csaaB32"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Stay connected"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ManualDateTimeInteractionType"
+          },
+          "datetime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-07-23T07:11:26.000+00:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ManualDateTimeInteractionMetadata"
+          }
+        },
+        "required": [
+          "reason",
+          "clientId",
+          "type",
+          "datetime",
+          "metadata"
+        ]
+      },
+      "CreateStandardInteraction1": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "example": "aX7652csaaB32"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Stay connected"
+          },
+          "type": {
+            "$ref": "#/components/schemas/StandardInteractionType"
+          },
+          "datetime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-07-23T07:11:26.000+00:00Z"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/StandardInteractionChannel"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/InteractionV3CreationMetadata"
+          }
+        },
+        "required": [
+          "reason",
+          "clientId",
+          "type",
+          "datetime",
+          "channel",
+          "metadata"
+        ]
+      },
       "CreateInteractionV3": {
         "oneOf": [
           {
-            "$ref": "#/components/schemas/CreateStandardInteraction"
+            "$ref": "#/components/schemas/CreateStandardInteraction1"
           },
           {
-            "$ref": "#/components/schemas/CreateManualDateTimeInteraction"
+            "$ref": "#/components/schemas/CreateManualDateTimeInteraction1"
           },
           {
-            "$ref": "#/components/schemas/CreateManualDateInteraction"
+            "$ref": "#/components/schemas/CreateManualDateInteraction1"
           }
         ],
         "discriminator": {

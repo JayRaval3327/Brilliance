@@ -110,6 +110,10 @@ extension Stylist {
                 .frame(alignment: .center)
                 .withTextCase(.none)
         }
+        stylist.addStyle(identifier: "@dark/appointments/filters/modal/background") {
+            $0
+                .background(Color(red: 0.22, green: 0.22, blue: 0.22, opacity: 1))
+        }
         stylist.addStyle(identifier: "@dark/assets/block/background") {
             $0
                 .background(Color(red: 0.07, green: 0.07, blue: 0.07, opacity: 1))
@@ -1223,6 +1227,24 @@ extension Stylist {
                 }
                 .font(Font.custom("SFProDisplay-Medium", size: 12))
                 .foregroundColor(Color(red: 0.97, green: 0, blue: 0, opacity: 1))
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.uppercase)
+        }
+        stylist.addStyle(identifier: "@dark/button-tertiary[focused]/background") {
+            $0
+                .background(Color(red: 0.16, green: 0.16, blue: 0.16, opacity: 1))
+                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.23, green: 0.23, blue: 0.23, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+                .clipShape(RoundedRectangle(cornerRadius: 25))
+        }
+        stylist.addStyle(identifier: "@dark/button-tertiary[focused]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Medium", size: 12))
+                .foregroundColor(Color(red: 0.57, green: 0.84, blue: 0.03, opacity: 1))
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.uppercase)
@@ -4947,6 +4969,10 @@ extension Stylist {
                 .frame(alignment: .center)
                 .withTextCase(.none)
         }
+        stylist.addStyle(identifier: "appointments/filters/modal/background") {
+            $0
+                .background(Color(red: 0.96, green: 0.95, blue: 0.95, opacity: 1))
+        }
         stylist.addStyle(identifier: "assets/accordion/title") {
             $0
                 .styleText { text in
@@ -6344,6 +6370,24 @@ extension Stylist {
                 .clipShape(RoundedRectangle(cornerRadius: 25))
         }
         stylist.addStyle(identifier: "button-tertiary[focused]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Medium", size: 12))
+                .foregroundColor(Color(red: 0.42, green: 0.6, blue: 0.04, opacity: 1))
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.uppercase)
+        }
+        stylist.addStyle(identifier: "button-tertiary[highlighted]/background") {
+            $0
+                .background(Color(red: 0.98, green: 1, blue: 0.95, opacity: 1))
+                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.63, green: 0.71, blue: 0.48, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+                .clipShape(RoundedRectangle(cornerRadius: 25))
+        }
+        stylist.addStyle(identifier: "button-tertiary[highlighted]/title") {
             $0
                 .styleText { text in
                     text
@@ -11118,6 +11162,11 @@ extension UIKitStyleContainer {
                             .kerning(0.2)
                     ]
                 }
+                container.addProperty(identifier: "@dark/appointments/filters/modal/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.2196078431372549, green: 0.2196078431372549, blue: 0.2196078431372549, alpha: 1))
+                    ]
+                }
                 container.addProperty(identifier: "@dark/assets/block/background") {
                     return [
                             .backgroundColor(UIColor(red: 0.07058823529411765, green: 0.07058823529411765, blue: 0.07058823529411765, alpha: 1))
@@ -11968,6 +12017,19 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "@dark/button-tertiary[error]/title") {
                     return [
                             .textColor(UIColor(red: 0.9686274509803922, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Medium", size: 12)!),
+                            .textCase(.uppercase),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "@dark/button-tertiary[focused]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.1647984601449275, green: 0.1647984601449275, blue: 0.1647984601449275, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "@dark/button-tertiary[focused]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.5692814628859073, green: 0.841400588768116, blue: 0.02504321112149005, alpha: 1)),
                             .font(UIFont(name: "SFProDisplay-Medium", size: 12)!),
                             .textCase(.uppercase),
                             .kerning(0.2)
@@ -14710,6 +14772,11 @@ extension UIKitStyleContainer {
                             .kerning(0.2)
                     ]
                 }
+                container.addProperty(identifier: "appointments/filters/modal/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.9568627450980391, green: 0.9529411764705882, blue: 0.9529411764705882, alpha: 1))
+                    ]
+                }
                 container.addProperty(identifier: "assets/accordion/title") {
                     return [
                             .textColor(UIColor(red: 0.0392156862745098, green: 0.08235294117647059, blue: 0.196078431372549, alpha: 1)),
@@ -15770,6 +15837,19 @@ extension UIKitStyleContainer {
                     ]
                 }
                 container.addProperty(identifier: "button-tertiary[focused]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.4156862745098039, green: 0.6039215686274509, blue: 0.04313725490196076, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Medium", size: 12)!),
+                            .textCase(.uppercase),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "button-tertiary[highlighted]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.984313725490196, green: 1, blue: 0.9529411764705882, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "button-tertiary[highlighted]/title") {
                     return [
                             .textColor(UIColor(red: 0.4156862745098039, green: 0.6039215686274509, blue: 0.04313725490196076, alpha: 1)),
                             .font(UIFont(name: "SFProDisplay-Medium", size: 12)!),
@@ -19368,6 +19448,5 @@ public extension StrokeStyle {
                   dashPhase: dashPhase ?? 0)
     }
 }
-
 #endif
 // swiftlint:enable all

@@ -3,17 +3,36 @@ import SwiftUI
 
 extension CalendarView {
 
-    @ViewBuilder
     func buildMainView() -> some View {
-        TabView(selection: $currentIndex) {
-            ForEach(months.indices, id: \.self) { index in
+        ZStack {
+            self.buildWeekCalendar()
+            self.buildMonthCalendar()
+        }
+        .onAppear {
+            self.initialiseData()
+        }
+    }
+
+    @ViewBuilder
+    private func buildWeekCalendar() -> some View {
+        self.tabView(for: self.weeks, selection: self.$currentIndexWeek, height: self.$weekHeight, opacity: self.isWeek ? 1 : 0)
+    }
+
+    @ViewBuilder
+    private func buildMonthCalendar() -> some View {
+        self.tabView(for: self.months, selection: self.$currentIndex, height: self.$monthHeight, opacity: self.isWeek ? 0 : 1)
+    }
+
+    @ViewBuilder
+    private func tabView(for dates: [[Date]], selection: Binding<Int>, height: Binding<CGFloat>, opacity: CGFloat) -> some View {
+        HeightPreservingTabView(selection: selection, height: height) {
+            ForEach(dates.indices, id: \.self) { index in
                 VStack {
                     LazyVGrid(columns: Array(repeating: GridItem(), count: self.calendar.weekdaySymbols.count)) {
-                        ForEach(months[index], id: \.self) { date in
-                            if activeDates.contains(date) {
+                        ForEach(dates[index], id: \.self) { date in
+                            if self.isDateActive(date) {
                                 Button {
-                                    scrollToDate(date: date)
-                                    self.onDateSelected(date)
+                                    self.selectedDate = date
                                 } label: {
                                     CalendarDay(day: CalendarView.dayFormatter?.string(from: date) ?? "",
                                                 variant: calendar.isDate(date, inSameDayAs: selectedDate) ? .selected
@@ -26,51 +45,24 @@ extension CalendarView {
                             }
                         }
                     }
-                    .frame(width: UIScreen.main.bounds.width)
                     Spacer()
-                }.tag(index)
+                }
+                .tag(index)
             }
         }
         .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
-        .frame(height: self.isWeek ? 60 : 350)
-        .animation(.easeIn, value: self.isWeek)
-        .onChange(of: currentIndex, perform: { currentMonthIndex in
-            generateNewMonths(currentMonthIndex: currentMonthIndex)
-        })
-        .onAppear {
-            initialiseData()
-        }
+        .opacity(opacity)
     }
 
-    private func initialiseData() {
+    func initialiseData() {
         if CalendarView.dayFormatter == nil {
-            CalendarView.dayFormatter = DateFormatter(dateFormat: "d", calendar: calendar)
+            CalendarView.dayFormatter = DateFormatter(dateFormat: "d", calendar: self.calendar)
         }
-        if let activeDateStart, let activeDateEnd {
-            self.activeDates = calendar.generateDays(for: DateInterval(start: activeDateStart, end: activeDateEnd))
-        } else {
-            self.activeDates = auxActiveDates
-        }
-        if months.isEmpty {
-            months = makeDaysList()
-            auxMonths = months
-        }
-        scrollToDate(date: Date())
-    }
 
-    private func generateNewMonths(currentMonthIndex: Int) {
-        if calendarEndDate == nil {
-            if currentMonthIndex > months.count - 2 {
-                months.append(makeDays(end: true))
-                auxMonths = months
-            }
-        }
-        if calendarStartDate == nil {
-            if currentMonthIndex < 2 {
-                months.insert(makeDays(end: false), at: 0)
-                auxMonths = months
-                currentIndex += 1
-            }
-        }
+        self.currentIndex = 0
+        self.currentIndexWeek = 0
+        self.months = self.makeDaysList()
+        self.weeks = self.makeWeekDaysList()
+        self.scrollToDate(date: self.selectedDate)
     }
 }

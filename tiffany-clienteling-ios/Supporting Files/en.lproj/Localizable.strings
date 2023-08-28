@@ -71,7 +71,7 @@
 /* The title of the notes and preferences button in the client 360 menu */
 "client360.actions.notes-and-preferences.title" = "client360.actions.notes-and-preferences.title";
 /* The title of the opportunities button in the client 360 menu */
-"client360.actions.opportunities.title" = "Opportunities";
+"client360.actions.opportunities.title" = "Add Opportunity";
 /* Text to show when the preference was created successfully */
 "client360.notes-and-preferences.create.success" = "Created preference successfully";
 /* Text to show when the preference was deleted successfully */
@@ -98,8 +98,12 @@
 "client360.notes-and-preferences.update.success" = "Updated preference successfully";
 /* Title for the important date filter type */
 "client360.timeline.filters.important-date.title" = "Special Date";
+/* Title for the opportunity filter type */
+"client360.timeline.filters.opportunity.title" = "Opportunity";
 /* The default title to show on the timeline item for an important date */
 "client360.timeline.important-date.title" = "Special Date";
+/* Prefix for the opportunity item's title in timeline */
+"client360.timeline.opportunity-item" = "Opportunity";
 /* the alert message to show when adding to address book */
 "clients.actions.addToAdressBook.alert.message" = "Do you have permission from your manager to assign this client to your client book?";
 /* the alert title to show when adding to address book */
@@ -138,8 +142,8 @@
 "notes-and-preferences.sections.buttons.add-preference.title" = "Add New";
 "opportunities.details.title" = "Opportunities Details";
 
-/* product details quantity title */
 "opportunities.product.quantity" = "Quantity";
+
 /* product details sku title */
 "opportunities.product.sku" = "SKU";
 /* The title of the opportunities navigation title */

@@ -10,9 +10,9 @@ protocol OpportunityDetailsRouter: GenericFormRouter {
     func presentEditOpportunityScreen(clientId: String?,
                                       opportunityId: String,
                                       data: GenericFormData<AnyFormData>?,
-                                      onDone: @escaping (Bool, String) -> Void,
+                                      onDone: @escaping (String?) -> Void,
                                       onDelete: @escaping () -> Void)
-    func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
+    func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?) -> Void)
     func presentOpportunityProducts(opportunityID: String, products: [ProductOpportunityDisplayable], onDone: @escaping (Bool) -> Void)
 }
 
@@ -20,27 +20,29 @@ final class DefaultOpportunityDetailsRouter: Router<OpportunityDetailsViewContro
     func presentEditOpportunityScreen(clientId: String?,
                                       opportunityId: String,
                                       data: GenericFormData<AnyFormData>?,
-                                      onDone: @escaping (Bool, String) -> Void,
+                                      onDone: @escaping (String?) -> Void,
                                       onDelete: @escaping () -> Void) {
         let scene = OpportunityFormScene(clientId: clientId,
                                          opportunityId: opportunityId,
                                          data: data,
-                                         onCancel: { controller in
-            controller.dismiss(animated: true)
+                                         onDone: { opportunityID, controller in
+            controller.dismiss(animated: true) {
+                onDone(opportunityID)
+            }
         },
-                                         onDone: onDone,
                                          onDelete: onDelete)
         
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }
     
-    func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void) {
+    func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?) -> Void) {
         let scene = AddProductScene(opportunityId: opportunityId,
-                                    performAdd: true,
-                                    onCancel: { controller in
-            controller.dismiss(animated: true)
-        }, onDone: onDone)
+                                    performAdd: true) { product, controller in
+            controller.navigationController?.dismiss(animated: true) {
+                onDone(product)
+            }
+        }
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }

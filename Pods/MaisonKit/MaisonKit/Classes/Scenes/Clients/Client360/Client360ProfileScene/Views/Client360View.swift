@@ -20,7 +20,7 @@ public struct Client360View: View {
     }
 
     public var body: some View {
-        self.buildMainView(viewModel: self.viewModel)
+        self.buildMainView(viewModel: self.viewModel.isLoading ? Client360View.loadingDataProvider() : self.viewModel)
             .edgesIgnoringSafeArea(.bottom, if: self.isPresentedModally)
             .alert(alertContext: self.$viewModel.alertContext)
             .style("background")

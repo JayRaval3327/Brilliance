@@ -643,6 +643,7 @@ extension Stylist {
                 }
                 .font(Font.custom("SantralW01-Regular", size: 20))
                 .foregroundColor(Color(red: 0, green: 0.64, blue: 1, opacity: 1))
+                .lineSpacing(5)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
                 .withTextCase(.none)
@@ -1821,8 +1822,7 @@ extension Stylist {
         stylist.addStyle(identifier: "@dark/toast/background") {
             $0
                 .background(Color(red: 0.07, green: 0.07, blue: 0.07, opacity: 1))
-                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.69, green: 0.69, blue: 0.69, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
-                .clipShape(RoundedRectangle(cornerRadius: 25))
+                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.69, green: 0.69, blue: 0.69, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
                 .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.2), radius: 20, x: 0, y: 10)
         }
         stylist.addStyle(identifier: "@dark/toast/title") {
@@ -1841,8 +1841,7 @@ extension Stylist {
         stylist.addStyle(identifier: "@dark/toast[fail]/background") {
             $0
                 .background(Color(red: 0.16, green: 0.07, blue: 0.07, opacity: 1))
-                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.96, green: 0.03, blue: 0.03, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
-                .clipShape(RoundedRectangle(cornerRadius: 25))
+                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.96, green: 0.03, blue: 0.03, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
                 .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.2), radius: 20, x: 0, y: 10)
         }
         stylist.addStyle(identifier: "@dark/toast[fail]/title") {
@@ -1861,8 +1860,7 @@ extension Stylist {
         stylist.addStyle(identifier: "@dark/toast[success]/background") {
             $0
                 .background(Color(red: 0.12, green: 0.15, blue: 0.06, opacity: 1))
-                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.55, green: 0.82, blue: 0.02, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
-                .clipShape(RoundedRectangle(cornerRadius: 25))
+                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.55, green: 0.82, blue: 0.02, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
                 .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.2), radius: 20, x: 0, y: 10)
         }
         stylist.addStyle(identifier: "@dark/toast[success]/title") {
@@ -1903,6 +1901,7 @@ extension Stylist {
                 }
                 .font(Font.custom("SFProDisplay-Medium", size: 17))
                 .foregroundColor(Color(red: 0.69, green: 0.69, blue: 0.69, opacity: 1))
+                .lineSpacing(3)
                 .multilineTextAlignment(.trailing)
                 .frame(alignment: .trailing)
                 .withTextCase(.none)
@@ -3492,6 +3491,10 @@ extension Stylist {
             $0
                 .background(Color(red: 0.98, green: 0.98, blue: 0.97, opacity: 1))
         }
+        stylist.addStyle(identifier: "clients/edit/background") {
+            $0
+                .background(Color(red: 0.98, green: 0.98, blue: 0.97, opacity: 1))
+        }
         stylist.addStyle(identifier: "clients/profile/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
@@ -3546,6 +3549,10 @@ extension Stylist {
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "clients[mylist]/create/modal/background") {
+            $0
+                .background(Color(red: 0.98, green: 0.98, blue: 0.97, opacity: 1))
         }
         stylist.addStyle(identifier: "clients[mylist]/navbar/title") {
             $0
@@ -3907,11 +3914,11 @@ extension Stylist {
             $0
                 .styleText { text in
                     text
-                        .tracking(0.2)
+                        .tracking(-0.2)
                 }
-                .font(Font.custom("SterlingSSm-Roman", size: 15))
+                .font(Font.custom("SterlingSSm-Roman", size: 12.5))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
-                .lineSpacing(2)
+                .lineSpacing(4.5)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.none)
@@ -6647,8 +6654,7 @@ extension Stylist {
         stylist.addStyle(identifier: "toast/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
-                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.56, green: 0.58, blue: 0.64, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
-                .clipShape(RoundedRectangle(cornerRadius: 25))
+                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.56, green: 0.58, blue: 0.64, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
                 .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.2), radius: 20, x: 0, y: 10)
         }
         stylist.addStyle(identifier: "toast/title") {
@@ -6667,8 +6673,7 @@ extension Stylist {
         stylist.addStyle(identifier: "toast[fail]/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
-                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.93, green: 0, blue: 0, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
-                .clipShape(RoundedRectangle(cornerRadius: 25))
+                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0.93, green: 0, blue: 0, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
                 .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.2), radius: 20, x: 0, y: 10)
         }
         stylist.addStyle(identifier: "toast[fail]/title") {
@@ -6686,9 +6691,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "toast[success]/background") {
             $0
-                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
-                .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0, green: 0.61, blue: 0.68, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
-                .clipShape(RoundedRectangle(cornerRadius: 25))
+                .background(Color(red: 0.96, green: 0.94, blue: 0.92, opacity: 1))
                 .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.2), radius: 20, x: 0, y: 10)
         }
         stylist.addStyle(identifier: "toast[success]/title") {
@@ -6698,7 +6701,7 @@ extension Stylist {
                         .tracking(0.15)
                 }
                 .font(Font.custom("SantralW01-Regular", size: 16))
-                .foregroundColor(Color(red: 0, green: 0.61, blue: 0.68, opacity: 1))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .lineSpacing(2)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
@@ -9530,6 +9533,11 @@ extension UIKitStyleContainer {
                             .backgroundColor(UIColor(red: 0.984313725490196, green: 0.9764705882352941, blue: 0.9686274509803922, alpha: 1))
                     ]
                 }
+                container.addProperty(identifier: "clients/edit/modal/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.984313725490196, green: 0.9764705882352941, blue: 0.9686274509803922, alpha: 1))
+                    ]
+                }
                 container.addProperty(identifier: "clients/profile/background") {
                     return [
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
@@ -9580,6 +9588,11 @@ extension UIKitStyleContainer {
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 16)!),
                             .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "clients[mylist]/create/modal/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.984313725490196, green: 0.9764705882352941, blue: 0.9686274509803922, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "clients[mylist]/navbar/title") {
@@ -9856,9 +9869,9 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "form-field/subtitle") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
-                            .font(UIFont(name: "SterlingSSm-Roman", size: 15)!),
+                            .font(UIFont(name: "SterlingSSm-Roman", size: 12.5)!),
                             .textCase(.none),
-                            .kerning(0.2)
+                            .kerning(-0.2)
                     ]
                 }
                 container.addProperty(identifier: "form-field/title") {
@@ -11934,12 +11947,12 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "toast[success]/background") {
                     return [
-                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.9568627450980391, green: 0.9411764705882353, blue: 0.9176470588235294, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "toast[success]/title") {
                     return [
-                            .textColor(UIColor(red: 0, green: 0.611764705882353, blue: 0.6784313725490196, alpha: 1)),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 16)!),
                             .textCase(.none),
                             .kerning(0.15)

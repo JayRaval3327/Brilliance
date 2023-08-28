@@ -17,6 +17,7 @@ public final class StylableTabBarController: UITabBarController {
         super.viewDidLoad()
         self.styleTabBar()
         self.listenToThemeChanges()
+        self.tabBar.accessibilityIdentifier = "Tab bar"
     }
 
     private func listenToThemeChanges() {

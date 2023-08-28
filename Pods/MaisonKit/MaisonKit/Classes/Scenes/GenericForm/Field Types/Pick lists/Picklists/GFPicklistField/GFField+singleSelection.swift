@@ -25,7 +25,7 @@ public extension GFField {
                                 editMode: GFFieldEditMode = .editable,
                                 keyPath: WritableKeyPath<Object, SelectionListItem?>) -> GFField {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
-        return GFField(validationClosure: validationClosure) { (object, isReadOnly, actionTypeFactory: @escaping ((ActionType) -> Void)) -> GFPicklistFieldView in
+        return GFField(validationClosure: validationClosure) { (object, isReadOnly, actionHandler: @escaping ((ActionType) -> Void)) -> GFPicklistFieldView in
             return GFPicklistFieldView(config: GFFieldConfiguration(title: title,
                                                                     placeholder: placeHolder,
                                                                     showRequiredSymbol: validator?.showIndicator ?? false,
@@ -35,12 +35,12 @@ public extension GFField {
                                        items: items,
                                        presentNestedSelectionList: {
                 if case .found(let picklistOptions) = items {
-                    actionTypeFactory(.routeDescriptorProvider(routeDescriptorFactory: { onDone in
+                    actionHandler(.routeDescriptorProvider(routeDescriptorFactory: { factory in
                         return Self.getSingleSelectionListDescriptor(
                             title: title,
                             items: picklistOptions,
                             selectedItemId: object[dynamicMember: keyPath].getSingleSelectionValue(items: picklistOptions),
-                            onDone: onDone) },
+                            factory: factory) },
                                                                preferredPresentationStyle: .modal))
                 }
             })
@@ -73,16 +73,16 @@ public extension GFField {
     private static func getSingleSelectionListDescriptor(title: String,
                                                          items: [SelectionListItem],
                                                          selectedItemId: Binding<String?>,
-                                                         onDone: OnDoneClosure) -> RouteDescriptor {
+                                                         factory: ActionTypeHandler) -> RouteDescriptor {
         return SingleSelectionListRouteDescriptor(
             items: items,
             selection: selectedItemId.wrappedValue,
             title: title,
-            onDismiss: onDone,
+            onDismiss: factory.onDone,
             doneButtonTitle: Localization.Keys.picklistDoneButtonTitle,
             onDone: { controllerToDismiss, selection in
                 selectedItemId.wrappedValue = selection
-                onDone?(controllerToDismiss)
+                factory.onDone?(controllerToDismiss)
             },
             shouldShowToolbar: true)
     }

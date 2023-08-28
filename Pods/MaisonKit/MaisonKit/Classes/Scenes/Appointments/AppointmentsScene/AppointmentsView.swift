@@ -3,6 +3,7 @@
 import SwiftUI
 import Combine
 import StylableSwiftUI
+import MaisonKitUI
 
 struct AppointmentsView: View {
 
@@ -18,6 +19,8 @@ struct AppointmentsView: View {
                                                   comment: "The title for the empty state in the appointments view")
         static let emptySubtitle = MKLocalizedString("appointments.timeline.empty.subtitle",
                                                      comment: "The subtitle for the empty state in the appointments view")
+        static let todayButtonTitle = MKLocalizedString("calendar.todayButton.title",
+                                                        comment: "Title for today button in calendar view")
     }
 
     private enum Constants {
@@ -26,14 +29,16 @@ struct AppointmentsView: View {
 
     @ObservedObject private var viewModel: AppointmentsViewModel
 
-    @State private var calendarHeight: CGFloat = 260
-    @State private var totalHeight: CGFloat = 260
-    @State private var isCalendarExpanded = false
+    // We hold on to the total height of the calendar so we are able to
+    // work out the amount that needs scrolled when the user changes selected date
+    @State private var calendarTotalHeight: CGFloat = 1
     // A local variable to disable updating the selected date if we are currently scrolling programmatically
     @State private var isScrolling = false
     // This is the frame of the "marker" view that we use to decide which section
     // is currently at the top of the appointment list
     @State private var zoneFrame: CGRect = .zero
+    // Defines whether the appointments calendar is in week view or monthly view
+    @State private var isWeek: Bool = true
 
     init(viewModel: AppointmentsViewModel) {
         self.viewModel = viewModel
@@ -50,43 +55,39 @@ struct AppointmentsView: View {
                                          selectedFilters: .constant([]),
                                          filterTapped: { _ in },
                                          onSelectTimelineEntry: self.viewModel.onSelectTimelineEntry(_:),
+                                         emptyDataModel: self.emptyViewModel,
                                          elementScrolled: { newRect, section in
                                 if self.isScrolling { return }
                                 if newRect.intersects(self.zoneFrame) {
                                     self.viewModel.updateSelectedDateOnCalendar(sectionID: section.id)
                                 }
                             })
+                            .padding(.horizontal)
                         }, header: {
+                            // Align the marker to the bottom of the calendar
+                            // so when we scsroll we can select the correct date
                             ZStack(alignment: .bottom) {
                                 self.calendar
                                 self.marker
                             }
                         })
                         .style("background")
-                        .padding(.horizontal)
                         Spacer()
                     }
                 }
-                .animation(.easeOut, value: self.calendarHeight)
                 .onReceive(self.viewModel.$scrollToID) { id in
                     self.isScrolling = true
-                    // There is no way to currently chain animations in SwiftUI
-                    // so we use a delay but only if the calendar was expanded.
-                    let wasCalendarExpanded = self.isCalendarExpanded
-                    self.isCalendarExpanded = false
-                    DispatchQueue.main.asyncAfter(deadline: .now() + (wasCalendarExpanded ? 0.4 : 0)) { // animation duration in FSCalendar is 0.3
-                        withAnimation(.easeOut(duration: Constants.animationDuration)) {
-                            let yValue = (self.totalHeight/geoProxy.size.height)
-                            scrollProxy.scrollTo(id, anchor: UnitPoint(x: 0, y: yValue))
-                        }
+                    withAnimation(.easeOut(duration: Constants.animationDuration)) {
+                        let yValue = (self.calendarTotalHeight / geoProxy.size.height)
+                        scrollProxy.scrollTo(id, anchor: UnitPoint(x: 0, y: yValue))
                     }
-
                     DispatchQueue.main.asyncAfter(deadline: .now() + Constants.animationDuration, execute: {
                         self.isScrolling = false
                     })
                 }
             }
         }
+        .animation(.easeOut(duration: Constants.animationDuration), value: self.isWeek)
     }
 
     // This view is used to mark the frame where views that are scrolled in the timeline
@@ -105,16 +106,27 @@ struct AppointmentsView: View {
 
     @ViewBuilder
     private var calendar: some View {
-        CalendarView(selectedDate: self.$viewModel.selectedDate,
-                     calendarHeight: self.$calendarHeight,
-                     shouldDisableDate: self.viewModel.shouldDisableDate,
-                     isCalendarExpanded: self.$isCalendarExpanded)
-        .environment(\.refreshPublisher, self.viewModel.refreshCalendarPublisher)
+        MaisonKitUI.CalendarView(todayButtonTitle: Labels.todayButtonTitle,
+                                 isWeek: self.$isWeek,
+                                 dateInterval: self.$viewModel.availableDateInterval,
+                                 isDateActive: { date in
+            return !self.viewModel.shouldDisableDate(date)
+        },
+                                 selectedDate: self.$viewModel.selectedDate,
+                                 showDivider: false)
         .addStyledRowDivider()
         .padding(.top)
-        .background(GeometryReader { proxy in Color.clear.onChange(of: self.calendarHeight) { _ in
-            self.totalHeight = proxy.size.height
-        }})
+        .background(self.calendarBackground)
+    }
+
+    @ViewBuilder
+    private var calendarBackground: some View {
+        GeometryReader { proxy in
+            Color.clear
+                .onChange(of: proxy.size) { size in
+                    self.calendarTotalHeight = size.height
+                }
+        }
     }
 
     @ViewBuilder

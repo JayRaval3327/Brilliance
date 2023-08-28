@@ -14,7 +14,9 @@ struct GenericFormData<Object> {
     let data: Object
     let rules: FieldRuleDictionary<Object>
     
-    init(page: GenericForm.Page<Object>, data: Object, rules: FieldRuleDictionary<Object>) {
+    init(page: GenericForm.Page<Object>,
+         data: Object,
+         rules: FieldRuleDictionary<Object>) {
         self.page = page
         self.data = data
         self.rules = rules
@@ -39,7 +41,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     private var opportunityDeleteTask: Task<Void, Never>?
     
     enum EditResult {
-        case save(success: Bool, opportunityID: String)
+        case save(opportunityID: String)
         case delete
     }
     
@@ -71,12 +73,13 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         self.onDone = onDone
         self.genericFormData = formData
         super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])), router: router)
-        
     }
     
     func didTapClose() {
         self.onCancel()
     }
+    
+    private var isCreating: Bool { self.opportunityID == nil }
     
     @MainActor
     func didTapSave() async {
@@ -88,12 +91,24 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
                 self.page = .found(self.page.value!)
             }
             let opprtunityID = try await self.adapter.upsertOpportunity(clientID: self.clientId,
-                                                     opportunityId: self.opportunityID,
-                                                     data: self.data.value).value
-            self.onDone(.save(success: true, opportunityID: opprtunityID))
+                                                                        opportunityId: self.opportunityID,
+                                                                        data: self.data.value).value
+            if self.isCreating {
+                self.router.presentAddProductScreen(opportunityId: opprtunityID) { [weak self] _ in
+                    guard let self else { return }
+                    self.save(opportunityID: opprtunityID)
+                }
+            } else {
+                self.save(opportunityID: opprtunityID)
+            }
         } catch {
             ToastView.show(text: Labels.opportunityCreateFailText, style: .error)
         }
+    }
+    
+    func save(opportunityID: String) {
+        self.adapter.updateOpportunities(clientID: self.clientId)
+        self.onDone(.save(opportunityID: opportunityID))
     }
     
     func didTapDelete() {
@@ -139,6 +154,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         self.opportunityDeleteTask = Task { @MainActor in
             do {
                 try await self.adapter.deleteOpportunity(opportunityID: opportunityID, clientID: self.clientId).value
+                self.adapter.updateOpportunities(clientID: self.clientId)
                 self.onDone(.delete)
             } catch {
                 ToastView.show(text: Labels.opportunityDeleteFailText, style: .error)

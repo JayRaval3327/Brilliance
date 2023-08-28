@@ -52,7 +52,7 @@ public struct ClientListMembersView: View {
                                totalNumberOfMembers: totalNumberOfClients,
                                isEditable: displayable.listInfo.isEditable,
                                emptyMembersViewModel: self.viewModel.getEmptyMembersViewModel(),
-                               headerText: displayable.listInfo.header,
+                               headerText: displayable.listInfo.subtitle,
                                onSortButtonTapped: self.viewModel.shouldShowSortButton ? self.viewModel.presentSortScreen : nil,
                                onFilterButtonTapped: self.viewModel.shouldShowFilterButton ? self.viewModel.presentFiltersScreen : nil,
                                onDelete: self.viewModel.presentDeleteMemberConfirmation(at:),

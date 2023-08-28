@@ -41,7 +41,7 @@ public extension GenericForm.Field.Rule {
     static func hide(if condition: @escaping (Object, Object?) -> Bool) -> GenericForm.Field<Object>.Rule {
         return GenericForm.Field.Rule(
             action: { view in
-                return view.frame(height: 0).clipped()
+                return view.frame(height: 0).hidden().clipped()
             },
             condition: condition,
             bypassesValidation: true)

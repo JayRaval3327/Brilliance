@@ -46,13 +46,13 @@ public extension ContextualAction {
         return ContextualAction(localizedTitle: title,
                                 imageIdentifier: iconIdentifier,
                                 preferredPresentationStyle: presentationStyle,
-                                routeDescriptorFactory: { onClose in
+                                routeDescriptorFactory: { actionTypeHandler in
             let navBarTitle = MKLocalizedString("product-share.navigationBar.title",
                                                 comment: "The title of the product share navigation bar")
             return ShareDataRouteDescriptor(title: navBarTitle,
                                             assets: productShareData.map { $0.productImageURLs }.reduce([], +),
                                             adapter: ProductShareViewModel(productIds: productShareData.map { $0.productId }),
-                                            onClose: onClose)
+                                            onClose: actionTypeHandler.onDone)
         })
     }
 }

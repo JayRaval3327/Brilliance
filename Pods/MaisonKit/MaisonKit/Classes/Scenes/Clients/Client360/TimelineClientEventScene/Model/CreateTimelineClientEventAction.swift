@@ -18,11 +18,11 @@ public extension MenuAction {
         return MenuAction(localizedTitle: eventType.title,
                           imageIdentifier: iconIdentifier,
                           preferredPresentationStyle: .modal,
-                          routeDescriptorFactory: { onClose in
+                          routeDescriptorFactory: { actionTypeHandler in
             return TimelineClientEventRouteDescriptor(mode: .create(clientID: clientID),
                                                       eventType: eventType,
                                                       onDismiss: { controller in
-                onClose?(controller)
+                actionTypeHandler.onDone?(controller)
             })
         })
     }

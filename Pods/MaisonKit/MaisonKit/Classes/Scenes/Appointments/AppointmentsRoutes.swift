@@ -16,11 +16,16 @@ import Foundation
         }
 
         registry.registerScene { (descriptor: AppointmentDetailsRouteDescriptor) in
-            return AppointmentDetailsScene(appointmentID: descriptor.appointmentID, shouldAllowClient360Navigation: descriptor.shouldAllowClient360Navigation)
+            return AppointmentDetailsScene(appointmentID: descriptor.appointmentID,
+                                           shouldAllowClient360Navigation: descriptor.shouldAllowClient360Navigation,
+                                           onClose: descriptor.onClose)
         }
 
         registry.registerScene { (_: AppointmentsRouteDescriptor) in
             return AppointmentsScene()
+        }
+        registry.registerScene { (_: AppointmentsContainerRouteDescriptor) in
+            return AppointmentsContainerScene()
         }
 
         registry.registerScene { (descriptor: EditAppointmentRouteDescriptor) in
@@ -42,6 +47,17 @@ import Foundation
 
         registry.registerScene { (descriptor: NotificationsPermissionsRouteDescriptor) in
             return NotificationsPermissionsScene(onDone: descriptor.onDone)
+        }
+
+        registry.registerScene { (descriptor: AvatarPickerRouteDescriptor) in
+            return AvatarPickerScene(title: descriptor.title,
+                                     noteTitle: descriptor.noteTitle,
+                                     noteSubtitle: descriptor.noteSubtitle,
+                                     stylistSection: descriptor.stylistSection,
+                                     data: descriptor.data,
+                                     selectedAvatar: descriptor.selectedAvatar,
+                                     onDismiss: descriptor.onDismiss,
+                                     onApply: descriptor.onApply)
         }
     }
 }
