@@ -21,10 +21,24 @@ extension ActionHandlerViewModel {
         case .actionExecutor(let action):
             action()
         case .routeDescriptorProvider(let sceneFactory, let preferredPresentationStyle):
-            self.actionHandlingRouter.presentActionScene(factory: sceneFactory,
+            let factory: (ActionTypeHandler) -> RouteDescriptor = { actionTypeHandler in
+                let handleActionTypeClosure: ((ActionType) -> Void)? = {
+                    self.handleActionType(action: $0)
+                }
+                return sceneFactory(ActionTypeHandler(onDone: actionTypeHandler.onDone,
+                                                      handleActionType: handleActionTypeClosure))
+            }
+            self.actionHandlingRouter.presentActionScene(factory: factory,
                                                          preferredPresentationStyle: preferredPresentationStyle)
         case .sceneProvider(let sceneFactory, let preferredPresentationStyle):
-            self.actionHandlingRouter.presentActionScene(factory: sceneFactory,
+            let factory: (ActionTypeHandler) -> AnyScene = { actionTypeHandler in
+                let handleActionTypeClosure: ((ActionType) -> Void)? = {
+                    self.handleActionType(action: $0)
+                }
+                return sceneFactory(ActionTypeHandler(onDone: actionTypeHandler.onDone,
+                                                      handleActionType: handleActionTypeClosure))
+            }
+            self.actionHandlingRouter.presentActionScene(factory: factory,
                                                          preferredPresentationStyle: preferredPresentationStyle)
         }
     }

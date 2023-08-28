@@ -35,7 +35,7 @@ final class ProductCuratorViewController: StylableViewController<ProductCuratorV
             let items = result.value ?? []
             self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.close), action: self.viewModel.didTapClose))
             if items.isEmpty {
-                self.setRightBarButtonItems([])
+                self.setRightBarButtonItems([NavigationButton]())
             } else {
                 self.setRightBarButtonItem(NavigationButton(title: .text(Labels.clear), action: self.viewModel.didTapClear))
             }

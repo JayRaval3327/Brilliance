@@ -112,7 +112,6 @@ extension NetworkAdapter: Client360Adapter {
                         return breakdownPricingItem?.items.map(Client360Displayable.JewelryBoxItem.init) ?? []
                     }
                 }()
-                // swiftlint:disable redundant_discardable_let
                 return DynamicViewDisplayable { performAction in
                     let _ = Client360Helper.update(closure: performAction)
                     if !items.isEmpty {
@@ -423,25 +422,24 @@ extension MenuAction {
                                       comment: "The title of the opportunities button in the client 360 menu")
         return MenuAction(localizedTitle: title,
                           imageIdentifier: "pulldown-item_icon-opportunity",
-                          preferredPresentationStyle: .modal) { onClose in
+                          preferredPresentationStyle: .modal) { handler in
             OpportunityFormScene(clientId: clientId) { opportunityID, controller in
-                onClose?(controller)
+                handler.onDone?(controller)
                 if let opportunityID {
-                    self.pushOppportunityDetails(clientID: clientId, opportunityID: opportunityID)
+                    let action = self.getPushOppportunityAction(clientID: clientId, opportunityID: opportunityID)
+                    handler.handleActionType?(action)
                 }
             }
         }
     }
     
-    static private func pushOppportunityDetails(clientID: String, opportunityID: String) {
-        Client360Helper.perform(action: .sceneProvider(sceneFactory: { onDone in
+    static private func getPushOppportunityAction(clientID: String, opportunityID: String) -> ActionType {
+        return .sceneProvider(sceneFactory: { handler in
             OpportunityDetailsScene(clientId: clientID,
                                     opportunityId: opportunityID,
-                                    onDelete: { _, controller in
-                onDone?(controller)
-            })
+                                    onDelete: { _, controller in handler.onDone?(controller) })
             .eraseToAnyScene()
-        }, preferredPresentationStyle: .push))
+        }, preferredPresentationStyle: .push)
     }
 
     static func jewelryBoxAction(clientID: String) -> MenuAction {

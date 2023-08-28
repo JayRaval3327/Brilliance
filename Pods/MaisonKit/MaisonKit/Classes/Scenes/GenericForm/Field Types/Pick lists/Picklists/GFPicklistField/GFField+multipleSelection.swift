@@ -20,7 +20,7 @@ public extension GFField {
                                   editMode: GFFieldEditMode = .editable,
                                   keyPath: WritableKeyPath<Object, [SelectionListItem]>) -> GFField {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
-        return GFField(validationClosure: validationClosure) { (object, isReadOnly, actionTypeFactory: @escaping ((ActionType) -> Void)) -> GFPicklistFieldView in
+        return GFField(validationClosure: validationClosure) { (object, isReadOnly, actionHandler: @escaping ((ActionType) -> Void)) -> GFPicklistFieldView in
             let selectedLabels = object.wrappedValue[keyPath: keyPath].map { $0.title }
             return GFPicklistFieldView(config: GFFieldConfiguration(title: title,
                                                                     placeholder: placeHolder,
@@ -31,12 +31,12 @@ public extension GFField {
                                        items: items,
                                        presentNestedSelectionList: {
                 if case .found(let picklistOptions) = items {
-                    actionTypeFactory(.routeDescriptorProvider(routeDescriptorFactory: { onDone in
+                    actionHandler(.routeDescriptorProvider(routeDescriptorFactory: { actionTypeHandler in
                         let descriptor = Self.getMultipleSelectionListDescriptor(
                             title: title,
                             items: picklistOptions,
                             selectedItemIds: object[dynamicMember: keyPath].getMultipleSelectionValue(items: picklistOptions),
-                            onDone: onDone)
+                            actionTypeHandler: actionTypeHandler)
                         return descriptor
                     }, preferredPresentationStyle: .modal))
                 }
@@ -70,16 +70,16 @@ public extension GFField {
     private static func getMultipleSelectionListDescriptor(title: String,
                                                            items: [SelectionListItem],
                                                            selectedItemIds: Binding<Set<String>>,
-                                                           onDone: OnDoneClosure) -> RouteDescriptor {
+                                                           actionTypeHandler: ActionTypeHandler) -> RouteDescriptor {
         return MultipleSelectionListRouteDescriptor(
             items: items,
             selection: selectedItemIds.wrappedValue,
             title: title,
-            onDismiss: onDone,
+            onDismiss: actionTypeHandler.onDone,
             doneButtonTitle: Localization.Keys.picklistDoneButtonTitle,
             onDone: { controllerToDismiss, selection in
                 selectedItemIds.wrappedValue = selection
-                onDone?(controllerToDismiss)
+                actionTypeHandler.onDone?(controllerToDismiss)
             },
             shouldShowToolbar: true)
     }

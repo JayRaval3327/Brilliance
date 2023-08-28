@@ -191,9 +191,9 @@ extension TimelineItemDisplayable {
     }
     
     private static func opportunityItem(opportunity: TimelineOpportunityEntry, clientID: String) -> TimelineItemDisplayable {
-        let opportunityAction = ActionType.sceneProvider(sceneFactory: { onDone in
+        let opportunityAction = ActionType.sceneProvider(sceneFactory: { handler in
             let scene = OpportunityDetailsScene(clientId: clientID, opportunityId: opportunity.id) { _, controller in
-                onDone?(controller)
+                handler.onDone?(controller)
             }
             return AnyScene(scene: scene)
         }, preferredPresentationStyle: .push)
@@ -222,7 +222,7 @@ extension TimelineItemDisplayable {
     }
     
     enum Labels {
-        static let opportunityItemTitle = MKLocalizedString("Opportunity", comment: "")
+        static let opportunityItemTitle = MKLocalizedString("client360.timeline.opportunity-item", comment: "Prefix for the opportunity item's title in timeline")
     }
 }
 

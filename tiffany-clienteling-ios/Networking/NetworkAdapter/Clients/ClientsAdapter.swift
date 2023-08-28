@@ -39,7 +39,7 @@ private extension ClientSearchRowDisplayable {
     init(from client: ClientWithSubtitle) {
         let clientId = client.clientId
         var actions: [MenuAction] = []
-        if client.contactable == true {
+        if client.contactable ?? true {
             actions.append(.outreachMenuAction(clientId: clientId))
         }
         if client.unassigned == true {

@@ -14,19 +14,29 @@ public extension MenuAction {
         let action = MenuAction(localizedTitle: title,
                                 imageIdentifier: Self.buildIdentifier(withToken: "icon-calendar"),
                                 preferredPresentationStyle: .modal,
-                                routeDescriptorFactory: { onClose in
+                                routeDescriptorFactory: { actionTypeHandler in
             return BookAppointmentRouteDescriptor(clientID: clientID, onDone: { doneData, viewController in
-                onClose?(viewController)
-                if doneData != nil {
-                    // TODO: open client awareness
-                    // https://lvmh-maisons.atlassian.net/browse/ISC-6476
-                    ToastView.show(text: MKLocalizedString("appointments.appointment-booked.toast.title",
-                                                           comment: "The text to show on a toast when an appointment has been successfully booked"),
-                                   style: .success)
-                }
+                actionTypeHandler.onDone?(viewController)
+                guard let doneData else { return }
+                actionTypeHandler.handleActionType?(self.getClientAwarnessAction(data: doneData))
             })
         })
-
         return action
+    }
+
+    private static func getClientAwarnessAction(data: BookAppointmentDoneData) -> ActionType {
+        return ActionType.routeDescriptorProvider(routeDescriptorFactory: { actionTypeHandler in
+            let descriptor = ClientAwarenessRouteDescriptor(clientID: data.clientID) { controller in
+                actionTypeHandler.onDone?(controller)
+                actionTypeHandler.handleActionType?(self.getAppointmentDetailsAction(appointmentID: data.appointmentID))
+            }
+            return descriptor
+        }, preferredPresentationStyle: .modal)
+    }
+
+    private static func getAppointmentDetailsAction(appointmentID: String) -> ActionType {
+        return ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
+            return AppointmentDetailsRouteDescriptor(appointmentID: appointmentID, shouldAllowClient360Navigation: false)
+        }, preferredPresentationStyle: .push)
     }
 }

@@ -10,7 +10,9 @@ extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter, TemplateSelect
         return networking.templatesControllerFindReasons()
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { response in
-                response.data.result.reasons
+                var reasons = response.data.result.reasons
+                reasons.insert(.reasonPlaceholder, at: 0)
+                return reasons
             }
     }
     
@@ -96,7 +98,7 @@ extension ClientOutreachChannel.ClientOutreachChannelSupportedTemplateTypes {
 }
 
 extension TemplatesDisplayable {
-    init(_ templateResponse: OutreachTemplates, placeholders: [TemplatePlaceholder] = [], localTemplates: [Template] = [], reasons: [OutreachReasons] = []) {
+    init(_ templateResponse: OutreachTemplates, placeholders: [TemplatePlaceholder] = [], localTemplates: [Template] = []) {
         var templates = templateResponse.templates.map {
             Template(
                 id: $0.id,
@@ -127,4 +129,8 @@ extension Template.ContentType {
             self = .text
         }
     }
+}
+
+extension OutreachReasons {
+    public static let reasonPlaceholder = OutreachReasons(code: "__SELECT_REASON__", displayName: "Select reason")
 }

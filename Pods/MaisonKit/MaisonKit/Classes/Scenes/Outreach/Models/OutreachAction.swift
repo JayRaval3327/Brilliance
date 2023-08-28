@@ -14,7 +14,7 @@ public extension MenuAction {
                                       comment: "The title of the outreach action that gives the option to contact with a client")
         return MenuAction(localizedTitle: title,
                           imageIdentifier: Self.buildIdentifier(withToken: "icon-message"),
-                          preferredPresentationStyle: .modal(detents: [.medium(), .large()])) { onDone in
+                          preferredPresentationStyle: .modal(detents: [.medium(), .large()])) { actionTypeHandler in
             let viewModel = OutreachActionViewModel.default
             let outreachFlowContainer = OutreachFlowContainer(
                 clientID: clientId,
@@ -22,7 +22,7 @@ public extension MenuAction {
                 getTemplatesMethod: { viewModel.getTemplates(clientId: clientId) },
                 createInteraction: viewModel.createInteraction)
             return OutreachSelectionRouteDescriptor(getOutreachActions: { viewModel.getOutreachActions(clientId: clientId) },
-                                                    onCancel: { onDone?($0) },
+                                                    onCancel: { actionTypeHandler.onDone?($0) },
                                                     outreachFlowContainer: outreachFlowContainer)
         }
     }

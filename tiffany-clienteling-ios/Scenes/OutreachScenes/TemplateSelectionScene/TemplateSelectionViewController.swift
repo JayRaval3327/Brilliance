@@ -38,8 +38,11 @@ final class TemplateSelectionViewController: StylableViewController<TemplateSele
 
     private func addNavigationItems() {
         self.setNextNavigationButton()
-        self.viewModel.$templateData.sink { [weak self] result in
-            self?.setNextNavigationButton(isEnabled: result.isSuccess)
+        self.viewModel.$templateData
+            .combineLatest(self.viewModel.$isValidReasonSelection)
+            .sink { [weak self] result, isValidReson in
+                let enable = result.isSuccess && isValidReson
+                self?.setNextNavigationButton(isEnabled: enable)
         }.store(in: &self.cancellables)
 
         if let onCancel = self.onCancel {

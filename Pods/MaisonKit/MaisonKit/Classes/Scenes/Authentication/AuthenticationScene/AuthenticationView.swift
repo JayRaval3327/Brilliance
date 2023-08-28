@@ -85,7 +85,7 @@ struct AuthenticationView: View {
     private func buildLoginButtonView(geometryProxy: GeometryProxy) -> some View {
         PrimaryButton(buttonData: ButtonData(label: Labels.loginButton,
                                              action: self.viewModel.didTapLogin))
-        .accessibility(identifier: "login-button")
+        .accessibilityIdentifier("login-button")
         .padding(.horizontal)
     }
 }

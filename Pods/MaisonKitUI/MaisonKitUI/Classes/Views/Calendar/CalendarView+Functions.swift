@@ -2,75 +2,41 @@
 import SwiftUI
 
 extension CalendarView {
-    func splitOrArange() {
-        var newArray: [[Date]] = []
-        if self.isWeek {
-            let flattenArray = self.months.flatMap({$0})
-            newArray = flattenArray.groupBy(itemsNbr: 7)
-        } else {
-            newArray = auxMonths
-        }
-        self.months = newArray
-        self.scrollToDate(date: self.selectedDate)
+
+    func makeWeekDaysList() -> [[Date]] {
+        return self.calendar.createCalendarViewWeekPages(start: self.dateInterval.start, end: self.dateInterval.end)
     }
 
-    func makeDays(end: Bool) -> [Date] {
-        let dateIndex = end ? Int(months.last!.count / 2) : Int(months.first!.count / 2)
-        let date = end ? months.last?[dateIndex] : months.first?[dateIndex]
-        guard let date else { return [] }
-        let unit: Calendar.Component = self.isWeek ? .weekOfYear : .month
-
-        guard let newDate = calendar.date(byAdding: unit, value: end ? 1 : -1, to: date) else { return [] }
-        guard let monthInterval = calendar.dateInterval(of: unit, for: newDate),
-              let monthFirstWeek = calendar.dateInterval(of: .weekOfMonth, for: monthInterval.start),
-              let monthLastWeek = calendar.dateInterval(of: .weekOfMonth, for: monthInterval.end - 1)
-        else {
-            return []
-        }
-        let dateInterval = DateInterval(start: isWeek ? monthInterval.start : monthFirstWeek.start,
-                                        end: isWeek ? monthInterval.end : monthLastWeek.end)
-        return calendar.generateDays(for: dateInterval)
-    }
-
+    // Generates all days, divided in months.
     func makeDaysList() -> [[Date]] {
-        let currentDate = calendarStartDate ?? Date()
-        var dateIntervals: [DateInterval] = []
-        let year = calendar.component(.year, from: currentDate)
-        var components = DateComponents()
-        components.year = year
-        guard let start = calendarStartDate ?? calendar.date(from: components),
-              let end = calendarEndDate ?? calendar.date(byAdding: DateComponents(year: 2, month: 12), to: start)
-        else {
-            return []
-        }
-        let unit: Calendar.Component = self.isWeek ? .weekOfYear : .month
-
-        var currentMonth = start
-        while calendar.compare(currentMonth, to: end, toGranularity: .month) == .orderedAscending {
-            guard let monthInterval = calendar.dateInterval(of: unit, for: currentMonth),
-                  let monthFirstWeek = calendar.dateInterval(of: .weekOfMonth, for: monthInterval.start),
-                  let monthLastWeek = calendar.dateInterval(of: .weekOfMonth, for: monthInterval.end)
-            else {
-                currentMonth = calendar.date(byAdding: unit, value: 1, to: currentMonth)!
-                continue
-            }
-            dateIntervals.append(DateInterval(start: isWeek ? monthInterval.start : monthFirstWeek.start,
-                                              end: isWeek ? monthInterval.end : monthLastWeek.end))
-            currentMonth = calendar.date(byAdding: unit, value: 1, to: currentMonth)!
-        }
-
-        var days: [[Date]] = []
-        for dateInterval in dateIntervals {
-            let generatedDays = calendar.generateDays(for: dateInterval)
-            days.append(generatedDays)
-        }
-        return days
+        return self.calendar.createCalendarViewMonthPages(start: self.dateInterval.start, end: self.dateInterval.end)
     }
 
     func scrollToDate(date: Date) {
-        guard let currentMonthIndex = months.firstIndex(where: { $0.contains(date.midnightDate(calendar: calendar)) }) else { return }
-        self.currentIndex = currentMonthIndex
-        self.selectedDate = date
+        let midnight = self.calendar.midnightDate(date: date)
+        // We do this because we don't want to scroll back a month when you select a date
+        // at the beginning of the week. For example, if the 1st of the month is a Thursday and
+        // you tap on the Tuesday of that week, we do not want to scroll back a month.
+        let shouldScrollMonths = !self.isWeek && !self.months[self.currentIndex].contains(midnight)
+
+        if let currentWeekIndex = self.weeks.firstIndex(where: { $0.contains(midnight) }) {
+            self.currentIndexWeek = currentWeekIndex
+        }
+
+        if shouldScrollMonths, let currrentMonthIndex = self.months.firstIndex(where: { $0.contains(midnight) }) {
+            self.currentIndex = currrentMonthIndex
+        }
+    }
+
+    private func scrollToPage(pageIndex: Int) {
+        let array = self.isWeek ? self.weeks : self.months
+        if pageIndex >= 0 && array.count > pageIndex {
+            if self.isWeek {
+                self.currentIndexWeek = pageIndex
+            } else {
+                self.currentIndex = pageIndex
+            }
+        }
     }
 
     func nextWeekOrMonth() {
@@ -81,31 +47,32 @@ extension CalendarView {
         self.moveCalendar(amount: -1)
     }
 
-    func moveCalendar(amount: Int) {
-        let unit: Calendar.Component = self.isWeek ?  .weekOfYear : .month
-        guard let nextWeekOrMonth = self.calendar.date(byAdding: unit,
-                                                       value: amount,
-                                                       to: self.selectedDate) else { return }
-        self.scrollToDate(date: nextWeekOrMonth)
+    private func moveCalendar(amount: Int) {
+        let index = self.isWeek ? self.currentIndexWeek : self.currentIndex
+        self.scrollToPage(pageIndex: index + amount)
     }
 
     func currentMonthFromIndex(index: Int) -> Date {
-        guard index >= 0 && index < self.months.count else { return Date() }
-        let dateIndex = Int(self.months[index].count / 2)
-        return self.months[index][dateIndex]
+        let array = self.isWeek ? self.weeks : self.months
+        guard index >= 0 && index < array.count else { return Date() }
+        if array[index].contains(self.selectedDate) {
+            return self.selectedDate
+        }
+        let dateIndex = Int(array[index].count / 2)
+        return array[index][dateIndex]
     }
 }
 
 private extension Array {
-    func groupBy(itemsNbr: Int) -> [[Element]] {
-        let iterations = (count + itemsNbr - 1) / itemsNbr
-        var result: [[Element]] = []
-        for index in 0..<iterations {
-            let startIndex = index * itemsNbr
-            let endIndex = Swift.min(startIndex + itemsNbr, count)
-            let subArray = Array(self[startIndex..<endIndex])
-            result.append(subArray)
+    func chunked(into size: Int) -> [[Element]] {
+        return stride(from: 0, to: self.count, by: size).map {
+            Array(self[$0 ..< Swift.min($0 + size, self.count)])
         }
-        return result
+    }
+}
+
+private extension Array where Element: Hashable {
+    func unique() -> Self {
+        return Array(Set(self))
     }
 }

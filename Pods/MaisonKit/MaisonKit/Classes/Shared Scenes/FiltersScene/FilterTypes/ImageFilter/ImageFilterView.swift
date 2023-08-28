@@ -52,7 +52,7 @@ public struct ImageFilterView: View {
     }
 
     private func buildRows() -> some View {
-        FormTypeGroupGrid(numberOfColumns: 4, variant: .multi) {
+        FormTypeGroupGrid(numberOfColumns: 4, variant: .multi, itemAlignment: .top) {
             ForEach(self.filterItems) { item in
                 self.buildItem(item: item)
             }
@@ -67,15 +67,6 @@ public struct ImageFilterView: View {
                     .padding(.horizontal, 2)
             }
         }
-    }
-
-    private func groupIdentifier(for item: ImageFilterItem) -> String {
-        let isSelected = self.selectedItemIds.contains(item.id)
-        let variant: String? = {
-            guard item.isEnabled else { return "disabled" }
-            return isSelected ? "selected" : nil
-        }()
-        return StylistIdentifier.buildFullIdentifier(for: "button-filters-avatar", variant: variant)
     }
 
     private func buildItem(item: ImageFilterItem) -> some View {

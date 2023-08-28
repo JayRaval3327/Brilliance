@@ -88,7 +88,8 @@ final class OutreachMessageViewModel: ObservableObject {
     }
     
     var isSubjectRequired: Bool {
-        return self.validator.isSubjectRequired(for: self.outreachType, templateContentType: self.templateContentType)
+        let outreachType: OutreachType = self.outreachType == .outlook ? .email : self.outreachType
+        return self.validator.isSubjectRequired(for: outreachType, templateContentType: self.templateContentType)
     }
     
     var isMessageRequired: Bool {

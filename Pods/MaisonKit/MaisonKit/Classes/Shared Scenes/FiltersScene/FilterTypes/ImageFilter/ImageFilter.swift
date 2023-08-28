@@ -2,6 +2,7 @@
 
 import SwiftUI
 import Combine
+import MaisonKitUI
 
 /// An implementation of `FilterDisplayView` that creates an `ImageFilterView`
 public struct ImageFilter: FilterDisplayView {
@@ -41,12 +42,55 @@ public struct ImageFilter: FilterDisplayView {
                          totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
                          stylistHostingPath: String?,
                          onSelectedPresent: @escaping (Never) -> Void) -> some View {
+        ImageFilterBody(filterId: self.filterId,
+                        filterItems: self.filterItems,
+                        displayType: self.displayType,
+                        selectionMode: self.selectionMode,
+                        required: self.required,
+                        selectedItems: selectedItems)
+    }
+
+    public func getFilterItemTitle(value: FilterValue) -> String? {
+        return self.filterItems.filter { value.contains($0.id) }.compactMap(\.title).first
+    }
+}
+
+struct ImageFilterBody: View {
+
+    /// The ID for the filter
+    let filterId: FilterID
+    /// The items to be filtered
+    let filterItems: [ImageFilterItem]
+    /// The type of how to display the items
+    let displayType: ImageFilterView.DisplayType
+    /// Whether the text filter allows for more than one item to be selected at a time
+    let selectionMode: SelectionMode
+    /// Whether the selection is required or not
+    let required: Bool
+    /// Items that are actually selected
+    @Binding var selectedItems: SelectedFilters
+
+    enum Labels {
+        static let selectAllTitle = MKLocalizedString("image-filter.select-all.title",
+                                                      comment: "this is the title the user will tap to trigger the selection or deselection of every elements in the list")
+    }
+
+    var body: some View {
+        if self.selectionMode == .multiple {
+            FormTypeGroupList(variant: .multi) {
+                FormTypeSelect(title: Labels.selectAllTitle,
+                               isSelected: self.selectedItems[self.filterId]?.count == self.filterItems.count,
+                               onTap: {
+                                   self.selectAllItems()
+                               })
+            }.padding(.horizontal, 10)
+        }
         ImageFilterView(
             filterItems: self.filterItems,
             displayType: self.displayType,
-            selectedItemIds: selectedItems.wrappedValue[self.filterId] ?? [],
+            selectedItemIds: self.selectedItems[self.filterId] ?? [],
             onSelect: { item in
-                selectedItems.updateValueIfNecessary(self.filterId,
+                self.$selectedItems.updateValueIfNecessary(self.filterId,
                                                      withItem: item.id,
                                                      isRequired: self.required,
                                                      selectionMode: self.selectionMode)
@@ -54,7 +98,15 @@ public struct ImageFilter: FilterDisplayView {
         )
     }
 
-    public func getFilterItemTitle(value: FilterValue) -> String? {
-        return self.filterItems.filter { value.contains($0.id) }.compactMap(\.title).first
+    private func selectAllItems() {
+        if self.selectedItems[self.filterId]?.count != 0 && self.selectedItems[self.filterId]?.count != self.filterItems.count {
+            self.selectedItems[self.filterId] = []
+        }
+        for item in self.filterItems {
+            self.$selectedItems.updateValueIfNecessary(self.filterId,
+                                                 withItem: item.id,
+                                                 isRequired: self.required,
+                                                 selectionMode: self.selectionMode)
+        }
     }
 }

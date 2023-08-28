@@ -194,7 +194,7 @@ extension NetworkAdapter: ClientListAdapter {
 extension ClientMemberDisplayable {
     init(from iClientListMember: ClientListMember) {
         var actions: [MenuAction] = []
-        if iClientListMember.contactable == true {
+        if iClientListMember.contactable ?? true {
             actions.append(.outreachMenuAction(clientId: iClientListMember.clientId))
         }
         if iClientListMember.unassigned == true {

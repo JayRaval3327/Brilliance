@@ -9,13 +9,13 @@ public protocol ActionScenePresenterRouter {
     /// - Parameters:
     ///   - factory: a closure that creates a `RouteDescriptor`
     ///   - preferredPresentationStyle: the preferred style of presentation
-    func presentActionScene(factory: @escaping (OnDoneClosure) -> RouteDescriptor,
+    func presentActionScene(factory: @escaping (ActionTypeHandler) -> RouteDescriptor,
                             preferredPresentationStyle: PresentationStyle?)
     /// Presents a provided scene
     /// - Parameters:
     ///   - factory: a closure that creates a type-erased `Scene`
     ///   - preferredPresentationStyle: the preferred style of presentation
-    func presentActionScene(factory: @escaping (OnDoneClosure) -> AnyScene,
+    func presentActionScene(factory: @escaping (ActionTypeHandler) -> AnyScene,
                             preferredPresentationStyle: PresentationStyle?)
 }
 
@@ -28,7 +28,7 @@ public extension DefaultActionScenePresenterRouter {
     /// - Parameters:
     ///   - factory: a closure that creates a `RouteDescriptor`
     ///   - preferredPresentationStyle: the preferred style of presentation
-    func presentActionScene(factory: @escaping (OnDoneClosure) -> RouteDescriptor,
+    func presentActionScene(factory: @escaping (ActionTypeHandler) -> RouteDescriptor,
                             preferredPresentationStyle: PresentationStyle?) {
         self.presentScene(sceneFactory: { closure -> AnyScene in
             let routeDescriptor = factory(closure)
@@ -41,22 +41,20 @@ public extension DefaultActionScenePresenterRouter {
     /// - Parameters:
     ///   - factory: a closure that creates a type-erased `Scene`
     ///   - preferredPresentationStyle: the preferred style of presentation
-    func presentActionScene(factory: @escaping (OnDoneClosure) -> AnyScene,
+    func presentActionScene(factory: @escaping (ActionTypeHandler) -> AnyScene,
                             preferredPresentationStyle: PresentationStyle?) {
         self.presentScene(sceneFactory: { factory($0) },
                           preferredPresentationStyle: preferredPresentationStyle)
     }
 
-    private func presentScene<S: Scene>(sceneFactory: (OnDoneClosure) -> S,
+    private func presentScene<S: Scene>(sceneFactory: (ActionTypeHandler) -> S,
                                         preferredPresentationStyle: PresentationStyle?) {
-
         let modalDismissal: (UIViewController) -> Void = { controller in
             controller.dismiss(animated: true, completion: nil)
         }
-
         switch preferredPresentationStyle {
         case .modal(let embedInNavigationController, let detents):
-            let controller = self.factory.createViewController(sceneFactory(modalDismissal))
+            let controller = self.factory.createViewController(sceneFactory(ActionTypeHandler(onDone: modalDismissal)))
             self.presentModally(controller,
                                 detents: detents,
                                 animated: true,
@@ -66,10 +64,10 @@ public extension DefaultActionScenePresenterRouter {
             let onDone: (UIViewController) -> Void = { controller in
                 controller.navigationController?.popViewController(animated: true)
             }
-            let controller = self.factory.createViewController(sceneFactory(onDone))
+            let controller = self.factory.createViewController(sceneFactory(ActionTypeHandler(onDone: onDone)))
             self.push(controller, animated: true)
         case .fullScreenModal(let embedInNavigationController):
-            let controller = self.factory.createViewController(sceneFactory(modalDismissal))
+            let controller = self.factory.createViewController(sceneFactory(ActionTypeHandler(onDone: modalDismissal)))
             self.presentFullScreenModally(controller,
                                           animated: true,
                                           embedInNavigationController: embedInNavigationController,

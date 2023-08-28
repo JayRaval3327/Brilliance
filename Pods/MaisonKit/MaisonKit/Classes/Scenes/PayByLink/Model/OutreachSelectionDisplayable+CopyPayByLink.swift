@@ -15,9 +15,9 @@ public extension OutreachSelectionEntry {
                                                                     tag: nil,
                                                                     body: nil,
                                                                     trailingIcon: .styledImage(identifier: "icon-right")),
-                             action: .routeDescriptorProvider(routeDescriptorFactory: { onDone in
+                             action: .routeDescriptorProvider(routeDescriptorFactory: { actionTypeHandler in
             return PBLCopyLinkRouteDescriptor(orderId: orderID, onDone: { controller in
-                onDone?(controller)
+                actionTypeHandler.onDone?(controller)
             })
         }))
     }
