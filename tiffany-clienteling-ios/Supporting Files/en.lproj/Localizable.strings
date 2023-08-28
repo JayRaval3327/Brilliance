@@ -224,6 +224,8 @@
 "opprtunity.update.success" = "Updated opportunity successfully";
 /* Title shown in the navigation bar of the outreach selection screen */
 "outreach-selection.navigation-bar.title" = "outreach-selection.navigation-bar.title";
+
+"outreach-selection.reason.navigation-bar.title" = "Select reason";
 /* Title for the navigation bar button that cancel the asset selection */
 "outreach.asset-selection.navigationBar.leading.title" = "Cancel";
 /* Title for the screen where the user selects assets */
@@ -258,6 +260,8 @@
 "outreach.template-selection.heading.title" = "Select Template";
 /* The title for the form field in language selection */
 "outreach.template-selection.languages.form.title" = "outreach.template-selection.languages.form.title";
+/* The title for the form field in Reason selection */
+"outreach.template-selection.reason.form.title" = "Reason";
 /* Title for the navigation bar button that cancel the template selection */
 "outreach.template-selection.navigationBar.leading.title" = "Cancel";
 /* Title for the screen where the user selects templates */

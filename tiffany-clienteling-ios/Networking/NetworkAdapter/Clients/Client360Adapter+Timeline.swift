@@ -210,7 +210,7 @@ extension TimelineItemDisplayable {
                                        filterId: .opportunity,
                                        date: opportunity.closeDate.value,
                                        title: "\(Labels.opportunityItemTitle): \(opportunity.title)",
-                                       footer: opportunity.clientName,
+                                       footer: opportunity.client?.name,
                                        tag: opportunity.stageName,
                                        tagVariant: "highlighted",
                                        mediaItems: products,

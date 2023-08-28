@@ -12060,8 +12060,8 @@
           "id": {
             "type": "string"
           },
-          "clientName": {
-            "type": "string"
+          "client": {
+            "$ref": "#/components/schemas/Client"
           },
           "createdDate": {
             "$ref": "#/components/schemas/ISO8601DateTimeString"
