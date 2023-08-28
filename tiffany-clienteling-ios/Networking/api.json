@@ -13210,6 +13210,9 @@
                       "SpecialDateTo": {
                         "$ref": "#/components/schemas/ObjectFields"
                       },
+                      "UpcomingSpecialDate": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
                       "SpecialDateIncludeYear": {
                         "$ref": "#/components/schemas/ObjectFields"
                       },

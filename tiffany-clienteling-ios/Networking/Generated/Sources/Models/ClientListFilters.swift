@@ -783,6 +783,7 @@ struct ClientListFilters: Codable, Equatable {
             let specialDateFrom: ObjectFields?
             let specialDateIncludeYear: ObjectFields?
             let specialDateTo: ObjectFields?
+            let upcomingSpecialDate: ObjectFields?
             let freeText: ObjectFields?
             let hasInfo: ObjectFields?
             let specialDates: ObjectFields?
@@ -791,15 +792,17 @@ struct ClientListFilters: Codable, Equatable {
                 case specialDateFrom = "SpecialDateFrom"
                 case specialDateIncludeYear = "SpecialDateIncludeYear"
                 case specialDateTo = "SpecialDateTo"
+                case upcomingSpecialDate = "UpcomingSpecialDate"
                 case freeText = "freeText"
                 case hasInfo = "has_Info"
                 case specialDates = "specialDates"
             }
 
-            init(specialDateFrom: ObjectFields? = nil, specialDateIncludeYear: ObjectFields? = nil, specialDateTo: ObjectFields? = nil, freeText: ObjectFields? = nil, hasInfo: ObjectFields? = nil, specialDates: ObjectFields? = nil) {
+            init(specialDateFrom: ObjectFields? = nil, specialDateIncludeYear: ObjectFields? = nil, specialDateTo: ObjectFields? = nil, upcomingSpecialDate: ObjectFields? = nil, freeText: ObjectFields? = nil, hasInfo: ObjectFields? = nil, specialDates: ObjectFields? = nil) {
                 self.specialDateFrom = specialDateFrom
                 self.specialDateIncludeYear = specialDateIncludeYear
                 self.specialDateTo = specialDateTo
+                self.upcomingSpecialDate = upcomingSpecialDate
                 self.freeText = freeText
                 self.hasInfo = hasInfo
                 self.specialDates = specialDates
@@ -810,6 +813,7 @@ struct ClientListFilters: Codable, Equatable {
                 self.specialDateFrom = try container.mkDecodeIfPresent(ObjectFields.self, forKey: .specialDateFrom)
                 self.specialDateIncludeYear = try container.mkDecodeIfPresent(ObjectFields.self, forKey: .specialDateIncludeYear)
                 self.specialDateTo = try container.mkDecodeIfPresent(ObjectFields.self, forKey: .specialDateTo)
+                self.upcomingSpecialDate = try container.mkDecodeIfPresent(ObjectFields.self, forKey: .upcomingSpecialDate)
                 self.freeText = try container.mkDecodeIfPresent(ObjectFields.self, forKey: .freeText)
                 self.hasInfo = try container.mkDecodeIfPresent(ObjectFields.self, forKey: .hasInfo)
                 self.specialDates = try container.mkDecodeIfPresent(ObjectFields.self, forKey: .specialDates)

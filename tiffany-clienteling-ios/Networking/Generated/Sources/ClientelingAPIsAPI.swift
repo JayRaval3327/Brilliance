@@ -1421,7 +1421,7 @@ extension ClientelingAPIsAPI {
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
-                case 204, 200:
+                case 204:
                     let val: Void = ()
                     return .status204(val)
                 case 400:
