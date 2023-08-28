@@ -38,9 +38,12 @@ final class OpportunityFormViewController: StylableViewController<OpportunityFor
             task = nil
         }
         
-        self.configureLeadingBarButton()
         self.configureTrailingBarButtons()
         self.isModalInPresentation = true
+        
+//        if presentingViewController != nil {
+            self.configureLeadingBarButton()
+//        }
     }
     
     private func configureLeadingBarButton() {

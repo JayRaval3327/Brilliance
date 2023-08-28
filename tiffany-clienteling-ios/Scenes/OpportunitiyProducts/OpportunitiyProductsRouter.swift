@@ -9,31 +9,31 @@ import MaisonKit
 
 protocol OpportunitiyProductsRouter {
     func presentAddProductScreen(opportunityId: String,
-                                 onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
+                                 onDone: @escaping (ProductOpportunityDisplayable?) -> Void)
     func pushToProductDetails(productDisplayable: ProductOpportunityDisplayable,
                               opportunityID: String,
-                              onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
+                              onDone: @escaping (ProductOpportunityDisplayable?) -> Void)
 }
 
 final class DefaultOpportunitiyProductsRouter: Router<OpportunitiyProductsViewController>, OpportunitiyProductsRouter {
     func presentAddProductScreen(opportunityId: String,
-                                 onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void) {
+                                 onDone: @escaping (ProductOpportunityDisplayable?) -> Void) {
         let scene = AddProductScene(opportunityId: opportunityId,
-                                    performAdd: false,
-                                    onCancel: { controller in
-            controller.dismiss(animated: true)
-        }, onDone: onDone)
+                                    performAdd: false) { product, controller in
+            controller.dismiss(animated: true) {
+                onDone(product)
+            }
+        }
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }
     
-    func pushToProductDetails(productDisplayable: ProductOpportunityDisplayable, opportunityID: String, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void) {
-        
+    func pushToProductDetails(productDisplayable: ProductOpportunityDisplayable, opportunityID: String, onDone: @escaping (ProductOpportunityDisplayable?) -> Void) {
         let scene = OpportunityProductDetailsScene(product: productDisplayable,
                                                    opportunityID: opportunityID,
-                                                   performAdd: false) { controller, product, update in
-            onDone(product, update)
-            controller.navigationController?.popViewController(animated: true)
+                                                   performAdd: false) { [weak self] product in
+            onDone(product)
+            self?.controller?.navigationController?.popViewController(animated: true)
         }
         let controller = self.factory.createViewController(scene)
         self.push(controller)

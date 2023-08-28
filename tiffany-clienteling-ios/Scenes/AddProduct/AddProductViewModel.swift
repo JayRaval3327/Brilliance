@@ -16,7 +16,7 @@ final class AddProductViewModel: ObservableObject {
     private let performAdd: Bool
     private let router: AddProductRouter
     private let onCancel: () -> Void
-    private let onDone: (_ product: ProductOpportunityDisplayable?, _ update: Bool) -> Void
+    private let onDone: (_ product: ProductOpportunityDisplayable?) -> Void
     
     @Inject private var adapter: OpportunitiesAdapter
     
@@ -32,7 +32,7 @@ final class AddProductViewModel: ObservableObject {
          performAdd: Bool,
          router: AddProductRouter,
          onCancel: @escaping () -> Void,
-         onDone: @escaping (_ product: ProductOpportunityDisplayable?, _ update: Bool) -> Void = { _, _  in }) {
+         onDone: @escaping (_ product: ProductOpportunityDisplayable?) -> Void) {
         self.opportunityId = opportunityId
         self.performAdd = performAdd
         self.router = router
@@ -68,8 +68,8 @@ final class AddProductViewModel: ObservableObject {
         }
         self.router.presentProductDetailsScreen(productDisplayable: productDisplayable,
                                                 opportunityID: opportunityId,
-                                                performAdd: self.performAdd) { product, update in
-            self.onDone(product, update)
+                                                performAdd: self.performAdd) { product in
+            self.onDone(product)
         }
     }
     

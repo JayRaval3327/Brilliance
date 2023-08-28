@@ -8,7 +8,7 @@ import MaisonKit
 
 protocol AddProductRouter: BarcodeScannerPresenterRouter {
     func presentScanBarcode(onDone: @escaping (MaisonKit.ProductReference) -> Void)
-    func presentProductDetailsScreen(productDisplayable: ProductOpportunityDisplayable, opportunityID: String, performAdd: Bool, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void)
+    func presentProductDetailsScreen(productDisplayable: ProductOpportunityDisplayable, opportunityID: String, performAdd: Bool, onDone: @escaping (ProductOpportunityDisplayable?) -> Void)
 }
 
 final class DefaultAddProductRouter: Router<AddProductViewController>, AddProductRouter {
@@ -25,13 +25,12 @@ final class DefaultAddProductRouter: Router<AddProductViewController>, AddProduc
         self.presentModally(controller, detents: [.medium(), .large()], animated: true, completion: nil)
     }
     
-    func presentProductDetailsScreen(productDisplayable: ProductOpportunityDisplayable, opportunityID: String, performAdd: Bool, onDone: @escaping (ProductOpportunityDisplayable?, Bool) -> Void) {
+    func presentProductDetailsScreen(productDisplayable: ProductOpportunityDisplayable, opportunityID: String, performAdd: Bool, onDone: @escaping (ProductOpportunityDisplayable?) -> Void) {
         let scene = OpportunityProductDetailsScene(product: productDisplayable,
                                                    opportunityID: opportunityID,
                                                    performAdd: performAdd,
-                                                   onDone: { controller, product, update in
-            onDone(product, update)
-            controller.dismiss(animated: true)
+                                                   onDone: {
+                onDone($0)
         })
         let controller = self.factory.createViewController(scene)
         self.push(controller)
