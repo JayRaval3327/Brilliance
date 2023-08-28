@@ -7,20 +7,6 @@ import StylableSwiftUI
 import MaisonKitUI
 import SwiftUI
 
-class Client360Helper {
-    private static var executor: ((ActionType) -> Void)?
-    
-    static func perform(action: ActionType) {
-        if let executor {
-            executor(action)
-        }
-    }
-    
-    static func update(closure: ((ActionType) -> Void)?) {
-        self.executor = closure
-    }
-}
-
 extension NetworkAdapter: Client360Adapter {
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
         return self.updateClientHeader(for: clientId)
@@ -114,7 +100,6 @@ extension NetworkAdapter: Client360Adapter {
                 }()
                 // swiftlint:disable redundant_discardable_let
                 return DynamicViewDisplayable { performAction in
-                    let _ = Client360Helper.update(closure: performAction)
                     if !items.isEmpty {
                         Client360JewerlyBoxView(items: items) {
                             performAction(pushJewelryBoxScene)
@@ -423,25 +408,24 @@ extension MenuAction {
                                       comment: "The title of the opportunities button in the client 360 menu")
         return MenuAction(localizedTitle: title,
                           imageIdentifier: "pulldown-item_icon-opportunity",
-                          preferredPresentationStyle: .modal) { onClose in
+                          preferredPresentationStyle: .modal) { handler in
             OpportunityFormScene(clientId: clientId) { opportunityID, controller in
-                onClose?(controller)
+                handler.onDone?(controller)
                 if let opportunityID {
-                    self.pushOppportunityDetails(clientID: clientId, opportunityID: opportunityID)
+                    let action = self.getPushOppportunityAction(clientID: clientId, opportunityID: opportunityID)
+                    handler.handleActionType?(action)
                 }
             }
         }
     }
     
-    static private func pushOppportunityDetails(clientID: String, opportunityID: String) {
-        Client360Helper.perform(action: .sceneProvider(sceneFactory: { onDone in
+    static private func getPushOppportunityAction(clientID: String, opportunityID: String) -> ActionType {
+        return .sceneProvider(sceneFactory: { handler in
             OpportunityDetailsScene(clientId: clientID,
                                     opportunityId: opportunityID,
-                                    onDelete: { _, controller in
-                onDone?(controller)
-            })
+                                    onDelete: { _, controller in handler.onDone?(controller) })
             .eraseToAnyScene()
-        }, preferredPresentationStyle: .push))
+        }, preferredPresentationStyle: .push)
     }
 
     static func jewelryBoxAction(clientID: String) -> MenuAction {

@@ -27,6 +27,6 @@ struct AppointmentCancelledInboundItemRegistration: InboundItemRegistration {
 
         guard let appointmentID = data["appointmentId"] as? String else { return nil }
 
-        return AppointmentDetailsRouteDescriptor(appointmentID: appointmentID)
+        return AppointmentDetailsRouteDescriptor(appointmentID: appointmentID, onClose: onDone)
     }
 }

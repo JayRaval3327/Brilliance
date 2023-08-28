@@ -66,7 +66,7 @@ final class ProductCatalogViewController: TabBarRootViewController<CatalogView> 
         if Features.manager.isEnabled(.productCurator) {
             self.adapter.getProductsPublisher().sink { [weak self] products in
                 guard let self = self else { return }
-                self.setRightBarButtonItems([])
+                self.setRightBarButtonItems([NavigationButton]())
                 self.addCuratorBarButtonIfNeeded(productCount: products.count, onTap: self.viewModel.presentCurator)
             }.store(in: &self.cancellables)
         }

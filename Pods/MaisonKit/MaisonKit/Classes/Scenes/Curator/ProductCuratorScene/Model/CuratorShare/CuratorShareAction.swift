@@ -16,13 +16,13 @@ public extension ContextualAction {
                                       comment: "The title of the curator share action")
         return ContextualAction(localizedTitle: title,
                                 preferredPresentationStyle: presentationStyle,
-                                routeDescriptorFactory: { onClose in
+                                routeDescriptorFactory: { actionTypeHandler in
             let navBarTitle = MKLocalizedString("curator-share.navigationBar.title",
                                                 comment: "The title of the curator share search client navigation bar")
             return ShareDataRouteDescriptor(title: navBarTitle,
                                             assets: assets,
                                             adapter: CuratorShareViewModel(),
-                                            onClose: onClose)
+                                            onClose: actionTypeHandler.onDone)
         })
     }
 }

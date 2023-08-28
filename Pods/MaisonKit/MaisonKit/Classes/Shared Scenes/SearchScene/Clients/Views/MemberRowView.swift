@@ -43,7 +43,6 @@ struct MemberRowView: View {
             .padding(.vertical, 13)
         }
         .frame(minHeight: 54) // so the view is not too low if there is no subtitle
-        .accessibility(identifier: "client-row")
         .contentShape(Rectangle()) // So the full row will be tappable
     }
 

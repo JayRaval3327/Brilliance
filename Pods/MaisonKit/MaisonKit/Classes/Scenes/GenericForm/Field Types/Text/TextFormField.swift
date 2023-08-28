@@ -36,6 +36,9 @@ struct TextFormField<Object>: View {
     @State private var value: String = ""
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.isLoading) private var isLoading
+    /// The scroll view proxy to be able to scroll
+    @Environment(\.scrollViewProxy) private var scrollViewProxy: ScrollViewProxy?
+    @FocusState private var fieldIsFocused: Bool
 
     init(fieldID: FieldID,
          subject: CurrentValueSubject<Object, Never>,
@@ -93,9 +96,16 @@ struct TextFormField<Object>: View {
             .keyboardType(self.keyboardType)
             .textInputAutocapitalization(self.textInputAutocapitalization)
             .autocorrectionDisabled(!self.shouldEnableAutocorrect)
-        }).onReceive(self.subject) { object in
+            .focused(self.$fieldIsFocused)
+        })
+        // Set the ID for the whole field so we can scroll to it
+        .id(self.fieldID)
+        .onReceive(self.subject) { object in
             self.value = object[keyPath: self.keyPath]
         }.onChange(of: self.value, perform: { newValue in
+            // When the text changes, we scroll the view to the bottom
+            self.scrollViewProxy?.scrollTo(self.fieldID, anchor: .bottom)
+
             self.subject.value[keyPath: self.keyPath] = newValue
             guard let validator else { return }
             let isValid = validator.closure(newValue)
@@ -103,6 +113,13 @@ struct TextFormField<Object>: View {
                                                                 variant: .error,
                                                                 message: validator.errorMessage ?? Labels.validationErrorMessage,
                                                                 blocksNextPage: true)
+        })
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification), perform: { notification in
+            if !self.isEnabled || !self.fieldIsFocused { return }
+            let duration = notification.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? CGFloat ?? 0.25 // default animation duration as of iOS 16 is 0.25
+            withAnimation(.easeOut(duration: duration)) {
+                self.scrollViewProxy?.scrollTo(self.fieldID, anchor: .bottom)
+            }
         })
     }
 }

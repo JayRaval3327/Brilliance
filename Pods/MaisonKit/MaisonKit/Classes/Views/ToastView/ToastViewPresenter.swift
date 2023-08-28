@@ -104,13 +104,14 @@ public final class ToastViewPresenter {
         }
     }
 
-    private func presentScene(factory sceneFactory: (OnDoneClosure) -> AnyScene) {
-        let onDone: OnDoneClosure = { controller in
+    private func presentScene(factory sceneFactory: (ActionTypeHandler) -> AnyScene) {
+        let actionTypeHandler = ActionTypeHandler { controller in
             controller.dismiss(animated: true, completion: { [weak self] in
                 self?.overlayWindow = nil
             })
         }
-        let controller = self.sceneFactory.createViewController(sceneFactory(onDone))
+
+        let controller = self.sceneFactory.createViewController(sceneFactory(actionTypeHandler))
         self.overlayWindow = UIWindow(windowScene: self.windowScene)
         self.overlayWindow?.overlayNewController(controller)
     }

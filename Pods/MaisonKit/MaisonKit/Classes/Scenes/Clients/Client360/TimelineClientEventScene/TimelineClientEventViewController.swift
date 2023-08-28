@@ -67,7 +67,7 @@ final class TimelineClientEventViewController: StylableViewController<TimelineCl
                     self.setRightBarButtonItem(NavigationButton(title: .text(Labels.editButtonTitle),
                                                                 action: self.viewModel.didTapEdit))
                 } else {
-                    self.setRightBarButtonItems([])
+                    self.setRightBarButtonItems([NavigationButton]())
                 }
             }.store(in: &self.cancellables)
     }

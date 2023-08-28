@@ -45,6 +45,8 @@ final class ClientListsViewController: TabBarRootViewController<MainClientListVi
         self.searchController?.stylistSection = self.stylistSection
         self.searchController?.styleSearchBar()
         self.buildRightBarButtonItems()
+
+        self.searchController?.searchBar.searchTextField.accessibilityIdentifier = "Client search text field"
     }
 
     override func viewWillDisappear(_ animated: Bool) {

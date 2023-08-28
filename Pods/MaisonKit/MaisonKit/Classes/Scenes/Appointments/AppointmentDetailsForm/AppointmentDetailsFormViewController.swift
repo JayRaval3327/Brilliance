@@ -11,6 +11,8 @@ final class AppointmentDetailsFormViewController: StylableViewController<Appoint
                                              comment: "Title for appointment details navigation bar")
         static let editButtonTitle = MKLocalizedString("appointment-details.navigationBar.edit-button.title",
                                                        comment: "Title for appointment details edit button in the navigation bar")
+        static let closeButtonTitle = MKLocalizedString("appointment-details.navigationBar.leading.close",
+                                                         comment: "Title for the navigation bar button to close the appointment details screen")
 
         // Edit mode
         static let editFormTitle = MKLocalizedString("edit-appointment.navigationBar.title",
@@ -33,6 +35,8 @@ final class AppointmentDetailsFormViewController: StylableViewController<Appoint
         return self.viewModel.mode.isReadOnly ? "clients" : "clients/create"
     }
 
+    var onClose: ((UIViewController) -> Void)?
+
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = self.viewModel.mode.isReadOnly ? Labels.readFormTitle : Labels.editFormTitle
@@ -40,6 +44,14 @@ final class AppointmentDetailsFormViewController: StylableViewController<Appoint
 
         if self.viewModel.mode.isReadOnly {
             self.createEditButton()
+
+            // Create close button if VC is presented
+            if self.onClose != nil {
+                self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.closeButtonTitle),
+                                                           action: { [weak self] in
+                    self?.didTapClosePresented()
+                }))
+            }
         } else {
             self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.cancelButtonTitle), action: self.viewModel.didTapClose))
             self.createSaveButton()
@@ -56,7 +68,7 @@ final class AppointmentDetailsFormViewController: StylableViewController<Appoint
                                                                 isEnabled: !isCancelling,
                                                                 action: self.viewModel.presentEditAppointment))
                 } else {
-                    self.setRightBarButtonItems([])
+                    self.setRightBarButtonItems([NavigationButton]())
                 }
             }.store(in: &self.cancellables)
     }
@@ -72,5 +84,9 @@ final class AppointmentDetailsFormViewController: StylableViewController<Appoint
                                                             action: self.viewModel.saveAppointment))
             }
         }.store(in: &self.cancellables)
+    }
+
+    private func didTapClosePresented() {
+        self.onClose?(self)
     }
 }
