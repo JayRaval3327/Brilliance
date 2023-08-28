@@ -98,7 +98,6 @@ extension NetworkAdapter: Client360Adapter {
                         return breakdownPricingItem?.items.map(Client360Displayable.JewelryBoxItem.init) ?? []
                     }
                 }()
-                // swiftlint:disable redundant_discardable_let
                 return DynamicViewDisplayable { performAction in
                     if !items.isEmpty {
                         Client360JewerlyBoxView(items: items) {
@@ -358,7 +357,7 @@ extension TimelineDisplayable.Section {
             case .timelineBirthday(let birthday):
                 return birthday.date.value
             case .timelineOpportunityEntry(let opportunity):
-                return opportunity.createdDate?.value ?? Date()
+                return opportunity.closeDate.value
             }
         }()
         guard datetime < Date() else {
