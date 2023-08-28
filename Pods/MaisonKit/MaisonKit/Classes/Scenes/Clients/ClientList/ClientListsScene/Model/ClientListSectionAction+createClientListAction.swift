@@ -19,8 +19,8 @@ public extension ClientListSectionAction {
     static func createStaticListsAction(title: String? = nil, sectionID: String? = nil) -> ClientListSectionAction {
         return ClientListSectionAction.action(ContextualAction(localizedTitle: title ?? Labels.createButtonTitle,
                                                                imageIdentifier: "icon-add",
-                                                               preferredPresentationStyle: .modal) { onDone in
-            CreateClientListsRouteDescriptor(sectionID: sectionID) { onDone?($0) }
+                                                               preferredPresentationStyle: .modal) { actionTypeHandler in
+            CreateClientListsRouteDescriptor(sectionID: sectionID) { actionTypeHandler.onDone?($0) }
         })
     }
 
@@ -30,12 +30,12 @@ public extension ClientListSectionAction {
     static func createStaticAndDynamicListsMenuAction(sectionID: String? = nil) -> ClientListSectionAction {
         let actions = [
             ContextualAction(localizedTitle: Labels.createStaticListTitle,
-                             preferredPresentationStyle: .modal) { onDone in
-                                 CreateClientListsRouteDescriptor(context: .static, sectionID: sectionID) { onDone?($0) }
+                             preferredPresentationStyle: .modal) { actionTypeHandler in
+                                 CreateClientListsRouteDescriptor(context: .static, sectionID: sectionID) { actionTypeHandler.onDone?($0) }
                              },
             ContextualAction(localizedTitle: Labels.createDynamicListTitle,
-                             preferredPresentationStyle: .modal) { onDone in
-                                 CreateClientListsRouteDescriptor(context: .dynamic, sectionID: sectionID) { onDone?($0) }
+                             preferredPresentationStyle: .modal) { actionTypeHandler in
+                                 CreateClientListsRouteDescriptor(context: .dynamic, sectionID: sectionID) { actionTypeHandler.onDone?($0) }
                              }
         ]
         return ClientListSectionAction.menuActions(localizedTitle: Labels.createButtonTitle,

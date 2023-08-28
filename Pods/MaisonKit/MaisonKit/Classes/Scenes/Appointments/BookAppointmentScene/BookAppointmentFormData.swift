@@ -4,6 +4,7 @@ struct BookAppointmentFormData {
 
     enum FieldID {
         static let store = "store"
+        static let advisor = "advisor"
         static let client = "client"
         static let type = "type"
         static let service = "service"
@@ -19,6 +20,7 @@ struct BookAppointmentFormData {
             }
         }
     }
+    var advisor: SelectedAvatar?
     var client: SelectedClient?
     var type: SelectionListItem?
     var service: SelectionListItem? {
@@ -34,7 +36,8 @@ struct BookAppointmentFormData {
     func getPage() -> GenericForm.Page<BookAppointmentFormData> {
         let sections: [GenericForm.Section<BookAppointmentFormData>] = [
             .init(fields: [
-                self.getStoreField(options: [])
+                self.getStoreField(options: []),
+                self.getAdvisorField(options: [])
             ]),
             .init(fields: [
                 self.getClientField(),
@@ -60,6 +63,18 @@ struct BookAppointmentFormData {
                                placeholder: AppointmentFormLabels.storeFieldPlaceholder,
                                validator: .required,
                                keyPath: \.store)
+    }
+
+    func getAdvisorField(options: [SelectedAvatar]) -> GenericForm.Field<BookAppointmentFormData> {
+        .selectAvatar(id: FieldID.advisor,
+                      title: AppointmentFormLabels.advisorFieldTitle,
+                      placeholder: AppointmentFormLabels.advisorFieldPlaceholder,
+                      pickerNoteTitle: AppointmentFormLabels.advisorPickerNoteTitle,
+                      pickerNoteSubtitle: AppointmentFormLabels.advisorPickerNoteSubtitle,
+                      stylistSection: "clients/profile",
+                      options: options,
+                      validator: .required,
+                      keyPath: \.advisor)
     }
 
     private func getClientField() -> GenericForm.Field<BookAppointmentFormData> {
@@ -106,10 +121,17 @@ struct BookAppointmentFormData {
         return self.getAvailableSlots(for: date, slots: slots).isEmpty
     }
 
-    func getRules(allowClientSelection: Bool) -> FieldRuleDictionary<BookAppointmentFormData> {
+    func getRules(allowClientSelection: Bool, allowAdvisorSelection: Bool) -> FieldRuleDictionary<BookAppointmentFormData> {
         return [
             FieldID.client: [
-                .hide(if: { _, _ in !allowClientSelection})
+                .hide(if: { _, _ in !allowClientSelection })
+            ],
+            FieldID.advisor: [
+                .hide(if: { _, _ in !allowAdvisorSelection }),
+                .disable(if: { current, _ in current.store == nil }),
+                .reload(fieldID: FieldID.advisor, if: { current, previous in
+                    current.store != nil && current.store != previous?.store
+                })
             ],
             FieldID.type: [
                 .disable(if: { current, _ in current.store == nil }),

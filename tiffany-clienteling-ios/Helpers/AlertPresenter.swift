@@ -87,7 +87,7 @@ final class AlertPresenter {
         if let actions {
             for action in actions {
                 controller.addAction(UIAlertAction(title: action.title,
-                                                   style: .default) { _ in
+                                                   style: action.style) { _ in
                     self.handleActionType(actionType: action.type)
                 })
             }
@@ -116,14 +116,19 @@ final class AlertPresenter {
     }
     
     private func handleActionType(actionType: ActionType) {
-        let onDone: OnDoneClosure = { $0.dismiss(animated: true) }
+        let handler = ActionTypeHandler { controller in
+            controller.dismiss(animated: true)
+        } handleActionType: { [weak self] action in
+            self?.handleActionType(actionType: action)
+        }
+
         switch actionType {
         case .routeDescriptorProvider(let routeDescriptorFactory, let style):
-            let scene = sceneFactory.retrieveScene(with: routeDescriptorFactory(onDone))
+            let scene = sceneFactory.retrieveScene(with: routeDescriptorFactory(handler))
             self.presentScene(scene: scene, style: style)
         
         case .sceneProvider(let factory, let style):
-            let scene = factory(onDone)
+            let scene = factory(handler)
             self.presentScene(scene: scene, style: style)
         
         case .actionExecutor(let action):

@@ -21,8 +21,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     // To be removed. temporary code until we place notification center in the correct place.
     @Inject var notificationCenterAdapter: NotificationCenterAdapter
-
     var cancellables = Set<AnyCancellable>()
+    var dashboardManager: DashboardRefresher?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
@@ -179,6 +179,7 @@ private extension SceneDelegate {
         let viewControllers: [UIViewController] = {
             let allControllers = [
                 self.buildClientsTab(factory: factory),
+                self.buildOpportunitiesTab(factory: factory),
                 self.buildDashboardTab(factory: factory),
 //                self.buildCatalogTab(factory: factory),
                 self.buildAppointmentsTab(factory: factory),

@@ -1,6 +1,7 @@
 // Copyright © 2023 LVMH. All rights reserved.
 
 import SwiftUI
+import StylableSwiftUI
 
 struct WeekdayView: View {
 
@@ -22,6 +23,7 @@ struct WeekdayView: View {
                 Text.subtitle(self.weekdaySymbols[index])
             }
         }
+        .style("background")
     }
 }
 

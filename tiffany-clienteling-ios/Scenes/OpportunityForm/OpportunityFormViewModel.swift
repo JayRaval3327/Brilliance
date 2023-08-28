@@ -9,13 +9,28 @@ import Combine
 import Biodag
 import MaisonKit
 
+struct GenericFormData<Object> {
+    let page: GenericForm.Page<Object>
+    let data: Object
+    let rules: FieldRuleDictionary<Object>
+    
+    init(page: GenericForm.Page<Object>,
+         data: Object,
+         rules: FieldRuleDictionary<Object>) {
+        self.page = page
+        self.data = data
+        self.rules = rules
+    }
+}
+
 final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private let router: OpportunityFormRouter
-    private var clientId: String
+    private var clientId: String?
     private var opportunityID: String?
     private let onCancel: () -> Void
     private let onDone: (EditResult) -> Void
+    private let genericFormData: GenericFormData<AnyFormData>?
     
     @Published private(set) var isSaving = false
     
@@ -26,7 +41,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     private var opportunityDeleteTask: Task<Void, Never>?
     
     enum EditResult {
-        case save(success: Bool, opportunityID: String)
+        case save(opportunityID: String)
         case delete
     }
     
@@ -35,7 +50,6 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     private enum Labels {
-        static let productSuccessText = MKLocalizedString("Product Added to opportunity", comment: "Text to show when the opportunity was created successfully")
         static let alertConfirmationDeleteButtonTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.button.title",
                                                                           comment: "Title for button when deleting a preference")
         static let alertConfirmationDeleteTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.title",
@@ -47,7 +61,8 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     init(router: OpportunityFormRouter,
-         clientId: String,
+         clientId: String?,
+         formData: GenericFormData<AnyFormData>?,
          opportunityID: String? = nil,
          onCancel: @escaping () -> Void,
          onDone: @escaping (_ result: EditResult) -> Void = { _ in }) {
@@ -56,14 +71,15 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         self.clientId = clientId
         self.onCancel = onCancel
         self.onDone = onDone
-        
+        self.genericFormData = formData
         super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])), router: router)
-        
     }
     
     func didTapClose() {
         self.onCancel()
     }
+    
+    private var isCreating: Bool { self.opportunityID == nil }
     
     @MainActor
     func didTapSave() async {
@@ -75,12 +91,24 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
                 self.page = .found(self.page.value!)
             }
             let opprtunityID = try await self.adapter.upsertOpportunity(clientID: self.clientId,
-                                                     opportunityId: self.opportunityID,
-                                                     data: self.data.value).value
-            self.onDone(.save(success: true, opportunityID: opprtunityID))
+                                                                        opportunityId: self.opportunityID,
+                                                                        data: self.data.value).value
+            if self.isCreating {
+                self.router.presentAddProductScreen(opportunityId: opprtunityID) { [weak self] _ in
+                    guard let self else { return }
+                    self.save(opportunityID: opprtunityID)
+                }
+            } else {
+                self.save(opportunityID: opprtunityID)
+            }
         } catch {
             ToastView.show(text: Labels.opportunityCreateFailText, style: .error)
         }
+    }
+    
+    func save(opportunityID: String) {
+        self.adapter.updateOpportunities(clientID: self.clientId)
+        self.onDone(.save(opportunityID: opportunityID))
     }
     
     func didTapDelete() {
@@ -95,20 +123,18 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         )
     }
     
-    func presentAddProductScreen() {
-        self.router.presentAddProductScreen(opportunityID: opportunityID ?? "") { didSave in
-            if didSave {
-                ToastView.show(text: Labels.productSuccessText, style: .success)
-            }
-        }
-    }
-    
     @MainActor
     func fetchDynamicForm() async {
-        let stream = self.adapter.getOpprtunityForm(clientId: self.clientId, opportunityId: self.opportunityID)
+        let stream = self.adapter.getOpprtunityForm(clientID: self.clientId, opportunityId: self.opportunityID)
             .mapErrorToResult { .failure(ErrorDisplayable($0)) }
             .values
         self.page = .loading(nil)
+        if let genericFormData {
+            self.page = .found(genericFormData.page)
+            self.data.value = genericFormData.data
+            self.rules = genericFormData.rules
+            return
+        }
         for await result in stream {
             switch result {
             case .success(let displayable):
@@ -128,6 +154,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         self.opportunityDeleteTask = Task { @MainActor in
             do {
                 try await self.adapter.deleteOpportunity(opportunityID: opportunityID, clientID: self.clientId).value
+                self.adapter.updateOpportunities(clientID: self.clientId)
                 self.onDone(.delete)
             } catch {
                 ToastView.show(text: Labels.opportunityDeleteFailText, style: .error)

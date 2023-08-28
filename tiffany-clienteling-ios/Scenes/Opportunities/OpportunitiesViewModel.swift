@@ -12,10 +12,10 @@ import MaisonKit
 @MainActor
 final class OpportunitiesViewModel: ObservableObject {
     
-    @Published private(set) var clientOpportunities: ResultState<ClientOpportunitiesDisplayable, ErrorDisplayable> = .waiting
+    @Published private(set) var clientOpportunities: ResultState<[OpportunityDisplayable], ErrorDisplayable> = .waiting
     
     private let router: OpportunitiesRouter
-    private let clientId: String
+    private let clientId: String?
     @Inject private var adapter: OpportunitiesAdapter
     
     private enum Labels {
@@ -26,29 +26,31 @@ final class OpportunitiesViewModel: ObservableObject {
     private var task: Task<Void, Never>?
     
     init(router: OpportunitiesRouter,
-         clientId: String) {
+         clientId: String?) {
         self.router = router
         self.clientId = clientId
     }
     
     func presentNewOpportunityForm() {
-        self.router.presentCreateNewOpportunityScreen(clientId: clientId) {[weak self] didSave, opportunityID in
+        self.router.presentCreateNewOpportunityScreen(clientId: clientId) {[weak self] opportunityID in
             guard let self = self else { return }
-            if didSave {
-                self.presentOpportunityProducts(opportunityID: opportunityID)
-//                self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
+            if let opportunityID {
+                self.fetchClientOpprtunities()
+                self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
             }
         }
     }
     
     func presentOpportunityProducts(opportunityID: String) {
-        self.router.presentOpportunityProducts(opportunityID: opportunityID) {
+        self.router.presentOpportunityProducts(opportunityID: opportunityID, products: []) { [weak self] in
+            guard let self else { return }
+            self.fetchClientOpprtunities()
             self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
         }
     }
     
     func getOpportunities() {
-        fetchOpprtunities()
+        self.fetchClientOpprtunities()
     }
     
     func didTapOpportunity(opportunityID: String) {
@@ -64,7 +66,7 @@ final class OpportunitiesViewModel: ObservableObject {
         }
     }
     
-    private func fetchOpprtunities() {
+    private func fetchClientOpprtunities() {
         self.clientOpportunities = .loading(self.clientOpportunities.value)
         self.task = Task { @MainActor in
             let stream = self.adapter.fetchClientOpportunities(for: self.clientId)

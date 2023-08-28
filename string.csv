@@ -1,0 +1,128 @@
+Translation Key + Value + Description
+add-product.navigationBar.leading.title + Cancel + The title for the cancel button of the add product screen
+add-product.navigationBar.trailing.next.title + Next + The title for the next button of the add product screen
+add-product.navigationBar.trailing.save.title + Save + The title for the save button of the add product screen
+add-product.scan.product.sku.title + Don't know the SKU? + The title for the text that displays the sku
+add-product.scan.product.title + Scan product + The title for the scan button
+add-product.search.placeholder + Search SKU + The placeholder for searching in add product
+add-product.title + Add product + Title for the add producct page
+alert-presenter.no-button.title + No + the alert no button to show when presenting an alert
+alert-presenter.yes-button.title + Yes + the alert yes button to show when presenting an alert
+asset-selection.check-box.subtitle + Send your message without any imagery attached + The subtitle for the checkbox in the asset selection view
+asset-selection.check-box.title + No Asset + The title for the checkbox in the asset selection view
+asset-selection.header.subtitle + Add some optional imagery to your message + Header subtitle for the asset selection view
+asset-selection.header.title + Add Asset + Header title for the asset selection view
+client-list.header.description.being-generated + This client list is still being generated + The message to show when the list is still being generated
+client-list.header.description.last-modified + Last modified on %@ + The last modified date description for a client list header
+client-list.subtitle.advisor + Advisor + The advisor subtitle
+client-list.subtitle.cart + Cart + The cart subtitle
+client-list.subtitle.last-contact-date + Last contacted + The last contact date subtitle
+client-list.subtitle.last-purchase-date + Last purchase date + The last purchase date subtitle
+client-list.subtitle.newsletter + Newsletter + The newsletter subtitle
+client-list.subtitle.outreach-template + Outreach template + The outreach template subtitle
+client-list.subtitle.product-share + Product Share + The product share subtitle
+client-list.subtitle.store + Store + The store subtitle
+client-list.subtitle.team + Team + The team subtitle
+client-list.subtitle.timespan + Timespan + The timespan subtitle
+client-lists.navigationBar.title + Clients + The title of the client lists screen
+client360.actions.additional-information.title + Client Details + The title of the client 360 action for additional information
+client360.actions.jewelry-box.title + Jewelry Box + The title of the jewelry box button in the client 360 menu
+client360.actions.opportunities.title + Add Opportunity + The title of the opportunities button in the client 360 menu
+client360.notes-and-preferences.create.success + Created preference successfully + Text to show when the preference was created successfully
+client360.notes-and-preferences.delete.success + Delete preference successfully + Text to show when the preference was deleted successfully
+client360.notes-and-preferences.empty.button.title + Add new preference + text to show when preferences and notes are empty
+client360.notes-and-preferences.empty.subtitle + There are no preferences in this section. If you want, you may add some. + subtitle to show when preferences and notes are empty
+client360.notes-and-preferences.empty.title + No preferences found + text to show when preferences and notes are empty
+client360.notes-and-preferences.form.alert.delete-confirmation.button.title + Delete + Title for button when deleting a preference
+client360.notes-and-preferences.form.alert.delete-confirmation.message + Are you sure you want to delete this preference? + Message for the alert when deleting a preference
+client360.notes-and-preferences.form.alert.delete-confirmation.title + Delete Preference + Title for the alert when deleting a preference
+client360.notes-and-preferences.form.delete.toast.error.title + Failed to delete preference + Title for the toast shown when deleting a preference fails
+client360.notes-and-preferences.form.save.toast.error.title + Failed to update or save preference + Title for the toast shown when saving a preference fails
+client360.notes-and-preferences.update.success + Updated preference successfully + Text to show when the preference was updated successfully
+client360.timeline.filters.important-date.title + Special Date + Title for the important date filter type
+client360.timeline.filters.opportunity.title + Opportunity + Title for the opportunity filter type
+client360.timeline.important-date.title + Special Date + The default title to show on the timeline item for an important date
+client360.timeline.opportunity-item + Opportunity + Prefix for the opportunity item's title in timeline
+clients.actions.addToAdressBook.alert.message + Do you have permission from your manager to assign this client to your client book? + the alert message to show when adding to address book
+clients.actions.addToAdressBook.alert.title + Assign this client? + the alert title to show when adding to address book
+clients.actions.addToAdressBook.error.title + Failed to add client to your client book + an error toast message to show when adding to address book failed
+clients.actions.addToAdressBook.success.title + Client added to your client book + a toast message to show when adding to address book is successfull
+clients.actions.addToAdressBook.title + Add to my client book + The title of adding to address book action
+jewelry-box.title + Jewelry Box + The title of the jewelry box screen
+jewelry-box.toolbar.sort.title + Sort + The text to show on the sort button in jewelry box
+jewelry-box.toolbar.title + Client Purchases + The title of the jewelry box toolbar
+localizations.not-logged-in.title + Not logged in + An error to return when we request localizations but we are not logged in
+notes-and-preferences.form.navigation-bar.cancel.title + Cancel + Cancel button shown in the navigation bar of the notes and preferences form screen
+notes-and-preferences.form.navigation-bar.title + Edit Preference + Title shown in the navigation bar of the notes and preferences form screen
+notes-and-preferences.form.navigation-bar.trailing.save + Save + The title of the save button when creating/editing a preferences
+notes-and-preferences.sections.buttons.add-preference.title + Add New + The text of the button to add a new preferences
+opportunities.details.title + Opportunities Details
+opportunities.product.quantity + Quantity
+opportunities.product.sku + SKU + product details sku title
+opportunities.title + Opportunities + The title of the opportunities navigation title
+opportunity.client.label + Client + The label for the client name in the opportunity item
+opportunity.empty.button.title + Add opportunity + The title of the button when the empty view is shown in a list
+opportunity.empty.subtitle + Opportunities will appear here when you add them to this client + The subtitle to show for empty attribute items in opportunity screen
+opportunity.empty.title + No opportunity + The title to show for empty attribute items in opportunity screen
+opportunity.form-field.client-name.title + Client Name + Title for the client name field in the form
+opportunity.form.edit.title + Edit Opportunity
+opportunity.form.navigationBar.leading.title + Cancel
+opportunity.form.navigationBar.trailing.next.title + Next
+opportunity.form.navigationBar.trailing.save.title + Save
+opportunity.form.title + New Opportunity
+opportunity.product.attributes.selection.empty.subtitle + Products will appear here when you add them to this opportunity + The subtitle to show for empty attribute items in product details screen
+opportunity.product.attributes.selection.empty.title + No products + The title to show for empty attribute items in product details screen
+opportunity.product.details.line.description.title + Line Description + Title For Line description
+opportunity.product.details.sales.price.title + Sales Price + Title For Sales Price
+opportunity.product.details.sku.title + SKU + Title For SKU
+opportunity.product.details.total.price.title + Total Price + Title For Total Price
+opportunity.product.navigationBar.title + Opportunity Products
+opportunity.product.navigationBar.trailing.cancel.title + Cancel
+opportunity.product.navigationBar.trailing.save.title + Save
+opportunity.products.title.empty + No Products + the title to show for empty products
+opportunity.products.title.quantity + Products (%d) + the quantity of products title
+opprtunity-details.add.product.button.title + Add + Title of the add product button
+opprtunity-details.alert.delete-confirmation.button.title + Delete + Title for button when deleting a preference
+opprtunity-details.alert.delete-confirmation.message + Are you sure you want to delete this opportunity? + Message for the alert when deleting a preference
+opprtunity-details.alert.delete-confirmation.title + Delete Opportunity + Title for the alert when deleting a preference
+opprtunity-details.delete.success + Delete opportunity successfully + Text to show when the opportunity was deleted successfully
+opprtunity-details.edit.product.button.title + Edit + Title of the edit product button
+opprtunity-details.product.alert.delete-confirmation.message + Are you sure you want to delete this product? + Message for the alert when deleting a preference
+opprtunity-details.product.alert.delete-confirmation.title + Delete Product
+opprtunity-details.product.title + Products
+opprtunity.add.product.success + Product added to opportunity successfully + Text to show when the product was added successfully
+opprtunity.create.fail + Failed to create opportunity + Text to show when the opportunity creation fails
+opprtunity.delete.fail + Failed to delete opportunity + Text to show when the product deletion fails
+opprtunity.delete.product.fail + Failed to delete opportunity product + Text to show when the product deletion fails
+opprtunity.edit.button.delete + Delete Opportunity + Title of the delete list button
+opprtunity.update.success + Updated opportunity successfully + Text to show when the opportunity was updated successfully
+outreach.asset-selection.navigationBar.leading.title + Cancel + Title for the navigation bar button that cancel the asset selection
+outreach.asset-selection.navigationBar.title + 3 of 3 + Title for the screen where the user selects assets
+outreach.asset-selection.navigationBar.trailing.title + Next + Title for the navigation bar button that moves from asset selection to instructions page
+outreach.asset-selection.navigationBar.trailing.title.finish + Send + Title for the navigation bar button that moves from asset selection to sending a message
+outreach.message.form.navigationBar.title + 2 of 3 + Title for the outreach message form scene
+outreach.message.heading.subtitle + Personalize a message to celebrate your connection + The heading title to show above the message form view
+outreach.message.heading.title + Write your message + The heading title to show above the message form view
+outreach.navigationBar.trailing.title + Next + Button for navigation bar in outreach 'Next'
+outreach.template-selection.heading.subtitle + Using a template is optional + The heading subtitle to show above the page
+outreach.template-selection.heading.title + Select Template + The heading title to show above the page
+outreach.template-selection.navigationBar.leading.title + Cancel + Title for the navigation bar button that cancel the template selection
+outreach.template-selection.navigationBar.title + 1 of 3 + Title for the screen where the user selects templates
+outreach.template-selection.navigationBar.trailing.title + Next + Title for the navigation bar button that moves from template selection to template editing
+payment-information.pay-by-link.title + Pay by link + The title for pay by link
+preference.edit.button.delete + Delete Preference + Title of the delete list button
+product-details.navigationBar.trailing.add.title + Add
+product-details.title + Product Details
+product.sku.search.fail + Product Not Found + Text to show when the sku search fails
+sort.ascending.title + %@ (ascending) + Sort ascending title
+sort.descending.title + %@ (descending) + Sort descending title
+tab.opportunities.title + Opportunities
+theme.appearance.dark + Dark + Dark mode title
+theme.appearance.light + Light + Light mode title
+theme.appearance.system + System default + System appearance mode title
+timeline-client-event.fields.comment.placeholder + Write your comment here + The placeholder of comment field in timeline client event
+timeline-client-event.fields.comment.title + Comment + The title of comment field in timeline client event
+timeline-client-event.fields.date.title + Date + The title of date field in timeline client event
+timeline-client-event.fields.time.title + Time + The title of time field in timeline client event
+typed-value.bool.no + No + The value to show to a no
+typed-value.bool.yes + Yes + The value to show to a yes

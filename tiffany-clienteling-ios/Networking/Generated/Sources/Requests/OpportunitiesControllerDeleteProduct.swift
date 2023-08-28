@@ -12,12 +12,12 @@ import Moya
 struct OpportunitiesControllerDeleteProduct: TargetType {
     ///The ID of the opportunity
     let opportunityId: String
-    ///The ID of the opportunity line item
-    let opportunityProductId: String
+    ///The opportunity line item ids to delete
+    let ids: [String]
 
-    init(opportunityId: String, opportunityProductId: String) {
+    init(opportunityId: String, ids: [String]) {
         self.opportunityId = opportunityId
-        self.opportunityProductId = opportunityProductId
+        self.ids = ids
     }
 
     var headers: [String: String]? {
@@ -25,12 +25,10 @@ struct OpportunitiesControllerDeleteProduct: TargetType {
     }
 
     var path: String {
-        var path = "/client360/v2/opportunities/{opportunityId}/products/{opportunityProductId}"
+        var path = "/client360/v2/opportunities/{opportunityId}/products"
         let formatter = PathFormatter()
         let opportunityIdSafe = formatter.format(value: self.opportunityId)
         path = path.replacingOccurrences(of: "{opportunityId}", with: opportunityIdSafe)
-        let opportunityProductIdSafe = formatter.format(value: self.opportunityProductId)
-        path = path.replacingOccurrences(of: "{opportunityProductId}", with: opportunityProductIdSafe)
         return path
     }
 
@@ -39,7 +37,17 @@ struct OpportunitiesControllerDeleteProduct: TargetType {
     }
 
     var task: Task {
-        return .requestPlain
+        // Formatting request parameters is tricky business because Moya (or Alamofire?) doesn't have the ability to format
+        // each parameter individually. So we always format the value beforehand and then pass it into the url encoder
+        let queryEncoder = URLQueryEncoder()
+        queryEncoder.dateEncodingStrategy = .formatted(DateFormatter.iso8601Full)
+        queryEncoder.encode(self.ids,
+                            forKey: "ids",
+                            explode: true,
+                            isDeepObject: false)
+        // We pass in empty parameters because they are encoded by URLQueryEncoder
+        return .requestParameters(parameters: [:],
+                                  encoding: queryEncoder)
     }
 
     var baseURL: URL {

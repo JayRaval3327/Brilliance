@@ -13,9 +13,10 @@ import MaisonKit
 final class AddProductViewModel: ObservableObject {
     
     private var opportunityId: String
+    private let performAdd: Bool
     private let router: AddProductRouter
     private let onCancel: () -> Void
-    private let onDone: (EditResult) -> Void
+    private let onDone: (_ product: ProductOpportunityDisplayable?) -> Void
     
     @Inject private var adapter: OpportunitiesAdapter
     
@@ -23,19 +24,17 @@ final class AddProductViewModel: ObservableObject {
     
     private var task: Task<Void, Never>?
     
-    enum EditResult {
-        case save(success: Bool)
-    }
-    
     private enum Labels {
         static let productSearchFailText = MKLocalizedString("product.sku.search.fail", comment: "Text to show when the sku search fails")
     }
     
     init(opportunityId: String,
+         performAdd: Bool,
          router: AddProductRouter,
          onCancel: @escaping () -> Void,
-         onDone: @escaping (_ result: EditResult) -> Void = { _ in }) {
+         onDone: @escaping (_ product: ProductOpportunityDisplayable?) -> Void) {
         self.opportunityId = opportunityId
+        self.performAdd = performAdd
         self.router = router
         self.onCancel = onCancel
         self.onDone = onDone
@@ -67,17 +66,15 @@ final class AddProductViewModel: ObservableObject {
             ToastView.show(text: Labels.productSearchFailText, style: .error)
             return
         }
-        self.router.presentProductDetailsScreen(productDisplayable: productDisplayable, opportunityID: opportunityId) { _ in
-            self.onDone(.save(success: true))
+        self.router.presentProductDetailsScreen(productDisplayable: productDisplayable,
+                                                opportunityID: opportunityId,
+                                                performAdd: self.performAdd) { product in
+            self.onDone(product)
         }
     }
     
     func didTapClose() {
         self.onCancel()
-    }
-    
-    func didTapSave() {
-        self.onDone(.save(success: true))
     }
     
     deinit {

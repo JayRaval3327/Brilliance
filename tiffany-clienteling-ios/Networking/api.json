@@ -13,7 +13,7 @@
     },
     {
       "x-name": "Staging",
-      "url": "https://apis.staging.lvmh.clienteling.lvmhda.com",
+      "url": "https://qa-brilliance.tiffany.com",
       "description": "Staging server"
     },
     {
@@ -1330,9 +1330,7 @@
         "tags": [
           "Opportunities"
         ]
-      }
-    },
-    "/client360/v2/opportunities/{opportunityId}/products/{opportunityProductId}": {
+      },
       "delete": {
         "operationId": "OpportunitiesController_deleteProduct",
         "summary": "Delete an opportunity product.",
@@ -1348,12 +1346,16 @@
             }
           },
           {
-            "name": "opportunityProductId",
-            "description": "The ID of the opportunity line item",
+            "name": "ids",
+            "description": "The opportunity line item ids to delete",
             "required": true,
-            "in": "path",
+            "in": "query",
             "schema": {
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string",
+                "example": "value"
+              }
             }
           }
         ],
@@ -1379,6 +1381,40 @@
         ]
       }
     },
+    "/client360/v2/opportunities": {
+      "get": {
+        "operationId": "OpportunityController_findOpportunities",
+        "summary": "Get my opportunities.",
+        "description": "Get my opportunities.",
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientOpportunitiesJSendSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/JSendNotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Opportunities"
+        ]
+      }
+    },
     "/client360/v1/products/{sku}": {
       "get": {
         "operationId": "ProductsController_scanProductBySKU",
@@ -1390,6 +1426,15 @@
             "description": "The product SKU to get details of",
             "required": true,
             "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "opportunityId",
+            "description": "Opportunity ID",
+            "required": false,
+            "in": "query",
             "schema": {
               "type": "string"
             }
@@ -3509,6 +3554,45 @@
         ]
       }
     },
+    "/dashboards/v1/dashboards/refresh": {
+      "get": {
+        "operationId": "DashboardsController_refreshDashboards",
+        "summary": "Return refreshed dashboards",
+        "description": "Get Refreshed dashboards.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filtersQueryParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardsV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Dashboards"
+        ]
+      }
+    },
     "/dcm/v1/link/url": {
       "post": {
         "operationId": "LinkController_buildUniqueUrl",
@@ -4924,6 +5008,37 @@
         ]
       }
     },
+    "/outreach/v1/templates/reasons": {
+      "get": {
+        "operationId": "TemplatesController_findReasons",
+        "summary": "Get outreach reasons",
+        "description": "Get outreach reasons",
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutreachReasonsJSendSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Outreach"
+        ]
+      }
+    },
     "/products/v1/products/{productIdsOrUpcs}": {
       "get": {
         "summary": "Get the details of a product, a product master or a bundle",
@@ -6034,6 +6149,73 @@
           "Users"
         ]
       }
+    },
+    "/users/v1/widget": {
+      "get": {
+        "operationId": "UsersController_getAllWidgets",
+        "summary": "Get All the widgets for the connected user",
+        "description": "Get all the widgets for the connected user",
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WidgetJSendSuccess"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Widgets"
+        ]
+      }
+    },
+    "/users/v1/widget/{widgetId}": {
+      "get": {
+        "operationId": "UsersController_getOneWidget",
+        "summary": "Get a Specified Widget",
+        "description": "Get a Specified Widget",
+        "parameters": [
+          {
+            "name": "widgetId",
+            "description": "The widget ID",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WidgetJSendSuccess"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Widgets"
+        ]
+      }
     }
   },
   "components": {
@@ -6922,7 +7104,11 @@
           },
           "type": {
             "type": "string",
-            "description": "Appointment type"
+            "description": "Appointment type",
+            "enum": [
+              "In-Store Appointment",
+              "Virtual Appointment"
+            ]
           },
           "comments": {
             "type": "string",
@@ -6930,7 +7116,13 @@
           },
           "category": {
             "type": "string",
-            "description": "Appointment category"
+            "description": "Appointment category",
+            "enum": [
+              "Sales_All",
+              "Services",
+              "Celebration",
+              "Sales_L&E"
+            ]
           }
         },
         "required": [
@@ -6964,7 +7156,11 @@
           },
           "type": {
             "type": "string",
-            "description": "Appointment type"
+            "description": "Appointment type",
+            "enum": [
+              "In-Store Appointment",
+              "Virtual Appointment"
+            ]
           },
           "comments": {
             "type": "string",
@@ -6972,7 +7168,13 @@
           },
           "category": {
             "type": "string",
-            "description": "Appointment category"
+            "description": "Appointment category",
+            "enum": [
+              "Sales_All",
+              "Services",
+              "Celebration",
+              "Sales_L&E"
+            ]
           },
           "isEditable": {
             "type": "boolean",
@@ -7045,7 +7247,7 @@
       "EditAppointmentEventBody": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/AppointmentEventBody"
+            "$ref": "#/components/schemas/AppointmentEventBody1"
           },
           {
             "type": "object",
@@ -7066,7 +7268,11 @@
           },
           "type": {
             "type": "string",
-            "description": "Appointment type"
+            "description": "Appointment type",
+            "enum": [
+              "In-Store Appointment",
+              "Virtual Appointment"
+            ]
           },
           "comments": {
             "type": "string",
@@ -7080,7 +7286,13 @@
           },
           "category": {
             "type": "string",
-            "description": "Appointment category"
+            "description": "Appointment category",
+            "enum": [
+              "Sales_All",
+              "Services",
+              "Celebration",
+              "Sales_L&E"
+            ]
           }
         }
       },
@@ -7641,6 +7853,12 @@
                 },
                 {
                   "$ref": "#/components/schemas/TimelineCaseEntry"
+                },
+                {
+                  "$ref": "#/components/schemas/TimelineBirthday"
+                },
+                {
+                  "$ref": "#/components/schemas/TimelineOpportunityEntry"
                 }
               ],
               "discriminator": {
@@ -7651,7 +7869,9 @@
                   "newsletter": "#/components/schemas/TimelineNewsletterEntry",
                   "appointment": "#/components/schemas/TimelineAppointmentEntry",
                   "nps": "#/components/schemas/TimelineNpsEntry",
-                  "case": "#/components/schemas/TimelineCaseEntry"
+                  "case": "#/components/schemas/TimelineCaseEntry",
+                  "birthday": "#/components/schemas/TimelineBirthday",
+                  "opportunity": "#/components/schemas/TimelineOpportunityEntry"
                 }
               }
             }
@@ -7694,6 +7914,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/TimelineBirthday"
+                },
+                {
+                  "$ref": "#/components/schemas/TimelineOpportunityEntry"
                 }
               ],
               "discriminator": {
@@ -7707,7 +7930,8 @@
                   "appointment": "#/components/schemas/TimelineAppointmentEntry",
                   "nps": "#/components/schemas/TimelineNpsEntry",
                   "case": "#/components/schemas/TimelineCaseEntry",
-                  "birthday": "#/components/schemas/TimelineBirthday"
+                  "birthday": "#/components/schemas/TimelineBirthday",
+                  "opportunity": "#/components/schemas/TimelineOpportunityEntry"
                 }
               }
             }
@@ -8391,6 +8615,10 @@
           "advisorName": {
             "type": "string",
             "example": "Foo Bar"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Stay connected"
           },
           "advisorStore": {
             "$ref": "#/components/schemas/Store"
@@ -9191,6 +9419,23 @@
           "displayName"
         ]
       },
+      "OutreachReasons": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "en"
+          },
+          "displayName": {
+            "type": "string",
+            "example": "English"
+          }
+        },
+        "required": [
+          "code",
+          "displayName"
+        ]
+      },
       "OutreachTemplatesContent": {
         "type": "object",
         "properties": {
@@ -9245,6 +9490,12 @@
               "$ref": "#/components/schemas/TemplateLanguages"
             }
           },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutreachReasons"
+            }
+          },
           "templates": {
             "type": "array",
             "items": {
@@ -9253,6 +9504,7 @@
           }
         },
         "required": [
+          "reasons",
           "languages",
           "templates"
         ]
@@ -9298,6 +9550,284 @@
         },
         "required": [
           "assets"
+        ]
+      },
+      "CreateStandardInteraction": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "example": "aX7652csaaB32"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Stay connected"
+          },
+          "type": {
+            "$ref": "#/components/schemas/StandardInteractionType"
+          },
+          "datetime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-07-23T07:11:26.000+00:00Z"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/StandardInteractionChannel"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/InteractionV3CreationMetadata"
+          }
+        },
+        "required": [
+          "reason",
+          "clientId",
+          "type",
+          "datetime",
+          "channel",
+          "metadata"
+        ]
+      },
+      "CreateManualDateTimeInteraction": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "example": "aX7652csaaB32"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Stay connected"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ManualDateTimeInteractionType"
+          },
+          "datetime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-07-23T07:11:26.000+00:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ManualDateTimeInteractionMetadata"
+          }
+        },
+        "required": [
+          "reason",
+          "clientId",
+          "type",
+          "datetime",
+          "metadata"
+        ]
+      },
+      "CreateManualDateInteraction": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "example": "aX7652csaaB32"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Stay connected"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ManualDateInteractionType"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "example": "2020-07-23"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ManualDateInteractionMetadata"
+          }
+        },
+        "required": [
+          "reason",
+          "clientId",
+          "type",
+          "date",
+          "metadata"
+        ]
+      },
+      "OutreachReasonsResponse": {
+        "type": "object",
+        "properties": {
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutreachReasons"
+            }
+          }
+        },
+        "required": [
+          "reasons"
+        ]
+      },
+      "InteractionV3CreationMetadata": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/InteractionProductShareCreationMetadata"
+          },
+          {
+            "$ref": "#/components/schemas/InteractionPayByLinkCreationMetadata"
+          },
+          {
+            "$ref": "#/components/schemas/InteractionProductCuratorCreationMetadata"
+          },
+          {
+            "$ref": "#/components/schemas/InteractionConsultationCreationV3Metadata"
+          },
+          {
+            "$ref": "#/components/schemas/InteractionOutreachCreationMetadata"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "context",
+          "mapping": {
+            "paymentLink": "#/components/schemas/InteractionPayByLinkCreationMetadata",
+            "productShare": "#/components/schemas/InteractionProductShareCreationMetadata",
+            "outreachTemplate": "#/components/schemas/InteractionOutreachCreationMetadata",
+            "consultation": "#/components/schemas/InteractionConsultationCreationV3Metadata",
+            "productCurator": "#/components/schemas/InteractionProductCuratorCreationMetadata"
+          }
+        }
+      },
+      "InteractionOutreachCreationMetadata": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": "string",
+            "enum": [
+              "outreachTemplate"
+            ]
+          },
+          "templateId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "context"
+        ]
+      },
+      "InteractionProductShareCreationMetadata": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": "string",
+            "enum": [
+              "productShare"
+            ]
+          },
+          "productId": {
+            "type": "string",
+            "description": "The ID of the product that was shared."
+          }
+        },
+        "required": [
+          "context",
+          "productId"
+        ]
+      },
+      "InteractionPayByLinkCreationMetadata": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": "string",
+            "enum": [
+              "paymentLink"
+            ]
+          },
+          "paymentLinkId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "context",
+          "paymentLinkId"
+        ]
+      },
+      "InteractionConsultationCreationMetadata": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": "string",
+            "enum": [
+              "virtualConsultation"
+            ]
+          },
+          "consultationType": {
+            "type": "string",
+            "enum": [
+              "instore",
+              "virtual"
+            ]
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-02-01T14:30:00.000Z"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-02-01T15:30:00.000Z"
+          },
+          "storeCode": {
+            "type": "string",
+            "example": "W03"
+          },
+          "templateId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "context",
+          "consultationType",
+          "startTime",
+          "endTime",
+          "storeCode"
+        ]
+      },
+      "InteractionConsultationCreationV3Metadata": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": "string",
+            "enum": [
+              "consultation"
+            ]
+          },
+          "consultationType": {
+            "type": "string",
+            "enum": [
+              "instore",
+              "virtual"
+            ]
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-02-01T14:30:00.000Z"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-02-01T15:30:00.000Z"
+          },
+          "storeCode": {
+            "type": "string",
+            "example": "W03"
+          },
+          "templateId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "context",
+          "consultationType",
+          "startTime",
+          "endTime",
+          "storeCode"
         ]
       },
       "TransactionItem": {
@@ -11193,6 +11723,9 @@
           },
           "unassigned": {
             "type": "boolean"
+          },
+          "contactable": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -11439,7 +11972,10 @@
               "$ref": "#/components/schemas/ClientOpportunity"
             }
           }
-        }
+        },
+        "required": [
+          "opportunities"
+        ]
       },
       "ClientOpportunity": {
         "type": "object",
@@ -11456,7 +11992,7 @@
             "example": "2022-02-01"
           },
           "amount": {
-            "type": "number"
+            "$ref": "#/components/schemas/Price"
           },
           "stageName": {
             "type": "string"
@@ -11469,11 +12005,77 @@
           },
           "id": {
             "type": "string"
+          },
+          "clientName": {
+            "type": "string"
+          },
+          "createdDate": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "skuImages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
           "id",
           "name",
+          "closeDate"
+        ]
+      },
+      "TimelineOpportunityEntry": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "opportunity"
+            ]
+          },
+          "opportunityType": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "closeDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2022-02-01"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Price"
+          },
+          "stageName": {
+            "type": "string"
+          },
+          "lostReason": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "clientName": {
+            "type": "string"
+          },
+          "createdDate": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "skuImages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
           "closeDate"
         ]
       },
@@ -11509,10 +12111,14 @@
             "type": "string"
           },
           "price": {
-            "type": "number"
+            "$ref": "#/components/schemas/Price"
           },
           "department": {
             "type": "number"
+          },
+          "quantity": {
+            "format": "int32",
+            "type": "integer"
           },
           "imageURL": {
             "type": "string"
@@ -11541,9 +12147,7 @@
             "example": "The subject of the newsletter"
           },
           "date": {
-            "type": "string",
-            "format": "date",
-            "example": "2020-07-23T00:00:00.000Z"
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
           "type": {
             "type": "string",
@@ -11590,10 +12194,10 @@
             "type": "integer"
           },
           "unitPrice": {
-            "type": "number"
+            "$ref": "#/components/schemas/Price"
           },
           "totalPrice": {
-            "type": "number"
+            "$ref": "#/components/schemas/Price"
           },
           "description": {
             "type": "string"
@@ -14455,6 +15059,11 @@
           },
           "user": {
             "$ref": "#/components/schemas/User"
+          },
+          "signature": {
+            "type": "string",
+            "description": "The HTML signature",
+            "example": "John Doe<br>CA"
           }
         },
         "required": [
@@ -16456,12 +17065,16 @@
           "status"
         ]
       },
-      "CreateManualDateInteraction": {
+      "CreateManualDateInteraction1": {
         "type": "object",
         "properties": {
           "clientId": {
             "type": "string",
             "example": "aX7652csaaB32"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Stay connected"
           },
           "type": {
             "$ref": "#/components/schemas/ManualDateInteractionType"
@@ -16476,18 +17089,23 @@
           }
         },
         "required": [
+          "reason",
           "clientId",
           "type",
           "date",
           "metadata"
         ]
       },
-      "CreateManualDateTimeInteraction": {
+      "CreateManualDateTimeInteraction1": {
         "type": "object",
         "properties": {
           "clientId": {
             "type": "string",
             "example": "aX7652csaaB32"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Stay connected"
           },
           "type": {
             "$ref": "#/components/schemas/ManualDateTimeInteractionType"
@@ -16502,18 +17120,23 @@
           }
         },
         "required": [
+          "reason",
           "clientId",
           "type",
           "datetime",
           "metadata"
         ]
       },
-      "CreateStandardInteraction": {
+      "CreateStandardInteraction1": {
         "type": "object",
         "properties": {
           "clientId": {
             "type": "string",
             "example": "aX7652csaaB32"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Stay connected"
           },
           "type": {
             "$ref": "#/components/schemas/StandardInteractionType"
@@ -16531,6 +17154,7 @@
           }
         },
         "required": [
+          "reason",
           "clientId",
           "type",
           "datetime",
@@ -16541,13 +17165,13 @@
       "CreateInteractionV3": {
         "oneOf": [
           {
-            "$ref": "#/components/schemas/CreateStandardInteraction"
+            "$ref": "#/components/schemas/CreateStandardInteraction1"
           },
           {
-            "$ref": "#/components/schemas/CreateManualDateTimeInteraction"
+            "$ref": "#/components/schemas/CreateManualDateTimeInteraction1"
           },
           {
-            "$ref": "#/components/schemas/CreateManualDateInteraction"
+            "$ref": "#/components/schemas/CreateManualDateInteraction1"
           }
         ],
         "discriminator": {
@@ -16685,173 +17309,6 @@
           }
         }
       },
-      "InteractionV3CreationMetadata": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/InteractionProductShareCreationMetadata"
-          },
-          {
-            "$ref": "#/components/schemas/InteractionPayByLinkCreationMetadata"
-          },
-          {
-            "$ref": "#/components/schemas/InteractionProductCuratorCreationMetadata"
-          },
-          {
-            "$ref": "#/components/schemas/InteractionConsultationCreationV3Metadata"
-          },
-          {
-            "$ref": "#/components/schemas/InteractionOutreachCreationMetadata"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "context",
-          "mapping": {
-            "paymentLink": "#/components/schemas/InteractionPayByLinkCreationMetadata",
-            "productShare": "#/components/schemas/InteractionProductShareCreationMetadata",
-            "outreachTemplate": "#/components/schemas/InteractionOutreachCreationMetadata",
-            "consultation": "#/components/schemas/InteractionConsultationCreationV3Metadata",
-            "productCurator": "#/components/schemas/InteractionProductCuratorCreationMetadata"
-          }
-        }
-      },
-      "InteractionOutreachCreationMetadata": {
-        "type": "object",
-        "properties": {
-          "context": {
-            "type": "string",
-            "enum": [
-              "outreachTemplate"
-            ]
-          },
-          "templateId": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "context"
-        ]
-      },
-      "InteractionProductShareCreationMetadata": {
-        "type": "object",
-        "properties": {
-          "context": {
-            "type": "string",
-            "enum": [
-              "productShare"
-            ]
-          },
-          "productId": {
-            "type": "string",
-            "description": "The ID of the product that was shared."
-          }
-        },
-        "required": [
-          "context",
-          "productId"
-        ]
-      },
-      "InteractionPayByLinkCreationMetadata": {
-        "type": "object",
-        "properties": {
-          "context": {
-            "type": "string",
-            "enum": [
-              "paymentLink"
-            ]
-          },
-          "paymentLinkId": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "context",
-          "paymentLinkId"
-        ]
-      },
-      "InteractionConsultationCreationMetadata": {
-        "type": "object",
-        "properties": {
-          "context": {
-            "type": "string",
-            "enum": [
-              "virtualConsultation"
-            ]
-          },
-          "consultationType": {
-            "type": "string",
-            "enum": [
-              "instore",
-              "virtual"
-            ]
-          },
-          "startTime": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2022-02-01T14:30:00.000Z"
-          },
-          "endTime": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2022-02-01T15:30:00.000Z"
-          },
-          "storeCode": {
-            "type": "string",
-            "example": "W03"
-          },
-          "templateId": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "context",
-          "consultationType",
-          "startTime",
-          "endTime",
-          "storeCode"
-        ]
-      },
-      "InteractionConsultationCreationV3Metadata": {
-        "type": "object",
-        "properties": {
-          "context": {
-            "type": "string",
-            "enum": [
-              "consultation"
-            ]
-          },
-          "consultationType": {
-            "type": "string",
-            "enum": [
-              "instore",
-              "virtual"
-            ]
-          },
-          "startTime": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2022-02-01T14:30:00.000Z"
-          },
-          "endTime": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2022-02-01T15:30:00.000Z"
-          },
-          "storeCode": {
-            "type": "string",
-            "example": "W03"
-          },
-          "templateId": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "context",
-          "consultationType",
-          "startTime",
-          "endTime",
-          "storeCode"
-        ]
-      },
       "TranslationItem": {
         "type": "object",
         "properties": {
@@ -16961,6 +17418,156 @@
           "translations"
         ]
       },
+      "AppointmentEventV21": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Appointment id"
+          },
+          "advisor": {
+            "$ref": "#/components/schemas/Advisor"
+          },
+          "client": {
+            "$ref": "#/components/schemas/AppointmentEventClient"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Store"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "type": {
+            "type": "string",
+            "description": "Appointment type"
+          },
+          "comments": {
+            "type": "string",
+            "description": "Comments regarding the appointment"
+          },
+          "category": {
+            "type": "string",
+            "description": "Appointment category"
+          }
+        },
+        "required": [
+          "id",
+          "advisor",
+          "startTime",
+          "endTime"
+        ]
+      },
+      "AppointmentEventDetail1": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Appointment id"
+          },
+          "advisor": {
+            "$ref": "#/components/schemas/Advisor"
+          },
+          "client": {
+            "$ref": "#/components/schemas/AppointmentEventClient"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Store"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "type": {
+            "type": "string",
+            "description": "Appointment type"
+          },
+          "comments": {
+            "type": "string",
+            "description": "Comments regarding the appointment"
+          },
+          "category": {
+            "type": "string",
+            "description": "Appointment category"
+          },
+          "isEditable": {
+            "type": "boolean",
+            "description": "Whether the user is allowed do edit the appointment or not",
+            "example": true
+          }
+        },
+        "required": [
+          "id",
+          "advisor",
+          "startTime",
+          "endTime",
+          "isEditable"
+        ]
+      },
+      "GetAppointmentsEventResponseV21": {
+        "type": "object",
+        "properties": {
+          "appointments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppointmentEventV21"
+            }
+          }
+        },
+        "required": [
+          "appointments"
+        ]
+      },
+      "CreateAppointmentEventBody1": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AppointmentEventBody1",
+            "required": [
+              "storeCode",
+              "clientId",
+              "endTime",
+              "startTime",
+              "category",
+              "type"
+            ]
+          }
+        ]
+      },
+      "AppointmentEventBody1": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "Client id"
+          },
+          "storeCode": {
+            "type": "string",
+            "description": "Store id"
+          },
+          "type": {
+            "type": "string",
+            "description": "Appointment type"
+          },
+          "comments": {
+            "type": "string",
+            "description": "Comments regarding the appointment"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "category": {
+            "type": "string",
+            "description": "Appointment category"
+          }
+        }
+      },
       "RegisterToNotificationsBody": {
         "title": "RegisterToNotificationsBody",
         "type": "object",
@@ -16989,6 +17596,142 @@
                   "$ref": "#/components/schemas/ISO8601DateTimeString"
                 }
               }
+            }
+          }
+        }
+      },
+      "AppointmentsWidget": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "appointments"
+            ]
+          },
+          "appointments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppointmentEventV21"
+            }
+          }
+        },
+        "required": [
+          "appointments"
+        ]
+      },
+      "News": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "content": {
+            "type": "string"
+          },
+          "pictureUrl": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "isActive",
+          "title",
+          "content"
+        ]
+      },
+      "NewsWidget": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "news"
+            ]
+          },
+          "news": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/News"
+            }
+          }
+        },
+        "required": [
+          "news"
+        ]
+      },
+      "UserKpisWidget": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "kpis"
+            ]
+          },
+          "userKpis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypedValue"
+            }
+          }
+        },
+        "required": [
+          "userKpis"
+        ]
+      },
+      "Widget": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AppointmentsWidget"
+          },
+          {
+            "$ref": "#/components/schemas/NewsWidget"
+          },
+          {
+            "$ref": "#/components/schemas/UserKpisWidget"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "appointments": "#/components/schemas/AppointmentsWidget",
+            "news": "#/components/schemas/NewsWidget",
+            "kpis": "#/components/schemas/UserKpisWidget"
+          }
+        }
+      },
+      "WidgetPlaceholder": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "appointments",
+              "news",
+              "kpis"
+            ]
+          },
+          "widgetId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "widgetId"
+        ]
+      },
+      "WidgetsPlaceholders": {
+        "properties": {
+          "widgets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WidgetPlaceholder"
             }
           }
         }
@@ -17740,6 +18483,40 @@
           }
         ]
       },
+      "OutreachReasonsJSendSuccessOutreachReasonsJSendSuccessPluginResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PluginResponse"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/OutreachReasonsResponse"
+              }
+            },
+            "required": [
+              "result"
+            ]
+          }
+        ]
+      },
+      "OutreachReasonsJSendSuccess": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/JSendSuccess"
+          },
+          {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/OutreachReasonsJSendSuccessOutreachReasonsJSendSuccessPluginResponse"
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        ]
+      },
       "TransactionsJSendSuccessPluginResponse": {
         "allOf": [
           {
@@ -17838,6 +18615,57 @@
             },
             "required": [
               "data"
+            ]
+          }
+        ]
+      },
+      "WidgetJSendSuccessAllWidgetsPluginResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PluginResponse"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/WidgetsPlaceholders"
+              }
+            },
+            "required": [
+              "result"
+            ]
+          }
+        ]
+      },
+      "WidgetJSendSuccess": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/JSendSuccess"
+          },
+          {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/WidgetJSendSuccessOneWidgetsPluginResponse"
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        ]
+      },
+      "WidgetJSendSuccessOneWidgetsPluginResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PluginResponse"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/Widget"
+              }
+            },
+            "required": [
+              "result"
             ]
           }
         ]

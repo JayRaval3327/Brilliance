@@ -2,6 +2,9 @@
 <Workspace
    version = "1.0">
    <FileRef
+      location = "group:fastlane/swift/FastlaneSwiftRunner/FastlaneSwiftRunner.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:tiffany-clienteling-ios.xcodeproj">
    </FileRef>
    <FileRef

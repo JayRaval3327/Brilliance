@@ -5,8 +5,15 @@ import MaisonKit
 import Combine
 import Moya
 
-extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter {
-
+extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter, TemplateSelectionAdapter {
+    func getReasons() -> AnyPublisher<Result<[OutreachReasons], MaisonKit.ErrorDisplayable>, Error> {
+        return networking.templatesControllerFindReasons()
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { response in
+                response.data.result.reasons
+            }
+    }
+    
     func getAssetLibrary() -> AnyPublisher<Result<ChooseAssetsDisplayable, ErrorDisplayable>, Error> {
         return networking.assetsControllerFindAll()
             .unwrapDefaultSuccessResponse()
@@ -18,22 +25,21 @@ extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter {
                     return ChooseAssetsItem(id: urlString, asset: .image(source: .url(url)))
                 }, selectedAssetsIds: [])
             }
-            
     }
     
     func getClientOutreachChannels(clientID: String) -> AnyPublisher<Result<OutreachSelectionDisplayable, ErrorDisplayable>, Error> {
         return self.getClientOutreachChannels(clientID: clientID, channelTypes: [.text, .voice])
     }
-
+    
     func createInteraction(interaction: OutreachInteractionCreation) -> VoidResultPublisher {
         return self.createOutreach(interaction: interaction)
     }
-
+    
     func getTemplates(clientId: String) -> AnyPublisher<Result<TemplatesDisplayable, ErrorDisplayable>, Error> {
         let templatesPublisher = self.networking.templatesControllerFindAll(category: .outreach)
             .unwrapDefaultSuccessResponse()
         let clientPlaceholderFieldsPublisher = self.getClientPlaceholderFieldsPublisher(clientId: clientId)
-
+        
         return Publishers.Zip(templatesPublisher, clientPlaceholderFieldsPublisher)
             .map { (templatesResponse, clientPlaceholderFields) -> TemplatesDisplayable in
                 let placeholderFields = clientPlaceholderFields + self.getUserPlaceholderFields()
@@ -41,7 +47,7 @@ extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter {
             }
             .mapToResultViewModel { $0 }
     }
-
+    
     func getClientPlaceholderFieldsPublisher(clientId: String) -> AnyPublisher<[TemplatePlaceholder], Error> {
         return self.networking.clientsControllerFindDetailsOne(clientId: clientId)
             .unwrapDefaultSuccessResponse()
@@ -54,7 +60,7 @@ extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter {
             }
             .eraseToAnyPublisher()
     }
-
+    
     func getUserPlaceholderFields() -> [TemplatePlaceholder] {
         guard let user = MaisonKitUser.currentLoggedInUser else {
             return []
@@ -64,10 +70,16 @@ extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter {
         } ?? []
         if let userStore = user.store {
             placeholders += [
-                TemplatePlaceholder.replace(placeholder: "{@Store.Name}", replaceWith: userStore.name)
+                TemplatePlaceholder.replace(placeholder: "{@Store.fullName}", replaceWith: userStore.name)
             ]
         }
-
+        
+        if let userSignature = NetworkAdapter.userSignature {
+            placeholders += [
+                TemplatePlaceholder.replace(placeholder: "{@User.signature}", replaceWith: userSignature)
+            ]
+        }
+        
         return placeholders
     }
 }
@@ -84,7 +96,7 @@ extension ClientOutreachChannel.ClientOutreachChannelSupportedTemplateTypes {
 }
 
 extension TemplatesDisplayable {
-    init(_ templateResponse: OutreachTemplates, placeholders: [TemplatePlaceholder] = [], localTemplates: [Template] = []) {
+    init(_ templateResponse: OutreachTemplates, placeholders: [TemplatePlaceholder] = [], localTemplates: [Template] = [], reasons: [OutreachReasons] = []) {
         var templates = templateResponse.templates.map {
             Template(
                 id: $0.id,

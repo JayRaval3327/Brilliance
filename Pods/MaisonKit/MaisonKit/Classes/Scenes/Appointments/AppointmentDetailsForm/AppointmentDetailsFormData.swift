@@ -6,6 +6,7 @@ struct AppointmentDetailsFormData {
 
     var clientID: String
     var clientName: String
+    var advisor: SelectedAvatar?
     var service: String
     var type: String
     var store: String
@@ -15,6 +16,7 @@ struct AppointmentDetailsFormData {
     init(from displayable: AppointmentDetailsDisplayable) {
         self.clientID = displayable.clientID
         self.clientName = displayable.clientName
+        self.advisor = displayable.advisor
         self.service = displayable.service.title
         self.type = displayable.type.title
         self.store = displayable.store.title
@@ -47,6 +49,14 @@ struct AppointmentDetailsFormData {
             ]),
             .init(fields: [
                 clientField,
+                .selectAvatar(id: "advisor",
+                              title: AppointmentFormLabels.advisorFieldTitle,
+                              placeholder: AppointmentFormLabels.advisorFieldPlaceholder,
+                              pickerNoteTitle: AppointmentFormLabels.advisorPickerNoteTitle,
+                              pickerNoteSubtitle: AppointmentFormLabels.advisorPickerNoteSubtitle,
+                              stylistSection: "",
+                              options: [],
+                              keyPath: \.advisor),
                 .text(id: "type",
                       title: AppointmentFormLabels.typeFieldTitle,
                       keyPath: \.type),

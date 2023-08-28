@@ -7,12 +7,13 @@
 
 import UIKit
 import MaisonKit
+import StylableSwiftUI
 
 final class OpportunitiesViewController: StylableViewController<OpportunitiesView> {
 
     private enum Labels {
         static let title = MKLocalizedString("opportunities.title",
-                                             comment: "The title of the opportunities navigation title in the client 360 menu")
+                                             comment: "The title of the opportunities navigation title")
     }
     
     var viewModel: OpportunitiesViewModel! {
@@ -24,10 +25,10 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.title
+        self.tabBarItem.title = Labels.title
         self.setRightBarButtonItem(NavigationButton(title: .image(.disk(name: "icon-add")), action: { [weak self] in
             self?.viewModel.presentNewOpportunityForm()
         }))
-        
         viewModel.getOpportunities()
     }
 }

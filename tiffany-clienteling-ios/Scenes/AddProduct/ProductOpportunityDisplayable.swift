@@ -8,7 +8,7 @@
 import Foundation
 import MaisonKit
 
-public struct ProductOpportunityDisplayable {
+struct ProductOpportunityDisplayable: Identifiable {
     let id: String
     let category: String?
     let currencyIsoCode: String?
@@ -24,7 +24,7 @@ public struct ProductOpportunityDisplayable {
         return self.quantity
     }
     
-    init(id: String = "",
+    init(id: String = UUID().uuidString,
          category: String? = nil,
          currencyIsoCode: String? = nil,
          department: Double? = nil,

@@ -8,7 +8,7 @@ import MaisonKit
 // - Interaction
 // - Newsletter
 extension TimelineItemDisplayable {
-    init?(item: ClientTimelineV3.ClientTimelineV3Timeline) {
+    init?(item: ClientTimelineV3.ClientTimelineV3Timeline, clientID: String) {
         switch item {
         case .standardInteraction(let interaction):
             self = .buildInteractionItem(interaction: interaction)
@@ -33,11 +33,13 @@ extension TimelineItemDisplayable {
             self = .importantDateItem(id: birthday.id,
                                       date: birthday.date.value,
                                       eventName: MKLocalizedString(birthday.subject, comment: ""))
+        case .timelineOpportunityEntry(let opportunity):
+            self = .opportunityItem(opportunity: opportunity, clientID: clientID)
         default:
             return nil
         }
     }
-
+    
     private static func buildInteractionItem(interaction: StandardInteraction) -> Self {
         switch interaction.metadata {
         case .interactionOutreachMetadata(let outreachMetadata):
@@ -81,7 +83,7 @@ extension TimelineItemDisplayable {
                                      storeName: interaction.advisorStore.name)
         }
     }
-
+    
     private static func buildManualItemAttributes(note: String?) -> [TypedField] {
         if let note, !note.isEmpty {
             return [TypedField(value: .text(lines: [note]), icon: "icon-template")]
@@ -89,7 +91,7 @@ extension TimelineItemDisplayable {
             return []
         }
     }
-
+    
     private static func buildManualDateEvent(event: ManualDateInteraction) -> Self {
         switch event.metadata {
         case .interactionPostalMetadata(let metadata):
@@ -103,7 +105,7 @@ extension TimelineItemDisplayable {
                 advisorName: event.advisorName)
         }
     }
-
+    
     private static func buildManualDateTimeEvent(event: ManualDateTimeInteraction) -> Self {
         switch event.metadata {
         case .interactionClientContactMetadata(let metadata):
@@ -135,7 +137,7 @@ extension TimelineItemDisplayable {
                 advisorName: event.advisorName)
         }
     }
-
+    
     private static func buildCuratorInteraction(_ interaction: StandardInteraction,
                                                 metadata: InteractionProductCuratorMetadata) -> Self {
         let assets = metadata.products
@@ -157,7 +159,7 @@ extension TimelineItemDisplayable {
                                      curationAssets: assets,
                                      requireConfirmation: interaction.shouldValidate)
     }
-
+    
     private static func buildAppointmentItem(appointment: TimelineAppointmentEntry) -> Self {
         switch appointment.channel {
         case .call, .video:
@@ -180,11 +182,58 @@ extension TimelineItemDisplayable {
                                      storeName: appointment.territory.name)
         }
     }
-
+    
     /// Create a `Detail` for `Newsletter` types
     private static func buildNewsletterItem(from item: TimelineNewsletterEntry) -> Self {
         return .newsletterItem(id: item.id,
                                date: item.datetime.value,
                                subject: item.subject)
     }
+    
+    private static func opportunityItem(opportunity: TimelineOpportunityEntry, clientID: String) -> TimelineItemDisplayable {
+        let opportunityAction = ActionType.sceneProvider(sceneFactory: { handler in
+            let scene = OpportunityDetailsScene(clientId: clientID, opportunityId: opportunity.id) { _, controller in
+                handler.onDone?(controller)
+            }
+            return AnyScene(scene: scene)
+        }, preferredPresentationStyle: .push)
+        
+        let amount = CurrencyConvertable(fractionalUnitAmount: opportunity.amount?.value ?? 0,
+                                        numberOfFractionalUnitsInMonetaryUnit: opportunity.amount?.divisor ?? 0,
+                                        currencyCode: opportunity.amount?.currency ?? "USD")
+        
+        let products: [MediaType] = (opportunity.skuImages ?? []).compactMap { imageUrlString in
+            return URL(string: imageUrlString).map { .image(source: .url($0)) }
+        }
+        
+        return TimelineItemDisplayable(id: opportunity.id,
+                                       filterId: .opportunity,
+                                       date: opportunity.closeDate.value,
+                                       title: "\(Labels.opportunityItemTitle): \(opportunity.title)",
+                                       footer: opportunity.clientName,
+                                       tag: opportunity.stageName,
+                                       tagVariant: "highlighted",
+                                       mediaItems: products,
+                                       detail: Detail(attributes: [
+                                        TypedField(value: .text(lines: [opportunity.opportunityType ?? ""])),
+                                        TypedField(value: .currency(amount))
+                                       ]),
+                                       action: opportunityAction)
+    }
+    
+    enum Labels {
+        static let opportunityItemTitle = MKLocalizedString("client360.timeline.opportunity-item", comment: "Prefix for the opportunity item's title in timeline")
+    }
+}
+
+extension TimelineFilterID {
+    /// A convenience timeline filter ID for opportunity items
+    static let opportunity = TimelineFilterID(value: "opportunity")
+}
+
+extension TimelineDisplayable.Filter {
+    /// A convenience filter for the opportunity category
+    static let opportunity = Self(id: .opportunity,
+                                  name: MKLocalizedString("client360.timeline.filters.opportunity.title",
+                                                          comment: "Title for the opportunity filter type"))
 }

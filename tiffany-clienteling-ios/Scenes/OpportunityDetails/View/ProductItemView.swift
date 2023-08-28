@@ -23,12 +23,10 @@ struct ProductItemView: View {
     }
     
     var body: some View {
-        StylableGroup("product[row]") {
-            HStack(alignment: .top, spacing: 15) {
-                buildImageAndStockSection()
-                buildProductInformationSection()
-            }.padding([.bottom, .top])
-        }
+        HStack(alignment: .top, spacing: 15) {
+            buildImageAndStockSection()
+            buildProductInformationSection()
+        }.padding([.bottom, .top])
     }
     
     @ViewBuilder
@@ -36,7 +34,7 @@ struct ProductItemView: View {
         MaisonKitImage(source: self.product.getImageSource())
             .aspectRatio(contentMode: .fit)
             .frame(width: 130, height: 130)
-            .style("image/background")
+            .asImageBackground()
             .unredacted()
     }
     

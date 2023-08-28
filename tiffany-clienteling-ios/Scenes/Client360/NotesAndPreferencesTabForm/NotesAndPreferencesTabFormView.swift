@@ -54,10 +54,11 @@ struct NotesAndPreferencesTabFormView_Preview: PreviewProvider {
     }
     
     struct PreviewRouter: GenericFormRouter {
-        func presentActionScene(factory: @escaping (MaisonKit.OnDoneClosure) -> MaisonKit.RouteDescriptor, preferredPresentationStyle: MaisonKit.PresentationStyle?) {}
+        func presentActionScene(factory: @escaping (MaisonKit.ActionTypeHandler) -> MaisonKit.RouteDescriptor, preferredPresentationStyle: MaisonKit.PresentationStyle?) {
+        }
         
-        func presentActionScene(factory: @escaping (MaisonKit.OnDoneClosure) -> MaisonKit.AnyScene, preferredPresentationStyle: MaisonKit.PresentationStyle?) {}
-        
+        func presentActionScene(factory: @escaping (MaisonKit.ActionTypeHandler) -> MaisonKit.AnyScene, preferredPresentationStyle: MaisonKit.PresentationStyle?) {
+        }
     }
 }
 #endif

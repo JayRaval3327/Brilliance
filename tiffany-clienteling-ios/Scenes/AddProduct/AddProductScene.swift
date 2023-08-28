@@ -9,13 +9,13 @@ import MaisonKit
 struct AddProductScene: Scene {
     
     private let opportunityId: String
-    private let onCancel: ((UIViewController) -> Void)
-    private let onDone: (_ didSave: Bool) -> Void
+    private let performAdd: Bool
+    private let onDone: (_ product: ProductOpportunityDisplayable?, UIViewController) -> Void
     init(opportunityId: String,
-         onCancel: @escaping ((UIViewController) -> Void),
-         onDone: @escaping (Bool) -> Void) {
+         performAdd: Bool,
+         onDone: @escaping (_ product: ProductOpportunityDisplayable?, UIViewController) -> Void) {
         self.opportunityId = opportunityId
-        self.onCancel = onCancel
+        self.performAdd = performAdd
         self.onDone = onDone
     }
 
@@ -29,16 +29,16 @@ struct AddProductScene: Scene {
         
         let onCancelAction = { [weak controller] in
             guard let controller else { return }
-            onCancel(controller)
+            self.onDone(nil, controller)
         }
         
         let router = DefaultAddProductRouter(controller: controller, factory: factory)
-        let viewModel = AddProductViewModel(opportunityId: opportunityId, router: router, onCancel: onCancelAction) { [weak controller] result in
-            controller?.dismiss(animated: true) {
-                switch result {
-                case .save(success: let success):
-                    self.onDone(success)
-                }
+        let viewModel = AddProductViewModel(opportunityId: opportunityId,
+                                            performAdd: self.performAdd,
+                                            router: router,
+                                            onCancel: onCancelAction) { [weak controller] product  in
+            if let controller {
+                self.onDone(product, controller)
             }
         }
         controller.viewModel = viewModel

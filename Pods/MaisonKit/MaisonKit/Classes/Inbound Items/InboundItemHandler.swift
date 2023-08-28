@@ -20,11 +20,6 @@ public protocol InboundItemRegistration {
 /// Examples of this are push notifications, NSUserActivity
 public final class InboundItemHandler {
 
-    private enum Labels {
-        static let closeButtonTitle = MKLocalizedString("notifications.window.close-button.title",
-                                                        comment: "The title of the close button in views that are presented after a navigation view")
-    }
-
     private var registrations: [InboundItemRegistration] = []
     private var sceneFactory: SceneFactory?
     private weak var windowScene: UIWindowScene?

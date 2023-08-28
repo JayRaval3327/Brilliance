@@ -11,20 +11,17 @@ import MaisonKit
 
 final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     
-    private let router: OpportunityDetailsRouter
     @Published private(set) var opportunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable> = .waiting
     
-    @Published var alertContext: AlertContext?
-    
-    private var clientId: String
+    private let router: OpportunityDetailsRouter
+    private var clientId: String?
     private var opportunityId: String
     private let onDelete: (_ success: Bool) -> Void
-    
-    @Inject private var adapter: OpportunitiesAdapter
-    
     private var task: Task<Void, Never>?
     private var productTask: Task<Void, Never>?
     private var productDeleteTask: Task<Void, Never>?
+    
+    @Inject private var adapter: OpportunitiesAdapter
     
     private enum Labels {
         static let opportunityUpdateSuccessText = MKLocalizedString("opprtunity.update.success", comment: "Text to show when the opportunity was updated successfully")
@@ -39,7 +36,7 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         static let productDeleteFailText = MKLocalizedString("opprtunity.delete.product.fail", comment: "Text to show when the product deletion fails")
     }
     
-    init(clientId: String,
+    init(clientId: String?,
          opportunityId: String,
          router: OpportunityDetailsRouter,
          onDelete: @escaping (_ result: Bool) -> Void = { _ in }) {
@@ -52,11 +49,18 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func presentEditOpportunityForm() {
-        self.router.presentEditOpportunityScreen(clientId: self.clientId, opportunityId: self.opportunityId) { [weak self] didSave, opportunityID in
-            if didSave {
+        let data = self.page.value.map { page in
+            return GenericFormData(page: page, data: self.data.value, rules: self.rules)
+        }
+        self.router.presentEditOpportunityScreen(clientId: self.clientId,
+                                                 opportunityId: self.opportunityId,
+                                                 data: data) { [weak self] opportunityID in
+            guard let self else { return}
+            if let opportunityID {
                 ToastView.show(text: Labels.opportunityUpdateSuccessText, style: .success)
-                self?.opportunityId = opportunityID
-                self?.fetchForm()
+                self.opportunityId = opportunityID
+                self.fetchForm()
+                self.adapter.updateOpportunities(clientID: self.clientId)
             }
         } onDelete: { [weak self] in
             self?.onDelete(true)
@@ -72,34 +76,34 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     func presentAddProductScreen() {
-        if let productCount = opportunityProducts.value?.count, productCount > 0 {
-            self.router.presentOpportunityProducts(opportunityID: opportunityId) {
-                self.fetchProducts()
+        if let products = opportunityProducts.value, !products.isEmpty {
+            self.router.presentOpportunityProducts(opportunityID: self.opportunityId,
+                                                   products: products) { [weak self] success in
+                guard let self else { return }
+                if success {
+                    self.reloadAllData()
+                }
             }
         } else {
-            self.router.presentAddProductScreen(opportunityId: opportunityId ) { didSave in
-                if didSave {
+            self.router.presentAddProductScreen(opportunityId: opportunityId ) { [weak self] product in
+                guard let self else { return }
+                if product != nil {
                     ToastView.show(text: Labels.productAddSuccessText, style: .success)
-                    self.fetchProducts()
+                    self.reloadAllData()
                 }
             }
         }
     }
     
-    func didTapDeleteProduct(at index: Int) {
-        let confirmButton = AlertContext.Button(title: Labels.alertProductConfirmationDeleteButtonTitle,
-                                                style: .destructive(action: { [weak self] in
-            self?.deleteProductItem(at: index)
-        }))
-        self.alertContext = AlertContext(title: Labels.alertProductConfirmationDeleteTitle,
-                                         message: Labels.alertProductConfirmationDeleteMessage,
-                                         primaryButton: .cancel(),
-                                         secondaryButton: confirmButton)
+    private func reloadAllData() {
+        self.fetchProducts()
+        self.fetchForm()
+        self.adapter.updateOpportunities(clientID: self.clientId)
     }
     
     private func fetchDynamicForm() {
         self.task = Task { @MainActor in
-            let stream = self.adapter.getOpprtunityForm(clientId: self.clientId, opportunityId: self.opportunityId)
+            let stream = self.adapter.getOpprtunityForm(clientID: self.clientId, opportunityId: self.opportunityId)
                 .mapErrorToResult { .failure(ErrorDisplayable($0)) }
                 .values
             self.page = .loading(nil)
@@ -129,22 +133,6 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
                 self.opportunityProducts = .fromResult(result: result)
             }
             self.productTask = nil
-        }
-    }
-    
-    private func deleteProductItem(at index: Int) {
-        guard let product = self.opportunityProducts.value?[index] else {
-            return
-        }
-        self.productDeleteTask = Task { @MainActor in
-            do {
-                try await self.adapter.deleteProduct(opportunityID: self.opportunityId,
-                                                                        productID: product.id).value
-                self.fetchProducts()
-            } catch {
-                ToastView.show(text: Labels.productDeleteFailText, style: .error)
-            }
-            self.productDeleteTask = nil
         }
     }
     

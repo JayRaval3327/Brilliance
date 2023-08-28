@@ -7,15 +7,18 @@
 
 import MaisonKit
 
-public protocol OpportunityFormRouter: GenericFormRouter {
-    func presentAddProductScreen(opportunityID: String, onDone: @escaping (Bool) -> Void)
+protocol OpportunityFormRouter: GenericFormRouter {
+    func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?) -> Void)
 }
 
 final class DefaultOpportunityFormRouter: Router<OpportunityFormViewController>, OpportunityFormRouter, DefaultGenericFormPresenterRouter {
-    func presentAddProductScreen(opportunityID: String, onDone: @escaping (Bool) -> Void) {
-        let scene = AddProductScene(opportunityId: opportunityID, onCancel: { controller in
-            controller.dismiss(animated: true)
-        }, onDone: onDone)
+    func presentAddProductScreen(opportunityId: String, onDone: @escaping (ProductOpportunityDisplayable?) -> Void) {
+        let scene = AddProductScene(opportunityId: opportunityId,
+                                    performAdd: true) { product, controller in
+            controller.navigationController?.dismiss(animated: true) {
+                onDone(product)
+            }
+        }
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }

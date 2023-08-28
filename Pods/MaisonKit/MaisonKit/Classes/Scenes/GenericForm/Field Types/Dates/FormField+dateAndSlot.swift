@@ -134,18 +134,18 @@ private struct DateAndSlotFormField<Object>: View {
     }
 
     private func presentScene() {
-        self.actionHandler(.sceneProvider(sceneFactory: { onDone in
+        self.actionHandler(.sceneProvider(sceneFactory: { actionTypeHandler in
             let scene = CalendarAndSlotsScene(
                 selectedDateAndSlot: self.selection,
                 pageTitle: self.title ?? "",
                 getAvailableSlots: self.availableSlotsClosure,
                 shouldDisableDate: self.shouldDisableDate,
                 onDismiss: { controllerToDismiss in
-                    onDone?(controllerToDismiss)
+                    actionTypeHandler.onDone?(controllerToDismiss)
                 },
                 onDone: { selection, controllerToDismiss in
                     self.selection = selection
-                    onDone?(controllerToDismiss)
+                    actionTypeHandler.onDone?(controllerToDismiss)
                 })
             return AnyScene(scene: scene)
         }, preferredPresentationStyle: .modal))

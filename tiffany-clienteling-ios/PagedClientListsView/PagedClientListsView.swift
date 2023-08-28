@@ -11,7 +11,9 @@ struct PagedClientListsView: View {
     private let clientLists: [ClientListDisplayable]
     private let numberOfItemsInGroup: Int
     private let presentMemberListScene: (String) -> Void
+    @State private var dynamicHeight: CGFloat = .zero
     @State private var index: Int = 0
+    @State private var dynamicWidth: CGFloat = UIScreen.main.bounds.width
 
     init(clientLists: [ClientListDisplayable],
          numberOfItemsInGroup: Int = 4,
@@ -36,9 +38,14 @@ struct PagedClientListsView: View {
                 self.buildGroupView(clientLists: groups[index])
             }
         }
-        .frame(height: self.tabViewHeight)
+        .frame(height: self.dynamicHeight + 20)
         .tabViewStyle(.page(indexDisplayMode: .never))
         .indexViewStyle(.page(backgroundDisplayMode: .never))
+        .onPreferenceChange(ViewRectKey.self) { rects in
+            guard let rect = rects.first else { return }
+            self.dynamicHeight = max(self.dynamicHeight, rect.height)
+            self.dynamicWidth = rect.width
+        }
     }
 
     /// `TabView`'s height isn't dynamic..
@@ -66,36 +73,50 @@ struct PagedClientListsView: View {
         return groups
     }
 
+    @ViewBuilder
     private func buildGroupView(clientLists: [ClientListDisplayable]) -> some View {
-        GeometryReader { proxy in
-            let size = proxy.size
-            let columnWidth = (size.width / CGFloat(self.numberOfColumns)) - 5
-            let columns = Array(repeating: GridItem(.flexible(), spacing: 0), count: self.numberOfColumns)
-            LazyVGrid(columns: columns, spacing: 0) {
-                ForEach(clientLists) { list in
-                    Button {
-                        self.presentMemberListScene(list.id)
-                    } label: {
-                        CardView(viewModel: CardViewModel(item: list.summaryDisplayable(list)),
-                                 width: columnWidth,
-                                 bottomPadding: 10)
-                    }
+        let columnWidth = (self.dynamicWidth / CGFloat(self.numberOfColumns)) - 5
+        let columns = Array(repeating: GridItem(.flexible(),
+                                                spacing: 0,
+                                                alignment: .top),
+                            count: self.numberOfColumns)
+        LazyVGrid(columns: columns, spacing: 0) {
+            ForEach(clientLists) { list in
+                Button {
+                    self.presentMemberListScene(list.id)
+                } label: {
+                    CardView(viewModel: CardViewModel(item: list.summaryDisplayable(list)),
+                             width: columnWidth,
+                             bottomPadding: 10)
                 }
             }
-            .frame(width: size.width, height: size.height, alignment: .top)
         }
+        .background(GeometryReader {
+            Color.clear.preference(key: ViewRectKey.self,
+                                   value: [$0.frame(in: .local)])
+        })
+        .frame(height: self.dynamicHeight, alignment: .top)
         .padding(.horizontal)
+    }
+}
+/// A preference key to store a view's rect
+struct ViewRectKey: PreferenceKey {
+    typealias Value = [CGRect]
+    static var defaultValue = [CGRect]()
+    static func reduce(value: inout Value, nextValue: () -> Value) {
+        value += nextValue()
     }
 }
 
 #if DEBUG
 struct PagedClientListsView_Preview: PreviewProvider {
     static var previews: some View {
-        PagedClientListsView(clientLists: (1...7).map { index in
+        PagedClientListsView(clientLists: (1...6).map { index in
             let image = ImageSource.url(MockData.getMockAssets().randomElement()!)
+            let letters = (2...57).randomElement()!
+            let string = String("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet volutpat elit. Fusce gravida sollicitudin elit ut vulputate. Fusce ipsum arcu, facilisis a justo egestas, vehicula venenatis purus.".prefix(letters))
             return ClientListDisplayable(id: "\(index)",
-                                         listInfo: .init(title: "Hello",
-                                                         header: nil,
+                                         listInfo: .init(title: string,
                                                          subtitle: "world",
                                                          backgroundImage: image,
                                                          variant: nil))

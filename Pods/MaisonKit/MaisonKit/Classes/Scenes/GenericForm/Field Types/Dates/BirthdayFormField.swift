@@ -65,6 +65,7 @@ struct BirthdayFormField<Object>: View {
             self.error = isValid ? nil : GenericForm.FieldError(fieldID: self.fieldID,
                                                                 variant: .error,
                                                                 message: validator.errorMessage ?? Labels.validationFailedErrorMessage,
-                                                                blocksNextPage: true)        })
+                                                                blocksNextPage: true)
+        })
     }
 }

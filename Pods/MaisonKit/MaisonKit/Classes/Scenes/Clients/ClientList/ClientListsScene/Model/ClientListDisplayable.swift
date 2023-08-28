@@ -99,10 +99,8 @@ public struct ClientListDisplayable: Identifiable {
     public struct ListInfo {
         /// The list's title
         public let title: String
-        /// The list's subtitle. If exists, will be shown in the main client lists page (in the personal lists section).
+        /// The list's subtitle
         public let subtitle: String?
-        /// The subtitle of this list, to be used in the main client lists page.
-        public let header: String?
         /// The list's variant for styling
         public let variant: String?
         /// The list's tag
@@ -116,8 +114,7 @@ public struct ClientListDisplayable: Identifiable {
         public let backgroundImage: ImageSource?
         /// Creates a new `ListInfo` with the given properties of a list
         /// - Parameter title: The title of this list.
-        /// - Parameter header: The lists's header. If exists, will be shown in the expandable view of the list members page.
-        /// - Parameter subtitle: The subtitle of this list, to be used in the main client lists page.
+        /// - Parameter subtitle: The subtitle of this list.
         /// - Parameter backgroundImage: optional. If the background should be an image pass in an image source here.
         ///     If this is `nil` the background will be a the color of the theme.
         /// - Parameter context: the context of the client list (Dynamic or Static)
@@ -125,7 +122,6 @@ public struct ClientListDisplayable: Identifiable {
         /// - Parameter isEditable: whether the list is editable or not. Defaults to `false`.
         @available(*, deprecated, message: "Deprecated in MaisonKit 0.27.0 in favor of init(title:subtitle:backgroundImage:variant:isEditable)")
         public init(title: String,
-                    header: String?,
                     subtitle: String?,
                     backgroundImage: ImageSource?,
                     context: ClientListFormContext = .static,
@@ -133,7 +129,6 @@ public struct ClientListDisplayable: Identifiable {
                     isEditable: Bool = false) {
             self.title = title
             self.subtitle = subtitle
-            self.header = header
             self.isEditable = isEditable
             self.variant = isEditable ? "mylist" : "featured"
             self.tag = tag
@@ -143,15 +138,13 @@ public struct ClientListDisplayable: Identifiable {
 
         /// Creates a new `ListInfo` with the given properties of a list
         /// - Parameter title: The title of this list.
-        /// - Parameter header: The lists's header. If exists, will be shown in the expandable view of the list members page.
-        /// - Parameter subtitle: The subtitle of this list, to be used in the main client lists page.
+        /// - Parameter subtitle: The subtitle of this list.
         /// - Parameter backgroundImage: optional. If the background should be an image pass in an image source here.
         ///     If this is `nil` the background will be a the color of the theme.
         /// - Parameter context: the context of the client list (Dynamic or Static)
         /// - Parameter variant: optional. The variant of this list, used to determine the style of the members navigation view.
         /// - Parameter isEditable: whether the list is editable or not. Defaults to `false`.
         public init(title: String,
-                    header: String?,
                     subtitle: String?,
                     backgroundImage: ImageSource?,
                     context: ClientListFormContext = .static,
@@ -159,7 +152,6 @@ public struct ClientListDisplayable: Identifiable {
                     isEditable: Bool = false) {
             self.title = title
             self.subtitle = subtitle
-            self.header = header
             self.isEditable = isEditable
             self.variant = variant
             self.tag = nil

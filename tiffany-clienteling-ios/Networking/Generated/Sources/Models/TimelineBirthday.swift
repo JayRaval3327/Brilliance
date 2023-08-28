@@ -12,7 +12,7 @@ struct TimelineBirthday: Codable, Equatable {
         case birthday = "birthday"
     }
 
-    let date: UTCDate
+    let date: ISO8601DateTimeString
     /// The ID for this newsletter in case more details are required
     let id: String
     let subject: String
@@ -25,7 +25,7 @@ struct TimelineBirthday: Codable, Equatable {
         case type = "type"
     }
 
-    init(date: UTCDate, id: String, subject: String, type: TimelineBirthdayType) {
+    init(date: ISO8601DateTimeString, id: String, subject: String, type: TimelineBirthdayType) {
         self.date = date
         self.id = id
         self.subject = subject
@@ -34,7 +34,7 @@ struct TimelineBirthday: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.mkDecode(UTCDate.self, forKey: .date)
+        self.date = try container.mkDecode(ISO8601DateTimeString.self, forKey: .date)
         self.id = try container.mkDecode(String.self, forKey: .id)
         self.subject = try container.mkDecode(String.self, forKey: .subject)
         self.type = try container.mkDecode(TimelineBirthdayType.self, forKey: .type)

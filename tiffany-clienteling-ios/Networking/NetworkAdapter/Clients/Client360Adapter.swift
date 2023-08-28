@@ -45,7 +45,7 @@ extension NetworkAdapter: Client360Adapter {
         return publisher.mapToResultViewModel(responseMap: { response in
             switch response {
             case .success(let timeline):
-                return TimelineDisplayable(timeline)
+                return TimelineDisplayable(timeline, clientID: clientId)
             case .failure(let error):
                 throw error
             }
@@ -98,12 +98,12 @@ extension NetworkAdapter: Client360Adapter {
                         return breakdownPricingItem?.items.map(Client360Displayable.JewelryBoxItem.init) ?? []
                     }
                 }()
-                
+                // swiftlint:disable redundant_discardable_let
                 return DynamicViewDisplayable { performAction in
                     if !items.isEmpty {
                         Client360JewerlyBoxView(items: items) {
                             performAction(pushJewelryBoxScene)
-                        }
+                       }
                     }
                 }
             }
@@ -117,7 +117,7 @@ extension NetworkAdapter: Client360Adapter {
                 var actions: [MenuAction] = [
                     .additionalInformationAction(clientId: clientId, clientName: nil),
                     .notesAndPreferencesAction(clientId: clientId),
-                    .opportunitiesAction(clientId: clientId),
+                    .addOpportunityAction(clientId: clientId),
                     .jewelryBoxAction(clientID: clientId)
                 ]
                 if let header = result.value, header.unassigned == true {
@@ -170,28 +170,19 @@ extension MaisonKit.Scene {
 // MARK: - Client 360
 extension Client360Displayable.JewelryBoxItem {
     init(item: BreakdownMultiValueCircularItem) {
-//        let subtitle = item.totalPrice.map {
-//            CurrencyConvertable(fractionalUnitAmount: $0.value,
-//                                numberOfFractionalUnitsInMonetaryUnit: $0.divisor,
-//                                currencyCode: $0.currency)
-//        }?.toString() ?? ""
-//        
         self.init(title: item.title.isEmpty ? Localization.Strings.notAvailable : item.title,
                   subtitle: NumberFormatter.percentFormatter.string(from: item.value as NSNumber) ?? "",
-                  icon: .styledImage(identifier: "jewelry-box"))
+                  icon: URL(string: item.icon + "?fmt=png-alpha").map { .url($0) } ?? .styledImage(identifier: ""))
     }
-}
+}   
 
 extension Client360Displayable.Header {
     fileprivate init(_ clientHeaderModel: ClientHeader) {
-        var tags = clientHeaderModel.labels?.map(TagFactory.init) ?? []
-        if clientHeaderModel.advisorId == MaisonKitUser.currentLoggedInUser?.id {
-            tags.insert(.mine, at: 0)
-        }
+        let tags = clientHeaderModel.labels?.map(TagFactory.init) ?? []
         self.init(
             clientId: clientHeaderModel.clientNumber ?? clientHeaderModel.clientId,
-            clientName: "",
-            clientLocalName: clientHeaderModel.clientName,
+            clientName: clientHeaderModel.clientName,
+            clientLocalName: clientHeaderModel.clientLocalName,
             tags: tags,
             additionalInformation: clientHeaderModel.basicInfo?.map {
                 TypedField(from: $0)
@@ -252,8 +243,8 @@ extension Client360Displayable.Details {
 }
 
 extension TimelineDisplayable {
-    init(_ timeline: ClientTimelineV3) {
-        let sections = Section.buildSections(from: timeline.timeline)
+    init(_ timeline: ClientTimelineV3, clientID: String) {
+        let sections = Section.buildSections(from: timeline.timeline, clientID: clientID)
         self = TimelineDisplayable(sections: sections,
                                    filters: Filter.buildFilters(from: sections))
     }
@@ -282,6 +273,8 @@ extension TimelineDisplayable.Filter {
                 return .importantDate
             case .nps:
                 return .nps
+            case .opportunity:
+                return .opportunity
             default:
                 return TimelineDisplayable.Filter(id: id,
                                                   name: MKLocalizedString(id.value,
@@ -299,13 +292,13 @@ extension Sequence where Iterator.Element: Hashable {
 }
 
 extension TimelineDisplayable.Section {
-    static func buildSections(from json: [ClientTimelineV3.ClientTimelineV3Timeline]) -> [Self] {
+    static func buildSections(from json: [ClientTimelineV3.ClientTimelineV3Timeline], clientID: String) -> [Self] {
         // Go through all items in the json array of timeline items and
         // for each item decide what section it belongs to, then insert it
         // into that section.
         let sections = json.reduce([Self]()) { acc, next in
             // First make sure the item is parseable, if it's not, skip it
-            guard let item = TimelineItemDisplayable(item: next) else {
+            guard let item = TimelineItemDisplayable(item: next, clientID: clientID) else {
                 return acc
             }
             // make the current accumulator mutable
@@ -364,6 +357,8 @@ extension TimelineDisplayable.Section {
                 return entry.datetime.value
             case .timelineBirthday(let birthday):
                 return birthday.date.value
+            case .timelineOpportunityEntry(let opportunity):
+                return opportunity.createdDate?.value ?? Date()
             }
         }()
         guard datetime < Date() else {
@@ -408,13 +403,29 @@ extension MenuAction {
         }
     }
 
-    static func opportunitiesAction(clientId: String) -> MenuAction {
+    static func addOpportunityAction(clientId: String) -> MenuAction {
         let title = MKLocalizedString("client360.actions.opportunities.title",
                                       comment: "The title of the opportunities button in the client 360 menu")
         return MenuAction(localizedTitle: title,
-                          imageIdentifier: "icon-opportunity") { _ in
-            OpportunitiesScene(clientId: clientId)
+                          imageIdentifier: "pulldown-item_icon-opportunity",
+                          preferredPresentationStyle: .modal) { handler in
+            OpportunityFormScene(clientId: clientId) { opportunityID, controller in
+                handler.onDone?(controller)
+                if let opportunityID {
+                    let action = self.getPushOppportunityAction(clientID: clientId, opportunityID: opportunityID)
+                    handler.handleActionType?(action)
+                }
+            }
         }
+    }
+    
+    static private func getPushOppportunityAction(clientID: String, opportunityID: String) -> ActionType {
+        return .sceneProvider(sceneFactory: { handler in
+            OpportunityDetailsScene(clientId: clientID,
+                                    opportunityId: opportunityID,
+                                    onDelete: { _, controller in handler.onDone?(controller) })
+            .eraseToAnyScene()
+        }, preferredPresentationStyle: .push)
     }
 
     static func jewelryBoxAction(clientID: String) -> MenuAction {
@@ -440,4 +451,19 @@ extension Collection where Element: Sortable {
 protocol Sortable {
     associatedtype SortElement: Equatable
     var sortID: SortElement { get }
+}
+
+extension JSON {
+    private enum Constants {
+        static let errorsKey = "errors"
+        static let messageKey = "message"
+    }
+    func getErrorMessage() -> String? {
+        guard let errors = self.dictionaryValue[Constants.errorsKey],
+              let error = errors.arrayValue.first,
+              let message = error.dictionaryValue[Constants.messageKey] else {
+            return nil
+        }
+        return message.stringValue
+    }
 }

@@ -12,7 +12,8 @@ import Biodag
 final class OpportunityProductDetailsViewModel: ObservableObject {
     private let router: OpportunityProductDetailsRouter
     private let opportunityID: String
-    private let onDone: () -> Void
+    let performAdd: Bool
+    private let onDone: (_ product: ProductOpportunityDisplayable?) -> Void
     var product: ProductOpportunityDisplayable
 
     @Inject private var adapter: OpportunitiesAdapter
@@ -30,10 +31,12 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
     
     init(router: OpportunityProductDetailsRouter,
          opportunityID: String,
+         performAdd: Bool,
          product: ProductOpportunityDisplayable,
-         onDone: @escaping () -> Void) {
+         onDone: @escaping (_ product: ProductOpportunityDisplayable?) -> Void) {
         self.router = router
         self.opportunityID = opportunityID
+        self.performAdd = performAdd
         self.product = product
         self.onDone = onDone
         self.quantity = product.getQuantity()
@@ -54,18 +57,28 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
 
     @MainActor
     func addProductToOpprtunity() async {
+        let product = ProductOpportunityDisplayable(id: self.product.id,
+                                                    category: self.product.category,
+                                                    department: self.product.department,
+                                                    description: self.product.description,
+                                                    imageURL: self.product.imageURL,
+                                                    quantity: self.quantity,
+                                                    sku: self.product.sku,
+                                                    priceWithCurrency: self.product.priceWithCurrency)
+        if !self.performAdd {
+            self.onDone(product)
+            return
+            
+        }
         self.isSaving = true
         do {
             defer {
                 self.isSaving = false
             }
             _ = try await self.adapter.upsertProductsToOpportunity(opportunityID: self.opportunityID,
-                                                                   products: [ProductAddDisplayable(id: self.product.id,
-                                                                                                    sku: self.product.sku,
-                                                                                                    quantity: self.quantity)]).value
-            self.onDone()
+                                                                   products: [ProductAddDisplayable(sku: self.product.sku, quantity: self.quantity)]).value
+            self.onDone(product)
         } catch {
-            self.isSaving = false
             print(error)
             ToastView.show(text: Labels.productAddFail, style: .error)
         }

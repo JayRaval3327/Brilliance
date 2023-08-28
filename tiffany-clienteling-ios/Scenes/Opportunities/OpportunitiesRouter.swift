@@ -8,23 +8,25 @@
 import MaisonKit
 
 protocol OpportunitiesRouter {
-    func presentCreateNewOpportunityScreen(clientId: String, onDone: @escaping (Bool, String) -> Void)
-    func presentOpportunityDetailsScreen(clientId: String, opportunityId: String, onDelete: @escaping (Bool) -> Void)
-    func presentOpportunityProducts(opportunityID: String, onDone: @escaping () -> Void)
+    func presentCreateNewOpportunityScreen(clientId: String?, onDone: @escaping (String?) -> Void)
+    func presentOpportunityDetailsScreen(clientId: String?, opportunityId: String, onDelete: @escaping (Bool) -> Void)
+    func presentOpportunityProducts(opportunityID: String, products: [ProductOpportunityDisplayable], onDone: @escaping () -> Void)
 }
 
 final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
     
-    func presentCreateNewOpportunityScreen(clientId: String,
-                                           onDone: @escaping (Bool, String) -> Void) {
-        let scene = OpportunityFormScene(clientId: clientId, onCancel: { controller in
-            controller.dismiss(animated: true)
-        }, onDone: onDone)
+    func presentCreateNewOpportunityScreen(clientId: String?,
+                                           onDone: @escaping (String?) -> Void) {
+        let scene = OpportunityFormScene(clientId: clientId) { opportunityID, controller in
+            controller.dismiss(animated: true) {
+                onDone(opportunityID)
+            }
+        }
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }
     
-    func presentOpportunityDetailsScreen(clientId: String,
+    func presentOpportunityDetailsScreen(clientId: String?,
                                          opportunityId: String,
                                          onDelete: @escaping (Bool) -> Void) {
         let scene = OpportunityDetailsScene(clientId: clientId, opportunityId: opportunityId, onDelete: { success, controller in
@@ -35,8 +37,13 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
         self.push(controller)
     }
     
-    func presentOpportunityProducts(opportunityID: String, onDone: @escaping () -> Void) {
-        let scene = OpportunitiyProductsScene(opportunityID: opportunityID, onCancel: { controller in
+    func presentOpportunityProducts(opportunityID: String, products: [ProductOpportunityDisplayable], onDone: @escaping () -> Void) {
+        let scene = OpportunitiyProductsScene(opportunityID: opportunityID,
+                                              products: products,
+                                              onDone: { controller, _ in
+            onDone()
+            controller.dismiss(animated: true)
+        }, onCancel: { controller in
             controller.dismiss(animated: true)
             onDone()
         })

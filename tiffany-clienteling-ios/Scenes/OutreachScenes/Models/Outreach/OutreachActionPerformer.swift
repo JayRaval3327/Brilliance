@@ -30,7 +30,7 @@ struct OutreachActionPerformer {
     private let onDone: OutreachCallback
     private let subject: String
     private let message: String
-
+    private let reason: String
     /// We only show success toast for email and sms because they are the only methods we get a callback telling us if
     /// the outreach is successful or not.
     private var shouldShowSuccessToast: Bool {
@@ -43,6 +43,7 @@ struct OutreachActionPerformer {
          recipient: String?,
          subject: String,
          message: String,
+         reason: String,
          onDone: @escaping OutreachCallback) {
         self.outreachType = outreachType
         self.template = template
@@ -51,6 +52,7 @@ struct OutreachActionPerformer {
         self.onDone = onDone
         self.subject = subject
         self.message = message
+        self.reason = reason
     }
 
     // swiftlint:disable:next function_body_length cyclomatic_complexity
@@ -58,7 +60,7 @@ struct OutreachActionPerformer {
         let callback: (CancellableResult) -> Void = { result in
             self.showToast(for: result)
             let outreachResult = OutreachResult(outreachType: self.outreachType,
-                                                templateId: self.template?.id,
+                                                templateId: "\(self.template?.id ?? "")" + ("#\(self.reason)"),
                                                 templateName: self.template?.name,
                                                 clientId: self.clientId,
                                                 resultStatus: result)

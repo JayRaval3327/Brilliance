@@ -12,12 +12,16 @@ private enum Labels {
                                                                 comment: "Title for the done button in the calendar and slots screen navigation bar")
 }
 
-final class CalendarAndSlotsViewController: StylableViewController<CalendarAndSlotsSceneView> {
+final class CalendarAndSlotsViewController: StylableViewController<CalendarAndSlotsView> {
 
     var viewModel: CalendarAndSlotsViewModel! {
         didSet {
-            self.childView = CalendarAndSlotsSceneView(viewModel: self.viewModel)
+            self.childView = CalendarAndSlotsView(viewModel: self.viewModel)
         }
+    }
+
+    override var stylistSection: String? {
+        "clients/create"
     }
 
     override func viewDidLoad() {
@@ -29,10 +33,8 @@ final class CalendarAndSlotsViewController: StylableViewController<CalendarAndSl
     }
 
     private func createCloseButton() {
-        if self.isModal {
-            self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.navigationBarCancelButtonTitle),
-                                                       action: self.viewModel.onDismiss))
-        }
+        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.navigationBarCancelButtonTitle),
+                                                   action: self.viewModel.onDismiss))
     }
 
     private func createDoneButton() {

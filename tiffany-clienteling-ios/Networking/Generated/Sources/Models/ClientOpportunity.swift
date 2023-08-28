@@ -8,45 +8,57 @@ import Foundation
 
 struct ClientOpportunity: Codable, Equatable {
 
-    let amount: Double?
+    let amount: Price?
+    let clientName: String?
     let closeDate: UTCDate
+    let createdDate: ISO8601DateTimeString?
     let description: String?
     let id: String
     let lostReason: String?
     let name: String
+    let skuImages: [String]?
     let stageName: String?
     let type: String?
 
     enum CodingKeys: String, CodingKey {
         case amount = "amount"
+        case clientName = "clientName"
         case closeDate = "closeDate"
+        case createdDate = "createdDate"
         case description = "description"
         case id = "id"
         case lostReason = "lostReason"
         case name = "name"
+        case skuImages = "skuImages"
         case stageName = "stageName"
         case type = "type"
     }
 
-    init(amount: Double? = nil, closeDate: UTCDate, description: String? = nil, id: String, lostReason: String? = nil, name: String, stageName: String? = nil, type: String? = nil) {
+    init(amount: Price? = nil, clientName: String? = nil, closeDate: UTCDate, createdDate: ISO8601DateTimeString? = nil, description: String? = nil, id: String, lostReason: String? = nil, name: String, skuImages: [String]? = nil, stageName: String? = nil, type: String? = nil) {
         self.amount = amount
+        self.clientName = clientName
         self.closeDate = closeDate
+        self.createdDate = createdDate
         self.description = description
         self.id = id
         self.lostReason = lostReason
         self.name = name
+        self.skuImages = skuImages
         self.stageName = stageName
         self.type = type
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.mkDecodeIfPresent(Double.self, forKey: .amount)
+        self.amount = try container.mkDecodeIfPresent(Price.self, forKey: .amount)
+        self.clientName = try container.mkDecodeIfPresent(String.self, forKey: .clientName)
         self.closeDate = try container.mkDecode(UTCDate.self, forKey: .closeDate)
+        self.createdDate = try container.mkDecodeIfPresent(ISO8601DateTimeString.self, forKey: .createdDate)
         self.description = try container.mkDecodeIfPresent(String.self, forKey: .description)
         self.id = try container.mkDecode(String.self, forKey: .id)
         self.lostReason = try container.mkDecodeIfPresent(String.self, forKey: .lostReason)
         self.name = try container.mkDecode(String.self, forKey: .name)
+        self.skuImages = try container.mkDecodeIfPresent([String].self, forKey: .skuImages)
         self.stageName = try container.mkDecodeIfPresent(String.self, forKey: .stageName)
         self.type = try container.mkDecodeIfPresent(String.self, forKey: .type)
     }

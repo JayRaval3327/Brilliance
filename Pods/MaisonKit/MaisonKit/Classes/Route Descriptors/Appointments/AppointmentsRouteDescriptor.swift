@@ -2,7 +2,7 @@
 
 import Foundation
 
-/// The route descriptor for the appointments main screen
+/// The route descriptor for the assigned appointments screen
 public struct AppointmentsRouteDescriptor: RouteDescriptor {
     public static let identifier: Identifier = "AppointmentsRouteDescriptor"
 

@@ -27,7 +27,8 @@ extension UINavigationBarAppearance {
                      backgroundColorIdentifier: StylistIdentifier,
                      backIndicatorImageIdentifier: StylistIdentifier,
                      transitionMaskImageIdentifier: StylistIdentifier,
-                     titleIdentifier: StylistIdentifier) {
+                     titleIdentifier: StylistIdentifier,
+                     largeTitleIdentifier: StylistIdentifier) {
         self.init()
         self.configureWithOpaqueBackground()
         self.shadowColor = styleContainer.backgroundColor(for: shadowColorIdentifier)
@@ -40,5 +41,6 @@ extension UINavigationBarAppearance {
         self.setBackIndicatorImage(styleContainer.uiImage(for: backIndicatorImageIdentifier),
                                    transitionMaskImage: styleContainer.uiImage(for: transitionMaskImageIdentifier))
         self.titleTextAttributes = MaisonKitAppearance.getTextAttributes(for: titleIdentifier, in: styleContainer)
+        self.largeTitleTextAttributes = MaisonKitAppearance.getTextAttributes(for: largeTitleIdentifier, in: styleContainer)
     }
 }

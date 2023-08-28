@@ -1,5 +1,9 @@
 /* The title of the outreach action that gives the option to contact with a client */
 "actions.client-outreach.title" = "Contact";
+/* This text will gives information the fact that the list shows available advisors for that date & time */
+"advisor-picker.note.subtitle" = "The team members shown below are available for the selected date and time";
+/* This text will gives information about the task that will be fullfilled by the choosen advisor */
+"advisor-picker.note.title" = "Which team member will facilitate this appointment?";
 /* The default 'cancel' button title */
 "alert.buttons.cancel.title" = "Cancel";
 /* The default 'OK' button title */
@@ -16,8 +20,14 @@
 "appointment-details.appointment-cancelled.description" = "Appointment has been cancelled";
 /* Title for appointment details edit button in the navigation bar */
 "appointment-details.navigationBar.edit-button.title" = "Edit";
+/* Title for the navigation bar button to close the appointment details screen */
+"appointment-details.navigationBar.leading.close" = "Close";
 /* Title for appointment details navigation bar */
 "appointment-details.navigationBar.title" = "Appointment Details";
+/* Placeholder for appointment form advisor field */
+"appointment-form.field.advisor.placeholder" = "-";
+/* Title for appointment form advisor field */
+"appointment-form.field.advisor.title" = "Client Advisor";
 /* Placeholder for appointment form type field */
 "appointment-form.field.appointment-type.placeholder" = "-";
 /* Title for appointment form type field */
@@ -42,8 +52,16 @@
 "appointment-form.field.store.placeholder" = "-";
 /* Title for appointment form store field */
 "appointment-form.field.store.title" = "Store";
-/* The text to show on a toast when an appointment has been successfully booked */
-"appointments.appointment-booked.toast.title" = "Appointment successfully booked";
+/* The title to show in the navigation bar for the main appointments scene */
+"appointments-container.navigationBar.title" = "Appointments";
+/* The title for today date for unassigned appointment item in the main appointments screen */
+"appointments-container.unassigned-appoitment.today-date.title" = "Today";
+/* The title for tomorrow date for unassigned appointment item in the main appointments screen */
+"appointments-container.unassigned-appoitment.tomorrow-date.title" = "Tomorrow";
+/* The toolbar title for showing the unassigned appointments count in the main appointments screen */
+"appointments-container.unassigned.toolbar.appointments-count.title" = "%li unassigned";
+/* The text to show for the view all unassined appointments button in the main appointments screen */
+"appointments-container.unassigned.toolbar.view-all-button" = "View All";
 /* The title for the done button in the navigation bar */
 "appointments.filters.navigation-bar.done.title" = "Done";
 /* The title for the navigation bar in the filters screen for appointments */
@@ -72,6 +90,10 @@
 "assets-group.extra-assets-amount.title" = "+%1$@";
 /* The text to show to the user while we are verifying they are logged in */
 "authentication.intermediary.title" = "Verifying login status...";
+/* Title for the apply button in the avatar picker navigation bar */
+"avatar.picker.navigationBar.leading.cancel" = "Close";
+/* Title for the apply button in the avatar picker navigation bar */
+"avatar.picker.navigationBar.trailing.apply" = "Apply";
 /* Title for the button that tells users to enable camera use */
 "barcode-scanner.enable-camera.button.title" = "Tap to enable camera access";
 /* Title for the navigation bar button that cancels the barcode scanning */
@@ -96,10 +118,16 @@
 "calendar-and-slots.navigationBar.leading.cancel" = "Cancel";
 /* Title for the done button in the calendar and slots screen navigation bar */
 "calendar-and-slots.navigationBar.trailing.done" = "Done";
+/* The afternoon section title to mention the avaliable afternoon slots in the calendar */
+"calendar.slots.afternoon.title" = "Afternoon";
 /* Empty view subtitle when there are no calendar slots available */
 "calendar.slots.empty.subtitle" = "Unfortunately there's no available time slot for this day. Try another day.";
 /* Empty view title when there are no calendar slots available */
 "calendar.slots.empty.title" = "No availability";
+/* The morning section title to mention the avaliable morning slots in the calendar */
+"calendar.slots.morning.title" = "Morning";
+/* This text is shown in a time slot element and tells in a word the user that the sellor is already busy on that specific slot */
+"calendar.slots.tag.busy" = "Busy";
 /* Title for today button in calendar view */
 "calendar.todayButton.title" = "Today";
 /* An error to show when the device we are using does not have a camera but we are trying to show the camera feed */
@@ -168,9 +196,9 @@
 "choose-assets.save.error.message" = "Saving assets failed. Please try again.";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "Saving failed";
-/* A title of the screen present in the navigation bar */
+/* A title present in the navigation bar of the client awareness screen which give the ability to contact a client when a change is made to their bookings to inform them */
 "client-awareness.view-model.navigation.title" = "Book an Appointment";
-/* A warning present in a Banner to tell that the user haven't provided an email address */
+/* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "Your client has not provided a contact channel, you will need to contact them manually.";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
 "client-awareness.view.button-action-row.do-notify.description" = "Continue without notifying the client about their booking.";
@@ -182,7 +210,7 @@
 "client-awareness.view.button-action-row.dont-notify.title" = "Do not notify my client.";
 /* The title of the button that is used to validate selection in the screen */
 "client-awareness.view.button.next-screen" = "NEXT";
-/* The title that details the screen function */
+/* The title that details the client awareness function about contacting client when a change is made to their bookings */
 "client-awareness.view.heading.title" = "Client Notification";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "Create dynamic list";
@@ -616,7 +644,7 @@
 "generic-form.select-client.validation.error.message" = "Invalid value";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "No clients selected";
-/* The default error message to show on a selectedClients form field when validation fails */
+/* The default error message to show on a selected clients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "Invalid value";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "Invalid value";
@@ -638,6 +666,12 @@
 "generic-form.wizard.navigation-bar.next" = "Next";
 /* The title for the navigation bar in a form wizard. The first parameter is the page number and the second is the total number of pages. */
 "generic-form.wizard.navigation-bar.title" = "Step %1$li of %2$li";
+/* The title of the placeholder for searching clients globally */
+"home.navigation-bar.search.placeholder.title" = "Search clients";
+/* The title of the home screen */
+"home.navigationBar.title" = "Home";
+/* this is the title the user will tap to trigger the selection or deselection of every elements in the list */
+"image-filter.select-all.title" = "Select All";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
 "labeled-value.label.format" = "%1$@:";
 /* Title of the delete list button */
@@ -746,8 +780,6 @@
 "notifications.push-notification.payment-made.subtitle" = "%1$@! Your client checked out using Pay-by-Link 🎉";
 /* The title for the payment made notification. */
 "notifications.push-notification.payment-made.title" = "Pay-by-link";
-/* The title of the close button in views that are presented after a navigation view */
-"notifications.window.close-button.title" = "Close";
 /* The title for the NPS details screen */
 "nps.details.navigation-bar.title" = "Client Feedback";
 /* The title for an NPS that originated after an in-store payment */

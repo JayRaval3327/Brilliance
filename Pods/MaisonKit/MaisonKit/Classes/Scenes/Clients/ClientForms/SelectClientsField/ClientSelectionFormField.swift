@@ -76,12 +76,12 @@ struct ClientSelectionFormField<Object>: View {
     }
 
     private func getClientSelectionAction() -> ActionType {
-        return .routeDescriptorProvider(routeDescriptorFactory: { onDone in
+        return .routeDescriptorProvider(routeDescriptorFactory: { actionTypeHandler in
             SearchEditableClientListRouteDescriptor(initialSelectedClientIds: self.selectedClientIDs, title: self.title) {
-                onDone?($0)
+                actionTypeHandler.onDone?($0)
             } onDone: { controller, selectedClientIDs in
                 self.selectedClientIDs = selectedClientIDs
-                onDone?(controller)
+                actionTypeHandler.onDone?(controller)
             }
         }, preferredPresentationStyle: .modal)
     }

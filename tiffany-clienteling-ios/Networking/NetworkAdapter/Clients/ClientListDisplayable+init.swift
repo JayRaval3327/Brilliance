@@ -37,8 +37,8 @@ extension ClientListDisplayable {
         let isEditable = iClientList.isEditable
         let backgroundImage = imageURL.map { ImageSource.url($0) } ?? .disk(name: "list-placeholder")
         let listInfo = ListInfo(title: title,
-                                header: header,
-                                subtitle: nil,
+//                                header: header,
+                                subtitle: header,
                                 backgroundImage: iClientList.listLevel == .personal ? nil : backgroundImage,
                                 context: listType == ._static ? .static : .dynamic,
                                 variant: iClientList.listLevel == .personal ? "mylist" : "featured",
@@ -77,8 +77,8 @@ extension ClientListDisplayable {
 extension FilterData {
     init(from clientListFilters: [AvailableClientlistFilter]) {
         self.init(
-            title: nil,
-            pluralTitleFormat: nil,
+            title: "",
+            pluralTitleFormat: "",
             viewBuilder: .selectionFilter(
                 SelectionFilter(id: "selectedFilter",
                                 filterItems: clientListFilters.map {
@@ -109,7 +109,7 @@ extension ClientListDisplayable {
         let header = clientList.header.lastModified.map { String(format: Labels.lastModifiedDateString, $0.value.formatted(date: .abbreviated, time: .omitted)) }
         let backgroundImage = clientList.header.imageURL.map { ImageSource.url($0) } ?? .disk(name: "list-placeholder")
         let listInfo = ListInfo(title: title,
-                                header: header,
+//                                header: header,
                                 subtitle: nil,
                                 backgroundImage: clientList.listLevel == .personal ? nil : backgroundImage,
                                 context: clientList.header.listType == ._static ? .static : .dynamic,
@@ -185,14 +185,12 @@ extension MemberRowDisplayable {
             }
         } ?? []
 
-        var tags = listMember.labels.map(TagFactory.init)
-        if listMember.advisorId == MaisonKitUser.currentLoggedInUser?.id {
-            tags.insert(.mine, at: 0)
-        }
+        let tags = listMember.labels.map(TagFactory.init)
         self.init(id: id,
                   title: title,
                   subtitles: memberFields,
-                  tags: tags)
+                  tags: tags,
+                  isContactable: listMember.contactable)
     }
 }
 
