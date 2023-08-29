@@ -45,6 +45,17 @@ final class HomeViewModel: ObservableObject {
         .assign(to: &self.$result)
         self.fetchNavigationActions()
     }
+
+    @MainActor
+    func refreshHomeItems() async {
+        let publisher = self.homeAdapter.getWidgets(actionPerformer: { [weak self] in
+            self?.handleActionType(action: $0)
+        }, cancellableProvider: { [weak self] in
+            guard let self else { return }
+            $0.store(in: &self.cancellables)
+        })
+        self.result = await .fromAsyncPublisher(publisher)
+    }
 }
 
 extension HomeViewModel: ActionHandlerViewModel {

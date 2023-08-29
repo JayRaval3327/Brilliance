@@ -32,6 +32,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module { self.networkAdapter as DashboardAdapter }
         Module { self.networkAdapter as DashboardRefreshing }
         Module { self.networkAdapter as TemplateSelectionAdapter }
+        Module { self.networkAdapter as HomeAdapter }
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
     }
 

@@ -404,7 +404,7 @@ DEPENDENCIES:
   - Firebase/Messaging
   - Firebase/RemoteConfig
   - LVMHMoyaPlugins
-  - MaisonKit (from `https://github.com/lvmh-clienteling/maisonkit`, branch `master`)
+  - MaisonKit (from `https://github.com/lvmh-clienteling/maisonkit`, branch `yona/ISC-6352-add-widgets`)
   - MaisonKitAuth (~> 0.4.0)
   - Moya/Combine (from `https://github.com/lvmh-clienteling/moya.git`, branch `master`)
 
@@ -442,7 +442,7 @@ SPEC REPOS:
 
 EXTERNAL SOURCES:
   MaisonKit:
-    :branch: master
+    :branch: yona/ISC-6352-add-widgets
     :git: https://github.com/lvmh-clienteling/maisonkit
   Moya:
     :branch: master
@@ -450,7 +450,7 @@ EXTERNAL SOURCES:
 
 CHECKOUT OPTIONS:
   MaisonKit:
-    :commit: 0e1cabc727377523bcc4611cd924a88564eed522
+    :commit: 69c907f17597ca900e3f08d7193184e78de52cee
     :git: https://github.com/lvmh-clienteling/maisonkit
   Moya:
     :commit: 8afb23f670a197e113c10d37fbc1d7bead4678da
@@ -488,6 +488,6 @@ SPEC CHECKSUMS:
   PromisesSwift: 28dca69a9c40779916ac2d6985a0192a5cb4a265
   StylableSwiftUI: 423d7d7c3ed4154b2f5b881f8e92af0b889eac3c
 
-PODFILE CHECKSUM: 5b749e3ef02f608cebe55202b7891d0dddeb408e
+PODFILE CHECKSUM: 0dd6b960a8b40611c6ea161a2b3869eafd265f5f
 
 COCOAPODS: 1.12.1

@@ -14,6 +14,9 @@ struct HomeView: View {
     public var body: some View {
         ResultStateViewBuilder(result: self.viewModel.result)
             .buildContent(self.buildMainView)
+            .refreshable {
+                await self.viewModel.refreshHomeItems()
+            }
     }
 
     @ViewBuilder

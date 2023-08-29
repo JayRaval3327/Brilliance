@@ -2,7 +2,6 @@
 
 import SwiftUI
 import MaisonKitUI
-import StylableSwiftUI
 
 struct AppointmentsContainerView: View {
 
@@ -52,24 +51,12 @@ struct AppointmentsContainerView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
                 ForEach(appointments) { appointment in
-                    Button {
-                        self.viewModel.presentAppointmentDetails(appointment.id)
-                    } label: {
-                        // TODO: Replace with `ActionBlock`
-                        StylableGroup("block/action") {
-                            VStack(alignment: .leading) {
-                                Text(appointment.date.getUnassignedDateString())
-                                    .style("title")
-                                Text(appointment.clientName)
-                                    .style("subtitle")
-                                Spacer()
-                                Text(appointment.date.getUnassignedTimeString())
-                                    .style("body")
-                            }
-                            .frame(width: 95, height: 80).background(.gray)
-                        }
-                    }
-
+                    BlockAction(title: appointment.date.getUnassignedDateString(),
+                                subtitle: appointment.clientName,
+                                actionTitle: appointment.date.getUnassignedTimeString(),
+                                iconIdentifier: "icon-right",
+                                onTap: { self.viewModel.presentAppointmentDetails(appointment.id) })
+                    .frame(width: 95, height: 80)
                 }
             }
             .padding(.horizontal, 14)

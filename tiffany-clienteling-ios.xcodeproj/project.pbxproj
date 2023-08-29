@@ -881,6 +881,7 @@
 		F21CECEB2A546EEA00C9B13B /* AlertPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21CECEA2A546EEA00C9B13B /* AlertPresenter.swift */; };
 		F21CF29D2A54846000C9B13B /* UIApplication+TopViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21CF29C2A54846000C9B13B /* UIApplication+TopViewController.swift */; };
 		F221EBAC2A02878A005355F6 /* GoogleService-Info-Prod.plist in Resources */ = {isa = PBXBuildFile; fileRef = F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */; };
+		F226542D2A9DE0DE00FDBB1D /* HomeAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F226542C2A9DE0DE00FDBB1D /* HomeAdapter.swift */; };
 		F22E71482A8E075F005B19FC /* MemberRowDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F22E71472A8E075F005B19FC /* MemberRowDisplayable.swift */; };
 		F237E7162A3F6059004A275D /* ListStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E7142A3F6059004A275D /* ListStatView.swift */; };
 		F237E7172A3F6059004A275D /* PagedTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E7152A3F6059004A275D /* PagedTabView.swift */; };
@@ -1934,6 +1935,7 @@
 		F21CECEA2A546EEA00C9B13B /* AlertPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertPresenter.swift; sourceTree = "<group>"; };
 		F21CF29C2A54846000C9B13B /* UIApplication+TopViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIApplication+TopViewController.swift"; sourceTree = "<group>"; };
 		F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Prod.plist"; sourceTree = "<group>"; };
+		F226542C2A9DE0DE00FDBB1D /* HomeAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeAdapter.swift; sourceTree = "<group>"; };
 		F22E71472A8E075F005B19FC /* MemberRowDisplayable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberRowDisplayable.swift; sourceTree = "<group>"; };
 		F237E7142A3F6059004A275D /* ListStatView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ListStatView.swift; sourceTree = "<group>"; };
 		F237E7152A3F6059004A275D /* PagedTabView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PagedTabView.swift; sourceTree = "<group>"; };
@@ -3433,6 +3435,7 @@
 				F2C6267A2A40B12C000215D0 /* ClientListSections+LoadingState.swift */,
 				F25732112A4880D100FC590E /* MKTypedValue.swift */,
 				F2F46CF72A95FEF4001718A7 /* DashboardRefresher.swift */,
+				F226542C2A9DE0DE00FDBB1D /* HomeAdapter.swift */,
 			);
 			path = Networking;
 			sourceTree = "<group>";
@@ -4752,6 +4755,7 @@
 				9385A5412A9B15A300F96F46 /* SubscriptionControllerPatch.swift in Sources */,
 				9385A5652A9B15A400F96F46 /* NotificationsControllerFindAll.swift in Sources */,
 				9385A3EF2A9B15A200F96F46 /* Option.swift in Sources */,
+				F226542D2A9DE0DE00FDBB1D /* HomeAdapter.swift in Sources */,
 				9385A4D42A9B15A300F96F46 /* AppointmentTerritory.swift in Sources */,
 				9385A4A52A9B15A300F96F46 /* UpdateConnectLinkBody.swift in Sources */,
 				9385A4502A9B15A300F96F46 /* CreateManualDateTimeInteraction1.swift in Sources */,
