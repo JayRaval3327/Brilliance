@@ -80,9 +80,9 @@ public struct AppointmentsWidgetDisplayable: WidgetDisplayable {
 
     public func buildWidget() -> some View {
         AppointmentsWidgetView(data: self.data) {
-//            self.perform(self.openAppointmentsAction)
+            self.perform(self.openAppointmentsAction)
         } onItemTapped: { id in
-//            self.perform(self.openAppointmentDetailsAction(appointmentID: id))
+            self.perform(self.openAppointmentDetailsAction(appointmentID: id))
         }
     }
 

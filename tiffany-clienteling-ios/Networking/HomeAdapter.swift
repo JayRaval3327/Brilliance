@@ -31,10 +31,10 @@ extension NetworkAdapter: HomeAdapter {
                         appointments: [
                             .init(id: UUID().uuidString,
                                   startTime: .now,
-                                  endTime: .now,
+                                  endTime: Calendar.current.date(byAdding: .minute, value: 30, to: .now)!,
                                   subtitle: "In Store Appointemnt",
                                   advisor: "In Store Appointemnt",
-                                  tag: TagFactory(title: "hello"))
+                                  tag: TagFactory(title: "SERVICES"))
                         ]
                     ),
                     actionPerformer: actionPerformer
@@ -62,7 +62,7 @@ extension NetworkAdapter: HomeAdapter {
     }
     
     func getTrailingNavigationActions() -> AnyPublisher<[MaisonKit.NavigationBarAction], Never> {
-        return Just([])
+        return Just([.appointmentsPageAction])
             .eraseToAnyPublisher()
     }
 }
@@ -73,13 +73,22 @@ extension NavigationBarAction {
         action: .openSettings,
         badge: nil
     )
+
+    static let appointmentsPageAction = NavigationBarAction.single(
+        title: .image(.styledImage(identifier: "icon-map-location")),
+        action: .openAppointments,
+        badge: "1"
+    )
 }
 
 extension MenuAction {
     static let openSettings = MenuAction(localizedTitle: "Settings") { _ in
         SettingsRouteDescriptor()
     }
+    static let openAppointments = MenuAction(localizedTitle: "Appointments") { _ in
+        AppointmentsRouteDescriptor()
+    }
 }
 
 let imageSource = ImageSource.url(URL(string: "https://cloudfront-eu-central-1.images.arcpublishing.com/businessoffashion/ETB6UZHZU5B2DIR6MBHY2J3ZSE.jpg")!)
-let newsContent = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque et aliquet nulla. Morbi imperdiet neque vel vulputate ornare. In pellentesque aliquet vehicula. Cras efficitur, diam vitae mollis interdum, odio orci facilisis mauris, a posuere eros mi ut odio."
+let newsContent = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque et aliquet nulla. Morbi imperdiet neque vel vulputate ornare."

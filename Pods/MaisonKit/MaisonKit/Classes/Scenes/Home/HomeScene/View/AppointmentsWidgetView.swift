@@ -53,11 +53,15 @@ struct AppointmentsWidgetView: View {
             HStack(alignment: .top) {
                 VStack {
                     Text.title(self.getTimeSlotString(from: item))
-                    Text.subtitle(item.subtitle)
+                    Text.body(item.subtitle)
+                    Text.subtitle(item.advisor)
+                        .padding(.top, 10)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 item.tag.makeView().eraseToAnyView()
             }
+            .padding()
+            .style("background")
         }
     }
 
