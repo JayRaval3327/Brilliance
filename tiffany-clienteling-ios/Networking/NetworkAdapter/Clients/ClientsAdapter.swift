@@ -24,7 +24,7 @@ extension NetworkAdapter: ClientsAdapter, ClientAddressBookAdapter {
     }
 
     func minimumNumberOfSearchCharacters() -> Int {
-        return 3
+        return 2
     }
     
     func addToAddressBook(clientID: String) -> AnyPublisher<Void, ErrorDisplayable> {
