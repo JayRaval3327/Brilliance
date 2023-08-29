@@ -6,6 +6,20 @@
  import Moya
 
 extension NetworkAdapter: AppointmentsAdapter {
+    func getAvailableAdvisors(storeID: String) -> AnyPublisher<Result<[MaisonKit.SelectedAvatar], MaisonKit.ErrorDisplayable>, Error> {
+        return Just(.success([]))
+        .delay(for: .seconds(1), scheduler: DispatchQueue.main)
+        .setFailureType(to: Error.self)
+        .eraseToAnyPublisher()
+    }
+    
+    func getUnassignedAndFutureAppointments() -> AnyPublisher<Result<MaisonKit.AppointmentsContainerDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        return Just(.success(AppointmentsContainerDisplayable(unassignedAppointments: [])))
+        .delay(for: .seconds(1), scheduler: DispatchQueue.main)
+        .setFailureType(to: Error.self)
+        .eraseToAnyPublisher()
+    }
+    
     
     func getAppointmentStoreOptions() -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error> {
 //        return self.networking.getAppointmentsV1AppointmentsTerritories(topicId: "")
@@ -34,10 +48,10 @@ extension NetworkAdapter: AppointmentsAdapter {
     
     
     func getAppointmentServiceOptions(storeID: String) -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error> {
-        return Just(.success([SelectionListItem(id: "Sales_All", title: "Sales_All"),
+        return Just(.success([SelectionListItem(id: "Sales_All", title: "Sales All"),
                               SelectionListItem(id: "Services", title: "Services"),
                               SelectionListItem(id: "Celebration", title: "Celebration"),
-                              SelectionListItem(id: "Sales_L&E", title: "Sales_L&E")]))
+                              SelectionListItem(id: "Sales_L&E", title: "Sales L&E")]))
         .delay(for: .seconds(1), scheduler: DispatchQueue.main)
         .setFailureType(to: Error.self)
         .eraseToAnyPublisher()
@@ -151,7 +165,7 @@ extension NetworkAdapter: AppointmentsAdapter {
 //             }
 //         }
 
-         let appointmentEvent = CreateAppointmentEventBody(category: data.service.title, //TODO: Check this
+         let appointmentEvent = CreateAppointmentEventBody(category: data.service.id, //TODO: Check this
                                                            clientId: data.clientID,
                                                            comments: data.notes,
                                                            endTime: ISO8601DateTime(value: data.date.slot.endTime),
@@ -224,18 +238,31 @@ extension NetworkAdapter: AppointmentsAdapter {
      }
      
      func getAppointmentDetails(appointmentID: String) -> AnyPublisher<Result<AppointmentDetailsDisplayable, ErrorDisplayable>, Error> {
-//         return self.networking.getAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentId)
-//             .unwrapDefaultSuccessResponse()
-//             .mapToResultViewModel { detail in
-//                 return AppointmentDetailsDisplayable(from: detail)
-//             }
          
-         let appointmentDetailsSubject: CurrentValueSubject<AppointmentDetailsDisplayable, Never> = .init(buildAppointment())
-         return appointmentDetailsSubject
-             .map { .success($0) }
-             .delay(for: .seconds(1), scheduler: DispatchQueue.main)
-             .setFailureType(to: Error.self)
-             .eraseToAnyPublisher()
+         return self.networking.appointmentFindOne(appointmentId: appointmentID)
+             .unwrapDefaultSuccessResponse()
+             .mapToResultViewModel { appointmentEvent in
+                 return AppointmentDetailsDisplayable(id: appointmentEvent.id,
+                                                      clientID: appointmentEvent.client?.id ?? "",
+                                                      clientName: appointmentEvent.client?.name ?? "",
+                                                      advisor: SelectedAvatar(id: appointmentEvent.advisor.id,
+                                                                              name: appointmentEvent.advisor.name,
+                                                                              imageURL: nil),
+                                                      store: SelectionListItem(id: appointmentEvent.store?.code ?? "",
+                                                                               title: appointmentEvent.store?.name ?? ""),
+                                                      type: SelectionListItem(id: appointmentEvent.type?.rawValue ?? "",
+                                                                              title: appointmentEvent.type?.rawValue ?? ""),
+                                                      service: SelectionListItem(id: appointmentEvent.category?.rawValue ?? "",
+                                                                                 title: appointmentEvent.category?.rawValue ?? ""),
+                                                      date: DateAndSlot(date: appointmentEvent.startTime.value,
+                                                                        slot: CalendarSlot(id: UUID().uuidString,
+                                                                                           startTime: appointmentEvent.startTime.value,
+                                                                                           endTime: appointmentEvent.endTime.value)),
+                                                      notes: appointmentEvent.comments,
+                                                      isEditable: false,
+                                                      isCancellable: true,
+                                                      isCancelled: false)
+             }
      }
 
      // MARK: - Private methods
@@ -277,21 +304,21 @@ extension NetworkAdapter: AppointmentsAdapter {
 //         switch appointment.channel.key {
 //         case .call:
          switch appointment.type {
-         case "virtual":
+         case .virtualAppointment:
              return .virtualAppointmentTimelineEntry(appointmentID: appointment.id,
                                                      typeIcon: .virtualAppointmentPhoneCallIcon,
                                                      startTime: appointment.startTime.value,
                                                      endTime: appointment.endTime.value,
                                                      clientName: appointment.client?.name ?? "",
-                                                     appointmentCategory: appointment.category ?? "",
+                                                     appointmentCategory: appointment.category?.rawValue ?? "",
                                                      advisorName: appointment.advisor.name)
              
-         case "people":
+         case .inStoreAppointment:
              return .inStoreAppointmentTimelineEntry(appointmentID: appointment.id,
                                                      startTime: appointment.startTime.value,
                                                      endTime: appointment.endTime.value,
                                                      clientName: appointment.client?.name ?? "",
-                                                     appointmentCategory: appointment.category ?? "",
+                                                     appointmentCategory: appointment.category?.rawValue ?? "",
                                                      advisorName: appointment.advisor.name,
                                                      appointmentLocation: appointment.store?.name ?? "" )
          default:
@@ -300,7 +327,7 @@ extension NetworkAdapter: AppointmentsAdapter {
                                                      startTime: appointment.startTime.value,
                                                      endTime: appointment.endTime.value,
                                                      clientName: appointment.client?.name ?? "",
-                                                     appointmentCategory: appointment.category ?? "",
+                                                     appointmentCategory: appointment.category?.rawValue ?? "",
                                                      advisorName: appointment.advisor.name)
          }
      }
@@ -310,6 +337,7 @@ extension NetworkAdapter: AppointmentsAdapter {
              id: UUID().uuidString,
              clientID: UUID().uuidString,
              clientName: "Sarah Materazzo",
+             advisor: nil,
              store: SelectionListItem(id: UUID().uuidString, title: "The appointment store"),
              type: SelectionListItem(id: UUID().uuidString, title: "The appointment type"),
              service: SelectionListItem(id: UUID().uuidString, title: "The service"),

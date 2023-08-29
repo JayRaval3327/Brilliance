@@ -831,6 +831,8 @@
 		93B213112A6EC0A200FADC18 /* MKSearchController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B2130E2A6EC0A200FADC18 /* MKSearchController.swift */; };
 		93B213122A6EC0A200FADC18 /* StylableStatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B2130F2A6EC0A200FADC18 /* StylableStatusBarController.swift */; };
 		93B213132A6EC0A200FADC18 /* SceneFactory+CreateSearchController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B213102A6EC0A200FADC18 /* SceneFactory+CreateSearchController.swift */; };
+		A161ACC62A9E2783007511E8 /* AppointmentFindOneOperationResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = A161ACC52A9E2783007511E8 /* AppointmentFindOneOperationResponse.swift */; };
+		A161ACC82A9E2811007511E8 /* AppointmentFindOne.swift in Sources */ = {isa = PBXBuildFile; fileRef = A161ACC72A9E2811007511E8 /* AppointmentFindOne.swift */; };
 		AF0002731CE1B20179D94E0C /* Pods_tiffany_clienteling_iosTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 245BA2BCF9889FFDB89C5894 /* Pods_tiffany_clienteling_iosTests.framework */; };
 		EE61907984B00BF68733AF53 /* Pods_tiffany_clienteling_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C4D80A143137FA28C3D4CDA /* Pods_tiffany_clienteling_ios.framework */; };
 		F2004B6C2A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2004B692A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift */; };
@@ -1880,6 +1882,8 @@
 		93B2130F2A6EC0A200FADC18 /* StylableStatusBarController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StylableStatusBarController.swift; sourceTree = "<group>"; };
 		93B213102A6EC0A200FADC18 /* SceneFactory+CreateSearchController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "SceneFactory+CreateSearchController.swift"; sourceTree = "<group>"; };
 		9E07F1C164449CD53ADB3187 /* Pods-tiffany-clienteling-iosTests.dev staff release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.dev staff release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.dev staff release.xcconfig"; sourceTree = "<group>"; };
+		A161ACC52A9E2783007511E8 /* AppointmentFindOneOperationResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentFindOneOperationResponse.swift; sourceTree = "<group>"; };
+		A161ACC72A9E2811007511E8 /* AppointmentFindOne.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentFindOne.swift; sourceTree = "<group>"; };
 		B04609D5FB69B68A9C13EABA /* Pods-tiffany-clienteling-iosTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.release.xcconfig"; sourceTree = "<group>"; };
 		B75E9E21B4A84F60B825BAF2 /* Pods-tiffany-clienteling-ios.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.staging.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.staging.xcconfig"; sourceTree = "<group>"; };
 		BC240E43B04DC3B751430E46 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev staff release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev staff release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev staff release.xcconfig"; sourceTree = "<group>"; };
@@ -2267,6 +2271,7 @@
 		9385A0012A9B15A100F96F46 /* Responses */ = {
 			isa = PBXGroup;
 			children = (
+				A161ACC52A9E2783007511E8 /* AppointmentFindOneOperationResponse.swift */,
 				9385A0022A9B15A100F96F46 /* PostOrdersV1PaymentsLinksCallbackOperationResponse.swift */,
 				9385A0032A9B15A100F96F46 /* GetAppointmentsV1AppointmentsTerritoriesOperationResponse.swift */,
 				9385A0042A9B15A100F96F46 /* GetProductsV1ProductsMasterIdAttributesValuesOperationResponse.swift */,
@@ -2838,6 +2843,7 @@
 		9385A2372A9B15A200F96F46 /* Requests */ = {
 			isa = PBXGroup;
 			children = (
+				A161ACC72A9E2811007511E8 /* AppointmentFindOne.swift */,
 				9385A2382A9B15A200F96F46 /* UnregisterToNotifications.swift */,
 				9385A2392A9B15A200F96F46 /* DeleteConsultationV1ConsultationVideoToken.swift */,
 				9385A23A2A9B15A200F96F46 /* ClientsControllerFindTimelineActionsOneV2.swift */,
@@ -4458,6 +4464,7 @@
 				F202E9F52A2361AF0005C741 /* OutreachMessageFormView.swift in Sources */,
 				F2695EB12A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift in Sources */,
 				9385A5342A9B15A300F96F46 /* TypedValueDatetime.swift in Sources */,
+				A161ACC82A9E2811007511E8 /* AppointmentFindOne.swift in Sources */,
 				93B212E22A6EBCFD00FADC18 /* AddProductRouteDescriptor.swift in Sources */,
 				9385A3702A9B15A200F96F46 /* CurationControllerAddProductOperationResponse.swift in Sources */,
 				9385A5322A9B15A300F96F46 /* RegistrationTokenResponse.swift in Sources */,
@@ -4652,6 +4659,7 @@
 				F2E5D1792A309F7F0000604D /* AnyFormData+Number.swift in Sources */,
 				9385A3252A9B15A200F96F46 /* GetProductsV1CategoriesOperationResponse.swift in Sources */,
 				F202E9FF2A2361AF0005C741 /* LanguageSelectionScene.swift in Sources */,
+				A161ACC62A9E2783007511E8 /* AppointmentFindOneOperationResponse.swift in Sources */,
 				9385A46F2A9B15A300F96F46 /* AvailableClientlistFilter.swift in Sources */,
 				93859FC62A9B150700F96F46 /* OpportunitiesAdapter.swift in Sources */,
 				F28F42CC29FAD61E00CF9D78 /* SceneDelegate+DeepLinks.swift in Sources */,
