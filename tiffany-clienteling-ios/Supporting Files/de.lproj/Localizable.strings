@@ -339,3 +339,17 @@
 "opprtunity.update.success" = "Opportunity erfolgreich aktualisiert";
 "tab.opportunities.title" = "Opportunities";
 "opportunity.form-field.client-name.title" = "Kundenname";
+/* The title for the cancel button of the add product screen */
+"add-product.navigationBar.leading.title" = "Abbrechen";
+/* The title for the next button of the add product screen */
+"add-product.navigationBar.trailing.next.title" = "Weiter";
+/* The title for the save button of the add product screen */
+"add-product.navigationBar.trailing.save.title" = "Speichern";
+/* The title for the text that displays the SKU */
+"add-product.scan.product.sku.title" = "Sie kennen die SKU nicht?";
+/* The title for the scan button */
+"add-product.scan.product.title" = "Produkt scannen";
+/* Title for the add product page */
+"add-product.title" = "Produkt hinzufügen";
+/* The label for the client name in the opportunity item */
+"opportunity.client.label" = "Kunde";
