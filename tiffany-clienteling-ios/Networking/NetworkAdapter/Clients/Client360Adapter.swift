@@ -7,20 +7,6 @@ import StylableSwiftUI
 import MaisonKitUI
 import SwiftUI
 
-class Client360Helper {
-    private static var executor: ((ActionType) -> Void)?
-    
-    static func perform(action: ActionType) {
-        if let executor {
-            executor(action)
-        }
-    }
-    
-    static func update(closure: ((ActionType) -> Void)?) {
-        self.executor = closure
-    }
-}
-
 extension NetworkAdapter: Client360Adapter {
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
         return self.updateClientHeader(for: clientId)
@@ -113,7 +99,6 @@ extension NetworkAdapter: Client360Adapter {
                     }
                 }()
                 return DynamicViewDisplayable { performAction in
-                    let _ = Client360Helper.update(closure: performAction)
                     if !items.isEmpty {
                         Client360JewerlyBoxView(items: items) {
                             performAction(pushJewelryBoxScene)
@@ -471,13 +456,17 @@ extension JSON {
     private enum Constants {
         static let errorsKey = "errors"
         static let messageKey = "message"
+        static let pathKey = "path"
     }
     func getErrorMessage() -> String? {
         guard let errors = self.dictionaryValue[Constants.errorsKey],
               let error = errors.arrayValue.first,
-              let message = error.dictionaryValue[Constants.messageKey] else {
+              let message = error.dictionaryValue[Constants.messageKey]?.string else {
             return nil
         }
-        return message.stringValue
+        guard let path = error.dictionaryValue[Constants.pathKey]?.string else {
+            return message
+        }
+        return "path: \(path)\nmessage: \(message)"
     }
 }
