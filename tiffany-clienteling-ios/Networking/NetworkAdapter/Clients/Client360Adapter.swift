@@ -456,13 +456,17 @@ extension JSON {
     private enum Constants {
         static let errorsKey = "errors"
         static let messageKey = "message"
+        static let pathKey = "path"
     }
     func getErrorMessage() -> String? {
         guard let errors = self.dictionaryValue[Constants.errorsKey],
               let error = errors.arrayValue.first,
-              let message = error.dictionaryValue[Constants.messageKey] else {
+              let message = error.dictionaryValue[Constants.messageKey]?.string else {
             return nil
         }
-        return message.stringValue
+        guard let path = error.dictionaryValue[Constants.pathKey]?.string else {
+            return message
+        }
+        return "path: \(path)\nmessage: \(message)"
     }
 }
