@@ -7,7 +7,7 @@
 import Foundation
 import Combine
 
-enum CurationControllerUpdateOneResponses {
+enum AppointmentControllerDeleteResponses {
     case noContentResponse(Void)
     case badRequestError(JSON)
     case unauthorizedError(JSON)
@@ -15,7 +15,7 @@ enum CurationControllerUpdateOneResponses {
     case internalServerError(JSON)
 }
 
-extension Publisher where Output == CurationControllerUpdateOneResponses {
+extension Publisher where Output == AppointmentControllerDeleteResponses {
     func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, Void> {
         self.tryMap { response in
             switch response {

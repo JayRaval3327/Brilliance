@@ -6,7 +6,7 @@
 
 import Foundation
 
-struct WidgetJSendSuccessAllWidgetsPluginResponse: Codable, Equatable {
+struct WidgetsJSendSuccessAllWidgetsPluginResponse: Codable, Equatable {
 
     let actionId: String
     let result: WidgetsPlaceholders

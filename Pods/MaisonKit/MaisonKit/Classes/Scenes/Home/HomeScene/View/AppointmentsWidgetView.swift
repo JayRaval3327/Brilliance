@@ -26,16 +26,19 @@ struct AppointmentsWidgetView: View {
     var body: some View {
         VStack(alignment: .leading) {
             Heading(title: self.data.title,
-                    buttons: [
-                        Button(action: self.onViewAllTapped) {
-                            Text.title(Labels.viewAllButtonTitle)
-                        }.frame(maxWidth: .infinity, alignment: .trailing)
-                    ],
+                    buttons: [self.viewAllButton],
                     variant: "action-right")
             self.buildItems()
         }
         .padding()
         .style("background")
+    }
+
+    private var viewAllButton: some View {
+        Button(action: self.onViewAllTapped) {
+            Text.title(Labels.viewAllButtonTitle)
+        }
+        .frame(maxWidth: .infinity, alignment: .trailing)
     }
 
     private func buildItems() -> some View {
@@ -52,12 +55,14 @@ struct AppointmentsWidgetView: View {
         StylableGroup("appointment-card") {
             HStack(alignment: .top) {
                 VStack {
-                    Text.title(self.getTimeSlotString(from: item))
-                    Text.body(item.subtitle)
-                    Text.subtitle(item.advisor)
-                        .padding(.top, 10)
+                    Group {
+                        Text.title(self.getTimeSlotString(from: item))
+                        Text.body(item.subtitle)
+                        Text.subtitle(item.advisor)
+                            .padding(.top, 10)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
                 item.tag.makeView().eraseToAnyView()
             }
             .padding()
