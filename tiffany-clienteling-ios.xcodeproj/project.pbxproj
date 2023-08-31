@@ -833,6 +833,8 @@
 		93B213132A6EC0A200FADC18 /* SceneFactory+CreateSearchController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B213102A6EC0A200FADC18 /* SceneFactory+CreateSearchController.swift */; };
 		A161ACC62A9E2783007511E8 /* AppointmentFindOneOperationResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = A161ACC52A9E2783007511E8 /* AppointmentFindOneOperationResponse.swift */; };
 		A161ACC82A9E2811007511E8 /* AppointmentFindOne.swift in Sources */ = {isa = PBXBuildFile; fileRef = A161ACC72A9E2811007511E8 /* AppointmentFindOne.swift */; };
+		A161ACCC2A9FCBD1007511E8 /* AppointmentControllerDelete.swift in Sources */ = {isa = PBXBuildFile; fileRef = A161ACCB2A9FCBD1007511E8 /* AppointmentControllerDelete.swift */; };
+		A161ACD02A9FCBF6007511E8 /* AppointmentControllerDeleteOperationResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = A161ACCF2A9FCBF6007511E8 /* AppointmentControllerDeleteOperationResponse.swift */; };
 		AF0002731CE1B20179D94E0C /* Pods_tiffany_clienteling_iosTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 245BA2BCF9889FFDB89C5894 /* Pods_tiffany_clienteling_iosTests.framework */; };
 		EE61907984B00BF68733AF53 /* Pods_tiffany_clienteling_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C4D80A143137FA28C3D4CDA /* Pods_tiffany_clienteling_ios.framework */; };
 		F2004B6C2A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2004B692A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift */; };
@@ -1884,6 +1886,8 @@
 		9E07F1C164449CD53ADB3187 /* Pods-tiffany-clienteling-iosTests.dev staff release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.dev staff release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.dev staff release.xcconfig"; sourceTree = "<group>"; };
 		A161ACC52A9E2783007511E8 /* AppointmentFindOneOperationResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentFindOneOperationResponse.swift; sourceTree = "<group>"; };
 		A161ACC72A9E2811007511E8 /* AppointmentFindOne.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentFindOne.swift; sourceTree = "<group>"; };
+		A161ACCB2A9FCBD1007511E8 /* AppointmentControllerDelete.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentControllerDelete.swift; sourceTree = "<group>"; };
+		A161ACCF2A9FCBF6007511E8 /* AppointmentControllerDeleteOperationResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentControllerDeleteOperationResponse.swift; sourceTree = "<group>"; };
 		B04609D5FB69B68A9C13EABA /* Pods-tiffany-clienteling-iosTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.release.xcconfig"; sourceTree = "<group>"; };
 		B75E9E21B4A84F60B825BAF2 /* Pods-tiffany-clienteling-ios.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.staging.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.staging.xcconfig"; sourceTree = "<group>"; };
 		BC240E43B04DC3B751430E46 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev staff release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev staff release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev staff release.xcconfig"; sourceTree = "<group>"; };
@@ -2271,6 +2275,7 @@
 		9385A0012A9B15A100F96F46 /* Responses */ = {
 			isa = PBXGroup;
 			children = (
+				A161ACCF2A9FCBF6007511E8 /* AppointmentControllerDeleteOperationResponse.swift */,
 				A161ACC52A9E2783007511E8 /* AppointmentFindOneOperationResponse.swift */,
 				9385A0022A9B15A100F96F46 /* PostOrdersV1PaymentsLinksCallbackOperationResponse.swift */,
 				9385A0032A9B15A100F96F46 /* GetAppointmentsV1AppointmentsTerritoriesOperationResponse.swift */,
@@ -2843,6 +2848,7 @@
 		9385A2372A9B15A200F96F46 /* Requests */ = {
 			isa = PBXGroup;
 			children = (
+				A161ACCB2A9FCBD1007511E8 /* AppointmentControllerDelete.swift */,
 				A161ACC72A9E2811007511E8 /* AppointmentFindOne.swift */,
 				9385A2382A9B15A200F96F46 /* UnregisterToNotifications.swift */,
 				9385A2392A9B15A200F96F46 /* DeleteConsultationV1ConsultationVideoToken.swift */,
@@ -4472,6 +4478,7 @@
 				F28F42CD29FAD61E00CF9D78 /* SceneDelegate+Tabs.swift in Sources */,
 				9385A4EE2A9B15A300F96F46 /* DefaultSuccessResponseJSendSuccessDefaultSuccessResponseJSendSuccessPluginResponse.swift in Sources */,
 				9385A48B2A9B15A300F96F46 /* UnassignedAppointment.swift in Sources */,
+				A161ACD02A9FCBF6007511E8 /* AppointmentControllerDeleteOperationResponse.swift in Sources */,
 				9385A3662A9B15A200F96F46 /* ClientListsControllerFindOneOperationResponse.swift in Sources */,
 				9385A4252A9B15A300F96F46 /* FormFieldNotOperator.swift in Sources */,
 				9385A3D22A9B15A200F96F46 /* InteractionConsultationCreationMetadata.swift in Sources */,
@@ -4686,6 +4693,7 @@
 				9385A58A2A9B15A400F96F46 /* CurationControllerAddProduct.swift in Sources */,
 				9385A46C2A9B15A300F96F46 /* PicklistOptionsItem.swift in Sources */,
 				9385A52D2A9B15A300F96F46 /* ClientTimelineV1JSendSuccess.swift in Sources */,
+				A161ACCC2A9FCBD1007511E8 /* AppointmentControllerDelete.swift in Sources */,
 				9385A5332A9B15A300F96F46 /* ClientsJSendSuccess.swift in Sources */,
 				9385A3A92A9B15A200F96F46 /* DashboardFilterImage.swift in Sources */,
 				9385A3B22A9B15A200F96F46 /* AppointmentEventDetail.swift in Sources */,

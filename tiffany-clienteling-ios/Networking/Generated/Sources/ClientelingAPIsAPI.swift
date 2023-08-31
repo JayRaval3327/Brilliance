@@ -65,6 +65,36 @@ open class ClientelingAPIsAPI: MoyaProvider<MultiTarget> {
 }
 
 extension ClientelingAPIsAPI {
+    /// @summary Cancel an interaction.
+    /// @description Cancel an interaction.
+    func appointmentControllerDelete(appointmentId: String) -> AnyPublisher<AppointmentControllerDeleteResponses, MoyaError> {
+        let target = AppointmentControllerDelete(appointmentId: appointmentId)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 204:
+                    let val: Void = ()
+                    return .noContentResponse(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
     /// @summary Get an appointment by id.
     /// @description Get an appointment by id.
     func appointmentFindOne(appointmentId: String) -> AnyPublisher<AppointmentFindOneResponses, MoyaError> {

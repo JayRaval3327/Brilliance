@@ -112,10 +112,11 @@ extension NetworkAdapter: AppointmentsAdapter {
     
     func cancelAppointment(appointmentID: String) -> Future<Void, MaisonKit.ErrorDisplayable> {
         return Future { promise in
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-//                self.appointmentDetailsSubject.send(buildAppointment(isCancelled: true))
-                promise(.success(()))
-            }
+            self.networking.appointmentControllerDelete(appointmentId: appointmentID)
+                .unwrapDefaultSuccessResponse()
+                .mapToFutureViewModel { _ in
+                    promise(.success(()))
+                }
         }
     }
     
