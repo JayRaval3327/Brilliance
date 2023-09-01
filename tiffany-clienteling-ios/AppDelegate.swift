@@ -34,7 +34,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module { self.networkAdapter as DashboardRefreshing }
         Module { self.networkAdapter as TemplateSelectionAdapter }
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
-        Module(scope: .singleton) { DefaultNotificationsAdapter() as NotificationsAdapter }
+        Module(scope: .singleton) { DisabledNotificationAdapter() as NotificationsAdapter }
     }
 
     func application(_ application: UIApplication,

@@ -110,14 +110,15 @@ extension NetworkAdapter: AppointmentsAdapter {
             }
     }
     
-    func cancelAppointment(appointmentID: String) -> Future<Void, MaisonKit.ErrorDisplayable> {
-        return Future { promise in
-            self.networking.appointmentControllerDelete(appointmentId: appointmentID)
-                .unwrapDefaultSuccessResponse()
-                .mapToFutureViewModel { _ in
-                    promise(.success(()))
-                }
-        }
+    func cancelAppointment(appointmentID: String) -> Future<Void, ErrorDisplayable> {
+        self.networking.appointmentControllerDelete(appointmentId: appointmentID)
+            .unwrapDefaultSuccessResponse()
+            .handleEvents(receiveOutput: { [weak self] _ in
+                self?.updateAppointments()
+            })
+            .mapToFutureViewModel { _ in
+                
+            }
     }
     
     func editAppointment(appointmentID: String, notes: String) -> Future<Void, MaisonKit.ErrorDisplayable> {
@@ -175,10 +176,10 @@ extension NetworkAdapter: AppointmentsAdapter {
                                                            type: data.type.title)
 
          return self.networking.postAppointmentsV1Appointments(body: appointmentEvent)
-             .onFinished { [weak self] in
-                 self?.updateAppointments()
-                 self?.updateClientTimeline(for: data.clientID)
-             }
+             .handleEvents(receiveOutput: { [weak self] _ in
+                  self?.updateAppointments()
+                  self?.updateClientTimeline(for: data.clientID)
+             })
              .unwrapDefaultSuccessResponse()
              .mapToFutureViewModel { res in
                  return res.id

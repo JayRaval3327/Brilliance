@@ -835,6 +835,7 @@
 		A161ACC82A9E2811007511E8 /* AppointmentFindOne.swift in Sources */ = {isa = PBXBuildFile; fileRef = A161ACC72A9E2811007511E8 /* AppointmentFindOne.swift */; };
 		A161ACCC2A9FCBD1007511E8 /* AppointmentControllerDelete.swift in Sources */ = {isa = PBXBuildFile; fileRef = A161ACCB2A9FCBD1007511E8 /* AppointmentControllerDelete.swift */; };
 		A161ACD02A9FCBF6007511E8 /* AppointmentControllerDeleteOperationResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = A161ACCF2A9FCBF6007511E8 /* AppointmentControllerDeleteOperationResponse.swift */; };
+		A161ACD22AA0B27D007511E8 /* DisabledNotificationAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A161ACD12AA0B27D007511E8 /* DisabledNotificationAdapter.swift */; };
 		AF0002731CE1B20179D94E0C /* Pods_tiffany_clienteling_iosTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 245BA2BCF9889FFDB89C5894 /* Pods_tiffany_clienteling_iosTests.framework */; };
 		EE61907984B00BF68733AF53 /* Pods_tiffany_clienteling_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C4D80A143137FA28C3D4CDA /* Pods_tiffany_clienteling_ios.framework */; };
 		F2004B6C2A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2004B692A02A20C00FAA5B2 /* ClientListSectionPresentable+PaginatedClientListSectionDisplayable.swift */; };
@@ -1888,6 +1889,7 @@
 		A161ACC72A9E2811007511E8 /* AppointmentFindOne.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentFindOne.swift; sourceTree = "<group>"; };
 		A161ACCB2A9FCBD1007511E8 /* AppointmentControllerDelete.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentControllerDelete.swift; sourceTree = "<group>"; };
 		A161ACCF2A9FCBF6007511E8 /* AppointmentControllerDeleteOperationResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentControllerDeleteOperationResponse.swift; sourceTree = "<group>"; };
+		A161ACD12AA0B27D007511E8 /* DisabledNotificationAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisabledNotificationAdapter.swift; sourceTree = "<group>"; };
 		B04609D5FB69B68A9C13EABA /* Pods-tiffany-clienteling-iosTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-iosTests.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests.release.xcconfig"; sourceTree = "<group>"; };
 		B75E9E21B4A84F60B825BAF2 /* Pods-tiffany-clienteling-ios.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.staging.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.staging.xcconfig"; sourceTree = "<group>"; };
 		BC240E43B04DC3B751430E46 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev staff release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev staff release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev staff release.xcconfig"; sourceTree = "<group>"; };
@@ -3524,6 +3526,7 @@
 			isa = PBXGroup;
 			children = (
 				F28F3FF029FAD61C00CF9D78 /* NotificationsAdapter.swift */,
+				A161ACD12AA0B27D007511E8 /* DisabledNotificationAdapter.swift */,
 			);
 			path = NotificationsAdapter;
 			sourceTree = "<group>";
@@ -4178,6 +4181,7 @@
 				F28F429529FAD61D00CF9D78 /* ClientListAdapter.swift in Sources */,
 				9385A3D42A9B15A200F96F46 /* UpdateManualDateTimeInteraction.swift in Sources */,
 				9385A41A2A9B15A300F96F46 /* NewslettersJSendSuccessNewslettersJSendSuccessPluginResponse.swift in Sources */,
+				A161ACD22AA0B27D007511E8 /* DisabledNotificationAdapter.swift in Sources */,
 				9385A2F12A9B15A200F96F46 /* CreateInteractionV3.swift in Sources */,
 				9385A2E62A9B15A200F96F46 /* KPIItem.swift in Sources */,
 				9385A3F22A9B15A200F96F46 /* JewelleryBoxSpendingBreakdown.swift in Sources */,
