@@ -20,24 +20,21 @@ struct ClientListFormView: View {
     }
 
     var body: some View {
-        GenericForm.FormView(viewModel: self.viewModel)
-            .withFloatingActionView(fabContent: {
-                if self.viewModel.canDeleteClientList {
-                    self.buildDeleteButton()
-                        .keyboardAdaptive()
-                }
-            })
-            .alert(alertContext: self.$viewModel.alertContext)
-            .style("background")
-            .edgesIgnoringSafeArea(.bottom)
-            .resignKeyboardOnTapGesture()
+        VStack {
+            GenericForm.FormView(viewModel: self.viewModel)
+                .resignKeyboardOnTapGesture()
+            self.buildDeleteButton()
+        }
+        .alert(alertContext: self.$viewModel.alertContext)
     }
 
     @ViewBuilder
     private func buildDeleteButton() -> some View {
-        AlertButton(buttonData: ButtonData(label: Labels.alertDeleteButtonTitle,
-                                           action: self.viewModel.deleteClientListConfirmPopup))
-        .padding(.horizontal)
-        .padding(.vertical, 20)
+        if self.viewModel.canDeleteClientList {
+            AlertButton(buttonData: ButtonData(label: Labels.alertDeleteButtonTitle,
+                                               action: self.viewModel.deleteClientListConfirmPopup))
+            .padding(.horizontal)
+            .padding(.vertical, 20)
+        }
     }
 }

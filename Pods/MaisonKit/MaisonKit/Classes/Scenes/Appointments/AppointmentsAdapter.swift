@@ -21,16 +21,19 @@ public protocol AppointmentsAdapter {
     func getAppointmentTypeOptions(storeID: String) -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error>
 
     /// Requests the service options to show in the appointment form
-    /// - Parameter storeID: the store id the options should be related to
+    /// - Parameters:
+    ///   - storeID: the store id the options should be related to
+    ///   - advisorID: the advisor id the options should be related to
     /// - Returns: a publisher with the appointment service options
-    func getAppointmentServiceOptions(storeID: String) -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error>
+    func getAppointmentServiceOptions(storeID: String, advisorID: String?) -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error>
 
     /// Requests the available time slots to show in the appointment form
     /// - Parameters:
     ///   - storeID: the store id the slots should be related to
     ///   - serviceID: the service id the slots should be related to
+    ///   - advisorID: the advisor id the options should be related to
     /// - Returns: a publisher with the available slots to book an appointment on
-    func getAvailableSlots(storeID: String, serviceID: String) -> AnyPublisher<Result<[Date: [CalendarSlot]], ErrorDisplayable>, Error>
+    func getAvailableSlots(storeID: String, serviceID: String, advisorID: String?) -> AnyPublisher<Result<[Date: [CalendarSlot]], ErrorDisplayable>, Error>
 
     /// Requests the available advisors for a given store
     /// - Parameter storeID: the ID of the store for which to fetch advisors

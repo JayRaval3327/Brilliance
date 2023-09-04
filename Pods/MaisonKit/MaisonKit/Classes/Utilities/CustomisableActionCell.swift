@@ -22,7 +22,7 @@ public struct CustomisableActionCell: Identifiable {
     ///   - id: The ID for this cell. Used to arrange the layout and provide support for animating.
     ///   - cellProvider: A closure that will create the view to display.
     ///   - action: Optional. An action to perform when the cell is tapped. If this is `nil`, the cell will not be tappable. Defaults to `nil`.
-    public init<V: View>(id: String = UUID().uuidString, cellProvider: @escaping () -> V, action: ActionType? = nil) {
+    public init<V: View>(id: String = UUID().uuidString, @ViewBuilder cellProvider: @escaping () -> V, action: ActionType? = nil) {
         self.id = id
         self.cellProvider = { cellProvider().eraseToAnyView() }
         self.action = action

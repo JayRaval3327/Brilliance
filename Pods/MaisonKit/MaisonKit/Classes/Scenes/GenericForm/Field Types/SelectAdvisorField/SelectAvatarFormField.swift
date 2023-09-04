@@ -53,6 +53,12 @@ struct SelectAvatarFormField<Object>: View {
         self.selectedAvatar?.name ?? self.placeholder ?? ""
     }
 
+    private var onPicklistTapped: (() -> Void)? {
+        // We don't want to do anything if the field is loading
+        if self.isLoading { return { } }
+        return { self.onTap(self.getAdvisorSelectionAction()) }
+    }
+
     var body: some View {
         FormField(title: self.title,
                   showRequiredIndicator: self.validator?.showIndicator ?? false,
@@ -69,9 +75,7 @@ struct SelectAvatarFormField<Object>: View {
                 }
             })
             .padding(.horizontal, 10)
-            .onTapGesture {
-                self.onTap(self.getAdvisorSelectionAction())
-            }
+            .onPicklistTapped(self.onPicklistTapped)
         })
         .onReceive(self.subject) { object in
             self.selectedAvatar = object[keyPath: self.keyPath]

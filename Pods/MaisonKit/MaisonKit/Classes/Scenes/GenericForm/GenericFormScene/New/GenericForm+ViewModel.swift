@@ -84,6 +84,17 @@ extension GenericForm {
             .assign(to: &self.$isValidForm)
         }
 
+        func isFieldEnabled(_ field: GenericForm.Field<Object>) -> Bool {
+            // If there are no fields loading, the field should be enabled
+            if self.loadingFields.isEmpty { return true }
+            // If there are fields loading, only enable the loading fields
+            return self.loadingFields.contains(field.id)
+        }
+
+        func isFieldLoading(_ field: GenericForm.Field<Object>) -> Bool {
+            return self.loadingFields.contains(field.id)
+        }
+
         func bindingForErrorField(fieldID: FieldID) -> Binding<GenericForm.FieldError?> {
             return Binding<GenericForm.FieldError?> {
                 self.errors.first(where: { fieldID == $0.fieldID })

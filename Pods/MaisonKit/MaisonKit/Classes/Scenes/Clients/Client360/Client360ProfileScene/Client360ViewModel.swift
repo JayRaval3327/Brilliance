@@ -31,6 +31,10 @@ public final class Client360ViewModel: ObservableObject {
     @Published var selectedFilters: Set<TimelineDisplayable.Filter> = []
     @Published var alertContext: AlertContext?
 
+    var shouldShowContactButton: Bool {
+        return Features.manager.isEnabled(.enableClient360Contact, defaultValue: true)
+    }
+
     private var taskCache: [String: AnyTask] = [:]
     private var cancellables = Set<AnyCancellable>()
     private let clientId: String
@@ -421,11 +425,13 @@ extension Client360ViewModel {
 
     @MainActor
     private func refreshContactabilityStatus() async {
+        guard self.shouldShowContactButton else { return }
         let publisher = self.client360Adapter.getClientIsContactable(clientID: self.clientId)
         self.hasOutreachChannels = await ResultState.fromAsyncPublisher(publisher)
     }
 
     private func fetchContactabilityStatus() {
+        guard self.shouldShowContactButton else { return }
         self.hasOutreachChannels = .loading(nil)
         let stream = self.client360Adapter.getClientIsContactable(clientID: self.clientId).values
         let task = Task { [weak self] in

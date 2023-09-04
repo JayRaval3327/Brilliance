@@ -2,6 +2,7 @@
 
 import Foundation
 import SwiftUI
+import MaisonKitUI
 
 /// A custom cell to display on the settings screen.
 /// These are usually displayed below the cells provided by MaisonKit by default in the settings screen.
@@ -19,10 +20,9 @@ public extension SettingsCell {
     init(id: UUID = UUID(), displayable: SettingsActionDisplayable, action: ActionType?) {
         self.init(id: id.uuidString,
                   cellProvider: {
-            return ListItemView(title: displayable.title,
-                                subtitle: displayable.subtitle,
-                                icon: displayable.icon,
-                                axis: displayable.axis)
+            FormTypeValue(title: displayable.title,
+                          subtitle: displayable.subtitle,
+                          icon: displayable.icon.map { .styledImage(identifier: $0) })
         }, action: action)
     }
 }

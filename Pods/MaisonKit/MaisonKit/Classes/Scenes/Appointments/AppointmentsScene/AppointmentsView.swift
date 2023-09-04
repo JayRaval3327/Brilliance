@@ -114,8 +114,8 @@ struct AppointmentsView: View {
         },
                                  selectedDate: self.$viewModel.selectedDate,
                                  showDivider: false)
+        .padding()
         .addStyledRowDivider()
-        .padding(.top)
         .background(self.calendarBackground)
     }
 

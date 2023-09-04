@@ -32,7 +32,7 @@ public struct BlockAction: View {
     }
 
     public var body: some View {
-        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "block/action", variant: nil)) {
+        StylableGroup("block/action") {
             Button(action: self.onTap) {
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading) {
@@ -50,7 +50,7 @@ public struct BlockAction: View {
                             .style("body")
                         if let iconIdentifier {
                             MaisonKitImage(source: .styledImage(identifier: iconIdentifier))
-                                .frame(width: 20, height: 20)
+                                .frame(width: 12, height: 12)
                         }
                     }
                 }
@@ -69,11 +69,20 @@ struct BlockAction_Previews: PreviewProvider {
     static var previews: some View {
         Group {
             VStack {
-                BlockAction(title: "Unassigned", subtitle: "Appointment", actionTitle: "verify", iconIdentifier: "icon-right", onTap: {})
-                    .frame(height: 80)
+                BlockAction(title: "Unassigned",
+                            subtitle: "Appointment",
+                            actionTitle: "verify",
+                            iconIdentifier: "icon-right",
+                            onTap: {})
+                .frame(height: 80)
+                BlockAction(title: "27/10/2023",
+                            subtitle: "Ivan raki longer name",
+                            actionTitle: "12:00-13:00",
+                            iconIdentifier: "icon-right",
+                            onTap: {})
+                    .frame(width: 95, height: 80)
             }.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .background(Color.gray)
         .inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)
     }
 }

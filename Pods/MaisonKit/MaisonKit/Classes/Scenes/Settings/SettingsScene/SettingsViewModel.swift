@@ -128,8 +128,7 @@ private extension SettingsCell {
     static var loadingSettingsAction: SettingsCell {
         return SettingsCell(displayable: SettingsActionDisplayable(title: "Loading action",
                                                                    subtitle: "Some subtitle",
-                                                                   icon: nil,
-                                                                   axis: .horizontal),
+                                                                   icon: nil),
                             action: nil)
     }
 }
