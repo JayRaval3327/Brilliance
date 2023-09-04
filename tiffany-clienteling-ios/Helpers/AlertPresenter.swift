@@ -72,7 +72,7 @@ final class AlertPresenter {
     
     @MainActor
     private func listenToAlerts() async {
-       let notifications = NotificationCenter.default.notifications(named: AlertPresenter.showAlertNotification)
+        let notifications = NotificationCenter.default.notifications(named: AlertPresenter.showAlertNotification)
         for await notification in notifications {
             guard let userInfo = notification.userInfo,
                   let title = userInfo[AlertNotificationKey.alertTitle] as? String else { return }
