@@ -3,6 +3,20 @@
 import Combine
 import Biodag
 
+/*
+Book appointment fields:
+ 1. Store: Get store options on appear and choose the first store to be the default selection
+ 2. Advisor: Show only if having the grant `assignNewAppointment`.
+        Disable before selecting the store. Reload when changing the store.
+ 3. Client: No dependency.
+ 4. Appointment type: Disable before selecting the store. Reload when changing the store.
+ 5. Appointment service:
+         `assignNewAppointment` grant == false: Disable before selecting the store. Reload when changing the store.
+         `assignNewAppointment` grant == true: Disable before selecting the advisor. Reload when changing the advisor.
+ 5. Date & Time: Disable before selecting the service. Reload when changing the service.
+ 6. Notes: No dependency.
+ */
+
 final class BookAppointmentViewModel: GenericForm.ViewModel<BookAppointmentFormData> {
 
     private let clientID: String?
@@ -51,13 +65,16 @@ final class BookAppointmentViewModel: GenericForm.ViewModel<BookAppointmentFormD
         self.loadingFields = [BookAppointmentFormData.FieldID.store]
     }
 
-    func observeData() {
+    private func observeData() {
         self.data.sink { [weak self] newData in
             guard let self, self.previousData != nil else { return }
             if self.previousData?.store != newData.store {
                 self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.type }
                 self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.service }
                 self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.advisor }
+            }
+            if self.previousData?.advisor != newData.advisor {
+                self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.service }
             }
             if self.previousData?.service != newData.service {
                 self.errors = self.errors.filter { $0.fieldID != BookAppointmentFormData.FieldID.date }
@@ -66,8 +83,9 @@ final class BookAppointmentViewModel: GenericForm.ViewModel<BookAppointmentFormD
         .store(in: &self.cancellables)
     }
 
-    func observeFieldsToReload() {
+    private func observeFieldsToReload() {
         self.$loadingFields
+            .receive(on: DispatchQueue.main)
             .filter { !$0.isEmpty }
             .sink { [weak self] fieldsToLoad in
                 if fieldsToLoad.contains(BookAppointmentFormData.FieldID.store) {
@@ -231,7 +249,8 @@ private extension BookAppointmentViewModel {
     func fetchServiceOptions() {
         guard let storeID = self.data.value.store?.id else { return }
         self.serviceOptions = .loading(nil)
-        self.adapter.getAppointmentServiceOptions(storeID: storeID)
+        self.adapter.getAppointmentServiceOptions(storeID: storeID,
+                                                  advisorID: self.data.value.advisor?.id)
             .tryMap { items in
                 if items.value?.isEmpty == true {
                     throw EmptyDataError()
@@ -252,7 +271,9 @@ private extension BookAppointmentViewModel {
             return
         }
         self.availableSlots = .loading(nil)
-        self.adapter.getAvailableSlots(storeID: storeID, serviceID: serviceID)
+        self.adapter.getAvailableSlots(storeID: storeID,
+                                       serviceID: serviceID,
+                                       advisorID: self.data.value.advisor?.id)
             .tryMap { items in
                 if items.value?.values.flatMap({ $0 }).isEmpty == true {
                     throw EmptyDataError()
@@ -298,6 +319,7 @@ private extension BookAppointmentFormData {
         }
         return BookAppointmentDisplayable(clientID: clientID,
                                           store: store,
+                                          advisorID: self.advisor?.id,
                                           type: type,
                                           service: service,
                                           date: date,

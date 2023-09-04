@@ -1166,6 +1166,8 @@
 "settings.actions.my-profile.title" = "My profile";
 /* Title for 'Themes' button in settings */
 "settings.actions.themes.title" = "Theme";
+/* Title for 'Version' field in settings */
+"settings.fields.version.title" = "Version";
 /* Cancel button title for alert asking user to confirm they want to log out */
 "settings.logout.alert.button.cancel.title" = "Cancel";
 /* Button title for alert asking user to confirm they want to log out */

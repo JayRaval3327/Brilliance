@@ -70,6 +70,7 @@ struct CalendarAndSlotsView: View {
 
                                          selectedDate: self.$viewModel.selectedDate,
                                          showDivider: false)
+                .padding(.horizontal, 10)
             }
             .style("background")
             .padding(.top)
