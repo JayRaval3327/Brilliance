@@ -16,15 +16,16 @@ extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter, TemplateSelect
             }
     }
     
-    func getAssetLibrary() -> AnyPublisher<Result<ChooseAssetsDisplayable, ErrorDisplayable>, Error> {
+    func getAssetLibrary() -> AnyPublisher<Result<AssetsDisplayable, ErrorDisplayable>, Error> {
         return networking.assetsControllerFindAll()
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { response in
-                return ChooseAssetsDisplayable(assets: response.assets.compactMap { asset -> ChooseAssetsItem? in
+                return AssetsDisplayable(assets: response.assets.compactMap { asset -> AssetsItem? in
                     guard let urlString = asset.url, let url = URL(string: urlString) else {
                         return nil
                     }
-                    return ChooseAssetsItem(id: urlString, asset: .image(source: .url(url)))
+                    let mediaType: ExtendedMediaType = asset.assetType == "image/gif" ? .gif(url: url) : .image(source: .url(url))
+                    return AssetsItem(id: urlString, asset: mediaType)
                 }, selectedAssetsIds: [])
             }
     }

@@ -4,17 +4,17 @@ import Foundation
 import MaisonKit
 /// The router for the outreach message form scene
 protocol OutreachMessageFormRouter {
-
+    
     /// Presents the instructions scene
     /// - Parameter instructionsData: Bunch of data needed by the scene
     func presentInstructions(instructionsData: InstructionsData)
-
+    
     /// Presents the SMS composer screen
     /// - Parameters:
     ///   - messageData: the data to populate the message with
     ///   - onDone: a closure to invoke when the message has been sent
     func presentSMSComposer(messageData: MaisonKit.MessageData, onDone: @escaping (CancellableResult) -> Void)
-
+    
     /// Presents the mail composer screen
     /// - Parameters:
     ///   - emailData: the data to populate the email with
@@ -23,7 +23,7 @@ protocol OutreachMessageFormRouter {
     
     /// Presents the asset selection screen
     /// - Parameter onDone: a closure to invoke with the selected urls
-    func presentAssetSelection(onDone: @escaping ([URL]) -> Void)
+    func presentAssetSelection(onDone: @escaping ([AssetsItem]) -> Void)
 }
 
 final class DefaultOutreachMessageFormRouter: Router<OutreachMessageFormViewController>, OutreachMessageFormRouter {
@@ -64,7 +64,7 @@ final class DefaultOutreachMessageFormRouter: Router<OutreachMessageFormViewCont
         }
     }
     
-    func presentAssetSelection(onDone: @escaping ([URL]) -> Void) {
+    func presentAssetSelection(onDone: @escaping ([AssetsItem]) -> Void) {
         let controller = self.factory.createViewController(OutreachAssetSelectionScene(onDone: onDone))
         self.push(controller)
     }
