@@ -81,9 +81,7 @@ final class AppointmentDetailsFormViewModel: GenericForm.ViewModel<AppointmentDe
             case .found(let displayable):
                 self.data.send(AppointmentDetailsFormData(from: displayable))
                 self.page = .found(self.data.value.getPage(shouldAllowClient360Navigation: self.mode.shouldAllowClient360Navigation))
-                if !self.mode.isReadOnly {
-                    self.rules = self.getFormRules()
-                }
+                self.rules = self.getFormRules()
             case .failed(let error):
                 self.page = .failed(error)
             }
@@ -126,7 +124,7 @@ final class AppointmentDetailsFormViewModel: GenericForm.ViewModel<AppointmentDe
 
     private func presentClientAwarenessForCancellation() {
         guard let displayable = self.displayable.value else { return }
-        self.router.presentClientAwarenessForCancellation(clientID: displayable.clientID)
+        self.router.presentClientAwarenessForCancellation(appointmentID: displayable.id, clientID: displayable.clientID)
     }
 
     func presentEditAppointment() {
@@ -139,13 +137,16 @@ final class AppointmentDetailsFormViewModel: GenericForm.ViewModel<AppointmentDe
 extension AppointmentDetailsFormViewModel {
 
     private func getFormRules() -> FieldRuleDictionary<AppointmentDetailsFormData> {
-        let rules: FieldRuleDictionary<AppointmentDetailsFormData> = [
-            "advisor": [
-                .hide(if: { _, _ in
-                    return !Grants.manager.contains(.reassignAppointment)
-                })
-            ]
-        ]
+
+        // All fields should be disabled in edit mode except of the "notes" field
+        let fieldIDsToDisable = self.page.value?.sections.map { $0.fields.map { $0.id }}.flatMap { $0 }.filter { $0 != "notes" } ?? []
+        let disableRule: GenericForm.Field<AppointmentDetailsFormData>.Rule = .disable(if: { _, _ in !self.mode.isReadOnly })
+        var rules = Dictionary(uniqueKeysWithValues: fieldIDsToDisable.map { ($0, [disableRule]) })
+
+        let hideAdvisorRule: GenericForm.Field<AppointmentDetailsFormData>.Rule = .hide(if: { _, _ in
+            return !Grants.manager.contains(.reassignAppointment)
+        })
+        rules["advisor"]?.append(hideAdvisorRule)
 
         return rules
     }

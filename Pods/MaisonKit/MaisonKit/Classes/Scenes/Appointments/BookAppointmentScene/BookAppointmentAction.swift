@@ -26,7 +26,9 @@ public extension MenuAction {
 
     private static func getClientAwarnessAction(data: BookAppointmentDoneData) -> ActionType {
         return ActionType.routeDescriptorProvider(routeDescriptorFactory: { actionTypeHandler in
-            let descriptor = ClientAwarenessRouteDescriptor(clientID: data.clientID) { controller in
+            let descriptor = ClientAwarenessRouteDescriptor(appointmentID: data.appointmentID,
+                                                            clientID: data.clientID,
+                                                            context: .book) { controller in
                 actionTypeHandler.onDone?(controller)
                 actionTypeHandler.handleActionType?(self.getAppointmentDetailsAction(appointmentID: data.appointmentID))
             }

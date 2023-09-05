@@ -26,9 +26,6 @@ struct OpportunityFormView: View {
             self.buildDeleteButton()
         }
         .alert(alertContext: self.$viewModel.alertContext)
-        .style("background")
-        .edgesIgnoringSafeArea(.bottom)
-        .resignKeyboardOnTapGesture()
     }
     
     @ViewBuilder
@@ -36,8 +33,7 @@ struct OpportunityFormView: View {
         if self.viewModel.isOpportunityEditable {
             AlertButton(buttonData: ButtonData(label: Labels.alertDeleteButtonTitle,
                                                action: self.viewModel.didTapDelete))
-            .padding(.horizontal)
-            .padding(.vertical, 20)
+            .padding()
         }
     }
 }

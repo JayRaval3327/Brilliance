@@ -18,7 +18,7 @@ final class ClientAwarenessViewController: StylableViewController<ClientAwarenes
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.title = self.viewModel.title
+        self.title = self.viewModel.pageTitle
         self.isModalInPresentation = true
         self.viewModel.fetchOutreachChannels()
     }

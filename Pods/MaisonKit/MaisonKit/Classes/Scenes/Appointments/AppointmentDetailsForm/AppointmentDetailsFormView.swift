@@ -7,7 +7,7 @@ import MaisonKitUI
 struct AppointmentDetailsFormView: View {
 
     private enum Labels {
-        static let appointmentCencelled = MKLocalizedString("appointment-details.appointment-cancelled.description",
+        static let appointmentCancelled = MKLocalizedString("appointment-details.appointment-cancelled.description",
                                                             comment: "The banner description showing after the appointment has been cancelled")
         static let cancelAppointmentButtonLabel = MKLocalizedString("appointment-details.appointment-cancelled.button.label",
                                                                     comment: "The title of a red button in the detail of an appointment that cancel the appointment when tapped")
@@ -20,15 +20,12 @@ struct AppointmentDetailsFormView: View {
     }
 
     var body: some View {
-        VStack {
-            GenericForm.FormView(viewModel: self.viewModel)
-                .disabled(self.viewModel.isCancelled)
-
-            self.buildCancelButton()
-        }
-        .withNoticeText(text: self.viewModel.isCancelled ? Labels.appointmentCencelled : nil,
-                        variant: "alert")
-        .alert(alertContext: self.$viewModel.alertContext)
+        GenericForm.FormView(viewModel: self.viewModel)
+            .disabled(self.viewModel.isCancelled)
+            .withNoticeText(text: self.viewModel.isCancelled ? Labels.appointmentCancelled : nil,
+                            variant: "alert")
+            .alert(alertContext: self.$viewModel.alertContext)
+            .withFloatingActionView(fabContent: self.buildCancelButton)
     }
 
     @ViewBuilder
@@ -39,8 +36,7 @@ struct AppointmentDetailsFormView: View {
                    expandHorizontally: true,
                    action: self.viewModel.didTapCancelButton)
             .buttonStyle(.alert)
-            .padding(.horizontal)
-            .padding(.vertical)
+            .padding()
         }
     }
 }

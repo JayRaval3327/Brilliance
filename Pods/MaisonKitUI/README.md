@@ -104,7 +104,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [ ] Timeline
 - [x] Toast
 - [ ] Toggle
-- [ ] Toolbar
+- [x] Toolbar
 - [ ] Totals
 - [x] Transaction Details
 - [ ] Tray

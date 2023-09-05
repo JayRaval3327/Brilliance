@@ -12,7 +12,10 @@ import Foundation
         }
 
         registry.registerScene { (descriptor: ClientAwarenessRouteDescriptor) in
-            return ClientAwarenessScene(clientID: descriptor.clientID, onDone: descriptor.onDone)
+            return ClientAwarenessScene(appointmentID: descriptor.appointmentID,
+                                        clientID: descriptor.clientID,
+                                        context: descriptor.context,
+                                        onDone: descriptor.onDone)
         }
 
         registry.registerScene { (descriptor: AppointmentDetailsRouteDescriptor) in
