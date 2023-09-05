@@ -13,6 +13,13 @@ struct HomeView: View {
 
     public var body: some View {
         ResultStateViewBuilder(result: self.viewModel.result)
+            .setLoadingView { loadingDisplayable in
+                if let loadingDisplayable {
+                    self.buildMainView(home: loadingDisplayable)
+                } else {
+                    LoadingView()
+                }
+            }
             .buildContent(self.buildMainView)
             .refreshable {
                 await self.viewModel.refreshHomeItems()

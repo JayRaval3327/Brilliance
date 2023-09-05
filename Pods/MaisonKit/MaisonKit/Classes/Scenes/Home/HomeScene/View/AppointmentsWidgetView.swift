@@ -6,21 +6,26 @@ import StylableSwiftUI
 
 struct AppointmentsWidgetView: View {
     private let data: AppointmentsWidget
+    private let dataHandler: WidgetDataHandler<[AppointmentWidgetItem]>
     private let onViewAllTapped: () -> Void
     private let onItemTapped: (AppointmentWidgetItem.ID) -> Void
+    @State private var result: ResultState<[AppointmentWidgetItem], ErrorDisplayable> = .waiting
 
     init(data: AppointmentsWidget,
+         dataHandler: WidgetDataHandler<[AppointmentWidgetItem]>,
          onViewAllTapped: @escaping () -> Void,
          onItemTapped: @escaping (AppointmentWidgetItem.ID) -> Void) {
         self.data = data
         self.onViewAllTapped = onViewAllTapped
         self.onItemTapped = onItemTapped
+        self.dataHandler = dataHandler
     }
 
     private enum Labels {
         static let viewAllButtonTitle = MKLocalizedString("widgets.appointments.see-all.title",
-                                                          defaultValue: "See all",
                                                           comment: "The text for the see all button title in appointments widget")
+        static let retryButtonText = MKLocalizedString("widgets.appointments.buttons.retry.text",
+                                                       comment: "The retry button text for appointment widget")
     }
 
     var body: some View {
@@ -32,6 +37,13 @@ struct AppointmentsWidgetView: View {
         }
         .padding()
         .style("background")
+        .onAppear(perform: self.fetchAppointmentItems)
+    }
+
+    private func fetchAppointmentItems() {
+        self.dataHandler.fetchData {
+            self.result = $0
+        }
     }
 
     private var viewAllButton: some View {
@@ -42,7 +54,18 @@ struct AppointmentsWidgetView: View {
     }
 
     private func buildItems() -> some View {
-        ForEach(self.data.appointments) { appointment in
+        ResultStateViewBuilder(result: self.result)
+            .setLoadingView { loadingData in
+                self.buildContent(appointments: loadingData ?? AppointmentWidgetItem.loadingDisplayable)
+            }
+            .setErroredAction(
+                ButtonData(label: Labels.retryButtonText, action: self.fetchAppointmentItems)
+            )
+            .buildContent(self.buildContent)
+    }
+
+    private func buildContent(appointments: [AppointmentWidgetItem]) -> some View {
+        ForEach(appointments) { appointment in
             Button {
                 self.onItemTapped(appointment.id)
             } label: {
@@ -56,7 +79,7 @@ struct AppointmentsWidgetView: View {
             HStack(alignment: .top) {
                 VStack {
                     Group {
-                        Text.title(self.getTimeSlotString(from: item))
+                        Text.title(item.timeSlotDescription)
                         Text.body(item.subtitle)
                         Text.subtitle(item.advisor)
                             .padding(.top, 10)
@@ -68,11 +91,5 @@ struct AppointmentsWidgetView: View {
             .padding()
             .style("background")
         }
-    }
-
-    private func getTimeSlotString(from item: AppointmentWidgetItem) -> String {
-        let startTime = item.startTime.formatted(date: .omitted, time: .shortened)
-        let endTime = item.endTime.formatted(date: .omitted, time: .shortened)
-        return String(format: "%@ - %@", startTime, endTime)
     }
 }

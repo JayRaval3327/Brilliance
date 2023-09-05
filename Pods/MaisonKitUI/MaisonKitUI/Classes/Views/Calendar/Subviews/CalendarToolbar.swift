@@ -5,6 +5,7 @@ import SwiftUI
 struct CalendarToolbar: View {
 
     @Environment(\.calendar) private var calendar
+    @Environment(\.locale) private var locale
 
     private static var monthFormatter: DateFormatter?
 
@@ -31,7 +32,7 @@ struct CalendarToolbar: View {
 
     private var monthFormatter: DateFormatter {
         guard let formatter = CalendarToolbar.monthFormatter else {
-            let formatter = DateFormatter(dateFormat: "MMMM yyyy", calendar: self.calendar)
+            let formatter = DateFormatter(dateFormat: "MMMM yyyy", calendar: self.calendar, locale: self.locale)
             CalendarToolbar.monthFormatter = formatter
             return formatter
         }

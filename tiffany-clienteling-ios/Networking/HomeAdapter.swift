@@ -9,7 +9,6 @@ import Foundation
 import MaisonKit
 import Combine
 
-
 extension NetworkAdapter: HomeAdapter {
     func getWidgets(actionPerformer: @escaping (ActionType) -> Void, 
                     cancellableProvider: @escaping (AnyCancellable) -> Void) -> AnyPublisher<Result<HomeDisplayable, ErrorDisplayable>, Error> {
@@ -23,14 +22,16 @@ extension NetworkAdapter: HomeAdapter {
                     networking.usersControllerGetOneWidget(widgetId: $0.widgetId)
                         .unwrapDefaultSuccessResponse()
                         .map { response in
-                            HomeDisplayable.Widget(from: response.data.result, actionPerformer: actionPerformer)
+                            self.buildWidget(from: response.data.result,
+                                             actionPerformer: actionPerformer,
+                                             storeCancellable: cancellableProvider)
                         }
                         .replaceError(with: nil)
                 }
                 let requests = Publishers.MergeMany(publishers ?? [])
                     .compactMap { $0 }
                     .collect()
-                return Just(placeHolders(actionPerformer: actionPerformer))
+                return Just(placeHolders(actionPerformer: actionPerformer, storeCancellable: cancellableProvider))
                     .merge(with: requests)
             }
             .mapToResultViewModel { widgets in
@@ -51,41 +52,50 @@ extension NetworkAdapter: HomeAdapter {
             .eraseToAnyPublisher()
     }
     
-}
-
-extension HomeDisplayable.Widget {
-    private enum Labels {
-        static let newsHeaderTitle = MKLocalizedString("home.widgets.news.title", 
-                                                       defaultValue: "What's new in brilliance",
-                                                       comment: "The title for the news widget")
-    }
-    
-    init(from widget: tiffany_clienteling_ios.Widget, actionPerformer: @escaping (ActionType) -> Void) {
+    func buildWidget(from widget: tiffany_clienteling_ios.Widget,
+                     actionPerformer: @escaping (ActionType) -> Void,
+                     storeCancellable: @escaping (AnyCancellable) -> Void) -> HomeDisplayable.Widget {
+        
         switch widget {
         case .appointmentsWidget(let appointmentsWidget):
-            self = .appointmentsWidget(data: .init(header: "",
-                                                   title: "",
-                                                   appointments: appointmentsWidget.appointments.map({ event in
-                    return .init(id: event.id,
-                                 startTime: event.startTime.value,
-                                 endTime: event.endTime.value,
-                                 subtitle: event.store?.name ?? "",
-                                 advisor: event.advisor.name,
-                                 tag: TagFactory(title: event.category ?? ""))
-                })), actionPerformer: actionPerformer)
+            let appointments = appointmentsWidget.appointments.map({ event in
+                return AppointmentWidgetItem(id: event.id,
+                                             startTime: event.startTime.value,
+                                             endTime: event.endTime.value,
+                                             subtitle: event.store?.name ?? "",
+                                             advisor: event.advisor.name,
+                                             tag: TagFactory(title: event.category ?? ""))
+            })
+            self.appointmentsWidgetSubject.value = .found(appointments)
+            return .appointmentsWidget(data: .init(header: "", title: ""),
+                                       actionPerformer: actionPerformer,
+                                       handler: .init(publisher: self.appointmentsWidgetSubject,
+                                                      storeCancellable: storeCancellable))
         case .newsWidget(let newsWidget):
-            self = .buildNewsWidget(title: Labels.newsHeaderTitle, items: newsWidget.news.compactMap({ news in
+            self.newsWidgetSubject.value = .found(newsWidget.news.compactMap { news in
                 guard let urlString = news.pictureUrl, let url = URL(string: urlString) else {
                     return nil
                 }
                 return .init(id: news.id, title: news.title, image: .url(url), content: news.content)
-            }))
+            })
+           return .buildNewsWidget(title: Labels.newsHeaderTitle,
+                                   handler: .init(publisher: self.newsWidgetSubject,
+                                                   storeCancellable: storeCancellable))
         case .userKpisWidget(let userKpisWidget):
-            self = .buildKPIWidget(title: "userKpisWidget", items: userKpisWidget.userKpis.map({ value in
+            self.KPIsWidgetSubject.value = .found(userKpisWidget.userKpis.map { value in
                 let typedField = TypedField(from: value)
                 return .init(title: typedField.value.toString(), subtitle: "")
-            }))
+            })
+            return .buildKPIWidget(title: "userKpisWidget",
+                                   handler: .init(publisher: self.KPIsWidgetSubject,
+                                                  storeCancellable: storeCancellable))
         }
+    }
+   
+    private enum Labels {
+        static let newsHeaderTitle = MKLocalizedString("home.widgets.news.title",
+                                                       defaultValue: "What's new in brilliance",
+                                                       comment: "The title for the news widget")
     }
 }
 
@@ -124,40 +134,42 @@ extension HomeDisplayable {
     }
 }
 
-func placeHolders(actionPerformer: @escaping (ActionType) -> Void) -> [HomeDisplayable.Widget] {
+let kpiItems: [KPIWidgetView.Item] = [.init(title: "487",
+                                            subtitle: "10K Clients"),
+                                      .init(title: "487",
+                                            subtitle: "10K Clients"),
+                                      .init(title: "487",
+                                            subtitle: "10K Clients") ]
+func placeHolders(actionPerformer: @escaping (ActionType) -> Void,
+                  storeCancellable: @escaping (AnyCancellable) -> Void) -> [HomeDisplayable.Widget] {
     return [
         .buildKPIWidget(title: "Your Last 7 days Activity",
-                        items: [
-                            .init(title: "487",
-                                  subtitle: "10K Clients"),
-                            .init(title: "487",
-                                  subtitle: "10K Clients"),
-                            .init(title: "487",
-                                  subtitle: "10K Clients")
-                        ]),
+                        handler: .init(publisher: Just(.found(kpiItems)),
+                                       storeCancellable: storeCancellable)),
         .appointmentsWidget(
             data: .init(
                 header: "2 Appointments Today",
-                title: "2 Appointments Today",
-                appointments: [
-                    .init(id: UUID().uuidString,
-                          startTime: .now,
-                          endTime: Calendar.current.date(byAdding: .minute, value: 30, to: .now)!,
-                          subtitle: "In Store Appointemnt",
-                          advisor: "In Store Appointemnt",
-                          tag: TagFactory(title: "SERVICES"))
-                ]
+                title: "2 Appointments Today"
             ),
-            actionPerformer: actionPerformer
+            actionPerformer: actionPerformer,
+            handler: .init(publisher: Just(.found([
+                .init(id: UUID().uuidString,
+                      startTime: .now,
+                      endTime: Calendar.current.date(byAdding: .minute, value: 30, to: .now)!,
+                      subtitle: "In Store Appointemnt",
+                      advisor: "In Store Appointemnt",
+                      tag: TagFactory(title: "SERVICES"))
+            ])), storeCancellable: storeCancellable)
         ),
         .buildNewsWidget(
             title: "What's New in Brilliance?",
-            items: (0...3).map {
-                NewsWidgetView.Item(id: "\($0)",
-                                    title: "Discover Global Client Lists",
-                                    image: imageSource,
-                                    content: newsContent)
-            }
+            handler: .init(publisher: Just(.found(newsItems)), storeCancellable: storeCancellable)
         )
     ]
+}
+let newsItems = (0...3).map {
+    NewsWidgetView.Item(id: "\($0)",
+                        title: "Discover Global Client Lists",
+                        image: imageSource,
+                        content: newsContent)
 }

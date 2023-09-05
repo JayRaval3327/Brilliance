@@ -1166,6 +1166,8 @@
 "settings.actions.my-profile.title" = "My profile";
 /* Title for 'Themes' button in settings */
 "settings.actions.themes.title" = "Theme";
+/* Title for 'Version' field in settings */
+"settings.fields.version.title" = "Version";
 /* Cancel button title for alert asking user to confirm they want to log out */
 "settings.logout.alert.button.cancel.title" = "Cancel";
 /* Button title for alert asking user to confirm they want to log out */
@@ -1230,3 +1232,11 @@
 "transaction-details.item.properties.sku.label" = "SKU";
 /* A range of two items. The first placeholder is the lower bound and the second is the upper bound. Usually used for time ranges and price ranges. */
 "utilities.range" = "%1$@ - %2$@";
+/* The retry button text for appointment widget */
+"widgets.appointments.buttons.retry.text" = "Retry";
+/* The text for the see all button title in appointments widget */
+"widgets.appointments.see-all.title" = "See all";
+/* Retry button label of the KPI widget */
+"widgets.kpi.buttons.retry.label" = "Retry";
+/* Retry button label of the news widget */
+"widgets.news.buttons.retry.label" = "widgets.news.buttons.retry.label";

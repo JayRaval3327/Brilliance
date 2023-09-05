@@ -3,9 +3,10 @@
 import Foundation
 
 extension DateFormatter {
-    convenience init(dateFormat: String, calendar: Calendar = Calendar.current) {
+    convenience init(dateFormat: String, calendar: Calendar = .autoupdatingCurrent, locale: Locale = .autoupdatingCurrent) {
         self.init()
-        self.setLocalizedDateFormatFromTemplate(dateFormat)
         self.calendar = calendar
+        self.locale = locale
+        self.setLocalizedDateFormatFromTemplate(dateFormat)
     }
 }

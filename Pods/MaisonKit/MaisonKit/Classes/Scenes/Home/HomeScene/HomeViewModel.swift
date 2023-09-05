@@ -4,15 +4,14 @@ import Combine
 import Biodag
 
 final class HomeViewModel: ObservableObject {
-
     @Published private(set) var result = ResultState<HomeDisplayable, ErrorDisplayable>.waiting
     @Published private(set) var title: String?
-
-    @Inject private var homeAdapter: HomeAdapter
     @Published private(set) var availableNavigationRightBarActions: [NavigationBarAction] = []
     @Published private(set) var availableNavigationLeftBarActions: [NavigationBarAction] = []
+    @Inject private var homeAdapter: HomeAdapter
     private let router: HomeRouter
     private var cancellables = Set<AnyCancellable>()
+    private var task: Task<Void, Never>?
 
     init(router: HomeRouter) {
         self.router = router
@@ -33,29 +32,35 @@ final class HomeViewModel: ObservableObject {
     }
 
     func fetchHomeItems() {
-        self.result = .loading(nil)
-        self.homeAdapter.getWidgets(actionPerformer: { [weak self] in
-            self?.handleActionType(action: $0)
-        }, cancellableProvider: { [weak self] in
-            guard let self else { return }
-            $0.store(in: &self.cancellables)
-        })
-        .catch { Just(.failure(ErrorDisplayable($0))).eraseToAnyPublisher() }
-        .map { .fromResult(result: $0) }
-        .assign(to: &self.$result)
+        self.task = Task { @MainActor in
+            let stream = self.buildWidgetsPublisher()
+                .catch { Just(.failure(ErrorDisplayable($0))) }
+                .values
+            for await result in stream {
+                self.result = .fromResult(result: result)
+            }
+        }
         self.fetchNavigationActions()
     }
 
     @MainActor
     func refreshHomeItems() async {
+        self.result = .loading(self.result.value)
+        let publisher = self.buildWidgetsPublisher()
+        self.result = await .fromAsyncPublisher(publisher)
+    }
+
+    private func buildWidgetsPublisher() -> AnyPublisher<Result<HomeDisplayable, ErrorDisplayable>, Error> {
         let publisher = self.homeAdapter.getWidgets(actionPerformer: { [weak self] in
             self?.handleActionType(action: $0)
         }, cancellableProvider: { [weak self] in
             guard let self else { return }
             $0.store(in: &self.cancellables)
         })
-        self.result = await .fromAsyncPublisher(publisher)
+        return publisher
     }
+
+    deinit { self.task?.cancel() }
 }
 
 extension HomeViewModel: ActionHandlerViewModel {

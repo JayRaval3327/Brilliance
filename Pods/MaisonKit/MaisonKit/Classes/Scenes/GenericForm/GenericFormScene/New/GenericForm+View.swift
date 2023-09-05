@@ -42,7 +42,7 @@ extension GenericForm {
         private func buildContent<V: View>(_ content: V) -> some View {
             ScrollViewReader { proxy in
                 ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 0) {
+                    VStack(alignment: .leading, spacing: 0) {
                         content
                     }
                     .padding(.top, 15)
@@ -95,9 +95,8 @@ extension GenericForm {
                         self.viewModel.handleActionType(action: actionType)
                     })
                     self.applyRulesToView(view, fieldID: field.id)
-                        .loading(self.viewModel.loadingFields.contains(field.id))
-                        // If there are fields that are loading, and this one is not one of them then this field should be disabled
-                        .disabled(!self.viewModel.loadingFields.isEmpty && !self.viewModel.loadingFields.contains(field.id))
+                        .loading(self.viewModel.isFieldLoading(field))
+                        .disabled(!self.viewModel.isFieldEnabled(field))
                         .eraseToAnyView()
                 }
             }

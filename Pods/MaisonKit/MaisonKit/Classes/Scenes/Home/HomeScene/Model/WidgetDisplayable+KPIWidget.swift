@@ -9,24 +9,25 @@ public extension HomeDisplayable.Widget {
     /// - Parameters:
     ///   - id: the ID of the widget
     ///   - title: Title of the widget
-    ///   - items: user's KPI Items
+    ///   - handler: The data handler for the KPI Widget
     /// - Returns: a new KPI Widget
-    static func buildKPIWidget(id: String = "kpi", title: String, items: [KPIWidgetView.Item]) -> Self {
-        return HomeDisplayable.Widget(id: id, builder: KPIWidget(title: title, items: items))
+    static func buildKPIWidget(id: String = "kpi", title: String, handler: WidgetDataHandler<[KPIWidgetView.Item]>) -> Self {
+        return HomeDisplayable.Widget(id: id, builder: KPIWidget(title: title, dataHandler: handler))
     }
 }
 
 /// A built-in widget that presents user's KPI information
 public struct KPIWidget: WidgetDisplayable {
     let title: String
-    let items: [KPIWidgetView.Item]
+    private let dataHandler: WidgetDataHandler<[KPIWidgetView.Item]>
 
-    init(title: String, items: [KPIWidgetView.Item]) {
+    init(title: String, dataHandler: WidgetDataHandler<[KPIWidgetView.Item]>) {
         self.title = title
-        self.items = items
+        self.dataHandler = dataHandler
     }
+
     public func buildWidget() -> some View {
-        return KPIWidgetView(title: self.title, items: self.items)
+        return KPIWidgetView(title: self.title, dataHandler: self.dataHandler)
     }
 }
 
@@ -43,21 +44,39 @@ public struct KPIWidgetView: View {
     }
 
     private let title: String
-    private let items: [Item]
+    private let dataHandler: WidgetDataHandler<[Item]>
+    @State private var result: ResultState<[Item], ErrorDisplayable> = .waiting
 
-    public init(title: String, items: [Item]) {
+    private enum Labels {
+        static let retryButtonText = MKLocalizedString("widgets.kpi.buttons.retry.label",
+                                                       comment: "Retry button label of the KPI widget")
+    }
+
+    public init(title: String, dataHandler: WidgetDataHandler<[Item]>) {
         self.title = title
-        self.items = items
+        self.dataHandler = dataHandler
+        self.result = result
     }
 
     public var body: some View {
+        ResultStateViewBuilder(result: self.result)
+            .setErroredAction(ButtonData(label: Labels.retryButtonText, action: self.getItems))
+            .buildContent(self.buildContent)
+            .onAppear(perform: self.getItems)
+    }
+
+    private func getItems() {
+        self.dataHandler.fetchData(completion: { self.result = $0 })
+    }
+
+    private func buildContent(items: [Item]) -> some View {
         StylableGroup("activity-block") {
             VStack(alignment: .leading) {
                 Text.title(self.title)
                 HStack {
                     ForEach(Array(0..<items.count), id: \.self) { index in
                         VerticalLine().frame(height: 45)
-                        self.buildKPIItem(self.items[index])
+                        self.buildKPIItem(items[index])
                     }
                 }
             }

@@ -15,12 +15,19 @@ struct BookAppointmentFormData {
     var store: SelectionListItem? {
         didSet {
             if self.store != oldValue {
+                self.advisor = nil
                 self.type = nil
                 self.service = nil
             }
         }
     }
-    var advisor: SelectedAvatar?
+    var advisor: SelectedAvatar? {
+        didSet {
+            if self.advisor != oldValue {
+                self.service = nil
+            }
+        }
+    }
     var client: SelectedClient?
     var type: SelectionListItem?
     var service: SelectionListItem? {
@@ -130,25 +137,30 @@ struct BookAppointmentFormData {
                 .hide(if: { _, _ in !allowAdvisorSelection }),
                 .disable(if: { current, _ in current.store == nil }),
                 .reload(fieldID: FieldID.advisor, if: { current, previous in
-                    current.store != nil && current.store != previous?.store
+                    guard allowAdvisorSelection else { return false }
+                    return current.store != nil && current.store != previous?.store
                 })
             ],
             FieldID.type: [
                 .disable(if: { current, _ in current.store == nil }),
                 .reload(fieldID: FieldID.type, if: { current, previous in
-                    current.store != nil && current.store != previous?.store
+                    return current.store != nil && current.store != previous?.store
                 })
             ],
             FieldID.service: [
-                .disable(if: { current, _ in current.store == nil }),
+                .disable(if: { current, _ in allowAdvisorSelection ? (current.advisor == nil) : (current.store == nil) }),
                 .reload(fieldID: FieldID.service, if: { current, previous in
-                    current.store != nil && current.store != previous?.store
+                    if allowAdvisorSelection {
+                        return current.advisor != nil && current.advisor != previous?.advisor
+                    } else {
+                        return current.store != nil && current.store != previous?.store
+                    }
                 })
             ],
             FieldID.date: [
                 .disable(if: { current, _ in current.service == nil }),
                 .reload(fieldID: FieldID.date, if: { current, previous in
-                    current.service != nil && current.service != previous?.service
+                    return current.service != nil && current.service != previous?.service
                 })
             ]
         ]
