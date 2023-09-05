@@ -9,12 +9,14 @@ import Combine
 import MaisonKit
 import Biodag
 
-extension ChooseAssetsItem {
+extension AssetsItem {
     var assetURL: URL? {
         switch asset {
         case .video(.url(let url), _):
             return url
         case .image(.url(let url)):
+            return url
+        case .gif(let url):
             return url
         default:
             return nil
@@ -25,15 +27,15 @@ extension ChooseAssetsItem {
 final class OutreachAssetSelectionViewModel: ObservableObject {
 
     @Inject private var adapter: AssetSelectionAdapter
-    private let onDone: ([URL]) -> Void
+    private let onDone: ([AssetsItem]) -> Void
     
     @Published var assetsToggledOff: Bool = false
-    @Published private(set) var assets: ResultState<ChooseAssetsDisplayable, ErrorDisplayable> = .waiting
-    @Published var selectedAssetId: ChooseAssetsItemID?
+    @Published private(set) var assets: ResultState<AssetsDisplayable, ErrorDisplayable> = .waiting
+    @Published var selectedAssetId: AssetsItemID?
     
     private var offSwitchCanellable: AnyCancellable?
     
-    init(onDone: @escaping ([URL]) -> Void) {
+    init(onDone: @escaping ([AssetsItem]) -> Void) {
         self.onDone = onDone
         self.listenToChanges()
     }
@@ -61,19 +63,19 @@ final class OutreachAssetSelectionViewModel: ObservableObject {
             
     }
     
-    func didSelect(item: ChooseAssetsItem) {
+    func didSelect(item: AssetsItem) {
         self.selectedAssetId = item.id
     }
     
     func didTapNext() {
         guard let displayable = self.assets.value,
-              let selectedAssetURL = displayable.assets.first(where: self.isItemSelected)?.assetURL else {
+              let selectedAsset = displayable.assets.first(where: self.isItemSelected) else {
             return self.onDone([])
         }
-        self.onDone([selectedAssetURL])
+        self.onDone([selectedAsset])
     }
     
-    func isItemSelected(_ item: ChooseAssetsItem) -> Bool {
+    func isItemSelected(_ item: AssetsItem) -> Bool {
         return self.selectedAssetId == item.id
     }
 }

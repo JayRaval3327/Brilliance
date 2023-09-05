@@ -5,6 +5,6 @@ import Combine
 import MaisonKit
 
 /// A protocol to conform to to be able to retrieve outreach items
-public protocol AssetSelectionAdapter {
-    func getAssetLibrary() -> AnyPublisher<Result<ChooseAssetsDisplayable, ErrorDisplayable>, Error>
+protocol AssetSelectionAdapter {
+    func getAssetLibrary() -> AnyPublisher<Result<AssetsDisplayable, ErrorDisplayable>, Error>
 }

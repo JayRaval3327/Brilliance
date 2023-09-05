@@ -9,6 +9,14 @@ import Foundation
 import UIKit
 import Kingfisher
 
+struct CacheItem {
+    enum AssetType {
+        case img, gif
+    }
+    let type: AssetType
+    let url: URL
+}
+
 final class ImageCache {
 
     private init() {}
@@ -23,7 +31,12 @@ final class ImageCache {
                                                                       options: [.scaleFactor(1)])
         }
     }
-    
+    func saveCaches(items: [CacheItem]) {
+        self.images = items.map(\.url).compactMap {
+            KingfisherManager.shared.cache.retrieveImageInMemoryCache(forKey: $0.cacheKey,
+                                                                      options: [.scaleFactor(1)])
+        }
+    }
     private func downloadImage(from url: URL) async throws -> ImageLoadingResult {
         return try await withCheckedThrowingContinuation { continuation in
             let task = ImageDownloader.default.downloadImage(with: url, completionHandler: continuation.resume)
