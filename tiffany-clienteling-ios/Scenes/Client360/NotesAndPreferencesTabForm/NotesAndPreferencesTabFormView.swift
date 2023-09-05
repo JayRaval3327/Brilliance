@@ -23,11 +23,9 @@ struct NotesAndPreferencesTabFormView: View {
     }
 
     var body: some View {
-        VStack {
-            GenericForm.FormView(viewModel: self.viewModel)
-            self.buildDeleteButton()
-        }
-        .alert(alertContext: self.$viewModel.alertContext)
+        GenericForm.FormView(viewModel: self.viewModel)
+            .alert(alertContext: self.$viewModel.alertContext)
+            .withFloatingActionView(fabContent: self.buildDeleteButton)
     }
     
     @ViewBuilder
@@ -36,7 +34,7 @@ struct NotesAndPreferencesTabFormView: View {
             AlertButton(buttonData: ButtonData(label: Labels.alertDeleteButtonTitle,
                                                action: self.viewModel.didTapDelete))
             .padding(.horizontal)
-            .padding(.vertical, 20)
+            .padding(.vertical, 5)
         }
     }
 }

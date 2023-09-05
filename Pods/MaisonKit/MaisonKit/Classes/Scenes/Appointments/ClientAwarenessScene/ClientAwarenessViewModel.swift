@@ -6,6 +6,11 @@ import MaisonKitUI
 
 final class ClientAwarenessViewModel: ObservableObject {
 
+    enum SelectedButton {
+        case notifyButton
+        case dontNotifyButton
+    }
+
     private enum Labels {
         // swiftlint:disable line_length
         static let navigationTitle = MKLocalizedString("client-awareness.view-model.navigation.title",
@@ -13,37 +18,43 @@ final class ClientAwarenessViewModel: ObservableObject {
         // swiftlint:enable line_length
     }
 
-    @Inject private var appointmentsAdapter: AppointmentsAdapter
-    private let router: ClientAwarenessRouter
-    private let outreachHandler = OutreachPublisherHandler()
-    private var outreachCacheResult: Result<OutreachSelectionDisplayable, ErrorDisplayable>?
-    let clientID: String
-    let title: String = Labels.navigationTitle
-    @Published private (set) var outreachChannels: ResultState<OutreachSelectionDisplayable, ErrorDisplayable> = .waiting
-    @Published private (set) var selectedButtonState: SelectedButton = .dontNotifyButton
-    @Published private (set) var notifyButtonVariant: ButtonActionRowVariant?
-    @Published private (set) var dontNotifyButtonVariant: ButtonActionRowVariant?
-    @Published private(set) var isLoading = false
-
-    enum SelectedButton {
-        case notifyButton
-        case dontNotifyButton
-    }
-
+    private let appointmentID: String
+    private let clientID: String
+    private let context: AppointmentActionOutreachContext
     private let onDone: () -> Void
+    private let router: ClientAwarenessRouter
+
+    @Inject private var adapter: AppointmentsAdapter
     private(set) var cancellables: Set<AnyCancellable> = []
 
-    init(clientID: String,
+    private let outreachHandler = OutreachPublisherHandler()
+    private var outreachCacheResult: Result<OutreachSelectionDisplayable, ErrorDisplayable>?
+
+    @Published private(set) var outreachChannels: ResultState<OutreachSelectionDisplayable, ErrorDisplayable> = .waiting
+    @Published private(set) var selectedButtonState: SelectedButton = .dontNotifyButton
+    @Published private(set) var notifyButtonVariant: ButtonActionRowVariant?
+    @Published private(set) var dontNotifyButtonVariant: ButtonActionRowVariant?
+    @Published private(set) var isLoading = false
+
+    var pageTitle: String {
+        self.context.pageTitle
+    }
+
+    init(appointmentID: String,
+         clientID: String,
+         context: AppointmentActionOutreachContext,
          onDone: @escaping (() -> Void),
          router: ClientAwarenessRouter) {
+        self.appointmentID = appointmentID
         self.clientID = clientID
+        self.context = context
         self.onDone = onDone
         self.router = router
     }
 
     func fetchOutreachChannels() {
         self.outreachChannels = .loading(nil)
-        self.appointmentsAdapter.getAppointmentClientOutreachChannels(clientID: self.clientID)
+        self.adapter.getAppointmentClientOutreachChannels(clientID: self.clientID, context: self.context)
             .handleEvents(receiveOutput: { res in
                 self.outreachCacheResult = res
             })
@@ -143,8 +154,8 @@ final class ClientAwarenessViewModel: ObservableObject {
     }
 
     private func goToOutreachScene() {
-        self.router.presentOutreachScene(getOutreachActions: { [appointmentsAdapter, clientID] in
-            appointmentsAdapter.getAppointmentClientOutreachChannels(clientID: clientID)
+        self.router.presentOutreachScene(getOutreachActions: { [adapter, clientID, context] in
+            adapter.getAppointmentClientOutreachChannels(clientID: clientID, context: context)
         }, onItemSelected: { [weak self] type, recipient in
             guard let self else { return }
             self.router.presentTemplateSelection(
@@ -152,7 +163,9 @@ final class ClientAwarenessViewModel: ObservableObject {
                                                    type: type,
                                                    recipient: recipient),
                 getTemplates: {
-                    self.appointmentsAdapter.getAppointmentTemplates(clientID: self.clientID)
+                    self.adapter.getAppointmentTemplates(appointmentID: self.appointmentID,
+                                                         clientID: self.clientID,
+                                                         context: self.context)
                 },
                 onDone: { result in
                     self.handleOutreachResult(result)
@@ -166,7 +179,9 @@ final class ClientAwarenessViewModel: ObservableObject {
             // Create an Outreach Interaction Object to send to the server
             let interaction = OutreachInteractionCreation(result: result)
             // Call server to create The Interaction
-            let publisher = self.appointmentsAdapter.createAppointmentInteraction(interaction: interaction)
+            let publisher = self.adapter.createAppointmentInteraction(interaction: interaction,
+                                                                      appointmentID: self.appointmentID,
+                                                                      context: self.context)
             self.outreachHandler.sinkPublisherWhenNeeded(publisher, onDone: nil)
             Analytics.log(OutreachActionPerformedEvent(type: result.outreachType,
                                                        templateUsed: result.templateName))
@@ -177,6 +192,27 @@ final class ClientAwarenessViewModel: ObservableObject {
         case .cancelled:
             // Do nothing
             break
+        }
+    }
+}
+
+private extension AppointmentActionOutreachContext {
+
+    // swiftlint:disable line_length
+    private enum Labels {
+        static let bookAppointmentPageTitle = MKLocalizedString("client-awareness.book-appointment.navigation.title",
+                                                                comment: "The navigation bar title of the client awareness screen for notifing the client after booking a new appointment for him")
+        static let cancelAppointmentPageTitle = MKLocalizedString("client-awareness.cancel-appointment.navigation.title",
+                                                                  comment: "The navigation bar title of the client awareness screen for notifing the client after canceling an appointment")
+    }
+    // swiftlint:enable line_length
+
+    var pageTitle: String {
+        switch self {
+        case .book:
+            return Labels.bookAppointmentPageTitle
+        case .cancel:
+            return Labels.cancelAppointmentPageTitle
         }
     }
 }

@@ -67,21 +67,31 @@ public protocol AppointmentsAdapter {
 
     // MARK: - Outreach from appointments
 
-    /// Asks the adapter to retrieve the available channels for a given client ID in the context of booking an appointment.
+    /// Asks the adapter to retrieve the available channels for a given client ID and appointment action context.
     /// This usually means to retrieve the channels that are significant for contacting a user from the appointment
     /// confirmation screens or appointment deletion screen.
     /// - Parameter clientID: the client ID whose available channels should be fetched
+    /// - Parameter context: the action made on the appointment. This information could be useful for getting the channels based on that.
     /// - Returns: a publisher that, on success, will return a result containing either the required `OutreachSelectionDisplayable` or an error.
-    func getAppointmentClientOutreachChannels(clientID: String) -> AnyPublisher<Result<OutreachSelectionDisplayable, ErrorDisplayable>, Error>
+    func getAppointmentClientOutreachChannels(clientID: String,
+                                              context: AppointmentActionOutreachContext) -> AnyPublisher<Result<OutreachSelectionDisplayable, ErrorDisplayable>, Error>
 
     /// Asks the adapter to retrieve the templates available for a given client ID in the context of book an appointment.
+    /// - Parameter appointmentID: the ID of the appointment an action made on. This ID could be useful for putting the appointment details inside the templates.
     /// - Parameter clientID: the client ID to get the templates for
+    /// - Parameter context: the action made on the appointment. This information could be useful for getting the templates topic based on that.
     /// - Returns: a publisher that will resolve to a `Result` type with either a `TemplatesDisplayable`
     /// containing the templates to be displayed or an error to be shown to the user.
-    func getAppointmentTemplates(clientID: String) -> AnyPublisher<Result<TemplatesDisplayable, ErrorDisplayable>, Error>
+    func getAppointmentTemplates(appointmentID: String,
+                                 clientID: String,
+                                 context: AppointmentActionOutreachContext) -> AnyPublisher<Result<TemplatesDisplayable, ErrorDisplayable>, Error>
 
     /// Tells the adapter to create an interaction with the given interaction creation data
     /// - Parameter interaction: the data to use to create an interaction
+    /// - Parameter appointmentID: the ID of the appointment an action made on and the interaction is associated with.
+    /// - Parameter context: the action made on the appointment. This information could be useful for saving the interaction based on that.
     /// - Returns: a publisher that will resolve to a `Result` indicating whether the creation was successful or not.
-    func createAppointmentInteraction(interaction: OutreachInteractionCreation) -> VoidResultPublisher
+    func createAppointmentInteraction(interaction: OutreachInteractionCreation,
+                                      appointmentID: String,
+                                      context: AppointmentActionOutreachContext) -> VoidResultPublisher
 }
