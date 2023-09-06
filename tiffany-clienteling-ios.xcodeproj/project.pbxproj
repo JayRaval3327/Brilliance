@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		291B57102A97E33F00F87C9B /* GoogleService-Info-Staff.plist in Resources */ = {isa = PBXBuildFile; fileRef = 291B570F2A97E33F00F87C9B /* GoogleService-Info-Staff.plist */; };
 		371B181D6AB7ECB8FAD11C79 /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 637EBD6A91A31C142520AA4D /* Pods_tiffany_clienteling_ios_tiffany_clienteling_iosUITests.framework */; };
+		935852352AA8FAD400F73AD1 /* asset+format.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935852342AA8FAD400F73AD1 /* asset+format.swift */; };
 		936098632A7D44CC00C01060 /* MultilineTextField2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 936098622A7D44CC00C01060 /* MultilineTextField2.swift */; };
 		93859FC62A9B150700F96F46 /* OpportunitiesAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93859FC52A9B150700F96F46 /* OpportunitiesAdapter.swift */; };
 		9385A2D02A9B15A200F96F46 /* DateFormatter+ISO8601.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93859FC92A9B15A100F96F46 /* DateFormatter+ISO8601.swift */; };
@@ -1058,6 +1059,7 @@
 		8401523D8F102FF4EBE91525 /* Pods-tiffany-clienteling-ios.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.dev.xcconfig"; sourceTree = "<group>"; };
 		861D721386413DC8D229E8F2 /* Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests/Pods-tiffany-clienteling-ios-tiffany-clienteling-iosUITests.dev.xcconfig"; sourceTree = "<group>"; };
 		8E060B622BCC06A63F2E3212 /* Pods-tiffany-clienteling-ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tiffany-clienteling-ios.release.xcconfig"; path = "Target Support Files/Pods-tiffany-clienteling-ios/Pods-tiffany-clienteling-ios.release.xcconfig"; sourceTree = "<group>"; };
+		935852342AA8FAD400F73AD1 /* asset+format.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "asset+format.swift"; sourceTree = "<group>"; };
 		936098622A7D44CC00C01060 /* MultilineTextField2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultilineTextField2.swift; sourceTree = "<group>"; };
 		93859FC52A9B150700F96F46 /* OpportunitiesAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesAdapter.swift; sourceTree = "<group>"; };
 		93859FC92A9B15A100F96F46 /* DateFormatter+ISO8601.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "DateFormatter+ISO8601.swift"; sourceTree = "<group>"; };
@@ -3294,6 +3296,7 @@
 				F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */,
 				F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */,
 				F2FED5EC2A5ABC8600ED5147 /* HapticGenerator.swift */,
+				935852342AA8FAD400F73AD1 /* asset+format.swift */,
 			);
 			path = SMSComposer;
 			sourceTree = "<group>";
@@ -4199,6 +4202,7 @@
 				9385A5C02A9B15A400F96F46 /* DependentPicklistDataSource.swift in Sources */,
 				9385A3082A9B15A200F96F46 /* GetAppointmentsV1AppointmentsTerritoriesOperationResponse.swift in Sources */,
 				9385A2EB2A9B15A200F96F46 /* SortOrder.swift in Sources */,
+				935852352AA8FAD400F73AD1 /* asset+format.swift in Sources */,
 				9385A45D2A9B15A300F96F46 /* Sorts.swift in Sources */,
 				9385A3B72A9B15A200F96F46 /* ObjectFields.swift in Sources */,
 				9385A4082A9B15A200F96F46 /* DashboardMultiValueCircular.swift in Sources */,
