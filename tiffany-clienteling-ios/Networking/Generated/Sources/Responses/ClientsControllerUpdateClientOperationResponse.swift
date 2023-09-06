@@ -8,6 +8,7 @@ import Foundation
 import Combine
 
 enum ClientsControllerUpdateClientResponses {
+    case status200([RecordUpdateOrCreationIssue])
     case noContentResponse(Void)
     case status400([RecordUpdateOrCreationIssue])
     case unauthorizedError(JSON)
@@ -15,15 +16,3 @@ enum ClientsControllerUpdateClientResponses {
     case status500(RecordUpdateOrCreationInternalServerError)
 }
 
-extension Publisher where Output == ClientsControllerUpdateClientResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, Void> {
-        self.tryMap { response in
-            switch response {
-            case .noContentResponse(let value):
-                return value
-            default:
-                throw DefaultAPIError()
-            }
-        }
-    }
-}

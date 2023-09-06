@@ -49,7 +49,7 @@ public extension NotificationCenterItem {
     ///   - date: The date of the notification.
     ///   - isRead: Whether the notification has been read or not.
     /// - Returns: A new `NotificationCenterItem` fully configured and translated.
-    static func appointmentCreatedByAnotherUser(id: String = UUID().uuidString,
+    static func appointmentCreatedByAnotherUser(id: String,
                                                 clientName: String,
                                                 appointmentID: String,
                                                 date: Date,
@@ -62,6 +62,7 @@ public extension NotificationCenterItem {
                                                             isRead: isRead)
     }
 
+    // swiftlint:disable function_parameter_count
     /// Creates a new `NotificationCenterItem` that  represents a notification of an appointment that was created by another user for this user.
     /// - Parameters:
     ///   - id: the notification ID. This is a stable, unique identifier for this notification.
@@ -73,7 +74,7 @@ public extension NotificationCenterItem {
     ///   - date: The date of the notification.
     ///   - isRead: Whether the notification has been read or not.
     /// - Returns: A new `NotificationCenterItem` fully configured and translated.
-    static func appointmentCancelledByAnotherUser(id: String = UUID().uuidString,
+    static func appointmentCancelledByAnotherUser(id: String,
                                                   clientName: String,
                                                   appointmentID: String,
                                                   appointmentDate: Date,
@@ -131,7 +132,7 @@ public extension NotificationCenterItem {
     ///   - date: The date of the notification.
     ///   - isRead: Whether the notification has been read or not.
     /// - Returns: A new `NotificationCenterItem` fully configured and translated.
-    static func oneToOneAppointmentStartingSoon(id: String = UUID().uuidString,
+    static func oneToOneAppointmentStartingSoon(id: String,
                                                 clientName: String,
                                                 appointmentID: String,
                                                 appointmentDate: Date,
@@ -159,7 +160,12 @@ public extension NotificationCenterItem {
     ///   - date: The date of the notification.
     ///   - isRead: Whether the notification has been read or not.
     /// - Returns: A new `NotificationCenterItem` fully configured and translated.
-    static func oneToManyAppointmentStartingSoon(id: String = UUID().uuidString, clientName: String, appointmentID: String, appointmentDate: Date, date: Date, isRead: Bool) -> NotificationCenterItem {
+    static func oneToManyAppointmentStartingSoon(id: String,
+                                                 clientName: String,
+                                                 appointmentID: String,
+                                                 appointmentDate: Date,
+                                                 date: Date,
+                                                 isRead: Bool) -> NotificationCenterItem {
         let minutes = Calendar.current.dateComponents([.minute], from: Date(), to: appointmentDate).minute ?? 0
         return Self.createAppointmentNotificationCenterItem(id: id,
                                                             title: String(format: Labels.oneToManyAppointmentStartingSoon,
@@ -171,8 +177,12 @@ public extension NotificationCenterItem {
                                                             isRead: isRead)
     }
 
-    // swiftlint:disable:next function_parameter_count
-    private static func createAppointmentNotificationCenterItem(id: String, title: String, clientName: String, appointmentID: String, date: Date, isRead: Bool) -> NotificationCenterItem {
+    private static func createAppointmentNotificationCenterItem(id: String,
+                                                                title: String,
+                                                                clientName: String,
+                                                                appointmentID: String,
+                                                                date: Date,
+                                                                isRead: Bool) -> NotificationCenterItem {
         return NotificationCenterItem(id: id,
                                       icon: .styledImage(identifier: Constants.appointmentsImageIdentifier),
                                       title: title,
@@ -182,7 +192,8 @@ public extension NotificationCenterItem {
                                       date: date,
                                       isRead: isRead,
                                       action: .routeDescriptorProvider(routeDescriptorFactory: { _ in
-            return AppointmentDetailsRouteDescriptor(appointmentId: appointmentID)
+            return AppointmentDetailsRouteDescriptor(appointmentID: appointmentID)
         }, preferredPresentationStyle: .push))
     }
+    // swiftlint:enable function_parameter_count
 }

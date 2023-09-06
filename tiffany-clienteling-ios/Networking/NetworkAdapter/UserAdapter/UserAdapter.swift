@@ -4,16 +4,29 @@ import Foundation
 import Combine
 import MaisonKit
 import FirebaseCrashlytics
+import Moya
+import FirebaseAnalytics
 
 extension NetworkAdapter: UserAdapter {
     func getUserDetails() -> AnyPublisher<MaisonKit.User, ErrorDisplayable> {
         return self.networking.usersControllerFindCurrent()
             .unwrapDefaultSuccessResponse()
-            .handleEvents(receiveOutput: { [weak self] userResponse in
+            .handleEvents(receiveOutput: { userResponse in
                 NetworkAdapter.currentCurrencyCode = userResponse.data.result.user.currencyCode
                 NetworkAdapter.currentStoreCode = userResponse.data.result.store.code
+                NetworkAdapter.userSignature = userResponse.data.result.signature
                 Crashlytics.setMaisonKitKeysAndValues()
-                self?.initCurator()
+                FirebaseAnalytics.Analytics.setUserID(userResponse.data.result.user.email)
+            }, receiveCompletion: { completion in
+                if case .failure(let error) = completion,
+                   let error = error as? MoyaError,
+                   let data = error.response?.data,
+                   let response = try? JSONDecoder().decode(DefaultErrorResponse.self, from: data) {
+                    AlertPresenter.show(title: response.name,
+                                        message: response.errors.first?.message,
+                                        actions: [.confirm(title: "OK")])
+                    
+                }
             })
             .mapToViewModel { response in
                 let user = MaisonKit.User(response.data.result)
@@ -63,4 +76,16 @@ extension Crashlytics {
         ]
         Crashlytics.crashlytics().setCustomKeysAndValues(crashlyticsKeysAndValues)
     }
+}
+// MARK: - Error
+struct DefaultErrorResponse: Codable {
+    let name: String
+    let status: Int
+    let path: String
+    let errors: [ErrorElement]
+}
+
+// MARK: - ErrorElement
+struct ErrorElement: Codable {
+    let path, message, errorCode: String
 }

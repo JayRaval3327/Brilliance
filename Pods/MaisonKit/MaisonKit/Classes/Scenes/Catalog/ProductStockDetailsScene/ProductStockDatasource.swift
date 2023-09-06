@@ -15,7 +15,8 @@ public protocol ProductStockDatasource: AnyObject {
     var stockDetailsSourcePublisher: AnyPublisher<ResultState<StockInformationDisplayable, ErrorDisplayable>, Never> { get }
 
     // MARK: Attributes
-    /// A function to update the selected attributes for a product master. Once the attributes are updated, the expectaion is that a new value will be emitted from any of the attributes
+    /// A function to update the selected attributes for a product master.
+    /// Once the attributes are updated, the expectaion is that a new value will be emitted from any of the attributes
     /// publishers that have updated.
     /// - Parameter newSelectedAttributes: the new set of selected attributes that are selected
     func updateSelectedAttributes(newSelectedAttributes: SelectedProductAttributes)

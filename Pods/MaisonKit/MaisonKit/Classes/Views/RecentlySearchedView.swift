@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct RecentlySearchedData {
     let onRecentlySearchTapped: (String) -> Void
@@ -85,20 +86,8 @@ struct RecentlySearchedView: View {
 
     @ViewBuilder
     private func buildSearchInitial() -> some View {
-        StylableGroup("note") {
-            VStack(alignment: .leading, spacing: 10) {
-                Text(verbatim: Labels.recentlySearchedHelpTitle)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .style("title")
-                Text(verbatim: self.data.recentlySearchedHelpBodyText)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .lineLimit(nil)
-                    .style("body")
-            }
-            .padding(.top, 20)
-            .padding(.bottom, 28)
-            .padding(.horizontal)
-            .style("background")
-        }
+        Note(title: Labels.recentlySearchedHelpTitle,
+             subtitle: self.data.recentlySearchedHelpBodyText)
+        .padding(.horizontal)
     }
 }

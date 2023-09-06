@@ -29,13 +29,6 @@ then change directory to the `Example` directory and run
 bundle exec pod install
 ```
 
-## Authors
-
-- Thomas Carton, thomas.carton.ext@lvmh.com
-- Nehora Sharabi, nehoras@balink.net
-- Shlomo Ariel, shlomoa@balink.net
-- Kerr Marin Miller, kerr.miller.ext@lvmh.com
-
 ## Development
 
 To get started developing for MaisonKit, visit [our getting started guide](https://lvmh-clienteling.github.io/maisonkit-docs/master/getting-started.html)
@@ -46,21 +39,13 @@ To run the tests run `bundle exec fastlane test`
 
 ## Releasing a new version of this pod
 
-The easiest way to release a new version of this pod is via the `release-maisonkit` GitHub action. You can find it in the actions tab: https://github.com/lvmh-clienteling/maisonkit/actions.
-
-### Manually
-
-Make sure the podspec passes validation
-
-`bundle exec pod lib lint --sources='https://github.com/lvmh-clienteling/ios-pod-specs.git,https://github.com/CocoaPods/Specs' --verbose --allow-warnings --private`
-
-Push to the private specs repo
-
-`bundle exec pod repo push lvmh-clienteling MaisonKit.podspec`
+To release a new version of this pod, use the `release-maisonkit` GitHub action. You can find it in the actions tab: https://github.com/lvmh-clienteling/maisonkit/actions.
 
 ## Releasing a new version of the example app to stakeholders
 
-To release a new version of the example app, run the "Distribute" action in GitHub: https://github.com/lvmh-clienteling/maisonkit/actions/workflows/distribution.yml
+Releases of the staging app go out to a limited number of testers every Monday, Wednesday and Friday nights. These releases are automated via GitHub actions. If you would like to be included in these releases, please contact the MaisonKit team.
+
+Releases to production are done via the `Distribute` [GitHub action](https://github.com/lvmh-clienteling/maisonkit/actions/workflows/distribution.yml). Releases are also automated when a new version of MaisonKit is released. This action builds the production configuration of the app, signs it, and uploads it to TestFlight. Once the build has been processed it is released to a small number of stakeholders.
 
 ## License
 

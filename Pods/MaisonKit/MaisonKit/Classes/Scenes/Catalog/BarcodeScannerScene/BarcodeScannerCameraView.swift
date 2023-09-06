@@ -10,7 +10,7 @@ struct BarcodeScannerCameraView: UIViewRepresentable {
     private let onFoundReference: (ProductReference) -> Void
     private let metadataObjectTypes: [AVMetadataObject.ObjectType]
 
-    init(metadataObjectTypes: [AVMetadataObject.ObjectType] = [.ean8, .ean13, .upce],
+    init(metadataObjectTypes: [AVMetadataObject.ObjectType] = .defaultSupportedBarcodes,
          onFound: @escaping (ProductReference) -> Void) {
         self.onFoundReference = onFound
         self.metadataObjectTypes = metadataObjectTypes
@@ -111,8 +111,30 @@ extension ScannerView: AVCaptureMetadataOutputObjectsDelegate {
 
         if let metadataObject = metadataObjects.first {
             guard let readableObject = metadataObject as? AVMetadataMachineReadableCodeObject else { return }
-            guard let stringValue = readableObject.stringValue else { return }
+            guard var stringValue = readableObject.stringValue else { return }
+
+            // UPC-A is an EAN-13 barcode with a zero prefix.
+            // See: https://stackoverflow.com/questions/22767584/ios7-barcode-scanner-api-adds-a-zero-to-upca-barcode-format
+            if metadataObject.type == .ean13 && stringValue.hasPrefix("0") {
+                stringValue = String(stringValue.dropFirst())
+            }
+
             self.onFoundReference?(stringValue)
         }
     }
+}
+
+extension Array where Element == AVMetadataObject.ObjectType {
+    static var defaultSupportedBarcodes: [AVMetadataObject.ObjectType] = [
+        .code128,
+        .code39,
+        .code39Mod43,
+        .code93,
+        .ean13,
+        .ean8,
+        .upce,
+        .init(rawValue: "org.gs1.GS1DataBar"),
+        .init(rawValue: "org.gs1.GS1DataBarLimited"),
+        .init(rawValue: "org.gs1.UPC-A")
+    ]
 }

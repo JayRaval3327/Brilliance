@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct NPSDetailsView: View {
 
@@ -67,8 +68,8 @@ struct NPSDetailsView: View {
                     .padding(.top, 18)
                     .padding(.bottom, 8)
                     .frame(maxWidth: .infinity)
-                BadgeView(title: displayable.source.displayableValue)
-                    .badgeViewStyle(SecondaryBadgeViewStyle(verticalPadding: 3))
+                Tag(title: displayable.source.displayableValue, padded: true)
+                    .tagStyle(.secondary)
                     .padding(.bottom, 10)
                 if let clientID = displayable.clientID {
                     TertiaryButton(buttonData: ButtonData(label: Labels.viewClientProfileLabel,
@@ -91,21 +92,16 @@ struct NPSDetailsView: View {
         }
     }
 
+    @ViewBuilder
     private func buildSummary(with summary: String) -> some View {
-        StylableGroup("note") {
-            Text(Labels.summaryLabel).style("title")
-                .padding(.bottom, 7)
-                .padding(.top, 17)
-            Text(summary).style("body")
-                .padding(.bottom, 14)
-            TertiaryButton(buttonData: ButtonData(label: Labels.viewFullSurveyLabel,
-                                                  icon: "icon-notes",
-                                                  iconPosition: .leading,
-                                                  action: {
-                self.viewModel.didTapViewFullSurvey()
-            }))
-            .padding(.bottom, 17)
-        }
+        Note(title: Labels.summaryLabel, subtitle: summary)
+        TertiaryButton(buttonData: ButtonData(label: Labels.viewFullSurveyLabel,
+                                              icon: "icon-notes",
+                                              iconPosition: .leading,
+                                              action: {
+            self.viewModel.didTapViewFullSurvey()
+        }))
+        .padding(.bottom, 17)
     }
 }
 

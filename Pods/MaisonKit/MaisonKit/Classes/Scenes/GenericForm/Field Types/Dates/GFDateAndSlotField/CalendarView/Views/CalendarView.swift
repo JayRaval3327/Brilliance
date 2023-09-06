@@ -5,6 +5,7 @@ import StylableSwiftUI
 import FSCalendar
 
 /// Styled calendar view. support monthly and weekly mode.
+@available(*, deprecated, message: "Deprecated on version 0.28.0 to favor of MaisonKitUI.CalendarView.")
 public struct CalendarView: View {
 
     private enum Labels {
@@ -36,6 +37,7 @@ public struct CalendarView: View {
     ///   - calendarHeight: Binded calendar height tpo support height animation when expand and collaps the calendar
     ///   - shouldDisableDate: Optional function to decide which date should be disabled
     ///   - isCalendarExpanded: a binding to a boolean indicating whether the calendar is expanded or not. Defaults to `.constant(true)`.
+    @available(*, deprecated, message: "Deprecated on version 0.28.0 to favor of MaisonKitUI.CalendarView.")
     public init(selectedDate date: Binding<Date?> = .constant(nil),
                 calendarHeight: Binding<CGFloat>,
                 shouldDisableDate: ((Date) -> Bool)? = nil,
@@ -63,7 +65,7 @@ public struct CalendarView: View {
                     Spacer()
                     TertiaryButton(buttonData: ButtonData(label: "", icon: "icon-left", action: self.previousWeekOrMonth),
                                    variant: .highlighted)
-                    TertiaryButton(buttonData: ButtonData(label: Labels.todayButtonTitle, action: { self.currentPage = Date() }))
+                    TertiaryButton(buttonData: ButtonData(label: Labels.todayButtonTitle, action: { self.selectedDate = Date() }))
                     TertiaryButton(buttonData: ButtonData(label: "", icon: "icon-right", action: self.nextWeekOrMonth),
                                    variant: .highlighted)
                 }

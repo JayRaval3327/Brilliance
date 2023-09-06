@@ -73,6 +73,8 @@ struct ClientListsControllerFindOne: TargetType {
     }
     ///The list Id to use
     let listId: String
+    ///Clientlist members filtering preference
+    let filters: FiltersQueryParam?
     ///The amount of result to receive in one query.
     let pageSize: Int?
     ///A cursor to keep track of pagination data in case changes were made after fetching results.
@@ -91,14 +93,18 @@ struct ClientListsControllerFindOne: TargetType {
     /// 
     /// Note: If you choose the client view type `classic`, this parameter will be ignored.
     let tabId: String?
+    ///The index of the page to query. Counting starts from 0
+    let pageIndex: Int?
 
-    init(listId: String, pageSize: Int?, cursor: String?, sort: SortKeyValue?, viewType: ClientListsControllerFindOne.ClientListViewTypeParam?, tabId: String?) {
+    init(listId: String, filters: FiltersQueryParam?, pageSize: Int?, cursor: String?, sort: SortKeyValue?, viewType: ClientListsControllerFindOne.ClientListViewTypeParam?, tabId: String?, pageIndex: Int?) {
         self.listId = listId
+        self.filters = filters
         self.pageSize = pageSize
         self.cursor = cursor
         self.sort = sort
         self.viewType = viewType
         self.tabId = tabId
+        self.pageIndex = pageIndex
     }
 
     var headers: [String: String]? {
@@ -122,6 +128,10 @@ struct ClientListsControllerFindOne: TargetType {
         // each parameter individually. So we always format the value beforehand and then pass it into the url encoder
         let queryEncoder = URLQueryEncoder()
         queryEncoder.dateEncodingStrategy = .formatted(DateFormatter.iso8601Full)
+        queryEncoder.encode(self.filters,
+                            forKey: "filters",
+                            explode: true,
+                            isDeepObject: false)
         queryEncoder.encode(self.pageSize,
                             forKey: "pageSize",
                             explode: true,
@@ -140,6 +150,10 @@ struct ClientListsControllerFindOne: TargetType {
                             isDeepObject: false)
         queryEncoder.encode(self.tabId,
                             forKey: "tabId",
+                            explode: true,
+                            isDeepObject: false)
+        queryEncoder.encode(self.pageIndex,
+                            forKey: "pageIndex",
                             explode: true,
                             isDeepObject: false)
         // We pass in empty parameters because they are encoded by URLQueryEncoder

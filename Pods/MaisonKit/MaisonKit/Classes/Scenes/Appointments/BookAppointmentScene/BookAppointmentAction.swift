@@ -6,28 +6,39 @@ public extension MenuAction {
 
     /// Creates a new `MenuAction` that will be used to display the Client 360 book appointment scene
     /// - Parameters:
-    ///   - clientId: The client ID the appointment should booked for
+    ///   - clientID: The client ID the appointment should booked for
     /// - Returns: an instance of `MenuAction` that will return the book appointment scene.
-    static func bookAppointmentAction(clientId: String) -> MenuAction {
+    static func bookAppointmentAction(clientID: String) -> MenuAction {
         let title = MKLocalizedString("client360.actions.book-appointment.title",
                                       comment: "The title of the client 360 action for booking an appointment")
         let action = MenuAction(localizedTitle: title,
                                 imageIdentifier: Self.buildIdentifier(withToken: "icon-calendar"),
                                 preferredPresentationStyle: .modal,
-                                routeDescriptorFactory: { onClose in
-            return BookAppointmentRouteDescriptor(clientId: clientId, onDone: { didSave, viewController in
-                onClose?(viewController)
-                if didSave {
-                    ToastView.show(text: MKLocalizedString("appointments.appointment-booked.toast.title",
-                                                           comment: "The text to show on a toast when an appointment has been successfully booked"),
-                                   style: .success)
-                    if !Features.manager.isEnabled(.enableTimelinePublisherRefreshFromImplementation, defaultValue: true) {
-                        NotificationCenter.default.post(name: .outreachCompletedSuccessfullyNotification, object: clientId)
-                    }
-                }
+                                routeDescriptorFactory: { actionTypeHandler in
+            return BookAppointmentRouteDescriptor(clientID: clientID, onDone: { doneData, viewController in
+                actionTypeHandler.onDone?(viewController)
+                guard let doneData else { return }
+                actionTypeHandler.handleActionType?(self.getClientAwarnessAction(data: doneData))
             })
         })
-
         return action
+    }
+
+    private static func getClientAwarnessAction(data: BookAppointmentDoneData) -> ActionType {
+        return ActionType.routeDescriptorProvider(routeDescriptorFactory: { actionTypeHandler in
+            let descriptor = ClientAwarenessRouteDescriptor(appointmentID: data.appointmentID,
+                                                            clientID: data.clientID,
+                                                            context: .book) { controller in
+                actionTypeHandler.onDone?(controller)
+                actionTypeHandler.handleActionType?(self.getAppointmentDetailsAction(appointmentID: data.appointmentID))
+            }
+            return descriptor
+        }, preferredPresentationStyle: .modal)
+    }
+
+    private static func getAppointmentDetailsAction(appointmentID: String) -> ActionType {
+        return ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
+            return AppointmentDetailsRouteDescriptor(appointmentID: appointmentID, shouldAllowClient360Navigation: false)
+        }, preferredPresentationStyle: .push)
     }
 }

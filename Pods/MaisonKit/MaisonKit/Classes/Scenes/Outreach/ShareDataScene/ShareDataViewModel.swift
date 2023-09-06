@@ -70,11 +70,7 @@ private extension ShareDataViewModel {
             // Call server to create The Interaction
             self.isLoading = true
             let publisher = self.adapter.createInteraction(interaction: interaction)
-            self.outreachHandler.sinkPublisherWhenNeeded(publisher, onDone: { [weak self] result in
-                if !Features.manager.isEnabled(.enableTimelinePublisherRefreshFromImplementation, defaultValue: true), result.isSuccess {
-                    NotificationCenter.default.post(name: .outreachCompletedSuccessfullyNotification,
-                                                    object: interaction.clientId)
-                }
+            self.outreachHandler.sinkPublisherWhenNeeded(publisher, onDone: { [weak self] _ in
                 self?.isLoading = false
                 self?.onDismiss?()
             })

@@ -8,7 +8,7 @@ import Foundation
 
 struct CommonQueryResult: Codable, Equatable {
 
-    let filters: JSON?
+    let filters: FiltersClientList?
     let items: JSON
     let sort: Sort?
 
@@ -18,7 +18,7 @@ struct CommonQueryResult: Codable, Equatable {
         case sort = "sort"
     }
 
-    init(filters: JSON? = nil, items: JSON, sort: Sort? = nil) {
+    init(filters: FiltersClientList? = nil, items: JSON, sort: Sort? = nil) {
         self.filters = filters
         self.items = items
         self.sort = sort
@@ -26,7 +26,7 @@ struct CommonQueryResult: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filters = try container.mkDecodeIfPresent(JSON.self, forKey: .filters)
+        self.filters = try container.mkDecodeIfPresent(FiltersClientList.self, forKey: .filters)
         self.items = try container.mkDecode(JSON.self, forKey: .items)
         self.sort = try container.mkDecodeIfPresent(Sort.self, forKey: .sort)
     }

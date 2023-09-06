@@ -19,7 +19,7 @@ final class MKSearchController: UISearchController, StylableStatusBarController 
     private var cancellables = Set<AnyCancellable>()
     var navBarVariant: String?
     var isPresentedInModalContext: Bool = false
-    var stylistSection: String? { return nil }
+    var stylistSection: String?
 
     var searchBarPlaceholder: String?
 
@@ -33,7 +33,6 @@ final class MKSearchController: UISearchController, StylableStatusBarController 
         self.stylist = stylist
         self.styleContainer = styleContainer
         super.init(searchResultsController: searchResultsController)
-        self.showsSearchResultsController = true
         self.searchBar.returnKeyType = .search
 
         self.stylist.$currentTheme
@@ -45,6 +44,14 @@ final class MKSearchController: UISearchController, StylableStatusBarController 
             }.store(in: &self.cancellables)
     }
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        // `showsSearchResultsController` loads the `view` of the contained controller and
+        // that's not the behaviour we want because it means we send the analytics for the
+        // screen are sent before it is presented.
+        self.showsSearchResultsController = true
+    }
+
     required init?(coder: NSCoder) {
         fatalError("This initializer has not been implemented")
     }
@@ -54,12 +61,11 @@ final class MKSearchController: UISearchController, StylableStatusBarController 
         let navBarGroup: String = StylistIdentifier.buildFullIdentifier(for: "navbar", variant: self.navBarVariant)
         let cancelButtonIdentifier = StylistIdentifier("\(prefix)\(navBarGroup)/button-icon-right/title")
         let attributes: [NSAttributedString.Key: Any] = [
-            .foregroundColor: self.styleContainer.textColor(for: cancelButtonIdentifier),
             .font: self.styleContainer.font(for: cancelButtonIdentifier)
         ].compactMapValues { $0 }
         UIBarButtonItem.appearance(whenContainedInInstancesOf: [MKSearchBar.self])
             .setTitleTextAttributes(attributes, for: .normal)
-
+        self.searchBar.tintColor = self.styleContainer.textColor(for: cancelButtonIdentifier)
         self.searchBar.setImage(self.stylist.uiImage(for: StylistIdentifier("\(prefix)\(navBarGroup)/searchbar/search/icon-search")),
                                 for: .search, state: .normal)
         self.searchBar.setImage(self.stylist.uiImage(for: StylistIdentifier("\(prefix)\(navBarGroup)/searchbar/search/icon-clear")),
@@ -74,11 +80,10 @@ final class MKSearchController: UISearchController, StylableStatusBarController 
                                                                                   attributes: placeholderAttributes)
 
         let searchBarHighlightedTitleIdentifier = StylistIdentifier("\(prefix)\(navBarGroup)/searchbar/search[highlighted]/title")
-        let textAttributes: [NSAttributedString.Key: Any] = [
-            .foregroundColor: self.styleContainer.textColor(for: searchBarHighlightedTitleIdentifier),
-            .font: self.styleContainer.font(for: searchBarHighlightedTitleIdentifier)
-        ].compactMapValues { $0 }
-        self.searchBar.searchTextField.defaultTextAttributes = textAttributes
+        self.searchBar.searchTextField.tintColor = self.styleContainer.textColor(for: searchBarHighlightedTitleIdentifier)
+        // We set a default to .black because setting to `nil` raises an exception
+        self.searchBar.searchTextField.textColor = self.styleContainer.textColor(for: searchBarHighlightedTitleIdentifier) ?? .black
+        self.searchBar.searchTextField.font = self.styleContainer.font(for: searchBarHighlightedTitleIdentifier)
         // When the background of the searchbar is pure white or pure black iOS applies a tint automatically
         // The only reasonable way to remove that tint is by setting the borderStyle to `.none` and then applying
         // manually the border style to the border that we want.
@@ -86,5 +91,9 @@ final class MKSearchController: UISearchController, StylableStatusBarController 
         // TODO: Update the UIKitStyleContainer to be able to extract corner radius too
         self.searchBar.searchTextField.layer.cornerRadius = 10
         self.searchBar.searchTextField.backgroundColor = self.styleContainer.backgroundColor(for: StylistIdentifier("\(prefix)\(navBarGroup)/searchbar/search/background"))
+    }
+
+    var stylistPath: StylistIdentifier.Path {
+        return self.buildPathIdentifier(isModal: self.isPresentedInModalContext)
     }
 }

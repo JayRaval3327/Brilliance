@@ -45,13 +45,15 @@ struct ProductAttributeSelectionView: View {
     }
 
     @ViewBuilder
-    private func buildSelectionList(items: [ProductAttributeItem]) -> some View {
-        SelectionListView(items: items,
-                          selection: self.$viewModel.selectedAttributeItemId,
-                          rowStylistIdentifier: "input",
-                          shouldShowToolbar: self.viewModel.shouldShowToolbar) { item in
-            SelectionListItemView(item: item)
-        }.environment(\.editMode, .constant(.active))
+    private func buildSelectionList(items: [SelectionListItem]) -> some View {
+        StandardSelectionListView(items: items,
+                                  selection: self.$viewModel.selectedAttributeItemId,
+                                  shouldShowToolbar: self.viewModel.shouldShowToolbar,
+                                  isRowEnabled: { item in
+            return item.isEnabled
+        })
+        .style("background")
+        .environment(\.editMode, .constant(.active))
     }
 
     @ViewBuilder

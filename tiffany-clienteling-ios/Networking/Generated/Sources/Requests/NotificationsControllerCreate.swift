@@ -10,14 +10,18 @@ import Moya
 /// @summary Create a notification.
 /// @description Create a notification.
 struct NotificationsControllerCreate: TargetType {
+    let contentType: String
     let createNotificationBody: CreateNotificationBody
 
-    init(createNotificationBody: CreateNotificationBody) {
+    init(contentType: String = "application/json", createNotificationBody: CreateNotificationBody) {
+        self.contentType = contentType
         self.createNotificationBody = createNotificationBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

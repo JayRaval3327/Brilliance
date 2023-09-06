@@ -51,7 +51,7 @@ struct OutreachActionPerformer {
         self.message = message
     }
 
-    // swiftlint:disable:next function_body_length
+    // swiftlint:disable:next function_body_length cyclomatic_complexity
     func performAction() -> InternalOutreachItemContext? {
         let callback: (CancellableResult) -> Void = { result in
             self.showToast(for: result)
@@ -78,6 +78,10 @@ struct OutreachActionPerformer {
             } else {
                 ToastView.show(text: Labels.outreachToastErrorNoEmailTitle, style: .error)
             }
+        case .outlook:
+            let message = self.buildOutreachMessage(callback: callback)
+            let action = OutlookOutreachAction()
+            action.perform(withMessage: message)
         case .lineWorks:
             let message = self.buildOutreachMessage(callback: callback)
             let action = LineWorksOutreachAction()

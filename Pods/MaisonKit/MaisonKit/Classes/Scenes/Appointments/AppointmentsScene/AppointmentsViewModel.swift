@@ -11,21 +11,24 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
         return self.router
     }
     private var cancellables = Set<AnyCancellable>()
+    private var appointmentsCancellable: AnyCancellable?
 
-    @Published var selectedDate: Date?
+    @Published var selectedDate = Date()
+    @Published var availableDateInterval = DateInterval(start: Date().startOfMonth(), end: Date().endOfMonth())
     @Published var scrollToID: UUID?
+    @Published private(set) var activeDates: Set<Date> = []
     @Published private(set) var timelineDisplayable: ResultState<TimelineDisplayable, ErrorDisplayable> = .waiting
-    @Published private(set) var filters: ResultState<[TimelineDisplayable.Filter], ErrorDisplayable> = .waiting
-    let refreshCalendarPublisher = PassthroughSubject<Void, Never>()
+    @Published private(set) var filters: ResultState<[FilterData], ErrorDisplayable> = .waiting
+    @Published private(set) var selectedFilters: SelectedFilters = [:]
 
+    private var scrolledDate: Date?
     private let dateToTimelineDictionary = CurrentValueSubject<Result<AppointmentsList, ErrorDisplayable>?, Error>(nil)
 
     @Inject private var adapter: AppointmentsAdapter
+    @Inject private var notificationsAdapter: NotificationsAdapter
 
     init(router: AppointmentsRouter) {
         self.router = router
-        self.selectedDate = Calendar.autoupdatingCurrent.startOfDay(for: Date())
-
         self.observeTimeline()
         self.observeSelectedDate()
     }
@@ -33,9 +36,6 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
     private func observeTimeline() {
         self.dateToTimelineDictionary
             .compactMap { $0 }
-            .handleEvents(receiveOutput: { [weak self] _ in
-                self?.selectedDate = self?.selectedDate
-            })
             .sink(receiveCompletion: { [weak self] completion in
                 switch completion {
                 case .failure(let error):
@@ -44,93 +44,140 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
                     break
                 }
             }, receiveValue: { [weak self] result in
+                guard let self else { return }
                 switch result {
                 case .failure(let error):
-                    self?.timelineDisplayable = .failed(error)
+                    self.timelineDisplayable = .failed(error)
                 case .success(let appointmentsList):
-                    let sortedKeys = appointmentsList.appointments.keys.sorted(by: {
-                        let calendar = $0.calendar ?? Calendar.autoupdatingCurrent
-                        let secondCalendar = $1.calendar ?? Calendar.autoupdatingCurrent
-                        if calendar != secondCalendar {
-                            // What do we do here?
-                            return false
-                        }
-                        guard let date = calendar.date(from: $0), let date2 = secondCalendar.date(from: $1) else { return false }
-                        return date < date2
-                    })
-                    let allAppointments = sortedKeys.compactMap {
-                        return appointmentsList.appointments[$0]
-                    }
-                    let displayable = allAppointments.reduce(TimelineDisplayable(sections: [], filters: [])) { partialResult, newDisplayable in
-                        return TimelineDisplayable(sections: partialResult.sections + [newDisplayable],
-                                                   filters: appointmentsList.filters)
-                    }
-
-                    self?.timelineDisplayable = .found(displayable)
+                    self.setTimelineDisplayable(appointmentsList)
+                    self.setSelectedDateOnLoad(appointments: appointmentsList)
                 }
             })
             .store(in: &self.cancellables)
     }
 
+    private func setSelectedDateOnLoad(appointments: AppointmentsList) {
+        // Select today by default if possible, otherwise select the first date closest to today in the future
+        let today = Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: .now)
+        if let todaysSection = appointments.appointments[today], !todaysSection.items.isEmpty {
+            if let date = Calendar.autoupdatingCurrent.date(from: today) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                    self.selectedDate = date
+                }
+            }
+        } else {
+            let closestComponent = appointments.appointments
+                .lazy
+                // Sort by the date components
+                .sorted(by: { $0.key < $1.key })
+                // Get the first one that is > today and is not empty
+                .first(where: { $0.key > today && !$0.value.items.isEmpty })
+            if let closestComponent, let date = Calendar.autoupdatingCurrent.date(from: closestComponent.key) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                    self.selectedDate = date
+                }
+            }
+        }
+    }
+
+    private func setTimelineDisplayable(_ appointmentsList: AppointmentsList) {
+        let sortedKeys = appointmentsList.appointments.keys.sorted(by: {
+            let calendar = $0.calendar ?? Calendar.autoupdatingCurrent
+            let secondCalendar = $1.calendar ?? Calendar.autoupdatingCurrent
+            if calendar != secondCalendar {
+                // What do we do here?
+                return false
+            }
+            guard let date = calendar.date(from: $0), let date2 = secondCalendar.date(from: $1) else { return false }
+            return date < date2
+        })
+
+        self.activeDates = Set(appointmentsList.appointments.compactMap { key, value in
+            if value.items.isEmpty { return nil }
+            let calendar = key.calendar ?? Calendar.autoupdatingCurrent
+            return calendar.date(from: key)
+        })
+
+        if let startDateComponents = sortedKeys.first,
+           let endDateComponents = sortedKeys.last,
+           let startDate = (startDateComponents.calendar ?? .autoupdatingCurrent).date(from: startDateComponents),
+           let endDate = (endDateComponents.calendar ?? .autoupdatingCurrent).date(from: endDateComponents) {
+            self.availableDateInterval = DateInterval(start: startDate, end: endDate)
+        }
+
+        let allAppointments = sortedKeys
+            .compactMap {
+                return appointmentsList.appointments[$0]
+            }
+
+        let displayable = allAppointments.reduce(TimelineDisplayable(sections: [], filters: [])) { partialResult, newDisplayable in
+            return TimelineDisplayable(sections: partialResult.sections + [newDisplayable],
+                                       filters: [])
+        }
+
+        self.timelineDisplayable = .found(displayable)
+    }
+
     private func observeSelectedDate() {
         self.$selectedDate
-            .compactMap { $0 }
-            .removeDuplicates()
-            .setFailureType(to: Error.self)
-            .combineLatest(self.dateToTimelineDictionary.compactMap { $0 })
+            // Only listen to dates that are not nil
+            .compactMap { date -> Date? in date }
+            // We don't want to change the selected date if this is called as a result of user scrolling
+            .filter { [weak self] date in date != self?.scrolledDate }
+            // Use the main queue as we are going to animate the scroll to the ID we want
             .receive(on: DispatchQueue.main)
-            .sink(receiveCompletion: { _ in },
-                  receiveValue: { [weak self] selectedDate, result in
-                let components = Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: selectedDate)
-                guard let appointmentsList = result.value, let displayable = appointmentsList.appointments[components] else { return }
+            // Find the section we want to scroll to and scroll to it
+            .sink(receiveValue: { [weak self] selectedDate in
+                let components = Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: selectedDate.midnightDate())
+                guard let appointmentsList = self?.dateToTimelineDictionary.value?.value else { return }
+                guard let displayable = appointmentsList.appointments[components] else { return }
                 self?.scrollToID = displayable.id
+                self?.scrolledDate = selectedDate
             })
             .store(in: &self.cancellables)
     }
 
-    func fetchTimelineDetails() {
-        self.adapter.getAppointments().handleEvents(receiveSubscription: { [weak self] _ in
-            self?.timelineDisplayable = .loading(nil)
-            self?.filters = .loading(nil)
-        })
-        .sink { [weak self] completion in
-            switch completion {
-            case .failure(let error):
-                self?.timelineDisplayable = .failed(ErrorDisplayable(error))
-            case .finished:
-                break
+    func fetchTimelineDetails(newFilters: SelectedFilters = [:]) {
+        self.appointmentsCancellable = self.adapter.getAppointments(selectedFilters: newFilters)
+            .handleEvents(receiveSubscription: { [weak self] _ in
+                self?.timelineDisplayable = .loading(nil)
+                self?.filters = .loading(nil)
+            })
+            .sink { [weak self] completion in
+                switch completion {
+                case .failure(let error):
+                    self?.timelineDisplayable = .failed(ErrorDisplayable(error))
+                case .finished:
+                    break
+                }
+            } receiveValue: { [weak self] componentsResult in
+                self?.dateToTimelineDictionary.send(componentsResult)
+                self?.filters = .found(componentsResult.value?.filters ?? [])
+                self?.selectedFilters = componentsResult.value?.selectedFilters ?? [:]
             }
-        } receiveValue: { [weak self] componentsResult in
-            self?.dateToTimelineDictionary.send(componentsResult)
-            self?.refreshCalendarPublisher.send(())
-            self?.filters = .found(componentsResult.value?.filters ?? [])
-        }.store(in: &self.cancellables)
     }
 
     func presentBookAppointment() {
-        self.router.presentBookAppointment()
+        self.notificationsAdapter.hasNotificationsPermissions(completion: { [weak self] hasPermissions in
+            if hasPermissions {
+                self?.router.presentBookAppointment()
+            } else {
+                self?.router.presentNotificationPermissions(onDone: { cancelled in
+                    if !cancelled {
+                        self?.router.presentBookAppointment()
+                    }
+                })
+            }
+        })
     }
 
     func didTapFilter() {
-        self.router.presentAppointmentsFilters(filters: [
-              FilterData(title: "Filter 1",
-                         icon: nil,
-                         pluralTitleFormat: "Filter 1",
-                         viewBuilder: .textFilter(TextFilter(id: UUID().uuidString,
-                                                             filterItems: [
-                                                              TextFilterView.Item(displayName: "Value 1",
-                                                                                  value: "value-1"),
-                                                              TextFilterView.Item(displayName: "Value 2",
-                                                                                  value: "value-2"),
-                                                              TextFilterView.Item(displayName: "Value 3",
-                                                                                  value: "value-3")
-                                                             ])))
-          ],
-                                                 selectedFilters: [:],
-                                                 onDone: { newFilters in
-              // TODO
-              print("Request appointments again", newFilters)
-          })
+        self.router.presentAppointmentsFilters(filters: self.filters.value ?? [],
+                                               selectedFilters: self.selectedFilters,
+                                               onDone: { newFilters in
+            // Get appointments again
+            self.fetchTimelineDetails(newFilters: newFilters)
+        })
     }
 
     func onSelectTimelineEntry(_ entry: TimelineDisplayable.Entry) {
@@ -139,13 +186,23 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
     }
 
     func shouldDisableDate(_ date: Date) -> Bool {
-        // We disable a date if
-        let components = Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: date)
-        // There are no results yet
-        guard let result = self.dateToTimelineDictionary.value?.value else { return true }
-        // The results don't contain the components we're looking for
-        guard let component = result.appointments[components] else { return true }
-        // or the component's displayable has no entries
-        return component.items.isEmpty
+        let midnight = date.midnightDate()
+        return !self.activeDates.contains(midnight)
+    }
+
+    // To be used only from the view, when the selected date changes
+    func updateSelectedDateOnCalendar(sectionID: UUID) {
+        guard let appointments = self.dateToTimelineDictionary.value?.value?.appointments else { return }
+        // We set the latest programmatic scrolled-to-date so we can filter out the auto-scroll
+        // behaviour when the user is manually scrolling the appointments list.
+        let element = appointments.first(where: { _, value in
+            value.id == sectionID
+        })?.key
+
+        guard let date = element.map({ Calendar.autoupdatingCurrent.date(from: $0) }) else { return }
+        self.scrolledDate = date
+        if let date {
+            self.selectedDate = date
+        }
     }
 }

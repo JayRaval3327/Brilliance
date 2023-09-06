@@ -41,10 +41,10 @@ public extension MenuAction {
                           imageIdentifier: iconIdentifier,
                           preferredPresentationStyle: presentationStyle,
                           isEnabled: isEnabled,
-                          routeDescriptorFactory: { onClose in
+                          routeDescriptorFactory: { actionTypeHandler in
             let navigationTitle = MKLocalizedString("pay-by-link.create-order.navigation-bar.title",
                                                     comment: "The title of the pay by link navigation bar")
-            return PBLCreateOrderDescriptor(data: payByLinkData, title: navigationTitle, onClose: onClose)
+            return PBLCreateOrderDescriptor(data: payByLinkData, title: navigationTitle, onClose: actionTypeHandler.onDone)
         })
     }
 

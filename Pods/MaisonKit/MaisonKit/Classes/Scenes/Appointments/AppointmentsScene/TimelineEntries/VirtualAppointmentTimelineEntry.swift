@@ -12,6 +12,7 @@ public extension ImageSource {
 
 public extension TimelineDisplayable.Entry {
 
+    // swiftlint:disable function_parameter_count
     /// Creates a new `TimelineDisplayable.Entry` pre-configured for a virtual appointment entry
     /// - Parameters:
     ///   - appointmentID: the ID of the appointment. This should be unique.
@@ -22,7 +23,6 @@ public extension TimelineDisplayable.Entry {
     ///   - appointmentCategory: the appointment category; this is usually the theme of the appointment e.g. Customer Care. This should be localised.
     ///   - advisorName: the name of the advisor that will host this appointment
     /// - Returns: a new `TimelineDisplayable.Entry` configured for virtual appointments
-    // swiftlint:disable:next function_parameter_count
     static func virtualAppointmentTimelineEntry(appointmentID: String,
                                                 typeIcon: ImageSource,
                                                 startTime: Date,
@@ -39,13 +39,15 @@ public extension TimelineDisplayable.Entry {
                                                                                         appointmentCategory: appointmentCategory,
                                                                                         advisorName: advisorName),
                                          action: .routeDescriptorProvider(routeDescriptorFactory: { _ in
-            return AppointmentDetailsRouteDescriptor(appointmentId: appointmentID)
+            return AppointmentDetailsRouteDescriptor(appointmentID: appointmentID)
         }))
     }
+    // swiftlint:enable function_parameter_count
 }
 
 private extension TimelineEntryCellProvider {
 
+    // swiftlint:disable function_parameter_count
     /// Creates a `TimelineEntryCellProvider` pre-configured for a virtual appointment entry
     /// - Parameters:
     ///   - typeIcon: the virtual appointment type icon. usually will be `ImageSource.virtualAppointmentVideoIcon` or `ImageSource.virtualAppointmentPhoneCallIcon`
@@ -55,7 +57,6 @@ private extension TimelineEntryCellProvider {
     ///   - appointmentCategory: the appointment category; this is usually the theme of the appointment e.g. Customer Care
     ///   - advisorName: the name of the advisor that will host this appointment
     /// - Returns: a new `TimelineEntryCellProvider` configured for virtual appointments
-    // swiftlint:disable:next function_parameter_count
     static func virtualAppointmentTimelineEntry(typeIcon: ImageSource,
                                                 startTime: Date,
                                                 endTime: Date,
@@ -71,6 +72,7 @@ private extension TimelineEntryCellProvider {
                                             appointmentCategory: appointmentCategory)
         }
     }
+    // swiftlint:enable function_parameter_count
 }
 
 private struct VirtualAppointmentTimelineEntry: View {

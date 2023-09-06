@@ -44,7 +44,8 @@ public struct NotificationCenterRow: Identifiable {
                                                  title: item.title,
                                                  subtitles: item.subtitles,
                                                  date: item.date,
-                                                 isRead: isRead)
+                                                 isRead: isRead,
+                                                 action: item.action)
             return NotificationCenterItemView(notification: newItem)
         },
                   action: item.action,

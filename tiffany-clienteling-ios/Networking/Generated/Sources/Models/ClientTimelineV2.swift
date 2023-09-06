@@ -10,10 +10,12 @@ struct ClientTimelineV2: Codable, Equatable {
 
     enum ClientTimelineV2Timeline: Codable, Equatable {
         case timelineAppointmentEntry(TimelineAppointmentEntry)
+        case timelineBirthday(TimelineBirthday)
         case timelineCaseEntry(TimelineCaseEntry)
         case timelineInteractionEntry(TimelineInteractionEntry)
         case timelineNewsletterEntry(TimelineNewsletterEntry)
         case timelineNpsEntry(TimelineNpsEntry)
+        case timelineOpportunityEntry(TimelineOpportunityEntry)
         case timelineTransactionEntry(TimelineTransactionEntry)
 
         enum CodingKeys: String, CodingKey {
@@ -26,6 +28,8 @@ struct ClientTimelineV2: Codable, Equatable {
             switch discriminator {
                 case "appointment":
                     self = try .timelineAppointmentEntry(TimelineAppointmentEntry(from: decoder))
+                case "birthday":
+                    self = try .timelineBirthday(TimelineBirthday(from: decoder))
                 case "case":
                     self = try .timelineCaseEntry(TimelineCaseEntry(from: decoder))
                 case "interaction":
@@ -34,6 +38,8 @@ struct ClientTimelineV2: Codable, Equatable {
                     self = try .timelineNewsletterEntry(TimelineNewsletterEntry(from: decoder))
                 case "nps":
                     self = try .timelineNpsEntry(TimelineNpsEntry(from: decoder))
+                case "opportunity":
+                    self = try .timelineOpportunityEntry(TimelineOpportunityEntry(from: decoder))
                 case "transaction":
                     self = try .timelineTransactionEntry(TimelineTransactionEntry(from: decoder))
                 default:
@@ -46,6 +52,8 @@ struct ClientTimelineV2: Codable, Equatable {
             switch self {
                 case .timelineAppointmentEntry(let wrapped):
                     try wrapped.encode(to: encoder)
+                case .timelineBirthday(let wrapped):
+                    try wrapped.encode(to: encoder)
                 case .timelineCaseEntry(let wrapped):
                     try wrapped.encode(to: encoder)
                 case .timelineInteractionEntry(let wrapped):
@@ -53,6 +61,8 @@ struct ClientTimelineV2: Codable, Equatable {
                 case .timelineNewsletterEntry(let wrapped):
                     try wrapped.encode(to: encoder)
                 case .timelineNpsEntry(let wrapped):
+                    try wrapped.encode(to: encoder)
+                case .timelineOpportunityEntry(let wrapped):
                     try wrapped.encode(to: encoder)
                 case .timelineTransactionEntry(let wrapped):
                     try wrapped.encode(to: encoder)

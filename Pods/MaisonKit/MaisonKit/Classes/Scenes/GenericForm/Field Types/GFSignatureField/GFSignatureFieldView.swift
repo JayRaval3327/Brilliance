@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct GFSignatureFieldView: View {
     @Binding var signatureImage: UIImage?

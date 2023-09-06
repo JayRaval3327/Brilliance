@@ -3,7 +3,7 @@
 import Foundation
 import SwiftUI
 
-extension EnvironmentValues {
+public extension EnvironmentValues {
     var isLoading: Bool {
         get { self[Bool.self] }
         set { self[Bool.self] = newValue }

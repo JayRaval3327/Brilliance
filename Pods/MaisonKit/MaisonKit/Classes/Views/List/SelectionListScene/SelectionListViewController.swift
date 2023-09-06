@@ -6,11 +6,6 @@ import Combine
 
 public final class SelectionListViewController: StylableViewController<SelectionListSceneView> {
 
-    private enum Labels {
-        static let navigationBarCancelButtonTitle = MKLocalizedString("selection-list.navigationBar.leading.cancel",
-                                                                      comment: "Title for the navigation bar button that cancel a selection list")
-    }
-
     var viewModel: SelectionListViewModel! {
         didSet {
             self.childView = SelectionListSceneView(viewModel: self.viewModel)
@@ -38,6 +33,6 @@ public final class SelectionListViewController: StylableViewController<Selection
     }
 
     private func createDismissBarButton(onDismiss: @escaping () -> Void) {
-        self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.navigationBarCancelButtonTitle), action: onDismiss))
+        self.setLeftBarButtonItem(NavigationButton(title: .text(SelectionListLabels.navigationBarCancelButtonTitle), action: onDismiss))
     }
 }

@@ -12,19 +12,22 @@ struct BaseInteraction: Codable, Equatable {
     let advisorStore: Store
     let clientId: String
     let id: String
+    let reason: String?
 
     enum CodingKeys: String, CodingKey {
         case advisorName = "advisorName"
         case advisorStore = "advisorStore"
         case clientId = "clientId"
         case id = "id"
+        case reason = "reason"
     }
 
-    init(advisorName: String, advisorStore: Store, clientId: String, id: String) {
+    init(advisorName: String, advisorStore: Store, clientId: String, id: String, reason: String? = nil) {
         self.advisorName = advisorName
         self.advisorStore = advisorStore
         self.clientId = clientId
         self.id = id
+        self.reason = reason
     }
 
     init(from decoder: Decoder) throws {
@@ -33,5 +36,6 @@ struct BaseInteraction: Codable, Equatable {
         self.advisorStore = try container.mkDecode(Store.self, forKey: .advisorStore)
         self.clientId = try container.mkDecode(String.self, forKey: .clientId)
         self.id = try container.mkDecode(String.self, forKey: .id)
+        self.reason = try container.mkDecodeIfPresent(String.self, forKey: .reason)
     }
 }

@@ -4,9 +4,11 @@ import Foundation
 import SwiftUI
 import StylableSwiftUI
 
+// swiftlint:disable line_length
 /// A style for `BadgeView` that only shows the title with a `tag-primary` stylable group
+@available(*, deprecated, message: "Deprecated on version 0.26.0. `PrimaryBadgeViewStyle` has been deprecated in favor of `MaisonKitUI.PrimaryTagStyle` while using `MaisonKitUI.Tag`.")
 public struct PrimaryBadgeViewStyle: BadgeViewStyle {
-
+// swiftlint:enable line_length
     /// A variant to apply to the badge
     /// The final group will be `tag-primary[variant]` if there is a variant, or `tag-primary` if there is no variant.
     public let variant: String?
@@ -32,9 +34,11 @@ public struct PrimaryBadgeViewStyle: BadgeViewStyle {
     }
 }
 
+// swiftlint:disable line_length
 /// A style for `BadgeView` that only shows the title with a `tag-secondary` stylable group
+@available(*, deprecated, message: "Deprecated on version 0.26.0. `SecondaryBadgeViewStyle` has been deprecated in favor of `MaisonKitUI.SecondaryTagStyle` while using `MaisonKitUI.Tag`.")
 public struct SecondaryBadgeViewStyle: BadgeViewStyle {
-
+// swiftlint:enable line_length
     /// A variant to apply to the badge
     /// The final group will be `tag-secondary[variant]` if there is a variant, or `tag-secondary` if there is no variant.
     public let variant: String?

@@ -3,6 +3,7 @@
 import Foundation
 import Combine
 import Biodag
+import SwiftUI
 
 /// The view model used in the product details screen.
 /// This view model Is responsible for retrieving the product details
@@ -32,6 +33,16 @@ final class ProductDetailsViewModel: ObservableObject {
 
     private let router: ProductDetailsRouter
 
+    let isSaveImageOnPDPEnabled = Features.manager.isEnabled(.saveImagesOnPDP)
+
+    func generateMenuActionsWith(for selectedImageIndex: Binding<Int>, with displayable: ProductDetailsDisplayable) -> [MenuAction] {
+        let selectedImage: URL? = displayable.context.mediaItems.carouselItems[selectedImageIndex.wrappedValue].url
+        let carouselUrls: [URL] = displayable.context.mediaItems.carouselItems.compactMap { $0.url }
+        return [selectedImage != nil ? .saveMediaToGalleryMenuAction(mediaURL: selectedImage!) : nil,
+                !carouselUrls.isEmpty ? .saveAllMediasToGalleryMenuAction(mediasURL: carouselUrls) : nil
+        ].compactMap {$0}
+    }
+
     fileprivate init(context: ProductDetailsInitialisationContext, router: ProductDetailsRouter) {
         self.context = context
         self.router = router
@@ -53,10 +64,12 @@ final class ProductDetailsViewModel: ObservableObject {
                 self?.fetchProductDetails(attributes: newAttributes)
             }.store(in: &self.cancellables)
 
-        self.curatorAdaper.getProductsPublisher()
-            .receive(on: DispatchQueue.main)
-            .compactMap { [weak self] _ in return self?.detailsDisplayable.value?.actions() }
-            .assign(to: &self.$availableActions)
+        if Features.manager.isEnabled(.productCurator) {
+            self.curatorAdaper.getProductsPublisher()
+                .receive(on: DispatchQueue.main)
+                .compactMap { [weak self] _ in return self?.detailsDisplayable.value?.actions() }
+                .assign(to: &self.$availableActions)
+        }
 
         self.$detailsDisplayable
             .compactMap { $0.value?.actions() }

@@ -3,6 +3,8 @@
 import Foundation
 
 public extension FlagName {
-    /// The flag to enable virtualConsultation
+    /// The flag to enable appointment booking.
     static let bookAnAppointment: FlagName = "bookAnAppointment"
+    /// The flag to show/hide unassigned appointments.
+    static let showUnassignedAppointment: FlagName = "showUnassignedAppointment"
 }

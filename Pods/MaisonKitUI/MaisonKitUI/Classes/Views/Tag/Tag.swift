@@ -12,6 +12,28 @@ public struct Tag: View {
 
     @Environment(\.tagStyle) private var style
 
+    /// This is used to create either one of the two type of `Tag` UI element.
+    public enum Display {
+        /// Display a `Tag` composed of an icon.
+        case icon(_ source: ImageSource)
+        /// Display a `Tag` composed of text.
+        case text(_ name: String, _ padded: Bool = false, _ variant: TagVariant? = nil)
+    }
+
+    /// Describe a `Tag` UI element.
+    public struct Item: Identifiable {
+        public let id = UUID()
+        /// The display configuration to represent a `Tag`
+        public let display: Display
+
+        /// Creates a new Iterable value representing a `Tag`
+        /// - Parameter display: Used to choose one of the two configuration available for a `Tag`
+        public init(display: Display) {
+            /// The display configuration to represent a `Tag`
+            self.display = display
+        }
+    }
+
     /// Creates a new `Tag`.
     /// - Parameters:
     ///   - title: The title to use in this tag
@@ -59,6 +81,32 @@ struct Tag_Previews: PreviewProvider {
                 Tag(title: "highlighted", variant: .highlighted).tagStyle(.secondary)
                 Tag(title: "Padded", padded: true).tagStyle(.secondary)
                 Tag(title: "Pad + High", padded: true, variant: .highlighted).tagStyle(.secondary)
+            }
+            HStack {
+                Tag(title: "Tertiary").tagStyle(.tertiary)
+                Tag(title: "highlighted", variant: .highlighted).tagStyle(.tertiary)
+                Tag(title: "Padded", padded: true).tagStyle(.tertiary)
+                Tag(title: "Pad + High", padded: true, variant: .highlighted).tagStyle(.tertiary)
+            }
+            HStack {
+                Tag(title: "Quaternary").tagStyle(.quaternary)
+                Tag(title: "highlighted", variant: .highlighted).tagStyle(.quaternary)
+                Tag(title: "Padded", padded: true).tagStyle(.quaternary)
+                Tag(title: "Pad + High", padded: true, variant: .highlighted).tagStyle(.quaternary)
+            }
+            HStack {
+                Tag(title: "Available", variant: "available")
+                    .tagStyle(.status())
+                Tag(title: "On Demand", variant: "on-demand")
+                    .tagStyle(.status())
+                Tag(title: "Out Of Stock", variant: "out-of-stock")
+                    .tagStyle(.status())
+            }
+            HStack {
+                Tag(title: "Pink")
+                    .tagStyle(.status(indicatorColor: .pink))
+                Tag(title: "Variant and color", variant: "out-of-stock")
+                    .tagStyle(.status(indicatorColor: .pink))
             }
             HStack {
                 Tag(icon: .system(name: "globe.europe.africa")).tagStyle(.primaryIcon)

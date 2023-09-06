@@ -2,17 +2,33 @@
 
 import Combine
 
+struct CalendarSlotsSection: Identifiable {
+    let id: String
+    let title: String
+    let slots: [CalendarSlot]
+}
+
 final class CalendarAndSlotsViewModel: ObservableObject {
-    @Published var selectedDate: Date?
-    @Published var selectedSlot: CalendarSlot?
-    @Published var selectedDateAndSlot: DateAndSlot?
+
+    private enum Labels {
+        static let morningLabel = MKLocalizedString("calendar.slots.morning.title",
+                                                    comment: "The morning section title to mention the avaliable morning slots in the calendar")
+        static let afternoonLabel = MKLocalizedString("calendar.slots.afternoon.title",
+                                                      comment: "The afternoon section title to mention the avaliable afternoon slots in the calendar")
+    }
+
     let pageTitle: String
     let getAvailableSlots: (Date) -> [CalendarSlot]
     let shouldDisableDate: ((Date) -> Bool)?
     let onDismiss: () -> Void
     private let _onDone: (DateAndSlot?) -> Void
 
-    private(set) var availableSlots: [CalendarSlot] = []
+    /// `selectedSlots` represents the currently selected calendar slots.
+    @Published var selectedSlots: [CalendarSlot] = []
+    @Published var selectedDate: Date = Date()
+    private var selectedDateAndSlot: DateAndSlot?
+
+    private(set) var availableSlots: [CalendarSlotsSection] = []
     private var cancellables = Set<AnyCancellable>()
 
     init(selectedDateAndSlot: DateAndSlot?,
@@ -21,39 +37,116 @@ final class CalendarAndSlotsViewModel: ObservableObject {
          shouldDisableDate: ((Date) -> Bool)?,
          onDismiss: @escaping () -> Void,
          onDone: @escaping ((DateAndSlot?) -> Void)) {
-        self.selectedDate = selectedDateAndSlot?.date
-        self.selectedSlot = selectedDateAndSlot?.slot
-        self.selectedDateAndSlot = selectedDateAndSlot
         self.pageTitle = pageTitle
         self.getAvailableSlots = getAvailableSlots
         self.shouldDisableDate = shouldDisableDate
         self.onDismiss = onDismiss
         self._onDone = onDone
 
-        self.$selectedDate.sink { [weak self] date in
-            self?.setAvailableSlots(for: date)
-        }.store(in: &self.cancellables)
+        self.$selectedDate
+            .map { $0.midnightDate() }
+            .sink { [weak self] date in
+                self?.setAvailableSlots(for: date)
+            }.store(in: &self.cancellables)
 
-        self.$selectedSlot.sink { [weak self] slot in
-            self?.setSelectedDateAndSlot(for: slot)
-        }.store(in: &self.cancellables)
+        self.selectedDate = selectedDateAndSlot?.date ?? Calendar.current.startOfDay(for: Date())
+        self.selectedDateAndSlot = selectedDateAndSlot
+        self.setDefaultSelectedSlots()
+    }
+
+     private func setDefaultSelectedSlots() {
+        guard let selectedDateAndSlot else { return }
+        self.selectedSlots = self.availableSlots.flatMap { $0.slots }.filter { slot in
+            (slot.startTime >= selectedDateAndSlot.slot.startTime) && (slot.endTime <= selectedDateAndSlot.slot.endTime)
+        }
     }
 
     func onDone() {
-        self._onDone(self.selectedDateAndSlot)
+        if self.selectedDateAndSlot?.date == self.selectedDate {
+            self._onDone(self.selectedDateAndSlot)
+        } else {
+            self._onDone(nil)
+        }
     }
 
     private func setAvailableSlots(for date: Date?) {
-        if let date = date {
-            self.availableSlots = self.getAvailableSlots(date)
+        guard let date else { return }
+
+        var slots = self.getAvailableSlots(date)
+        slots.sort { $0.startTime < $1.startTime }
+        let afternoon = date.addingTimeInterval(12*60*60)
+        let morningSlots: [CalendarSlot]
+        let afternoonSlots: [CalendarSlot]
+
+        if let afternoonIndex = slots.firstIndex(where: { $0.startTime >= afternoon }) {
+            if afternoonIndex == 0 {
+                morningSlots = []
+                afternoonSlots = slots
+            } else {
+                morningSlots = Array(slots.prefix(afternoonIndex))
+                afternoonSlots = Array(slots.suffix(slots.count - afternoonIndex))
+            }
+        } else {
+            morningSlots = slots
+            afternoonSlots = []
         }
+
+        var sections: [CalendarSlotsSection] = []
+        if !morningSlots.isEmpty {
+            sections.append(CalendarSlotsSection(id: "morning",
+                                                 title: Labels.morningLabel,
+                                                 slots: morningSlots))
+        }
+        if !afternoonSlots.isEmpty {
+            sections.append(CalendarSlotsSection(id: "afternoon",
+                                                 title: Labels.afternoonLabel,
+                                                 slots: afternoonSlots))
+        }
+
+        self.availableSlots = sections
     }
 
-    private func setSelectedDateAndSlot(for slot: CalendarSlot?) {
-        if let slot = slot, let date = self.selectedDate {
-            self.selectedDateAndSlot = .init(date: date, slot: slot)
+    private func setSelectedDateAndSlot() {
+        self.selectedSlots.sort { $0.startTime < $1.startTime }
+        if let firstSlot = self.selectedSlots.first,
+            let lastSlot = self.selectedSlots.last {
+            let selectedSlot = CalendarSlot(startTime: firstSlot.startTime, endTime: lastSlot.endTime)
+            self.selectedDateAndSlot = .init(date: self.selectedDate, slot: selectedSlot)
         } else {
             self.selectedDateAndSlot = nil
         }
+    }
+
+    func toggleSlotSelection(_ slot: CalendarSlot) {
+        if self.selectedSlots.contains(slot) {
+            self.handleDeselection(slot)
+        } else {
+            self.handleSelection(slot)
+        }
+    }
+
+    private func handleDeselection(_ slot: CalendarSlot) {
+        if let firstSlot = self.selectedSlots.first, let lastSlot = self.selectedSlots.last {
+            if slot == firstSlot || slot == lastSlot {
+                self.selectedSlots.removeAll { $0 == slot }
+            } else {
+                self.selectedSlots = [slot]
+            }
+        }
+        self.setSelectedDateAndSlot()
+    }
+
+    private func handleSelection(_ slot: CalendarSlot) {
+        if let firstSlot = self.selectedSlots.first, let lastSlot = self.selectedSlots.last {
+            if slot.startTime != lastSlot.endTime && slot.endTime != firstSlot.startTime {
+                self.selectedSlots.removeAll()
+            }
+        }
+        self.selectedSlots.append(slot)
+        self.setSelectedDateAndSlot()
+    }
+
+    func isFirstOrLastSelectedSlot(slot: CalendarSlot) -> Bool {
+        return slot == self.selectedSlots.first || slot == self.selectedSlots.last
     }
 }

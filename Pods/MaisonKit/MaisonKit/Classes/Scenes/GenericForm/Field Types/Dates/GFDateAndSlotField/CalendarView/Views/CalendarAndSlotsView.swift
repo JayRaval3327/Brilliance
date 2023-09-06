@@ -1,75 +1,118 @@
 // Copyright © 2021 LVMH. All rights reserved.
 
 import SwiftUI
+import MaisonKitUI
 
 /// Styled calendar and slots view. support monthly and weekly mode.
-public struct CalendarAndSlotsView: View {
+struct CalendarAndSlotsView: View {
 
     private enum Labels {
         static let emptyTitle = MKLocalizedString("calendar.slots.empty.title",
                                                   comment: "Empty view title when there are no calendar slots available")
         static let emptySubtitle = MKLocalizedString("calendar.slots.empty.subtitle",
                                                      comment: "Empty view subtitle when there are no calendar slots available")
+        static let busy = MKLocalizedString("calendar.slots.tag.busy",
+                                           comment: "This text is shown in a time slot element and tells in a word the user that the sellor is already busy on that specific slot")
+        static let todayButtonTitle = MKLocalizedString("calendar.todayButton.title",
+                                                        comment: "Title for today button in calendar view")
     }
 
-    @State private var calendarHeight: CGFloat = 300
-    @Binding private var selectedDate: Date?
-    @Binding private var selectedSlot: CalendarSlot?
-    private let availableSlots: [CalendarSlot]
-    private let shouldDisableDate: ((Date) -> Bool)?
+    @ObservedObject private var viewModel: CalendarAndSlotsViewModel
 
-    /// Creates an instance of `CalendarAndSlotsView`
-    /// - Parameters:
-    ///   - selectedDate: Binded date to be selected on the calendar
-    ///   - selectedSlot: Binded calendar slot to be selected
-    ///   - availableSlots: Available slots to be shown on a specific date
-    ///   - shouldDisableDate: Optional function to decide which date should be disabled
-    public init(selectedDate: Binding<Date?>,
-                selectedSlot: Binding<CalendarSlot?>,
-                availableSlots: [CalendarSlot],
-                shouldDisableDate: ((Date) -> Bool)? = nil) {
-        self._selectedDate = selectedDate
-        self._selectedSlot = selectedSlot
-        self.availableSlots = availableSlots
-        self.shouldDisableDate = shouldDisableDate
+    @State private var isWeek: Bool = true
+    private let availableDateInterval = DateInterval(start: Date().adding(days: -7), end: Date().adding(days: 49))
+
+    public init(viewModel: CalendarAndSlotsViewModel) {
+        self.viewModel = viewModel
     }
 
-    public var body: some View {
+    var body: some View {
         VStack(spacing: 0) {
-            CalendarView(selectedDate: self.$selectedDate,
-                         calendarHeight: self.$calendarHeight,
-                         shouldDisableDate: self.shouldDisableDate)
-                .addStyledRowDivider()
-                .padding(.top)
-                .padding(.horizontal)
-            if self.availableSlots.isEmpty {
+            self.buildCalendar()
+            if self.viewModel.availableSlots.isEmpty {
                 AuxiliaryView(viewModel: AuxiliaryViewModel(imageSource: .styledImage(identifier: "icon-lrg-appointment-booking"),
                                                             title: Labels.emptyTitle,
                                                             subtitle: Labels.emptySubtitle))
             } else {
                 ScrollView {
-                    LazyVStack(spacing: 10) {
-                        ForEach(self.availableSlots) { slot in
-                            self.buildSlot(slot: slot)
+                    self.buildSlots().background {
+                        GeometryReader { proxy in
+                            Color.clear
+                                .onChange(of: proxy.frame(in: .named("scrollViewSpace")), perform: { _ in
+                                    if self.isWeek {
+                                        self.isWeek = true
+                                    }
+                                })
                         }
                     }
                     .padding(.vertical, 10)
                     .padding(.horizontal)
+                }.coordinateSpace(name: "scrollViewSpace")
+            }
+        }
+        .animation(.easeOut, value: self.isWeek)
+        .onChange(of: self.viewModel.selectedDate, perform: {_ in
+            self.isWeek = true
+        })
+        .style("background")
+        .edgesIgnoringSafeArea(.bottom)
+    }
+
+    private func buildCalendar() -> some View {
+        FormGroup {
+            FormField(showDivider: false) {
+                MaisonKitUI.CalendarView(todayButtonTitle: Labels.todayButtonTitle,
+                                         isWeek: self.$isWeek,
+                                         dateInterval: .constant(self.availableDateInterval),
+                                         isDateActive: { date in
+                    return self.availableDateInterval.contains(date)
+                },
+
+                                         selectedDate: self.$viewModel.selectedDate,
+                                         showDivider: false)
+                .padding(.horizontal, 10)
+            }
+            .style("background")
+            .padding(.top)
+            .padding(.horizontal)
+        }
+    }
+
+    private func buildSlots() -> some View {
+        LazyVStack(spacing: 10) {
+            ForEach(self.viewModel.availableSlots) { section in
+                Divider(title: section.title)
+                ForEach(section.slots) { slot in
+                    self.buildSlot(slot: slot)
                 }
             }
         }
-        .animation(.easeOut, value: self.calendarHeight)
-        .style("background")
     }
 
-    @ViewBuilder
     private func buildSlot(slot: CalendarSlot) -> some View {
-        StyledButton.fullWidthPaddedButton(
-            data: ButtonData(label: DateFormatter.shortTimeRangeFormatter.string(from: slot.startTime, to: slot.endTime),
-                             action: {
-                                 self.selectedSlot = slot == self.selectedSlot ? nil : slot
-                             }),
-            style: slot == self.selectedSlot ? .primary : .secondary
-        )
+        ButtonLabel(title: DateFormatter.shortTimeRangeFormatter.string(from: slot.startTime, to: slot.endTime),
+                    tag: slot.availability == .busy ? Labels.busy : nil,
+                    onTap: {
+            self.viewModel.toggleSlotSelection(slot)
+            self.isWeek = true
+        },
+                    variant: self.getSlotVariant(for: slot))
+        .disabled(slot.availability == .blocked)
+    }
+
+    private func isSelected(_ slot: CalendarSlot) -> Bool {
+        self.viewModel.selectedSlots.contains(slot)
+    }
+
+    private func getSlotVariant(for slot: CalendarSlot) -> ButtonLabelVariant? {
+        if slot.availability == .blocked {
+            return .disabled
+        } else {
+            if self.viewModel.isFirstOrLastSelectedSlot(slot: slot) {
+                return self.isSelected(slot) ? .focused : nil
+            } else {
+                return self.isSelected(slot) ? .highlighted : nil
+            }
+        }
     }
 }

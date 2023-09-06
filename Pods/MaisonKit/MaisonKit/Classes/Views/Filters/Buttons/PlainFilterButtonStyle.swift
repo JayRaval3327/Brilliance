@@ -3,6 +3,7 @@
 import Foundation
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct PlainFilterButtonStyle: FilterButtonStyle {
 
@@ -13,7 +14,7 @@ struct PlainFilterButtonStyle: FilterButtonStyle {
                 configuration.title
                     .style("title")
                 if let totalItems = configuration.totalItems {
-                    FilterItemTotalItemsView(totalItems: totalItems)
+                    Badge(value: FilterLabels.filterItemTotalItemsBadge(value: totalItems))
                 }
             }
             .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))

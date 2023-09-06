@@ -7,30 +7,48 @@ public protocol AppointmentsRouter: ActionScenePresenterRouter {
     /// Presents the book an appointment scene
     func presentBookAppointment()
 
-    /// Pushes the appointment details onto the navigation stack
-    func pushAppointmentDetails()
-
     /// Presents a set of filters for the available appointments
     /// - Parameters:
     ///   - filters: The set of available filters.
     ///   - selectedFilters: A set of selected filters to initialise the scene with
     ///   - onDone: A closure to invoke when the user has finished filtering and wants to apply the newly selected filters
     func presentAppointmentsFilters(filters: [FilterData], selectedFilters: SelectedFilters, onDone: @escaping (SelectedFilters) -> Void)
+
+    /// Presents the notification permissions modal
+    /// - Parameter onDone: a closure invoked when the modal has finished its work. Receives one parameter (a boolean) indicating whether the user canceled the flow.
+    func presentNotificationPermissions(onDone: @escaping (_ cancelled: Bool) -> Void)
 }
 
 final class DefaultAppointmentsRouter: Router<AppointmentsViewController>, AppointmentsRouter, DefaultActionScenePresenterRouter {
 
     func presentBookAppointment() {
-        let scene = self.factory.retrieveScene(with: BookAppointmentRouteDescriptor(onDone: { didSave, controller in
-            print(didSave)
-            controller.dismiss(animated: true)
-        }))
+        let descriptor = BookAppointmentRouteDescriptor(onDone: { doneData, controller in
+            controller.dismiss(animated: true) {
+                if let doneData {
+                    self.presentClientAwarenessScene(doneData: doneData)
+                }
+            }
+        })
+        let scene = self.factory.retrieveScene(with: descriptor)
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller)
     }
 
-    func pushAppointmentDetails() {
-        let scene = self.factory.retrieveScene(with: AppointmentDetailsRouteDescriptor(appointmentId: UUID().uuidString))
+    private func presentClientAwarenessScene(doneData: BookAppointmentDoneData) {
+        let descriptor = ClientAwarenessRouteDescriptor(appointmentID: doneData.appointmentID,
+                                                        clientID: doneData.clientID,
+                                                        context: .book) { [weak self] controller in
+            controller.dismiss(animated: true, completion: {
+                self?.pushAppointmentDetails(appointmentID: doneData.appointmentID)
+            })
+        }
+        let scene = self.factory.retrieveScene(with: descriptor)
+        let controller = self.factory.createViewController(scene)
+        self.presentModally(controller, animated: true, completion: nil)
+    }
+
+    private func pushAppointmentDetails(appointmentID: String) {
+        let scene = self.factory.retrieveScene(with: AppointmentDetailsRouteDescriptor(appointmentID: appointmentID))
         let controller = self.factory.createViewController(scene)
         self.push(controller)
     }
@@ -42,6 +60,17 @@ final class DefaultAppointmentsRouter: Router<AppointmentsViewController>, Appoi
             controller.dismiss(animated: true)
             onDone(newFilters)
         }))
+        let controller = self.factory.createViewController(scene)
+        self.presentModally(controller)
+    }
+
+    func presentNotificationPermissions(onDone: @escaping (_ canceled: Bool) -> Void) {
+        let descriptor = NotificationsPermissionsRouteDescriptor(onDone: { controller, didCancel in
+            controller.dismiss(animated: true) {
+                onDone(didCancel)
+            }
+        })
+        let scene = self.factory.retrieveScene(with: descriptor)
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller)
     }

@@ -9,14 +9,15 @@ public struct MaisonKitButtonStyle: ButtonStyle {
 
     /// The identifier for the group that will wrap the button
     public let identifier: String
-
+    /// The padding to add around the label for this button
     public let padding: EdgeInsets
 
     @Environment(\.isEnabled) private var isEnabled
 
     /// Creates a new `MaisonKitButtonStyle` with the given identifier.
     /// - Parameter identifier: the stylist identifier for the group that will wrap the button
-    public init(identifier: String, padding: EdgeInsets = EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16)) {
+    /// - Parameter padding: the padding to add around the label for this button
+    public init(identifier: String, padding: EdgeInsets = EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16)) {
         self.identifier = identifier
         self.padding = padding
     }

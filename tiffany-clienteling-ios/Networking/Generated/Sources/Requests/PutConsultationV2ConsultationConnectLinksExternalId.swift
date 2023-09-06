@@ -12,15 +12,19 @@ import Moya
 struct PutConsultationV2ConsultationConnectLinksExternalId: TargetType {
     ///Id for which the link has been created.
     let externalId: String
+    let contentType: String
     let updateConnectLinkBody: UpdateConnectLinkBody
 
-    init(externalId: String, updateConnectLinkBody: UpdateConnectLinkBody) {
+    init(externalId: String, contentType: String = "application/json", updateConnectLinkBody: UpdateConnectLinkBody) {
         self.externalId = externalId
+        self.contentType = contentType
         self.updateConnectLinkBody = updateConnectLinkBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

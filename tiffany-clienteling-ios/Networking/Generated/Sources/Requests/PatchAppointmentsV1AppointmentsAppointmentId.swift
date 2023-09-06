@@ -12,15 +12,19 @@ import Moya
 struct PatchAppointmentsV1AppointmentsAppointmentId: TargetType {
     ///Appointment id.
     let appointmentId: String
-    let editAppointmentBody: EditAppointmentBody
+    let contentType: String
+    let body: EditAppointmentEventBody?
 
-    init(appointmentId: String, editAppointmentBody: EditAppointmentBody) {
+    init(appointmentId: String, contentType: String = "application/json", body: EditAppointmentEventBody?) {
         self.appointmentId = appointmentId
-        self.editAppointmentBody = editAppointmentBody
+        self.contentType = contentType
+        self.body = body
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {
@@ -36,7 +40,7 @@ struct PatchAppointmentsV1AppointmentsAppointmentId: TargetType {
     }
 
     var task: Task {
-        return .requestCustomJSONEncodable(self.editAppointmentBody, encoder: JSONEncoder.withISO8601Date)
+        return .requestCustomJSONEncodable(self.body, encoder: JSONEncoder.withISO8601Date)
     }
 
     var baseURL: URL {

@@ -10,15 +10,19 @@ import Moya
 /// @summary Create a payment link
 /// @description Create a payment link.
 struct PostOrdersV1PaymentsLinks: TargetType {
+    let contentType: String
     ///Order creation body
     let paymentCreationBody: PaymentCreationBody
 
-    init(paymentCreationBody: PaymentCreationBody) {
+    init(contentType: String = "application/json", paymentCreationBody: PaymentCreationBody) {
+        self.contentType = contentType
         self.paymentCreationBody = paymentCreationBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

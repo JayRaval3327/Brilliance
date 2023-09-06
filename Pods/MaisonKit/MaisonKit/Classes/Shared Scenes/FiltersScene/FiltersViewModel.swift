@@ -17,6 +17,7 @@ final public class FiltersViewModel: ObservableObject {
     let doneButtonTitle: String
     let onDismiss: (() -> Void)?
     let shouldShowToolbar: Bool
+    let stylistHostingPath: String?
     private let _onDone: ((SelectedFilters) -> Void)
 
     private let router: FiltersRouter?
@@ -30,6 +31,7 @@ final public class FiltersViewModel: ObservableObject {
     ///   - onDismiss: a closure to invoke when the view this model represents is dismissed without saving the changes. Defaults to `nil`.
     ///   - doneButtonTitle: the title of the done button
     ///   - shouldShowToolbar: whether the view should show the toolbar. Defaults to `false`
+    ///   - stylistHostingPath: the page stylist path to concat with this page stylist path "\(stylistHostingPath)/filters"
     ///   - onDone: a closure to invoke when the user has finished selecting filters. Contains the newly selected filters.
     ///   - router: the router for this viewmodel. Will be used to present nested filter scene.
     public init(selectedFilters: SelectedFilters,
@@ -38,6 +40,7 @@ final public class FiltersViewModel: ObservableObject {
                 onDismiss: (() -> Void)? = nil,
                 doneButtonTitle: String,
                 shouldShowToolbar: Bool = false,
+                stylistHostingPath: String? = nil,
                 onDone: @escaping (SelectedFilters) -> Void,
                 router: FiltersRouter? = nil) {
         self.selectedFilters = selectedFilters
@@ -46,6 +49,7 @@ final public class FiltersViewModel: ObservableObject {
         self.doneButtonTitle = doneButtonTitle
         self.onDismiss = onDismiss
         self.shouldShowToolbar = shouldShowToolbar
+        self.stylistHostingPath = stylistHostingPath
         self._onDone = onDone
         self.router = router
     }
@@ -57,6 +61,7 @@ final public class FiltersViewModel: ObservableObject {
     ///   - onDismiss: a closure to invoke when the view this model represents is dismissed without saving the changes. Defaults to `nil`.
     ///   - doneButtonTitle: the title of the done button
     ///   - shouldShowToolbar: whether the view should show the toolbar. Defaults to `false`
+    ///   - stylistHostingPath: the page stylist path to concat with this page stylist path "\(stylistHostingPath)/filters"   
     ///   - onDone: a closure to invoke when the user has finished selecting filters. Contains the newly selected filters.
     ///   - router: the router for this viewmodel. Will be used to present nested filter scene.
     public init(dataSource: FiltersDataSource,
@@ -64,12 +69,14 @@ final public class FiltersViewModel: ObservableObject {
                 onDismiss: (() -> Void)? = nil,
                 doneButtonTitle: String,
                 shouldShowToolbar: Bool = false,
+                stylistHostingPath: String? = nil,
                 onDone: @escaping (SelectedFilters) -> Void,
                 router: FiltersRouter? = nil) {
         self.title = title
         self.doneButtonTitle = doneButtonTitle
         self.onDismiss = onDismiss
         self.shouldShowToolbar = shouldShowToolbar
+        self.stylistHostingPath = stylistHostingPath
         self._onDone = onDone
         self.router = router
 

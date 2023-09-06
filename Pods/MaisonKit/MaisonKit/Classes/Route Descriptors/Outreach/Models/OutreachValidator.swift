@@ -29,7 +29,7 @@ public struct OutreachValidator {
                          subject: String,
                          message: String) throws {
         switch outreachType {
-        case .email:
+        case .email, .outlook:
             try self.validateEmail(contentType: contentType, subject: subject, message: message)
         case .whatsapp:
             try self.validateWhatsApp(message: message)

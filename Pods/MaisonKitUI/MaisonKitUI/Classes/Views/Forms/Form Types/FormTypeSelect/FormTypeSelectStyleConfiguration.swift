@@ -7,14 +7,23 @@ import StylableSwiftUI
 /// Configuration for `FormTypeSelectStyle`
 public struct FormTypeSelectStyleConfiguration {
 
-    init(title: String,
-         isSelected: Bool,
-         subtitle: String? = nil,
-         image: (any View)? = nil,
-         badge: String? = nil,
-         tag: (any View)? = nil) {
+    /// Creates a new `FormTypeSelectStyleConfiguration` used to create the views inside a `FormTypeSelectStyle`.
+    /// - Parameters:
+    ///   - title: The string to use to as the primary text that will appear on the form type
+    ///   - isSelected: Whether or not we should apply the selected state
+    ///   - subtitle: Optional. The string to use as a secondary text on the form type. Depending on the style it may be stacked below or next to the title.
+    ///   - image: Optional. A view to show more context related to the selection.
+    ///   - badge: Optional. A string to show additional information about the selection.
+    ///   - tag: Optional. A view used for extra context.
+    public init(title: String,
+                isSelected: Bool,
+                subtitle: String? = nil,
+                image: (any View)? = nil,
+                badge: String? = nil,
+                tag: (any View)? = nil) {
         self.selectIcon = SelectIcon()
-        self.title = Title(title: title, badge: badge)
+        self.title = Title(title: title)
+        self.badge = badge.map { TitleBadge(badge: $0) }
         self.subtitle = subtitle.map { Subtitle(subtitle: $0) }
         self.image = image.map { Image(content: $0) }
         self.tag = tag.map { Tag(content: $0) }
@@ -46,17 +55,10 @@ public struct FormTypeSelectStyleConfiguration {
     /// The row title with the badge next to it
     public struct Title: View {
         let title: String
-        let badge: String?
 
         public var body: some View {
-            HStack(spacing: 1) {
-                Text(self.title)
-                    .lineLimit(1)
-                    .style("title")
-                if let badge {
-                    Badge(value: badge)
-                }
-            }
+            Text.title(self.title)
+                .lineLimit(1)
         }
     }
 
@@ -65,7 +67,7 @@ public struct FormTypeSelectStyleConfiguration {
         let content: any View
 
         public var body: some View {
-            content.eraseToAnyView()
+            self.content.eraseToAnyView()
                 .padding(.leading, 5)
         }
     }
@@ -75,8 +77,16 @@ public struct FormTypeSelectStyleConfiguration {
         let subtitle: String
 
         public var body: some View {
-            Text(self.subtitle)
-                .style("subtitle")
+            Text.subtitle(self.subtitle)
+        }
+    }
+
+    /// The badge view
+    public struct TitleBadge: View {
+        let badge: String
+
+        public var body: some View {
+            Badge(value: self.badge)
         }
     }
 
@@ -94,4 +104,7 @@ public struct FormTypeSelectStyleConfiguration {
 
     /// The subtitle view
     public var subtitle: Subtitle?
+
+    /// The badge view
+    public var badge: TitleBadge?
 }

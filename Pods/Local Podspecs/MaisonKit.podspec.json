@@ -1,0 +1,419 @@
+{
+  "name": "MaisonKit",
+  "version": "0.27.0",
+  "summary": "A Swift library with components for quickly building clienteling apps.",
+  "description": "A Swift library with components for quickly building clienteling apps. This library contains a set\nof composable components to make developing clienteling apps quicker and more efficient.",
+  "homepage": "https://github.com/lvmh-clienteling/MaisonKit",
+  "license": {
+    "type": "Private"
+  },
+  "authors": {
+    "Kerr Marin Miller": "kerr.miller.ext@lvmh.com",
+    "Shlomo Ariel": "shlomo.ariel.ext@lvmh.com",
+    "Nehora Sharabi": "nehora.sharabi.ext@lvmh.com"
+  },
+  "source": {
+    "git": "https://github.com/lvmh-clienteling/MaisonKit.git",
+    "tag": "0.27.0"
+  },
+  "platforms": {
+    "ios": "15.0"
+  },
+  "swift_versions": "5.7",
+  "dependencies": {
+    "StylableSwiftUI": [
+
+    ],
+    "Kingfisher": [
+
+    ],
+    "KeychainAccess": [
+
+    ],
+    "nmbr-icu": [
+
+    ],
+    "Biodag": [
+
+    ],
+    "MaisonKitUI": [
+      "0.0.34"
+    ]
+  },
+  "default_subspecs": "Full",
+  "subspecs": [
+    {
+      "name": "Full",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/Outreach": [
+
+        ],
+        "MaisonKit/Catalog": [
+
+        ],
+        "MaisonKit/Authentication": [
+
+        ],
+        "MaisonKit/Clients": [
+
+        ],
+        "MaisonKit/Dashboard": [
+
+        ],
+        "MaisonKit/MKSettings": [
+
+        ],
+        "MaisonKit/ProductShare": [
+
+        ],
+        "MaisonKit/Appointments": [
+
+        ],
+        "MaisonKit/PayByLink": [
+
+        ],
+        "MaisonKit/GenericForm": [
+
+        ],
+        "MaisonKit/Curator": [
+
+        ],
+        "MaisonKit/NPS": [
+
+        ],
+        "MaisonKit/NotificationCenter": [
+
+        ],
+        "MaisonKit/Home": [
+
+        ]
+      }
+    },
+    {
+      "name": "Core",
+      "resources": [
+        "MaisonKit/Classes/**/*{.xcdatamodeld}"
+      ],
+      "resource_bundles": {
+        "Localization": [
+          "MaisonKit/Assets/Localizations/*"
+        ]
+      },
+      "source_files": [
+        "MaisonKit/Classes/Analytics/**/*{.swift}",
+        "MaisonKit/Classes/Core/**/*{.swift}",
+        "MaisonKit/Classes/Utilities/**/*{.swift}",
+        "MaisonKit/Classes/Views/**/*{.swift}",
+        "MaisonKit/Classes/Storage Management/**/*{.swift}",
+        "MaisonKit/Classes/Networking/**/*{.swift}",
+        "MaisonKit/Classes/Routing/**/*{.swift}",
+        "MaisonKit/Classes/Shared Scenes/**/*{.swift}",
+        "MaisonKit/Classes/Inbound Items/**/*{.swift}",
+        "MaisonKit/Classes/Feature Flags/**/*{.swift}",
+        "MaisonKit/Classes/Grants/**/*{.swift}",
+        "MaisonKit/Classes/Spotlight/**/*{.swift}",
+        "MaisonKit/Classes/Formatters/**/*{.swift}",
+        "MaisonKit/Classes/Shared Models/**/*{.swift}"
+      ],
+      "dependencies": {
+        "MaisonKit/Localization": [
+
+        ]
+      }
+    },
+    {
+      "name": "Localization",
+      "source_files": [
+        "MaisonKit/Classes/Localization/**/*{.swift}",
+        "MaisonKit/Classes/Formatters/**/*{.swift}",
+        "MaisonKit/Classes/Shared Models/**/*{.swift}",
+        "MaisonKit/Classes/Feature Flags/**/*{.swift}"
+      ]
+    },
+    {
+      "name": "Home",
+      "source_files": "MaisonKit/Classes/Scenes/Home/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/Appointments": [
+
+        ],
+        "MaisonKit/Clients": [
+
+        ]
+      }
+    },
+    {
+      "name": "Outreach",
+      "source_files": "MaisonKit/Classes/Scenes/Outreach/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/OutreachRouteDescriptors": [
+
+        ]
+      }
+    },
+    {
+      "name": "OutreachRouteDescriptors",
+      "source_files": "MaisonKit/Classes/Route Descriptors/Outreach/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ]
+      }
+    },
+    {
+      "name": "Catalog",
+      "source_files": "MaisonKit/Classes/Scenes/Catalog/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/Curator": [
+
+        ]
+      }
+    },
+    {
+      "name": "Authentication",
+      "source_files": "MaisonKit/Classes/Scenes/Authentication/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ]
+      }
+    },
+    {
+      "name": "Clients",
+      "source_files": "MaisonKit/Classes/Scenes/Clients/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/AppointmentsRouteDescriptors": [
+
+        ],
+        "MaisonKit/ClientsRouteDescriptors": [
+
+        ],
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/Outreach": [
+
+        ],
+        "MaisonKit/GenericForm": [
+
+        ]
+      }
+    },
+    {
+      "name": "ClientsRouteDescriptors",
+      "source_files": "MaisonKit/Classes/Route Descriptors/Clients/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ]
+      }
+    },
+    {
+      "name": "Dashboard",
+      "source_files": "MaisonKit/Classes/Scenes/Dashboard/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/DashboardRouteDescriptors": [
+
+        ]
+      }
+    },
+    {
+      "name": "DashboardRouteDescriptors",
+      "source_files": "MaisonKit/Classes/Route Descriptors/Dashboard/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ]
+      }
+    },
+    {
+      "name": "MKSettings",
+      "source_files": "MaisonKit/Classes/Scenes/Settings/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ]
+      }
+    },
+    {
+      "name": "ProductShare",
+      "source_files": "MaisonKit/Classes/Scenes/ProductShare/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/OutreachRouteDescriptors": [
+
+        ],
+        "MaisonKit/ClientsRouteDescriptors": [
+
+        ]
+      }
+    },
+    {
+      "name": "PayByLink",
+      "source_files": "MaisonKit/Classes/Scenes/PayByLink/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/PayByLinkRouteDescriptors": [
+
+        ],
+        "MaisonKit/OutreachRouteDescriptors": [
+
+        ],
+        "MaisonKit/ClientsRouteDescriptors": [
+
+        ],
+        "MaisonKit/Catalog": [
+
+        ]
+      }
+    },
+    {
+      "name": "PayByLinkRouteDescriptors",
+      "source_files": "MaisonKit/Classes/Route Descriptors/PayByLink/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ]
+      }
+    },
+    {
+      "name": "Appointments",
+      "source_files": "MaisonKit/Classes/Scenes/Appointments/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/AppointmentsRouteDescriptors": [
+
+        ],
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/ClientsRouteDescriptors": [
+
+        ],
+        "MaisonKit/OutreachRouteDescriptors": [
+
+        ],
+        "MaisonKit/GenericForm": [
+
+        ]
+      }
+    },
+    {
+      "name": "AppointmentsRouteDescriptors",
+      "source_files": "MaisonKit/Classes/Route Descriptors/Appointments/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ]
+      }
+    },
+    {
+      "name": "GenericForm",
+      "source_files": "MaisonKit/Classes/Scenes/GenericForm/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ],
+        "FSCalendar": [
+
+        ]
+      }
+    },
+    {
+      "name": "Curator",
+      "source_files": "MaisonKit/Classes/Scenes/Curator/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/OutreachRouteDescriptors": [
+
+        ]
+      }
+    },
+    {
+      "name": "NPS",
+      "source_files": "MaisonKit/Classes/Scenes/NPS/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/NPSRouteDescriptors": [
+
+        ],
+        "MaisonKit/ClientsRouteDescriptors": [
+
+        ]
+      }
+    },
+    {
+      "name": "NPSRouteDescriptors",
+      "source_files": "MaisonKit/Classes/Route Descriptors/NPS/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ]
+      }
+    },
+    {
+      "name": "NotificationCenter",
+      "source_files": "MaisonKit/Classes/Scenes/NotificationCenter/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/NotificationCenterRouteDescriptors": [
+
+        ],
+        "MaisonKit/ClientsRouteDescriptors": [
+
+        ],
+        "MaisonKit/AppointmentsRouteDescriptors": [
+
+        ],
+        "MaisonKit/DashboardRouteDescriptors": [
+
+        ],
+        "MaisonKit/NPSRouteDescriptors": [
+
+        ]
+      }
+    },
+    {
+      "name": "NotificationCenterRouteDescriptors",
+      "source_files": "MaisonKit/Classes/Route Descriptors/NotificationCenter/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ]
+      }
+    },
+    {
+      "name": "NotificationsExtension",
+      "dependencies": {
+        "MaisonKit/Localization": [
+
+        ]
+      },
+      "source_files": [
+        "MaisonKit/Classes/NotificationsExtension/**/*{.swift}"
+      ]
+    }
+  ],
+  "swift_version": "5.7"
+}

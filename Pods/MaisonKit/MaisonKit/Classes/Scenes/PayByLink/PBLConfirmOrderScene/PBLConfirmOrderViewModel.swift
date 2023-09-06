@@ -162,11 +162,7 @@ private extension PBLConfirmOrderViewModel {
             let interaction = OutreachInteractionCreation(result: result)
             // Call server to create The Interaction
             let publisher = self.payByLinkAdapter.createInteraction(interaction: interaction, orderId: self.orderId)
-            self.handler.sinkPublisherWhenNeeded(publisher, onDone: { [weak self] result in
-                if !Features.manager.isEnabled(.enableTimelinePublisherRefreshFromImplementation, defaultValue: true), result.isSuccess {
-                    NotificationCenter.default.post(name: .outreachCompletedSuccessfullyNotification,
-                                                    object: interaction.clientId)
-                }
+            self.handler.sinkPublisherWhenNeeded(publisher, onDone: { [weak self] _ in
                 self?.onShareCompletion()
             })
             Analytics.log(OutreachActionPerformedEvent(type: result.outreachType,

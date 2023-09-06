@@ -15,10 +15,12 @@ struct ClientListMember: Codable, Equatable {
     /// Additional fields depending on search.
     let detailsFields: [TypedValue]?
     let email: String?
+    let labels: [ClientLabel]
     let phone: String?
     let segments: [String]
     /// This field will be the first entry in detailsFields.
     let subtitle: TypedValue?
+    let unassigned: Bool?
 
     enum CodingKeys: String, CodingKey {
         case advisorId = "advisorId"
@@ -27,21 +29,25 @@ struct ClientListMember: Codable, Equatable {
         case clientName = "clientName"
         case detailsFields = "detailsFields"
         case email = "email"
+        case labels = "labels"
         case phone = "phone"
         case segments = "segments"
         case subtitle = "subtitle"
+        case unassigned = "unassigned"
     }
 
-    init(advisorId: String? = nil, clientId: String, clientListMemberId: String? = nil, clientName: String? = nil, detailsFields: [TypedValue]? = nil, email: String? = nil, phone: String? = nil, segments: [String], subtitle: TypedValue? = nil) {
+    init(advisorId: String? = nil, clientId: String, clientListMemberId: String? = nil, clientName: String? = nil, detailsFields: [TypedValue]? = nil, email: String? = nil, labels: [ClientLabel], phone: String? = nil, segments: [String], subtitle: TypedValue? = nil, unassigned: Bool? = nil) {
         self.advisorId = advisorId
         self.clientId = clientId
         self.clientListMemberId = clientListMemberId
         self.clientName = clientName
         self.detailsFields = detailsFields
         self.email = email
+        self.labels = labels
         self.phone = phone
         self.segments = segments
         self.subtitle = subtitle
+        self.unassigned = unassigned
     }
 
     init(from decoder: Decoder) throws {
@@ -52,8 +58,10 @@ struct ClientListMember: Codable, Equatable {
         self.clientName = try container.mkDecodeIfPresent(String.self, forKey: .clientName)
         self.detailsFields = try container.mkDecodeIfPresent([TypedValue].self, forKey: .detailsFields)
         self.email = try container.mkDecodeIfPresent(String.self, forKey: .email)
+        self.labels = try container.mkDecode([ClientLabel].self, forKey: .labels)
         self.phone = try container.mkDecodeIfPresent(String.self, forKey: .phone)
         self.segments = try container.mkDecode([String].self, forKey: .segments)
         self.subtitle = try container.mkDecodeIfPresent(TypedValue.self, forKey: .subtitle)
+        self.unassigned = try container.mkDecodeIfPresent(Bool.self, forKey: .unassigned)
     }
 }

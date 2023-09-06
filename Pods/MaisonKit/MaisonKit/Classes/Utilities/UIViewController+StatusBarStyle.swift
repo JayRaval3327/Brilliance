@@ -30,7 +30,11 @@ extension StylableStatusBarController {
     }
 
     var stylistPath: StylistIdentifier.Path {
-        let suffix = self.isModal ? "modal" : ""
+        return self.buildPathIdentifier(isModal: self.isModal)
+    }
+
+    func buildPathIdentifier(isModal: Bool) -> StylistIdentifier.Path {
+        let suffix = isModal ? "modal" : ""
         guard let section = self.stylistSection else {
             return StylistIdentifier.Path(suffix)
         }

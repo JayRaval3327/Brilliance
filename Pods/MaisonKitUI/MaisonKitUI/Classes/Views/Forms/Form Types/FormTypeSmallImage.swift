@@ -21,20 +21,18 @@ public struct FormTypeSmallImage: View {
     public init(title: String, isSelected: Bool, onTap: @escaping () -> Void) {
         self.isSelected = isSelected
         self.onTap = onTap
-        self.content = Text(title)
+        self.content = Text.title(title)
             .lineLimit(1)
             .truncationMode(.tail)
             .padding(.vertical, 10)
             .padding(.horizontal, 12)
             .frame(minWidth: 40)
-            .style("title")
     }
 
     /// Creates a new `FormFieldSmallImage` with the given parameters
     /// - Parameters:
     ///   - image: an image to use for the content of the form field
     ///   - isSelected: whether the field is in selected mode or not.
-    ///   - isLoading: whether the field is loading or not.
     ///   - onTap: a closure to invoke when this field is tapped
     public init(image: ImageSource, isSelected: Bool, onTap: @escaping () -> Void) {
         self.isSelected = isSelected
@@ -46,7 +44,6 @@ public struct FormTypeSmallImage: View {
     /// - Parameters:
     ///   - color: a color to use for the content of the form field
     ///   - isSelected: whether the field is in selected mode or not.
-    ///   - isLoading: whether the field is loading or not.
     ///   - onTap: a closure to invoke when this field is tapped
     public init(color: Color, isSelected: Bool, onTap: @escaping () -> Void) {
         self.isSelected = isSelected
@@ -58,7 +55,6 @@ public struct FormTypeSmallImage: View {
     /// - Parameters:
     ///   - colorHex: a hex value (without the pound (#) symbol) to use to create a color for display on the form field
     ///   - isSelected: whether the field is in selected mode or not.
-    ///   - isLoading: whether the field is loading or not.
     ///   - onTap: a closure to invoke when this field is tapped
     public init(colorHex: String, isSelected: Bool, onTap: @escaping () -> Void) {
         self.isSelected = isSelected
@@ -73,13 +69,13 @@ public struct FormTypeSmallImage: View {
                 self.onTap()
             } label: {
                 self.content.unredacted().eraseToAnyView()
+                    .style("background")
                     .overlay(Color.clear.style("overlay"))
                     .overlay(alignment: .bottomTrailing) {
                         if let indicatorContentType {
                             Indicator(contentType: indicatorContentType)
                         }
                     }
-                    .style("background")
             }
         }
     }

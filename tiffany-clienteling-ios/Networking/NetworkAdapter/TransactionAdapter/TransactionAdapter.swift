@@ -7,11 +7,33 @@ import Contacts
 
 extension NetworkAdapter: TransactionAdapter {
     func getTransactionDetails(transactionId: String) -> AnyPublisher<Result<TransactionDetailsDisplayable, ErrorDisplayable>, Error> {
-        return self.networking.transactionsControllerFindOneV2(transactionId: transactionId)
-            .unwrapDefaultSuccessResponse()
+        let transactionId = transactionId.components(separatedBy: "@").first ?? transactionId
+        return networking.transactionsControllerFindOneV2(transactionId: transactionId)
+            .unwrapResponse()
             .mapToResultViewModel { transaction in
                 return TransactionDetailsDisplayable(transaction)
             }
+    }
+}
+
+extension Publisher where Output == TransactionsControllerFindOneV2Responses {
+    func unwrapResponse() -> Publishers.TryMap<Self, TransactionV2> {
+        self.tryMap { response in
+            switch response {
+            case .status200(let response):
+                return response
+            case .internalServerError(let json),
+                    .notFoundError(let json),
+                    .badRequestError(let json),
+                    .unauthorizedError(let json):
+                if let message = json.getErrorMessage() {
+                    throw ErrorDisplayable(localizedDescription: message)
+                }
+                fallthrough
+            default:
+                throw DefaultAPIError()
+            }
+        }
     }
 }
 
@@ -72,7 +94,7 @@ extension TransactionDetailsDisplayable {
         }
 
         return .items(subtotal: currencyFromPrice(transaction.subtotal),
-                      taxes: currencyFromPrice(transaction.tax),
+                      taxes: currencyFromPrice(transaction.tax ?? Price(currency: transaction.totalPrice.currency, divisor: 0, value: 0)),
                       total: currencyFromPrice(transaction.totalPrice))
     }
 }
@@ -109,6 +131,8 @@ extension MaisonKit.TransactionStatus {
             self = .expired
         case .paid, .deliveryInProgress, .deliveredToStore, .deliveredToClient:
             self = .paid
+        case .unknown:
+            self = .unknown
         }
     }
 }
@@ -146,6 +170,65 @@ private extension CNMutablePostalAddress {
         }
         if let country = address.country {
             self.country = country
+        }
+    }
+}
+extension TransactionDetailsDisplayable {
+    static let dateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        formatter.locale = Locale.autoupdatingCurrent
+        return formatter
+    }()
+}
+
+extension TransactionDetailsDisplayable {
+    init(_ transaction: Transaction) {
+        let date = transaction.datetime
+        let dateTypedField = TypedField(value: .datetime(date.value, .default))
+
+//        let priceTypedField = transaction.price.map { TypedField(value: MaisonKit.TypedValue(from: $0)) }
+        
+        let header = TransactionDetailsDisplayable.Header(
+            headline: dateTypedField,
+            title: nil,
+            quantity: transaction.itemCount,
+            status: .none,
+            additionalInformation: [
+                TypedField(value: .text(lines: [transaction.storeName]), icon: "icon-location"),
+                transaction.advisorName.map { TypedField(value: .text(lines: [$0]), icon: "icon-associate") }
+             ].compactMap { $0 })
+
+        let itemModels = transaction.items?.map {
+            TransactionDetailsDisplayable.Item($0)
+        } ?? []
+
+        self.init(
+            header: header,
+            items: itemModels
+        )
+    }
+}
+
+extension TransactionDetailsDisplayable.Item {
+    init(_ item: TransactionItem) {
+//        let totalPrice = MaisonKit.TypedValue(from: item.price).toString()
+//        let specifications: [LabeledValue] = item.specifications.toLabeledValues().reversed()
+        self.init(id: item.id,
+                  headline: item.headline,
+                  title: item.name,
+                  tag: nil,
+                  specifications: [],
+                  sku: item.sku.isEmpty ? nil : item.sku,
+                  imageURL: item.imageURL)
+    }
+}
+
+extension Collection where Element == ITypedValue {
+    func toLabeledValues() -> [LabeledValue] {
+        map { item in
+            LabeledValue(label: MKLocalizedString(item.translationKey ?? "", comment: ""),
+                         value: MaisonKit.TypedValue(from: item).toString())
         }
     }
 }

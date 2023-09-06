@@ -12,7 +12,7 @@ enum GetOrdersV1OrdersOrderIdResponses {
     case badRequestError(JSON)
     case unauthorizedError(JSON)
     case notFoundError(JSON)
-    case internalServerError(JSON)
+    case status500(JSON)
 }
 
 extension Publisher where Output == GetOrdersV1OrdersOrderIdResponses {

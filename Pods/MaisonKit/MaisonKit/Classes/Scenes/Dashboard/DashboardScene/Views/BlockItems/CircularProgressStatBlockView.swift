@@ -51,11 +51,11 @@ public struct CircularProgressStatBlockView: View {
                 BodyStatView(text: self.data.value)
                 Spacer().frame(height: 7)
                 SubtitleStatView(text: self.data.subtitle)
-            }
+            }.layoutPriority(2)
             Spacer()
             HStack {
                 CategoriesStatView(data: .init(categories: self.data.categories.map(\.category)))
-                    .fixedSize()
+                    .lineLimit(2)
                 CircularProgressView(style: .multiValue(self.data.categories.map(\.circularProgressValue)))
                     .frame(width: 75, height: 75)
             }

@@ -3,6 +3,7 @@
 import SwiftUI
 import StylableSwiftUI
 import Combine
+import MaisonKitUI
 
 public struct FiltersView: View {
 
@@ -23,6 +24,7 @@ public struct FiltersView: View {
     private let filters: ResultState<[FilterData], ErrorDisplayable>
     private let shouldShowToolbar: Bool
     private let presentFilterDetails: (AnyScene) -> Void
+    private let stylistHostingPath: String?
 
     /// Creates a new `FilterView`
     /// - Parameters:
@@ -31,18 +33,21 @@ public struct FiltersView: View {
     ///   - errorFilterIds: the error filter ids to show a different style for these filter titles
     ///   - shouldShowToolbar: whether the view should show the toolbar. Defaults to `false`.
     ///   - presentFilterDetails: a closure that takes a `Scene` and is used to present the details for this view.
+    ///   - stylistHostingPath: the path for the stylist that will show 
     ///   - totalItems: The total items result state to show.
     public init(selectedFilters: Binding<SelectedFilters>,
                 filters: ResultState<[FilterData], ErrorDisplayable>,
                 errorFilterIds: Binding<[FilterID]> = .constant([]),
                 shouldShowToolbar: Bool = false,
                 presentFilterDetails: @escaping (AnyScene) -> Void,
+                stylistHostingPath: String?,
                 totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>) {
         self._selectedFilters = selectedFilters
         self.filters = filters
         self._errorFilterIds = errorFilterIds
         self.shouldShowToolbar = shouldShowToolbar
         self.presentFilterDetails = presentFilterDetails
+        self.stylistHostingPath = stylistHostingPath
         self.totalItems = totalItems
     }
 
@@ -87,10 +92,11 @@ public struct FiltersView: View {
             // by using a regular VStack. Since we don't expect there to be hundreds
             // of items in this stack, it's probably fine to have a VStack.
             // See: https://lvmh-maisons.atlassian.net/browse/MM-26
-            VStack(spacing: 20) {
+            VStack(spacing: 17) {
                 ForEach(filters, id: \.viewBuilder.filterId) { filter in
                     self.buildFilter(filter: filter)
                 }
+                .padding(.horizontal)
             }
             .padding(.vertical, 20)
         }
@@ -98,13 +104,13 @@ public struct FiltersView: View {
 
     @ViewBuilder
     private func buildFilter(filter: FilterData) -> some View {
-        VStack(spacing: 6) {
-            SectionHeaderView(title: filter.title)
-                .addStyledRowDivider()
-                .padding(.horizontal)
-            filter.viewBuilder.makeBody(selectedItems: self.$selectedFilters,
-                                        totalItems: self.totalItems,
-                                        onSelectedPresent: self.presentFilterDetails)
+        FormGroup {
+            FormField(title: filter.title, showDivider: false) {
+                filter.viewBuilder.makeBody(selectedItems: self.$selectedFilters,
+                                            totalItems: self.totalItems,
+                                            stylistHostingPath: self.stylistHostingPath,
+                                            onSelectedPresent: self.presentFilterDetails)
+            }.style("background")
         }
     }
 }

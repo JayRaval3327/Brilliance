@@ -44,6 +44,20 @@
         <string>%li 项</string>
       </dict>
     </dict>
+    <key>generic-form.select-clients.value.number-of-clients</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@clients@</string>
+      <key>clients</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%li 客户</string>
+      </dict>
+    </dict>
     <key>list.form-field.selected-clients.number-of-clients</key>
     <dict>
       <key>NSStringLocalizedFormatKey</key>

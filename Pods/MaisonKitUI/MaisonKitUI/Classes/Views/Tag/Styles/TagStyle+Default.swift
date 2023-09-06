@@ -12,8 +12,8 @@ extension TagStyle {
                             padded: Bool) -> some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: tagPath, variant: variant)) {
             configuration.title
-                .padding(.horizontal, 4)
-                .padding(.vertical, padded ? 5 : 2)
+                .padding(.horizontal, 6)
+                .padding(.vertical, padded ? 4 : 2)
                 .style("background")
         }
     }

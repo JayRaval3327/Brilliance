@@ -10,4 +10,6 @@ enum ListType: String, Codable, Equatable, CaseIterable {
     case campaign = "campaign"
     case featured = "featured"
     case personal = "personal"
+    case _static = "Static"
+    case dynamic = "Dynamic"
 }

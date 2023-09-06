@@ -84,8 +84,12 @@ extension CatalogViewModel {
 
 private extension CatalogViewModel {
     enum Labels {
+        // swiftlint:disable line_length
         static let catalogHeadingTitle = MKLocalizedString("catalog.heading.title", comment: "The title for the catalog heading")
-        static let filterAllButtonTitle = MKLocalizedString("catalog.filter-all.button.title", comment: "Title for the 'Filter all' button in the catalog view for showing the product list with the catalog products")
-        static let viewAllButtonTitle = MKLocalizedString("catalog.view-all.button.title", comment: "Title for the 'View all' button in the catalog view for showing the product list based on the selected category")
+        static let filterAllButtonTitle = MKLocalizedString("catalog.filter-all.button.title",
+                                                            comment: "Title for the 'Filter all' button in the catalog view for showing the product list with the catalog products")
+        static let viewAllButtonTitle = MKLocalizedString("catalog.view-all.button.title",
+                                                          comment: "Title for the 'View all' button in the catalog view for showing the product list based on the selected category")
+        // swiftlint:enable line_length
     }
 }

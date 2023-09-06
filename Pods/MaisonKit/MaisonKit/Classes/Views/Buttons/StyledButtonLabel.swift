@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct StyledButtonLabel: View {
 
@@ -42,8 +43,7 @@ struct StyledButtonLabel: View {
                 Text(verbatim: self.text).style("title")
                     .padding(.vertical, 1)
                 if let badge = self.badge {
-                    BadgeView(title: badge)
-                        .badgeViewStyle(SimpleBadgeViewStyle())
+                    Badge(value: badge)
                 }
                 if self.isLoading {
                     LoadingView()

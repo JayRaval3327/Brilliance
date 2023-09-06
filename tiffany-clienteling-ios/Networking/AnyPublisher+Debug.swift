@@ -75,3 +75,42 @@ extension AnyPublisher {
     }
     #endif
 }
+
+extension Publisher {
+
+    func mapToFutureViewModel<VM>(responseMap: @escaping (Output) throws -> VM) -> Future<VM, ErrorDisplayable> {
+        return self
+            .mapToViewModel(responseMap: responseMap)
+            .asFuture(responseMap: { .success($0) }, handleAPIError: { $0 })
+    }
+
+    func mapToFutureViewModel<VM, E: Error>(responseMap: @escaping (Output) -> Result<VM, E>,
+                                            handleAPIError: @escaping (ErrorDisplayable) -> E) -> Future<VM, E> {
+        return self
+            .mapToViewModel { $0 }
+            .asFuture(responseMap: responseMap, handleAPIError: handleAPIError)
+    }
+
+    private func asFuture<VM, E: Error>(responseMap: @escaping (Output) -> Result<VM, E>,
+                                        handleAPIError: @escaping (ErrorDisplayable) -> E) -> Future<VM, E> {
+        return Future { promise in
+            var ticket: AnyCancellable?
+            ticket = self.sink(
+                receiveCompletion: {
+                    ticket?.cancel()
+                    ticket = nil
+                    switch $0 {
+                    case .failure(let error):
+                        promise(.failure(handleAPIError(ErrorDisplayable(error))))
+                    case .finished:
+                        break
+                    }
+                },
+                receiveValue: {
+                    ticket?.cancel()
+                    ticket = nil
+                    promise(responseMap($0))
+                })
+        }
+    }
+}

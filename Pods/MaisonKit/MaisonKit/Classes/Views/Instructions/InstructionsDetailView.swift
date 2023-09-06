@@ -20,8 +20,10 @@ struct InstructionItemBlockView: View {
     var body: some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "note-instructions", variant: self.variant)) {
             VStack(spacing: 0) {
-                Text(verbatim: self.displayable.title)
-                    .style("title")
+                if let title = self.displayable.title {
+                    Text(verbatim: title)
+                        .style("title")
+                }
                 HStack(alignment: .top, spacing: 0) {
                     ForEach(0..<self.displayable.instructions.count, id: \.self) { index in
                         VStack(spacing: 3) {

@@ -16,7 +16,7 @@ open class StylableViewController<ChildView: View>: UIViewController, Stylable, 
     /// The child view this controller will display
     public var childView: ChildView?
     /// The stylist section for this view controller
-    public var stylistSection: String? { return nil }
+    open var stylistSection: String? { return nil }
 
     private var notificationObserver: NSObjectProtocol?
 
@@ -40,7 +40,7 @@ open class StylableViewController<ChildView: View>: UIViewController, Stylable, 
         self.listenToThemeChange()
         self.styleNavigationBar()
 
-        self.view.backgroundColor = self.styleContainer.backgroundColor(for: "background")
+        self.view.backgroundColor = self.styleContainer.backgroundColor(for: StylistIdentifier("background").within(self.stylistPath))
     }
 
     open override var preferredStatusBarStyle: UIStatusBarStyle {
@@ -52,16 +52,16 @@ open class StylableViewController<ChildView: View>: UIViewController, Stylable, 
                                                                            object: nil,
                                                                            queue: .main) { [weak self] _ in
             self?.styleNavigationBar()
-            self?.view.backgroundColor = self?.styleContainer.backgroundColor(for: "background")
+            self?.view.backgroundColor = self?.styleContainer.backgroundColor(for: StylistIdentifier("background").within(self?.stylistPath))
         }
     }
 
-    private func styleNavigationBar() {
-
-        let backgroundIdentifier = StylistIdentifier("navbar/background").within(self.stylistPath)
-        let titleIdentifier = StylistIdentifier("navbar/title").within(self.stylistPath)
-        let leftButtonTitleIdentifier = StylistIdentifier("navbar/button-icon-left/title").within(self.stylistPath)
-        let leftButtonIconIdentifier = StylistIdentifier("navbar/button-icon-left/icon-left").within(self.stylistPath)
+    func styleNavigationBar(path: StylistIdentifier.Path = "navbar") {
+        let backgroundIdentifier = StylistIdentifier("background").within(path).within(self.stylistPath)
+        let titleIdentifier = StylistIdentifier("title").within(path).within(self.stylistPath)
+        let largeTitleIdentifier = StylistIdentifier("large-title").within(path).within(self.stylistPath)
+        let leftButtonTitleIdentifier = StylistIdentifier("button-icon-left/title").within(path).within(self.stylistPath)
+        let leftButtonIconIdentifier = StylistIdentifier("button-icon-left/icon-left").within(path).within(self.stylistPath)
 
         let navBarAppearance = UINavigationBarAppearance(styleContainer: self.styleContainer,
                                                          shadowColorIdentifier: backgroundIdentifier,
@@ -69,7 +69,8 @@ open class StylableViewController<ChildView: View>: UIViewController, Stylable, 
                                                          backgroundColorIdentifier: backgroundIdentifier,
                                                          backIndicatorImageIdentifier: leftButtonIconIdentifier,
                                                          transitionMaskImageIdentifier: leftButtonIconIdentifier,
-                                                         titleIdentifier: titleIdentifier)
+                                                         titleIdentifier: titleIdentifier,
+                                                         largeTitleIdentifier: largeTitleIdentifier)
 
         self.navigationItem.standardAppearance = navBarAppearance
         self.navigationItem.compactAppearance = navBarAppearance
@@ -96,7 +97,7 @@ public extension StylableViewController {
                                                               stylist: self.stylist,
                                                               stylistPath: self.stylistPath).asUIBarButtonItem()
         }
-        self.setRightBarButtonItems(items: items)
+        self.setRightBarButtonItems(items)
     }
 
     /// Add one right navigation bar button to the existing list based on stylist
@@ -107,12 +108,12 @@ public extension StylableViewController {
                                                                              stylist: self.stylist,
                                                                              stylistPath: self.stylistPath)
             .asUIBarButtonItem() else { return }
-        self.setRightBarButtonItems(items: (self.navigationItem.rightBarButtonItems ?? []) + [barButtonItem])
+        self.setRightBarButtonItems((self.navigationItem.rightBarButtonItems ?? []) + [barButtonItem])
     }
 
     /// Set a list of right UIBarButtonItem
     /// - Parameter items: The array of buttons to set as the right bar button items. Replaces any buttons that are already there.
-    func setRightBarButtonItems(items: [UIBarButtonItem]) {
+    func setRightBarButtonItems(_ items: [UIBarButtonItem]) {
         self.navigationItem.rightBarButtonItems = items
     }
 }
@@ -145,7 +146,7 @@ public extension StylableViewController {
     }
 }
 
-private extension MKNavigationButton where Label == AnyView {
+extension MKNavigationButton where Label == AnyView {
     @ViewBuilder
     static func buildMKNavigationButton(edge: EdgeStyle,
                                         from button: NavigationButton,

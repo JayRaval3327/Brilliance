@@ -10,14 +10,18 @@ import Moya
 /// @summary Create an interaction.
 /// @description Create an interaction.
 struct InteractionsControllerCreateV1: TargetType {
+    let contentType: String
     let body: CreateInteraction
 
-    init(body: CreateInteraction) {
+    init(contentType: String = "application/json", body: CreateInteraction) {
+        self.contentType = contentType
         self.body = body
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

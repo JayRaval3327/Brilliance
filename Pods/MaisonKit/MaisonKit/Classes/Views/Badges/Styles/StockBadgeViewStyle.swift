@@ -4,8 +4,11 @@ import Foundation
 import SwiftUI
 import StylableSwiftUI
 
+// swiftlint:disable line_length
 /// A badge style for a stock availability. Has a small dot with a color representing
 /// the availability and a title.
+@available(*, deprecated, message: "Deprecated on version 0.26.0. `StockBadgeViewStyle` has been deprecated in favor of `MaisonKitUI.StatusTagStyle` while using `MaisonKitUI.Tag`.")
+// swiftlint:enable line_length
 public struct StockBadgeViewStyle: BadgeViewStyle {
 
     /// The availability variant for this style

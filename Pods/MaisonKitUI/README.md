@@ -44,8 +44,10 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [x] Badge
 - [x] Banners
 - [x] Block
-- [ ] Block Stats
-- [ ] Button Action Row
+- [x] Block Action
+- [x] Block Stats
+- [x] Button Action Row
+- [x] Button Label
 - [x] Button Alert
 - [x] Button Badge
 - [ ] Button Filter
@@ -63,46 +65,47 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [ ] Button Tabswitch
 - [x] Button Tertiary
 - [ ] Button Tertiary Center
-- [ ] Button Toolbar
-- [ ] Calendar
+- [x] Button Toolbar
+- [x] Calendar
 - [ ] Carousel
 - [ ] Client Row
 - [x] Divider
 - [x] Expandable
 - [ ] FAB
 - [ ] Filters
-- [ ] Graph
+- [x] Graph
 - [ ] Graph Item
-- [ ] Heading
+- [x] Heading
+- [x] HeadingFeature
 - [x] Image
 - [ ] Indicator
-- [ ] Info
+- [x] Info
 - [ ] Input
 - [ ] List
 - [ ] List Row
 - [ ] Message View
-- [ ] Note
+- [x] Note
 - [ ] Note Info
-- [ ] Note Instructions
-- [ ] Notification
+- [x] Note Instructions
+- [x] Notification
 - [ ] Product
 - [x] Progress
 - [ ] QR Code
 - [ ] Rating Details
-- [ ] Stat Item
+- [x] Stat Item
 - [ ] Stepper
-- [ ] Subheading
+- [x] Subheading
 - [x] Tabswitch
 - [x] Tag Primary
 - [x] Tag Primary Icon
 - [x] Tag Secondary
-- [ ] Tag Status
+- [x] Tag Status
 - [ ] Tile
 - [ ] Timeline
-- [ ] Toast
+- [x] Toast
 - [ ] Toggle
-- [ ] Toolbar
+- [x] Toolbar
 - [ ] Totals
-- [ ] Transaction Details
+- [x] Transaction Details
 - [ ] Tray
 - [ ] Widget

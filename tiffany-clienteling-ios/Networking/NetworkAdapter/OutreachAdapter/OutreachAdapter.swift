@@ -5,21 +5,44 @@ import MaisonKit
 import Combine
 import Moya
 
-extension NetworkAdapter: OutreachAdapter {
-
+extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter, TemplateSelectionAdapter {
+    func getReasons() -> AnyPublisher<Result<[OutreachReasons], MaisonKit.ErrorDisplayable>, Error> {
+        return networking.templatesControllerFindReasons()
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { response in
+                var reasons = response.data.result.reasons
+                reasons.insert(.reasonPlaceholder, at: 0)
+                return reasons
+            }
+    }
+    
+    func getAssetLibrary() -> AnyPublisher<Result<AssetsDisplayable, ErrorDisplayable>, Error> {
+        return networking.assetsControllerFindAll()
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { response in
+                return AssetsDisplayable(assets: response.assets.compactMap { asset -> AssetsItem? in
+                    guard let urlString = asset.url, let url = URL(string: urlString) else {
+                        return nil
+                    }
+                    let mediaType: ExtendedMediaType = asset.assetType == "image/gif" ? .gif(url: url) : .image(source: .url(url))
+                    return AssetsItem(id: urlString, asset: mediaType)
+                }, selectedAssetsIds: [])
+            }
+    }
+    
     func getClientOutreachChannels(clientID: String) -> AnyPublisher<Result<OutreachSelectionDisplayable, ErrorDisplayable>, Error> {
         return self.getClientOutreachChannels(clientID: clientID, channelTypes: [.text, .voice])
     }
-
+    
     func createInteraction(interaction: OutreachInteractionCreation) -> VoidResultPublisher {
-        return self.createInteraction(interaction: interaction, context: .client360)
+        return self.createOutreach(interaction: interaction)
     }
-
+    
     func getTemplates(clientId: String) -> AnyPublisher<Result<TemplatesDisplayable, ErrorDisplayable>, Error> {
         let templatesPublisher = self.networking.templatesControllerFindAll(category: .outreach)
             .unwrapDefaultSuccessResponse()
         let clientPlaceholderFieldsPublisher = self.getClientPlaceholderFieldsPublisher(clientId: clientId)
-
+        
         return Publishers.Zip(templatesPublisher, clientPlaceholderFieldsPublisher)
             .map { (templatesResponse, clientPlaceholderFields) -> TemplatesDisplayable in
                 let placeholderFields = clientPlaceholderFields + self.getUserPlaceholderFields()
@@ -27,7 +50,7 @@ extension NetworkAdapter: OutreachAdapter {
             }
             .mapToResultViewModel { $0 }
     }
-
+    
     func getClientPlaceholderFieldsPublisher(clientId: String) -> AnyPublisher<[TemplatePlaceholder], Error> {
         return self.networking.clientsControllerFindDetailsOne(clientId: clientId)
             .unwrapDefaultSuccessResponse()
@@ -40,7 +63,7 @@ extension NetworkAdapter: OutreachAdapter {
             }
             .eraseToAnyPublisher()
     }
-
+    
     func getUserPlaceholderFields() -> [TemplatePlaceholder] {
         guard let user = MaisonKitUser.currentLoggedInUser else {
             return []
@@ -50,10 +73,16 @@ extension NetworkAdapter: OutreachAdapter {
         } ?? []
         if let userStore = user.store {
             placeholders += [
-                TemplatePlaceholder.replace(placeholder: "{@Store.Name}", replaceWith: userStore.name)
+                TemplatePlaceholder.replace(placeholder: "{@Store.fullName}", replaceWith: userStore.name)
             ]
         }
-
+        
+        if let userSignature = NetworkAdapter.userSignature {
+            placeholders += [
+                TemplatePlaceholder.replace(placeholder: "{@User.signature}", replaceWith: userSignature)
+            ]
+        }
+        
         return placeholders
     }
 }
@@ -101,4 +130,8 @@ extension Template.ContentType {
             self = .text
         }
     }
+}
+
+extension OutreachReasons {
+    public static let reasonPlaceholder = OutreachReasons(code: "__SELECT_REASON__", displayName: "Select reason")
 }

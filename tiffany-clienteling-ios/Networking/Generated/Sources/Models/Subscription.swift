@@ -14,8 +14,8 @@ struct Subscription: Codable, Equatable {
     let id: String
     /// Notification types subscribed by the user
     let notificationTypes: [String]
-    /// Device token that will be used to send notifications
-    let userDeviceToken: String
+    /// Device tokens that will be used to send notifications
+    let userDeviceTokens: [String]
     /// User ID
     let userId: String
 
@@ -23,15 +23,15 @@ struct Subscription: Codable, Equatable {
         case createdDate = "createdDate"
         case id = "id"
         case notificationTypes = "notificationTypes"
-        case userDeviceToken = "userDeviceToken"
+        case userDeviceTokens = "userDeviceTokens"
         case userId = "userId"
     }
 
-    init(createdDate: ISO8601DateTime, id: String, notificationTypes: [String], userDeviceToken: String, userId: String) {
+    init(createdDate: ISO8601DateTime, id: String, notificationTypes: [String], userDeviceTokens: [String], userId: String) {
         self.createdDate = createdDate
         self.id = id
         self.notificationTypes = notificationTypes
-        self.userDeviceToken = userDeviceToken
+        self.userDeviceTokens = userDeviceTokens
         self.userId = userId
     }
 
@@ -40,7 +40,7 @@ struct Subscription: Codable, Equatable {
         self.createdDate = try container.mkDecode(ISO8601DateTime.self, forKey: .createdDate)
         self.id = try container.mkDecode(String.self, forKey: .id)
         self.notificationTypes = try container.mkDecode([String].self, forKey: .notificationTypes)
-        self.userDeviceToken = try container.mkDecode(String.self, forKey: .userDeviceToken)
+        self.userDeviceTokens = try container.mkDecode([String].self, forKey: .userDeviceTokens)
         self.userId = try container.mkDecode(String.self, forKey: .userId)
     }
 }

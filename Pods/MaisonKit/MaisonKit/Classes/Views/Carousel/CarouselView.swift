@@ -7,25 +7,22 @@ private enum Constants {
     static let carouselSpacing: CGFloat = 10
 }
 
-struct CarouselView<Title: View, CarouselItemView: View>: View {
+struct CarouselView<CarouselItemView: View>: View {
 
     private let numberOfItems: Int
     private let itemAtIndex: (_ index: Int, _ isSelected: Bool) -> CarouselItemView
     private let showsScrollingIndicators: Bool
     private let scrollInset: CGFloat?
-    private let title: Title?
     private var onItemSelected: ((Int) -> Void)?
 
     @State private var selectedIndex: Int?
 
-    init(title: () -> Title,
-         numberOfItems: Int,
+    init(numberOfItems: Int,
          itemAtIndex: @escaping (_ index: Int, _ isSelected: Bool) -> CarouselItemView,
          showsScrollingIndicators: Bool = false,
          scrollInset: CGFloat? = nil,
          onItemSelected: ((Int) -> Void)? = nil,
          initialSelectedIndex: Int? = nil) {
-        self.title = title()
         self.numberOfItems = numberOfItems
         self.itemAtIndex = itemAtIndex
         self.scrollInset = scrollInset
@@ -36,8 +33,6 @@ struct CarouselView<Title: View, CarouselItemView: View>: View {
 
     var body: some View {
         StylableGroup("carousel") {
-            self.title?
-                .padding(.horizontal, self.scrollInset)
             ScrollView(.horizontal, showsIndicators: self.showsScrollingIndicators) {
                 LazyHStack(spacing: Constants.carouselSpacing) {
                     ForEach(Array(0..<self.numberOfItems), id: \.self, content: { index in
@@ -58,23 +53,7 @@ struct CarouselView<Title: View, CarouselItemView: View>: View {
     }
 }
 
-extension CarouselView where Title == SectionHeaderView<Never> {
-    init(title: String,
-         numberOfItems: Int,
-         itemAtIndex: @escaping (_ index: Int, _ isSelected: Bool) -> CarouselItemView,
-         showsScrollingIndicators: Bool = false,
-         scrollInset: CGFloat? = nil,
-         onItemSelected: ((Int) -> Void)?) {
-        self.init(title: { SectionHeaderView(title: title) },
-                  numberOfItems: numberOfItems,
-                  itemAtIndex: itemAtIndex,
-                  showsScrollingIndicators: showsScrollingIndicators,
-                  scrollInset: scrollInset,
-                  onItemSelected: onItemSelected)
-    }
-}
-
-extension CarouselView where Title == Never, CarouselItemView == DefaultCarouselItemView {
+extension CarouselView where CarouselItemView == DefaultCarouselItemView {
     init(carouselItems: [MediaType],
          itemSize: CGSize = CGSize(width: 70, height: 70),
          showsScrollingIndicators: Bool = false,
@@ -82,7 +61,6 @@ extension CarouselView where Title == Never, CarouselItemView == DefaultCarousel
          onItemSelected: ((Int) -> Void)? = nil,
          initialSelectedIndex: Int? = nil,
          isPreviewMode: Bool = true) {
-        self.title = nil
         self.numberOfItems = carouselItems.count
         self.itemAtIndex = { index, isSelected in
             return DefaultCarouselItemView(mediaType: carouselItems[index],

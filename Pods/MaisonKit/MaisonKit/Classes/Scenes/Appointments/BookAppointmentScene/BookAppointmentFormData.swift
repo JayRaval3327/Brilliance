@@ -1,128 +1,168 @@
 // Copyright © 2021 LVMH. All rights reserved.
 
-import Combine
+struct BookAppointmentFormData {
 
-/// The appointment data for building book an appointment form
-final class BookAppointmentFormData {
-
-    private enum Labels {
-        static let selectClientPageTitle = MKLocalizedString("appointment-form.field.client.select-page-title",
-                                                             comment: "The navigation bar title for selecting a client in appointment form client field")
+    enum FieldID {
+        static let store = "store"
+        static let advisor = "advisor"
+        static let client = "client"
+        static let type = "type"
+        static let service = "service"
+        static let date = "date"
+        static let notes = "notes"
     }
 
-    /// Optional. The client this appointment is booked for.
-    var clientId: String?
-    /// The client name this appointment is booked for
-    var clientName: String?
-    /// The appoinement topic
-    @Published var topic: SelectionListItem?
-    /// The appointment type
-    var type: SelectionListItem?
-    /// The store this appointment is assosiated for
-    @Published var store: SelectionListItem?
-    /// The date and slot time this appointment is booked on
-    var date: DateAndSlot?
-    /// Additional comments for this appointment
-    var notes: String = ""
-
-    @Published var fields: [GFField<BookAppointmentFormData>] = []
-    @Published var dataOptions: AppointmentFormDataOptions = .init()
-
-    private var cancellables = Set<AnyCancellable>()
-    private let disableClientField: Bool
-
-    init(clientId: String? = nil) {
-        self.clientId = clientId
-        self.disableClientField = clientId != nil
-        self.setFields()
-
-        self.$dataOptions
-            .receive(on: DispatchQueue.main)
-            .sink(receiveValue: { _ in
-                self.setFields()
-            }).store(in: &self.cancellables)
-    }
-
-    func setFields() {
-        var formFields: [GFField<BookAppointmentFormData>] = [
-            .inlineSingleSelection(title: AppointmentFormLabels.topicFieldTitle,
-                                   placeHolder: AppointmentFormLabels.topicFieldPlaceholder,
-                                   items: self.dataOptions.topicOptions,
-                                   validator: .required,
-                                   keyPath: \.topic),
-            .inlineSingleSelection(title: AppointmentFormLabels.typeFieldTitle,
-                                   placeHolder: AppointmentFormLabels.typeFieldPlaceholder,
-                                   items: self.dataOptions.typeOptions,
-                                   validator: .required,
-                                   keyPath: \.type),
-            .inlineSingleSelection(title: AppointmentFormLabels.storeFieldTitle,
-                                   placeHolder: AppointmentFormLabels.storeFieldPlaceholder,
-                                   items: self.dataOptions.storeOptions,
-                                   validator: .required,
-                                   keyPath: \.store),
-            .dateAndSlot(title: AppointmentFormLabels.dateFieldTitle,
-                         placeHolder: AppointmentFormLabels.dateFieldPlaceholder,
-                         availableSlotsStatus: self.dataOptions.availableSlotsStatus,
-                         validator: .required,
-                         editMode: self.store != nil ? .editable : .disabled,
-                         keyPath: \.date),
-            .textArea(title: AppointmentFormLabels.notesFieldTitle,
-                      placeHolder: AppointmentFormLabels.notesFieldPlaceholder,
-                      keyPath: \.notes)
-        ]
-
-        if !self.disableClientField {
-            formFields.insert(self.getClientField(), at: 0)
-        }
-
-        self.fields = formFields
-    }
-
-    private func getClientField() -> GFField<BookAppointmentFormData> {
-        return .selectClient(fieldTitle: AppointmentFormLabels.clientFieldTitle,
-                             searchPageTitle: Labels.selectClientPageTitle,
-                             clientName: self.clientName ?? "",
-                             placeHolder: AppointmentFormLabels.clientFieldPlaceholder) { selectedClient in
-            if let selectedClient = selectedClient {
-                self.clientId = selectedClient.id
-                self.clientName = selectedClient.name
-                self.setFields()
+    var store: SelectionListItem? {
+        didSet {
+            if self.store != oldValue {
+                self.advisor = nil
+                self.type = nil
+                self.service = nil
             }
         }
     }
-}
+    var advisor: SelectedAvatar? {
+        didSet {
+            if self.advisor != oldValue {
+                self.service = nil
+            }
+        }
+    }
+    var client: SelectedClient?
+    var type: SelectionListItem?
+    var service: SelectionListItem? {
+        didSet {
+            if self.service != oldValue {
+                self.date = nil
+            }
+        }
+    }
+    var date: DateAndSlot?
+    var notes: String = ""
 
-/// The appointment data field options for building book an appointment form
-struct AppointmentFormDataOptions {
-    /// The selection options for topic field
-    var topicOptions: PicklistOptionsStatus
-    /// The selection options for appointment type field
-    var typeOptions: PicklistOptionsStatus
-    /// The selection options for store field
-    var storeOptions: PicklistOptionsStatus
-    /// The available slots data options status
-    var availableSlotsStatus: AvailableSlotsStatus
+    func getPage() -> GenericForm.Page<BookAppointmentFormData> {
+        let sections: [GenericForm.Section<BookAppointmentFormData>] = [
+            .init(fields: [
+                self.getStoreField(options: []),
+                self.getAdvisorField(options: [])
+            ]),
+            .init(fields: [
+                self.getClientField(),
+                self.getTypeField(options: []),
+                self.getServiceField(options: []),
+                self.getDateField(availableSlots: [:])
+            ]),
+            .init(fields: [
+                .textArea(id: FieldID.notes,
+                          title: AppointmentFormLabels.notesFieldTitle,
+                          placeHolder: AppointmentFormLabels.notesFieldPlaceholder,
+                          keyPath: \.notes)
+            ])
+        ]
 
-    /// Create a new AppointmentFormDataOptions
-    /// - Parameters:
-    ///   - topicOptions: The selection options for topic field
-    ///   - typeOptions: The selection options for appointment type field
-    ///   - storeOptions: The selection options for store field
-    ///   - availableSlotsStatus: The available slots data options status
-    init(topicOptions: PicklistOptionsStatus,
-         typeOptions: PicklistOptionsStatus,
-         storeOptions: PicklistOptionsStatus,
-         availableSlotsStatus: AvailableSlotsStatus) {
-        self.topicOptions = topicOptions
-        self.typeOptions = typeOptions
-        self.storeOptions = storeOptions
-        self.availableSlotsStatus = availableSlotsStatus
+        return GenericForm.Page(id: UUID().uuidString, sections: sections)
     }
 
-    init() {
-        self.topicOptions = .waiting
-        self.typeOptions = .waiting
-        self.storeOptions = .waiting
-        self.availableSlotsStatus = .waiting
+    func getStoreField(options: [SelectionListItem]) -> GenericForm.Field<BookAppointmentFormData> {
+        .inlineSingleSelection(id: FieldID.store,
+                               title: AppointmentFormLabels.storeFieldTitle,
+                               items: options,
+                               placeholder: AppointmentFormLabels.storeFieldPlaceholder,
+                               validator: .required,
+                               keyPath: \.store)
+    }
+
+    func getAdvisorField(options: [SelectedAvatar]) -> GenericForm.Field<BookAppointmentFormData> {
+        .selectAvatar(id: FieldID.advisor,
+                      title: AppointmentFormLabels.advisorFieldTitle,
+                      placeholder: AppointmentFormLabels.advisorFieldPlaceholder,
+                      pickerNoteTitle: AppointmentFormLabels.advisorPickerNoteTitle,
+                      pickerNoteSubtitle: AppointmentFormLabels.advisorPickerNoteSubtitle,
+                      stylistSection: "clients/profile",
+                      options: options,
+                      validator: .required,
+                      keyPath: \.advisor)
+    }
+
+    private func getClientField() -> GenericForm.Field<BookAppointmentFormData> {
+        .selectClient(id: FieldID.client,
+                      title: AppointmentFormLabels.clientFieldTitle,
+                      placeholder: AppointmentFormLabels.clientFieldPlaceholder,
+                      validator: .required,
+                      keyPath: \.client)
+    }
+
+    func getTypeField(options: [SelectionListItem]) -> GenericForm.Field<BookAppointmentFormData> {
+        .inlineSingleSelection(id: FieldID.type,
+                               title: AppointmentFormLabels.typeFieldTitle,
+                               items: options,
+                               placeholder: AppointmentFormLabels.typeFieldPlaceholder,
+                               validator: .required,
+                               keyPath: \.type)
+    }
+
+    func getServiceField(options: [SelectionListItem]) -> GenericForm.Field<BookAppointmentFormData> {
+        .inlineSingleSelection(id: FieldID.service,
+                               title: AppointmentFormLabels.serviceFieldTitle,
+                               items: options,
+                               placeholder: AppointmentFormLabels.serviceFieldPlaceholder,
+                               validator: .required,
+                               keyPath: \.service)
+    }
+
+    func getDateField(availableSlots: [Date: [CalendarSlot]]) -> GenericForm.Field<BookAppointmentFormData> {
+        .dateAndSlot(id: FieldID.date,
+                     title: AppointmentFormLabels.dateFieldTitle,
+                     availableSlotsClosure: { self.getAvailableSlots(for: $0, slots: availableSlots)},
+                     shouldDisableDate: { self.shouldDisableDate(date: $0, slots: availableSlots)},
+                     placeholder: AppointmentFormLabels.dateFieldPlaceholder,
+                     validator: .required,
+                     keyPath: \.date)
+    }
+
+    private func getAvailableSlots(for date: Date, slots: [Date: [CalendarSlot]]) -> [CalendarSlot] {
+        return slots[date] ?? []
+    }
+
+    private func shouldDisableDate(date: Date, slots: [Date: [CalendarSlot]]) -> Bool {
+        return self.getAvailableSlots(for: date, slots: slots).isEmpty
+    }
+
+    func getRules(allowClientSelection: Bool, allowAdvisorSelection: Bool) -> FieldRuleDictionary<BookAppointmentFormData> {
+        return [
+            FieldID.client: [
+                .hide(if: { _, _ in !allowClientSelection })
+            ],
+            FieldID.advisor: [
+                .hide(if: { _, _ in !allowAdvisorSelection }),
+                .disable(if: { current, _ in current.store == nil }),
+                .reload(fieldID: FieldID.advisor, if: { current, previous in
+                    guard allowAdvisorSelection else { return false }
+                    return current.store != nil && current.store != previous?.store
+                })
+            ],
+            FieldID.type: [
+                .disable(if: { current, _ in current.store == nil }),
+                .reload(fieldID: FieldID.type, if: { current, previous in
+                    return current.store != nil && current.store != previous?.store
+                })
+            ],
+            FieldID.service: [
+                .disable(if: { current, _ in allowAdvisorSelection ? (current.advisor == nil) : (current.store == nil) }),
+                .reload(fieldID: FieldID.service, if: { current, previous in
+                    if allowAdvisorSelection {
+                        return current.advisor != nil && current.advisor != previous?.advisor
+                    } else {
+                        return current.store != nil && current.store != previous?.store
+                    }
+                })
+            ],
+            FieldID.date: [
+                .disable(if: { current, _ in current.service == nil }),
+                .reload(fieldID: FieldID.date, if: { current, previous in
+                    return current.service != nil && current.service != previous?.service
+                })
+            ]
+        ]
     }
 }

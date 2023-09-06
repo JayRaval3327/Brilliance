@@ -8,7 +8,7 @@ import Foundation
 
 struct UserInfoJSendSuccess: Codable, Equatable {
 
-    let data: UserInfoJSendSuccessPluginResponse
+    let data: UserInfoJSendSuccessUserInfoPluginResponse
     let status: String
 
     enum CodingKeys: String, CodingKey {
@@ -16,14 +16,14 @@ struct UserInfoJSendSuccess: Codable, Equatable {
         case status = "status"
     }
 
-    init(data: UserInfoJSendSuccessPluginResponse, status: String) {
+    init(data: UserInfoJSendSuccessUserInfoPluginResponse, status: String) {
         self.data = data
         self.status = status
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.mkDecode(UserInfoJSendSuccessPluginResponse.self, forKey: .data)
+        self.data = try container.mkDecode(UserInfoJSendSuccessUserInfoPluginResponse.self, forKey: .data)
         self.status = try container.mkDecode(String.self, forKey: .status)
     }
 }

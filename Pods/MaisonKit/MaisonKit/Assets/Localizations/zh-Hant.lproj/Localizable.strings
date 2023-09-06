@@ -4,12 +4,16 @@
 "alert.buttons.cancel.title" = "取消";
 /* The default 'OK' button title */
 "alert.buttons.ok.title" = "確定";
+/* The title of a normally styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will dismiss the alert and do no change to the appointment when tapped */
+"appointment-details.appointment-cancelled.alert.button.no" = "不";
+/* The title of a destructive styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will cancel the appointment when tapped */
+"appointment-details.appointment-cancelled.alert.button.yes" = "是的";
+/* The title of an alert presented after a tap on the cancel button in the detail of an appointment that ask the user about it's intention of canceling the appointment or not */
+"appointment-details.appointment-cancelled.alert.title" = "您確認要取消此筆預約嗎？";
+/* The title of a red button in the detail of an appointment that cancel the appointment when tapped */
+"appointment-details.appointment-cancelled.button.label" = "取消預約";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "已取消預約";
-/* Title for the join virtual meeting button */
-"appointment-details.join-virtual-meeting.button.title" = "加入虛擬諮詢";
-/* The description for how long before the meeting the virtual link is availiable */
-"appointment-details.join-virtual-meeting.description" = "會議室將在諮詢前 %@ 分鐘啟用";
 /* Title for appointment details edit button in the navigation bar */
 "appointment-details.navigationBar.edit-button.title" = "編輯";
 /* Title for appointment details navigation bar */
@@ -20,8 +24,6 @@
 "appointment-form.field.appointment-type.title" = "預約類型";
 /* Placeholder for appointment form client field */
 "appointment-form.field.client.placeholder" = "-";
-/* The navigation bar title for selecting a client in appointment form client field */
-"appointment-form.field.client.select-page-title" = "選取客戶";
 /* Title for appointment form client field */
 "appointment-form.field.client.title" = "客戶姓名";
 /* Placeholder for appointment form date field */
@@ -32,18 +34,16 @@
 "appointment-form.field.notes.placeholder" = "-";
 /* Title for appointment form notes field */
 "appointment-form.field.notes.title" = "備註";
+/* Placeholder for appointment form service field */
+"appointment-form.field.service.placeholder" = "-";
+/* Title for appointment form service field */
+"appointment-form.field.service.title" = "預約服務";
 /* Placeholder for appointment form store field */
 "appointment-form.field.store.placeholder" = "-";
 /* Title for appointment form store field */
 "appointment-form.field.store.title" = "商店";
-/* Placeholder for appointment form topic field */
-"appointment-form.field.topic.placeholder" = "-";
-/* Title for appointment form topic field */
-"appointment-form.field.topic.title" = "主題";
 /* The text to show on a toast when an appointment has been successfully booked */
 "appointments.appointment-booked.toast.title" = "預約成功";
-/* The title for the confirm appointment screen to be displayed in the navigation bar. */
-"appointments.confirm.navigation-bar.title" = "進行預約";
 /* The title for the done button in the navigation bar */
 "appointments.filters.navigation-bar.done.title" = "完成";
 /* The title for the navigation bar in the filters screen for appointments */
@@ -86,8 +86,8 @@
 "book-appointment.navigationBar.leading.cancel" = "取消";
 /* Title for book an appointment navigation bar */
 "book-appointment.navigationBar.title" = "預約";
-/* Title for the next button in book an appointment navigation bar */
-"book-appointment.navigationBar.trailing.next" = "下一個";
+/* Title for the save button in book an appointment navigation bar */
+"book-appointment.navigationBar.trailing.save" = "節省";
 /* Title for done state in the edit button */
 "button.edit.done.title" = "完成";
 /* Title for edit state in the edit button */
@@ -104,6 +104,10 @@
 "calendar.todayButton.title" = "今天";
 /* An error to show when the device we are using does not have a camera but we are trying to show the camera feed */
 "camera.error.no-available-sources.title" = "此裝置沒有可用的攝影機，點擊任意位置關閉螢幕。";
+/* the title in a contextual menu to save all media when tapped */
+"catalog.contextual.menu.save.all.title" = "儲存所有媒體檔案";
+/* the title in a contextual menu to save only one media when tapped */
+"catalog.contextual.menu.save.one.title" = "儲存此媒體檔案";
 /* Title for the 'Filter all' button in the catalog view for showing the product list with the catalog products */
 "catalog.filter-all.button.title" = "全部篩選";
 /* The title for the catalog heading */
@@ -134,6 +138,12 @@
 "catalog.search.recently-searched.help.body" = "您可以使用產品名稱或產品 SKU 搜尋產品。";
 /* The navigation bar title on the global catalog search */
 "catalog.search.title" = "產品";
+/* Message to show on a toast view when a the pictures download has failed */
+"catalog.toast.error.pictures-download.title" = "儲存失敗";
+/* The title for the toast when a user has denied access to his photo library but the user change his mind and wants to open settings */
+"catalog.toast.instructions.settings.title" = "存取照片圖庫遭拒,請輕點以開啟設定";
+/* The title for the toast to tell the user saving is complete */
+"catalog.toast.saving.success.title" = "已成功儲存媒體檔案";
 /* Title for the 'View all' button in the catalog view for showing the product list based on the selected category */
 "catalog.view-all.button.title" = "查看全部";
 /* The action for the alert when a user has denied access to his photo but still want to save some in it */
@@ -158,8 +168,28 @@
 "choose-assets.save.error.message" = "儲存資產失敗。請重試。";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "儲存失敗";
+/* A title of the screen present in the navigation bar */
+"client-awareness.view-model.navigation.title" = "預約";
+/* A warning present in a Banner to tell that the user haven't provided an email address */
+"client-awareness.view.banner.title" = "客戶未提供聯絡管道,您需要手動與他們聯絡。";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "繼續進行,不向客戶通知有關預訂的資訊。";
+/* The title of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.title" = "通知我的客戶。";
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "選擇並向您的客戶傳送有關預訂變更的訊息。";
+/* The title of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.title" = "不要通知我的客戶。";
+/* The title of the button that is used to validate selection in the screen */
+"client-awareness.view.button.next-screen" = "下一步";
+/* The title that details the screen function */
+"client-awareness.view.heading.title" = "客戶通知";
+/* Title of the create dynamic list button */
+"client-list.create-dynamic-list.button.title" = "建立動態清單";
 /* Title of the create list button */
 "client-list.create-list.button.title" = "建立清單";
+/* Title of the create static list button */
+"client-list.create-static-list.button.title" = "建立靜態清單";
 /* Title for alert button to show confirmation of removing a client from a list */
 "client-list.delete-confirmation.button.title" = "移除客戶";
 /* Message for alert to show confirmation of removing a client from a list including the client name */
@@ -190,6 +220,10 @@
 "client-list.empty.non-editable.subtitle" = "此清單中沒有客戶";
 /* The title of the empty view when the member's list is not editable */
 "client-list.empty.non-editable.title" = "沒有找到客戶";
+/* The text to show for the filter done button in client lists */
+"client-list.filters.done.title" = "套用";
+/* The text to show for the filter button in client lists */
+"client-list.filters.title" = "篩選條件";
 /* Title for button when deleting a client list */
 "client-list.form.alert.delete-confirmation.button.title" = "刪除清單";
 /* Message for the alert when deleting a list */
@@ -214,6 +248,8 @@
 "client-list.navigationBar.trailing.save" = "儲存";
 /* The text to show for the sort done button in client lists */
 "client-list.sort.done.title" = "完成";
+/* The text to show for the filter button in client lists */
+"client-list.toolbar.filters.title" = "篩選";
 /* The text to show for the sort button in client lists */
 "client-list.toolbar.sort.title" = "排序";
 /* Empty view button title when there are no lists */
@@ -242,6 +278,8 @@
 "client360.contact.button-disabled.title" = "沒有聯絡管道";
 /* Title for the contact button in Client 360 view */
 "client360.contact.button.title" = "聯絡資訊";
+/* The success toast message to show in client details screen ufter editing the client profile. */
+"client360.details.edit-profile.success-toast-message" = "已編輯客戶資訊";
 /* The title of the button to start editing a client's profile */
 "client360.details.navigation-bar.trailing.edit" = "編輯";
 /* Title for the client 360 details subview navigation bar */
@@ -362,6 +400,32 @@
 "client360.transactions.sections.pay-by-link.status.title" = "狀態";
 /* Title for the transactions screen */
 "client360.transactions.title" = "交易";
+/* The cancel button title when canceling edit/create client process */
+"clients.client-form.cancel-alert.buttons.cancel.title" = "是的,取消";
+/* The continue button title when canceling edit/create client process */
+"clients.client-form.cancel-alert.buttons.continue.title" = "繼續編輯";
+/* The cancel alert message when canceling edit/create client process */
+"clients.client-form.cancel-alert.message" = "如果您取消,您的更新將不會被儲存。";
+/* The cancel alert title when canceling edit/create client process */
+"clients.client-form.cancel-alert.title" = "您確定嗎？";
+/* The reason to show on the passcode authentication when closing client creation scene */
+"clients.create-client.device-authentication.reason.close-create-client" = "返回應用程式";
+/* The reason to show on the passcode authentication before creating a client */
+"clients.create-client.device-authentication.reason.open-create-client" = "建立新的客戶端";
+/* The title for the 'I agree' button in create client */
+"clients.create-client.navigation-bar.trailing.title" = "我同意";
+/* Message for alert shown when creating a new client. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.create-client.save.error.message" = "保存表單失敗。請再試一次。";
+/* Title for alert shown when creating a new client */
+"clients.create-client.save.error.title" = "保存失敗";
+/* Message for alert shown when validation has failed in client creation process. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.create-client.validation.error.message" = "頁面驗證失敗。請再試一次。";
+/* The instruction in edit client thank screen. The placeholder is the user name. */
+"clients.edit-client-thank-you.instruction" = "請將裝置還給 %1$@。";
+/* The subtitle for thank the client after editing its card. The placeholder is the client name. */
+"clients.edit-client-thank-you.subtitle" = "感謝您更新您的卡片。";
+/* The title for thank the client after editing its card. The placeholder is the client name. */
+"clients.edit-client-thank-you.title" = "您好,%1$@！";
 /* The subtitle of the button to confirm changes to a client's record. This explains the action tapping on the button will have. */
 "clients.edit-client.confirmation.confirm-button.subtitle" = "系統將傳送一則通知給客戶";
 /* The title of the button to confirm changes to a client's record */
@@ -370,20 +434,28 @@
 "clients.edit-client.confirmation.navigation-bar.title" = "確認變更";
 /* The title for the section that shows the updates that will be applied to the client's profile */
 "clients.edit-client.confirmation.section.title" = "更新";
+/* The reason to show on the passcode authentication when closing edit client scene */
+"clients.edit-client.device-authentication.reason.close-edit-client" = "返回應用程式";
+/* The reason to show on the passcode authentication before editing a client */
+"clients.edit-client.device-authentication.reason.open-edit-client" = "編輯客戶";
 /* The title of the cancel editing a client's profile */
 "clients.edit-client.navigation-bar.leading.cancel" = "取消";
 /* The title of the screen to edit a client */
 "clients.edit-client.navigation-bar.title" = "編輯客戶";
 /* The title of the save button when editing a client's profile */
 "clients.edit-client.navigation-bar.trailing.next" = "下一個";
+/* Message for alert shown when editing a client. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.edit-client.save.error.message" = "保存表單失敗。請再試一次。";
+/* Title for alert shown when editing a client */
+"clients.edit-client.save.error.title" = "保存失敗";
+/* Message for alert shown when validation has failed in edit client process. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.edit-client.validation.error.message" = "頁面驗證失敗。請再試一次。";
 /* The create client button title for in client search */
 "clients.search.create-client-button.title" = "建立新的客戶端";
 /* Empty view subtitle when there are no clients */
 "clients.search.empty.subtitle" = "很抱歉，我們沒有找到任何符合條件的客戶。";
 /* Empty view title when there are no clients */
 "clients.search.empty.title" = "沒有找到符合項目";
-/* Title for the client search navigation bar when accessed from the client list form */
-"clients.search.form.navigationBar.title" = "選擇客戶";
 /* Title for the navigation bar button that cancel the client search */
 "clients.search.navigationBar.leading.cancel" = "取消";
 /* Placeholder for the search bar while searching for clients */
@@ -402,26 +474,22 @@
 "clients.search.recently-searched.help.body" = "您可以使用客戶名字或姓氏、電子郵件、電話號碼或客戶 ID 搜尋客戶。";
 /* The placeholder for the searchbar in client search */
 "clients.search.searchBar.placeholder" = "搜尋客戶";
-/* The title for the button in the instructions to confirm an appointment */
-"confirm-appointment.button.title" = "確認並傳送預約";
-/* The format for the instructions in the appointment. The first placeholder is the date of an appointment, the second placeholder is the time of the appointment and the third placeholder is a theme for the appointment. For example, in English: '12th June at 13:00\nCustomer Care'. */
-"confirm-appointment.instructions.format" = "日期：%1$@，時間：%2$@\n主題：%3$@";
-/* The title for the instructions to confirm an appointment */
-"confirm-appointment.instructions.title" = "查看預約";
-/* The subtitle for the confirm appointment view */
-"confirm-appointment.subtitle" = "確認傳送活動詳細資訊的預約通知給您的客戶。同時每隔一段時間自動傳送包含說明的提醒。";
-/* The title for the confirm appointment view */
-"confirm-appointment.title" = "確認並傳送！";
-/* The title for the button in the instructions to confirm delete an appointment */
-"confirm-delete-appointment.button.title" = "取消預約並通知客戶";
-/* The title for the confirm delete appointment screen to be displayed in the navigation bar. */
-"confirm-delete-appointment.navigation-bar.title" = "編輯預約";
-/* The subtitle for the confirm delete appointment view */
-"confirm-delete-appointment.subtitle" = "取消您的預約時也會向您的客人傳送通知。";
-/* The title for the confirm delete appointment view */
-"confirm-delete-appointment.title" = "取消預約？";
+/* The instruction in welcome client screen. The placeholder is the user name. */
+"clients.welcome-client.instruction" = "請將裝置還給 %1$@。";
+/* The close navigation bar button title ion welcome client screen after creating a client */
+"clients.welcome-client.navigation-bar.close.title" = "關閉";
+/* The subtitle for welcome the new client. The placeholder is the client name. */
+"clients.welcome-client.welcome.subtitle" = "感謝加入我們,%1$@,您現在已成為我們 Maison 的一份子。";
+/* The title for welcome the new client. The placeholder is the client name. */
+"clients.welcome-client.welcome.title" = "歡迎 %1$@！";
 /* The title of the curator share search client navigation bar */
 "curator-share.navigationBar.title" = "分享展品";
+/* The title of the button that reloads the dashboard */
+"dashboard.empty.reload-button.title" = "重新載入";
+/* The subtitle for when the dashboard has no sections and shows an empty message */
+"dashboard.empty.subtitle" = "沒有可供顯示的儀表板,請輕觸下方來重新載入。";
+/* The title for when the dashboard has no sections */
+"dashboard.empty.title" = "沒有可顯示的儀表板";
 /* The title for the dashboard filters done button */
 "dashboard.filters.done" = "完成";
 /* The title for the dashboard filters */
@@ -434,12 +502,12 @@
 "device-authentication.error.description" = "我們需要使用裝置驗證來執行此動作。";
 /* The error title to present when the device authentication has failed */
 "device-authentication.error.title" = "裝置驗證失敗";
-/* The reason to show on the passcode authentication before creating a client */
-"device-authentication.reason.create-client" = "建立新的客戶端";
-/* Title for delete appointment button in edit appointment screen */
-"edit-appointment.delete-button.title" = "刪除預約";
+/* Title for the navigation bar button to cancel the editing of an appointment */
+"edit-appointment.navigationBar.leading.cancel" = "取消";
 /* Title for edit appointment navigation bar */
 "edit-appointment.navigationBar.title" = "編輯預約";
+/* Title for the save button in edit an appointment navigation bar */
+"edit-appointment.navigationBar.trailing.save" = "套用";
 /* Title for a general error view */
 "error-view.title" = "無法擷取資料";
 /* Description of an error due to connection fail */
@@ -468,6 +536,8 @@
 "form.signature.title" = "簽名";
 /* The format to use when creating a date and slot string. The first placeholder is the date and the second placeholder is the time interval. */
 "formatters.date-and-slot.format" = "%2$@ 於 %1$@";
+/* The full date and time format. The first placeholder is the date and the second placeholder is the time. */
+"formatters.full-date-time.format" = "%1$@, %2$@";
 /* The full date format to use for past date format. The first placeholder is the date and the second placeholder is the time. */
 "formatters.past-date.full-date-time.format" = "%1$@, %2$@";
 /* The format to use for past date format when the date is in the past 59 seconds */
@@ -486,6 +556,16 @@
 "general.not-available" = "無";
 /* A default message to show in a toast view when a value is copied to the pasteboard */
 "general.value-copied.success.title" = "已複製數值";
+/* The default placeholder for the birthday field in generic form */
+"generic-form.birthday.default-placeholder" = "選擇日期";
+/* The default error message to show if the birthday field failed local validation */
+"generic-form.birthday.validation.error.message" = "生日驗證失敗";
+/* The default placeholder for the date and slot field in generic form */
+"generic-form.date-and-slot.default-placeholder" = "選擇";
+/* The default placeholder for the date field in generic form */
+"generic-form.date.default-placeholder" = "選擇日期";
+/* The default error message to show if the date field failed local validation */
+"generic-form.date.validation.error.message" = "失效日期";
 /* The title to show instead of the value when the selected value is invalid for birthday field in generic form */
 "generic-form.field.birthday.invalid-selection.title" = "日期無效";
 /* The default placeholder for birthday field in generic form */
@@ -494,6 +574,8 @@
 "generic-form.field.date-and-slots.options.error.title" = "加載資料錯誤，輕觸重試";
 /* The default placeholder for date field in generic form */
 "generic-form.field.date.placeholder" = "選擇日期";
+/* A default error title to show when loading failed for a field in a form */
+"generic-form.field.error.loading.title" = "發生錯誤,輕觸以重試。";
 /* The title for clear button in inline picklist generic form field */
 "generic-form.field.inline-picklist.clear-button.title" = "清除";
 /* The title for done button in inline picklist generic form field */
@@ -510,10 +592,52 @@
 "generic-form.field.textarea.characters-count.title" = "%1$li/%2$li";
 /* The default placeholder for time field in generic form */
 "generic-form.field.time.placeholder" = "選取時間";
+/* The title for the clear button in the signature component. Tapping this will remove the signature. */
+"generic-form.fields.signature.clear-button.title" = "清除簽名";
+/* The default error message to display when validation fails locally. */
+"generic-form.fields.signature.error.message" = "需要簽名";
+/* The subtitle for the signature component */
+"generic-form.fields.signature.subtitle" = "若您同意且贊成上述內容,請在此處簽名";
+/* The title for the signature component */
+"generic-form.fields.signature.title" = "簽名";
+/* The default title for a picklist when there are no selected values */
+"generic-form.picklist.default-title" = "選擇";
+/* The default message for a picklist when validation failed */
+"generic-form.picklist.validation-failed.message" = "驗證失敗";
+/* The title for false value in a boolean generic form field */
+"generic-form.readonly.bool.value.false.title" = "否";
+/* The title for true value in a boolean generic form field */
+"generic-form.readonly.bool.value.true.title" = "是的";
 /* Message for alert shown when saving a generic form */
 "generic-form.save.error.message" = "儲存表格失敗。請重試。";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "儲存失敗";
+/* The default error message to show on a selected client form field when validation fails */
+"generic-form.select-client.validation.error.message" = "無效值";
+/* The placeholder to show in select clients field when there are no clients selected */
+"generic-form.select-clients.no-clients-selected" = "未選擇客戶";
+/* The default error message to show on a selectedClients form field when validation fails */
+"generic-form.select-clients.validation.error.message" = "無效值";
+/* The default error message to show on a toggle form field when validation fails */
+"generic-form.text.validation.error.message" = "無效值";
+/* The default placeholder for the time field in generic form */
+"generic-form.time.default-placeholder" = "選擇時間";
+/* The default error message to show on a toggle form field when validation fails */
+"generic-form.toggle.validation.error.message" = "無效值";
+/* The message to show when a field that is required has no value */
+"generic-form.validation.date-and-slot.error.message" = "此字段是必需的";
+/* Title for alert shown when a general form validation error has happened */
+"generic-form.validation.error.title" = "頁面驗證失敗";
+/* The message to show when a field that is required has no value */
+"generic-form.validation.list-selection.error.message" = "此字段是必需的";
+/* The cancel button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.cancel" = "取消";
+/* The done button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.done" = "完畢";
+/* The next button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.next" = "下一個";
+/* The title for the navigation bar in a form wizard. The first parameter is the page number and the second is the total number of pages. */
+"generic-form.wizard.navigation-bar.title" = "步驟 %1$li / %2$li";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
 "labeled-value.label.format" = "%1$@ ：";
 /* Title of the delete list button */
@@ -522,8 +646,6 @@
 "list.form-field.list-name.placeholder" = "命名您的新清單";
 /* Title for the name field in the form */
 "list.form-field.list-name.title" = "清單名稱";
-/* Text to show when there are no clients selected */
-"list.form-field.selected-clients.no-clients-selected" = "沒有選擇客戶";
 /* Title for the selected clients field in the form */
 "list.form-field.selected-clients.title" = "選擇客戶";
 /* The title of the login button in the login screen */
@@ -604,6 +726,22 @@
 "notifications.permission-modal.not-permitted.title" = "啟用通知";
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "開啟設定";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-assigned.subtitle" = "您於 %@ 有一筆新預約,時間為 %@";
+/* The title for a notification that is sent to the user when they have been assigned an appointment. */
+"notifications.push-notification.appointment-assigned.title" = "有一筆預約已指派給您";
+/* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-assigned.today.subtitle" = "您已受指派一筆新預約,時間為今日 %@";
+/* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "您已受指派一筆新預約,時間為明日 %@";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-cancelled.subtitle" = "您定於 %@,時間為 %@ 的預約已取消";
+/* The title for a notification that is sent to the user when they have been assigned an appointment. */
+"notifications.push-notification.appointment-cancelled.title" = "預約已取消";
+/* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-cancelled.today.subtitle" = "您定於今日 %@ 的預約已取消";
+/* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-cancelled.tomorrow.subtitle" = "您定於明日 %@ 的預約已取消";
 /* The format for the payment made notification. This is displayed when a notification is received. The parameter is the amount of the transaction, in the currency given in the notification payload and formatted according to the information on the user's device. */
 "notifications.push-notification.payment-made.subtitle" = "%1$@ ！您的客戶透過連結付款結帳 🎉";
 /* The title for the payment made notification. */
@@ -648,6 +786,8 @@
 "outreach-selection.item.line" = "LINE";
 /* The name of the app LineWorks */
 "outreach-selection.item.lineworks" = "LINE Works";
+/* The name of the app Outlook */
+"outreach-selection.item.outlook" = "Outlook";
 /* The title for the label to show to allow the user to call a client */
 "outreach-selection.item.phone.label.title" = "電話";
 /* The name of the app SMS */
@@ -678,6 +818,8 @@
 "outreach.instructions.continue-button.title.line" = "繼續使用 LINE";
 /* The title for the button that sends the user to lineworks */
 "outreach.instructions.continue-button.title.lineworks" = "繼續使用 LINE WORKS 應用程式";
+/* The title for the button that sends the user to the third party app for outlook */
+"outreach.instructions.continue-button.title.outlook" = "繼續前往 Outlook 應用程式";
 /* The title for the button that sends the user to the third party app for sms */
 "outreach.instructions.continue-button.title.sms" = "繼續使用訊息應用程式";
 /* The title for the button that sends the user to wechat */
@@ -692,6 +834,8 @@
 "outreach.instructions.dont-forget.message.line" = "您即將重新導向到 Line 應用程式，您可以繼續並傳送訊息。";
 /* The message for the don't forget part of the instructions for lineworks */
 "outreach.instructions.dont-forget.message.lineworks" = "您即將重新導向到 Line Works 應用程式，您可以繼續並傳送訊息。";
+/* The message for the don't forget part of the instructions for outlook */
+"outreach.instructions.dont-forget.message.outlook" = "現在您將被重新導向到 Outlook 應用程式,您可以在該應用程式中繼續編輯並發送您的訊息。";
 /* The message for the don't forget part of the instructions for sms */
 "outreach.instructions.dont-forget.message.sms" = "您即將重新導向到簡訊應用程式，您可以繼續並傳送訊息。";
 /* The message for the don't forget part of the instructions for wechat */
@@ -718,6 +862,8 @@
 "outreach.instructions.title.line" = "Line 說明";
 /* The outreach instructions title for lineworks */
 "outreach.instructions.title.lineworks" = "Line Works 說明";
+/* The outreach instructions title for outlook */
+"outreach.instructions.title.outlook" = "Outlook 使用說明";
 /* The outreach instructions title for sms */
 "outreach.instructions.title.sms" = "訊息說明";
 /* The outreach instructions title for wechat */
@@ -922,8 +1068,10 @@
 "product-details.attributes.value-no-items.title" = "無";
 /* Title of close button in navigation bar */
 "product-details.navigation-bar.close.title" = "關閉";
-/* A text to appear in a toast message when a user copies the product SKU */
-"product-details.product-info.sku-copied.title" = "已複製產品 SKU";
+/* The title of navigation bar in product details screen. The placeholder is the product name. */
+"product-details.navigation-bar.title" = "%@";
+/* A text to appear in a toast message when a user copies the product product code */
+"product-details.product-info.product-code-copied.title" = "已複製產品代碼";
 /* The title of the similar products button */
 "product-details.similar-products.button.title" = "類似產品";
 /* The label to show in the product details screen when stock information is displayed */

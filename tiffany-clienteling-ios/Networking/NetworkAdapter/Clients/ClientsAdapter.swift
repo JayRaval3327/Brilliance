@@ -4,10 +4,14 @@ import Foundation
 import Combine
 import MaisonKit
 
-extension NetworkAdapter: ClientsAdapter {
+extension NetworkAdapter: ClientsAdapter, ClientAddressBookAdapter {
     /// Gets a list of clients
     func searchClients(pageIndex: Int, searchText: String, clientListId: String? = nil) -> AnyPublisher<Result<[ClientSearchRowDisplayable], ErrorDisplayable>, Error> {
-        return self.networking.clientsControllerFindAll(query: searchText,
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        if query.count < self.minimumNumberOfSearchCharacters() {
+            return Just(.success([])).setFailureType(to: Error.self).eraseToAnyPublisher()
+        }
+        return self.networking.clientsControllerFindAll(query: query,
                                                         clientlistId: clientListId,
                                                         searchScope: .global,
                                                         pageIndex: pageIndex,
@@ -20,7 +24,13 @@ extension NetworkAdapter: ClientsAdapter {
     }
 
     func minimumNumberOfSearchCharacters() -> Int {
-        return 3
+        return 2
+    }
+    
+    func addToAddressBook(clientID: String) -> AnyPublisher<Void, ErrorDisplayable> {
+        self.networking.usersControllerInsertToAddressBook(clientId: clientID)
+            .unwrapDefaultSuccessResponse()
+            .mapToViewModel { _ in }
     }
 }
 
@@ -28,20 +38,18 @@ extension NetworkAdapter: ClientsAdapter {
 private extension ClientSearchRowDisplayable {
     init(from client: ClientWithSubtitle) {
         let clientId = client.clientId
+        var actions: [MenuAction] = []
+        if client.contactable ?? true {
+            actions.append(.outreachMenuAction(clientId: clientId))
+        }
+        if client.unassigned == true {
+            actions.append(.addToAddressBook(clientID: clientId))
+        }
         let client = MemberRowDisplayable(id: clientId, from: client)
-
-        self.init(id: clientId, clientName: client.title, client: client, quickActions: [
-            .outreachMenuAction(clientId: clientId),
-            MenuAction(localizedTitle: "Present any Route", preferredPresentationStyle: .modal, routeDescriptorFactory: { _ in
-                EmptyRouteDescriptor()
-            }),
-            MenuAction(localizedTitle: "Do any action", action: {
-                ToastView.show(text: "Action performed!", style: .success)
-            }),
-            MenuAction(localizedTitle: "Present any Scene", sceneFactory: { _ in
-                EmptyScene()
-            })
-        ])
+        self.init(id: clientId,
+                  clientName: client.title,
+                  client: client,
+                  quickActions: actions)
     }
 }
 
@@ -49,8 +57,25 @@ protocol ClientRowDisplayableInitializable {
     var clientName: String? { get }
     var advisorId: String? { get }
     var detailsFields: [TypedValue]? { get }
-    var segments: [String] { get }
+    var labels: [ClientLabel] { get }
+    var contactable: Bool? { get }
 }
 
-extension ClientWithSubtitle: ClientRowDisplayableInitializable { }
-extension ClientListMember: ClientRowDisplayableInitializable { }
+extension ClientWithSubtitle: ClientRowDisplayableInitializable {
+    var contactable: Bool? { nil }
+}
+extension ClientListMember: ClientRowDisplayableInitializable {
+    var contactable: Bool? { nil }
+}
+
+extension ClientSearchRowDisplayable {
+    /// Creates a new `ClientSearchRowDisplayable`.
+    /// - Parameters:
+    ///   - id: The ID of the client. This ID is used when a user taps on the cell and we want to load details for the client or
+    ///   - clientName: the name of the client. This is used when showing confirmation alerts and other types of interaction that require the client's name
+    ///   - client: a displayable row that will be used to build the view that will display the client
+    ///   - quickActions: a list of possible QuickActions that can be performed on the client
+    init(id: String, clientName: String, client: MemberRowDisplayable, quickActions: [MenuAction] = []) {
+        self.init(cellProvider: ClientCellProvider(clientID: id, clientName: clientName, cellCreation: { MemberRowView(client: client) }, quickActions: quickActions))
+    }
+}

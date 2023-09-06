@@ -8,18 +8,18 @@ import Foundation
 
 struct ClientPreferences: Codable, Equatable {
 
-    let preferences: [TypedValue]
+    let tabs: [ClientPreferencesTab]
 
     enum CodingKeys: String, CodingKey {
-        case preferences = "preferences"
+        case tabs = "tabs"
     }
 
-    init(preferences: [TypedValue]) {
-        self.preferences = preferences
+    init(tabs: [ClientPreferencesTab]) {
+        self.tabs = tabs
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.preferences = try container.mkDecode([TypedValue].self, forKey: .preferences)
+        self.tabs = try container.mkDecode([ClientPreferencesTab].self, forKey: .tabs)
     }
 }

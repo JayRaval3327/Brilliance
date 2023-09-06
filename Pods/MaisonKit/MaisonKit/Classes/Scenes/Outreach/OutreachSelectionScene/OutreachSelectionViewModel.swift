@@ -121,12 +121,7 @@ final class OutreachSelectionViewModel: ObservableObject {
             let interaction = OutreachInteractionCreation(result: result)
             // Call server to create The Interaction
             let publisher = outreachFlowContainer.createInteraction(interaction)
-            self.outreachHandler.sinkPublisherWhenNeeded(publisher) { result in
-                if !Features.manager.isEnabled(.enableTimelinePublisherRefreshFromImplementation, defaultValue: true), result.isSuccess {
-                    NotificationCenter.default.post(name: .outreachCompletedSuccessfullyNotification,
-                                                    object: interaction.clientId)
-                }
-            }
+            self.outreachHandler.sinkPublisherWhenNeeded(publisher, onDone: nil)
             Analytics.log(OutreachActionPerformedEvent(type: result.outreachType,
                                                        templateUsed: result.templateName))
         case .failure:
@@ -162,6 +157,8 @@ private extension OutreachSelectionViewModel {
             return LineOutreachAction.isAvailable
         case .kakao:
             return KakaoOutreachAction.isAvailable
+        case .outlook:
+            return OutlookOutreachAction.isAvailable
         }
     }
 
@@ -185,6 +182,8 @@ private extension OutreachSelectionViewModel {
             LineOutreachAction.openAppStoreLink()
         case .kakao:
             KakaoOutreachAction.openAppStoreLink()
+        case .outlook:
+            OutlookOutreachAction.openAppStoreLink()
         }
     }
 }

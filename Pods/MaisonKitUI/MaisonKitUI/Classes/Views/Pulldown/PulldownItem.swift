@@ -22,7 +22,7 @@ public struct PulldownItem: View {
     public var body: some View {
         StylableGroup("pulldown-item") {
             HStack {
-                Text(self.title).style("title")
+                Text.title(self.title)
                 Spacer()
                 if let icon {
                     MaisonKitImage(source: icon)

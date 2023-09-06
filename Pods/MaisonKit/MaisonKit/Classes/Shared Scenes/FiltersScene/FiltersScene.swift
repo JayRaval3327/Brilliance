@@ -11,18 +11,21 @@ struct FiltersScene: Scene {
     private let doneButtonTitle: String
     private let shouldShowToolbar: Bool
     private let onDone: (UIViewController, SelectedFilters) -> Void
+    private let stylistHostingPath: String?
 
     init(dataSource: FiltersDataSource,
          title: String,
          onDismiss: ((UIViewController) -> Void)? = nil,
          doneButtonTitle: String,
          shouldShowToolbar: Bool = false,
+         stylistHostingPath: String? = nil,
          onDone: @escaping (UIViewController, SelectedFilters) -> Void) {
         self.dataSource = dataSource
         self.title = title
         self.doneButtonTitle = doneButtonTitle
         self.onDismiss = onDismiss
         self.shouldShowToolbar = shouldShowToolbar
+        self.stylistHostingPath = stylistHostingPath
         self.onDone = onDone
     }
 
@@ -41,6 +44,7 @@ struct FiltersScene: Scene {
         }},
                                          doneButtonTitle: self.doneButtonTitle,
                                          shouldShowToolbar: self.shouldShowToolbar,
+                                         stylistHostingPath: self.stylistHostingPath,
                                          onDone: { [weak controller] criteria in
             guard let controller else { return }
             self.onDone(controller, criteria)
@@ -57,6 +61,7 @@ extension FiltersScene {
          onDismiss: ((UIViewController) -> Void)? = nil,
          doneButtonTitle: String,
          shouldShowToolbar: Bool = false,
+         stylistHostingPath: String? = nil,
          onDone: @escaping (UIViewController, SelectedFilters) -> Void) {
         self.dataSource = DefaultFiltersDataSource(
             filtersPublisher: Just(.found(filters)).eraseToAnyPublisher(),
@@ -66,6 +71,7 @@ extension FiltersScene {
         self.doneButtonTitle = doneButtonTitle
         self.onDismiss = onDismiss
         self.shouldShowToolbar = shouldShowToolbar
+        self.stylistHostingPath = stylistHostingPath
         self.onDone = onDone
     }
 }

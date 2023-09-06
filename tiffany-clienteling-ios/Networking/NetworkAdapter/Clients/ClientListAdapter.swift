@@ -3,76 +3,153 @@
 import Foundation
 import Combine
 import MaisonKit
+import MaisonKitUI
 
 extension NetworkAdapter: ClientListAdapter {
-    func upsertClientList(listId: String?, listName: String, listMemberIds: [String]) -> ClientListDisplayableResultPublisher {
-        let createListInterface = CreateClientList(listType: .personal, memberIds: listMemberIds, name: listName)
+    
+    func upsertClientList(listId: String?, listName: String, listMemberIds: [String]) -> MaisonKit.ClientListDisplayableResultPublisher {
+        Fail(error: NotImplementedError()).eraseToAnyPublisher()
+    }
+    
+    func upsertClientList(listId: String?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
+        let createListInterface = {
+            let listLevel = sectionID.map { ListLevel(rawValue: $0)! } ?? .personal
+            switch context {
+            case .static(let listName, let listMembersIds):
+                return CreateClientList(listlevel: listLevel,
+                                        memberIds: listMembersIds,
+                                        name: listName)
+            case .dynamic(let data):
+                let listName: String = data.listName
+                var data = data.data
+                data.removeValue(forKey: "listName")
+                return CreateClientList(criteria: ResourceFieldChange.createChanges(from: data, removeIfEmpty: true),
+                                        listlevel: listLevel,
+                                        name: listName)
+            }
+        }()
+        return self.upsertClientList(listId: listId, createListInterface: createListInterface)
+    }
+    
+    func upsertClientList(listId: String?, createListInterface: CreateClientList) -> ClientListDisplayableResultPublisher {
+        self.clientListStatusTask?.cancel()
         if let listId = listId {
             return self.networking.clientListsControllerPut(listId: listId, body: createListInterface)
                 .flatMap { [networking] _ in
                     // Refresh the whole list
                     return networking.clientListsControllerFindOne(listId: listId,
-                                                                   pageSize: listMemberIds.count,
+                                                                   filters: nil,
+                                                                   pageSize: nil,
                                                                    cursor: nil,
                                                                    sort: nil,
                                                                    viewType: nil,
-                                                                   tabId: nil)
+                                                                   tabId: nil,
+                                                                   pageIndex: nil)
                 }
                 .unwrapDefaultSuccessResponse()
+                .handleEvents(receiveOutput: { [weak self] _ in
+                    self?.observeListStatus(listID: listId)
+                })
                 .mapToResultViewModel { list in
                     return ClientListDisplayable(list.data.result)
                 }
-        }
+            }
 
         return self.networking.clientListsControllerCreate(body: createListInterface)
             .unwrapDefaultSuccessResponse()
             .flatMap { [networking] list in
                 return networking.clientListsControllerFindOne(listId: list.data.result.id,
+                                                               filters: nil,
                                                                pageSize: nil,
                                                                cursor: nil,
                                                                sort: nil,
                                                                viewType: nil,
-                                                               tabId: nil)
+                                                               tabId: nil,
+                                                               pageIndex: nil)
                 .unwrapDefaultSuccessResponse()
             }
+            .handleEvents(receiveOutput: { [weak self] response in
+                let list = response.data.result.items
+                self?.observeListStatus(listID: list.id)
+            })
             .mapToResultViewModel { list in
                 return ClientListDisplayable(list.data.result)
             }
     }
 
-    func getClientListMembers(listID: String, tabID: String?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayableResultPublisher {
+    func getClientListMembers(listID: String, tabID: String?, filters: MaisonKit.SelectedFilters?, sortBy: SelectedSortValue?, cursor: String?) -> ClientListDisplayableResultPublisher {
+        self.clientListStatusTask?.cancel()
         let apiSort: SortKeyValue? = sortBy.map { return SortKeyValue(string: $0) }
-        return self.networking.clientListsControllerFindOne(listId: listID,
-                                                            pageSize: 200,
-                                                            cursor: cursor,
-                                                            sort: apiSort,
-                                                            viewType: .tabs,
-                                                            tabId: tabID)
-        .unwrapDefaultSuccessResponse()
-        .mapToResultViewModel { client in
-            return ClientListDisplayable(client.data.result)
+        let apiFilters = filters?.first?.value.joined(separator: ",")
+        let publisher = self.updateClientListMembers(listID: listID,
+                                                     tabID: tabID,
+                                                     filters: apiFilters,
+                                                     apiSort: apiSort,
+                                                     cursor: cursor)
+        .tryMap { result in
+            switch result {
+            case .success(let success):
+                return success
+            case .failure(let failure):
+                throw failure
+            }
         }
+        return publisher
+            .handleEvents(receiveOutput: { [weak self] response in
+                let list = response.data.result.items
+                if let status = list.status, status != .generated {
+                    self?.observeListStatus(listID: listID)
+                }
+            })
+            .mapToResultViewModel { response in
+                return ClientListDisplayable(response.data.result)
+            }
+    }
+
+    func observeListStatus(listID: ListID) {
+        self.clientListStatusTask?.cancel()
+        self.clientListStatusTask = Task { [weak self] in
+            let status = try? await self?.fetchListStatus(listID: listID)
+            if let status, status != .generated {
+                try? await Task.sleep(for: .seconds(3))
+                if Task.isCancelled { return }
+                self?.observeListStatus(listID: listID)
+            } else {
+                if Task.isCancelled { return }
+                self?.updateClientListMembers(listID: listID)
+            }
+        }
+    }
+
+    func fetchListStatus(listID: ListID) async throws -> ListStatus {
+        try await self.networking.clientListsControllerGetClientlistStatus(listId: listID)
+            .unwrapDefaultSuccessResponse()
+            .getAsync()
+            .status
     }
 
     func getAllClientListMembers(listID: String) -> AnyPublisher<Result<[ClientMemberDisplayable], ErrorDisplayable>, Error> {
         // TODO: Create a better way to fetch all clients in a list
         return self.networking.clientListsControllerFindOne(listId: listID,
+                                                            filters: nil,
                                                             pageSize: 500,
                                                             cursor: nil,
                                                             sort: nil,
-                                                            viewType: .classic,
-                                                            tabId: nil)
+                                                            viewType: nil,
+                                                            tabId: nil,
+                                                            pageIndex: nil)
         .unwrapDefaultSuccessResponse()
-        .mapToResultViewModel { client in
-            return client.data.result.items.members.map { ClientMemberDisplayable(from: $0 )}
+        .map(\.data.result.items.members)
+        .mapToResultViewModel { members in
+            return members?.map { ClientMemberDisplayable(from: $0) } ?? []
         }
     }
 
-    func getClientLists() -> AnyPublisher<Result<ClientListSection, ErrorDisplayable>, Error> {
+    func getClientLists() -> AnyPublisher<Result<ClientListSections, ErrorDisplayable>, Error> {
         self.networking.clientListsControllerFindAll()
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { client in
-                return ClientListSection(from: client.data.result)
+                return ClientListSections(from: client.data.result)
         }
     }
 
@@ -87,189 +164,87 @@ extension NetworkAdapter: ClientListAdapter {
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { _ in }
     }
+    
+    func getDynamicClientListFormFields(listId: ListID?) -> AnyPublisher<Result<DynamicClientListFormDisplayable, ErrorDisplayable>, Error> {
+        let request = {
+            if let listId {
+                return networking.clientListsControllerGetFormClientlist(clientlistId: listId)
+                    .unwrapDefaultSuccessResponse()
+                    .eraseToAnyPublisher()
+            }
+
+            return updateClientListFormSchema(for: MaisonKitUser.currentLoggedInUser?.id ?? "")
+                .tryMap { result in
+                    switch result {
+                    case .success(let success):
+                        return success
+                    case .failure(let failure):
+                        throw failure
+                    }
+                }
+                .eraseToAnyPublisher()
+                
+        }()
+        
+        return request.mapToResultViewModel { DynamicClientListFormDisplayable(response: $0) }
+    }
 }
 
 // MARK: - Client List
 extension ClientMemberDisplayable {
     init(from iClientListMember: ClientListMember) {
+        var actions: [MenuAction] = []
+        if iClientListMember.contactable ?? true {
+            actions.append(.outreachMenuAction(clientId: iClientListMember.clientId))
+        }
+        if iClientListMember.unassigned == true {
+            actions.append(.addToAddressBook(clientID: iClientListMember.clientId))
+        }
         let memberId = iClientListMember.clientListMemberId
         let clientId = iClientListMember.clientId
         let client = MemberRowDisplayable(id: clientId, from: iClientListMember)
-        self.init(listMemberID: memberId ?? clientId, client: client, quickActions: [
-            .outreachMenuAction(clientId: clientId),
-            MenuAction(localizedTitle: "Present any Route",
-                       preferredPresentationStyle: .modal(detents: [.medium(), .large()]),
-                       routeDescriptorFactory: { _ in
-                EmptyRouteDescriptor()
-            }),
-            MenuAction(localizedTitle: "Do any action", action: {
-                ToastView.show(text: "Action performed!", style: .success)
-            }),
-            MenuAction(localizedTitle: "Present any Scene", sceneFactory: { _ in
-                EmptyScene()
+        self.init(listMemberID: memberId ?? clientId, client: client, quickActions: actions)
+    }
+}
+
+extension ClientListSections {
+    init(from result: ClientListsResult) {
+        let clientListSections = result.clientLists.filter { $0.listLevel != .personal}.map { section in
+            let sectionID = section.listLevel.rawValue
+            let clientListSection = ClientListSectionDisplayable(id: sectionID,
+                                                                 title: section.translationListLevel.rawValue,
+                                                                 actions: section.isEditable ? [.createStaticAndDynamicListsMenuAction(sectionID: sectionID)] : [],
+                                                                 listTypeIdentifier: sectionID,
+                                                                 clientLists: section.clientLists.map {
+                ClientListDisplayable($0)
             })
-        ])
-    }
-}
-
-extension ClientListSection {
-    init(from iClientLists: ClientLists) {
-        let personalLists = iClientLists.personal?.map { ClientListDisplayable($0, listType: .personal, totalMembers: nil) }
-        let featuredLists = iClientLists.featured?.map { ClientListDisplayable($0, listType: .featured, totalMembers: nil) }
-
-        let featured = ClientListSectionDisplayable(title: MKLocalizedString("Featured lists",
-                                                                             comment: "The title for featured lists"),
-                                                    listTypeIdentifier: "featured", clientLists: featuredLists ?? [])
-        let personal = ClientListSectionDisplayable(title: MKLocalizedString("My lists",
-                                                                             comment: "The title for personal lists"),
-                                                    listTypeIdentifier: "personal", clientLists: personalLists ?? [])
-        self.init(featured: featured, personal: personal)
-    }
-}
-
-protocol ClientListDisplayableInitializable {
-    var id: String { get }
-    var title: String { get }
-    var subtitle: String? { get }
-    var heroImageURL: URL? { get }
-    var tag: String? { get }
-    var isEditable: Bool { get }
-}
-
-extension PersonalList: ClientListDisplayableInitializable {
-    var heroImageURL: URL? {
-        return nil
-    }
-
-    var tag: String? {
-        return nil
-    }
-
-    var isEditable: Bool {
-        return true
-    }
-}
-
-extension FeaturedList: ClientListDisplayableInitializable {
-    var heroImageURL: URL? {
-        return self.imageURL
-    }
-
-    var tag: String? {
-        return nil
-    }
-
-    var isEditable: Bool {
-        return false
-    }
-}
-
-extension ClientListDisplayable {
-    init(_ list: ClientListDisplayableInitializable, listType: ListType, totalMembers: Int?) {
-        let info = ListInfo(title: list.title,
-                            subtitle: list.subtitle,
-                            backgroundImage: list.heroImageURL.map { .url($0) },
-                            tag: list.tag,
-                            isEditable: list.isEditable)
-        self.init(id: list.id, listInfo: info, totalNumberOfClients: totalMembers)
-    }
-}
-
-extension ClientListDisplayable {
-    init(_ result: ClientListJSendSuccessPluginResponseCommonQueryResult, listType: ListType? = nil) {
-        let iClientList = result.items
-        let id = iClientList.id
-        let title = iClientList.header.title
-        let subtitle = iClientList.header.description
-        let imageURL = iClientList.header.imageURL
-        let tag = iClientList.header.tag
-        let listType = listType ?? iClientList.header.listType
-        let isEditable = listType == .personal
-        let listInfo = ListInfo(title: title,
-                                subtitle: subtitle,
-                                backgroundImage: imageURL.map { .url($0) },
-                                tag: tag,
-                                isEditable: isEditable)
-        let sortItems: [SortItem]? = result.sort.map { $0.availableSorts.reduce(into: []) {
-            $0.append(.init(from: $1, order: .asc))
-            $0.append(.init(from: $1, order: .desc))
-        }}
-        let selectedSortValue = result.sort.map { SelectedSortValue(from: $0.selectedSort.key,
-                                                                    order: $0.selectedSort.order) }
-        if let tabs = result.items.tabs {
-            let tabs = tabs.map { ClientMemberListTab(id: $0.id,
-                                                      name: MKLocalizedString($0.title, comment: "The title of the list tab"),
-                                                      members: $0.members.map { ClientMemberDisplayable(from: $0) },
-                                                      currentTabCursor: $0.nextCursor,
-                                                      totalNumberOfClients: $0.totalMembers ?? $0.members.count) }
-            self.init(id: id,
-                      listInfo: listInfo,
-                      tabs: tabs,
-                      sortItems: sortItems,
-                      selectedSortValue: selectedSortValue)
-        } else {
-            let members = iClientList.members.map(ClientMemberDisplayable.init)
-            self.init(id: id,
-                      listInfo: listInfo,
-                      members: members,
-                      totalNumberOfClients: iClientList.totalMembers ?? members.count,
-                      sortItems: sortItems,
-                      selectedSortValue: selectedSortValue,
-                      currentListCursor: iClientList.nextCursor)
+            return ClientListSectionPresentable(clientListSectionDisplayable: clientListSection,
+                                                builder: section.listLevel == .hq ? .paged : .featured)
         }
+        let personalLists = result.personal.map { ClientListDisplayable($0) }
+        let personal = ClientListSectionDisplayable(title: "My Lists",
+                                                    actions: [.createStaticAndDynamicListsMenuAction()],
+                                                    listTypeIdentifier: "personal",
+                                                    clientLists: personalLists)
+        self.init(personal: personal, allSections: clientListSections)
     }
 }
 
-private extension SortKeyValue {
-    init(string: String) {
-        let parts = string.split(separator: "_")
-        let key = parts.first.map { String($0) }
-        let order: SortDirection? = parts.last.map { $0 == "asc" ? .asc : .desc}
-        self.init(key: key, order: order)
+extension ClientListsResult {
+    var personal: [ClientList] {
+        self.clientLists.first { $0.listLevel == .personal }?.clientLists ?? []
     }
 }
 
-private extension SortItem {
-     private enum Labels {
-         static let ascendingTitle =  MKLocalizedString("sort.ascending.title", comment: "Sort ascending title")
-         static let descendingTitle =  MKLocalizedString("sort.descending.title", comment: "Sort descending title")
-     }
-
-     init(from sortItem: AvailableSort, order: SortDirection) {
-         let value = sortItem.key
-         let format = order == .asc ? Labels.ascendingTitle : Labels.descendingTitle
-         let title = String(format: format, MKLocalizedString(sortItem.display, comment: "The translated sort"))
-         self.init(id: SortID(from: value, order: order), title: title)
-     }
- }
-
- private extension SortID {
-     init(from sortValue: String, order: SortDirection) {
-         self = "\(sortValue)_\(order.rawValue)"
-     }
- }
-
-extension MemberRowDisplayable {
-    init(id: String, from listMember: ClientRowDisplayableInitializable) {
-        let title: String = {
-            if let clientName = listMember.clientName {
-                return clientName
-            }
-            return MKLocalizedString("No name",
-                                     comment: "The string to display when there is not client name")
-        }()
-        let memberFields = listMember.detailsFields.map { fields in
-            return fields.compactMap { subtitle in
-                return titleByFieldApiName[subtitle.apiName].map { format -> LabeledValue in
-                    return LabeledValue(label: format, value: MaisonKit.TypedValue(from: subtitle).toString())
-                }
-            }
-        } ?? []
-
-        self.init(id: id,
-                  title: title,
-                  subtitles: memberFields,
-                  segments: listMember.segments,
-                  isMyCustomer: MaisonKitUser.currentLoggedInUser?.id == listMember.advisorId)
+extension ClientMemberDisplayable {
+    init(listMemberID: String, client: MemberRowDisplayable, quickActions: [MenuAction] = []) {
+       self.init(listMemberID: listMemberID,
+                 clientID: client.id,
+                 clientName: client.title,
+                 quickActions: quickActions,
+                 clientCell: { MemberRowView(client: client) })
+   }
+    init(id: String, clientName: String, client: MemberRowDisplayable, quickActions: [MenuAction] = []) {
+        self.init(listMemberID: id, client: client, quickActions: quickActions)
     }
 }

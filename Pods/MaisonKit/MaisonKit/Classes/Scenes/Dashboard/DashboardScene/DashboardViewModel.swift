@@ -9,11 +9,10 @@ import Biodag
 /// It requests the data from a `DashboardAdapter` and makes it available to the `DashboardView` via the `dashboardRows` property.
 public final class DashboardViewModel: ObservableObject {
 
-    @Published private(set) var dashboardRows: ResultState<[any StatItemDisplayView], ErrorDisplayable> = .waiting
+    @Published private(set) var dashboardRows: ResultState<[DashboardDisplayable.Section], ErrorDisplayable> = .waiting
     @Published private(set) var filters: ResultState<[FilterData], ErrorDisplayable> = .waiting
     @Published var selectedFilters: SelectedFilters = [:]
 
-    var title: String?
     private var refreshTask: Task<DashboardDisplayable, Error>?
     private var fetchTask: Task<Void, Never>?
 
@@ -37,10 +36,9 @@ public final class DashboardViewModel: ObservableObject {
             self.dashboardRows = .failed(error)
             self.filters = .failed(error)
         case .success(let displayable):
-            self.dashboardRows = .found(displayable.items)
+            self.dashboardRows = .found(displayable.sections)
             self.selectedFilters = displayable.selectedFilters
             self.filters = .found(displayable.filters)
-            self.title = displayable.title
         }
     }
 
@@ -72,8 +70,8 @@ public final class DashboardViewModel: ObservableObject {
 
 // Fetch & listen for data
 extension DashboardViewModel {
-    func fetchDashboard() {
-        guard self.dashboardRows.isWaiting || self.dashboardRows.isFailed else {
+    func fetchDashboard(force: Bool = false) {
+        guard self.dashboardRows.isWaiting || self.dashboardRows.isFailed || force else {
             return
         }
         self.listenToDashboardChanges()
@@ -84,7 +82,8 @@ extension DashboardViewModel {
         guard let userId = MaisonKitUser.currentLoggedInUser?.id else {
             return
         }
-        let publisher = self.dashboardAdapter.getDashboardItems(userId: userId, filters: self.selectedFilters)
+        let publisher = self.dashboardAdapter.getDashboardItems(filters: self.selectedFilters)
+            .patchUnimplemented(to: self.dashboardAdapter.getDashboardItems(userId: userId, filters: self.selectedFilters))
         let task = Task {
             return try await publisher.getResultAsync()
         }
@@ -99,7 +98,8 @@ extension DashboardViewModel {
         }
 
         self.dashboardRows = .loading(nil)
-        let stream = self.dashboardAdapter.getDashboardItems(userId: userId, filters: self.selectedFilters).values
+        let stream = self.dashboardAdapter.getDashboardItems(filters: self.selectedFilters)
+            .patchUnimplemented(to: self.dashboardAdapter.getDashboardItems(userId: userId, filters: self.selectedFilters)).values
         let task = Task { [weak self] in
             do {
                 for try await result in stream {

@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct TimelineViewCell: View {
 
@@ -130,8 +131,9 @@ struct TimelineViewCell: View {
                     .style("title")
                     .fixedSize(horizontal: false, vertical: true)
                 if let tag = self.tag {
-                    BadgeView(title: tag)
-                        .badgeViewStyle(StockBadgeViewStyle(variant: self.tagVariant.map { AvailabilityVariant($0) }))
+                    Tag(title: tag,
+                        variant: self.tagVariant?.toAvailabilityVariant().stylistVariant.map { .init(rawValue: $0) } ?? nil)
+                    .tagStyle(.status(indicatorColor: self.tagVariant?.toAvailabilityVariant().color))
                 }
             }
             Spacer()

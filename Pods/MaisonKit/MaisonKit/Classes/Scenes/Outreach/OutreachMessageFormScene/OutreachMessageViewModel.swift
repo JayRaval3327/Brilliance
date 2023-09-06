@@ -65,7 +65,7 @@ final class OutreachMessageViewModel: ObservableObject {
         if self.templateContentType == .html {
             return .htmlContentTypeViewConfigurator
         }
-        return self.outreachType == .email ? .default : .noSubjectViewConfigurator
+        return [.email, .outlook].contains(self.outreachType) ? .default : .noSubjectViewConfigurator
     }
 
     private let template: Template?

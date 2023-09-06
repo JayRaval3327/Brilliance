@@ -11,15 +11,19 @@ import Moya
 struct CurationControllerUploadAssets: TargetType {
     ///Curation ID to update curation information
     let curationId: String
+    let contentType: String
     let uploadAssetBody: UploadAssetBody
 
-    init(curationId: String, uploadAssetBody: UploadAssetBody) {
+    init(curationId: String, contentType: String = "multipart/form-data", uploadAssetBody: UploadAssetBody) {
         self.curationId = curationId
+        self.contentType = contentType
         self.uploadAssetBody = uploadAssetBody
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Content-Type": self.contentType
+        ].compactMapValues { $0 }
     }
 
     var path: String {

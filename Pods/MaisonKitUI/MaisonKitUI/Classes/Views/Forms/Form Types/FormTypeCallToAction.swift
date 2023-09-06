@@ -33,8 +33,7 @@ public struct FormTypeCallToAction: View {
                         MaisonKitImage(source: icon)
                             .frame(width: 12, height: 12)
                     }
-                    Text(self.title)
-                        .style("title")
+                    Text.title(self.title)
                 }
                 .frame(maxWidth: .infinity)
                 .contentShape(Rectangle())

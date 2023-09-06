@@ -33,8 +33,7 @@ public struct Expandable: View {
         Button(action: {
             self.isExpanded = true
         }, label: {
-            Text(verbatim: self.expandButtonTitle)
-                .style("title")
+            Text.title(self.expandButtonTitle)
         })
         .buttonStyle(.plain)
         .padding(.trailing)
@@ -44,8 +43,7 @@ public struct Expandable: View {
         StylableGroup("expandable") {
             VStack {
                 HStack {
-                    Text(verbatim: self.text)
-                        .style("body")
+                    Text.body(self.text)
                         .lineLimit(self.isExpanded ? nil : self.lineLimit)
                     if !self.isExpanded {
                         self.moreButton
@@ -68,6 +66,7 @@ Sed ut perspiciatis, unde omnis iste natus error sit voluptatem accusantium dolo
 """,
                    expandButtonTitle: "more")
         .inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)
+        // swiftlint:enable line_length
     }
 }
 #endif

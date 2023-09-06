@@ -14,13 +14,13 @@ public extension GFField {
                      value: String,
                      placeHolder: String = "",
                      actionType: ActionType) -> GFField {
-        return GFField { (_, isReadOnly, actionTypeFactory: @escaping ((ActionType) -> Void)) -> GFActionTextFieldView in
+        return GFField { (_, isReadOnly, actionHandler: @escaping ((ActionType) -> Void)) -> GFActionTextFieldView in
             return GFActionTextFieldView(value: value,
                                          config: GFFieldConfiguration(title: title,
                                                                       placeholder: placeHolder,
                                                                       isReadOnly: isReadOnly),
                                          performAction: {
-                actionTypeFactory(actionType)
+                actionHandler(actionType)
             })
         }
     }

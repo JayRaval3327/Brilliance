@@ -13,6 +13,8 @@ public extension NumberFormatter {
         formatter.locale = Locale.autoupdatingCurrent
         formatter.minimumFractionDigits = 0
         formatter.maximumFractionDigits = 2
+        formatter.numberStyle = .decimal
+        formatter.usesGroupingSeparator = true
         return formatter
     }()
 
@@ -23,6 +25,16 @@ public extension NumberFormatter {
         let shortFormatter = ShortNumberFormatter(locale: Locale.autoupdatingCurrent,
                                                   precision: 2)
         return shortFormatter
+    }()
+
+    /// A formatter for numbers that should be shown in percentage values
+    static let percentage: NumberFormatter = {
+        let formatter = NumberFormatter()
+        formatter.locale = .autoupdatingCurrent
+        formatter.maximumFractionDigits = 2
+        formatter.minimumFractionDigits = 0
+        formatter.numberStyle = .percent
+        return formatter
     }()
 }
 

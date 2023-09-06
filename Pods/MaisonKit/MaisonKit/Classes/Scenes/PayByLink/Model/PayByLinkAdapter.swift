@@ -74,5 +74,6 @@ public protocol PayByLinkAdapter {
     /// - Parameter productOrMasterID: the product ID to fetch the product information for
     /// - Parameter attributes: the dictionary of attribute ID to attribue value that are selected for a product
     /// - Returns: A publisher that will resoilve with either the product information or an error
-    func getPBLProductInformation(for productOrMasterID: String, attributes: [ProductAttributeID: String]?) -> AnyPublisher<Result<PBLProductInformationDisplayable, ErrorDisplayable>, Error>
+    func getPBLProductInformation(for productOrMasterID: String,
+                                  attributes: [ProductAttributeID: String]?) -> AnyPublisher<Result<PBLProductInformationDisplayable, ErrorDisplayable>, Error>
 }

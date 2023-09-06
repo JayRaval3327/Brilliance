@@ -4,12 +4,16 @@
 "alert.buttons.cancel.title" = "Annulla";
 /* The default 'OK' button title */
 "alert.buttons.ok.title" = "OK";
+/* The title of a normally styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will dismiss the alert and do no change to the appointment when tapped */
+"appointment-details.appointment-cancelled.alert.button.no" = "No";
+/* The title of a destructive styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will cancel the appointment when tapped */
+"appointment-details.appointment-cancelled.alert.button.yes" = "SÌ";
+/* The title of an alert presented after a tap on the cancel button in the detail of an appointment that ask the user about it's intention of canceling the appointment or not */
+"appointment-details.appointment-cancelled.alert.title" = "Confermi di voler annullare questo appuntamento?";
+/* The title of a red button in the detail of an appointment that cancel the appointment when tapped */
+"appointment-details.appointment-cancelled.button.label" = "Annulla appuntamento";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "L'appuntamento è stato annullato";
-/* Title for the join virtual meeting button */
-"appointment-details.join-virtual-meeting.button.title" = "Partecipa alla consulenza virtuale";
-/* The description for how long before the meeting the virtual link is availiable */
-"appointment-details.join-virtual-meeting.description" = "La sala riunioni sarà attiva %@ minuti prima della consulenza";
 /* Title for appointment details edit button in the navigation bar */
 "appointment-details.navigationBar.edit-button.title" = "Modifica";
 /* Title for appointment details navigation bar */
@@ -20,8 +24,6 @@
 "appointment-form.field.appointment-type.title" = "Tipo di appuntamento";
 /* Placeholder for appointment form client field */
 "appointment-form.field.client.placeholder" = "-";
-/* The navigation bar title for selecting a client in appointment form client field */
-"appointment-form.field.client.select-page-title" = "Seleziona un cliente";
 /* Title for appointment form client field */
 "appointment-form.field.client.title" = "Nome cliente";
 /* Placeholder for appointment form date field */
@@ -32,18 +34,16 @@
 "appointment-form.field.notes.placeholder" = "-";
 /* Title for appointment form notes field */
 "appointment-form.field.notes.title" = "Note";
+/* Placeholder for appointment form service field */
+"appointment-form.field.service.placeholder" = "-";
+/* Title for appointment form service field */
+"appointment-form.field.service.title" = "Servizio appuntamenti";
 /* Placeholder for appointment form store field */
 "appointment-form.field.store.placeholder" = "-";
 /* Title for appointment form store field */
 "appointment-form.field.store.title" = "Negozio";
-/* Placeholder for appointment form topic field */
-"appointment-form.field.topic.placeholder" = "-";
-/* Title for appointment form topic field */
-"appointment-form.field.topic.title" = "Argomento";
 /* The text to show on a toast when an appointment has been successfully booked */
 "appointments.appointment-booked.toast.title" = "Appuntamento fissato correttamente";
-/* The title for the confirm appointment screen to be displayed in the navigation bar. */
-"appointments.confirm.navigation-bar.title" = "Prenota un appuntamento";
 /* The title for the done button in the navigation bar */
 "appointments.filters.navigation-bar.done.title" = "Fatto";
 /* The title for the navigation bar in the filters screen for appointments */
@@ -86,8 +86,8 @@
 "book-appointment.navigationBar.leading.cancel" = "Annulla";
 /* Title for book an appointment navigation bar */
 "book-appointment.navigationBar.title" = "Prenota un appuntamento";
-/* Title for the next button in book an appointment navigation bar */
-"book-appointment.navigationBar.trailing.next" = "Avanti";
+/* Title for the save button in book an appointment navigation bar */
+"book-appointment.navigationBar.trailing.save" = "Salva";
 /* Title for done state in the edit button */
 "button.edit.done.title" = "Fatto";
 /* Title for edit state in the edit button */
@@ -104,6 +104,10 @@
 "calendar.todayButton.title" = "Oggi";
 /* An error to show when the device we are using does not have a camera but we are trying to show the camera feed */
 "camera.error.no-available-sources.title" = "Nessuna fotocamera disponibile su questo dispositivo. Tocca un punto qualsiasi per chiudere questa schermata.";
+/* the title in a contextual menu to save all media when tapped */
+"catalog.contextual.menu.save.all.title" = "Salva tutti i file";
+/* the title in a contextual menu to save only one media when tapped */
+"catalog.contextual.menu.save.one.title" = "Salva questo file";
 /* Title for the 'Filter all' button in the catalog view for showing the product list with the catalog products */
 "catalog.filter-all.button.title" = "Filtra tutti";
 /* The title for the catalog heading */
@@ -134,6 +138,12 @@
 "catalog.search.recently-searched.help.body" = "Puoi cercare un prodotto con il suo nome o la sua SKU.";
 /* The navigation bar title on the global catalog search */
 "catalog.search.title" = "Prodotti";
+/* Message to show on a toast view when a the pictures download has failed */
+"catalog.toast.error.pictures-download.title" = "Errore nel salvataggio";
+/* The title for the toast when a user has denied access to his photo library but the user change his mind and wants to open settings */
+"catalog.toast.instructions.settings.title" = "Accesso alla libreria fotografica negato, tocca per aprire le impostazioni";
+/* The title for the toast to tell the user saving is complete */
+"catalog.toast.saving.success.title" = "File salvato con successo";
 /* Title for the 'View all' button in the catalog view for showing the product list based on the selected category */
 "catalog.view-all.button.title" = "Vedi tutti";
 /* The action for the alert when a user has denied access to his photo but still want to save some in it */
@@ -158,8 +168,28 @@
 "choose-assets.save.error.message" = "Salvataggio delle risorse non riuscito. Riprova.";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "Salvataggio non riuscito";
+/* A title of the screen present in the navigation bar */
+"client-awareness.view-model.navigation.title" = "Prenota un appuntamento";
+/* A warning present in a Banner to tell that the user haven't provided an email address */
+"client-awareness.view.banner.title" = "Il tuo cliente non ha fornito un canale di contatto, dovrai contattarlo manualmente.";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "Continua senza notificare il cliente sulla sua prenotazione.";
+/* The title of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.title" = "Notifica il mio cliente.";
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "Seleziona e invia un messaggio al tuo cliente sulle modifiche alla prenotazione.";
+/* The title of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.title" = "Non notificare il mio cliente.";
+/* The title of the button that is used to validate selection in the screen */
+"client-awareness.view.button.next-screen" = "AVANTI";
+/* The title that details the screen function */
+"client-awareness.view.heading.title" = "Notifica del cliente";
+/* Title of the create dynamic list button */
+"client-list.create-dynamic-list.button.title" = "Crea lista dinamica";
 /* Title of the create list button */
 "client-list.create-list.button.title" = "Crea lista";
+/* Title of the create static list button */
+"client-list.create-static-list.button.title" = "Crea lista statica";
 /* Title for alert button to show confirmation of removing a client from a list */
 "client-list.delete-confirmation.button.title" = "Rimuovi cliente";
 /* Message for alert to show confirmation of removing a client from a list including the client name */
@@ -190,6 +220,10 @@
 "client-list.empty.non-editable.subtitle" = "Non ci sono clienti in questa lista";
 /* The title of the empty view when the member's list is not editable */
 "client-list.empty.non-editable.title" = "Nessun cliente trovato";
+/* The text to show for the filter done button in client lists */
+"client-list.filters.done.title" = "Applica";
+/* The text to show for the filter button in client lists */
+"client-list.filters.title" = "Filtri";
 /* Title for button when deleting a client list */
 "client-list.form.alert.delete-confirmation.button.title" = "Elimina lista";
 /* Message for the alert when deleting a list */
@@ -214,6 +248,8 @@
 "client-list.navigationBar.trailing.save" = "Salva";
 /* The text to show for the sort done button in client lists */
 "client-list.sort.done.title" = "Fatto";
+/* The text to show for the filter button in client lists */
+"client-list.toolbar.filters.title" = "Filtro";
 /* The text to show for the sort button in client lists */
 "client-list.toolbar.sort.title" = "Ordina";
 /* Empty view button title when there are no lists */
@@ -242,6 +278,8 @@
 "client360.contact.button-disabled.title" = "Nessun canale di contatto";
 /* Title for the contact button in Client 360 view */
 "client360.contact.button.title" = "Contatto";
+/* The success toast message to show in client details screen ufter editing the client profile. */
+"client360.details.edit-profile.success-toast-message" = "Profilo cliente modificato";
 /* The title of the button to start editing a client's profile */
 "client360.details.navigation-bar.trailing.edit" = "Modifica";
 /* Title for the client 360 details subview navigation bar */
@@ -362,6 +400,32 @@
 "client360.transactions.sections.pay-by-link.status.title" = "Stato";
 /* Title for the transactions screen */
 "client360.transactions.title" = "Transazione";
+/* The cancel button title when canceling edit/create client process */
+"clients.client-form.cancel-alert.buttons.cancel.title" = "Sì, elimina";
+/* The continue button title when canceling edit/create client process */
+"clients.client-form.cancel-alert.buttons.continue.title" = "Continua le modifiche";
+/* The cancel alert message when canceling edit/create client process */
+"clients.client-form.cancel-alert.message" = "Se annulli, gli aggiornamenti non verranno salvati.";
+/* The cancel alert title when canceling edit/create client process */
+"clients.client-form.cancel-alert.title" = "Sei sicuro/a?";
+/* The reason to show on the passcode authentication when closing client creation scene */
+"clients.create-client.device-authentication.reason.close-create-client" = "Torna all'app";
+/* The reason to show on the passcode authentication before creating a client */
+"clients.create-client.device-authentication.reason.open-create-client" = "Crea un nuovo cliente";
+/* The title for the 'I agree' button in create client */
+"clients.create-client.navigation-bar.trailing.title" = "Sono d'accordo";
+/* Message for alert shown when creating a new client. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.create-client.save.error.message" = "Salvataggio del modulo non riuscito. Per favore riprova.";
+/* Title for alert shown when creating a new client */
+"clients.create-client.save.error.title" = "Salvataggio non riuscito";
+/* Message for alert shown when validation has failed in client creation process. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.create-client.validation.error.message" = "Convalida pagina fallita. Prova di nuovo.";
+/* The instruction in edit client thank screen. The placeholder is the user name. */
+"clients.edit-client-thank-you.instruction" = "Riconsegna il dispositivo a %1$@.";
+/* The subtitle for thank the client after editing its card. The placeholder is the client name. */
+"clients.edit-client-thank-you.subtitle" = "Grazie per aver aggiornato la tua scheda.";
+/* The title for thank the client after editing its card. The placeholder is the client name. */
+"clients.edit-client-thank-you.title" = "Ciao %1$@!";
 /* The subtitle of the button to confirm changes to a client's record. This explains the action tapping on the button will have. */
 "clients.edit-client.confirmation.confirm-button.subtitle" = "Verrà inviata una notifica al cliente";
 /* The title of the button to confirm changes to a client's record */
@@ -370,20 +434,28 @@
 "clients.edit-client.confirmation.navigation-bar.title" = "Conferma le modifiche";
 /* The title for the section that shows the updates that will be applied to the client's profile */
 "clients.edit-client.confirmation.section.title" = "Aggiornamenti";
+/* The reason to show on the passcode authentication when closing edit client scene */
+"clients.edit-client.device-authentication.reason.close-edit-client" = "Torna all'app";
+/* The reason to show on the passcode authentication before editing a client */
+"clients.edit-client.device-authentication.reason.open-edit-client" = "Modifica cliente";
 /* The title of the cancel editing a client's profile */
 "clients.edit-client.navigation-bar.leading.cancel" = "Annulla";
 /* The title of the screen to edit a client */
 "clients.edit-client.navigation-bar.title" = "Modifica il cliente";
 /* The title of the save button when editing a client's profile */
 "clients.edit-client.navigation-bar.trailing.next" = "Avanti";
+/* Message for alert shown when editing a client. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.edit-client.save.error.message" = "Salvataggio del modulo non riuscito. Per favore riprova.";
+/* Title for alert shown when editing a client */
+"clients.edit-client.save.error.title" = "Salvataggio non riuscito";
+/* Message for alert shown when validation has failed in edit client process. An optional placeholder has defined for taking the message from the error localized description. */
+"clients.edit-client.validation.error.message" = "Convalida pagina fallita. Prova di nuovo.";
 /* The create client button title for in client search */
 "clients.search.create-client-button.title" = "Crea nuovo cliente";
 /* Empty view subtitle when there are no clients */
 "clients.search.empty.subtitle" = "Purtroppo non sono stati trovati clienti corrispondenti ai criteri.";
 /* Empty view title when there are no clients */
 "clients.search.empty.title" = "Nessun risultato";
-/* Title for the client search navigation bar when accessed from the client list form */
-"clients.search.form.navigationBar.title" = "Seleziona clienti";
 /* Title for the navigation bar button that cancel the client search */
 "clients.search.navigationBar.leading.cancel" = "Annulla";
 /* Placeholder for the search bar while searching for clients */
@@ -402,26 +474,22 @@
 "clients.search.recently-searched.help.body" = "Puoi cercare un cliente con il suo nome, cognome, email, numero di telefono o ID cliente.";
 /* The placeholder for the searchbar in client search */
 "clients.search.searchBar.placeholder" = "Cerca clienti";
-/* The title for the button in the instructions to confirm an appointment */
-"confirm-appointment.button.title" = "Conferma e invia appuntamento";
-/* The format for the instructions in the appointment. The first placeholder is the date of an appointment, the second placeholder is the time of the appointment and the third placeholder is a theme for the appointment. For example, in English: '12th June at 13:00\nCustomer Care'. */
-"confirm-appointment.instructions.format" = "%1$@ alle %2$@\n%3$@";
-/* The title for the instructions to confirm an appointment */
-"confirm-appointment.instructions.title" = "Revisione appuntamento";
-/* The subtitle for the confirm appointment view */
-"confirm-appointment.subtitle" = "Alla conferma dell'appuntamento, gli ospiti riceveranno una notifica con i dettagli dell'evento. Verranno poi inviati promemoria automatici comprensivi di istruzioni a intervalli prestabiliti.";
-/* The title for the confirm appointment view */
-"confirm-appointment.title" = "Conferma e invia!";
-/* The title for the button in the instructions to confirm delete an appointment */
-"confirm-delete-appointment.button.title" = "Annulla l'appuntamento e avvisa il cliente";
-/* The title for the confirm delete appointment screen to be displayed in the navigation bar. */
-"confirm-delete-appointment.navigation-bar.title" = "Modifica appuntamento";
-/* The subtitle for the confirm delete appointment view */
-"confirm-delete-appointment.subtitle" = "L'annullamento dell'appuntamento verrà notificato anche al cliente.";
-/* The title for the confirm delete appointment view */
-"confirm-delete-appointment.title" = "Annullare l'appuntamento?";
+/* The instruction in welcome client screen. The placeholder is the user name. */
+"clients.welcome-client.instruction" = "Riconsegna il dispositivo a %1$@.";
+/* The close navigation bar button title ion welcome client screen after creating a client */
+"clients.welcome-client.navigation-bar.close.title" = "Vicino";
+/* The subtitle for welcome the new client. The placeholder is the client name. */
+"clients.welcome-client.welcome.subtitle" = "Grazie %1$@ per esserti unito/a a noi, ora fai parte della nostra Maison.";
+/* The title for welcome the new client. The placeholder is the client name. */
+"clients.welcome-client.welcome.title" = "Benvenuto/a %1$@!";
 /* The title of the curator share search client navigation bar */
 "curator-share.navigationBar.title" = "Condivisione della curatela";
+/* The title of the button that reloads the dashboard */
+"dashboard.empty.reload-button.title" = "Ricarica";
+/* The subtitle for when the dashboard has no sections and shows an empty message */
+"dashboard.empty.subtitle" = "Non ci sono dashboard disponibili da visualizzare. Tocca in basso per ricaricare.";
+/* The title for when the dashboard has no sections */
+"dashboard.empty.title" = "Nessuna dashboard da visualizzare";
 /* The title for the dashboard filters done button */
 "dashboard.filters.done" = "Fatto";
 /* The title for the dashboard filters */
@@ -434,12 +502,12 @@
 "device-authentication.error.description" = "Dobbiamo utilizzare l'autenticazione del dispositivo per eseguire questa azione.";
 /* The error title to present when the device authentication has failed */
 "device-authentication.error.title" = "Autenticazione dispositivo fallita";
-/* The reason to show on the passcode authentication before creating a client */
-"device-authentication.reason.create-client" = "Crea un nuovo cliente";
-/* Title for delete appointment button in edit appointment screen */
-"edit-appointment.delete-button.title" = "Elimina appuntamento";
+/* Title for the navigation bar button to cancel the editing of an appointment */
+"edit-appointment.navigationBar.leading.cancel" = "Annulla";
 /* Title for edit appointment navigation bar */
 "edit-appointment.navigationBar.title" = "Modifica appuntamento";
+/* Title for the save button in edit an appointment navigation bar */
+"edit-appointment.navigationBar.trailing.save" = "Applica";
 /* Title for a general error view */
 "error-view.title" = "Impossibile recuperare i dati";
 /* Description of an error due to connection fail */
@@ -468,6 +536,8 @@
 "form.signature.title" = "Firma";
 /* The format to use when creating a date and slot string. The first placeholder is the date and the second placeholder is the time interval. */
 "formatters.date-and-slot.format" = "%1$@ alle %2$@";
+/* The full date and time format. The first placeholder is the date and the second placeholder is the time. */
+"formatters.full-date-time.format" = "%1$@, %2$@";
 /* The full date format to use for past date format. The first placeholder is the date and the second placeholder is the time. */
 "formatters.past-date.full-date-time.format" = "%1$@, %2$@";
 /* The format to use for past date format when the date is in the past 59 seconds */
@@ -486,6 +556,16 @@
 "general.not-available" = "N/D";
 /* A default message to show in a toast view when a value is copied to the pasteboard */
 "general.value-copied.success.title" = "Valore copiato";
+/* The default placeholder for the birthday field in generic form */
+"generic-form.birthday.default-placeholder" = "Selezionare una data";
+/* The default error message to show if the birthday field failed local validation */
+"generic-form.birthday.validation.error.message" = "Impossibile convalidare la data di nascita";
+/* The default placeholder for the date and slot field in generic form */
+"generic-form.date-and-slot.default-placeholder" = "Seleziona";
+/* The default placeholder for the date field in generic form */
+"generic-form.date.default-placeholder" = "Seleziona una data";
+/* The default error message to show if the date field failed local validation */
+"generic-form.date.validation.error.message" = "Data invalida";
 /* The title to show instead of the value when the selected value is invalid for birthday field in generic form */
 "generic-form.field.birthday.invalid-selection.title" = "Data invalida";
 /* The default placeholder for birthday field in generic form */
@@ -494,6 +574,8 @@
 "generic-form.field.date-and-slots.options.error.title" = "Errore di caricamento dei dati. Tocca per riprovare";
 /* The default placeholder for date field in generic form */
 "generic-form.field.date.placeholder" = "Selezionare una data";
+/* A default error title to show when loading failed for a field in a form */
+"generic-form.field.error.loading.title" = "Si è verificato un errore. Tocca per riprovare.";
 /* The title for clear button in inline picklist generic form field */
 "generic-form.field.inline-picklist.clear-button.title" = "Cancella";
 /* The title for done button in inline picklist generic form field */
@@ -510,10 +592,52 @@
 "generic-form.field.textarea.characters-count.title" = "%1$li/%2$li";
 /* The default placeholder for time field in generic form */
 "generic-form.field.time.placeholder" = "Selezionare l'ora";
+/* The title for the clear button in the signature component. Tapping this will remove the signature. */
+"generic-form.fields.signature.clear-button.title" = "Cancella la firma";
+/* The default error message to display when validation fails locally. */
+"generic-form.fields.signature.error.message" = "La firma è obbligatoria";
+/* The subtitle for the signature component */
+"generic-form.fields.signature.subtitle" = "Firma qui se sei d'accordo e acconsenti a quanto sopra";
+/* The title for the signature component */
+"generic-form.fields.signature.title" = "Firma";
+/* The default title for a picklist when there are no selected values */
+"generic-form.picklist.default-title" = "Seleziona";
+/* The default message for a picklist when validation failed */
+"generic-form.picklist.validation-failed.message" = "Convalida fallita";
+/* The title for false value in a boolean generic form field */
+"generic-form.readonly.bool.value.false.title" = "No";
+/* The title for true value in a boolean generic form field */
+"generic-form.readonly.bool.value.true.title" = "SÌ";
 /* Message for alert shown when saving a generic form */
 "generic-form.save.error.message" = "Salvataggio del modulo non riuscito. Riprova.";
 /* Title for alert shown when saving a generic form */
 "generic-form.save.error.title" = "Salvataggio non riuscito";
+/* The default error message to show on a selected client form field when validation fails */
+"generic-form.select-client.validation.error.message" = "Valore non valido";
+/* The placeholder to show in select clients field when there are no clients selected */
+"generic-form.select-clients.no-clients-selected" = "Nessun cliente selezionato";
+/* The default error message to show on a selectedClients form field when validation fails */
+"generic-form.select-clients.validation.error.message" = "Valore non valido";
+/* The default error message to show on a toggle form field when validation fails */
+"generic-form.text.validation.error.message" = "Valore non valido";
+/* The default placeholder for the time field in generic form */
+"generic-form.time.default-placeholder" = "Seleziona un orario";
+/* The default error message to show on a toggle form field when validation fails */
+"generic-form.toggle.validation.error.message" = "Valore non valido";
+/* The message to show when a field that is required has no value */
+"generic-form.validation.date-and-slot.error.message" = "Questo campo è obbligatorio";
+/* Title for alert shown when a general form validation error has happened */
+"generic-form.validation.error.title" = "Convalida pagina fallita";
+/* The message to show when a field that is required has no value */
+"generic-form.validation.list-selection.error.message" = "Questo campo è obbligatorio";
+/* The cancel button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.cancel" = "Annulla";
+/* The done button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.done" = "Fatto";
+/* The next button for the navigation bar in a form wizard */
+"generic-form.wizard.navigation-bar.next" = "Avanti";
+/* The title for the navigation bar in a form wizard. The first parameter is the page number and the second is the total number of pages. */
+"generic-form.wizard.navigation-bar.title" = "Passo %1$li di %2$li";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
 "labeled-value.label.format" = "%1$@:";
 /* Title of the delete list button */
@@ -522,8 +646,6 @@
 "list.form-field.list-name.placeholder" = "Dai un nome alla nuova lista";
 /* Title for the name field in the form */
 "list.form-field.list-name.title" = "Nome lista";
-/* Text to show when there are no clients selected */
-"list.form-field.selected-clients.no-clients-selected" = "Nessun cliente selezionato";
 /* Title for the selected clients field in the form */
 "list.form-field.selected-clients.title" = "Seleziona clienti";
 /* The title of the login button in the login screen */
@@ -604,6 +726,22 @@
 "notifications.permission-modal.not-permitted.title" = "Abilita notifiche";
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "Apri impostazioni";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-assigned.subtitle" = "Hai un nuovo appuntamento il %@ alle ore %@";
+/* The title for a notification that is sent to the user when they have been assigned an appointment. */
+"notifications.push-notification.appointment-assigned.title" = "Ti è stato assegnato un appuntamento";
+/* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-assigned.today.subtitle" = "Ti è stato assegnato un nuovo appuntamento oggi alle ore %@";
+/* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "Ti è stato assegnato un nuovo appuntamento domani alle ore %@";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-cancelled.subtitle" = "Il tuo appuntamento del %@ delle ore %@ è stato annullato";
+/* The title for a notification that is sent to the user when they have been assigned an appointment. */
+"notifications.push-notification.appointment-cancelled.title" = "Appuntamento annullato";
+/* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-cancelled.today.subtitle" = "Il tuo appuntamento di oggi delle %@ è stato annullato";
+/* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
+"notifications.push-notification.appointment-cancelled.tomorrow.subtitle" = "Il tuo appuntamento di domani delle ore %@ è stato annullato";
 /* The format for the payment made notification. This is displayed when a notification is received. The parameter is the amount of the transaction, in the currency given in the notification payload and formatted according to the information on the user's device. */
 "notifications.push-notification.payment-made.subtitle" = "%1$@! Il cliente ha pagato tramite Pay-by-Link 🎉";
 /* The title for the payment made notification. */
@@ -648,6 +786,8 @@
 "outreach-selection.item.line" = "Line";
 /* The name of the app LineWorks */
 "outreach-selection.item.lineworks" = "LineWorks";
+/* The name of the app Outlook */
+"outreach-selection.item.outlook" = "Outlook";
 /* The title for the label to show to allow the user to call a client */
 "outreach-selection.item.phone.label.title" = "Telefono";
 /* The name of the app SMS */
@@ -678,6 +818,8 @@
 "outreach.instructions.continue-button.title.line" = "CONTINUA SU LINE";
 /* The title for the button that sends the user to lineworks */
 "outreach.instructions.continue-button.title.lineworks" = "CONTINUA SULL'APP LINE WORKS";
+/* The title for the button that sends the user to the third party app for outlook */
+"outreach.instructions.continue-button.title.outlook" = "PASSA ALL'APP OUTLOOK";
 /* The title for the button that sends the user to the third party app for sms */
 "outreach.instructions.continue-button.title.sms" = "CONTINUA SULL'APP MESSAGGI";
 /* The title for the button that sends the user to wechat */
@@ -692,6 +834,8 @@
 "outreach.instructions.dont-forget.message.line" = "Ora ti reindirizzeremo all'app Line dove potrai procedere all'invio del messaggio.";
 /* The message for the don't forget part of the instructions for lineworks */
 "outreach.instructions.dont-forget.message.lineworks" = "Ora ti reindirizzeremo all'app Line Works dove potrai procedere all'invio del messaggio.";
+/* The message for the don't forget part of the instructions for outlook */
+"outreach.instructions.dont-forget.message.outlook" = "Verrai ora reindirizzato/a all'app Outlook, dove potrai procedere all'invio del tuo messaggio.";
 /* The message for the don't forget part of the instructions for sms */
 "outreach.instructions.dont-forget.message.sms" = "Ora ti reindirizzeremo all'app SMS dove potrai procedere all'invio del messaggio.";
 /* The message for the don't forget part of the instructions for wechat */
@@ -718,6 +862,8 @@
 "outreach.instructions.title.line" = "Istruzioni per Line";
 /* The outreach instructions title for lineworks */
 "outreach.instructions.title.lineworks" = "Istruzioni per Line Works";
+/* The outreach instructions title for outlook */
+"outreach.instructions.title.outlook" = "Istruzioni su Outlook";
 /* The outreach instructions title for sms */
 "outreach.instructions.title.sms" = "Istruzioni per Messaggi";
 /* The outreach instructions title for wechat */
@@ -922,8 +1068,10 @@
 "product-details.attributes.value-no-items.title" = "N/D";
 /* Title of close button in navigation bar */
 "product-details.navigation-bar.close.title" = "Chiudi";
-/* A text to appear in a toast message when a user copies the product SKU */
-"product-details.product-info.sku-copied.title" = "SKU prodotto copiato";
+/* The title of navigation bar in product details screen. The placeholder is the product name. */
+"product-details.navigation-bar.title" = "%@";
+/* A text to appear in a toast message when a user copies the product product code */
+"product-details.product-info.product-code-copied.title" = "Codice prodotto copiato";
 /* The title of the similar products button */
 "product-details.similar-products.button.title" = "Prodotti simili";
 /* The label to show in the product details screen when stock information is displayed */

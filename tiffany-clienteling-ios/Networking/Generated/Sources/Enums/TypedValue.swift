@@ -7,6 +7,7 @@
 import Foundation
 
 enum TypedValue: Codable, Equatable {
+    case typedValueBirthdayDate(TypedValueBirthdayDate)
     case typedValueBoolean(TypedValueBoolean)
     case typedValueCurrency(TypedValueCurrency)
     case typedValueDate(TypedValueDate)
@@ -14,6 +15,7 @@ enum TypedValue: Codable, Equatable {
     case typedValueMultiPicklist(TypedValueMultiPicklist)
     case typedValueMultiText(TypedValueMultiText)
     case typedValueNumber(TypedValueNumber)
+    case typedValuePercentage(TypedValuePercentage)
     case typedValuePicklist(TypedValuePicklist)
     case typedValueText(TypedValueText)
 
@@ -25,6 +27,8 @@ enum TypedValue: Codable, Equatable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let discriminator = try container.decode(String.self, forKey: .type)
         switch discriminator {
+            case "birthdayDate":
+                self = try .typedValueBirthdayDate(TypedValueBirthdayDate(from: decoder))
             case "boolean":
                 self = try .typedValueBoolean(TypedValueBoolean(from: decoder))
             case "currency":
@@ -39,6 +43,8 @@ enum TypedValue: Codable, Equatable {
                 self = try .typedValueMultiText(TypedValueMultiText(from: decoder))
             case "number":
                 self = try .typedValueNumber(TypedValueNumber(from: decoder))
+            case "percentage":
+                self = try .typedValuePercentage(TypedValuePercentage(from: decoder))
             case "picklist":
                 self = try .typedValuePicklist(TypedValuePicklist(from: decoder))
             case "text":
@@ -51,6 +57,8 @@ enum TypedValue: Codable, Equatable {
 
     public func encode(to encoder: Encoder) throws {
         switch self {
+            case .typedValueBirthdayDate(let wrapped):
+                try wrapped.encode(to: encoder)
             case .typedValueBoolean(let wrapped):
                 try wrapped.encode(to: encoder)
             case .typedValueCurrency(let wrapped):
@@ -64,6 +72,8 @@ enum TypedValue: Codable, Equatable {
             case .typedValueMultiText(let wrapped):
                 try wrapped.encode(to: encoder)
             case .typedValueNumber(let wrapped):
+                try wrapped.encode(to: encoder)
+            case .typedValuePercentage(let wrapped):
                 try wrapped.encode(to: encoder)
             case .typedValuePicklist(let wrapped):
                 try wrapped.encode(to: encoder)
