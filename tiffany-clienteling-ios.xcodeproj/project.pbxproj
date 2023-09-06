@@ -946,7 +946,6 @@
 		F21CECE92A54551000C9B13B /* AddressBookProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21CECE82A54551000C9B13B /* AddressBookProvider.swift */; };
 		F21CECEB2A546EEA00C9B13B /* AlertPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21CECEA2A546EEA00C9B13B /* AlertPresenter.swift */; };
 		F21CF29D2A54846000C9B13B /* UIApplication+TopViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21CF29C2A54846000C9B13B /* UIApplication+TopViewController.swift */; };
-		F221EBAC2A02878A005355F6 /* GoogleService-Info-Prod.plist in Resources */ = {isa = PBXBuildFile; fileRef = F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */; };
 		F22C962590B293B758E99318 /* BaseNotification.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFB8B6A12D722A84B629D4B5 /* BaseNotification.swift */; };
 		F2379AA32AA7C8C8003DB827 /* AssetDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2379AA22AA7C8C8003DB827 /* AssetDisplayable.swift */; };
 		F237E7162A3F6059004A275D /* ListStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E7142A3F6059004A275D /* ListStatView.swift */; };
@@ -973,6 +972,7 @@
 		F2695EAF2A3A0E54008CB811 /* View+FAB.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EAE2A3A0E54008CB811 /* View+FAB.swift */; };
 		F2695EB12A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */; };
 		F26C91CA2A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F26C91C92A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift */; };
+		F273D48B2AA8C0810085E136 /* GoogleService-Info-Prod.plist in Resources */ = {isa = PBXBuildFile; fileRef = F273D48A2AA8C0810085E136 /* GoogleService-Info-Prod.plist */; };
 		F27D5D262A39AFB200FB8CD6 /* Client360DetailsAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F27D5D252A39AFB200FB8CD6 /* Client360DetailsAdapter.swift */; };
 		F286E9E62A08E7810027F965 /* GaugeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E52A08E7810027F965 /* GaugeView.swift */; };
 		F286E9EC2A08E8280027F965 /* Weakifiable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9E82A08E8280027F965 /* Weakifiable.swift */; };
@@ -2130,7 +2130,6 @@
 		F21CECE82A54551000C9B13B /* AddressBookProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressBookProvider.swift; sourceTree = "<group>"; };
 		F21CECEA2A546EEA00C9B13B /* AlertPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertPresenter.swift; sourceTree = "<group>"; };
 		F21CF29C2A54846000C9B13B /* UIApplication+TopViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIApplication+TopViewController.swift"; sourceTree = "<group>"; };
-		F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Prod.plist"; sourceTree = "<group>"; };
 		F2379AA22AA7C8C8003DB827 /* AssetDisplayable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetDisplayable.swift; sourceTree = "<group>"; };
 		F237E7142A3F6059004A275D /* ListStatView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ListStatView.swift; sourceTree = "<group>"; };
 		F237E7152A3F6059004A275D /* PagedTabView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PagedTabView.swift; sourceTree = "<group>"; };
@@ -2156,6 +2155,7 @@
 		F2695EAE2A3A0E54008CB811 /* View+FAB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+FAB.swift"; sourceTree = "<group>"; };
 		F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResignKeyboardOnTapGesture.swift; sourceTree = "<group>"; };
 		F26C91C92A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClientListSectionAction+CreateListActions.swift"; sourceTree = "<group>"; };
+		F273D48A2AA8C0810085E136 /* GoogleService-Info-Prod.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Prod.plist"; sourceTree = "<group>"; };
 		F27D5D252A39AFB200FB8CD6 /* Client360DetailsAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360DetailsAdapter.swift; sourceTree = "<group>"; };
 		F27EE3F6B998C6CF89AA0F0E /* DateFormatter+ISO8601.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "DateFormatter+ISO8601.swift"; sourceTree = "<group>"; };
 		F286E9E52A08E7810027F965 /* GaugeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GaugeView.swift; sourceTree = "<group>"; };
@@ -3956,8 +3956,8 @@
 		F28F402729FAD61C00CF9D78 /* Prod */ = {
 			isa = PBXGroup;
 			children = (
+				F273D48A2AA8C0810085E136 /* GoogleService-Info-Prod.plist */,
 				F28F402829FAD61C00CF9D78 /* ConfigProd.xcconfig */,
-				F221EBAB2A02878A005355F6 /* GoogleService-Info-Prod.plist */,
 			);
 			path = Prod;
 			sourceTree = "<group>";
@@ -4296,6 +4296,7 @@
 				F28F42D329FAD61E00CF9D78 /* Images.xcassets in Resources */,
 				F28F42D429FAD61E00CF9D78 /* ConfigDev.xcconfig in Resources */,
 				F2BF98342A682A110006010B /* SF-Pro-Display-Medium.otf in Resources */,
+				F273D48B2AA8C0810085E136 /* GoogleService-Info-Prod.plist in Resources */,
 				F2BF98312A682A110006010B /* Avenir Next Demi Bold.ttf in Resources */,
 				F28F42CE29FAD61E00CF9D78 /* ConfigProd.xcconfig in Resources */,
 				F28F404929FAD61C00CF9D78 /* LaunchScreen.xib in Resources */,
@@ -4307,7 +4308,6 @@
 				F2BF98382A682A110006010B /* Santral-Regular.ttf in Resources */,
 				F2BF98352A682A110006010B /* Santral-Light.ttf in Resources */,
 				F28F42D029FAD61E00CF9D78 /* ConfigStaging.xcconfig in Resources */,
-				F221EBAC2A02878A005355F6 /* GoogleService-Info-Prod.plist in Resources */,
 				F2BF98322A682A110006010B /* SF-Pro-Display-Regular.otf in Resources */,
 				F23BF4D62A5704EF00130F38 /* GoogleService-Info-Dev.plist in Resources */,
 				F2BF983C2A682A110006010B /* Avenir Next Medium.ttf in Resources */,
@@ -5768,7 +5768,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Brilliance QA";
+				INFOPLIST_KEY_CFBundleDisplayName = Brilliance;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
@@ -5917,7 +5917,7 @@
 				ENABLE_TESTABILITY = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Brilliance QA";
+				INFOPLIST_KEY_CFBundleDisplayName = Brilliance;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
@@ -6124,7 +6124,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Brilliance QA";
+				INFOPLIST_KEY_CFBundleDisplayName = Brilliance;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
@@ -6164,13 +6164,15 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = W8ZYKW4UT7;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = KUNVX46TMX;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Brilliance QA";
+				INFOPLIST_KEY_CFBundleDisplayName = Brilliance;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
@@ -6188,9 +6190,10 @@
 				);
 				MACH_O_TYPE = mh_execute;
 				MARKETING_VERSION = 1.1.4;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios";
+				PRODUCT_BUNDLE_IDENTIFIER = com.tiffany.brilliance;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Tiffany Brilliance Prod - exp 2024 April 20";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
@@ -6360,7 +6363,7 @@
 				ENABLE_TESTABILITY = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Brilliance QA";
+				INFOPLIST_KEY_CFBundleDisplayName = Brilliance;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
