@@ -23,20 +23,20 @@ final class ImageCache {
 
     static let shared = ImageCache()
 
-    private var images: [UIImage] = []
+    private var images: [Data] = []
     
     func saveCaches(_ urls: [URL]) {
         self.images = urls.compactMap {
-            KingfisherManager.shared.cache.retrieveImageInMemoryCache(forKey: $0.cacheKey,
-                                                                      options: [.scaleFactor(1)])
+            self.getCacheAsData(cacheKey: $0.cacheKey)
         }
     }
+    
     func saveCaches(items: [CacheItem]) {
         self.images = items.map(\.url).compactMap {
-            KingfisherManager.shared.cache.retrieveImageInMemoryCache(forKey: $0.cacheKey,
-                                                                      options: [.scaleFactor(1)])
+            self.getCacheAsData(cacheKey: $0.cacheKey)
         }
     }
+    
     private func downloadImage(from url: URL) async throws -> ImageLoadingResult {
         return try await withCheckedThrowingContinuation { continuation in
             let task = ImageDownloader.default.downloadImage(with: url, completionHandler: continuation.resume)
@@ -47,10 +47,25 @@ final class ImageCache {
     }
     
     func getCurrentImageDatas() -> [Data] {
-        return self.images.compactMap { $0.pngData() }
+        return self.images
     }
     
     func getCurrentImages() -> [UIImage] {
-        return self.images
+        let images = self.images.compactMap {
+            UIImage(data: $0)
+        }
+        return images
+    }
+        
+    private func getCacheAsData(cacheKey: String) -> Data? {
+        let diskStorage = KingfisherManager.shared.cache.diskStorage
+        let cacheFileURL = diskStorage.cacheFileURL(forKey: cacheKey)
+        do {
+            let cachedData = try Data(contentsOf: cacheFileURL)
+            return cachedData
+        } catch {
+            print("Error retrieving cached data: \(error)")
+            return nil
+        }
     }
 }
