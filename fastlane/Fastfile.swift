@@ -75,6 +75,8 @@ extension ReleaseType {
             return Staff.bundleID
         case .prod:
             return Prod.bundleID
+        case .qa:
+            return QA.bundleID
         default: return nil
         }
     }
