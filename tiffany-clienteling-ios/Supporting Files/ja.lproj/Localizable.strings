@@ -139,7 +139,6 @@
 "client.unassigned" = "未割当";
 "clientPreference.tab.additionalInfo" = "お客様情報（詳細）";
 "client.anniversary" = "記念日";
-
 "No name" = "名前なし";
 "Several filters" = "複数のフィルター";
 "Unsupported interaction type" = "サポートされていないインタラクションタイプ";
@@ -301,80 +300,42 @@
 "clientlist.placeholder.days" = "日数を入力...";
 "clientlist.placeholder.listName" = "新規リストに名前を付ける";
 "opportunities.details.title" = "商談の詳細";
-
-
 "opportunities.product.quantity" = "数量";
-
 "opportunities.product.sku" = "SKU";
 "opportunities.title" = "商談";
-
 "opportunity.form.edit.title" = "商談の編集";
-
 "opportunity.form.navigationBar.leading.title" = "キャンセル";
-
 "opportunity.form.navigationBar.trailing.next.title" = "次へ";
-
 "opportunity.form.navigationBar.trailing.save.title" = "保存";
-
 "opportunity.form.title" = "新規商談";
-
-
 "opportunity.product.attributes.selection.empty.subtitle" = "この商談に商品を追加すると、商品がここに表示されます";
-
 "opportunity.product.attributes.selection.empty.title" = "商品なし";
-
 "opportunity.product.details.line.description.title" = "明細説明";
-
 "opportunity.product.details.sales.price.title" = "販売価格";
-
 "opportunity.product.details.sku.title" = "SKU";
-
 "opportunity.product.details.total.price.title" = "合計金額";
 "opportunity.product.navigationBar.leading.title" = "キャンセル";
-
 "opportunity.product.navigationBar.title" = "商談商品";
-
 "opportunity.product.navigationBar.trailing.done.title" = "終了";
-
 "opportunity.product.navigationBar.trailing.save.title" = "保存";
-
-
 "opportunity.products.title.empty" = "商品なし";
-
 "opportunity.products.title.quantity" = "商品（%d）";
-
 "opprtunity-details.add.product.button.title" = "追加";
-
 "opprtunity-details.edit.product.button.title" = "編集";
-
 "opprtunity-details.alert.delete-confirmation.button.title" = "削除";
-
 "opprtunity-details.alert.delete-confirmation.message" = "この商談を削除してもよろしいですか？";
-
 "opprtunity-details.alert.delete-confirmation.title" = "商談の削除";
-
 "opprtunity-details.delete.success" = "商談を削除しました";
-
 "opprtunity-details.product.alert.delete-confirmation.message" = "この商品を削除してもよろしいですか？";
 "opprtunity-details.product.alert.delete-confirmation.title" = "商品の削除";
-
 "opprtunity-details.product.title" = "商品";
-
-
 "opprtunity.add.product.success" = "商品が商談に追加されました";
-
 "opprtunity.create.fail" = "商談を作成できませんでした";
-
 "opprtunity.delete.fail" = "商談を削除できませんでした";
-
 "opprtunity.delete.product.fail" = "商談商品を削除できませんでした";
-
 "opprtunity.edit.button.delete" = "商談の削除";
-
 "opprtunity.product.fail" = "opprtunity.product.fail";
-
 "opprtunity.update.success" = "商談が更新されました";
-
 "tab.opportunities.title" = "商談";
 "opportunity.form-field.client-name.title" = "クライアント名";
 "add-product.navigationBar.leading.title" = "キャンセルする";
