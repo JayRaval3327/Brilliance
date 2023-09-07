@@ -212,7 +212,7 @@ extension ClientListSections {
         let clientListSections = result.clientLists.filter { $0.listLevel != .personal}.map { section in
             let sectionID = section.listLevel.rawValue
             let clientListSection = ClientListSectionDisplayable(id: sectionID,
-                                                                 title: section.translationListLevel.rawValue,
+                                                                 title: MKLocalizedString(section.translationListLevel.rawValue, comment: ""),
                                                                  actions: section.isEditable ? [.createStaticAndDynamicListsMenuAction(sectionID: sectionID)] : [],
                                                                  listTypeIdentifier: sectionID,
                                                                  clientLists: section.clientLists.map {
