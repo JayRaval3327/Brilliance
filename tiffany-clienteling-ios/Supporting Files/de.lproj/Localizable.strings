@@ -238,9 +238,9 @@
 "timeline-client-event.fields.comment.title" = "Anmerkung";
 "timeline-client-event.fields.date.title" = "Datum";
 "timeline-client-event.fields.time.title" = "Uhrzeit";
-"clientlist.section.IncludeAllClients" = "Kunden einbeziehen, mit denen ich zuletzt Transaktionen getätigt habe";
-"clientlist.section.WasCICCompleted" = "Nur kontaktierbare Kunden anzeigen";
-"clientlist.section.Segment10K" = "10K Kunden verfolgen";
+"clientlist.sectionTitle.IncludeAllClients" = "Kunden einbeziehen, mit denen ich zuletzt Transaktionen getätigt habe";
+"clientlist.sectionTitle.WasCICCompleted" = "Nur kontaktierbare Kunden anzeigen";
+"clientlist.sectionTitle.Segment10K" = "10K Kunden verfolgen";
 "clientlist.sectionTitle.Opportunities" = "Kunden mit Gelegenheiten";
 "clientlist.sectionTitle.ThankYou" = "Kunden mit kürzlich getätigten Käufen";
 "clientlist.sectionTitle.Lapsed" = "Datum des letzten Kaufs des Kunden";
@@ -259,36 +259,36 @@
 "clientlist.sectionTitle.ClientType" = "Kundentyp";
 "clientlist.sectionTitle.Profession" = "Beruf";
 "clientlist.sectionTitle.General" = "Allgemein";
-"clientlist.transaltionKey.opportunityStage" = "Gelegenheitsphase";
-"clientlist.transaltionKey.wasCICCompleted" = "Kontaktierbar (Nicht kontaktieren ausschließen)";
-"clientlist.transaltionKey.gaisho" = "Gaisho";
-"clientlist.transaltionKey.includeAllClients" = "Enthält alle Kunden, mit denen ich zuletzt Transaktionen getätigt habe";
-"clientlist.transaltionKey.selectOpportunity" = "Gelegenheitstyp(en) auswählen";
-"clientlist.transaltionKey.from" = "Von";
-"clientlist.transaltionKey.to" = "Bis";
-"clientlist.transaltionKey.fromDate" = "Startdatum";
-"clientlist.transaltionKey.toDate" = "Enddatum";
-"clientlist.transaltionKey.clientPurchasedWithin" = "Kundenkauf innerhalb:";
-"clientlist.transaltionKey.timePeriod" = "Zeitraum";
-"clientlist.transaltionKey.department" = "Abteilung";
-"clientlist.transaltionKey.transactionAmount" = "Transaktionsbetrag";
-"clientlist.transaltionKey.enterNumberofTransactions" = "Nummer der Transaktionen eingeben";
-"clientlist.transaltionKey.country" = "Land";
-"clientlist.transaltionKey.city" = "Ort";
-"clientlist.transaltionKey.state" = "Bundesland";
-"clientlist.transaltionKey.zipCode" = "Postleitzahl";
-"clientlist.transaltionKey.considerOnlyPrimaryAddress" = "Nur primäre Adresse berücksichtigen";
-"clientlist.transaltionKey.selectOneOrMoreValuesWithinTheDatesBelow" = "Wählen Sie einen oder mehrere Werte innerhalb der nachfolgenden Daten aus";
-"clientlist.transaltionKey.includeYearInDate" = "Jahr in Datum einschließen";
-"clientlist.transaltionKey.type" = "Typ";
-"clientlist.transaltionKey.subType" = "Untertyp";
-"clientlist.transaltionKey.searchByKeyword" = "Suche nach Schlüsselwort";
-"clientlist.transaltionKey.selectHoliday" = "Feiertag(e) auswählen";
-"clientlist.transaltionKey.selectEventType" = "Ereignistyp(en) auswählen";
-"clientlist.transaltionKey.eventStatus" = "Ereignisstatus";
-"clientlist.transaltionKey.selectLevel" = "Ebene(n) auswählen";
-"clientlist.transaltionKey.selectClientType" = "Kundentyp(en) auswählen";
-"clientlist.transaltionKey.listName" = "Listenname";
+"clientlist.translationKey.opportunityStage" = "Gelegenheitsphase";
+"clientlist.translationKey.wasCICCompleted" = "Kontaktierbar (Nicht kontaktieren ausschließen)";
+"clientlist.translationKey.gaisho" = "Gaisho";
+"clientlist.translationKey.includeAllClients" = "Enthält alle Kunden, mit denen ich zuletzt Transaktionen getätigt habe";
+"clientlist.translationKey.selectOpportunity" = "Gelegenheitstyp(en) auswählen";
+"clientlist.translationKey.from" = "Von";
+"clientlist.translationKey.to" = "Bis";
+"clientlist.translationKey.fromDate" = "Startdatum";
+"clientlist.translationKey.toDate" = "Enddatum";
+"clientlist.translationKey.clientPurchasedWithin" = "Kundenkauf innerhalb:";
+"clientlist.translationKey.timePeriod" = "Zeitraum";
+"clientlist.translationKey.department" = "Abteilung";
+"clientlist.translationKey.transactionAmount" = "Transaktionsbetrag";
+"clientlist.translationKey.enterNumberofTransactions" = "Nummer der Transaktionen eingeben";
+"clientlist.translationKey.country" = "Land";
+"clientlist.translationKey.city" = "Ort";
+"clientlist.translationKey.state" = "Bundesland";
+"clientlist.translationKey.zipCode" = "Postleitzahl";
+"clientlist.translationKey.considerOnlyPrimaryAddress" = "Nur primäre Adresse berücksichtigen";
+"clientlist.translationKey.selectOneOrMoreValuesWithinTheDatesBelow" = "Wählen Sie einen oder mehrere Werte innerhalb der nachfolgenden Daten aus";
+"clientlist.translationKey.includeYearInDate" = "Jahr in Datum einschließen";
+"clientlist.translationKey.type" = "Typ";
+"clientlist.translationKey.subType" = "Untertyp";
+"clientlist.translationKey.searchByKeyword" = "Suche nach Schlüsselwort";
+"clientlist.translationKey.selectHoliday" = "Feiertag(e) auswählen";
+"clientlist.translationKey.selectEventType" = "Ereignistyp(en) auswählen";
+"clientlist.translationKey.eventStatus" = "Ereignisstatus";
+"clientlist.translationKey.selectLevel" = "Ebene(n) auswählen";
+"clientlist.translationKey.selectClientType" = "Kundentyp(en) auswählen";
+"clientlist.translationKey.listName" = "Listenname";
 "clientlist.placeholder.enterCity" = "Ort eingeben";
 "clientlist.placeholder.enterState" = "Bundesland eingeben";
 "clientlist.placeholder.enterZipCode" = "Postleitzahl eingeben";
@@ -339,17 +339,11 @@
 "opprtunity.update.success" = "Opportunity erfolgreich aktualisiert";
 "tab.opportunities.title" = "Opportunities";
 "opportunity.form-field.client-name.title" = "Kundenname";
-/* The title for the cancel button of the add product screen */
 "add-product.navigationBar.leading.title" = "Abbrechen";
-/* The title for the next button of the add product screen */
 "add-product.navigationBar.trailing.next.title" = "Weiter";
-/* The title for the save button of the add product screen */
 "add-product.navigationBar.trailing.save.title" = "Speichern";
-/* The title for the text that displays the SKU */
 "add-product.scan.product.sku.title" = "Sie kennen die SKU nicht?";
-/* The title for the scan button */
 "add-product.scan.product.title" = "Produkt scannen";
-/* Title for the add product page */
+"add-product.search.placeholder" = "Suche SKU";
 "add-product.title" = "Produkt hinzufügen";
-/* The label for the client name in the opportunity item */
 "opportunity.client.label" = "Kunde";
