@@ -16,23 +16,20 @@ extension NetworkAdapter: HomeAdapter {
         return self.networking.usersControllerGetAllWidgets()
             .unwrapDefaultSuccessResponse()
             .map(\.data.result.widgets)
-            .flatMap { [networking] widgets in
-                // creating the requests for each widget
-                let publishers = widgets?.map {
-                    networking.usersControllerGetOneWidget(widgetId: $0.widgetId)
-                        .unwrapDefaultSuccessResponse()
-                        .map { response in
-                            self.buildWidget(from: response.data.result,
-                                             actionPerformer: actionPerformer,
-                                             storeCancellable: cancellableProvider)
-                        }
-                        .replaceError(with: nil)
+            .handleEvents(receiveOutput: { [weak self] widgets in
+                if let self, let widgets {
+                    widgets.forEach {
+                        self.getWidgetById(widgetID: $0.widgetId, of: $0.type, storeCancellable: cancellableProvider)
+                    }
                 }
-                let requests = Publishers.MergeMany(publishers ?? [])
-                    .compactMap { $0 }
-                    .collect()
-                return Just(placeHolders(actionPerformer: actionPerformer, storeCancellable: cancellableProvider))
-                    .merge(with: requests)
+            })
+            .map { [weak self] widgets -> [HomeDisplayable.Widget] in
+                guard let self, let widgets else { return [] }
+                return widgets.map {
+                    return self.buildWidget(from: $0,
+                                            actionPerformer: actionPerformer,
+                                            storeCancellable: cancellableProvider)
+                }
             }
             .mapToResultViewModel { widgets in
                 guard let name = MaisonKitUser.currentLoggedInUser?.name else {
@@ -47,49 +44,100 @@ extension NetworkAdapter: HomeAdapter {
             .eraseToAnyPublisher()
     }
     
+    func getWidgetById(widgetID: String, 
+                       of type: WidgetPlaceholder.WidgetPlaceholderType,
+                       storeCancellable: @escaping (AnyCancellable) -> Void) {
+        let cancellable = self.networking.usersControllerGetOneWidget(widgetId: widgetID)
+            .unwrapDefaultSuccessResponse()
+            .sink { completion in
+                if case .failure(let error) = completion {
+                    switch type {
+                    case .appointments:
+                        self.appointmentsWidgetSubject.send(.failed(ErrorDisplayable(error)))
+                    case .news:
+                        self.newsWidgetSubject.send(.failed(ErrorDisplayable(error)))
+                    case .kpis:
+                        self.KPIsWidgetSubject.send(.failed(ErrorDisplayable(error)))
+                    }
+                }
+            } receiveValue: { response in
+                let widget = response.data.result
+                switch widget {
+                case .appointmentsWidget(let appointmentsWidget):
+                    let appointments = appointmentsWidget.appointments.map({ event in
+                        return AppointmentWidgetItem(id: event.id,
+                                                     startTime: event.startTime.value,
+                                                     endTime: event.endTime.value,
+                                                     subtitle: event.store?.name ?? "",
+                                                     advisor: event.advisor.name,
+                                                     tag: TagFactory(title: event.category ?? ""))
+                    })
+                    self.appointmentsWidgetSubject.send(.found(appointments))
+                case .newsWidget(let newsWidget):
+                    self.newsWidgetSubject.value = .found(newsWidget.news.compactMap { news in
+                        guard let urlString = news.pictureUrl, let url = URL(string: urlString) else {
+                            return nil
+                        }
+                        return .init(id: news.id, title: news.title, image: .url(url), content: news.content)
+                    })
+                case .userKpisWidget(let userKpisWidget):
+                    self.KPIsWidgetSubject.value = .found(userKpisWidget.userKpis.map { value in
+                        let typedField = TypedField(from: value)
+                        return .init(title: typedField.value.toString(), subtitle: "")
+                    })
+                }
+
+            }
+        storeCancellable(cancellable)
+    }
+    
     func getTrailingNavigationActions() -> AnyPublisher<[MaisonKit.NavigationBarAction], Never> {
         return Just([.appointmentsPageAction])
             .eraseToAnyPublisher()
     }
     
-    func buildWidget(from widget: tiffany_clienteling_ios.Widget,
+    func buildWidget(from widget: WidgetPlaceholder,
                      actionPerformer: @escaping (ActionType) -> Void,
                      storeCancellable: @escaping (AnyCancellable) -> Void) -> HomeDisplayable.Widget {
-        
-        switch widget {
-        case .appointmentsWidget(let appointmentsWidget):
-            let appointments = appointmentsWidget.appointments.map({ event in
-                return AppointmentWidgetItem(id: event.id,
-                                             startTime: event.startTime.value,
-                                             endTime: event.endTime.value,
-                                             subtitle: event.store?.name ?? "",
-                                             advisor: event.advisor.name,
-                                             tag: TagFactory(title: event.category ?? ""))
-            })
-            self.appointmentsWidgetSubject.value = .found(appointments)
+        switch widget.type {
+        case .appointments:
             return .appointmentsWidget(data: .init(header: "", title: ""),
                                        actionPerformer: actionPerformer,
-                                       handler: .init(publisher: self.appointmentsWidgetSubject,
+                                       handler: .init(publisher: self.getAppointmentsWidget(id: widget.widgetId),
                                                       storeCancellable: storeCancellable))
-        case .newsWidget(let newsWidget):
-            self.newsWidgetSubject.value = .found(newsWidget.news.compactMap { news in
-                guard let urlString = news.pictureUrl, let url = URL(string: urlString) else {
-                    return nil
-                }
-                return .init(id: news.id, title: news.title, image: .url(url), content: news.content)
-            })
-           return .buildNewsWidget(title: Labels.newsHeaderTitle,
-                                   handler: .init(publisher: self.newsWidgetSubject,
+        case .news:
+            return .buildNewsWidget(title: Labels.newsHeaderTitle,
+                                    handler: .init(publisher: self.newsWidgetSubject,
                                                    storeCancellable: storeCancellable))
-        case .userKpisWidget(let userKpisWidget):
-            self.KPIsWidgetSubject.value = .found(userKpisWidget.userKpis.map { value in
-                let typedField = TypedField(from: value)
-                return .init(title: typedField.value.toString(), subtitle: "")
-            })
+        case .kpis:
             return .buildKPIWidget(title: "userKpisWidget",
                                    handler: .init(publisher: self.KPIsWidgetSubject,
                                                   storeCancellable: storeCancellable))
         }
+    }
+    
+    func getAppointmentsWidget(id: String) -> AnyPublisher<ResultState<[AppointmentWidgetItem], ErrorDisplayable>, Never> {
+        self.networking.usersControllerGetOneWidget(widgetId: id)
+            .unwrapDefaultSuccessResponse()
+            .map { response in
+                let widget = response.data.result
+                guard case .appointmentsWidget(let appointmentsWidget) = widget else {
+                    return .failed(.dataError)
+                }
+                let appointments = appointmentsWidget.appointments.map({ event in
+                    return AppointmentWidgetItem(id: event.id,
+                                                 startTime: event.startTime.value,
+                                                 endTime: event.endTime.value,
+                                                 subtitle: event.store?.name ?? "",
+                                                 advisor: event.advisor.name,
+                                                 tag: TagFactory(title: event.category ?? ""))
+                })
+                return .found(appointments)
+            }
+            .mapErrorToResult {
+                return .failed(ErrorDisplayable($0))
+            }
+            .eraseToAnyPublisher()
     }
    
     private enum Labels {
