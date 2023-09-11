@@ -33,10 +33,7 @@ extension Data {
     func format() -> ImageFormat {
         if let string = String(data: self, encoding: .isoLatin1) {
             let prefix = String(string.prefix(30))
-            if
-                prefix.contains("GIF87a") ||
-                    prefix.contains("GIF89a")
-            {
+            if prefix.contains("GIF87a") || prefix.contains("GIF89a") {
                 return .gif
             }
         }
