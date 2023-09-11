@@ -64,8 +64,8 @@
 "client-list.subtitle.timespan" = "Timespan";
 /* The title of the client lists screen */
 "client-lists.navigationBar.title" = "Clients";
-/* Title for the opportunity filter type */
-"client360.timeline.filters.opportunity.title" = "Opportunity";
+/* The title for the personal client lists section */
+"client-lists.sections.personal.title" = "My Lists";
 /* The title of the client 360 action for additional information */
 "client360.actions.additional-information.title" = "Client Details";
 /* The title of the jewelry box button in the client 360 menu */
@@ -100,6 +100,8 @@
 "client360.notes-and-preferences.update.success" = "Updated preference successfully";
 /* Title for the important date filter type */
 "client360.timeline.filters.important-date.title" = "Special Date";
+/* Title for the opportunity filter type */
+"client360.timeline.filters.opportunity.title" = "Opportunity";
 /* The default title to show on the timeline item for an important date */
 "client360.timeline.important-date.title" = "Special Date";
 /* Prefix for the opportunity item's title in timeline */
