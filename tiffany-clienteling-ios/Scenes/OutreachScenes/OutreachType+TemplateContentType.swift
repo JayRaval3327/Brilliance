@@ -12,7 +12,6 @@ extension OutreachType {
             return [.text]
         case .email, .outlook:
             return [.html]
-//            return [.text, .html]
         }
     }
 }
