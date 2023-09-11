@@ -1001,6 +1001,7 @@
 		F2648B752A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */; };
 		F2648B772A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */; };
 		F2648B792A41CF310090B41D /* ClientListDisplayable+init.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B782A41CF310090B41D /* ClientListDisplayable+init.swift */; };
+		F266357B2AAF52CA0053C959 /* asset+format.swift in Sources */ = {isa = PBXBuildFile; fileRef = F266357A2AAF52CA0053C959 /* asset+format.swift */; };
 		F2695EAD2A3A0DF2008CB811 /* FloatingActionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */; };
 		F2695EAF2A3A0E54008CB811 /* View+FAB.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EAE2A3A0E54008CB811 /* View+FAB.swift */; };
 		F2695EB12A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */; };
@@ -2212,6 +2213,7 @@
 		F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResourceFieldChange+Extensions.swift"; sourceTree = "<group>"; };
 		F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DynamicClientListForm+Extensions.swift"; sourceTree = "<group>"; };
 		F2648B782A41CF310090B41D /* ClientListDisplayable+init.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClientListDisplayable+init.swift"; sourceTree = "<group>"; };
+		F266357A2AAF52CA0053C959 /* asset+format.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "asset+format.swift"; sourceTree = "<group>"; };
 		F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingActionView.swift; sourceTree = "<group>"; };
 		F2695EAE2A3A0E54008CB811 /* View+FAB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+FAB.swift"; sourceTree = "<group>"; };
 		F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResignKeyboardOnTapGesture.swift; sourceTree = "<group>"; };
@@ -3754,6 +3756,7 @@
 		F23C7DAA2A1A3C8A00EF22C5 /* SMSComposer */ = {
 			isa = PBXGroup;
 			children = (
+				F266357A2AAF52CA0053C959 /* asset+format.swift */,
 				F2D8AD3D2A57108C006683E7 /* ImageCache.swift */,
 				F23C7DAD2A1A3CA900EF22C5 /* SMSComposerViewController.swift */,
 				F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */,
@@ -5101,6 +5104,7 @@
 				27BDA5D8BE6AB3D27EAE8177 /* OpportunitiesControllerUpdateClientOperationResponse.swift in Sources */,
 				746415859B020FF36FBF16D0 /* ClientListsControllerFindAllOperationResponse.swift in Sources */,
 				BBF456FB1C7D40D444F103B6 /* NpsControllerFindOneOperationResponse.swift in Sources */,
+				F266357B2AAF52CA0053C959 /* asset+format.swift in Sources */,
 				A6A555288AE1F9D2C8D3BA80 /* PostAppointmentsV1AppointmentsOperationResponse.swift in Sources */,
 				31C41C27590EC20109007C44 /* CurationControllerFindOneOperationResponse.swift in Sources */,
 				5CEAAE6549E1E7A9E2FB2B42 /* CurationControllerEmptyCurationOperationResponse.swift in Sources */,
