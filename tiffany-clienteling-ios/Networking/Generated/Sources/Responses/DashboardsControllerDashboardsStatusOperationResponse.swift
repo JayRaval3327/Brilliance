@@ -7,19 +7,19 @@
 import Foundation
 import Combine
 
-enum CurationControllerAddProductResponses {
-    case noContentResponse(Void)
+enum DashboardsControllerDashboardsStatusResponses {
+    case status200(RefreshStatus)
     case badRequestError(JSON)
+    case unauthorizedError(JSON)
     case notFoundError(JSON)
-    case conflictError(JSON)
     case internalServerError(JSON)
 }
 
-extension Publisher where Output == CurationControllerAddProductResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, Void> {
+extension Publisher where Output == DashboardsControllerDashboardsStatusResponses {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, RefreshStatus> {
         self.tryMap { response in
             switch response {
-            case .noContentResponse(let value):
+            case .status200(let value):
                 return value
             default:
                 throw DefaultAPIError()

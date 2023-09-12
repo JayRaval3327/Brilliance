@@ -7,13 +7,14 @@
 import Foundation
 import Moya
 
-/// @summary Delete a curation by id.
-struct CurationControllerDelete: TargetType {
-    ///Curation ID to delete curation
-    let curationId: String
+/// @summary Cancel an interaction.
+/// @description Cancel an interaction.
+struct AppointmentControllerDelete: TargetType {
+    ///Appointment id.
+    let appointmentId: String
 
-    init(curationId: String) {
-        self.curationId = curationId
+    init(appointmentId: String) {
+        self.appointmentId = appointmentId
     }
 
     var headers: [String: String]? {
@@ -21,10 +22,10 @@ struct CurationControllerDelete: TargetType {
     }
 
     var path: String {
-        var path = "/curations/v1/curations/{curationId}"
+        var path = "/appointments/v1/appointments/{appointmentId}"
         let formatter = PathFormatter()
-        let curationIdSafe = formatter.format(value: self.curationId)
-        path = path.replacingOccurrences(of: "{curationId}", with: curationIdSafe)
+        let appointmentIdSafe = formatter.format(value: self.appointmentId)
+        path = path.replacingOccurrences(of: "{appointmentId}", with: appointmentIdSafe)
         return path
     }
 
@@ -37,11 +38,11 @@ struct CurationControllerDelete: TargetType {
     }
 
     var baseURL: URL {
-        return Server.selectedServerForOperationName("CurationControllerDelete").url
+        return Server.selectedServerForOperationName("AppointmentControllerDelete").url
     }
 }
 
-extension CurationControllerDelete: AccessTokenAuthorizable {
+extension AppointmentControllerDelete: AccessTokenAuthorizable {
     var authorizationType: AuthorizationType? {
         return .bearer
     }

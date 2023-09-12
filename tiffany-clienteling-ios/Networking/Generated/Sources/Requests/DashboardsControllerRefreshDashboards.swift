@@ -32,7 +32,7 @@ struct DashboardsControllerRefreshDashboards: TargetType {
     }
 
     var method: Moya.Method {
-        return .get
+        return .put
     }
 
     var task: Task {

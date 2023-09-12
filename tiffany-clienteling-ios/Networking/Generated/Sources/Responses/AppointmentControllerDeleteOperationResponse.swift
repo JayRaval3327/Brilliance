@@ -7,19 +7,19 @@
 import Foundation
 import Combine
 
-enum CurationControllerFindOneResponses {
-    case status200(Curation)
+enum AppointmentControllerDeleteResponses {
+    case noContentResponse(Void)
     case badRequestError(JSON)
     case unauthorizedError(JSON)
     case notFoundError(JSON)
     case internalServerError(JSON)
 }
 
-extension Publisher where Output == CurationControllerFindOneResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, Curation> {
+extension Publisher where Output == AppointmentControllerDeleteResponses {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, Void> {
         self.tryMap { response in
             switch response {
-            case .status200(let value):
+            case .noContentResponse(let value):
                 return value
             default:
                 throw DefaultAPIError()

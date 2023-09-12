@@ -6,20 +6,20 @@
 
 import Foundation
 
-struct Curations: Codable, Equatable {
+struct RefreshStatus: Codable, Equatable {
 
-    let curations: [Curation]
+    let refreshed: Bool
 
     enum CodingKeys: String, CodingKey {
-        case curations = "curations"
+        case refreshed = "refreshed"
     }
 
-    init(curations: [Curation]) {
-        self.curations = curations
+    init(refreshed: Bool) {
+        self.refreshed = refreshed
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.curations = try container.mkDecode([Curation].self, forKey: .curations)
+        self.refreshed = try container.mkDecode(Bool.self, forKey: .refreshed)
     }
 }

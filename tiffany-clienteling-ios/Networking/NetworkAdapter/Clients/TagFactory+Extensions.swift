@@ -17,6 +17,11 @@ extension Tag {
         return Tag(icon: .styledImage(identifier: type.icon))
             .tagStyle(.plainIcon)
     }
+    
+    static func unassiged(tag: UnassignedTags) -> some View {
+        return Tag(icon: .styledImage(identifier: tag.icon))
+            .tagStyle(.plainIcon)
+    }
 }
 
 extension TagStyle where Self == PlainIconTagStyle {
@@ -71,6 +76,19 @@ extension ClientLabel {
             return .secondary
         case .quarternary:
             return .secondary
+        }
+    }
+}
+
+extension UnassignedTags {
+    var icon: StylistIdentifier {
+        switch self {
+        case .unassigned:
+            return "icon-unassigned"
+        case .myClient:
+            return "icon-my-client"
+        case .notMyClient:
+            return "icon-else-client"
         }
     }
 }

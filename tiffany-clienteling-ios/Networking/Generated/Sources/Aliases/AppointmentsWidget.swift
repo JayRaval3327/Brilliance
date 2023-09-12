@@ -6,4 +6,4 @@
 
 import Foundation
 
-typealias UploadAssetResponse = [String]
+typealias AppointmentsWidget = [AppointmentEventV2]
