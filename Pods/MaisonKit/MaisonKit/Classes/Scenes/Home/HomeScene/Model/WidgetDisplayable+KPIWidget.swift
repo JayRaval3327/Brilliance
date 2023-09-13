@@ -52,6 +52,11 @@ public struct KPIWidgetView: View {
                                                        comment: "Retry button label of the KPI widget")
     }
 
+    private enum Constants {
+        static let widgetHeight: CGFloat = 120
+        static let lineHeight: CGFloat = 45
+    }
+
     public init(title: String, dataHandler: WidgetDataHandler<[Item]>) {
         self.title = title
         self.dataHandler = dataHandler
@@ -75,13 +80,14 @@ public struct KPIWidgetView: View {
                 Text.title(self.title)
                 HStack {
                     ForEach(Array(0..<items.count), id: \.self) { index in
-                        VerticalLine().frame(height: 45)
+                        VerticalLine().frame(height: Constants.lineHeight)
                         self.buildKPIItem(items[index])
                     }
                 }
             }
             .padding()
-            .frame(height: 120)
+            .frame(height: Constants.widgetHeight)
+            .frame(maxWidth: .infinity)
             .style("background")
         }
     }

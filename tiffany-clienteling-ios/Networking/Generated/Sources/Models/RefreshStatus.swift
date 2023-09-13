@@ -6,20 +6,20 @@
 
 import Foundation
 
-struct WidgetsPlaceholders: Codable, Equatable {
+struct RefreshStatus: Codable, Equatable {
 
-    let widgets: [WidgetPlaceholder]?
+    let refreshed: Bool
 
     enum CodingKeys: String, CodingKey {
-        case widgets = "widgets"
+        case refreshed = "refreshed"
     }
 
-    init(widgets: [WidgetPlaceholder]? = nil) {
-        self.widgets = widgets
+    init(refreshed: Bool) {
+        self.refreshed = refreshed
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.widgets = try container.mkDecodeIfPresent([WidgetPlaceholder].self, forKey: .widgets)
+        self.refreshed = try container.mkDecode(Bool.self, forKey: .refreshed)
     }
 }

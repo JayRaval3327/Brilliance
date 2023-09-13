@@ -1049,6 +1049,36 @@ extension ClientelingAPIsAPI {
             .eraseToAnyPublisher()
     }
 
+    /// @summary Return the status of dashboards
+    /// @description Get status of dashboards.
+    func dashboardsControllerDashboardsStatus(filters: JSON?) -> AnyPublisher<DashboardsControllerDashboardsStatusResponses, MoyaError> {
+        let target = DashboardsControllerDashboardsStatus(filters: filters)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(RefreshStatus.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
+                case 400:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
     /// @summary Return dashboard information, by user ID.
     /// @description Get dashboards by user Id.
     func dashboardsControllerFindAll(userId: String, filters: JSON?) -> AnyPublisher<DashboardsControllerFindAllResponses, MoyaError> {
@@ -1116,9 +1146,9 @@ extension ClientelingAPIsAPI {
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
-                case 200:
-                    let val = try response.mkMap(DashboardsV2.self, using: JSONDecoder.withISO8601Date)
-                    return .status200(val)
+                case 204:
+                    let val: Void = ()
+                    return .status204(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
                     return .badRequestError(val)
@@ -3540,7 +3570,7 @@ extension ClientelingAPIsAPI {
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(WidgetsJSendSuccess.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(Widgets.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 401:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)

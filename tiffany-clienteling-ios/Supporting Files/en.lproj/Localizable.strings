@@ -120,6 +120,18 @@
 "general-server-error" = "general-server-error";
 /* A default message to show in a toast view when a value is copied to the pasteboard */
 "general.value-copied.success.title" = "general.value-copied.success.title";
+/* The title for the appointments widget */
+//"home.widgets.appointments.title" = "%d Appointments today";
+/* The title for the number of appointments in KPI widget */
+"home.widgets.kpis.nb-appointments.title" = "Appointments";
+/* The title for the number of clients in KPI widget */
+"home.widgets.kpis.nb-clients.title" = "10K Clients";
+/* The title for the number of outreaches in KPI widget */
+"home.widgets.kpis.nb-outreaches.title" = "Outreaches";
+/* The title for the KPI widget */
+"home.widgets.kpis.title" = "Your last 7 days activity";
+/* The title for the news widget */
+"home.widgets.news.title" = "What's new in Brilliance";
 /* The title of the jewelry box screen */
 "jewelry-box.title" = "Jewelry Box";
 /* The text to show on the sort button in jewelry box */

@@ -3140,11 +3140,11 @@
         ]
       }
     },
-    "/dashboards/v1/dashboards/refresh": {
+    "/dashboards/v1/dashboards/status": {
       "get": {
-        "operationId": "DashboardsController_refreshDashboards",
-        "summary": "Return refreshed dashboards",
-        "description": "Get Refreshed dashboards.",
+        "operationId": "DashboardsController_DashboardsStatus",
+        "summary": "Return the status of dashboards",
+        "description": "Get status of dashboards.",
         "parameters": [
           {
             "$ref": "#/components/parameters/filtersQueryParam"
@@ -3156,10 +3156,42 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DashboardsV2"
+                  "$ref": "#/components/schemas/RefreshStatus"
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Dashboards"
+        ]
+      }
+    },
+    "/dashboards/v1/dashboards/refresh": {
+      "put": {
+        "operationId": "DashboardsController_refreshDashboards",
+        "summary": "Return refreshed dashboards",
+        "description": "Get Refreshed dashboards.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filtersQueryParam"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful request"
           },
           "400": {
             "$ref": "#/components/responses/BadRequestError"
@@ -5747,7 +5779,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WidgetsJSendSuccess"
+                  "$ref": "#/components/schemas/Widgets"
                 }
               }
             }
@@ -6689,26 +6721,14 @@
             "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
           "type": {
-            "type": "string",
-            "description": "Appointment type",
-            "enum": [
-              "In-Store Appointment",
-              "Virtual Appointment"
-            ]
+            "$ref": "#/components/schemas/AppointmentEventType"
           },
           "comments": {
             "type": "string",
             "description": "Comments regarding the appointment"
           },
           "category": {
-            "type": "string",
-            "description": "Appointment category",
-            "enum": [
-              "Sales_All",
-              "Services",
-              "Celebration",
-              "Sales_L&E"
-            ]
+            "$ref": "#/components/schemas/AppointmentEventCategory"
           }
         },
         "required": [
@@ -6741,26 +6761,14 @@
             "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
           "type": {
-            "type": "string",
-            "description": "Appointment type",
-            "enum": [
-              "In-Store Appointment",
-              "Virtual Appointment"
-            ]
+            "$ref": "#/components/schemas/AppointmentEventType"
           },
           "comments": {
             "type": "string",
             "description": "Comments regarding the appointment"
           },
           "category": {
-            "type": "string",
-            "description": "Appointment category",
-            "enum": [
-              "Sales_All",
-              "Services",
-              "Celebration",
-              "Sales_L&E"
-            ]
+            "$ref": "#/components/schemas/AppointmentEventCategory"
           },
           "isEditable": {
             "type": "boolean",
@@ -6833,7 +6841,7 @@
       "EditAppointmentEventBody": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/AppointmentEventBody1"
+            "$ref": "#/components/schemas/AppointmentEventBody"
           },
           {
             "type": "object",
@@ -6853,12 +6861,7 @@
             "description": "Store id"
           },
           "type": {
-            "type": "string",
-            "description": "Appointment type",
-            "enum": [
-              "In-Store Appointment",
-              "Virtual Appointment"
-            ]
+            "$ref": "#/components/schemas/AppointmentEventType"
           },
           "comments": {
             "type": "string",
@@ -6871,16 +6874,27 @@
             "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
           "category": {
-            "type": "string",
-            "description": "Appointment category",
-            "enum": [
-              "Sales_All",
-              "Services",
-              "Celebration",
-              "Sales_L&E"
-            ]
+            "$ref": "#/components/schemas/AppointmentEventCategory"
           }
         }
+      },
+      "AppointmentEventType": {
+        "type": "string",
+        "description": "Appointment type",
+        "enum": [
+          "In-Store Appointment",
+          "Virtual Appointment"
+        ]
+      },
+      "AppointmentEventCategory": {
+        "type": "string",
+        "description": "Appointment type",
+        "enum": [
+          "Sales_All",
+          "Services",
+          "Celebration",
+          "Sales_L&E"
+        ]
       },
       "PicklistOptionsItem": {
         "type": "object",
@@ -11308,7 +11322,7 @@
             "type": "string"
           },
           "unassigned": {
-            "type": "boolean"
+            "$ref": "#/components/schemas/UnassignedTags"
           },
           "contactable": {
             "type": "boolean"
@@ -11547,6 +11561,14 @@
           "recordId",
           "values",
           "title"
+        ]
+      },
+      "UnassignedTags": {
+        "type": "string",
+        "enum": [
+          "Unassigned",
+          "MyClient",
+          "NotMyClient"
         ]
       },
       "ClientOpportunities": {
@@ -12797,6 +12819,9 @@
                       "SpecialDateTo": {
                         "$ref": "#/components/schemas/ObjectFields"
                       },
+                      "UpcomingSpecialDate": {
+                        "$ref": "#/components/schemas/ObjectFields"
+                      },
                       "SpecialDateIncludeYear": {
                         "$ref": "#/components/schemas/ObjectFields"
                       },
@@ -13876,6 +13901,18 @@
         },
         "required": [
           "key"
+        ]
+      },
+      "RefreshStatus": {
+        "type": "object",
+        "properties": {
+          "refreshed": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": [
+          "refreshed"
         ]
       },
       "CreateLinkResponse": {
@@ -16610,156 +16647,6 @@
         ],
         "type": "object"
       },
-      "AppointmentEventV21": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Appointment id"
-          },
-          "advisor": {
-            "$ref": "#/components/schemas/Advisor"
-          },
-          "client": {
-            "$ref": "#/components/schemas/AppointmentEventClient"
-          },
-          "store": {
-            "$ref": "#/components/schemas/Store"
-          },
-          "startTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "endTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "type": {
-            "type": "string",
-            "description": "Appointment type"
-          },
-          "comments": {
-            "type": "string",
-            "description": "Comments regarding the appointment"
-          },
-          "category": {
-            "type": "string",
-            "description": "Appointment category"
-          }
-        },
-        "required": [
-          "id",
-          "advisor",
-          "startTime",
-          "endTime"
-        ]
-      },
-      "AppointmentEventDetail1": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Appointment id"
-          },
-          "advisor": {
-            "$ref": "#/components/schemas/Advisor"
-          },
-          "client": {
-            "$ref": "#/components/schemas/AppointmentEventClient"
-          },
-          "store": {
-            "$ref": "#/components/schemas/Store"
-          },
-          "startTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "endTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "type": {
-            "type": "string",
-            "description": "Appointment type"
-          },
-          "comments": {
-            "type": "string",
-            "description": "Comments regarding the appointment"
-          },
-          "category": {
-            "type": "string",
-            "description": "Appointment category"
-          },
-          "isEditable": {
-            "type": "boolean",
-            "description": "Whether the user is allowed do edit the appointment or not",
-            "example": true
-          }
-        },
-        "required": [
-          "id",
-          "advisor",
-          "startTime",
-          "endTime",
-          "isEditable"
-        ]
-      },
-      "GetAppointmentsEventResponseV21": {
-        "type": "object",
-        "properties": {
-          "appointments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AppointmentEventV21"
-            }
-          }
-        },
-        "required": [
-          "appointments"
-        ]
-      },
-      "CreateAppointmentEventBody1": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/AppointmentEventBody1",
-            "required": [
-              "storeCode",
-              "clientId",
-              "endTime",
-              "startTime",
-              "category",
-              "type"
-            ]
-          }
-        ]
-      },
-      "AppointmentEventBody1": {
-        "type": "object",
-        "properties": {
-          "clientId": {
-            "type": "string",
-            "description": "Client id"
-          },
-          "storeCode": {
-            "type": "string",
-            "description": "Store id"
-          },
-          "type": {
-            "type": "string",
-            "description": "Appointment type"
-          },
-          "comments": {
-            "type": "string",
-            "description": "Comments regarding the appointment"
-          },
-          "endTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "startTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "category": {
-            "type": "string",
-            "description": "Appointment category"
-          }
-        }
-      },
       "RegisterToNotificationsBody": {
         "title": "RegisterToNotificationsBody",
         "type": "object",
@@ -16793,24 +16680,10 @@
         }
       },
       "AppointmentsWidget": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "appointments"
-            ]
-          },
-          "appointments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AppointmentEventV21"
-            }
-          }
-        },
-        "required": [
-          "appointments"
-        ]
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AppointmentEventV2"
+        }
       },
       "News": {
         "type": "object",
@@ -16839,44 +16712,16 @@
         ]
       },
       "NewsWidget": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "news"
-            ]
-          },
-          "news": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/News"
-            }
-          }
-        },
-        "required": [
-          "news"
-        ]
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/News"
+        }
       },
-      "UserKpisWidget": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "kpis"
-            ]
-          },
-          "userKpis": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TypedValue"
-            }
-          }
-        },
-        "required": [
-          "userKpis"
-        ]
+      "UserKpiWidget": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TypedValueNumber"
+        }
       },
       "Widget": {
         "oneOf": [
@@ -16887,7 +16732,7 @@
             "$ref": "#/components/schemas/NewsWidget"
           },
           {
-            "$ref": "#/components/schemas/UserKpisWidget"
+            "$ref": "#/components/schemas/UserKpiWidget"
           }
         ],
         "discriminator": {
@@ -16895,38 +16740,27 @@
           "mapping": {
             "appointments": "#/components/schemas/AppointmentsWidget",
             "news": "#/components/schemas/NewsWidget",
-            "kpis": "#/components/schemas/UserKpisWidget"
+            "kpi": "#/components/schemas/UserKpiWidget"
           }
         }
       },
-      "WidgetPlaceholder": {
+      "Widgets": {
         "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "appointments",
-              "news",
-              "kpis"
-            ]
+          "appointments": {
+            "$ref": "#/components/schemas/AppointmentsWidget"
           },
-          "widgetId": {
-            "type": "string"
+          "news": {
+            "$ref": "#/components/schemas/NewsWidget"
+          },
+          "kpi": {
+            "$ref": "#/components/schemas/UserKpiWidget"
           }
         },
         "required": [
-          "type",
-          "widgetId"
+          "appointments",
+          "news",
+          "kpi"
         ]
-      },
-      "WidgetsPlaceholders": {
-        "properties": {
-          "widgets": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/WidgetPlaceholder"
-            }
-          }
-        }
       },
       "ClientHeaderJSendSuccessClientHeaderJSendSuccessPluginResponse": {
         "allOf": [
@@ -17803,40 +17637,6 @@
             "properties": {
               "data": {
                 "$ref": "#/components/schemas/UserInfoJSendSuccessUserInfoPluginResponse"
-              }
-            },
-            "required": [
-              "data"
-            ]
-          }
-        ]
-      },
-      "WidgetsJSendSuccessAllWidgetsPluginResponse": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/PluginResponse"
-          },
-          {
-            "properties": {
-              "result": {
-                "$ref": "#/components/schemas/WidgetsPlaceholders"
-              }
-            },
-            "required": [
-              "result"
-            ]
-          }
-        ]
-      },
-      "WidgetsJSendSuccess": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/JSendSuccess"
-          },
-          {
-            "properties": {
-              "data": {
-                "$ref": "#/components/schemas/WidgetsJSendSuccessAllWidgetsPluginResponse"
               }
             },
             "required": [

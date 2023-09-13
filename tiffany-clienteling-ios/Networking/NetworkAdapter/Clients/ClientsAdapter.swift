@@ -42,7 +42,7 @@ private extension ClientSearchRowDisplayable {
         if client.contactable ?? true {
             actions.append(.outreachMenuAction(clientId: clientId))
         }
-        if client.unassigned == true {
+        if client.unassigned == .unassigned {
             actions.append(.addToAddressBook(clientID: clientId))
         }
         let client = MemberRowDisplayable(id: clientId, from: client)
