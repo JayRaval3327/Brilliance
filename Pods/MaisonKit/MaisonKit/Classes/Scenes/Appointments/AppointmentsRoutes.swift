@@ -10,33 +10,26 @@ import Foundation
         registry.registerScene { (descriptor: BookAppointmentRouteDescriptor) in
             return BookAppointmentScene(clientID: descriptor.clientID, onDone: descriptor.onDone)
         }
-
         registry.registerScene { (descriptor: ClientAwarenessRouteDescriptor) in
-            return ClientAwarenessScene(appointmentID: descriptor.appointmentID,
-                                        clientID: descriptor.clientID,
-                                        context: descriptor.context,
-                                        onDone: descriptor.onDone)
+            return ClientAwarenessScene(appointmentID: descriptor.appointmentID, clientID: descriptor.clientID,
+                                        context: descriptor.context, onDone: descriptor.onDone)
         }
-
         registry.registerScene { (descriptor: AppointmentDetailsRouteDescriptor) in
             return AppointmentDetailsScene(appointmentID: descriptor.appointmentID,
-                                           shouldAllowClient360Navigation: descriptor.shouldAllowClient360Navigation,
+                                           allowClient360Navigation: descriptor.allowClient360Navigation,
                                            onClose: descriptor.onClose)
         }
-
         registry.registerScene { (_: AppointmentsRouteDescriptor) in
             return AppointmentsScene()
         }
         registry.registerScene { (_: AppointmentsContainerRouteDescriptor) in
             return AppointmentsContainerScene()
         }
-
         registry.registerScene { (descriptor: EditAppointmentRouteDescriptor) in
             return EditAppointmentScene(appointmentID: descriptor.appointmentID,
                                         onDismiss: descriptor.onDismiss,
                                         didCancel: descriptor.didCancel)
         }
-
         registry.registerScene { (descriptor: AppointmentsFiltersRouteDescriptor) in
             return FiltersScene(selectedFilters: descriptor.selectedFilters,
                                 filters: descriptor.filters,
@@ -51,7 +44,6 @@ import Foundation
         registry.registerScene { (descriptor: NotificationsPermissionsRouteDescriptor) in
             return NotificationsPermissionsScene(onDone: descriptor.onDone)
         }
-
         registry.registerScene { (descriptor: AvatarPickerRouteDescriptor) in
             return AvatarPickerScene(title: descriptor.title,
                                      noteTitle: descriptor.noteTitle,
@@ -61,6 +53,9 @@ import Foundation
                                      selectedAvatar: descriptor.selectedAvatar,
                                      onDismiss: descriptor.onDismiss,
                                      onApply: descriptor.onApply)
+        }
+        registry.registerScene { (_: UnassignedAppointmentsRouteDescriptor) in
+            return UnassignedAppointmentsScene()
         }
     }
 }

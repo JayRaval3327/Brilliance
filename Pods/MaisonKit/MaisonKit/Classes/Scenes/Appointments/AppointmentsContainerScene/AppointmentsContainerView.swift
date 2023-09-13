@@ -10,6 +10,8 @@ struct AppointmentsContainerView: View {
                                                        comment: "The toolbar title for showing the unassigned appointments count in the main appointments screen")
         static let viewAllTitle = MKLocalizedString("appointments-container.unassigned.toolbar.view-all-button",
                                                     comment: "The text to show for the view all unassined appointments button in the main appointments screen")
+        static let upcomingFeed = MKLocalizedString("appointments-container.timeline.toolbar.title",
+                                                    comment: "The text to show the title of the timeline feed.")
     }
 
     @ObservedObject private var viewModel: AppointmentsContainerViewModel
@@ -39,12 +41,17 @@ struct AppointmentsContainerView: View {
     }
 
     private func buildUnassignedToolbar(itemsCount: Int) -> some View {
-        SearchToolbarView(title: String(format: Labels.unassignedCount, itemsCount)) {
-            StyledButton(buttonData: ButtonData(label: Labels.viewAllTitle,
-                                                action: self.viewModel.presentUnassignedAppointments),
-                         style: "button-toolbar",
-                         iconSize: .medium)
-        }
+        Toolbar(content: {
+            HStack {
+                Text(String(format: Labels.unassignedCount, itemsCount))
+                    .style("title")
+                Spacer()
+                ToolbarButton(title: Labels.viewAllTitle,
+                              onTap: self.viewModel.presentUnassignedAppointments)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+        }, variant: .search)
     }
 
     private func buildUnassinedList(appointments: [UnassignedAppointmentItem]) -> some View {
@@ -65,14 +72,18 @@ struct AppointmentsContainerView: View {
     }
 
     private func buildAppointmentsToolbar() -> some View {
-        // TODO: Implement correctly in the relevant ticket
-        SearchToolbarView(title: "All appointment") {
-            StyledButton(buttonData: ButtonData(label: "Filter",
-                                                icon: "icon-filter",
-                                                action: self.viewModel.presentAssignedAppointments),
-                         style: "button-toolbar",
-                         iconSize: .medium)
-        }
+        Toolbar(content: {
+            HStack {
+                Text(Labels.upcomingFeed)
+                    .style("title")
+                Spacer()
+                ToolbarButton(title: Labels.viewAllTitle,
+                              onTap: self.viewModel.presentAssignedAppointments)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+        }, variant: .search)
+
         .addStyledRowDivider()
     }
 

@@ -22,7 +22,7 @@ extension GenericForm {
         public var body: some View {
             ResultStateViewBuilder(result: self.viewModel.page)
                 .setLoadingView { page in
-                    if let page = page {
+                    if let page {
                         self.buildContent(self.buildSections(page))
                     } else {
                         self.buildContent(self.buildLoadingFields())

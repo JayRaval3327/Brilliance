@@ -19,7 +19,7 @@ final class ActionSheetViewController: StylableViewController<ActionSheetView> {
 
         if let cancelItem = self.viewModel.actionSheetContent.cancelItem {
             self.setLeftBarButtonItem(NavigationButton(title: .text(cancelItem.title),
-                                                        action: {
+                                                       action: {
                 cancelItem.action?()
                 self.viewModel.didTapCancel()
             }))

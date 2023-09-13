@@ -31,8 +31,9 @@ struct NotesAndPreferencesTabFormView: View {
     @ViewBuilder
     private func buildDeleteButton() -> some View {
         if self.viewModel.showDelete {
-            AlertButton(buttonData: ButtonData(label: Labels.alertDeleteButtonTitle,
-                                               action: self.viewModel.didTapDelete))
+            Button(title: Labels.alertDeleteButtonTitle,
+                   action: self.viewModel.didTapDelete)
+            .buttonStyle(.alert)
             .padding(.horizontal)
             .padding(.vertical, 5)
         }
@@ -42,9 +43,11 @@ struct NotesAndPreferencesTabFormView: View {
 #if DEBUG
 struct NotesAndPreferencesTabFormView_Preview: PreviewProvider {
     static var previews: some View {
-        NotesAndPreferencesTabFormView(viewModel: .init(router: PreviewRouter(),
-                                                        clientID: "", recordTypeID: ""))
+        let vm = NotesAndPreferencesTabFormViewModel(router: PreviewRouter(),
+                                                     clientID: "", recordTypeID: "")
+        NotesAndPreferencesTabFormView(viewModel: vm)
             .environmentObject(Stylist.create())
+            .onAppear { vm.fetchItems() }
     }
     
     struct PreviewRouter: GenericFormRouter {

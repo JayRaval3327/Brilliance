@@ -24,7 +24,7 @@ final class LineWorksOutreachAction: OutreachExternalAction {
     func perform(withMessage outreachMessage: OutreachMessage) {
         guard let url = self.getURLToOpen(with: outreachMessage.message, recipient: outreachMessage.recipient) else {
             outreachMessage.callback(.failure(LineWorksOutreachError.couldNotOpenURL(message: outreachMessage.message,
-                                                                                    recipient: outreachMessage.recipient)))
+                                                                                     recipient: outreachMessage.recipient)))
             return
         }
         UIApplication.shared.open(url,

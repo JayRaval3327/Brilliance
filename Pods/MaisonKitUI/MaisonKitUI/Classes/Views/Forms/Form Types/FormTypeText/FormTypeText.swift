@@ -43,9 +43,7 @@ public struct FormTypeText<Icon: View>: View {
                     .padding(.horizontal, 2)
                     .style("title")
             } else {
-                TextEditor(text: self.$value)
-                    .frame(minHeight: 40)
-                    .style("title")
+                OS15MultiLineTextView(value: self.$value)
             }
         } else {
             TextField("", text: self.$value)

@@ -10,7 +10,7 @@ final class ShareDataViewController: StylableViewController<ShareDataView> {
         static let navigationBarCancelButtonTitle = MKLocalizedString("share-data.navigationBar.leading.cancel",
                                                                       comment: "Title for the navigation bar button that cancel the share data screen")
         static let navigationBarSearchClientsPlaceholder = MKLocalizedString("share-data.navigationBar.client-searchbar.placeholder",
-                                                                      comment: "Placeholder for searching clients in the share data screen")
+                                                                             comment: "Placeholder for searching clients in the share data screen")
     }
 
     var viewModel: ShareDataViewModel! {

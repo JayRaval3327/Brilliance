@@ -93,7 +93,7 @@ extension FormView {
     @ViewBuilder private func buildSection(title: String?, with fields: [TypedField]) -> some View {
         Group {
             Color.clear.frame(height: 20)
-            if let title = title {
+            if let title {
                 FormSectionHeaderView(title: title)
             }
             self.buildSectionFields(with: fields)

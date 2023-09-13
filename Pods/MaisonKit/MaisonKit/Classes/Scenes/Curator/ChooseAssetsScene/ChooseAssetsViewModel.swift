@@ -115,7 +115,7 @@ final class ChooseAssetsViewModel: ObservableObject {
         self.isSaving = true
         self.getSelectedLocalAssets()
             .flatMap { [weak self] uploadableAssets -> AnyPublisher<Result<[String], ErrorDisplayable>, Error> in
-                guard let self = self else { return Fail(error: ReleasedSelfError()).eraseToAnyPublisher() }
+                guard let self else { return Fail(error: ReleasedSelfError()).eraseToAnyPublisher() }
                 return self.buildSaveSelectedAssetsPublisher(from: uploadableAssets)
             }
             .catch { error in

@@ -12,7 +12,7 @@ struct CalendarAndSlotsView: View {
         static let emptySubtitle = MKLocalizedString("calendar.slots.empty.subtitle",
                                                      comment: "Empty view subtitle when there are no calendar slots available")
         static let busy = MKLocalizedString("calendar.slots.tag.busy",
-                                           comment: "This text is shown in a time slot element and tells in a word the user that the sellor is already busy on that specific slot")
+                                            comment: "This text is shown in a time slot element and tells in a word the user that the sellor is already busy on that specific slot")
         static let todayButtonTitle = MKLocalizedString("calendar.todayButton.title",
                                                         comment: "Title for today button in calendar view")
     }
@@ -20,7 +20,6 @@ struct CalendarAndSlotsView: View {
     @ObservedObject private var viewModel: CalendarAndSlotsViewModel
 
     @State private var isWeek: Bool = true
-    private let availableDateInterval = DateInterval(start: Date().adding(days: -7), end: Date().adding(days: 49))
 
     public init(viewModel: CalendarAndSlotsViewModel) {
         self.viewModel = viewModel
@@ -50,6 +49,7 @@ struct CalendarAndSlotsView: View {
                 }.coordinateSpace(name: "scrollViewSpace")
             }
         }
+        .accessibilityIdentifier("slots_container")
         .animation(.easeOut, value: self.isWeek)
         .onChange(of: self.viewModel.selectedDate, perform: {_ in
             self.isWeek = true
@@ -63,13 +63,14 @@ struct CalendarAndSlotsView: View {
             FormField(showDivider: false) {
                 MaisonKitUI.CalendarView(todayButtonTitle: Labels.todayButtonTitle,
                                          isWeek: self.$isWeek,
-                                         dateInterval: .constant(self.availableDateInterval),
+                                         dateInterval: .constant(self.viewModel.availableDateInterval),
                                          isDateActive: { date in
-                    return self.availableDateInterval.contains(date)
+                    return !(self.viewModel.shouldDisableDate?(date) ?? false)
                 },
-
+                                         activityForDate: self.viewModel.getNumberOfIndicators(for:),
                                          selectedDate: self.$viewModel.selectedDate,
                                          showDivider: false)
+                .accessibilityIdentifier("calendar")
                 .padding(.horizontal, 10)
             }
             .style("background")
@@ -80,16 +81,18 @@ struct CalendarAndSlotsView: View {
 
     private func buildSlots() -> some View {
         LazyVStack(spacing: 10) {
-            ForEach(self.viewModel.availableSlots) { section in
-                Divider(title: section.title)
-                ForEach(section.slots) { slot in
-                    self.buildSlot(slot: slot)
+            ForEach(self.viewModel.availableSlots.indices, id: \.self) { sectionIndex in
+                Divider(title: self.viewModel.availableSlots[sectionIndex].title)
+                ForEach(self.viewModel.availableSlots[sectionIndex].slots.indices, id: \.self) { index in
+                    let slot = self.viewModel.availableSlots[sectionIndex].slots[index]
+                    self.buildSlot(slot: slot,
+                                   accessibilityIdentifier: "slot_\(sectionIndex)\(index)")
                 }
             }
         }
     }
 
-    private func buildSlot(slot: CalendarSlot) -> some View {
+    private func buildSlot(slot: CalendarSlot, accessibilityIdentifier: String) -> some View {
         ButtonLabel(title: DateFormatter.shortTimeRangeFormatter.string(from: slot.startTime, to: slot.endTime),
                     tag: slot.availability == .busy ? Labels.busy : nil,
                     onTap: {
@@ -97,6 +100,7 @@ struct CalendarAndSlotsView: View {
             self.isWeek = true
         },
                     variant: self.getSlotVariant(for: slot))
+        .accessibilityIdentifier(accessibilityIdentifier)
         .disabled(slot.availability == .blocked)
     }
 

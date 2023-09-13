@@ -7,7 +7,7 @@ public extension NotificationCenterItem {
 
     private enum Labels {
         static let newNPSReceived = MKLocalizedString("notification-center.items.new-nps.title",
-                                                       comment: "The title for the notification that tells the user a new NPS feedback is available")
+                                                      comment: "The title for the notification that tells the user a new NPS feedback is available")
     }
 
     private enum Constants {

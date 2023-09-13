@@ -26,6 +26,7 @@ final class AppointmentsContainerViewController: TabBarRootViewController<Appoin
         super.viewDidLoad()
         self.title = Labels.title
         self.setRightBarButtonItem(NavigationButton(title: .image(.styledImage(identifier: "icon-add")),
+                                                    accessibilityIdentifier: "add_appointment",
                                                     action: self.viewModel.presentBookAppointment))
 
         self.viewModel.fetchAppointments()

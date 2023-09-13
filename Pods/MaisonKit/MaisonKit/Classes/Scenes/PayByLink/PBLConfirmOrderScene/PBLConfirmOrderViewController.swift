@@ -27,7 +27,7 @@ final class PBLConfirmOrderViewController: StylableViewController<PBLConfirmOrde
         self.navigationController?.presentationController?.delegate = self
         self.title = self.viewModel.title
         self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.navigationBarCancelButtonTitle),
-                                                       action: self.viewModel.didTapClose))
+                                                   action: self.viewModel.didTapClose))
     }
 }
 

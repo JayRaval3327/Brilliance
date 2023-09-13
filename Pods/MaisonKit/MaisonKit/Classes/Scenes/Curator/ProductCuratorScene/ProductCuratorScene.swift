@@ -16,7 +16,7 @@ struct ProductCuratorScene: Scene {
                    using factory: SceneFactory) {
         let viewModel = ProductCuratorViewModel(router: DefaultProductCuratorRouter(controller: controller, factory: factory),
                                                 onClose: { [weak controller] in
-                                                    guard let controller = controller else { return }
+                                                    guard let controller else { return }
                                                     self.onClose(controller)
                                                 })
         controller.viewModel = viewModel

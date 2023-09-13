@@ -115,7 +115,7 @@ final class EditClientWizardViewModel: SecureFormViewModel<AnyFormData> {
                         return nil
                     }
                 }()
-                guard let error = error else { return }
+                guard let error else { return }
                 await onValidated(.failure(error))
             }
         }

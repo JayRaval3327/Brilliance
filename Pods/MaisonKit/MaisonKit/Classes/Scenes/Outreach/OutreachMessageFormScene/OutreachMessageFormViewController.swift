@@ -33,7 +33,7 @@ final class OutreachMessageFormViewController: StylableViewController<OutreachMe
 
     private func addNavigationItems() {
         self.viewModel.$isValidForm.sink { [weak self] isValid in
-            guard let self = self else { return }
+            guard let self else { return }
             self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarNextButtonTitle),
                                                         isEnabled: isValid,
                                                         action: { [weak self] in

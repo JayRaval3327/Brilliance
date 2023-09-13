@@ -62,7 +62,7 @@ public final class ProductStockViewModel: ObservableObject {
                                              otherSelectedAttributes: self.selectedAttributes,
                                              initiallySelectedItemID: self.selectedAttributes[attribute.id]?.id,
                                              onDone: { [weak self] newSelectedAttribute in
-            guard let self = self else { return }
+            guard let self else { return }
             if let newId = newSelectedAttribute {
                 guard let title = self.attributeRows.value?[attribute.id]?.items.first(where: { $0.id == newId })?.title else {
                     return

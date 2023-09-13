@@ -11,6 +11,9 @@ public struct ContextualAction: Identifiable {
     /// The action unique id
     public let id: String
 
+    /// The accessibilityIdentifier to be used to access to the action for uitest.
+    public let accessibilityIdentifier: String?
+
     /// The type of action to perform. Usually this will be to either present a scene or performan arbitrary action via a closure.
     public let type: ActionType
 
@@ -26,6 +29,7 @@ public struct ContextualAction: Identifiable {
     /// Creates a new `ContextualAction`
     /// - Parameters:
     ///   - id: The action's unique ID. Defaults to `UUID().uuidString`. This ID must be unique.
+    ///   - accessibilityIdentifier: an accessibility identifier to give to the action. Defaults to `nil`.
     ///   - localizedTitle: the title to show on the UI
     ///   - imageIdentifier: a stylist identifier that will load an icon to show on the action, if possible
     ///   - preferredPresentationStyle: A preferred presentation style for the this action.
@@ -33,12 +37,14 @@ public struct ContextualAction: Identifiable {
     ///   - isEnabled: the action should be enabled or not.
     ///   - routeDescriptorFactory: a closure that will return a `RouteDescriptor`
     public init(id: String = UUID().uuidString,
+                accessibilityIdentifier: String? = nil,
                 localizedTitle: String,
                 imageIdentifier: StylistIdentifier? = nil,
                 preferredPresentationStyle: PresentationStyle = .push,
                 isEnabled: Bool = true,
                 routeDescriptorFactory: @escaping (ActionTypeHandler) -> RouteDescriptor) {
         self.id = id
+        self.accessibilityIdentifier = accessibilityIdentifier
         self.localizedTitle = localizedTitle
         self.type = .routeDescriptorProvider(routeDescriptorFactory: routeDescriptorFactory,
                                              preferredPresentationStyle: preferredPresentationStyle)
@@ -53,16 +59,19 @@ public extension ContextualAction {
     /// This initializer is used when we don't want to
     /// - Parameters:
     ///   - id: The action's unique ID. Defaults to `UUID().uuidString`. This ID must be unique.
+    ///   - accessibilityIdentifier: an accessibility identifier to give to the action. Defaults to `nil`.
     ///   - localizedTitle: the title of the action item
     ///   - imageIdentifier: a stylist identifier that will load an icon to show on the action, if possible
     ///   - isEnabled: the action should be enabled or not.
     ///   - action: an action to perform when the user taps on the action
     init(id: String = UUID().uuidString,
+         accessibilityIdentifier: String? = nil,
          localizedTitle: String,
          imageIdentifier: StylistIdentifier? = nil,
          isEnabled: Bool = true,
          action: @escaping () -> Void) {
         self.id = id
+        self.accessibilityIdentifier = accessibilityIdentifier
         self.localizedTitle = localizedTitle
         self.type = .actionExecutor(action: action)
         self.imageIdentifier = imageIdentifier
@@ -74,6 +83,7 @@ public extension ContextualAction {
     /// Creates a new `ContextualAction`
     /// - Parameters:
     ///   - id: The action's unique ID. Defaults to `UUID().uuidString`. This ID must be unique.
+    ///   - accessibilityIdentifier: an accessibility identifier to give to the action. Defaults to `nil`.
     ///   - localizedTitle: the title to show on the UI
     ///   - imageIdentifier: a stylist identifier that will load an icon to show on the action, if possible
     ///   - preferredPresentationStyle: A preferred presentation style for the this action.
@@ -81,12 +91,14 @@ public extension ContextualAction {
     ///   - isEnabled: the action should be enabled or not.
     ///   - sceneFactory: a closure that will return a `Scene`
     init<S: Scene>(id: String = UUID().uuidString,
+                   accessibilityIdentifier: String? = nil,
                    localizedTitle: String,
                    imageIdentifier: StylistIdentifier? = nil,
                    preferredPresentationStyle: PresentationStyle = .push,
                    isEnabled: Bool = true,
                    sceneFactory: @escaping (ActionTypeHandler) -> S) {
         self.id = id
+        self.accessibilityIdentifier = accessibilityIdentifier
         self.localizedTitle = localizedTitle
         self.type = .sceneProvider(sceneFactory: { return AnyScene(scene: sceneFactory($0)) },
                                    preferredPresentationStyle: preferredPresentationStyle)

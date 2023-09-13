@@ -887,8 +887,6 @@
 		F2648B752A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */; };
 		F2648B772A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */; };
 		F2648B792A41CF310090B41D /* ClientListDisplayable+init.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B782A41CF310090B41D /* ClientListDisplayable+init.swift */; };
-		F2695EAD2A3A0DF2008CB811 /* FloatingActionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */; };
-		F2695EAF2A3A0E54008CB811 /* View+FAB.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EAE2A3A0E54008CB811 /* View+FAB.swift */; };
 		F2695EB12A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */; };
 		F26C91CA2A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F26C91C92A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift */; };
 		F27D5D262A39AFB200FB8CD6 /* Client360DetailsAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F27D5D252A39AFB200FB8CD6 /* Client360DetailsAdapter.swift */; };
@@ -1984,8 +1982,6 @@
 		F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResourceFieldChange+Extensions.swift"; sourceTree = "<group>"; };
 		F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DynamicClientListForm+Extensions.swift"; sourceTree = "<group>"; };
 		F2648B782A41CF310090B41D /* ClientListDisplayable+init.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClientListDisplayable+init.swift"; sourceTree = "<group>"; };
-		F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingActionView.swift; sourceTree = "<group>"; };
-		F2695EAE2A3A0E54008CB811 /* View+FAB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+FAB.swift"; sourceTree = "<group>"; };
 		F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResignKeyboardOnTapGesture.swift; sourceTree = "<group>"; };
 		F26C91C92A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClientListSectionAction+CreateListActions.swift"; sourceTree = "<group>"; };
 		F27D5D252A39AFB200FB8CD6 /* Client360DetailsAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360DetailsAdapter.swift; sourceTree = "<group>"; };
@@ -3865,8 +3861,6 @@
 			children = (
 				F2CC81CC2A2F51AE0030DC17 /* ScrollableTabView.swift */,
 				F2CC81CD2A2F51AE0030DC17 /* NotesAndPreferencesView.swift */,
-				F2695EAC2A3A0DF2008CB811 /* FloatingActionView.swift */,
-				F2695EAE2A3A0E54008CB811 /* View+FAB.swift */,
 				F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */,
 			);
 			path = View;
@@ -4374,7 +4368,6 @@
 				F2E5D1772A309F7F0000604D /* GenericFormField+FormSchemaField.swift in Sources */,
 				F202E9F02A2361AF0005C741 /* OutreachMessageFormScene.swift in Sources */,
 				F2648B792A41CF310090B41D /* ClientListDisplayable+init.swift in Sources */,
-				F2695EAD2A3A0DF2008CB811 /* FloatingActionView.swift in Sources */,
 				93B212E02A6EBCFD00FADC18 /* ProductOpportunityDisplayable.swift in Sources */,
 				93B212F22A6EBCFD00FADC18 /* OpportunitiesViewModel.swift in Sources */,
 				F28F42CB29FAD61E00CF9D78 /* SceneDelegate.swift in Sources */,
@@ -4442,7 +4435,6 @@
 				F29F85582A24AAAE007F8938 /* NotesAndPreferencesRouter.swift in Sources */,
 				F2004B6D2A02A20C00FAA5B2 /* PagedClientListsView.swift in Sources */,
 				F28F404A29FAD61C00CF9D78 /* EmptyScene.swift in Sources */,
-				F2695EAF2A3A0E54008CB811 /* View+FAB.swift in Sources */,
 				F2E5D1762A309F7F0000604D /* FormSchemaField+Placeholder.swift in Sources */,
 				93B213072A6EBCFD00FADC18 /* OpportunityProductDetailsRouteDescriptor.swift in Sources */,
 				93B212E62A6EBCFD00FADC18 /* OpportunityDetailsViewController.swift in Sources */,

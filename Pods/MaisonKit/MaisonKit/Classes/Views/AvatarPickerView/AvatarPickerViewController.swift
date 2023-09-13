@@ -9,9 +9,9 @@ final class AvatarPickerViewController: StylableViewController<AvatarPickerView>
 
     private enum Labels {
         static let navigationBarApplyButtonTitle = MKLocalizedString("avatar.picker.navigationBar.trailing.apply",
-                                                                    comment: "Title for the apply button in the avatar picker navigation bar")
+                                                                     comment: "Title for the apply button in the avatar picker navigation bar")
         static let navigationBarCancelButtonTitle = MKLocalizedString("avatar.picker.navigationBar.leading.cancel",
-                                                                    comment: "Title for the apply button in the avatar picker navigation bar")
+                                                                      comment: "Title for the apply button in the avatar picker navigation bar")
     }
 
     private var cancellables = Set<AnyCancellable>()
@@ -39,9 +39,10 @@ final class AvatarPickerViewController: StylableViewController<AvatarPickerView>
 
     private func createApplyButton() {
         self.viewModel.enableApplyButton.sink { [weak self] isEnabled in
-            guard let self = self else { return }
+            guard let self else { return }
             self.setRightBarButtonItem(
                 NavigationButton(title: .text(Labels.navigationBarApplyButtonTitle),
+                                 accessibilityIdentifier: "apply_button",
                                  isEnabled: isEnabled,
                                  action: self.viewModel.didTapApply))
         }.store(in: &self.cancellables)

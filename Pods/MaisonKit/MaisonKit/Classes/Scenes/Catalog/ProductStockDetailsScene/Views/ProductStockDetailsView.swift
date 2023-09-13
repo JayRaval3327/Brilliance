@@ -54,7 +54,7 @@ struct ProductStockDetailsView: View {
         } else {
             let identifiableItems = items.map { WrappedIdentifiable(wrapped: $0) }
             MKList {
-                if let lastUpdated = lastUpdated {
+                if let lastUpdated {
                     TypedFieldView(typedField: .init(title: Labels.lastUpdatedTitle, value: .text(lines: [lastUpdated])))
                         .style("body")
                         .frame(maxWidth: .infinity, alignment: .center)

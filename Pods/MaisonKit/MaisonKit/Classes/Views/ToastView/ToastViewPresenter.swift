@@ -45,7 +45,7 @@ public final class ToastViewPresenter {
     /// Listens for the `.showToastNotification` and presents a `ToastView` when it receives a valid notification.
     public func listenToToasts() {
         _ = self.notificationCenter.addObserver(forName: .showToastNotification, object: nil, queue: nil) { [weak self] notification in
-            guard let self = self else { return }
+            guard let self else { return }
 
             guard let titleSubject = notification.userInfo?[NotificationKey.toastMessage] as? CurrentValueSubject<String, Never>,
                   let style = notification.userInfo?[NotificationKey.toastStyle] as? AnyToastViewStyle,
@@ -73,7 +73,7 @@ public final class ToastViewPresenter {
             self.window.bringSubviewToFront(view)
 
             let closeSubject = notification.userInfo?[NotificationKey.toastCloseSubject] as? PassthroughSubject<DispatchTime, Never>
-            if let closeSubject = closeSubject {
+            if let closeSubject {
                 closeSubject.sink { deadline in
                     DispatchQueue.main.asyncAfter(deadline: deadline) {
                         self.animate(view: view, outOf: self.window, to: edge)
@@ -86,12 +86,12 @@ public final class ToastViewPresenter {
     }
 
     private func buildActionHandler(originalAction: ActionType?) -> (() -> Void)? {
-        guard let originalAction = originalAction else { return nil }
+        guard let originalAction else { return nil }
 
         return { [weak self] in
             switch originalAction {
             case .routeDescriptorProvider(let sceneFactory, _):
-                guard let self = self else { return }
+                guard let self else { return }
                 self.presentScene { closure in
                     let routeDescriptor = sceneFactory(closure)
                     return AnyScene(scene: self.sceneFactory.retrieveScene(with: routeDescriptor))

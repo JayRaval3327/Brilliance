@@ -52,7 +52,9 @@ struct Client360HeaderView: View {
             if let clientId {
                 TertiaryButton.copyableText(textToCopy: clientId, toastMessage: Labels.clientIDCopiedMessage)
             }
-        }.frame(maxWidth: .infinity)
+        }
+        .accessibilityIdentifier("client_360_header_client_name")
+        .frame(maxWidth: .infinity)
     }
 
     @ViewBuilder

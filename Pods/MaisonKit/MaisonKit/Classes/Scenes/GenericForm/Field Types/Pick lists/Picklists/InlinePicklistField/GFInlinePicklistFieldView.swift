@@ -135,7 +135,7 @@ private extension AccessoryViewFactory {
         static let doneButtonTitle = MKLocalizedString("generic-form.field.inline-picklist.done-button.title",
                                                        comment: "The title for done button in inline picklist generic form field")
         static let clearButtonTitle = MKLocalizedString("generic-form.field.inline-picklist.clear-button.title",
-                                                         comment: "The title for clear button in inline picklist generic form field")
+                                                        comment: "The title for clear button in inline picklist generic form field")
     }
 
     enum ButtonType {

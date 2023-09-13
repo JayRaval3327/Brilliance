@@ -27,7 +27,7 @@ struct ClosureBasedImageProvider: ImageDataProvider {
 
     func data(handler: @escaping (Result<Data, Error>) -> Void) {
         self.closure { image in
-            guard let image = image, let data = image.pngData() else {
+            guard let image, let data = image.pngData() else {
                 handler(.failure(ClosureImageError(reason: "Unable to fetch image from library")))
                 return
             }

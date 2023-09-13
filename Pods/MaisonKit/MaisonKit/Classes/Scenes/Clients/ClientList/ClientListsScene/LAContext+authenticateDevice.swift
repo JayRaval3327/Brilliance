@@ -6,9 +6,9 @@ import LocalAuthentication
 extension LAContext {
     private enum Labels {
         static let errorTitle = MKLocalizedString("device-authentication.error.title",
-                                           comment: "The error title to present when the device authentication has failed")
+                                                  comment: "The error title to present when the device authentication has failed")
         static let defaultErrorDescription = MKLocalizedString("device-authentication.error.description",
-                                                        comment: "The error description to present when the device authentication has failed")
+                                                               comment: "The error description to present when the device authentication has failed")
     }
     func authenticateDevice(reason: String,
                             onDone: @escaping (_ isSuccess: Bool) -> Void,

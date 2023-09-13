@@ -15,7 +15,8 @@ public extension MenuAction {
     static func createTimelineClientEventAction(clientID: String,
                                                 eventType: TimelineClientEventType,
                                                 iconIdentifier: StylistIdentifier? = nil) -> MenuAction {
-        return MenuAction(localizedTitle: eventType.title,
+        return MenuAction(accessibilityIdentifier: "create_timeline_event",
+                          localizedTitle: eventType.title,
                           imageIdentifier: iconIdentifier,
                           preferredPresentationStyle: .modal,
                           routeDescriptorFactory: { actionTypeHandler in

@@ -10,7 +10,7 @@ public extension StylistIdentifier {
     ///   - variant: an optional string to use as the variant in the identifier
     /// - Returns: The full identifier as a string with the given variant, if available
     static func buildFullIdentifier(for identifier: String, variant: String?) -> String {
-        guard let variant = variant else {
+        guard let variant else {
             return identifier
         }
         return "\(identifier)[\(variant)]"

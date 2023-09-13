@@ -231,6 +231,7 @@ public struct SelectionListView<Item: Identifiable,
             }
             .styleRow(stylistIdentifier: self.rowStylistIdentifier(item), includeDivider: true)
             .disabled(!self.isRowEnabled(item))
+            .accessibilityIdentifier("selectionList_\(self.items.firstIndex(where: {item.id  == $0.id}) ?? 0)")
     }
 
     // Returns whether an item is selected

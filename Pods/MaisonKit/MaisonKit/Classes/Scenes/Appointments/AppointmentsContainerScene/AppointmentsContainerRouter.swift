@@ -65,7 +65,9 @@ final class DefaultAppointmentsContainerRouter: Router<AppointmentsContainerView
     }
 
     func presentUnassignedAppointments() {
-        // TODO: https://lvmh-maisons.atlassian.net/browse/ISC-6713
+        let scene = self.factory.retrieveScene(with: UnassignedAppointmentsRouteDescriptor())
+        let controller = self.factory.createViewController(scene)
+        self.push(controller)
     }
 
     func presentAssignedAppointments() {

@@ -77,12 +77,12 @@ public struct SelectionListScene: Scene {
             selectionMode: self.selectionMode,
             title: self.title,
             onDismiss: self.onDismiss.map { [weak controller] onDismissFunc in {
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 onDismissFunc(controller)
             }},
             doneButtonTitle: self.doneButtonTitle,
             onDone: { [weak controller] criteria in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 self.onDone(controller, criteria)
             },
             shouldShowToolbar: self.shouldShowToolbar,

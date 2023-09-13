@@ -57,7 +57,7 @@ public struct FiltersView: View {
                 // We have 2 loading states here.
                 // If we have data, we show a small spinner in the top left while we retrieve the new results
                 // If we don't have any data, then we show a skeleton
-                if let data = data {
+                if let data {
                     self.buildMainView(filters: data).unredacted()
                 } else {
                     self.buildMainView(filters: FilterData.loadingItems)

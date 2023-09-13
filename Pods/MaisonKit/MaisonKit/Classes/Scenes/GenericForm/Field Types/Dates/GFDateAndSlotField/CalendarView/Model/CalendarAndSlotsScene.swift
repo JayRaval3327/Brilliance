@@ -5,23 +5,26 @@ import Combine
 
 struct CalendarAndSlotsScene: Scene {
 
-    let selectedDateAndSlot: DateAndSlot?
-    let pageTitle: String
-    let getAvailableSlots: (Date) -> [CalendarSlot]
-    let shouldDisableDate: ((Date) -> Bool)?
-    let onDismiss: (UIViewController) -> Void
-    let onDone: (DateAndSlot?, UIViewController) -> Void
+    private let selectedDateAndSlot: DateAndSlot?
+    private let pageTitle: String
+    private let getAvailableSlots: (Date) -> CalendarSlotsDisplayable
+    private let shouldDisableDate: ((Date) -> Bool)?
+    private let availableDateInterval: DateInterval
+    private let onDismiss: (UIViewController) -> Void
+    private let onDone: (DateAndSlot?, UIViewController) -> Void
 
     init(selectedDateAndSlot: DateAndSlot?,
          pageTitle: String,
-         getAvailableSlots: @escaping (Date) -> [CalendarSlot],
+         getAvailableSlots: @escaping (Date) -> CalendarSlotsDisplayable,
          shouldDisableDate: ((Date) -> Bool)?,
+         availableDateInterval: DateInterval,
          onDismiss: @escaping (UIViewController) -> Void,
          onDone: @escaping (DateAndSlot?, UIViewController) -> Void) {
         self.selectedDateAndSlot = selectedDateAndSlot
         self.pageTitle = pageTitle
         self.getAvailableSlots = getAvailableSlots
         self.shouldDisableDate = shouldDisableDate
+        self.availableDateInterval = availableDateInterval
         self.onDismiss = onDismiss
         self.onDone = onDone
     }
@@ -37,12 +40,13 @@ struct CalendarAndSlotsScene: Scene {
             pageTitle: self.pageTitle,
             getAvailableSlots: self.getAvailableSlots,
             shouldDisableDate: self.shouldDisableDate,
+            availableDateInterval: self.availableDateInterval,
             onDismiss: { [weak controller] in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 self.onDismiss(controller)
             },
             onDone: { [weak controller] selectedValue in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 self.onDone(selectedValue, controller)
             })
         controller.viewModel = viewModel
