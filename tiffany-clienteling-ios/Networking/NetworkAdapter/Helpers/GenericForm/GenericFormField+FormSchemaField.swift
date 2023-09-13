@@ -84,7 +84,7 @@ extension GenericForm.Field where Object == AnyFormData {
                                  keyPath: \AnyFormData[dynamicMember: field.fieldId])
             case .picklistTextOptions(let text):
                 let options = text.options.map {
-                    return SelectionListItem(id: $0.value, title: $0.localizedLabel)
+                    return SelectionListItem(id: $0.value, title: $0.title)
                 }.sorted(by: { $0.title < $1.title })
                 if options.count > 5 {
                     self = .nestedSingleSelection(id: field.fieldId,
@@ -129,7 +129,7 @@ extension GenericForm.Field where Object == AnyFormData {
                              keyPath: \AnyFormData[dynamicMember: field.fieldId])
         case .formFieldDependentMultiPicklistValue(let picklist):
             let dictionary = picklist.dataSource.mapValues { options in
-                return options.map { SelectionListItem(id: $0.value, title: $0.label) }
+                return options.map { SelectionListItem(id: $0.value, title: $0.title) }
             }
             self = .dependentMultiSelection(id: field.fieldId,
                                             title: field.title,
@@ -140,7 +140,7 @@ extension GenericForm.Field where Object == AnyFormData {
                                             keyPath: \AnyFormData[dynamicMember: field.fieldId])
         case .formFieldDependentSinglePicklistValue(let picklist):
             let dictionary = picklist.dataSource.mapValues { options in
-                return options.map { SelectionListItem(id: $0.value, title: $0.label) }
+                return options.map { SelectionListItem(id: $0.value, title: $0.title) }
             }
             self = .dependentSingleSelection(id: field.fieldId,
                                              title: field.title,

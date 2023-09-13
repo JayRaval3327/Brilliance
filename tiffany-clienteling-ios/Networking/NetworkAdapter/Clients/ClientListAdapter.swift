@@ -222,11 +222,17 @@ extension ClientListSections {
                                                 builder: section.listLevel == .hq ? .paged : .featured)
         }
         let personalLists = result.personal.map { ClientListDisplayable($0) }
-        let personal = ClientListSectionDisplayable(title: "My Lists",
+        let personal = ClientListSectionDisplayable(title: Labels.personalClientListsSectionsTitle,
                                                     actions: [.createStaticAndDynamicListsMenuAction()],
                                                     listTypeIdentifier: "personal",
                                                     clientLists: personalLists)
         self.init(personal: personal, allSections: clientListSections)
+    }
+    
+    private enum Labels {
+        static let personalClientListsSectionsTitle = MKLocalizedString("client-lists.sections.personal.title",
+                                                                        defaultValue: "My Lists",
+                                                                        comment: "The title for the personal client lists section")
     }
 }
 

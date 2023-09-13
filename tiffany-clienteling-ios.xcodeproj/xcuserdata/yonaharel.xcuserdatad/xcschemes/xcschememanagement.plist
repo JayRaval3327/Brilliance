@@ -11,8 +11,10 @@
 		</dict>
 		<key>Dev.xcscheme_^#shared#^_</key>
 		<dict>
+			<key>isShown</key>
+			<false/>
 			<key>orderHint</key>
-			<integer>11</integer>
+			<integer>3</integer>
 		</dict>
 		<key>Prod.xcscheme</key>
 		<dict>
@@ -22,7 +24,7 @@
 		<key>Prod.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>9</integer>
+			<integer>1</integer>
 		</dict>
 		<key>Staging.xcscheme</key>
 		<dict>
@@ -32,9 +34,9 @@
 		<key>Staging.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>isShown</key>
-			<false/>
+			<true/>
 			<key>orderHint</key>
-			<integer>10</integer>
+			<integer>2</integer>
 		</dict>
 		<key>high-jewelry-ios.xcscheme_^#shared#^_</key>
 		<dict>
