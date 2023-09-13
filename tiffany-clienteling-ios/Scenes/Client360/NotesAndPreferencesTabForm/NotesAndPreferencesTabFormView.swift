@@ -32,6 +32,7 @@ struct NotesAndPreferencesTabFormView: View {
     private func buildDeleteButton() -> some View {
         if self.viewModel.showDelete {
             Button(title: Labels.alertDeleteButtonTitle,
+                   expandHorizontally: true,
                    action: self.viewModel.didTapDelete)
             .buttonStyle(.alert)
             .padding(.horizontal)
@@ -41,13 +42,21 @@ struct NotesAndPreferencesTabFormView: View {
 }
 
 #if DEBUG
+import Combine
+import Biodag
 struct NotesAndPreferencesTabFormView_Preview: PreviewProvider {
     static var previews: some View {
         let vm = NotesAndPreferencesTabFormViewModel(router: PreviewRouter(),
-                                                     clientID: "", recordTypeID: "")
+                                                     clientID: "",
+                                                     recordTypeID: "",
+                                                     preferenceID: "")
         NotesAndPreferencesTabFormView(viewModel: vm)
             .environmentObject(Stylist.create())
-            .onAppear { vm.fetchItems() }
+            .onAppear {
+                vm.fetchItems()
+            }
+            .injectForPreview(adapter: PreviewAdapter(),
+                              type: Client360DetailsAdapter.self)
     }
     
     struct PreviewRouter: GenericFormRouter {
@@ -55,6 +64,31 @@ struct NotesAndPreferencesTabFormView_Preview: PreviewProvider {
         }
         
         func presentActionScene(factory: @escaping (MaisonKit.ActionTypeHandler) -> MaisonKit.AnyScene, preferredPresentationStyle: MaisonKit.PresentationStyle?) {
+        }
+    }
+    
+    struct PreviewAdapter: Client360DetailsAdapter {
+        func fetchNotesAndPreferences(clientID: String) -> AnyPublisher<Result<NotesAndPreferencesDisplayable, ErrorDisplayable>, Error> {
+            fatalError()
+        }
+        
+        func fetchDynamicForm(recordTypeID: String, preferenceID: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
+            return Just(
+                .success(
+                    .init(structure: .init(pages: [],
+                                           rules: [:]))
+                )
+            )
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
+        }
+        
+        func upsertPrefernce(preferenceID: String?, recordTypeID: String, clientID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable> {
+            fatalError()
+        }
+        
+        func deletePreference(preferenceID: String, clientID: String) -> Future<Void, ErrorDisplayable> {
+            fatalError()
         }
     }
 }
