@@ -25,7 +25,8 @@ public extension GenericForm.Field {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
             if isReadOnly {
-                ReadTextFormField(title: title,
+                ReadTextFormField(fieldID: id,
+                                  title: title,
                                   value: subject.value[keyPath: keyPath].map { $0.title }.joined(separator: ", "))
             } else {
                 MultiPicklistFormField(fieldID: id,
@@ -58,7 +59,8 @@ public extension GenericForm.Field {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error, actionHandler in
             if isReadOnly {
-                ReadTextFormField(title: title,
+                ReadTextFormField(fieldID: id,
+                                  title: title,
                                   value: subject.value[keyPath: keyPath].map { $0.title }.joined(separator: ", "))
             } else {
                 NestedMultiPicklistFormField(fieldID: id,

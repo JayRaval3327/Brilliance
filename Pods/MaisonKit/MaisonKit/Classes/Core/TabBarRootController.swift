@@ -24,7 +24,7 @@ class TabBarRootViewController<V: View>: StylableViewController<V> {
             self.stylistSubscription?.cancel()
             self.stylistSubscription = self.stylist.$currentTheme.receive(on: DispatchQueue.main)
                 .sink { [weak self]_ in
-                    guard let self = self else { return }
+                    guard let self else { return }
                     self.tabBarItem.image = self.tabBarImage
                     self.tabBarItem.selectedImage = self.tabBarSelectedImage
                 }

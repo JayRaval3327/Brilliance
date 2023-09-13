@@ -22,7 +22,7 @@ extension GenericForm {
         public var body: some View {
             ResultStateViewBuilder(result: self.viewModel.page)
                 .setLoadingView { page in
-                    if let page = page {
+                    if let page {
                         self.buildContent(self.buildSections(page))
                     } else {
                         self.buildContent(self.buildLoadingFields())
@@ -136,22 +136,5 @@ private extension GenericForm.FormView {
                                        isMultiline: false,
                                        error: .constant(nil))
         }
-    }
-}
-
-struct SizePreferenceKey: PreferenceKey {
-    static var defaultValue: CGSize = .zero
-    static func reduce(value: inout CGSize, nextValue: () -> CGSize) { }
-}
-
-extension View {
-    func readSize(onChange: @escaping (CGSize) -> Void) -> some View {
-        self.background(
-            GeometryReader { geometryProxy in
-                Color.clear
-                    .preference(key: SizePreferenceKey.self, value: geometryProxy.size)
-            }
-        )
-        .onPreferenceChange(SizePreferenceKey.self, perform: onChange)
     }
 }

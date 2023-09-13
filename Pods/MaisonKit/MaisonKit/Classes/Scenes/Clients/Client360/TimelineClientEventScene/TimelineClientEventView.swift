@@ -31,9 +31,11 @@ struct TimelineClientEventView: View {
 
     @ViewBuilder
     private func buildDeleteButton() -> some View {
-        AlertButton(buttonData: ButtonData(label: Labels.deleteButtonTitle,
-                                           action: self.viewModel.presentDeleteConfirmation),
-                    isLoading: self.viewModel.isDeleting)
+        Button(title: Labels.deleteButtonTitle,
+               isLoading: self.viewModel.isDeleting,
+               expandHorizontally: true,
+               action: self.viewModel.presentDeleteConfirmation)
+        .buttonStyle(.alert)
         .disabled(self.viewModel.isSaving)
         .padding(.horizontal)
         .padding(.vertical, 20)

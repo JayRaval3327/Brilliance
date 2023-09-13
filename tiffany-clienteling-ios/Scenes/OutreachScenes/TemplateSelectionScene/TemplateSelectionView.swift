@@ -85,8 +85,10 @@ struct TemplateSelectionView: View {
         Group {
             self.buildReasonSelectionInput(with: data)
                 .padding(.vertical, 8)
+                .accessibilityIdentifier("reasonSelection")
             self.buildLanguageSelectionInput(with: data)
                 .padding(.vertical, 20)
+                .accessibilityIdentifier("languageSelection")
             SectionHeaderView(title: String(format: Labels.templateHeadingTitle, data.availableTemplates.count))
                 .addStyledRowDivider()
                 .padding(.horizontal)

@@ -68,8 +68,8 @@ struct ProductsToolbar: View {
                     }
                     if let handleSortTapped = self.onSortTapped {
                         StyledButton(buttonData: ButtonData(label: Labels.sortTitle,
-                                                               icon: "icon-sort",
-                                                               action: handleSortTapped),
+                                                            icon: "icon-sort",
+                                                            action: handleSortTapped),
                                      style: "button-toolbar",
                                      iconSize: .medium)
                     }

@@ -42,11 +42,12 @@ final class ClientListFormViewController: StylableViewController<ClientListFormV
     private func createSaveButton() {
         Publishers.CombineLatest(self.viewModel.$canSaveForm, self.viewModel.$isSavingList)
             .sink { [weak self] canSaveForm, isSavingList in
-                guard let self = self else { return }
+                guard let self else { return }
                 if isSavingList {
                     self.setRightBarButtonItem(.loading)
                 } else {
                     self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarSaveButtonTitle),
+                                                                accessibilityIdentifier: "save_button",
                                                                 isEnabled: canSaveForm,
                                                                 action: self.viewModel.saveList))
                 }

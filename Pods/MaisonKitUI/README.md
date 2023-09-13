@@ -71,7 +71,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [ ] Client Row
 - [x] Divider
 - [x] Expandable
-- [ ] FAB
+- [x] FAB
 - [ ] Filters
 - [x] Graph
 - [ ] Graph Item

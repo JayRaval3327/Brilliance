@@ -52,7 +52,7 @@ final class ProductDetailsViewController: StylableViewController<ProductDetailsV
         Publishers.CombineLatest3(self.viewModel.$availableActions, productsPublisher, self.stylist.$currentTheme)
             .receive(on: DispatchQueue.main) // this is required, because `self.stylist.$currentTheme` fires on `willSet` but we need it on `didSet`
             .sink { [weak self] actions, products, _ in
-                guard let self = self else { return }
+                guard let self else { return }
                 self.addMenuItemsBarButtonIfNeeded(actions: actions.navigationActions,
                                                    handleActionTypeAction: self.viewModel.handleActionTypeAction)
                 self.addCuratorBarButtonIfNeeded(productCount: products.count, onTap: self.viewModel.presentCurator)

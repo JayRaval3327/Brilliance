@@ -7,8 +7,9 @@ public protocol AppointmentDetailsFormRouter: GenericFormRouter {
 
     /// Presents the client awareness scene to inform client about cancellation
     /// - Parameters:
+    ///   - appointmentID: The cancelled appointment ID.
     ///   - clientID: client ID used to outreach the client
-    func presentClientAwarenessForCancellation(clientID: String)
+    func presentClientAwarenessForCancellation(appointmentID: String, clientID: String)
 
     /// Presents the edit appointment scene
     /// - Parameters:
@@ -19,10 +20,12 @@ public protocol AppointmentDetailsFormRouter: GenericFormRouter {
 
 final class DefaultAppointmentDetailsRouter: Router<AppointmentDetailsFormViewController>, AppointmentDetailsFormRouter, DefaultGenericFormPresenterRouter {
 
-    func presentClientAwarenessForCancellation(clientID: String) {
-        let descriptor = ClientAwarenessRouteDescriptor(clientID: clientID, onDone: { controller in
+    func presentClientAwarenessForCancellation(appointmentID: String, clientID: String) {
+        let descriptor = ClientAwarenessRouteDescriptor(appointmentID: appointmentID,
+                                                        clientID: clientID,
+                                                        context: .cancel) { controller in
             controller.dismiss(animated: true)
-        })
+        }
         let scene = self.factory.retrieveScene(with: descriptor)
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)

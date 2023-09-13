@@ -50,7 +50,7 @@ public extension DefaultActionScenePresenterRouter {
     private func presentScene<S: Scene>(sceneFactory: (ActionTypeHandler) -> S,
                                         preferredPresentationStyle: PresentationStyle?) {
         let modalDismissal: (UIViewController) -> Void = { controller in
-            controller.dismiss(animated: true, completion: nil)
+            controller.presentingViewController?.dismiss(animated: true, completion: nil)
         }
         switch preferredPresentationStyle {
         case .modal(let embedInNavigationController, let detents):

@@ -31,7 +31,7 @@ public extension NotificationCenterItem {
         static let thisWeekAppointmentCancelled = MKLocalizedString("notification-center.items.appointment-this-week-cancelled-other-user.title",
                                                                     comment: "The title for the notification that tells the user an appointment THIS WEEK was cancelled by another user. The first placeholder is the week day and the second is time of the appointment.")
         static let futureAppointmentCancelled = MKLocalizedString("notification-center.items.appointment-future-cancelled-other-user.title",
-                                                                    comment: "The title for the notification that tells the user an appointment IN THE FUTURE was cancelled by another user. The first placeholder is the week day and the second is time of the appointment.")
+                                                                  comment: "The title for the notification that tells the user an appointment IN THE FUTURE was cancelled by another user. The first placeholder is the week day and the second is time of the appointment.")
     }
     // swiftlint:enable line_length
 

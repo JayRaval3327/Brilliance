@@ -25,6 +25,7 @@ client-list.subtitle.store + Store + The store subtitle
 client-list.subtitle.team + Team + The team subtitle
 client-list.subtitle.timespan + Timespan + The timespan subtitle
 client-lists.navigationBar.title + Clients + The title of the client lists screen
+client360.timeline.filters.opportunity.title + Opportunity + Title for the opportunity filter type
 client360.actions.additional-information.title + Client Details + The title of the client 360 action for additional information
 client360.actions.jewelry-box.title + Jewelry Box + The title of the jewelry box button in the client 360 menu
 client360.actions.opportunities.title + Add Opportunity + The title of the opportunities button in the client 360 menu
@@ -40,7 +41,6 @@ client360.notes-and-preferences.form.delete.toast.error.title + Failed to delete
 client360.notes-and-preferences.form.save.toast.error.title + Failed to update or save preference + Title for the toast shown when saving a preference fails
 client360.notes-and-preferences.update.success + Updated preference successfully + Text to show when the preference was updated successfully
 client360.timeline.filters.important-date.title + Special Date + Title for the important date filter type
-client360.timeline.filters.opportunity.title + Opportunity + Title for the opportunity filter type
 client360.timeline.important-date.title + Special Date + The default title to show on the timeline item for an important date
 client360.timeline.opportunity-item + Opportunity + Prefix for the opportunity item's title in timeline
 client360.transactions.title + Transaction Details + Title for the transactions screen

@@ -13,7 +13,7 @@ public final class MemberListViewModel: ObservableObject {
             Message for alert to show confirmation of removing a client from a client list without the client name
             """)
         static let clientListDeleteConfirmationBodyFormat = MKLocalizedString("client-list.delete-confirmation.client-name.message",
-                                                                                 comment: """
+                                                                              comment: """
             Message for alert to show confirmation of removing a client from a list including the client name
             """)
 
@@ -27,7 +27,7 @@ public final class MemberListViewModel: ObservableObject {
         static let clientListEditableEmptyTitle = MKLocalizedString("client-list.empty.editable.title",
                                                                     comment: "The title of the empty view when the member's list is editable")
         static let clientListEditableEmptySubtitle = MKLocalizedString("client-list.empty.editable.subtitle",
-                                                                      comment: "The subtitle of the empty view when the member's list is editable")
+                                                                       comment: "The subtitle of the empty view when the member's list is editable")
         static let clientListEditableEmptyButtonTitle = MKLocalizedString("client-list.empty.editable.button.title",
                                                                           comment: "The title of the button when the empty view is shown in a list that is editable")
 
@@ -118,10 +118,10 @@ public final class MemberListViewModel: ObservableObject {
                                           sortBy: sortCriteria,
                                           cursor: nil)
         .handleEvents(receiveSubscription: { [weak self] _ in
-            guard let self = self else { return }
+            guard let self else { return }
             self.dataSource = .loading(self.dataSource.value)
         }, receiveOutput: { [weak self] resultState in
-            guard let self = self else { return }
+            guard let self else { return }
             guard let value = resultState.value else { return }
             switch value.mode {
             case .classic: break

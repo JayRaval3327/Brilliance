@@ -79,7 +79,6 @@ public struct NewsWidgetView: View {
     /// Creates a new `NewsWidgetView`
     /// - Parameters:
     ///   - title: Title of the component
-    ///   - handler: The news widget items handler
     ///   - handler: handler for the widget data
     public init(title: String, handler: WidgetDataHandler<[Item]>) {
         self.title = title

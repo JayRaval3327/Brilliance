@@ -8,3 +8,7 @@ public extension FlagName {
     /// The flag to show/hide unassigned appointments.
     static let showUnassignedAppointment: FlagName = "showUnassignedAppointment"
 }
+
+extension FlagName {
+    static let appointmentAttendanceRecording: FlagName = "appointmentAttendanceRecording"
+}

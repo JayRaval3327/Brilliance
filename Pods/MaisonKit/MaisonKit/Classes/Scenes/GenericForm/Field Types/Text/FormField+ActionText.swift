@@ -16,7 +16,8 @@ public extension GenericForm.Field {
                            actionType: ActionType,
                            keyPath: WritableKeyPath<Object, String>) -> GenericForm.Field<Object> {
         return GenericForm.Field(id: id, validationClosure: nil) { subject, _, _, onTap in
-            ReadTextFormField(title: title,
+            ReadTextFormField(fieldID: id,
+                              title: title,
                               value: subject.value[keyPath: keyPath],
                               icon: .styledImage(identifier: "icon-right")) {
                 onTap(actionType)

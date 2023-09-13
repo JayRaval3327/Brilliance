@@ -8,3 +8,10 @@ extension FormSchemaField {
         return self.translationKey.map { MKLocalizedString($0, comment: "") } ?? ""
     }
 }
+
+extension PicklistOption {
+    /// localized label
+    var title: String {
+        return MKLocalizedString(self.label, comment: "")
+    }
+}

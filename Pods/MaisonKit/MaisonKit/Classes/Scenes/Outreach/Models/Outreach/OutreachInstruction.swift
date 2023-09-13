@@ -33,11 +33,11 @@ public enum OutreachInstructionItem: Int, InstructionItemDisplayable {
 
     private enum Labels {
         static let selectClientTitle = MKLocalizedString("outreach.instructions.select-client.title",
-                                                 comment: "The label to show in the outreach instructions screen for the action Select client")
+                                                         comment: "The label to show in the outreach instructions screen for the action Select client")
         static let pasteMessageTitle = MKLocalizedString("outreach.instructions.paste-message.title",
-                                                 comment: "The label to show in the outreach instructions screen for the action Paste message")
+                                                         comment: "The label to show in the outreach instructions screen for the action Paste message")
         static let insertPhotosTitle = MKLocalizedString("outreach.instructions.insert-photos.title",
-                                                 comment: "The label to show in the outreach instructions screen for the action Insert photos")
+                                                         comment: "The label to show in the outreach instructions screen for the action Insert photos")
     }
 }
 

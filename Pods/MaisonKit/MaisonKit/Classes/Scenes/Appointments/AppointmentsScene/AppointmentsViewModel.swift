@@ -59,7 +59,7 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
     private func setSelectedDateOnLoad(appointments: AppointmentsList) {
         // Select today by default if possible, otherwise select the first date closest to today in the future
         let today = Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: .now)
-        if let todaysSection = appointments.appointments[today], !todaysSection.items.isEmpty {
+        if let todaysSection = appointments.appointments[today], !todaysSection.appointments.items.isEmpty {
             if let date = Calendar.autoupdatingCurrent.date(from: today) {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
                     self.selectedDate = date
@@ -71,7 +71,7 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
                 // Sort by the date components
                 .sorted(by: { $0.key < $1.key })
                 // Get the first one that is > today and is not empty
-                .first(where: { $0.key > today && !$0.value.items.isEmpty })
+                .first(where: { $0.key > today && !$0.value.appointments.items.isEmpty })
             if let closestComponent, let date = Calendar.autoupdatingCurrent.date(from: closestComponent.key) {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
                     self.selectedDate = date
@@ -93,7 +93,7 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
         })
 
         self.activeDates = Set(appointmentsList.appointments.compactMap { key, value in
-            if value.items.isEmpty { return nil }
+            if value.appointments.items.isEmpty { return nil }
             let calendar = key.calendar ?? Calendar.autoupdatingCurrent
             return calendar.date(from: key)
         })
@@ -111,7 +111,7 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
             }
 
         let displayable = allAppointments.reduce(TimelineDisplayable(sections: [], filters: [])) { partialResult, newDisplayable in
-            return TimelineDisplayable(sections: partialResult.sections + [newDisplayable],
+            return TimelineDisplayable(sections: partialResult.sections + [newDisplayable.appointments],
                                        filters: [])
         }
 
@@ -130,7 +130,7 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
             .sink(receiveValue: { [weak self] selectedDate in
                 let components = Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: selectedDate.midnightDate())
                 guard let appointmentsList = self?.dateToTimelineDictionary.value?.value else { return }
-                guard let displayable = appointmentsList.appointments[components] else { return }
+                guard let displayable = appointmentsList.appointments[components]?.appointments else { return }
                 self?.scrollToID = displayable.id
                 self?.scrolledDate = selectedDate
             })
@@ -190,13 +190,20 @@ final class AppointmentsViewModel: ObservableObject, ActionHandlerViewModel {
         return !self.activeDates.contains(midnight)
     }
 
+    func activityForDate(_ date: Date) -> UInt {
+        let midnight = date.midnightDate()
+        let components = Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: midnight)
+        let section = self.dateToTimelineDictionary.value?.value?.appointments[components]
+        return section?.numberOfIndicators ?? 0
+    }
+
     // To be used only from the view, when the selected date changes
     func updateSelectedDateOnCalendar(sectionID: UUID) {
         guard let appointments = self.dateToTimelineDictionary.value?.value?.appointments else { return }
         // We set the latest programmatic scrolled-to-date so we can filter out the auto-scroll
         // behaviour when the user is manually scrolling the appointments list.
         let element = appointments.first(where: { _, value in
-            value.id == sectionID
+            value.appointments.id == sectionID
         })?.key
 
         guard let date = element.map({ Calendar.autoupdatingCurrent.date(from: $0) }) else { return }

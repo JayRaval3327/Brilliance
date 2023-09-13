@@ -26,7 +26,7 @@ public struct ShareSheetScene: Scene {
     public func configure(controller: UIActivityViewController,
                           using factory: SceneFactory) {
         controller.completionWithItemsHandler = { [weak controller] _, completed, _, _ in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             self.onDone?(controller, completed)
         }
     }

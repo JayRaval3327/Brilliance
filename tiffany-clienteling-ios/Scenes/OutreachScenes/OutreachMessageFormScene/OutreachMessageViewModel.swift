@@ -200,9 +200,9 @@ final class OutreachMessageViewModel: ObservableObject {
     }
 
     func didTapNext() {
-        self.router.presentAssetSelection { [weak self] urls in
+        self.router.presentAssetSelection { [weak self] assets in
             guard let self else { return }
-            self.assetURLs = self.initialAssetURLs + urls
+            self.assetURLs = self.initialAssetURLs + assets.compactMap(\.assetURL)
             ImageCache.shared.saveCaches(self.assetURLs)
             self.goToNextScreen()
         }

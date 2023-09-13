@@ -128,7 +128,7 @@ public final class AppCoordinator {
     /// Sets the window's root view controller to the login/auth view using a modal "presenting" animation
     private func handleLogout() {
         self.delegate?.appCoordinatorWantsLogout(self, logoutResult: { [weak self] success in
-            guard let self = self else { return }
+            guard let self else { return }
             if success {
                 let loginController = self.createLoginController()
                 self.window?.setRootViewController(loginController, done: { [weak self] in

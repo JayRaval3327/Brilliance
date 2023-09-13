@@ -35,8 +35,10 @@ struct ClientListFormView: View {
 
     @ViewBuilder
     private func buildDeleteButton() -> some View {
-        AlertButton(buttonData: ButtonData(label: Labels.alertDeleteButtonTitle,
-                                           action: self.viewModel.deleteClientListConfirmPopup))
+        Button(title: Labels.alertDeleteButtonTitle,
+               expandHorizontally: true,
+               action: self.viewModel.deleteClientListConfirmPopup)
+        .buttonStyle(.alert)
         .padding(.horizontal)
         .padding(.vertical, 20)
     }

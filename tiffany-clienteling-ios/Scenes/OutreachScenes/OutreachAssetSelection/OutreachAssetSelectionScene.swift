@@ -8,7 +8,7 @@ import MaisonKit
 
 struct OutreachAssetSelectionScene: Scene {
 
-    let onDone: ([URL]) -> Void
+    let onDone: ([AssetsItem]) -> Void
     
     func createViewController() -> OutreachAssetSelectionViewController {
         return OutreachAssetSelectionViewController()

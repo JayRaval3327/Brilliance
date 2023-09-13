@@ -18,8 +18,9 @@ final class CalendarAndSlotsViewModel: ObservableObject {
     }
 
     let pageTitle: String
-    let getAvailableSlots: (Date) -> [CalendarSlot]
+    let getAvailableSlots: (Date) -> CalendarSlotsDisplayable
     let shouldDisableDate: ((Date) -> Bool)?
+    let availableDateInterval: DateInterval
     let onDismiss: () -> Void
     private let _onDone: (DateAndSlot?) -> Void
 
@@ -33,13 +34,15 @@ final class CalendarAndSlotsViewModel: ObservableObject {
 
     init(selectedDateAndSlot: DateAndSlot?,
          pageTitle: String,
-         getAvailableSlots: @escaping (Date) -> [CalendarSlot],
+         getAvailableSlots: @escaping (Date) -> CalendarSlotsDisplayable,
          shouldDisableDate: ((Date) -> Bool)?,
+         availableDateInterval: DateInterval,
          onDismiss: @escaping () -> Void,
          onDone: @escaping ((DateAndSlot?) -> Void)) {
         self.pageTitle = pageTitle
         self.getAvailableSlots = getAvailableSlots
         self.shouldDisableDate = shouldDisableDate
+        self.availableDateInterval = availableDateInterval
         self.onDismiss = onDismiss
         self._onDone = onDone
 
@@ -61,6 +64,10 @@ final class CalendarAndSlotsViewModel: ObservableObject {
         }
     }
 
+    func getNumberOfIndicators(for date: Date) -> UInt {
+        self.getAvailableSlots(date).numberOfIndicators
+    }
+
     func onDone() {
         if self.selectedDateAndSlot?.date == self.selectedDate {
             self._onDone(self.selectedDateAndSlot)
@@ -72,7 +79,7 @@ final class CalendarAndSlotsViewModel: ObservableObject {
     private func setAvailableSlots(for date: Date?) {
         guard let date else { return }
 
-        var slots = self.getAvailableSlots(date)
+        var slots = self.getAvailableSlots(date).slots
         slots.sort { $0.startTime < $1.startTime }
         let afternoon = date.addingTimeInterval(12*60*60)
         let morningSlots: [CalendarSlot]

@@ -17,7 +17,7 @@ struct PBLCopyLinkScene: Scene {
     func configure(controller: PBLCopyLinkViewController,
                    using factory: SceneFactory) {
         let viewModel = PBLCopyLinkViewModel(orderId: self.orderId, onDone: { [weak controller] in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             self.onDone(controller)
         })
         controller.viewModel = viewModel

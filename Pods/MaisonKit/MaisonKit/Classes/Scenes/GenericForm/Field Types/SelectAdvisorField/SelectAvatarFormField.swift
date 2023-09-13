@@ -76,6 +76,7 @@ struct SelectAvatarFormField<Object>: View {
             })
             .padding(.horizontal, 10)
             .onPicklistTapped(self.onPicklistTapped)
+            .accessibilityIdentifier(self.fieldID)
         })
         .onReceive(self.subject) { object in
             self.selectedAvatar = object[keyPath: self.keyPath]

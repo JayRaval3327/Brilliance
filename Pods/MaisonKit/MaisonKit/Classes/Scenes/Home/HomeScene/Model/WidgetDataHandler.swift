@@ -20,7 +20,6 @@ public struct WidgetDataHandler<DataType> {
     }
 
     public func fetchData(completion: @escaping (ResultState<DataType, ErrorDisplayable>) -> Void) {
-        completion(.loading(nil))
         self.storeCancellable(self.publisher.sink(receiveValue: completion))
     }
 }

@@ -10,7 +10,7 @@ public struct DashboardView: View {
         static let dashboardEmptyTitle = MKLocalizedString("dashboard.empty.title",
                                                            comment: "The title for when the dashboard has no sections")
         static let dashboardEmptySubtitle = MKLocalizedString("dashboard.empty.subtitle",
-                                                           comment: "The subtitle for when the dashboard has no sections and shows an empty message")
+                                                              comment: "The subtitle for when the dashboard has no sections and shows an empty message")
         static let dashboardReload = MKLocalizedString("dashboard.empty.reload-button.title",
                                                        comment: "The title of the button that reloads the dashboard")
         static let dashboardHeadingFilterButton = MKLocalizedString("dashboard.heading.button.title",

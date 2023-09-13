@@ -10,7 +10,7 @@ public struct ProductImageViewAvailabilityModifier: ViewModifier {
     public func body(content: Content) -> some View {
         ZStack(alignment: .topLeading) {
             content
-            if let availability = availability {
+            if let availability {
                 Tag(title: availability.displayName,
                     variant: availability.stockLevelVariant.stylistVariant.map { .init(rawValue: $0) } ?? nil)
                         .tagStyle(.status(indicatorColor: availability.stockLevelVariant.color))

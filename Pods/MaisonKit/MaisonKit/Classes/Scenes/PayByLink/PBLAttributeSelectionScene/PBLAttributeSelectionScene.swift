@@ -29,11 +29,11 @@ struct PBLAttributeSelectionScene: Scene {
                                                        initialSelectedAttributes: self.initialSelectedAttributes,
                                                        router: router,
                                                        onDone: { [weak controller, onDone] productId in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             onDone(controller, productId)
         },
                                                        onCancel: { [weak controller, onCancel] in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             onCancel(controller)
         })
         controller.viewModel = viewModel

@@ -31,7 +31,7 @@ final class ProductCuratorViewController: StylableViewController<ProductCuratorV
         super.viewDidLoad()
 
         self.viewModel.$products.sink { [weak self] result in
-            guard let self = self else { return }
+            guard let self else { return }
             let items = result.value ?? []
             self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.close), action: self.viewModel.didTapClose))
             if items.isEmpty {

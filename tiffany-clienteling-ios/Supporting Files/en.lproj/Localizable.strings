@@ -64,6 +64,10 @@
 "client-list.subtitle.timespan" = "Timespan";
 /* The title of the client lists screen */
 "client-lists.navigationBar.title" = "Clients";
+/* The title for the personal client lists section */
+"client-lists.sections.personal.title" = "My Lists";
+/* Title for the opportunity filter type */
+"client360.timeline.filters.opportunity.title" = "Opportunity";
 /* The title of the client 360 action for additional information */
 "client360.actions.additional-information.title" = "Client Details";
 /* The title of the jewelry box button in the client 360 menu */
@@ -98,8 +102,6 @@
 "client360.notes-and-preferences.update.success" = "Updated preference successfully";
 /* Title for the important date filter type */
 "client360.timeline.filters.important-date.title" = "Special Date";
-/* Title for the opportunity filter type */
-"client360.timeline.filters.opportunity.title" = "Opportunity";
 /* The default title to show on the timeline item for an important date */
 "client360.timeline.important-date.title" = "Special Date";
 /* Prefix for the opportunity item's title in timeline */
@@ -116,6 +118,12 @@
 "clients.actions.addToAdressBook.success.title" = "Client added to your client book";
 /* The title of adding to address book action */
 "clients.actions.addToAdressBook.title" = "Add to my client book";
+/* A toast to show with a refresh fail message */
+"dashboards.toast.refresh-failed" = "Refreshing dashboards failed";
+/* A toast message to tell the user the refresh has finished */
+"dashboards.toast.refresh-finished" = "Dashboards have been refreshed";
+/* A toast to show when user starts refreshing */
+"dashboards.toast.refresh-started" = "Refresh may take a while, you will be notified once refreshing finishes";
 /* General server error to show */
 "general-server-error" = "general-server-error";
 /* A default message to show in a toast view when a value is copied to the pasteboard */

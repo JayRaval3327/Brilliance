@@ -11,7 +11,7 @@ import StylableSwiftUI
 
 struct AssetView: View {
     
-    let item: ChooseAssetsItem
+    let item: AssetsItem
     let isSelected: Bool
     let contentMode: ContentMode
     let onTap: () -> Void

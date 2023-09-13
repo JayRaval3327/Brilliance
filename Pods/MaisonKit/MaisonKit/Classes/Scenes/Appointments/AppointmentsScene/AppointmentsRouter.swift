@@ -35,7 +35,9 @@ final class DefaultAppointmentsRouter: Router<AppointmentsViewController>, Appoi
     }
 
     private func presentClientAwarenessScene(doneData: BookAppointmentDoneData) {
-        let descriptor = ClientAwarenessRouteDescriptor(clientID: doneData.clientID) { [weak self] controller in
+        let descriptor = ClientAwarenessRouteDescriptor(appointmentID: doneData.appointmentID,
+                                                        clientID: doneData.clientID,
+                                                        context: .book) { [weak self] controller in
             controller.dismiss(animated: true, completion: {
                 self?.pushAppointmentDetails(appointmentID: doneData.appointmentID)
             })

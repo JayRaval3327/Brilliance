@@ -46,11 +46,11 @@ final class DefaultMemberListRouter: Router<MemberListViewController>, MemberLis
         static let sortTitle = MKLocalizedString("client-list.toolbar.sort.title",
                                                  comment: "The text to show for the sort button in client lists")
         static let sortDoneTitle = MKLocalizedString("client-list.sort.done.title",
-                                                 comment: "The text to show for the sort done button in client lists")
+                                                     comment: "The text to show for the sort done button in client lists")
         static let filtersTitle = MKLocalizedString("client-list.filters.title",
-                                                 comment: "The text to show for the filter button in client lists")
+                                                    comment: "The text to show for the filter button in client lists")
         static let filtersDoneTitle = MKLocalizedString("client-list.filters.done.title",
-                                                 comment: "The text to show for the filter done button in client lists")
+                                                        comment: "The text to show for the filter done button in client lists")
     }
 
     func presentEditList(listId: String,

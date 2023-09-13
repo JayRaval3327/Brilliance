@@ -357,7 +357,7 @@ extension TimelineDisplayable.Section {
             case .timelineBirthday(let birthday):
                 return birthday.date.value
             case .timelineOpportunityEntry(let opportunity):
-                return opportunity.closeDate.value
+                return opportunity.createdDate?.value ?? .now
             }
         }()
         guard datetime < Date() else {

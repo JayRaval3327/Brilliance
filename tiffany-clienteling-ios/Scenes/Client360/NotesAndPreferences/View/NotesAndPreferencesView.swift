@@ -29,7 +29,7 @@ struct NotesAndPreferencesView: View {
     var mainView: some View {
         ResultStateViewBuilder(result: self.viewModel.notesAndPreferences)
             .setLoadingView { displayable in
-                self.buildContent(notesAndPreferences: displayable ?? .loading)
+                self.buildLoadingContent(displayable ?? .loadingStateDisplayable)
             }
             .buildContent(self.buildContent)
             .padding(.top)
@@ -44,7 +44,17 @@ struct NotesAndPreferencesView: View {
             Spacer()
         }
     }
-    
+
+    private func buildLoadingContent(_ displayable: NotesAndPreferencesDisplayable?) -> some View {
+        VStack(spacing: 0) {
+            self.buildTabs(displayable?.tabs ?? [])
+            if let tab = displayable?.tabs.first {
+                self.buildTabView(tab: tab)
+            }
+            Spacer()
+        }
+    }
+
     @ViewBuilder
     private func buildTabView(tab: NotesAndPreferencesDisplayable.Tab) -> some View {
         MKList {

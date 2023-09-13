@@ -47,7 +47,7 @@ private func SDKLocalization(for key: String, defaultValue: String?, comment: St
 
     let bundle = getSDKBundle()
 
-    if let defaultValue = defaultValue {
+    if let defaultValue {
         return NSLocalizedString(key, bundle: bundle, value: defaultValue, comment: comment)
     }
     return NSLocalizedString(key, bundle: bundle, comment: comment)

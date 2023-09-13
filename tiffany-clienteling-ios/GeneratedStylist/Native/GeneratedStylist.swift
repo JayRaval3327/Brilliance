@@ -2851,8 +2851,9 @@ extension Stylist {
                     text
                         .tracking(0.2)
                 }
-                .font(Font.custom("SantralW01-Regular", size: 12))
+                .font(Font.custom("Santral-Book", size: 12))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(3)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
                 .withTextCase(.uppercase)
@@ -2863,8 +2864,9 @@ extension Stylist {
                     text
                         .tracking(0.2)
                 }
-                .font(Font.custom("SFProDisplay-Medium", size: 12))
-                .foregroundColor(Color(red: 0.65, green: 0.66, blue: 0.7, opacity: 1))
+                .font(Font.custom("Santral-Medium", size: 12))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 0.4))
+                .lineSpacing(3)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
                 .withTextCase(.uppercase)
@@ -4138,7 +4140,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "form-field[error]/background") {
             $0
-                .background(Color(red: 1, green: 1, blue: 1, opacity: 1).overlay(Color(red: 0.9, green: 0.03, blue: 0.22, opacity: 0.06)))
+                .background(Color(red: 1, green: 0.94, blue: 0.95, opacity: 1))
         }
         stylist.addStyle(identifier: "form-field[error]/divider/background") {
             $0
@@ -6246,6 +6248,18 @@ extension Stylist {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
                 .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0, green: 0, blue: 0, opacity: 0.12), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+        }
+        stylist.addStyle(identifier: "product[info]/button-tertiary/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(-0.2)
+                        .underline(true)
+                }
+                .font(Font.custom("Santral-Book", size: 10.5))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(5.5)
+                .withTextCase(.uppercase)
         }
         stylist.addStyle(identifier: "product[info]/title") {
             $0
@@ -9127,15 +9141,15 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "button-icon-center/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-Regular", size: 12)!),
+                            .font(UIFont(name: "Santral-Book", size: 12)!),
                             .textCase(.uppercase),
                             .kerning(0.2)
                     ]
                 }
                 container.addProperty(identifier: "button-icon-center[disabled]/title") {
                     return [
-                            .textColor(UIColor(red: 0.6510528922080994, green: 0.6585400104522705, blue: 0.6951061487197876, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Medium", size: 12)!),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 0.4)),
+                            .font(UIFont(name: "Santral-Medium", size: 12)!),
                             .textCase(.uppercase),
                             .kerning(0.2)
                     ]
@@ -10130,8 +10144,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "form-field[error]/background") {
                     return [
-                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
-                            .backgroundColor(UIColor(red: 0.8980392156862745, green: 0.02745098039215686, blue: 0.2235294117647059, alpha: 0.06))
+                            .backgroundColor(UIColor(red: 1, green: 0.9372549019607843, blue: 0.9529411764705882, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "form-field[error]/divider/background") {
@@ -11709,6 +11722,14 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "product[group]/button-tertiary/background") {
                     return [
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "product[info]/button-tertiary/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "Santral-Book", size: 10.5)!),
+                            .textCase(.uppercase),
+                            .kerning(-0.2)
                     ]
                 }
                 container.addProperty(identifier: "product[info]/title") {

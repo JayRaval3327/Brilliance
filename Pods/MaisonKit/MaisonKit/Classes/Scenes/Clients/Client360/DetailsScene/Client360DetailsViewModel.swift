@@ -37,7 +37,7 @@ final class Client360DetailsViewModel: GenericFormViewModel<Client360Displayable
         self.client360Adapter.getClientDetails(clientId: self.clientId)
             .map(ResultState.fromResult)
             .map { [weak self] in
-                guard let self = self else { return .waiting }
+                guard let self else { return .waiting }
                 switch $0 {
                 case .found(let details):
                     return .found(self.buildFields(from: details))

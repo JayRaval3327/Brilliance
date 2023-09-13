@@ -80,6 +80,10 @@ struct TextFormField<Object>: View {
         return Tag(title: tagText, variant: currentLength > maximumCharacters ? .alert : nil).tagStyle(.secondary)
     }
 
+    private var scrollAnimation: Animation {
+        return .easeOut(duration: 0.25)
+    }
+
     var body: some View {
         FormField(title: self.title,
                   showRequiredIndicator: self.validator?.showIndicator ?? false,
@@ -110,15 +114,21 @@ struct TextFormField<Object>: View {
                     })
                 }
             }
+            .accessibilityIdentifier(self.fieldID)
         })
         // Set the ID for the whole field so we can scroll to it
         .id(self.fieldID)
         .onReceive(self.subject) { object in
             self.value = object[keyPath: self.keyPath]
         }
-        .onChange(of: self.textFieldFrame, perform: { _ in
+        .onChange(of: self.textFieldFrame, perform: { [textFieldFrame] newValue in
             // When the size of the text field changes, we scroll the view to the bottom
-            self.scrollViewProxy?.scrollTo(self.fieldID, anchor: .bottom)
+            guard newValue != textFieldFrame else { return }
+            // Only scroll if we are focused
+            guard self.fieldIsFocused else { return }
+            withAnimation(self.scrollAnimation) {
+                self.scrollViewProxy?.scrollTo(self.fieldID, anchor: .bottom)
+            }
         })
         .onChange(of: self.value, perform: { newValue in
             self.subject.value[keyPath: self.keyPath] = newValue
@@ -129,10 +139,10 @@ struct TextFormField<Object>: View {
                                                                 message: validator.errorMessage ?? Labels.validationErrorMessage,
                                                                 blocksNextPage: true)
         })
-        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification), perform: { notification in
-            if !self.isEnabled || !self.fieldIsFocused { return }
-            let duration = notification.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? CGFloat ?? 0.25 // default animation duration as of iOS 16 is 0.25
-            withAnimation(.easeOut(duration: duration)) {
+        .onChange(of: self.fieldIsFocused, perform: { isFocused in
+            guard isFocused, self.isEnabled else { return }
+
+            withAnimation(self.scrollAnimation) {
                 self.scrollViewProxy?.scrollTo(self.fieldID, anchor: .bottom)
             }
         })

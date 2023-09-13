@@ -24,24 +24,18 @@ struct NotesAndPreferencesTabFormView: View {
 
     var body: some View {
         GenericForm.FormView(viewModel: self.viewModel)
-            .withFloatingActionView(fabContent: {
-                if self.viewModel.showDelete {
-                    self.buildDeleteButton()
-                        .keyboardAdaptive()
-                }
-            })
             .alert(alertContext: self.$viewModel.alertContext)
-            .style("background")
-            .edgesIgnoringSafeArea(.bottom)
-            .resignKeyboardOnTapGesture()
+            .withFloatingActionView(fabContent: self.buildDeleteButton)
     }
     
     @ViewBuilder
     private func buildDeleteButton() -> some View {
-        AlertButton(buttonData: ButtonData(label: Labels.alertDeleteButtonTitle,
-                                           action: self.viewModel.didTapDelete))
-        .padding(.horizontal)
-        .padding(.vertical, 20)
+        if self.viewModel.showDelete {
+            AlertButton(buttonData: ButtonData(label: Labels.alertDeleteButtonTitle,
+                                               action: self.viewModel.didTapDelete))
+            .padding(.horizontal)
+            .padding(.vertical, 5)
+        }
     }
 }
 

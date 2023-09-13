@@ -7,9 +7,9 @@ struct GFDateFieldView: View {
 
     private enum Labels {
         static let datePlaceholder = MKLocalizedString("generic-form.field.date.placeholder",
-                                                   comment: "The default placeholder for date field in generic form")
+                                                       comment: "The default placeholder for date field in generic form")
         static let timePlaceholder = MKLocalizedString("generic-form.field.time.placeholder",
-                                                   comment: "The default placeholder for time field in generic form")
+                                                       comment: "The default placeholder for time field in generic form")
     }
 
     @Binding private var value: Date?
