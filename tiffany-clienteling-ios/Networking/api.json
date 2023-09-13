@@ -5779,7 +5779,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WidgetsJSendSuccess"
+                  "$ref": "#/components/schemas/Widgets"
                 }
               }
             }
@@ -6721,26 +6721,14 @@
             "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
           "type": {
-            "type": "string",
-            "description": "Appointment type",
-            "enum": [
-              "In-Store Appointment",
-              "Virtual Appointment"
-            ]
+            "$ref": "#/components/schemas/AppointmentEventType"
           },
           "comments": {
             "type": "string",
             "description": "Comments regarding the appointment"
           },
           "category": {
-            "type": "string",
-            "description": "Appointment category",
-            "enum": [
-              "Sales_All",
-              "Services",
-              "Celebration",
-              "Sales_L&E"
-            ]
+            "$ref": "#/components/schemas/AppointmentEventCategory"
           }
         },
         "required": [
@@ -6773,26 +6761,14 @@
             "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
           "type": {
-            "type": "string",
-            "description": "Appointment type",
-            "enum": [
-              "In-Store Appointment",
-              "Virtual Appointment"
-            ]
+            "$ref": "#/components/schemas/AppointmentEventType"
           },
           "comments": {
             "type": "string",
             "description": "Comments regarding the appointment"
           },
           "category": {
-            "type": "string",
-            "description": "Appointment category",
-            "enum": [
-              "Sales_All",
-              "Services",
-              "Celebration",
-              "Sales_L&E"
-            ]
+            "$ref": "#/components/schemas/AppointmentEventCategory"
           },
           "isEditable": {
             "type": "boolean",
@@ -6885,12 +6861,7 @@
             "description": "Store id"
           },
           "type": {
-            "type": "string",
-            "description": "Appointment type",
-            "enum": [
-              "In-Store Appointment",
-              "Virtual Appointment"
-            ]
+            "$ref": "#/components/schemas/AppointmentEventType"
           },
           "comments": {
             "type": "string",
@@ -6903,14 +6874,7 @@
             "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
           "category": {
-            "type": "string",
-            "description": "Appointment category",
-            "enum": [
-              "Sales_All",
-              "Services",
-              "Celebration",
-              "Sales_L&E"
-            ]
+            "$ref": "#/components/schemas/AppointmentEventCategory"
           }
         }
       },
@@ -16754,29 +16718,10 @@
         }
       },
       "UserKpiWidget": {
-        "type": "object",
-        "properties": {
-          "nbAppointment": {
-            "format": "int64",
-            "type": "integer",
-            "example": 99990
-          },
-          "nbOutreach": {
-            "format": "int64",
-            "type": "integer",
-            "example": 99990
-          },
-          "nbPurchasingClient": {
-            "format": "int64",
-            "type": "integer",
-            "example": 99990
-          }
-        },
-        "required": [
-          "nbAppointment",
-          "nbOutreach",
-          "nbPurchasingClient"
-        ]
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TypedValueNumber"
+        }
       },
       "Widget": {
         "oneOf": [
@@ -17692,40 +17637,6 @@
             "properties": {
               "data": {
                 "$ref": "#/components/schemas/UserInfoJSendSuccessUserInfoPluginResponse"
-              }
-            },
-            "required": [
-              "data"
-            ]
-          }
-        ]
-      },
-      "WidgetsJSendSuccessAllWidgetsPluginResponse": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/PluginResponse"
-          },
-          {
-            "properties": {
-              "result": {
-                "$ref": "#/components/schemas/Widgets"
-              }
-            },
-            "required": [
-              "result"
-            ]
-          }
-        ]
-      },
-      "WidgetsJSendSuccess": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/JSendSuccess"
-          },
-          {
-            "properties": {
-              "data": {
-                "$ref": "#/components/schemas/WidgetsJSendSuccessAllWidgetsPluginResponse"
               }
             },
             "required": [
