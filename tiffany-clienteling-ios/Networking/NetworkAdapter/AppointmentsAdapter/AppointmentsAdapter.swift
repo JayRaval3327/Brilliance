@@ -24,31 +24,31 @@ extension NetworkAdapter: AppointmentsAdapter {
                 .eraseToAnyPublisher()
     }
     
-    func getAppointmentTypeOptions(storeID: String) -> AnyPublisher<Result<MaisonKit.FieldOptions<MaisonKit.SelectionListItem>, MaisonKit.ErrorDisplayable>, Error> {
-        
-        let options = [SelectionListItem(id: UUID().uuidString, title: "In-Store Appointment"),
-                       SelectionListItem(id: UUID().uuidString, title: "Virtual Appointment")]
-        
-        return Just(.success(FieldOptions(options: options, defaultSelection: options.first)))
-        .delay(for: .seconds(1), scheduler: DispatchQueue.main)
-        .setFailureType(to: Error.self)
-        .eraseToAnyPublisher()
+    func getAppointmentTypeOptions(storeID: String) -> AnyPublisher<Result<FieldOptions<SelectionListItem>, ErrorDisplayable>, Error> {
+        return self.networking.getAppointmentsV1AppointmentsChannels()
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { channels in
+                let options = channels.channels.map {
+                    SelectionListItem(id: $0.key.rawValue, title: $0.label)
+                }
+                return FieldOptions(options: options)
+            }
     }
     
     func getAppointmentServiceOptions(storeID: String, advisorID: String?) -> AnyPublisher<Result<MaisonKit.FieldOptions<MaisonKit.SelectionListItem>, MaisonKit.ErrorDisplayable>, Error> {
-        
-        let options = [SelectionListItem(id: "Sales_All", title: "Sales All"),
-                       SelectionListItem(id: "Services", title: "Services"),
-                       SelectionListItem(id: "Celebration", title: "Celebration"),
-                       SelectionListItem(id: "Sales_L&E", title: "Sales L&E")]
-        
-        return Just(.success(FieldOptions(options: options, defaultSelection: options.first)))
-        .delay(for: .seconds(1), scheduler: DispatchQueue.main)
-        .setFailureType(to: Error.self)
-        .eraseToAnyPublisher()
+        return self.networking.getAppointmentsV1AppointmentsTopics()
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { topics in
+                let options = topics.topics.map {
+                    SelectionListItem(id: $0.id, title: $0.title)
+                }
+                return FieldOptions(options: options)
+            }
     }
     
-    func getAvailableSlots(storeID: String, serviceID: String, advisorID: String?) -> AnyPublisher<Result<[Date : MaisonKit.CalendarSlotsDisplayable], MaisonKit.ErrorDisplayable>, Error> {
+    func getAvailableSlots(storeID: String,
+                           serviceID: String,
+                           advisorID: String?) -> AnyPublisher<Result<[Date: MaisonKit.CalendarSlotsDisplayable], MaisonKit.ErrorDisplayable>, Error> {
         return self.networking.getAppointmentsV1AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .now),
                                                                       endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .weekOfYear, value: 1, to: Date())!))
         .unwrapDefaultSuccessResponse()
@@ -57,8 +57,6 @@ extension NetworkAdapter: AppointmentsAdapter {
                 CalendarSlot(startTime: $0.startTime.value,
                              endTime: $0.endTime.value)
             }
-            
-            
             return Dictionary(grouping: slotsArray) {
                 Calendar.current.startOfDay(for: $0.startTime)
             }.mapValues { slotsArray in
@@ -82,27 +80,15 @@ extension NetworkAdapter: AppointmentsAdapter {
 
     }
     
-    func getAppointmentClientOutreachChannels(clientID: String, context: MaisonKit.AppointmentActionOutreachContext) -> AnyPublisher<Result<MaisonKit.OutreachSelectionDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        return self.networking.clientsControllerFindOutreachOne(clientId: clientID, channels: [.voice, .text, .physical])
-            .unwrapDefaultSuccessResponse()
-            .map(\.data.result.channels)
-            .mapToResultViewModel { channels in
-                return OutreachSelectionDisplayable(entries: channels.compactMap { OutreachSelectionEntry(channel: $0) })
-            }
+    func getAppointmentClientOutreachChannels(clientID: String,
+                                              context: MaisonKit.AppointmentActionOutreachContext) -> AnyPublisher<Result<MaisonKit.OutreachSelectionDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        return self.getClientOutreachChannels(clientID: clientID, channelTypes: [.text])
     }
-    
-    func getAppointmentTemplates(appointmentID: String, clientID: String, context: MaisonKit.AppointmentActionOutreachContext) -> AnyPublisher<Result<MaisonKit.TemplatesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        return Just(.success(TemplatesDisplayable(
-            templates: [.blankTemplate],
-            languages: [
-                TemplateLanguage(code: "en", name: "English"),
-                TemplateLanguage(code: "fr", name: "Francais"),
-                TemplateLanguage(code: "es", name: "Español"),
-                TemplateLanguage(code: "it", name: "Italiano")
-            ],
-            placeholders: [TemplatePlaceholder.replace(placeholder: "{@Client.name}", replaceWith: clientID)])))
-        .setFailureType(to: Error.self)
-        .eraseToAnyPublisher()
+
+    func getAppointmentTemplates(appointmentID: String,
+                                 clientID: String,
+                                 context: MaisonKit.AppointmentActionOutreachContext) -> AnyPublisher<Result<MaisonKit.TemplatesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        self.getTemplates(clientId: clientID)
     }
     
     func createAppointmentInteraction(interaction: MaisonKit.OutreachInteractionCreation, appointmentID: String, context: MaisonKit.AppointmentActionOutreachContext) -> MaisonKit.VoidResultPublisher {
