@@ -14,11 +14,7 @@ struct HomeView: View {
     public var body: some View {
         ResultStateViewBuilder(result: self.viewModel.result)
             .setLoadingView { loadingDisplayable in
-                if let loadingDisplayable {
-                    self.buildMainView(home: loadingDisplayable)
-                } else {
-                    LoadingView()
-                }
+                self.buildMainView(home: loadingDisplayable ?? .loadingDisplayable)
             }
             .buildContent(self.buildMainView)
             .refreshable {

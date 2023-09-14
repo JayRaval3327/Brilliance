@@ -32,6 +32,7 @@ final class HomeViewModel: ObservableObject {
     }
 
     func fetchHomeItems() {
+        self.result = .loading(nil)
         self.task = Task { @MainActor in
             let stream = self.buildWidgetsPublisher()
                 .catch { Just(.failure(ErrorDisplayable($0))) }

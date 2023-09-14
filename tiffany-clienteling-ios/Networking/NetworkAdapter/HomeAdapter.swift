@@ -40,7 +40,7 @@ extension NetworkAdapter: HomeAdapter {
         }
     }
 
-    func getNewsWidgetgData(from news: NewsWidget) -> [NewsWidgetView.Item] {
+    func buildNewsWidgetData(from news: NewsWidget) -> [NewsWidgetView.Item] {
        return news.compactMap { news in
             guard let urlString = news.pictureUrl, let url = URL(string: urlString) else {
                 return nil
@@ -48,7 +48,7 @@ extension NetworkAdapter: HomeAdapter {
            return NewsWidgetView.Item(id: news.id, title: news.title, image: .url(url), content: news.content)
         }
     }
-    func getKPIWidgetgData(from kpis: UserKpiWidget) -> [KPIWidgetView.Item] {
+    func buildKPIWidgetData(from kpis: UserKpiWidget) -> [KPIWidgetView.Item] {
         return kpis.compactMap { typedValue -> KPIWidgetView.Item? in
             guard let number = typedValue.value as? NSNumber else { return nil }
             let title = NumberFormatter.default.string(from: number) ?? ""
@@ -79,9 +79,9 @@ extension NetworkAdapter: HomeAdapter {
         case .appointmentsWidget(let appointmentsWidget):
             self.appointmentsWidgetSubject.send(.found(self.getAppointmentsWidgetData(from: appointmentsWidget)))
         case .newsWidget(let newsWidget):
-            self.newsWidgetSubject.send(.found(self.getNewsWidgetgData(from: newsWidget)))
+            self.newsWidgetSubject.send(.found(self.buildNewsWidgetData(from: newsWidget)))
         case .userKpiWidget(let widget):
-            self.KPIsWidgetSubject.send(.found(self.getKPIWidgetgData(from: widget)))
+            self.KPIsWidgetSubject.send(.found(self.buildKPIWidgetData(from: widget)))
         }
     }
     
@@ -98,35 +98,26 @@ extension NetworkAdapter: HomeAdapter {
         self.fillWidgets(from: .newsWidget(widgets.news))
         return [
             .buildKPIWidget(title: Labels.kpiWidgetTitle,
-                            handler: WidgetDataHandler(publisher: self.KPIsWidgetSubject,
-                                                       storeCancellable: storeCancellable)),
+                            handler: WidgetDataHandler(
+                                buildPublisher: { [weak self] in
+                                    guard let self else {
+                                        return Just(.failed(.emptyResult)).eraseToAnyPublisher()
+                                    }
+                                    return self.KPIsWidgetSubject.eraseToAnyPublisher()
+                                },
+                                storeCancellable: storeCancellable)
+                           ),
             .appointmentsWidget(data: MaisonKit.AppointmentsWidget(header: Labels.appointmentsWidgetTitle,
                                                                    title: String(format: Labels.appointmentsWidgetTitle, widgets.appointments.count)),
                                 actionPerformer: actionPerformer,
-                                handler: WidgetDataHandler(publisher: self.appointmentsWidgetSubject,
+                                handler: WidgetDataHandler(buildPublisher: { return self.appointmentsWidgetSubject.eraseToAnyPublisher() },
                                                            storeCancellable: storeCancellable)),
             .buildNewsWidget(title: Labels.newsHeaderTitle,
-                             handler: WidgetDataHandler(publisher: self.newsWidgetSubject,
+                             handler: WidgetDataHandler(buildPublisher: { return self.newsWidgetSubject.eraseToAnyPublisher() },
                                                         storeCancellable: storeCancellable))
         ]
     }
 
-//    func getAppointmentsWidget(id: String) -> AnyPublisher<ResultState<[AppointmentWidgetItem], ErrorDisplayable>, Never> {
-//        self.networking.usersControllerGetOneWidget(widgetId: id)
-//            .unwrapDefaultSuccessResponse()
-//            .map { response in
-//                let widget = response.data.result
-//                guard case .appointmentsWidget(let appointmentsWidget) = widget else {
-//                    return .failed(.dataError)
-//                }
-//                return .found(self.getAppointmentsWidgetData(from: appointmentsWidget))
-//            }
-//            .mapErrorToResult {
-//                return .failed(ErrorDisplayable($0))
-//            }
-//            .eraseToAnyPublisher()
-//    }
-   
     private enum Labels {
         static let newsHeaderTitle = MKLocalizedString("home.widgets.news.title",
                                                        defaultValue: "What's new in brilliance",
@@ -135,12 +126,6 @@ extension NetworkAdapter: HomeAdapter {
                                                       comment: "The title for the KPI widget")
         static let appointmentsWidgetTitle = MKLocalizedString("home.widgets.appointments.title",
                                                       comment: "The title for the appointments widget")
-        static let kpiWidgetsNumberOfClientsTitle = MKLocalizedString("home.widgets.kpis.nb-clients.title",
-                                                                      comment: "The title for the number of clients in KPI widget")
-        static let kpiWidgetsNumberOfOutreachesTitle = MKLocalizedString("home.widgets.kpis.nb-outreaches.title",
-                                                                      comment: "The title for the number of outreaches in KPI widget")
-        static let kpiWidgetsNumberOfAppointmentsTitle = MKLocalizedString("home.widgets.kpis.nb-appointments.title",
-                                                                      comment: "The title for the number of appointments in KPI widget")
     }
 }
 
@@ -176,33 +161,33 @@ let kpiItems: [KPIWidgetView.Item] = [.init(title: "487",
                                             subtitle: "10K Clients"),
                                       .init(title: "487",
                                             subtitle: "10K Clients") ]
-func placeHolders(actionPerformer: @escaping (ActionType) -> Void,
-                  storeCancellable: @escaping (AnyCancellable) -> Void) -> [HomeDisplayable.Widget] {
-    return [
-        .buildKPIWidget(title: "Your Last 7 days Activity",
-                        handler: .init(publisher: Just(.found(kpiItems)),
-                                       storeCancellable: storeCancellable)),
-        .appointmentsWidget(
-            data: .init(
-                header: "2 Appointments Today",
-                title: "2 Appointments Today"
-            ),
-            actionPerformer: actionPerformer,
-            handler: .init(publisher: Just(.found([
-                .init(id: UUID().uuidString,
-                      startTime: .now,
-                      endTime: Calendar.current.date(byAdding: .minute, value: 30, to: .now)!,
-                      subtitle: "In Store Appointemnt",
-                      advisor: "In Store Appointemnt",
-                      tag: TagFactory(title: "SERVICES"))
-            ])), storeCancellable: storeCancellable)
-        ),
-        .buildNewsWidget(
-            title: "What's New in Brilliance?",
-            handler: .init(publisher: Just(.found(newsItems)), storeCancellable: storeCancellable)
-        )
-    ]
-}
+//func placeHolders(actionPerformer: @escaping (ActionType) -> Void,
+//                  storeCancellable: @escaping (AnyCancellable) -> Void) -> [HomeDisplayable.Widget] {
+//    return [
+//        .buildKPIWidget(title: "Your Last 7 days Activity",
+//                        handler: .init(publisher: Just(.found(kpiItems)),
+//                                       storeCancellable: storeCancellable)),
+//        .appointmentsWidget(
+//            data: .init(
+//                header: "2 Appointments Today",
+//                title: "2 Appointments Today"
+//            ),
+//            actionPerformer: actionPerformer,
+//            handler: .init(publisher: Just(.found([
+//                .init(id: UUID().uuidString,
+//                      startTime: .now,
+//                      endTime: Calendar.current.date(byAdding: .minute, value: 30, to: .now)!,
+//                      subtitle: "In Store Appointemnt",
+//                      advisor: "In Store Appointemnt",
+//                      tag: TagFactory(title: "SERVICES"))
+//            ])), storeCancellable: storeCancellable)
+//        ),
+//        .buildNewsWidget(
+//            title: "What's New in Brilliance?",
+//            handler: .init(publisher: Just(.found(newsItems)), storeCancellable: storeCancellable)
+//        )
+//    ]
+//}
 let newsItems = (0...3).map {
     NewsWidgetView.Item(id: "\($0)",
                         title: "Discover Global Client Lists",

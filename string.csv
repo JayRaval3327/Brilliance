@@ -25,7 +25,7 @@ client-list.subtitle.store + Store + The store subtitle
 client-list.subtitle.team + Team + The team subtitle
 client-list.subtitle.timespan + Timespan + The timespan subtitle
 client-lists.navigationBar.title + Clients + The title of the client lists screen
-client360.timeline.filters.opportunity.title + Opportunity + Title for the opportunity filter type
+client-lists.sections.personal.title + My Lists + The title for the personal client lists section
 client360.actions.additional-information.title + Client Details + The title of the client 360 action for additional information
 client360.actions.jewelry-box.title + Jewelry Box + The title of the jewelry box button in the client 360 menu
 client360.actions.opportunities.title + Add Opportunity + The title of the opportunities button in the client 360 menu
@@ -41,6 +41,7 @@ client360.notes-and-preferences.form.delete.toast.error.title + Failed to delete
 client360.notes-and-preferences.form.save.toast.error.title + Failed to update or save preference + Title for the toast shown when saving a preference fails
 client360.notes-and-preferences.update.success + Updated preference successfully + Text to show when the preference was updated successfully
 client360.timeline.filters.important-date.title + Special Date + Title for the important date filter type
+client360.timeline.filters.opportunity.title + Opportunity + Title for the opportunity filter type
 client360.timeline.important-date.title + Special Date + The default title to show on the timeline item for an important date
 client360.timeline.opportunity-item + Opportunity + Prefix for the opportunity item's title in timeline
 client360.transactions.title + Transaction Details + Title for the transactions screen
@@ -49,6 +50,11 @@ clients.actions.addToAdressBook.alert.title + Assign this client? + the alert ti
 clients.actions.addToAdressBook.error.title + Failed to add client to your client book + an error toast message to show when adding to address book failed
 clients.actions.addToAdressBook.success.title + Client added to your client book + a toast message to show when adding to address book is successfull
 clients.actions.addToAdressBook.title + Add to my client book + The title of adding to address book action
+dashboards.toast.refresh-failed + Refreshing dashboards failed + A toast to show with a refresh fail message
+dashboards.toast.refresh-finished + Dashboards have been refreshed + A toast message to tell the user the refresh has finished
+dashboards.toast.refresh-started + Refresh may take a while, you will be notified once refreshing finishes + A toast to show when user starts refreshing
+home.widgets.kpis.title + Your last 7 days activity + The title for the KPI widget
+home.widgets.news.title + What's new in Brilliance + The title for the news widget
 jewelry-box.title + Jewelry Box + The title of the jewelry box screen
 jewelry-box.toolbar.sort.title + Sort + The text to show on the sort button in jewelry box
 jewelry-box.toolbar.title + Client Purchases + The title of the jewelry box toolbar

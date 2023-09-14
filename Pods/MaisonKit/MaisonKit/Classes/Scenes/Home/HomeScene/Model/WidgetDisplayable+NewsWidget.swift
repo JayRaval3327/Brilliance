@@ -75,6 +75,7 @@ public struct NewsWidgetView: View {
     private let title: String
     private let handler: WidgetDataHandler<[Item]>
     @State private var result: ResultState<[Item], ErrorDisplayable> = .waiting
+    @State private var shouldUpdate = true
 
     /// Creates a new `NewsWidgetView`
     /// - Parameters:
@@ -90,16 +91,23 @@ public struct NewsWidgetView: View {
             Heading(title: self.title, showDivider: false)
                 .padding(.horizontal)
             ResultStateViewBuilder(result: self.result)
-                .setErroredAction(ButtonData(label: Labels.retryButtonText, action: self.fetchItems))
+                .setErroredAction(ButtonData(label: Labels.retryButtonText, action: self.retry))
                 .buildContent(self.buildContent)
         }
-        .onAppear(perform: self.fetchItems)
+        .task(id: self.shouldUpdate) {
+            guard self.shouldUpdate else { return }
+            self.getItems()
+        }
     }
 
-    private func fetchItems() {
-        self.handler.fetchData { result in
-            self.result = result
-        }
+    private func getItems() {
+        self.result = .loading(nil)
+        self.handler.fetchData(completion: { self.result = $0 })
+        self.shouldUpdate = false
+    }
+
+    private func retry() {
+        self.shouldUpdate = true
     }
 
     private func buildContent(items: [Item]) -> some View {

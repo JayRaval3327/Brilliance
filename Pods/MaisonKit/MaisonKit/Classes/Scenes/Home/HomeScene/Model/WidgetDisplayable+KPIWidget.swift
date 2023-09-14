@@ -3,6 +3,7 @@
 import Foundation
 import StylableSwiftUI
 import SwiftUI
+import MaisonKitUI
 
 public extension HomeDisplayable.Widget {
     /// A built-in function that returns a widget that presents user's KPI information
@@ -46,6 +47,7 @@ public struct KPIWidgetView: View {
     private let title: String
     private let dataHandler: WidgetDataHandler<[Item]>
     @State private var result: ResultState<[Item], ErrorDisplayable> = .waiting
+    @State private var shouldUpdate = true
 
     private enum Labels {
         static let retryButtonText = MKLocalizedString("widgets.kpi.buttons.retry.label",
@@ -65,13 +67,22 @@ public struct KPIWidgetView: View {
 
     public var body: some View {
         ResultStateViewBuilder(result: self.result)
-            .setErroredAction(ButtonData(label: Labels.retryButtonText, action: self.getItems))
+            .setErroredAction(ButtonData(label: Labels.retryButtonText, action: self.retry))
             .buildContent(self.buildContent)
-            .onAppear(perform: self.getItems)
+            .task(id: self.shouldUpdate) {
+                guard self.shouldUpdate else { return }
+                self.getItems()
+            }
     }
 
     private func getItems() {
+        self.result = .loading(nil)
         self.dataHandler.fetchData(completion: { self.result = $0 })
+        self.shouldUpdate = false
+    }
+
+    private func retry() {
+        self.shouldUpdate = true
     }
 
     private func buildContent(items: [Item]) -> some View {
