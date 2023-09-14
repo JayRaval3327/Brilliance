@@ -16,21 +16,21 @@ struct StandardSelectionListViewItem: View {
         Group {
             if self.viewModel.selectionMode == .multiple {
                 StandardSelectionListView(items: self.viewModel.items,
-                               selection: self.$viewModel.selectedItems,
-                               shouldShowToolbar: self.viewModel.shouldShowToolbar,
-                               isRequired: self.viewModel.isRequired,
-                               totalItems: self.viewModel.totalItems,
-                               isRowEnabled: { item in
+                                          selection: self.$viewModel.selectedItems,
+                                          shouldShowToolbar: self.viewModel.shouldShowToolbar,
+                                          isRequired: self.viewModel.isRequired,
+                                          totalItems: self.viewModel.totalItems,
+                                          isRowEnabled: { item in
                     return item.isEnabled
                 })
                 .style("background")
             } else {
                 StandardSelectionListView(items: self.viewModel.items,
-                               selection: self.$viewModel.selectedItem,
-                               shouldShowToolbar: self.viewModel.shouldShowToolbar,
-                               isRequired: self.viewModel.isRequired,
-                               totalItems: self.viewModel.totalItems,
-                               isRowEnabled: { item in
+                                          selection: self.$viewModel.selectedItem,
+                                          shouldShowToolbar: self.viewModel.shouldShowToolbar,
+                                          isRequired: self.viewModel.isRequired,
+                                          totalItems: self.viewModel.totalItems,
+                                          isRowEnabled: { item in
                     return item.isEnabled
                 })
                 .style("background")

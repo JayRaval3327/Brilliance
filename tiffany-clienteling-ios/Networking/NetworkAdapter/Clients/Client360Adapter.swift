@@ -98,7 +98,6 @@ extension NetworkAdapter: Client360Adapter {
                         return breakdownPricingItem?.items.map(Client360Displayable.JewelryBoxItem.init) ?? []
                     }
                 }()
-                // swiftlint:disable redundant_discardable_let
                 return DynamicViewDisplayable { performAction in
                     if !items.isEmpty {
                         Client360JewerlyBoxView(items: items) {
@@ -358,7 +357,7 @@ extension TimelineDisplayable.Section {
             case .timelineBirthday(let birthday):
                 return birthday.date.value
             case .timelineOpportunityEntry(let opportunity):
-                return opportunity.createdDate?.value ?? Date()
+                return opportunity.createdDate?.value ?? .now
             }
         }()
         guard datetime < Date() else {
@@ -457,13 +456,17 @@ extension JSON {
     private enum Constants {
         static let errorsKey = "errors"
         static let messageKey = "message"
+        static let pathKey = "path"
     }
     func getErrorMessage() -> String? {
         guard let errors = self.dictionaryValue[Constants.errorsKey],
               let error = errors.arrayValue.first,
-              let message = error.dictionaryValue[Constants.messageKey] else {
+              let message = error.dictionaryValue[Constants.messageKey]?.string else {
             return nil
         }
-        return message.stringValue
+        guard let path = error.dictionaryValue[Constants.pathKey]?.string else {
+            return message
+        }
+        return "path: \(path)\nmessage: \(message)"
     }
 }

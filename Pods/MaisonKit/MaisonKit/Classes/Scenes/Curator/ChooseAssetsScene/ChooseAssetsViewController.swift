@@ -36,7 +36,7 @@ final class ChooseAssetsViewController: StylableViewController<ChooseAssetsView>
 
         Publishers.CombineLatest(self.viewModel.$assetsDisplayable, self.viewModel.$isSaving)
             .sink { [weak self] displayable, isSaving in
-                guard let self = self else { return }
+                guard let self else { return }
                 if isSaving {
                     self.setRightBarButtonItem(.loading)
                 } else {

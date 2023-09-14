@@ -10,15 +10,15 @@ struct NotificationsPermissionsView: View {
         static let getNotifiedBody = MKLocalizedString("notifications.permission-modal.not-determined.body",
                                                        comment: "The body for the permissions modal view when we don't know if permissions have been granted.")
         static let enableTitle = MKLocalizedString("notifications.permission-modal.not-permitted.title",
-                                                        comment: "The title for the permissions modal view when the user has previously declined permissions for notifications.")
+                                                   comment: "The title for the permissions modal view when the user has previously declined permissions for notifications.")
         static let enableBody = MKLocalizedString("notifications.permission-modal.not-permitted.body",
-                                                       comment: "The body for the permissions modal view when the user has previously declined permissions for notifications")
+                                                  comment: "The body for the permissions modal view when the user has previously declined permissions for notifications")
         static let enableNotificationsButtonTitle = MKLocalizedString("notifications.permission-modal.enable-button.title",
                                                                       comment: "The title of the button to enable notifications")
         static let continueWithoutNotificationsButtonTitle = MKLocalizedString("notifications.permission-modal.continue-button.title",
-                                                                      comment: "The title of the button to continue without notifications")
+                                                                               comment: "The title of the button to continue without notifications")
         static let goToSettingsButtonTitle = MKLocalizedString("notifications.permission-modal.settings-button.title",
-                                                                      comment: "The title of the button to open the settings app")
+                                                               comment: "The title of the button to open the settings app")
     }
 
     @ObservedObject private var viewModel: NotificationsPermissionsViewModel
@@ -42,9 +42,11 @@ struct NotificationsPermissionsView: View {
             } else {
                 PrimaryButton(buttonData: ButtonData(label: Labels.enableNotificationsButtonTitle,
                                                      action: self.viewModel.didTapEnableNotifications))
+                .accessibilityIdentifier("enable-notification")
             }
             SecondaryButton(buttonData: ButtonData(label: Labels.continueWithoutNotificationsButtonTitle,
                                                    action: self.viewModel.didTapContinueWithoutNotifications))
+            .accessibilityIdentifier("continue-without-notification")
         }
         .padding()
         .padding(.bottom, if: self.isPresentedModally)

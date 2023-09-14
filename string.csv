@@ -25,6 +25,7 @@ client-list.subtitle.store + Store + The store subtitle
 client-list.subtitle.team + Team + The team subtitle
 client-list.subtitle.timespan + Timespan + The timespan subtitle
 client-lists.navigationBar.title + Clients + The title of the client lists screen
+client360.timeline.filters.opportunity.title + Opportunity + Title for the opportunity filter type
 client360.actions.additional-information.title + Client Details + The title of the client 360 action for additional information
 client360.actions.jewelry-box.title + Jewelry Box + The title of the jewelry box button in the client 360 menu
 client360.actions.opportunities.title + Add Opportunity + The title of the opportunities button in the client 360 menu
@@ -40,9 +41,9 @@ client360.notes-and-preferences.form.delete.toast.error.title + Failed to delete
 client360.notes-and-preferences.form.save.toast.error.title + Failed to update or save preference + Title for the toast shown when saving a preference fails
 client360.notes-and-preferences.update.success + Updated preference successfully + Text to show when the preference was updated successfully
 client360.timeline.filters.important-date.title + Special Date + Title for the important date filter type
-client360.timeline.filters.opportunity.title + Opportunity + Title for the opportunity filter type
 client360.timeline.important-date.title + Special Date + The default title to show on the timeline item for an important date
 client360.timeline.opportunity-item + Opportunity + Prefix for the opportunity item's title in timeline
+client360.transactions.title + Transaction Details + Title for the transactions screen
 clients.actions.addToAdressBook.alert.message + Do you have permission from your manager to assign this client to your client book? + the alert message to show when adding to address book
 clients.actions.addToAdressBook.alert.title + Assign this client? + the alert title to show when adding to address book
 clients.actions.addToAdressBook.error.title + Failed to add client to your client book + an error toast message to show when adding to address book failed
@@ -96,6 +97,7 @@ opprtunity.delete.fail + Failed to delete opportunity + Text to show when the pr
 opprtunity.delete.product.fail + Failed to delete opportunity product + Text to show when the product deletion fails
 opprtunity.edit.button.delete + Delete Opportunity + Title of the delete list button
 opprtunity.update.success + Updated opportunity successfully + Text to show when the opportunity was updated successfully
+outreach-selection.reason.navigation-bar.title + Select reason + Title shown in the navigation bar of the outreach selection screen
 outreach.asset-selection.navigationBar.leading.title + Cancel + Title for the navigation bar button that cancel the asset selection
 outreach.asset-selection.navigationBar.title + 3 of 3 + Title for the screen where the user selects assets
 outreach.asset-selection.navigationBar.trailing.title + Next + Title for the navigation bar button that moves from asset selection to instructions page
@@ -109,6 +111,7 @@ outreach.template-selection.heading.title + Select Template + The heading title 
 outreach.template-selection.navigationBar.leading.title + Cancel + Title for the navigation bar button that cancel the template selection
 outreach.template-selection.navigationBar.title + 1 of 3 + Title for the screen where the user selects templates
 outreach.template-selection.navigationBar.trailing.title + Next + Title for the navigation bar button that moves from template selection to template editing
+outreach.template-selection.reason.form.title + Reason + The title for the form field in Reason selection
 payment-information.pay-by-link.title + Pay by link + The title for pay by link
 preference.edit.button.delete + Delete Preference + Title of the delete list button
 product-details.navigationBar.trailing.add.title + Add

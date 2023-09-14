@@ -3,7 +3,7 @@
 import Foundation
 
 enum AppointmentDetailsFormMode {
-    case read(shouldAllowClient360Navigation: Bool)
+    case read(allowClient360Navigation: Bool)
     case edit(didCancel: () -> Void, onDismiss: () -> Void)
 }
 
@@ -18,10 +18,10 @@ extension AppointmentDetailsFormMode {
         }
     }
 
-    var shouldAllowClient360Navigation: Bool {
+    var allowClient360Navigation: Bool {
         switch self {
-        case .read(let shouldAllowClient360Navigation):
-            return shouldAllowClient360Navigation
+        case .read(let allowClient360Navigation):
+            return allowClient360Navigation
         case .edit:
             return false
         }

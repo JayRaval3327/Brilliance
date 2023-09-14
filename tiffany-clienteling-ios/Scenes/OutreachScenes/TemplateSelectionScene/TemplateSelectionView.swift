@@ -13,6 +13,8 @@ struct TemplateSelectionView: View {
                                                             comment: "The heading to show above the template selection UI in singular")
         static let languagesFormTitle = MKLocalizedString("outreach.template-selection.languages.form.title",
                                                           comment: "The title for the form field in language selection")
+        static let reasonFormTitle = MKLocalizedString("outreach.template-selection.reason.form.title",
+                                                          comment: "The title for the form field in Reason selection")
         static let headingTitle = MKLocalizedString("outreach.template-selection.heading.title", comment: "The heading title to show above the page")
         static let headingSubtitle = MKLocalizedString("outreach.template-selection.heading.subtitle", comment: "The heading subtitle to show above the page")
     }
@@ -83,8 +85,10 @@ struct TemplateSelectionView: View {
         Group {
             self.buildReasonSelectionInput(with: data)
                 .padding(.vertical, 8)
+                .accessibilityIdentifier("reasonSelection")
             self.buildLanguageSelectionInput(with: data)
                 .padding(.vertical, 20)
+                .accessibilityIdentifier("languageSelection")
             SectionHeaderView(title: String(format: Labels.templateHeadingTitle, data.availableTemplates.count))
                 .addStyledRowDivider()
                 .padding(.horizontal)
@@ -95,7 +99,7 @@ struct TemplateSelectionView: View {
     @ViewBuilder
     private func buildReasonSelectionInput(with data: TemplateSelectionData) -> some View {
         Button(action: self.viewModel.didTapReasons) {
-            FormFieldView(subtitle: "Reason") {
+            FormFieldView(subtitle: Labels.reasonFormTitle, isRequired: true) {
                 HStack {
                     Text(verbatim: data.selectedReason.displayName)
                         .style("title")

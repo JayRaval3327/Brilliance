@@ -91,7 +91,7 @@ final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewControll
     
     func presentReasonsSelection(reasons: [OutreachReasons], selectedReason: String, onSelectReason: @escaping (String) -> Void) {
 
-        let title =  MKLocalizedString("outreach-selection.navigation-bar.title",
+        let title =  MKLocalizedString("outreach-selection.reason.navigation-bar.title",
                                        comment: "Title shown in the navigation bar of the outreach selection screen")
         let items = reasons.map { SelectionListItem(id: $0.code, title: $0.displayName) }
         let scene = SelectionListScene.singleSelectionListScene(items: items,

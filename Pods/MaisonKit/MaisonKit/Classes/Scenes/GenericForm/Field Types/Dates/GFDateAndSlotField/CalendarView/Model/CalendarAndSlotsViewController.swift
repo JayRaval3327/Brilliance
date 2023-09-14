@@ -39,6 +39,7 @@ final class CalendarAndSlotsViewController: StylableViewController<CalendarAndSl
 
     private func createDoneButton() {
         self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarDoneButtonTitle),
+                                                    accessibilityIdentifier: "slots_done_button",
                                                     action: self.viewModel.onDone))
     }
 }

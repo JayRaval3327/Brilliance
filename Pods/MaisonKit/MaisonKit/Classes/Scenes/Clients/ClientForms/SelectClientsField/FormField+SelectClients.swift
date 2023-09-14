@@ -24,7 +24,7 @@ public extension GenericForm.Field {
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error, onTap in
             if isReadOnly {
                 let value = String(format: ClientSelectionFormFieldLabels.selectedClients, subject.value[keyPath: keyPath].count)
-                ReadTextFormField(title: title, value: value)
+                ReadTextFormField(fieldID: id, title: title, value: value)
             } else {
                 ClientSelectionFormField(fieldID: id,
                                          subject: subject,

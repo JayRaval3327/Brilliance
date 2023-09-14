@@ -21,8 +21,10 @@ public struct SearchClientsSceneView: View {
             .alert(alertContext: self.$viewModel.alertContext)
             .withFloatingActionView {
                 if self.viewModel.showCreateClientButton {
-                    PrimaryButton(buttonData: ButtonData(label: Labels.createClientButtonTitle,
-                                                         action: self.viewModel.didTapCreateClient))
+                    Button(title: Labels.createClientButtonTitle,
+                           expandHorizontally: true,
+                           action: self.viewModel.didTapCreateClient)
+                    .buttonStyle(.primary)
                     .padding()
                 }
             }

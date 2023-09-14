@@ -23,9 +23,11 @@ struct EditClientConfirmationView: View {
         GenericFormView(viewModel: self.viewModel)
             .withFloatingActionView {
                 VStack(spacing: 20) {
-                    PrimaryButton(buttonData: ButtonData(label: Labels.confirmButtonTitle,
-                                                         action: self.viewModel.didTapApplyButton),
-                                  isLoading: self.viewModel.isSaving)
+                    Button(title: Labels.confirmButtonTitle,
+                           isLoading: self.viewModel.isSaving,
+                           expandHorizontally: true,
+                           action: self.viewModel.didTapApplyButton)
+                    .buttonStyle(.primary)
                     Text(Labels.confirmButtonSubtitle)
                         .style("body")
                         .padding(.horizontal)

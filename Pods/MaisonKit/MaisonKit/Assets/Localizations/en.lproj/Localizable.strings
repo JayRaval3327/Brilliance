@@ -8,6 +8,8 @@
 "alert.buttons.cancel.title" = "Cancel";
 /* The default 'OK' button title */
 "alert.buttons.ok.title" = "OK";
+/* The title of a button in the detail of an appointment that set the appointment as attended */
+"appointment-details.appointment-attended.button.label" = "Yes";
 /* The title of a normally styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will dismiss the alert and do no change to the appointment when tapped */
 "appointment-details.appointment-cancelled.alert.button.no" = "No";
 /* The title of a destructive styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will cancel the appointment when tapped */
@@ -18,6 +20,18 @@
 "appointment-details.appointment-cancelled.button.label" = "Cancel appointment";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "Appointment has been cancelled";
+/* The title of a destructive styled button in the alert presented after a tap on the not attended button in the detail of an appointment */
+"appointment-details.appointment-not-attended.alert.button.yes" = "Yes";
+/* The title of an alert presented after a tap on the not attend button in the detail of an appointment */
+"appointment-details.appointment-not-attended.alert.title" = "Do you confirm the absence of the client?";
+/* The title of a button in the detail of an appointment that set the appointment as not attended */
+"appointment-details.appointment-not-attended.button.label" = "No";
+/* The description in the banner if the client has not attended the appointment */
+"appointment-details.appointment-not-attended.description" = "Client didn't show up";
+/* The description in the banner if the client has attended the appointment */
+"appointment-details.appointment.attended.description" = "Client showed up";
+/* Text to show under the attendance button in appointment details */
+"appointment-details.attendance.description.label" = "Did the client show up to the appointment?";
 /* Title for appointment details edit button in the navigation bar */
 "appointment-details.navigationBar.edit-button.title" = "Edit";
 /* Title for the navigation bar button to close the appointment details screen */
@@ -28,6 +42,8 @@
 "appointment-form.field.advisor.placeholder" = "-";
 /* Title for appointment form advisor field */
 "appointment-form.field.advisor.title" = "Client Advisor";
+/* The value for advisor field in appointment form in case of unassigned appointment */
+"appointment-form.field.advisor.value.unassigned" = "Unassigned";
 /* Placeholder for appointment form type field */
 "appointment-form.field.appointment-type.placeholder" = "-";
 /* Title for appointment form type field */
@@ -54,6 +70,8 @@
 "appointment-form.field.store.title" = "Store";
 /* The title to show in the navigation bar for the main appointments scene */
 "appointments-container.navigationBar.title" = "Appointments";
+/* The text to show the title of the timeline feed. */
+"appointments-container.timeline.toolbar.title" = "Upcoming feed";
 /* The title for today date for unassigned appointment item in the main appointments screen */
 "appointments-container.unassigned-appoitment.today-date.title" = "Today";
 /* The title for tomorrow date for unassigned appointment item in the main appointments screen */
@@ -68,6 +86,8 @@
 "appointments.filters.navigation-bar.title" = "Filter appointments";
 /* The title to show in the navigation bar for the appointments scene */
 "appointments.navigationBar.title" = "Appointments";
+/* Unassigned label. this should be displayed when we there is no advisor for the appointment. */
+"appointments.timeline.appointments-entry.ca-unassigned" = "Unassigned";
 /* Title for the timeline entry detail for category */
 "appointments.timeline.appointments-entry.category.title" = "Category";
 /* Title for the timeline entry detail for client */
@@ -90,6 +110,8 @@
 "assets-group.extra-assets-amount.title" = "+%1$@";
 /* The text to show to the user while we are verifying they are logged in */
 "authentication.intermediary.title" = "Verifying login status...";
+/* The avatar title in case of it's the connected user in the avatars list */
+"avatar.picker.myself-item.title" = "Myself";
 /* Title for the apply button in the avatar picker navigation bar */
 "avatar.picker.navigationBar.leading.cancel" = "Close";
 /* Title for the apply button in the avatar picker navigation bar */
@@ -196,8 +218,10 @@
 "choose-assets.save.error.message" = "Saving assets failed. Please try again.";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "Saving failed";
-/* A title present in the navigation bar of the client awareness screen which give the ability to contact a client when a change is made to their bookings to inform them */
-"client-awareness.view-model.navigation.title" = "Book an Appointment";
+/* The navigation bar title of the client awareness screen for notifing the client after booking a new appointment for him */
+"client-awareness.book-appointment.navigation.title" = "Book an Appointment";
+/* The navigation bar title of the client awareness screen for notifing the client after canceling an appointment */
+"client-awareness.cancel-appointment.navigation.title" = "Cancel Appointment";
 /* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "Your client has not provided a contact channel, you will need to contact them manually.";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
@@ -1166,6 +1190,8 @@
 "settings.actions.my-profile.title" = "My profile";
 /* Title for 'Themes' button in settings */
 "settings.actions.themes.title" = "Theme";
+/* Title for 'Version' field in settings */
+"settings.fields.version.title" = "Version";
 /* Cancel button title for alert asking user to confirm they want to log out */
 "settings.logout.alert.button.cancel.title" = "Cancel";
 /* Button title for alert asking user to confirm they want to log out */
@@ -1228,5 +1254,11 @@
 "timeline.default.empty.title" = "Empty timeline";
 /* The label for SKU (Stock Keeping Unit) */
 "transaction-details.item.properties.sku.label" = "SKU";
+/* The title to show in the navigation bar for the unassigned appointments scene */
+"unassigned-appointments.navigationBar.title" = "All unassigned";
+/* The toolbar title for showing the unassigned appointments count in the unassigned appointments screen */
+"unassigned-appointments.toolbar.appointments-count.title" = "%li unassigned";
+/* The text to show for the filter unassined appointments button in the unassigned appointments screen */
+"unassigned-appointments.toolbar.filter.button" = "Filters";
 /* A range of two items. The first placeholder is the lower bound and the second is the upper bound. Usually used for time ranges and price ranges. */
 "utilities.range" = "%1$@ - %2$@";

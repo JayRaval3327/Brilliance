@@ -58,7 +58,7 @@ struct OutreachAssetSelectionView: View {
     }
     
     @ViewBuilder
-    private func buildAssets(displayable: ChooseAssetsDisplayable) -> some View {
+    private func buildAssets(displayable: AssetsDisplayable) -> some View {
         VStack {
             GeometryReader { proxy in
                 ScrollView(showsIndicators: false) {
@@ -72,7 +72,7 @@ struct OutreachAssetSelectionView: View {
     }
     
     @ViewBuilder
-    private func buildSmallAssetsSection(smallAssets: [ChooseAssetsItem], smallAssetSize: CGSize) -> some View {
+    private func buildSmallAssetsSection(smallAssets: [AssetsItem], smallAssetSize: CGSize) -> some View {
         let columns: [GridItem] = Array(repeating: .init(.flexible()), count: 2)
         LazyVGrid(columns: columns, spacing: Constants.itemsSpacing) {
             ForEach(smallAssets) { item in
@@ -81,7 +81,7 @@ struct OutreachAssetSelectionView: View {
         }
     }
 
-    private func buildAsset(item: ChooseAssetsItem, width: Double, height: Double) -> some View {
+    private func buildAsset(item: AssetsItem, width: Double, height: Double) -> some View {
         AssetView(item: item,
                   isSelected: self.viewModel.isItemSelected(item),
                   contentMode: .fill,
@@ -119,11 +119,11 @@ struct OutreachAssetSelectionView_Previews: PreviewProvider {
     }
     
     struct MockAdapter: AssetSelectionAdapter {
-        func getAssetLibrary() -> AnyPublisher<Result<MaisonKit.ChooseAssetsDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        func getAssetLibrary() -> AnyPublisher<Result<AssetsDisplayable, MaisonKit.ErrorDisplayable>, Error> {
             let urls = MockData.getMockImages()
             return Just(
                 .success(
-                    ChooseAssetsDisplayable(
+                    AssetsDisplayable(
                         assets: urls.map {
                             .init(id: $0.absoluteString,
                                   asset: .image(source: .url($0)))

@@ -30,20 +30,22 @@ public struct PBLCreateOrderView: View {
     }
 
     public var body: some View {
-        VStack(spacing: 0) {
-            EditableOrderProductsView(productData: self.$viewModel.payByLinkData.products,
-                                      didTapEditProduct: { product, index in
-                self.viewModel.didTapEditProductDetails(for: product, at: index)
-            },
-                                      didTapDeleteProduct: { index in
-                self.viewModel.didTapDeleteProduct(at: index)
-            })
-            self.buildOrderOptions()
+        ScrollView {
+            VStack(spacing: 0) {
+                EditableOrderProductsView(productData: self.$viewModel.payByLinkData.products,
+                                          didTapEditProduct: { product, index in
+                    self.viewModel.didTapEditProductDetails(for: product, at: index)
+                },
+                                          didTapDeleteProduct: { index in
+                    self.viewModel.didTapDeleteProduct(at: index)
+                })
+                self.buildOrderOptions()
+            }
+            .padding(.horizontal)
         }
-        .padding(.horizontal)
         .withFloatingActionView(fabVariant: "single") {
             self.buildDoneButton()
-                .padding()
+                .padding(.horizontal)
         }
         .padding(.bottom, if: self.isPresentedModally)
         .style("background")
@@ -66,9 +68,10 @@ public struct PBLCreateOrderView: View {
 
     @ViewBuilder
     private func buildDoneButton() -> some View {
-        PrimaryButton(buttonData: ButtonData(
-            label: self.viewModel.orderCreating ? Labels.createOrderLoadingButtonTitle : Labels.createOrderButtonTitle,
-            action: self.viewModel.didTapCreateOrder),
-                      isLoading: self.viewModel.orderCreating)
+        Button(title: self.viewModel.orderCreating ? Labels.createOrderLoadingButtonTitle : Labels.createOrderButtonTitle,
+               isLoading: self.viewModel.orderCreating,
+               expandHorizontally: true,
+               action: self.viewModel.didTapCreateOrder)
+        .buttonStyle(.primary)
     }
 }

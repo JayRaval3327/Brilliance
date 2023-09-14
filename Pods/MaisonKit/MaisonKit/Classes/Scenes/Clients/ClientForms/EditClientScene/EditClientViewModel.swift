@@ -33,7 +33,7 @@ final class EditClientViewModel: GenericFormViewModel<AnyFormData> {
         self.adapter.getEditClientFields(clientID: self.clientID)
             .map(ResultState.fromResult)
             .map { [weak self] in
-                guard let self = self else { return .waiting }
+                guard let self else { return .waiting }
                 switch $0 {
                 case .found(let displayable):
                     self.data = displayable.data

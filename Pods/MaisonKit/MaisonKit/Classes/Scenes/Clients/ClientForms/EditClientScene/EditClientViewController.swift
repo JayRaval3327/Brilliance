@@ -34,7 +34,7 @@ final class EditClientViewController: StylableViewController<GenericFormView<Any
     private func createSaveButton() {
         self.viewModel.$isSaving.combineLatest(self.viewModel.$isValidForm)
             .sink { [weak self] (isSaving, isValid) in
-                guard let self = self else { return }
+                guard let self else { return }
                 if isSaving {
                     self.setRightBarButtonItem(.loading)
                 } else {

@@ -20,7 +20,7 @@ extension NSManagedObjectBasic {
         CoreDataUtils.sharedInstance.persistentContainer.viewContext) -> [NSManagedObject]? {
 
         let templatetFetch = NSFetchRequest<NSFetchRequestResult>(entityName: entityName)
-        if let ids = ids {
+        if let ids {
             let pred = NSPredicate(format: "id IN %@", ids)
             templatetFetch.predicate = pred
         }
@@ -29,7 +29,7 @@ extension NSManagedObjectBasic {
 
         do {
             if let fetchedRecords = try context.fetch(templatetFetch) as? [NSManagedObject] {
-                if fetchedRecords.count > 0 {
+                if !fetchedRecords.isEmpty {
                     return fetchedRecords
                 }
                 return nil

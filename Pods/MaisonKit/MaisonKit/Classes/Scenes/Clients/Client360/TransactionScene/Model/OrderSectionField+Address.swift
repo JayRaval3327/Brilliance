@@ -30,7 +30,7 @@ public extension OrderSectionField {
         static let billingAddressTitle = MKLocalizedString("client360.transactions.address-section.billing.title",
                                                            comment: "The title for the line item for billing address")
         static let shippingAddressTitle = MKLocalizedString("client360.transactions.address-section.shipping.title",
-                                                           comment: "The title for the line item for shipping address")
+                                                            comment: "The title for the line item for shipping address")
     }
 
     /// A convenience initializer for an `OrderSectionField` used for a billing address field.

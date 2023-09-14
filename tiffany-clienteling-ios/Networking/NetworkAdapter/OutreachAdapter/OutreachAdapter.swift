@@ -10,19 +10,22 @@ extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter, TemplateSelect
         return networking.templatesControllerFindReasons()
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { response in
-                response.data.result.reasons
+                var reasons = response.data.result.reasons
+                reasons.insert(.reasonPlaceholder, at: 0)
+                return reasons
             }
     }
     
-    func getAssetLibrary() -> AnyPublisher<Result<ChooseAssetsDisplayable, ErrorDisplayable>, Error> {
+    func getAssetLibrary() -> AnyPublisher<Result<AssetsDisplayable, ErrorDisplayable>, Error> {
         return networking.assetsControllerFindAll()
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { response in
-                return ChooseAssetsDisplayable(assets: response.assets.compactMap { asset -> ChooseAssetsItem? in
+                return AssetsDisplayable(assets: response.assets.compactMap { asset -> AssetsItem? in
                     guard let urlString = asset.url, let url = URL(string: urlString) else {
                         return nil
                     }
-                    return ChooseAssetsItem(id: urlString, asset: .image(source: .url(url)))
+                    let mediaType: ExtendedMediaType = asset.assetType == "image/gif" ? .gif(url: url) : .image(source: .url(url))
+                    return AssetsItem(id: urlString, asset: mediaType)
                 }, selectedAssetsIds: [])
             }
     }
@@ -96,7 +99,7 @@ extension ClientOutreachChannel.ClientOutreachChannelSupportedTemplateTypes {
 }
 
 extension TemplatesDisplayable {
-    init(_ templateResponse: OutreachTemplates, placeholders: [TemplatePlaceholder] = [], localTemplates: [Template] = [], reasons: [OutreachReasons] = []) {
+    init(_ templateResponse: OutreachTemplates, placeholders: [TemplatePlaceholder] = [], localTemplates: [Template] = []) {
         var templates = templateResponse.templates.map {
             Template(
                 id: $0.id,
@@ -127,4 +130,8 @@ extension Template.ContentType {
             self = .text
         }
     }
+}
+
+extension OutreachReasons {
+    public static let reasonPlaceholder = OutreachReasons(code: "__SELECT_REASON__", displayName: "Select reason")
 }

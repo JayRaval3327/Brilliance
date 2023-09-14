@@ -6,7 +6,9 @@ import Combine
 import SwiftUI
 
 protocol DashboardRefreshing {
-    func refreshDashboard(didFinish: @escaping () -> Void)
+    func updateDashboard() async throws
+    func startRefreshing() async throws
+    func getDashboardStatus() async throws -> Bool
 }
 
 extension NetworkAdapter: DashboardAdapter, DashboardRefreshing {
@@ -22,8 +24,25 @@ extension NetworkAdapter: DashboardAdapter, DashboardRefreshing {
             }
     }
 
-    func refreshDashboard(didFinish: @escaping () -> Void) {
-        self.updateDashboards(didFinish: didFinish)
+    func updateDashboard() async throws {
+        return try await withCheckedThrowingContinuation { continuation in
+            self.updateDashboards {
+                continuation.resume(returning: ())
+            }
+        }
+    }
+    
+    func getDashboardStatus() async throws -> Bool {
+        let refreshStatus = try await self.networking.dashboardsControllerDashboardsStatus(filters: nil)
+            .unwrapDefaultSuccessResponse()
+            .asyncValue
+        return refreshStatus.refreshed
+    }
+    
+    func startRefreshing() async throws {
+        return try await self.networking.dashboardsControllerRefreshDashboards(filters: nil)
+            .unwrapDefaultSuccessResponse()
+            .asyncValue
     }
     
     @discardableResult

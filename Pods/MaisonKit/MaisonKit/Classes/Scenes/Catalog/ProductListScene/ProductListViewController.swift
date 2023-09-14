@@ -42,7 +42,7 @@ final class ProductListViewController: StylableViewController<ProductListSceneVi
 
         if Features.manager.isEnabled(.productCurator) {
             self.curatorAdapter.getProductsPublisher().sink { [weak self] products in
-                guard let self = self else { return }
+                guard let self else { return }
                 self.setRightBarButtonItems([NavigationButton]())
                 self.addCuratorBarButtonIfNeeded(productCount: products.count, onTap: self.viewModel.presentCurator)
             }.store(in: &self.cancellables)
@@ -95,7 +95,7 @@ private extension ProductListDisplayMode {
         static let similarProductsSearchBarPlaceholder = MKLocalizedString("catalog.product-list.search.similar-products.placeholder",
                                                                            comment: "The placeholder for searching a similar products list")
         static let globalSearchBarPlaceholder = MKLocalizedString("catalog.search.placeholder",
-                                                                 comment: "The placeholder for global searching in product catalog.")
+                                                                  comment: "The placeholder for global searching in product catalog.")
         // swiftlint:enable line_length
     }
 

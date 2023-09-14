@@ -48,7 +48,7 @@ final class TimelineClientEventViewController: StylableViewController<TimelineCl
     private func createSaveButton() {
         self.viewModel.$isSaving.combineLatest(self.viewModel.$isValidForm, self.viewModel.$isDeleting)
             .sink { [weak self] (isSaving, isValid, isDeleting) in
-                guard let self = self else { return }
+                guard let self else { return }
                 if isSaving {
                     self.setRightBarButtonItem(.loading)
                 } else {
@@ -62,7 +62,7 @@ final class TimelineClientEventViewController: StylableViewController<TimelineCl
     private func createEditButton() {
         self.viewModel.$isDeleted
             .sink { [weak self] isDeleted in
-                guard let self = self else { return }
+                guard let self else { return }
                 if !isDeleted {
                     self.setRightBarButtonItem(NavigationButton(title: .text(Labels.editButtonTitle),
                                                                 action: self.viewModel.didTapEdit))

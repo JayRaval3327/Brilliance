@@ -20,10 +20,10 @@ struct CameraScene: Scene {
     func configure(controller: CameraViewController,
                    using factory: SceneFactory) {
         let viewModel = CameraViewModel(onMediaSaved: { [weak controller] localIdentifier in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             self.onMediaSaved(controller, localIdentifier)
         }, onCancel: { [weak controller] in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             self.onCancel(controller)
         })
         controller.viewModel = viewModel

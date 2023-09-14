@@ -23,7 +23,7 @@ public struct ProductCategoryCardsRowView: View {
             case .mediumSmall(let item1, let item2):
                 self.buildCard(item: item1, itemWidth: self.getMediumItemWidth())
                 Spacer()
-                if let item2 = item2 {
+                if let item2 {
                     self.buildCard(item: item2, itemWidth: self.getSmallItemWidth())
                 }
             case .smallMedium(let item1, let item2):
@@ -34,11 +34,11 @@ public struct ProductCategoryCardsRowView: View {
             case .threeSmall(let item1, let item2, let item3):
                 self.buildCard(item: item1, itemWidth: self.getSmallItemWidth())
                 Spacer()
-                if let item2 = item2 {
+                if let item2 {
                     self.buildCard(item: item2, itemWidth: self.getSmallItemWidth())
                 }
                 Spacer()
-                if let item3 = item3 {
+                if let item3 {
                     self.buildCard(item: item3, itemWidth: self.getSmallItemWidth())
                 } else {
                     Spacer(minLength: self.getSmallItemWidth())

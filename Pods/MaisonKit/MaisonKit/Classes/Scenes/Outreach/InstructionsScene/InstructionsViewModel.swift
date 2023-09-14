@@ -37,14 +37,14 @@ final class InstructionsViewModel: ObservableObject {
         static let kakaoDontForgetMessage = MKLocalizedString("outreach.instructions.dont-forget.message.kakao",
                                                               comment: "The message for the don't forget part of the instructions for line")
         static let outlookDontForgetMessage = MKLocalizedString("outreach.instructions.dont-forget.message.outlook",
-                                                              comment: "The message for the don't forget part of the instructions for outlook")
+                                                                comment: "The message for the don't forget part of the instructions for outlook")
 
         static let smsContinueButtonTitle = MKLocalizedString("outreach.instructions.continue-button.title.sms",
                                                               comment: "The title for the button that sends the user to the third party app for sms")
         static let emailContinueButtonTitle = MKLocalizedString("outreach.instructions.continue-button.title.email",
                                                                 comment: "The title for the button that sends the user to the third party app for email")
         static let outlookContinueButtonTitle = MKLocalizedString("outreach.instructions.continue-button.title.outlook",
-                                                                comment: "The title for the button that sends the user to the third party app for outlook")
+                                                                  comment: "The title for the button that sends the user to the third party app for outlook")
         static let lineWorksContinueButtonTitle = MKLocalizedString("outreach.instructions.continue-button.title.lineworks",
                                                                     comment: "The title for the button that sends the user to lineworks")
         static let whatsappContinueButtonTitle = MKLocalizedString("outreach.instructions.continue-button.title.whatsapp",
@@ -192,7 +192,7 @@ final class InstructionsViewModel: ObservableObject {
 
     func didTapOpenAppButton() {
         let performAction = { [weak self] in
-            guard let self = self else { return }
+            guard let self else { return }
             if let outreachItem = self.actionPerformer.performAction() {
                 // present SMS/Mail
                 let outreachType = self.outreachType

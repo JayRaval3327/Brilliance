@@ -14,6 +14,7 @@ public extension GFField {
     ///   - dateFormatter: A date formatter to format the date for display when it is selected. Defaults to an instance of `DateAndSlotFormatter`.
     ///   - keyPath: The data object key path the field value should be taken from
     /// - Returns: A `GFField` configured to show a date and time-slot user interface. Useful for selecting appointments.
+    @available(*, deprecated, message: "Deprecated on version 0.28.0. `GFField.dateAndSlot` has been deprecated in favor of `GenericForm.Field.dateAndSlot`.")
     static func dateAndSlot(title: String,
                             placeHolder: String = "",
                             availableSlotsStatus: AvailableSlotsStatus,
@@ -55,9 +56,10 @@ public extension GFField {
     ///   - dateFormatter: A date formatter to format the date for display when it is selected. Defaults to an instance of `DateAndSlotFormatter`.
     ///   - keyPath: The data object key path the field value should be taken from
     /// - Returns: A `GFField` configured to show a date and time-slot user interface. Useful for selecting appointments.
+    @available(*, deprecated, message: "Deprecated on version 0.28.0. `GFField.dateAndSlot` has been deprecated in favor of `GenericForm.Field.dateAndSlot`.")
     static func dateAndSlot(title: String,
                             placeHolder: String = "",
-                            availableSlotsClosure: @escaping (Date) -> [CalendarSlot],
+                            availableSlotsClosure: @escaping (Date) -> CalendarSlotsDisplayable,
                             shouldDisableDate: ((Date) -> Bool)? = nil,
                             validator: Validation<DateAndSlot?>? = nil,
                             editMode: GFFieldEditMode = .editable,
@@ -66,7 +68,7 @@ public extension GFField {
         return Self.dateAndSlot(title: title,
                                 placeHolder: placeHolder,
                                 availableSlotsStatus: .found(AvailableSlotsData(availableSlotsClosure: availableSlotsClosure,
-                                                                                 shouldDisableDate: shouldDisableDate)),
+                                                                                shouldDisableDate: shouldDisableDate)),
                                 validator: validator,
                                 editMode: editMode,
                                 dateFormatter: dateFormatter,
@@ -75,13 +77,15 @@ public extension GFField {
 
     private static func getCalendarAndSlotsScene(title: String,
                                                  selectedDateAndSlot: Binding<DateAndSlot?>,
-                                                 availableSlotsClosure: @escaping (Date) -> [CalendarSlot],
+                                                 availableSlotsClosure: @escaping (Date) -> CalendarSlotsDisplayable,
                                                  shouldDisableDate: ((Date) -> Bool)?) -> CalendarAndSlotsScene {
         return CalendarAndSlotsScene(
             selectedDateAndSlot: selectedDateAndSlot.wrappedValue,
             pageTitle: title,
             getAvailableSlots: availableSlotsClosure,
             shouldDisableDate: shouldDisableDate,
+            availableDateInterval: DateInterval(start: (Calendar.current.date(byAdding: .year, value: -1, to: Date()) ?? Date()).startOfMonth(),
+                                                end: (Calendar.current.date(byAdding: .year, value: 1, to: Date()) ?? Date()).endOfMonth()),
             onDismiss: { controllerToDismiss in
                 controllerToDismiss.dismiss(animated: true, completion: nil)
             },
@@ -90,14 +94,4 @@ public extension GFField {
                 controllerToDismiss.dismiss(animated: true, completion: nil)
             })
     }
-}
-
-public extension Validation where T == DateAndSlot? {
-
-    private static let requiredErrorMessage = MKLocalizedString("generic-form.validation.date-and-slot.error.message",
-                                                                comment: "The message to show when a field that is required has no value")
-    /// Date and slot selection field required validation
-    static let required = Validation(closure: { item in return item != nil },
-                                     showIndicator: true,
-                                     errorMessage: requiredErrorMessage)
 }

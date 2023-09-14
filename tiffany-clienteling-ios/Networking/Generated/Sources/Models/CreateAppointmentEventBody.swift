@@ -8,8 +8,7 @@ import Foundation
 
 struct CreateAppointmentEventBody: Codable, Equatable {
 
-    /// Appointment category
-    let category: String?
+    let category: AppointmentEventCategory?
     /// Client id
     let clientId: String?
     /// Comments regarding the appointment
@@ -18,8 +17,7 @@ struct CreateAppointmentEventBody: Codable, Equatable {
     let startTime: ISO8601DateTimeString?
     /// Store id
     let storeCode: String?
-    /// Appointment type
-    let type: String?
+    let type: AppointmentEventType?
 
     enum CodingKeys: String, CodingKey {
         case category = "category"
@@ -31,7 +29,7 @@ struct CreateAppointmentEventBody: Codable, Equatable {
         case type = "type"
     }
 
-    init(category: String? = nil, clientId: String? = nil, comments: String? = nil, endTime: ISO8601DateTimeString? = nil, startTime: ISO8601DateTimeString? = nil, storeCode: String? = nil, type: String? = nil) {
+    init(category: AppointmentEventCategory? = nil, clientId: String? = nil, comments: String? = nil, endTime: ISO8601DateTimeString? = nil, startTime: ISO8601DateTimeString? = nil, storeCode: String? = nil, type: AppointmentEventType? = nil) {
         self.category = category
         self.clientId = clientId
         self.comments = comments
@@ -43,12 +41,12 @@ struct CreateAppointmentEventBody: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.category = try container.mkDecodeIfPresent(String.self, forKey: .category)
+        self.category = try container.mkDecodeIfPresent(AppointmentEventCategory.self, forKey: .category)
         self.clientId = try container.mkDecodeIfPresent(String.self, forKey: .clientId)
         self.comments = try container.mkDecodeIfPresent(String.self, forKey: .comments)
         self.endTime = try container.mkDecodeIfPresent(ISO8601DateTimeString.self, forKey: .endTime)
         self.startTime = try container.mkDecodeIfPresent(ISO8601DateTimeString.self, forKey: .startTime)
         self.storeCode = try container.mkDecodeIfPresent(String.self, forKey: .storeCode)
-        self.type = try container.mkDecodeIfPresent(String.self, forKey: .type)
+        self.type = try container.mkDecodeIfPresent(AppointmentEventType.self, forKey: .type)
     }
 }

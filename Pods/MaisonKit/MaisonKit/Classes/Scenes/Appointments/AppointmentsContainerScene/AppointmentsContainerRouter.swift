@@ -35,7 +35,9 @@ final class DefaultAppointmentsContainerRouter: Router<AppointmentsContainerView
     }
 
     private func presentClientAwarenessScene(doneData: BookAppointmentDoneData) {
-        let descriptor = ClientAwarenessRouteDescriptor(clientID: doneData.clientID) { [weak self] controller in
+        let descriptor = ClientAwarenessRouteDescriptor(appointmentID: doneData.appointmentID,
+                                                        clientID: doneData.clientID,
+                                                        context: .book) { [weak self] controller in
             controller.dismiss(animated: true, completion: {
                 self?.presentAppointmentDetails(appointmentID: doneData.appointmentID)
             })
@@ -63,7 +65,9 @@ final class DefaultAppointmentsContainerRouter: Router<AppointmentsContainerView
     }
 
     func presentUnassignedAppointments() {
-        // TODO: https://lvmh-maisons.atlassian.net/browse/ISC-6713
+        let scene = self.factory.retrieveScene(with: UnassignedAppointmentsRouteDescriptor())
+        let controller = self.factory.createViewController(scene)
+        self.push(controller)
     }
 
     func presentAssignedAppointments() {

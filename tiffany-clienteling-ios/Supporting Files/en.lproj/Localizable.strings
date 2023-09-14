@@ -64,6 +64,10 @@
 "client-list.subtitle.timespan" = "Timespan";
 /* The title of the client lists screen */
 "client-lists.navigationBar.title" = "Clients";
+/* The title for the personal client lists section */
+"client-lists.sections.personal.title" = "My Lists";
+/* Title for the opportunity filter type */
+"client360.timeline.filters.opportunity.title" = "Opportunity";
 /* The title of the client 360 action for additional information */
 "client360.actions.additional-information.title" = "Client Details";
 /* The title of the jewelry box button in the client 360 menu */
@@ -98,12 +102,12 @@
 "client360.notes-and-preferences.update.success" = "Updated preference successfully";
 /* Title for the important date filter type */
 "client360.timeline.filters.important-date.title" = "Special Date";
-/* Title for the opportunity filter type */
-"client360.timeline.filters.opportunity.title" = "Opportunity";
 /* The default title to show on the timeline item for an important date */
 "client360.timeline.important-date.title" = "Special Date";
 /* Prefix for the opportunity item's title in timeline */
 "client360.timeline.opportunity-item" = "Opportunity";
+/* Title for the transactions screen */
+"client360.transactions.title" = "Transaction Details";
 /* the alert message to show when adding to address book */
 "clients.actions.addToAdressBook.alert.message" = "Do you have permission from your manager to assign this client to your client book?";
 /* the alert title to show when adding to address book */
@@ -114,6 +118,12 @@
 "clients.actions.addToAdressBook.success.title" = "Client added to your client book";
 /* The title of adding to address book action */
 "clients.actions.addToAdressBook.title" = "Add to my client book";
+/* A toast to show with a refresh fail message */
+"dashboards.toast.refresh-failed" = "Refreshing dashboards failed";
+/* A toast message to tell the user the refresh has finished */
+"dashboards.toast.refresh-finished" = "Dashboards have been refreshed";
+/* A toast to show when user starts refreshing */
+"dashboards.toast.refresh-started" = "Refresh may take a while, you will be notified once refreshing finishes";
 /* General server error to show */
 "general-server-error" = "general-server-error";
 /* A default message to show in a toast view when a value is copied to the pasteboard */
@@ -223,7 +233,7 @@
 /* Text to show when the opportunity was updated successfully */
 "opprtunity.update.success" = "Updated opportunity successfully";
 /* Title shown in the navigation bar of the outreach selection screen */
-"outreach-selection.navigation-bar.title" = "outreach-selection.navigation-bar.title";
+"outreach-selection.reason.navigation-bar.title" = "Select reason";
 /* Title for the navigation bar button that cancel the asset selection */
 "outreach.asset-selection.navigationBar.leading.title" = "Cancel";
 /* Title for the screen where the user selects assets */
@@ -264,6 +274,8 @@
 "outreach.template-selection.navigationBar.title" = "1 of 3";
 /* Title for the navigation bar button that moves from template selection to template editing */
 "outreach.template-selection.navigationBar.trailing.title" = "Next";
+/* The title for the form field in Reason selection */
+"outreach.template-selection.reason.form.title" = "Reason";
 /* The heading to show above the template selection UI in singular */
 "outreach.template-selection.templates.heading.title" = "outreach.template-selection.templates.heading.title";
 /* Toast message to show when an outreach failed with an error. The error's description is passed in as a parameter. */

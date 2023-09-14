@@ -45,7 +45,7 @@ private class ShortCurrencyNumberFormatter: NumberFormatter {
     }
 
     override func string(for obj: Any?) -> String? {
-        guard let obj = obj else { return nil }
+        guard let obj else { return nil }
 
         guard let number = obj as? NSNumber else { return nil }
 

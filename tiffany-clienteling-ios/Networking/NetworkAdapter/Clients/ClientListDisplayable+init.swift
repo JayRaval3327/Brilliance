@@ -184,8 +184,7 @@ extension MemberRowDisplayable {
                 }
             }
         } ?? []
-
-        let tags = listMember.labels.map(TagFactory.init)
+        let tags = listMember.labels.map(TagFactory.init) + [listMember.unassignedTag].compactMap { $0 }
         self.init(id: id,
                   title: title,
                   subtitles: memberFields,

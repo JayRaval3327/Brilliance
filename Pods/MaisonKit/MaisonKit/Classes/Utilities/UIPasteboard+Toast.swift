@@ -11,7 +11,7 @@ extension UIPasteboard {
 
     func copyToPasteboard(_ stringToCopy: String, toastMessage: String? = nil) {
         self.string = stringToCopy
-        if let toastMessage = toastMessage {
+        if let toastMessage {
             ToastView.show(text: toastMessage, style: .success)
         }
     }

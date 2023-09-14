@@ -9,6 +9,7 @@ import MaisonKitAuth
 import FirebaseCrashlytics
 import CoreSpotlight
 import Biodag
+import FirebaseAnalytics
 
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
@@ -166,6 +167,7 @@ private extension SceneDelegate {
             UIApplication.shared.unregisterForRemoteNotifications()
             MaisonKitUser.currentLoggedInUser = nil
             Crashlytics.setMaisonKitKeysAndValues()
+            FirebaseAnalytics.Analytics.setUserID(nil)
         }.store(in: &self.cancellables)
     }
 }

@@ -12,7 +12,8 @@ public extension MenuAction {
         let title = MKLocalizedString("client360.actions.notes-and-preferences.title",
                                       comment: "The title of the notes and preferences button in the client 360 menu")
 
-        return MenuAction(localizedTitle: title,
+        return MenuAction(accessibilityIdentifier: "notes_preferences",
+                          localizedTitle: title,
                           imageIdentifier: Self.buildIdentifier(withToken: "icon-notes"),
                           routeDescriptorFactory: { _ in
             return Client360NotesAndPreferencesRouteDescriptor(clientId: clientId)

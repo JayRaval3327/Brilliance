@@ -9,7 +9,7 @@ public struct ClientListView: View {
         static let sortTitle = MKLocalizedString("client-list.toolbar.sort.title",
                                                  comment: "The text to show for the sort button in client lists")
         static let filtersTitle = MKLocalizedString("client-list.toolbar.filters.title",
-                                                 comment: "The text to show for the filter button in client lists")
+                                                    comment: "The text to show for the filter button in client lists")
         static let clientCount = MKLocalizedString("client-list.toolbar.matched-clients.title",
                                                    comment: "The text to show in the client list with the number of clients matching the criteria")
     }

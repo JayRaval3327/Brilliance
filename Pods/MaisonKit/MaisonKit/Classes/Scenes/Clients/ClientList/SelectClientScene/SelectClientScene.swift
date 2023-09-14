@@ -28,11 +28,11 @@ struct SelectClientScene: Scene {
                    using factory: SceneFactory) {
         let viewModel = SelectClientViewModel(title: self.title,
                                               onDismiss: { [weak controller, onDismiss] in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             onDismiss(controller)
         },
                                               onDone: { [weak controller, onDone] selectedClient in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             onDone(controller, selectedClient)
         })
         controller.viewModel = viewModel

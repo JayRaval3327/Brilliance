@@ -9,7 +9,7 @@ import Foundation
 enum Widget: Codable, Equatable {
     case appointmentsWidget(AppointmentsWidget)
     case newsWidget(NewsWidget)
-    case userKpisWidget(UserKpisWidget)
+    case userKpiWidget(UserKpiWidget)
 
     enum CodingKeys: String, CodingKey {
         case type = "type"
@@ -21,8 +21,8 @@ enum Widget: Codable, Equatable {
         switch discriminator {
             case "appointments":
                 self = try .appointmentsWidget(AppointmentsWidget(from: decoder))
-            case "kpis":
-                self = try .userKpisWidget(UserKpisWidget(from: decoder))
+            case "kpi":
+                self = try .userKpiWidget(UserKpiWidget(from: decoder))
             case "news":
                 self = try .newsWidget(NewsWidget(from: decoder))
             default:
@@ -37,7 +37,7 @@ enum Widget: Codable, Equatable {
                 try wrapped.encode(to: encoder)
             case .newsWidget(let wrapped):
                 try wrapped.encode(to: encoder)
-            case .userKpisWidget(let wrapped):
+            case .userKpiWidget(let wrapped):
                 try wrapped.encode(to: encoder)
         }
     }

@@ -93,7 +93,7 @@ final public class SelectionListViewModel: ObservableObject {
             }
             switch self.selectionMode {
             case .multiple:
-                return selectedItems.count > 0
+                return !selectedItems.isEmpty
             case .single:
                 return selectedItem != nil
             }

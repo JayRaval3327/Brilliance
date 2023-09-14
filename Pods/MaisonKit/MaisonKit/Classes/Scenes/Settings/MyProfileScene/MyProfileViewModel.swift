@@ -13,7 +13,7 @@ final class MyProfileViewModel: ObservableObject {
         static let mailSentSuccessfully = MKLocalizedString("settings.toast.success.mail-sent.title",
                                                             comment: "The text to show when an email was sent successfuly to the CRM team")
         static let mailSendFailed = MKLocalizedString("settings.toast.error.mail-send-failed.title",
-                                                            comment: "The text to show on a toast message in Settings when mail failed to send")
+                                                      comment: "The text to show on a toast message in Settings when mail failed to send")
     }
 
     @Published var items: [TypedField]

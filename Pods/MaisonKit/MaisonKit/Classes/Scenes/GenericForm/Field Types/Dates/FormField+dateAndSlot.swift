@@ -20,6 +20,7 @@ public extension GenericForm.Field {
     ///   - title: The title for the field
     ///   - availableSlotsClosure: A closure to define the available slots by the selected date
     ///   - shouldDisableDate: An optional closure to define the dates to disable. Defaults to `nil`.
+    ///   - availableDateInterval: The available dates to show in the calendar. Only months/weeks that contains dates inside this interval will be shown in the calendar.
     ///   - formatter: The formatter to use when displaying the selected slot. Defaults to `DateAndSlotFormatter`
     ///   - placeholder: The placeholder to show
     ///   - validator: The object to use for validating the value.
@@ -27,8 +28,9 @@ public extension GenericForm.Field {
     /// - Returns: A new `GenericForm.Field` configured to show a date and time-slot user interface. Useful for selecting appointments.
     static func dateAndSlot(id: FieldID,
                             title: String?,
-                            availableSlotsClosure: @escaping (Date) -> [CalendarSlot],
+                            availableSlotsClosure: @escaping (Date) -> CalendarSlotsDisplayable,
                             shouldDisableDate: ((Date) -> Bool)? = nil,
+                            availableDateInterval: DateInterval,
                             formatter: Formatter = DateAndSlotFormatter(),
                             placeholder: String? = nil,
                             validator: Validation<DateAndSlot?>? = nil,
@@ -41,7 +43,7 @@ public extension GenericForm.Field {
         }()
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error, actionHandler in
             if isReadOnly {
-                ReadTextFormField(title: title, value: formatter.string(for: subject.value[keyPath: keyPath]))
+                ReadTextFormField(fieldID: id, title: title, value: formatter.string(for: subject.value[keyPath: keyPath]))
             } else {
                 DateAndSlotFormField(fieldID: id,
                                      title: title,
@@ -49,6 +51,7 @@ public extension GenericForm.Field {
                                      availableSlotsClosure: availableSlotsClosure,
                                      shouldDisableDate: shouldDisableDate,
                                      titleForValue: { formatter.string(for: $0) ?? placeholder ?? Labels.defaultPlaceholder },
+                                     availableDateInterval: availableDateInterval,
                                      validator: validator,
                                      keyPath: keyPath,
                                      actionHandler: actionHandler,
@@ -63,9 +66,10 @@ private struct DateAndSlotFormField<Object>: View {
     private let fieldID: FieldID
     private let title: String?
     private let subject: CurrentValueSubject<Object, Never>
-    private let availableSlotsClosure: (Date) -> [CalendarSlot]
+    private let availableSlotsClosure: (Date) -> CalendarSlotsDisplayable
     private let shouldDisableDate: ((Date) -> Bool)?
     private let titleForValue: (DateAndSlot?) -> String
+    private let availableDateInterval: DateInterval
     private let validator: Validation<DateAndSlot?>?
     private let keyPath: WritableKeyPath<Object, DateAndSlot?>
     private let actionHandler: (ActionType) -> Void
@@ -78,9 +82,10 @@ private struct DateAndSlotFormField<Object>: View {
     init(fieldID: FieldID,
          title: String?,
          subject: CurrentValueSubject<Object, Never>,
-         availableSlotsClosure: @escaping (Date) -> [CalendarSlot],
+         availableSlotsClosure: @escaping (Date) -> CalendarSlotsDisplayable,
          shouldDisableDate: ((Date) -> Bool)? = nil,
          titleForValue: @escaping (DateAndSlot?) -> String,
+         availableDateInterval: DateInterval,
          validator: Validation<DateAndSlot?>?,
          keyPath: WritableKeyPath<Object, DateAndSlot?>,
          actionHandler: @escaping (ActionType) -> Void,
@@ -91,6 +96,7 @@ private struct DateAndSlotFormField<Object>: View {
         self.titleForValue = titleForValue
         self.availableSlotsClosure = availableSlotsClosure
         self.shouldDisableDate = shouldDisableDate
+        self.availableDateInterval = availableDateInterval
         self.validator = validator
         self.keyPath = keyPath
         self.actionHandler = actionHandler
@@ -120,6 +126,7 @@ private struct DateAndSlotFormField<Object>: View {
                 self.presentScene()
             }
             .overlayAction(self.error?.action)
+            .accessibilityIdentifier(self.fieldID)
         }.onReceive(self.subject) { object in
             self.selection = object[keyPath: self.keyPath]
         }.onChange(of: self.selection, perform: { newValue in
@@ -140,6 +147,7 @@ private struct DateAndSlotFormField<Object>: View {
                 pageTitle: self.title ?? "",
                 getAvailableSlots: self.availableSlotsClosure,
                 shouldDisableDate: self.shouldDisableDate,
+                availableDateInterval: self.availableDateInterval,
                 onDismiss: { controllerToDismiss in
                     actionTypeHandler.onDone?(controllerToDismiss)
                 },
@@ -150,4 +158,14 @@ private struct DateAndSlotFormField<Object>: View {
             return AnyScene(scene: scene)
         }, preferredPresentationStyle: .modal))
     }
+}
+
+public extension Validation where T == DateAndSlot? {
+
+    private static let requiredErrorMessage = MKLocalizedString("generic-form.validation.date-and-slot.error.message",
+                                                                comment: "The message to show when a field that is required has no value")
+    /// Date and slot selection field required validation
+    static let required = Validation(closure: { item in return item != nil },
+                                     showIndicator: true,
+                                     errorMessage: requiredErrorMessage)
 }

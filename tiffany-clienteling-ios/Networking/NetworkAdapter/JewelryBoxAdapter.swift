@@ -31,17 +31,12 @@ extension NetworkAdapter: JewelryBoxAdapter {
                 return response
             case .badRequestError(let json),
                     .unauthorizedError(let json),
+                    .internalServerError(let json),
                     .notFoundError(let json):
-                guard let message = json["message"].string,
-                        let statusCode = json["statusCode"].string else {
-                    throw ErrorDisplayable.connectionError
+                if let errorMessage = json.getErrorMessage() {
+                    throw ErrorDisplayable(localizedDescription: errorMessage)
                 }
-                throw ErrorDisplayable(localizedDescription: message,
-                                       localizedTitle: String(format: Labels.errorTitle, statusCode))
-            case .internalServerError(let json):
-                let message = json["message"].string ?? String(format: Labels.errorTitle, 500)
-                throw ErrorDisplayable(localizedDescription: message,
-                                       localizedTitle: "Internal Server Error")
+                throw DefaultAPIError()
             }
         })
         .mapToFutureViewModel { response in

@@ -21,20 +21,24 @@ struct PBLConfirmOrderView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            ResultStateViewBuilder(result: self.viewModel.data)
-                .setLoadingView {
-                    self.buildMain(displayable: ConfirmOrderDisplayable.loadingData)
-                }.buildContent { displayable in
-                    self.buildMain(displayable: displayable)
-                }
-        }.padding(.horizontal)
-            .withFloatingActionView(fabVariant: "single") {
-                self.buildSendPaymentLinkButton()
-                    .padding()
-            }.alert(alertContext: self.$viewModel.alertContext)
-            .padding(.bottom, if: self.isPresentedModally)
-            .edgesIgnoringSafeArea(.bottom, if: self.isPresentedModally)
+        ScrollView {
+            VStack(spacing: 0) {
+                ResultStateViewBuilder(result: self.viewModel.data)
+                    .setLoadingView {
+                        self.buildMain(displayable: ConfirmOrderDisplayable.loadingData)
+                    }.buildContent { displayable in
+                        self.buildMain(displayable: displayable)
+                    }
+            }
+            .padding(.horizontal)
+        }
+        .withFloatingActionView(fabVariant: "single") {
+            self.buildSendPaymentLinkButton()
+                .padding(.horizontal)
+        }
+        .alert(alertContext: self.$viewModel.alertContext)
+        .padding(.bottom, if: self.isPresentedModally)
+        .edgesIgnoringSafeArea(.bottom, if: self.isPresentedModally)
     }
 
     @ViewBuilder
@@ -46,9 +50,11 @@ struct PBLConfirmOrderView: View {
 
     @ViewBuilder
     private func buildSendPaymentLinkButton() -> some View {
-        PrimaryButton(buttonData: ButtonData(label: Labels.sendPaymentLinkButtonTitle,
-                                             action: self.viewModel.didTapSendPaymentLinkButton),
-                      isLoading: self.viewModel.isButtonLoading)
+        Button(title: Labels.sendPaymentLinkButtonTitle,
+               isLoading: self.viewModel.isButtonLoading,
+               expandHorizontally: true,
+               action: self.viewModel.didTapSendPaymentLinkButton)
+        .buttonStyle(.primary)
     }
 }
 

@@ -11,4 +11,16 @@ public extension View {
         return self.redacted(reason: redact ? .placeholder : RedactionReasons())
             .allowsHitTesting(!redact)
     }
+
+    /// Handle nil identifiers
+    /// - Parameter value: accessibilityIdentifier
+    /// - Returns: this view, modified as requested
+    @ViewBuilder
+    func mk_accessibilityIdentifier(_ value: String?) -> some View {
+        if let value {
+            self.accessibilityIdentifier(value)
+        } else {
+            self
+        }
+    }
 }

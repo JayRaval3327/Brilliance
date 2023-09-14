@@ -23,6 +23,10 @@ struct AppointmentsView: View {
                                                         comment: "Title for today button in calendar view")
     }
 
+    private enum AccessibilityIdentifiers {
+        static let appointmentsList = "appointments_list"
+    }
+
     private enum Constants {
         static let animationDuration: CGFloat = 0.3
     }
@@ -75,6 +79,7 @@ struct AppointmentsView: View {
                         Spacer()
                     }
                 }
+                .accessibilityIdentifier(AccessibilityIdentifiers.appointmentsList)
                 .onReceive(self.viewModel.$scrollToID) { id in
                     self.isScrolling = true
                     withAnimation(.easeOut(duration: Constants.animationDuration)) {
@@ -112,10 +117,12 @@ struct AppointmentsView: View {
                                  isDateActive: { date in
             return !self.viewModel.shouldDisableDate(date)
         },
+                                 activityForDate: self.viewModel.activityForDate(_:),
                                  selectedDate: self.$viewModel.selectedDate,
                                  showDivider: false)
+        .padding(.horizontal)
+        .padding(.vertical, 4)
         .addStyledRowDivider()
-        .padding(.top)
         .background(self.calendarBackground)
     }
 

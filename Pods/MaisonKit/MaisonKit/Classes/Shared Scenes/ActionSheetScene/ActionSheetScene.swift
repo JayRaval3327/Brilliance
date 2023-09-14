@@ -24,10 +24,10 @@ struct ActionSheetScene: Scene {
                    using factory: SceneFactory) {
         controller.viewModel = ActionSheetViewModel(actionSheetContent: self.actionSheetContent,
                                                     onCancel: { [weak controller] in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             self.onCancel(controller)
         }, onSelect: { [weak controller] item in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             self.onSelect(controller, item)
         })
     }

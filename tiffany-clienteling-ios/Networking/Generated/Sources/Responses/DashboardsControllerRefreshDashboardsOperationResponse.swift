@@ -8,7 +8,7 @@ import Foundation
 import Combine
 
 enum DashboardsControllerRefreshDashboardsResponses {
-    case status200(DashboardsV2)
+    case status204(Void)
     case badRequestError(JSON)
     case unauthorizedError(JSON)
     case notFoundError(JSON)
@@ -16,10 +16,10 @@ enum DashboardsControllerRefreshDashboardsResponses {
 }
 
 extension Publisher where Output == DashboardsControllerRefreshDashboardsResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, DashboardsV2> {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, Void> {
         self.tryMap { response in
             switch response {
-            case .status200(let value):
+            case .status204(let value):
                 return value
             default:
                 throw DefaultAPIError()

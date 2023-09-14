@@ -124,7 +124,7 @@ extension ResultState {
         case .failed(let error):
             return .failed(error)
         case .loading(let item):
-            if let item = item {
+            if let item {
                 return .loading(map(item))
             } else {
                 return .loading(nil)
