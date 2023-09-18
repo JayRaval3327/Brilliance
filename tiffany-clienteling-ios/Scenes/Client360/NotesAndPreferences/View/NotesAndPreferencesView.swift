@@ -64,13 +64,13 @@ struct NotesAndPreferencesView: View {
                         SectionHeaderView(title: title) {
                             self.buildAddButton(recordTypeId: section.id)
                         }
+                        .addStyledRowDivider()
                     } else {
                         self.buildAddButton(recordTypeId: section.id)
                             .padding()
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .addStyledRowDivider(if: section.title != nil, dividerVariant: nil)
                 .padding(.horizontal)
                 if let subtitle = section.subtitle {
                     Text(subtitle)
@@ -98,6 +98,7 @@ struct NotesAndPreferencesView: View {
                 } label: {
                     self.buildRecordItemView(record: record)
                 }
+                .disabled(!record.isEditable)
             }
         }
     }
