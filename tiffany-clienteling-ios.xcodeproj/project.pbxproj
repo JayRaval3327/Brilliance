@@ -584,6 +584,7 @@
 		A0C9C76245C0307860C203A8 /* ClientPreferencesJSendSuccessClientPreferencesJSendSuccessPluginResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC9848943BAE0EE841C5977A /* ClientPreferencesJSendSuccessClientPreferencesJSendSuccessPluginResponse.swift */; };
 		A0E527B90CF2D3B63C009EE9 /* SelectedFilters.swift in Sources */ = {isa = PBXBuildFile; fileRef = A307ACC2F5AFFA66AF7FED95 /* SelectedFilters.swift */; };
 		A14EE6579232045381D55EF7 /* ClientHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF6C43EC28EB7A87A4D45AC /* ClientHeader.swift */; };
+		A161ACD22AA0B27D007511E8 /* DisabledNotificationAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A161ACD12AA0B27D007511E8 /* DisabledNotificationAdapter.swift */; };
 		A17969488A216660A4F291D3 /* Transaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5638772E14C00A470E0A4A7 /* Transaction.swift */; };
 		A180CF0DCC01677A0632934A /* MasterSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BEB409EE041A20BA7FF9EC7 /* MasterSummary.swift */; };
 		A213A01177C3D37A5C4488CE /* PostOrdersV1PaymentsLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D07DFAC09E5C5CCAFB14FE /* PostOrdersV1PaymentsLinks.swift */; };
@@ -1652,6 +1653,11 @@
 		A04C11FBA9F1DBA4B666C37D /* PostOrdersV1PaymentsLinksCallback.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PostOrdersV1PaymentsLinksCallback.swift; sourceTree = "<group>"; };
 		A0585C6F4E7526F37A3FD6F3 /* InteractionVirtualConsultationMetadata.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InteractionVirtualConsultationMetadata.swift; sourceTree = "<group>"; };
 		A0DC44B649F8C104179F6DDF /* EmptyJSONJSendSuccess.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EmptyJSONJSendSuccess.swift; sourceTree = "<group>"; };
+		A161ACC52A9E2783007511E8 /* AppointmentFindOneOperationResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentFindOneOperationResponse.swift; sourceTree = "<group>"; };
+		A161ACC72A9E2811007511E8 /* AppointmentFindOne.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentFindOne.swift; sourceTree = "<group>"; };
+		A161ACCB2A9FCBD1007511E8 /* AppointmentControllerDelete.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentControllerDelete.swift; sourceTree = "<group>"; };
+		A161ACCF2A9FCBF6007511E8 /* AppointmentControllerDeleteOperationResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentControllerDeleteOperationResponse.swift; sourceTree = "<group>"; };
+		A161ACD12AA0B27D007511E8 /* DisabledNotificationAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisabledNotificationAdapter.swift; sourceTree = "<group>"; };
 		A1C32A31EF339CD2549F385C /* GetAppointmentsV1AppointmentsTerritoriesTimeslotsOperationResponse.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GetAppointmentsV1AppointmentsTerritoriesTimeslotsOperationResponse.swift; sourceTree = "<group>"; };
 		A2AC1CEEA9738A96F1712586 /* TemplatesControllerFindReasonsOperationResponse.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TemplatesControllerFindReasonsOperationResponse.swift; sourceTree = "<group>"; };
 		A2BCF6A403C868BE54F437F4 /* ClientOpportunity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClientOpportunity.swift; sourceTree = "<group>"; };
@@ -3229,6 +3235,17 @@
 			path = MKSearchController;
 			sourceTree = "<group>";
 		};
+		A1188A012AB2F6F00026CE40 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				A161ACC72A9E2811007511E8 /* AppointmentFindOne.swift */,
+				A161ACCF2A9FCBF6007511E8 /* AppointmentControllerDeleteOperationResponse.swift */,
+				A161ACC52A9E2783007511E8 /* AppointmentFindOneOperationResponse.swift */,
+				A161ACCB2A9FCBD1007511E8 /* AppointmentControllerDelete.swift */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
 		F2004B682A02A20C00FAA5B2 /* PagedClientListsView */ = {
 			isa = PBXGroup;
 			children = (
@@ -3439,6 +3456,7 @@
 				F28F373F29FACE4C00CF9D78 /* Products */,
 				5516A75A04BABB1273B16090 /* Pods */,
 				7D212B7D4EE2590773443CD2 /* Frameworks */,
+				A1188A012AB2F6F00026CE40 /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -3625,6 +3643,7 @@
 			isa = PBXGroup;
 			children = (
 				F28F3FF029FAD61C00CF9D78 /* NotificationsAdapter.swift */,
+				A161ACD12AA0B27D007511E8 /* DisabledNotificationAdapter.swift */,
 			);
 			path = NotificationsAdapter;
 			sourceTree = "<group>";
@@ -4245,6 +4264,7 @@
 				F28F42A329FAD61E00CF9D78 /* Client360Adapter+Timeline.swift in Sources */,
 				93B213002A6EBCFD00FADC18 /* OpportunitiyProductsViewController.swift in Sources */,
 				F28F429529FAD61D00CF9D78 /* ClientListAdapter.swift in Sources */,
+				A161ACD22AA0B27D007511E8 /* DisabledNotificationAdapter.swift in Sources */,
 				93B213022A6EBCFD00FADC18 /* OpportunitiyProductsViewModel.swift in Sources */,
 				F29354DB2A0A6B7500406C9E /* JewelryBoxAdapter.swift in Sources */,
 				F28F42A129FAD61E00CF9D78 /* Client360Adapter.swift in Sources */,
