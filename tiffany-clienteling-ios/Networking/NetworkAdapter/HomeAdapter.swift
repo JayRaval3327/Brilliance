@@ -143,7 +143,7 @@ extension NavigationBarAction {
     static let appointmentsPageAction = NavigationBarAction.single(
         title: .image(.styledImage(identifier: "icon-map-location")),
         action: .openAppointments,
-        badge: "1"
+        badge: nil
     )
 }
 
