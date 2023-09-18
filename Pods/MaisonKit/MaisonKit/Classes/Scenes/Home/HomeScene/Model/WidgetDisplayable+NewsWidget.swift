@@ -73,6 +73,10 @@ struct NewsWidgetView: View {
     private enum Labels {
         static let retryButtonText = MKLocalizedString("widgets.news.buttons.retry.label",
                                                        comment: "Retry button label of the news widget")
+        static let emptyNewsTitle = MKLocalizedString("widgets.news.empty.title",
+                                                      comment: "The title to show when there are no articles in the news widget")
+        static let emptyNewsSubtitle = MKLocalizedString("widgets.news.empty.subtitle",
+                                                      comment: "The subtitle to show when there are no articles in the news widget")
     }
 
     private let title: String
@@ -93,6 +97,10 @@ struct NewsWidgetView: View {
             Heading(title: self.title, showDivider: false)
                 .padding(.horizontal)
             ResultStateViewBuilder(result: self.result)
+                .setEmptyView {
+                    AuxiliaryView(viewModel: .emptyDataModel(title: Labels.emptyNewsTitle,
+                                                             subtitle: Labels.emptyNewsSubtitle))
+                }
                 .setErroredAction(ButtonData(label: Labels.retryButtonText, action: self.retry))
                 .buildContent(self.buildContent)
         }

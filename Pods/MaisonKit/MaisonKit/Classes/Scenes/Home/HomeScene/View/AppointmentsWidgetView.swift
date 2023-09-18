@@ -25,6 +25,10 @@ struct AppointmentsWidgetView: View {
                                                           comment: "The text for the see all button title in appointments widget")
         static let retryButtonText = MKLocalizedString("widgets.appointments.buttons.retry.text",
                                                        comment: "The retry button text for appointment widget")
+        static let emptyAppointmentsTitle = MKLocalizedString("widgets.appointments.empty.title",
+                                                      comment: "The title to show when there are no appointments in the appointments widget")
+        static let emptyAppointmentsSubtitle = MKLocalizedString("widgets.appointments.empty.subtitle",
+                                                      comment: "The subtitle to show when there are no appointments in the appointments widget")
     }
 
     var body: some View {
@@ -68,11 +72,16 @@ struct AppointmentsWidgetView: View {
             Heading(title: data.title,
                     buttons: [self.viewAllButton],
                     variant: "action-right")
-            ForEach(data.appointments) { appointment in
-                Button {
-                    self.onItemTapped(appointment.id)
-                } label: {
-                    self.buildAppointmentView(appointment)
+            if data.appointments.isEmpty {
+                AuxiliaryView(viewModel: .emptyDataModel(title: Labels.emptyAppointmentsTitle,
+                                                         subtitle: Labels.emptyAppointmentsSubtitle))
+            } else {
+                ForEach(data.appointments) { appointment in
+                    Button {
+                        self.onItemTapped(appointment.id)
+                    } label: {
+                        self.buildAppointmentView(appointment)
+                    }
                 }
             }
         }

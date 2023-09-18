@@ -58,6 +58,10 @@ struct KPIWidgetView: View {
     private enum Labels {
         static let retryButtonText = MKLocalizedString("widgets.kpi.buttons.retry.label",
                                                        comment: "Retry button label of the KPI widget")
+        static let emptyKPIsTitle = MKLocalizedString("widgets.kpis.empty.title",
+                                                      comment: "The title to show when there is no data in the kpi widget")
+        static let emptyKPIsSubtitle = MKLocalizedString("widgets.kpis.empty.subtitle",
+                                                      comment: "The subtitle to show when there is no data in the kpi widget")
     }
 
     private enum Constants {
@@ -74,6 +78,10 @@ struct KPIWidgetView: View {
     public var body: some View {
         ResultStateViewBuilder(result: self.result)
             .setErroredAction(ButtonData(label: Labels.retryButtonText, action: self.retry))
+            .setEmptyView {
+                AuxiliaryView(viewModel: .emptyDataModel(title: Labels.emptyKPIsTitle,
+                                                         subtitle: Labels.emptyKPIsSubtitle))
+            }
             .buildContent(self.buildContent)
             .task(id: self.shouldUpdate) {
                 guard self.shouldUpdate else { return }

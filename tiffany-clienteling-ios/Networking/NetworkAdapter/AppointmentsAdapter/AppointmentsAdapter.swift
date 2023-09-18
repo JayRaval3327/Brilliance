@@ -67,17 +67,12 @@ extension NetworkAdapter: AppointmentsAdapter {
     
     func getAvailableAdvisors(storeID: String) -> AnyPublisher<Result<MaisonKit.FieldOptions<MaisonKit.SelectedAvatar>, MaisonKit.ErrorDisplayable>, Error> {
         return Just(.success(FieldOptions(options: [])))
-        .delay(for: .seconds(1), scheduler: DispatchQueue.main)
-        .setFailureType(to: Error.self)
-        .eraseToAnyPublisher()
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
     }
     
     func getUnassignedAppointments(selectedFilters: MaisonKit.SelectedFilters) -> AnyPublisher<Result<MaisonKit.UnassignedAppointmentsList, MaisonKit.ErrorDisplayable>, Error> {
-        return Just(.success(UnassignedAppointmentsList(unassignedAppointments: [])))
-            .delay(for: .seconds(1), scheduler: DispatchQueue.main)
-            .setFailureType(to: Error.self)
-            .eraseToAnyPublisher()
-
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }
     
     func getAppointmentClientOutreachChannels(clientID: String,
@@ -92,22 +87,15 @@ extension NetworkAdapter: AppointmentsAdapter {
     }
     
     func createAppointmentInteraction(interaction: MaisonKit.OutreachInteractionCreation, appointmentID: String, context: MaisonKit.AppointmentActionOutreachContext) -> MaisonKit.VoidResultPublisher {
-        return Just(.success(()))
-            .setFailureType(to: Error.self)
-            .eraseToAnyPublisher()
+        return self.createInteraction(interaction: interaction)
     }
     
     func setAppointmentAttendance(appointmentID: String, didAttend: Bool) -> Future<Void, MaisonKit.ErrorDisplayable> {
-        return Future { promise in
-            promise(.success(()))
-        }
+        return Future { $0(.failure(ErrorDisplayable(NotImplementedError()))) }
     }
     
     func getUnassignedAndFutureAppointments() -> AnyPublisher<Result<MaisonKit.AppointmentsContainerDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        return Just(.success(AppointmentsContainerDisplayable(unassignedAppointments: [], futureAppointments: [])))
-        .delay(for: .seconds(1), scheduler: DispatchQueue.main)
-        .setFailureType(to: Error.self)
-        .eraseToAnyPublisher()
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }
     
     func getAppointments(selectedFilters: MaisonKit.SelectedFilters) -> AnyPublisher<Result<MaisonKit.AppointmentsList, MaisonKit.ErrorDisplayable>, Error> {
@@ -145,11 +133,11 @@ extension NetworkAdapter: AppointmentsAdapter {
     }
     
     func editAppointment(appointmentID: String, notes: String) -> Future<Void, MaisonKit.ErrorDisplayable> {
-        return Future { promise in
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                promise(.success(()))
-            }
-        }
+        let body = EditAppointmentEventBody(category: nil, clientId: nil, comments: notes, endTime: nil, startTime: nil, storeCode: nil, type: nil)
+        return self.networking.patchAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentID,
+                                                                            body: body)
+        .unwrapDefaultSuccessResponse()
+        .mapToFutureViewModel { _ in }
     }
      
      func createAppointment(data: BookAppointmentDisplayable) -> Future<String, ErrorDisplayable> {
@@ -218,7 +206,7 @@ extension NetworkAdapter: AppointmentsAdapter {
                                                                                            startTime: appointmentEvent.startTime.value,
                                                                                            endTime: appointmentEvent.endTime.value)),
                                                       notes: appointmentEvent.comments,
-                                                      isEditable: false,
+                                                      isEditable: true,
                                                       isCancellable: true,
                                                       isCancelled: false,
                                                       attendance: .unspecified)

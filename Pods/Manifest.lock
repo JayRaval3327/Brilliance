@@ -450,7 +450,7 @@ EXTERNAL SOURCES:
 
 CHECKOUT OPTIONS:
   MaisonKit:
-    :commit: c2bdb19eede1031ae06a75d571a886232e316f47
+    :commit: 5fcedaed9af194c11354949d436948bddcf77999
     :git: https://github.com/lvmh-clienteling/maisonkit
   Moya:
     :commit: 8afb23f670a197e113c10d37fbc1d7bead4678da
