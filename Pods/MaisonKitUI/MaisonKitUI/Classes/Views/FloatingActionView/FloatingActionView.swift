@@ -23,19 +23,16 @@ public struct FloatingActionView<Content: View>: View {
     }
 
     public var body: some View {
-        GeometryReader { proxy in
-            StylableGroup(StylistIdentifier.buildFullIdentifier(for: "fab", variant: self.variant)) {
-                VStack(spacing: 0) {
-                    Spacer()
-                    Divider(variant: "full")
-                    self.content()
-                        .readSize { newSize in
-                            self.contentSize = newSize
-                        }
-                        .padding(.bottom, proxy.safeAreaInsets.bottom)
-                        .style("background")
-                }
-            }.edgesIgnoringSafeArea( .bottom)
+        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "fab", variant: self.variant)) {
+            VStack(spacing: 0) {
+                Spacer()
+                Divider(variant: "full")
+                self.content()
+                    .readSize { newSize in
+                        self.contentSize = newSize
+                    }
+                    .style("background")
+            }
         }
     }
 }

@@ -103,7 +103,7 @@ struct TimelineView: View {
     @ViewBuilder
     private func buildSectionHeader(for timelineSection: TimelineDisplayable.Section) -> some View {
         TimelineSectionHeader(title: timelineSection.title)
-            .padding(.vertical, 5)
+            .padding(.vertical, 11)
             .id(timelineSection.id)
     }
 

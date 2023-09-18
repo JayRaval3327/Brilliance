@@ -200,7 +200,7 @@ private struct DetailsView: View {
     }
 }
 
-private struct VerticalLine: View {
+struct VerticalLine: View {
 
     private enum Constants {
         static let defaultWidth: CGFloat = 1

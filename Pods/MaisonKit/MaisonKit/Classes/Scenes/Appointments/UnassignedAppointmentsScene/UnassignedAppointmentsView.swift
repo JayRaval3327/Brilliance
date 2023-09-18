@@ -6,8 +6,6 @@ import StylableSwiftUI
 
 struct UnassignedAppointmentsView: View {
     private enum Labels {
-        static let unassignedCount = MKLocalizedString("unassigned-appointments.toolbar.appointments-count.title",
-                                                       comment: "The toolbar title for showing the unassigned appointments count in the unassigned appointments screen")
         static let filterTitle = MKLocalizedString("unassigned-appointments.toolbar.filter.button",
                                                    comment: "The text to show for the filter unassined appointments button in the unassigned appointments screen")
     }
@@ -30,40 +28,35 @@ struct UnassignedAppointmentsView: View {
 
     @ViewBuilder
     private func buildBody(displayable: TimelineDisplayable? = nil) -> some View {
-        MKList {
-            self.filterToolbar(itemcount: displayable?.sections.flatMap({$0.items}).count ?? 0)
-            TimelineView(timelineInfo: self.viewModel.timelineDisplayable,
-                         selectedFilters: .constant([]),
-                         filterTapped: { _ in },
-                         onSelectTimelineEntry: self.viewModel.onSelectTimelineEntry(_:))
-            .padding(.horizontal)
+        VStack {
+            self.filterToolbar(itemsCount: displayable?.sections.flatMap({$0.items}).count ?? 0)
+            MKList {
+                TimelineView(timelineInfo: self.viewModel.timelineDisplayable,
+                             selectedFilters: .constant([]),
+                             filterTapped: { _ in },
+                             onSelectTimelineEntry: self.viewModel.onSelectTimelineEntry(_:))
+                .padding(.horizontal)
+            }
         }
     }
     @ViewBuilder
-    private func filterToolbar(itemcount: Int) -> some View {
+    private func filterToolbar(itemsCount: Int) -> some View {
         ResultStateViewBuilder(result: self.viewModel.filters)
             .setLoadingView {
-                self.filterView(itemCount: 5)
+                self.filterView(itemsCount: 5)
             }
             .buildContent { _ in
-                self.filterView(itemCount: itemcount)
+                self.filterView(itemsCount: itemsCount)
             }
     }
 
     @ViewBuilder
-    private func filterView(itemCount: Int) -> some View {
-        Toolbar(content: {
-            HStack {
-                Text(String(format: String(format: Labels.unassignedCount, itemCount)))
-                    .style("title")
-                Spacer()
-                ToolbarButton(title: Labels.filterTitle,
-                              icon: .styledImage(identifier: "icon-filters"),
-                              onTap: self.viewModel.didTapFilter)
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-        }, variant: .search)
+    private func filterView(itemsCount: Int) -> some View {
+        SearchToolbar(title: String(format: AppointmentTimelineEntryLabels.unassignedCount, itemsCount)) {
+            ToolbarButton(title: Labels.filterTitle,
+                          icon: .styledImage(identifier: "icon-filters"),
+                          onTap: self.viewModel.didTapFilter)
+        }
         .addStyledRowDivider()
     }
 }

@@ -17,25 +17,27 @@ struct AvatarPickerView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Note(title: self.viewModel.noteTitle,
-                 subtitle: self.viewModel.noteSubtitle)
-            FormGroup {
-                FormField(showDivider: false) {
-                    FormTypeGroupGrid(numberOfColumns: Constants.numberOfColumns,
-                                      edgeInsets: EdgeInsets(vertical: 6, horizontal: 6),
-                                      itemAlignment: .top) {
-                        ForEach(self.viewModel.avatarData.indices, id: \.self) { index in
-                            self.createFormImage(from: self.viewModel.avatarData[index], accessibilityIdentifier: "avatar_\(index)")
+        MKList {
+            VStack(alignment: .leading, spacing: 16) {
+                Note(title: self.viewModel.noteTitle,
+                     subtitle: self.viewModel.noteSubtitle)
+                FormGroup {
+                    FormField(showDivider: false) {
+                        FormTypeGroupGrid(numberOfColumns: Constants.numberOfColumns,
+                                          edgeInsets: EdgeInsets(vertical: 6, horizontal: 6),
+                                          itemAlignment: .top) {
+                            ForEach(self.viewModel.avatarData.indices, id: \.self) { index in
+                                self.createFormImage(from: self.viewModel.avatarData[index], accessibilityIdentifier: "avatar_\(index)")
+                            }
                         }
                     }
+                    .style("background")
                 }
-                .style("background")
+                Spacer()
             }
-            Spacer()
+            .accessibilityIdentifier("avatars_container")
+            .padding()
         }
-        .accessibilityIdentifier("avatars_container")
-        .padding()
     }
 
     @ViewBuilder

@@ -32,7 +32,6 @@ struct AppointmentDetailsFormView: View {
     var body: some View {
         GenericForm.FormView(viewModel: self.viewModel)
             .accessibilityIdentifier("details_container")
-            .disabled(self.viewModel.isCancelled)
             .withNoticeText(text: self.viewModel.isCancelled ? Labels.appointmentCancelled : nil,
                             variant: "alert")
             .withNoticeText(text: self.viewModel.attendanceText,

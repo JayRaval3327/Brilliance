@@ -24,7 +24,7 @@ final class BookAppointmentViewController: StylableViewController<GenericForm.Fo
     }
 
     override var stylistSection: String? {
-        return "clients/create"
+        "appointments"
     }
 
     override func viewDidLoad() {
