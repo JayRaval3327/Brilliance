@@ -29,8 +29,8 @@ extension NetworkAdapter: HomeAdapter {
             }
     }
     
-    func getAppointmentsWidgetData(from appointments: AppointmentsWidget) -> [AppointmentWidgetItem] {
-        return appointments.map { event in
+    func getAppointmentsWidgetData(from appointments: AppointmentsWidget) -> MaisonKit.AppointmentsWidget {
+        let items = appointments.map { event in
             return AppointmentWidgetItem(id: event.id,
                                          startTime: event.startTime.value,
                                          endTime: event.endTime.value,
@@ -38,22 +38,28 @@ extension NetworkAdapter: HomeAdapter {
                                          advisor: event.advisor.name,
                                          tag: TagFactory(title: event.category?.rawValue ?? ""))
         }
+        return .init(title: String(format: Labels.appointmentsWidgetTitle, appointments.count),
+                     appointments: items)
     }
 
-    func buildNewsWidgetData(from news: NewsWidget) -> [NewsWidgetView.Item] {
+    func buildNewsWidgetData(from news: NewsWidget) -> [NewsWidgetItem] {
        return news.compactMap { news in
             guard let urlString = news.pictureUrl, let url = URL(string: urlString) else {
                 return nil
             }
-           return NewsWidgetView.Item(id: news.id, title: news.title, image: .url(url), content: news.content)
+           return NewsWidgetItem(id: news.id,
+                                 title: news.title,
+                                 image: .url(url),
+                                 content: news.content,
+                                 url: URL(string: "https://www.tiffany.com/")!)
         }
     }
-    func buildKPIWidgetData(from kpis: UserKpiWidget) -> [KPIWidgetView.Item] {
-        return kpis.compactMap { typedValue -> KPIWidgetView.Item? in
+    func buildKPIWidgetData(from kpis: UserKpiWidget) -> [KPIWidgetItem] {
+        return kpis.compactMap { typedValue -> KPIWidgetItem? in
             guard let number = typedValue.value as? NSNumber else { return nil }
             let title = NumberFormatter.default.string(from: number) ?? ""
-            return KPIWidgetView.Item(title: title,
-                                      subtitle: MKLocalizedStringOptional(typedValue.translationKey, comment: "") ?? "")
+            return KPIWidgetItem(title: title,
+                                 subtitle: MKLocalizedStringOptional(typedValue.translationKey, comment: "") ?? "")
         }
     }
 
@@ -107,9 +113,7 @@ extension NetworkAdapter: HomeAdapter {
                                 },
                                 storeCancellable: storeCancellable)
                            ),
-            .appointmentsWidget(data: MaisonKit.AppointmentsWidget(header: Labels.appointmentsWidgetTitle,
-                                                                   title: String(format: Labels.appointmentsWidgetTitle, widgets.appointments.count)),
-                                actionPerformer: actionPerformer,
+            .appointmentsWidget(actionPerformer: actionPerformer,
                                 handler: WidgetDataHandler(buildPublisher: { return self.appointmentsWidgetSubject.eraseToAnyPublisher() },
                                                            storeCancellable: storeCancellable)),
             .buildNewsWidget(title: Labels.newsHeaderTitle,
@@ -155,7 +159,7 @@ extension MenuAction {
 let imageSource = ImageSource.url(URL(string: "https://cloudfront-eu-central-1.images.arcpublishing.com/businessoffashion/ETB6UZHZU5B2DIR6MBHY2J3ZSE.jpg")!)
 let newsContent = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque et aliquet nulla. Morbi imperdiet neque vel vulputate ornare."
 
-let kpiItems: [KPIWidgetView.Item] = [.init(title: "487",
+let kpiItems: [KPIWidgetItem] = [.init(title: "487",
                                             subtitle: "10K Clients"),
                                       .init(title: "487",
                                             subtitle: "10K Clients"),
@@ -189,8 +193,9 @@ let kpiItems: [KPIWidgetView.Item] = [.init(title: "487",
 //    ]
 //}
 let newsItems = (0...3).map {
-    NewsWidgetView.Item(id: "\($0)",
-                        title: "Discover Global Client Lists",
-                        image: imageSource,
-                        content: newsContent)
+    NewsWidgetItem(id: "\($0)",
+                   title: "Discover Global Client Lists",
+                   image: imageSource,
+                   content: newsContent,
+                   url: URL(string: "https://google.com")!)
 }

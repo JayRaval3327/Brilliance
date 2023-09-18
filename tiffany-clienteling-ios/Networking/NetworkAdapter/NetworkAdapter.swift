@@ -23,6 +23,10 @@ final class NetworkAdapter {
     let clientListStore = IdentifiedAdapterStore<ClientListJSendSuccess, String>()
     let dashboardStore = IdentifiedAdapterStore<DashboardsV2, String>()
     var clientListStatusTask: Task<Void, Never>?
+    var appointmentsWidgetSubject = CurrentValueSubject<ResultState<MaisonKit.AppointmentsWidget, ErrorDisplayable>, Never>(.waiting)
+    var KPIsWidgetSubject = CurrentValueSubject<ResultState<[KPIWidgetItem], ErrorDisplayable>, Never>(.waiting)
+    var newsWidgetSubject = CurrentValueSubject<ResultState<[NewsWidgetItem], ErrorDisplayable>, Never>(.waiting)
+
     enum NetworkLabels {
         static let generalServerError = MKLocalizedString("general-server-error", comment: "General server error to show")
     }
