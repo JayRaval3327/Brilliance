@@ -8,14 +8,7 @@
 extension NetworkAdapter: AppointmentsAdapter {
     
     func getAppointmentStoreOptions() -> AnyPublisher<Result<MaisonKit.FieldOptions<MaisonKit.SelectionListItem>, MaisonKit.ErrorDisplayable>, Error> {
-        //        return self.networking.getAppointmentsV1AppointmentsTerritories(topicId: "")
-        //            .unwrapDefaultSuccessResponse()
-        //            .mapToResultViewModel { territories in
-        //                return territories.territories.map {
-        //                    SelectionListItem(id: $0.id, title: $0.name)
-        //                }
-        //            }
-                
+
                 let options = [SelectionListItem(id: "00001", title: "New York City - 57th Street")] // TODO: Remove hardcoded value
                 
                 return Just(.success(FieldOptions(options: options, defaultSelection: options.first)))
@@ -29,7 +22,7 @@ extension NetworkAdapter: AppointmentsAdapter {
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { channels in
                 let options = channels.channels.map {
-                    SelectionListItem(id: $0.key.rawValue, title: $0.label)
+                    SelectionListItem(id: $0.key.rawValue, title: MKLocalizedString($0.label, comment: $0.key.rawValue))
                 }
                 return FieldOptions(options: options)
             }
@@ -40,7 +33,7 @@ extension NetworkAdapter: AppointmentsAdapter {
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { topics in
                 let options = topics.topics.map {
-                    SelectionListItem(id: $0.id, title: $0.title)
+                    SelectionListItem(id: $0.id, title: MKLocalizedString($0.title, comment: $0.description ?? ""))
                 }
                 return FieldOptions(options: options)
             }
@@ -111,16 +104,6 @@ extension NetworkAdapter: AppointmentsAdapter {
             }
     }
     
-    func getAppointmentTypeOptions() -> AnyPublisher<[SelectionListItem], ErrorDisplayable> {
-        return self.networking.getAppointmentsV1AppointmentsChannels()
-            .unwrapDefaultSuccessResponse()
-            .mapToViewModel { channels in
-                return channels.channels.map {
-                    SelectionListItem(id: $0.key.rawValue, title: $0.label)
-                }
-            }
-    }
-    
     func cancelAppointment(appointmentID: String) -> Future<Void, ErrorDisplayable> {
         self.networking.appointmentControllerDelete(appointmentId: appointmentID)
             .unwrapDefaultSuccessResponse()
@@ -141,13 +124,13 @@ extension NetworkAdapter: AppointmentsAdapter {
     }
      
      func createAppointment(data: BookAppointmentDisplayable) -> Future<String, ErrorDisplayable> {
-         let appointmentEvent = CreateAppointmentEventBody(category: .celebration,
+         let appointmentEvent = CreateAppointmentEventBody(category: AppointmentEventCategory(rawValue: data.service.id),
                                                            clientId: data.clientID,
                                                            comments: data.notes,
                                                            endTime: ISO8601DateTime(value: data.date.slot.endTime),
                                                            startTime: ISO8601DateTime(value: data.date.slot.startTime),
                                                            storeCode: data.store.id,
-                                                           type: .inStoreAppointment)
+                                                           type: AppointmentEventType(rawValue: data.type.id))
 
          return self.networking.postAppointmentsV1Appointments(body: appointmentEvent)
              .handleEvents(receiveOutput: { [weak self] _ in

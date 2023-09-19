@@ -162,7 +162,7 @@ extension TimelineItemDisplayable {
     
     private static func buildAppointmentItem(appointment: TimelineAppointmentEntry) -> Self {
         switch appointment.channel {
-        case .call, .video:
+        case .call, .video, .virtualAppointment:
             return .consultationItem(id: appointment.id,
                                      filterId: .consultation,
                                      date: appointment.startTime.value,
@@ -171,7 +171,7 @@ extension TimelineItemDisplayable {
                                                           endTime: appointment.endTime.value),
                                      advisorName: appointment.advisor.name,
                                      storeName: appointment.territory.name)
-        case .people:
+        case .people, .inStoreAppointment:
             return .consultationItem(id: appointment.id,
                                      filterId: .consultation,
                                      date: appointment.startTime.value,
