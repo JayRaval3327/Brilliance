@@ -106,25 +106,35 @@ extension NetworkAdapter: HomeAdapter {
             .buildKPIWidget(title: Labels.kpiWidgetTitle,
                             handler: WidgetDataHandler(
                                 buildPublisher: { [weak self] in
-                                    guard let self else {
-                                        return Just(.failed(.emptyResult)).eraseToAnyPublisher()
-                                    }
+                                    guard let self else { return Just(.failed(.emptyResult)).eraseToAnyPublisher() }
                                     return self.KPIsWidgetSubject.eraseToAnyPublisher()
                                 },
-                                storeCancellable: storeCancellable)
+                                storeCancellable: storeCancellable
+                            )
                            ),
             .appointmentsWidget(actionPerformer: actionPerformer,
-                                handler: WidgetDataHandler(buildPublisher: { return self.appointmentsWidgetSubject.eraseToAnyPublisher() },
-                                                           storeCancellable: storeCancellable)),
+                                handler: WidgetDataHandler(
+                                    buildPublisher: { [weak self] in
+                                        guard let self else { return Just(.failed(.emptyResult)).eraseToAnyPublisher() }
+                                        return self.appointmentsWidgetSubject.eraseToAnyPublisher()
+                                    },
+                                    storeCancellable: storeCancellable
+                                )
+                               ),
             .buildNewsWidget(title: Labels.newsHeaderTitle,
-                             handler: WidgetDataHandler(buildPublisher: { return self.newsWidgetSubject.eraseToAnyPublisher() },
-                                                        storeCancellable: storeCancellable))
+                             handler: WidgetDataHandler(
+                                buildPublisher: { [weak self] in
+                                    guard let self else { return Just(.failed(.emptyResult)).eraseToAnyPublisher() }
+                                    return self.newsWidgetSubject.eraseToAnyPublisher()
+                                },
+                                storeCancellable: storeCancellable
+                             )
+                            )
         ]
     }
 
     private enum Labels {
         static let newsHeaderTitle = MKLocalizedString("home.widgets.news.title",
-                                                       defaultValue: "What's new in brilliance",
                                                        comment: "The title for the news widget")
         static let kpiWidgetTitle = MKLocalizedString("home.widgets.kpis.title",
                                                       comment: "The title for the KPI widget")
@@ -154,48 +164,4 @@ extension MenuAction {
     static let openAppointments = MenuAction(localizedTitle: "Appointments") { _ in
         AppointmentsRouteDescriptor()
     }
-}
-
-let imageSource = ImageSource.url(URL(string: "https://cloudfront-eu-central-1.images.arcpublishing.com/businessoffashion/ETB6UZHZU5B2DIR6MBHY2J3ZSE.jpg")!)
-let newsContent = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque et aliquet nulla. Morbi imperdiet neque vel vulputate ornare."
-
-let kpiItems: [KPIWidgetItem] = [.init(title: "487",
-                                            subtitle: "10K Clients"),
-                                      .init(title: "487",
-                                            subtitle: "10K Clients"),
-                                      .init(title: "487",
-                                            subtitle: "10K Clients") ]
-//func placeHolders(actionPerformer: @escaping (ActionType) -> Void,
-//                  storeCancellable: @escaping (AnyCancellable) -> Void) -> [HomeDisplayable.Widget] {
-//    return [
-//        .buildKPIWidget(title: "Your Last 7 days Activity",
-//                        handler: .init(publisher: Just(.found(kpiItems)),
-//                                       storeCancellable: storeCancellable)),
-//        .appointmentsWidget(
-//            data: .init(
-//                header: "2 Appointments Today",
-//                title: "2 Appointments Today"
-//            ),
-//            actionPerformer: actionPerformer,
-//            handler: .init(publisher: Just(.found([
-//                .init(id: UUID().uuidString,
-//                      startTime: .now,
-//                      endTime: Calendar.current.date(byAdding: .minute, value: 30, to: .now)!,
-//                      subtitle: "In Store Appointemnt",
-//                      advisor: "In Store Appointemnt",
-//                      tag: TagFactory(title: "SERVICES"))
-//            ])), storeCancellable: storeCancellable)
-//        ),
-//        .buildNewsWidget(
-//            title: "What's New in Brilliance?",
-//            handler: .init(publisher: Just(.found(newsItems)), storeCancellable: storeCancellable)
-//        )
-//    ]
-//}
-let newsItems = (0...3).map {
-    NewsWidgetItem(id: "\($0)",
-                   title: "Discover Global Client Lists",
-                   image: imageSource,
-                   content: newsContent,
-                   url: URL(string: "https://google.com")!)
 }
