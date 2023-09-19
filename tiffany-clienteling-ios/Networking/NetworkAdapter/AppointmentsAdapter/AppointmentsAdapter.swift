@@ -109,17 +109,26 @@ extension NetworkAdapter: AppointmentsAdapter {
             .unwrapDefaultSuccessResponse()
             .handleEvents(receiveOutput: { [weak self] _ in
                 self?.updateAppointments()
+                self?.updateAppointmentDetails(for: appointmentID)
             })
-            .mapToFutureViewModel { _ in
-                
-            }
+            .mapToFutureViewModel { }
     }
     
     func editAppointment(appointmentID: String, notes: String) -> Future<Void, MaisonKit.ErrorDisplayable> {
-        let body = EditAppointmentEventBody(category: nil, clientId: nil, comments: notes, endTime: nil, startTime: nil, storeCode: nil, type: nil)
+        let body = EditAppointmentEventBody(appointmentAttendanceStatus: .unspecified,
+                                            category: nil,
+                                            clientId: nil,
+                                            comments: notes,
+                                            endTime: nil,
+                                            startTime: nil,
+                                            storeCode: nil,
+                                            type: nil)
         return self.networking.patchAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentID,
                                                                             body: body)
         .unwrapDefaultSuccessResponse()
+        .handleEvents(receiveOutput: { [weak self] in
+            self?.updateAppointmentDetails(for: appointmentID)
+        })
         .mapToFutureViewModel { _ in }
     }
      
@@ -168,31 +177,33 @@ extension NetworkAdapter: AppointmentsAdapter {
      }
      
      func getAppointmentDetails(appointmentID: String) -> AnyPublisher<Result<AppointmentDetailsDisplayable, ErrorDisplayable>, Error> {
-         
-         return self.networking.appointmentFindOne(appointmentId: appointmentID)
-             .unwrapDefaultSuccessResponse()
-             .mapToResultViewModel { appointmentEvent in
-                 return AppointmentDetailsDisplayable(id: appointmentEvent.id,
-                                                      clientID: appointmentEvent.client?.id ?? "",
-                                                      clientName: appointmentEvent.client?.name ?? "",
-                                                      advisor: SelectedAvatar(id: appointmentEvent.advisor.id,
-                                                                              name: appointmentEvent.advisor.name,
-                                                                              imageURL: nil),
-                                                      store: SelectionListItem(id: appointmentEvent.store?.code ?? "",
-                                                                               title: appointmentEvent.store?.name ?? ""),
-                                                      type: SelectionListItem(id: appointmentEvent.type?.rawValue ?? "",
-                                                                              title: appointmentEvent.type?.rawValue ?? ""),
-                                                      service: SelectionListItem(id: appointmentEvent.category?.rawValue ?? "",
-                                                                                 title: appointmentEvent.category?.rawValue ?? ""),
-                                                      date: DateAndSlot(date: appointmentEvent.startTime.value,
-                                                                        slot: CalendarSlot(id: UUID().uuidString,
-                                                                                           startTime: appointmentEvent.startTime.value,
-                                                                                           endTime: appointmentEvent.endTime.value)),
-                                                      notes: appointmentEvent.comments,
-                                                      isEditable: true,
-                                                      isCancellable: true,
-                                                      isCancelled: false,
-                                                      attendance: .unspecified)
+         return self.updateAppointmentDetails(for: appointmentID)
+             .mapToResultViewModel { response in
+                 switch response {
+                 case .success(let appointmentEvent):
+                     return AppointmentDetailsDisplayable(id: appointmentEvent.id,
+                                                          clientID: appointmentEvent.client?.id ?? "",
+                                                          clientName: appointmentEvent.client?.name ?? "",
+                                                          advisor: SelectedAvatar(id: appointmentEvent.advisor.id,
+                                                                                  name: appointmentEvent.advisor.name,
+                                                                                  imageURL: nil),
+                                                          store: SelectionListItem(id: appointmentEvent.store?.code ?? "",
+                                                                                   title: appointmentEvent.store?.name ?? ""),
+                                                          type: SelectionListItem(id: appointmentEvent.type?.rawValue ?? "",
+                                                                                  title: appointmentEvent.type?.rawValue ?? ""),
+                                                          service: SelectionListItem(id: appointmentEvent.category?.rawValue ?? "",
+                                                                                     title: appointmentEvent.category?.rawValue ?? ""),
+                                                          date: DateAndSlot(date: appointmentEvent.startTime.value,
+                                                                            slot: CalendarSlot(id: UUID().uuidString,
+                                                                                               startTime: appointmentEvent.startTime.value,
+                                                                                               endTime: appointmentEvent.endTime.value)),
+                                                          notes: appointmentEvent.comments,
+                                                          isEditable: true,
+                                                          isCancellable: true,
+                                                          isCancelled: false,
+                                                          attendance: .unspecified)
+                 case .failure(let error): throw error
+                 }
              }
      }
 
@@ -283,4 +294,14 @@ extension NetworkAdapter: AppointmentsAdapter {
              isCancelled: isCancelled,
              attendance: attendance)
      }
+    
+    @discardableResult
+    func updateAppointmentDetails(for appointmentID: String) -> AnyPublisher<Result<AppointmentEventV2, ErrorDisplayable>, Never> {
+        let publisher = self.networking
+            .appointmentFindOne(appointmentId: appointmentID)
+            .unwrapDefaultSuccessResponse()
+            .map { $0 }
+
+        return self.appointmentDetailsStore.update(objectID: appointmentID, from: publisher)
+    }
  }
