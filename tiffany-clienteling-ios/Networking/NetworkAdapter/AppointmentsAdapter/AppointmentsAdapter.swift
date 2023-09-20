@@ -12,7 +12,7 @@ extension NetworkAdapter: AppointmentsAdapter {
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { response in
                 let options = response.data.result.stores?.map {
-                    SelectionListItem(id: $0.id, title: $0.name)
+                    SelectionListItem(id: $0.code, title: $0.name)
                 } ?? []
                 return FieldOptions(options: options, defaultSelection: options.first)
             }
