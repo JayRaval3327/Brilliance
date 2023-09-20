@@ -473,7 +473,7 @@
 		930098125B9E3B20FD852E13 /* TransactionV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4E08EFE9B5F31CA7BBFC6D0 /* TransactionV2.swift */; };
 		934D0872664DAC9B309F3331 /* NewslettersControllerFindAllV2OperationResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = D163612A15B2E32AA80AF5DD /* NewslettersControllerFindAllV2OperationResponse.swift */; };
 		935852352AA8FAD400F73AD1 /* asset+format.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935852342AA8FAD400F73AD1 /* asset+format.swift */; };
-		936098632A7D44CC00C01060 /* MultilineTextField2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 936098622A7D44CC00C01060 /* MultilineTextField2.swift */; };
+		936098632A7D44CC00C01060 /* BoldMultilineTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 936098622A7D44CC00C01060 /* BoldMultilineTextField.swift */; };
 		93859FC62A9B150700F96F46 /* OpportunitiesAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93859FC52A9B150700F96F46 /* OpportunitiesAdapter.swift */; };
 		9385A2D02A9B15A200F96F46 /* DateFormatter+ISO8601.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93859FC92A9B15A100F96F46 /* DateFormatter+ISO8601.swift */; };
 		9385A2D12A9B15A200F96F46 /* KeyedDecodingContainer+mkDecode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93859FCA2A9B15A100F96F46 /* KeyedDecodingContainer+mkDecode.swift */; };
@@ -1535,7 +1535,7 @@
 		92E97CFF4C6760133320AD5C /* UpdateConnectLinkBody.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UpdateConnectLinkBody.swift; sourceTree = "<group>"; };
 		935313B51F517A50C32BA8DB /* ProductsControllerScanProductBySKU.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProductsControllerScanProductBySKU.swift; sourceTree = "<group>"; };
 		935852342AA8FAD400F73AD1 /* asset+format.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "asset+format.swift"; sourceTree = "<group>"; };
-		936098622A7D44CC00C01060 /* MultilineTextField2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultilineTextField2.swift; sourceTree = "<group>"; };
+		936098622A7D44CC00C01060 /* BoldMultilineTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoldMultilineTextField.swift; sourceTree = "<group>"; };
 		93859FC52A9B150700F96F46 /* OpportunitiesAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesAdapter.swift; sourceTree = "<group>"; };
 		93859FC92A9B15A100F96F46 /* DateFormatter+ISO8601.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "DateFormatter+ISO8601.swift"; sourceTree = "<group>"; };
 		93859FCA2A9B15A100F96F46 /* KeyedDecodingContainer+mkDecode.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "KeyedDecodingContainer+mkDecode.swift"; sourceTree = "<group>"; };
@@ -3266,7 +3266,7 @@
 			isa = PBXGroup;
 			children = (
 				F202E9C72A2361AF0005C741 /* MultilineTextField.swift */,
-				936098622A7D44CC00C01060 /* MultilineTextField2.swift */,
+				936098622A7D44CC00C01060 /* BoldMultilineTextField.swift */,
 				F202E9C82A2361AF0005C741 /* OutreachMessageFormView.swift */,
 				F202E9C92A2361AF0005C741 /* KeyboardAdaptive.swift */,
 				F202E9CA2A2361AF0005C741 /* BackgroundScrollViewModifier.swift */,
@@ -4413,7 +4413,7 @@
 				F2E5D1782A309F7F0000604D /* FormSchema+formFieldsAsDynamicData.swift in Sources */,
 				F2CC81D32A2F51AE0030DC17 /* NotesAndPreferencesViewModel.swift in Sources */,
 				F202E9FE2A2361AF0005C741 /* LanguageSelectionViewController.swift in Sources */,
-				936098632A7D44CC00C01060 /* MultilineTextField2.swift in Sources */,
+				936098632A7D44CC00C01060 /* BoldMultilineTextField.swift in Sources */,
 				93B213042A6EBCFD00FADC18 /* OpportunitiyProductsView.swift in Sources */,
 				F237E7162A3F6059004A275D /* ListStatView.swift in Sources */,
 				F286E9EE2A08E8280027F965 /* Publisher+Async.swift in Sources */,
