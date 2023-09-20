@@ -49,6 +49,13 @@ struct TextView: UIViewRepresentable {
  
     @Binding var text: String
     @EnvironmentObject private var styleContainer: UIKitStyleContainer
+    private var isInputtingMultistageCharacter = false
+    
+    init(text: Binding<String>, isInputtingMultistageCharacter: Bool = false) {
+        self._text = text
+        self.isInputtingMultistageCharacter = isInputtingMultistageCharacter
+    }
+    
     func makeUIView(context: Context) -> UITextView {
         let textView = UITextView()
         textView.delegate = context.coordinator
@@ -57,10 +64,34 @@ struct TextView: UIViewRepresentable {
     }
  
     func updateUIView(_ textView: UITextView, context: Context) {
-        let boldText = text.components(separatedBy: " ")
-            .map { makeBoldIfNeeded(word: $0) }
-            .joined(with: " ")
-        textView.attributedText = boldText
+        if !isInputtingMultistageCharacter {
+            let boldText = text.components(separatedBy: " ")
+                .map { makeBoldIfNeeded(word: $0) }
+                .joined(with: " ")
+            textView.attributedText = boldText
+            textView.selectedRange = textView.selectedRange
+        }
+    }
+    
+    func makeCoordinator() -> Coordinator {
+        Coordinator(self)
+    }
+    
+    class Coordinator: NSObject, UITextViewDelegate {
+        var parent: TextView
+
+        init(_ parent: TextView) {
+            self.parent = parent
+        }
+
+        func textViewDidChange(_ textView: UITextView) {
+            if textView.markedTextRange != nil {
+                parent.isInputtingMultistageCharacter = true
+            } else {
+                parent.isInputtingMultistageCharacter = false
+                parent.text = textView.text
+            }
+        }
     }
     
     private func makeBoldIfNeeded(word: String) -> NSMutableAttributedString {
@@ -70,23 +101,7 @@ struct TextView: UIViewRepresentable {
         return NSMutableAttributedString(string: word, attributes: attributes)
     }
     
-    func makeCoordinator() -> Coordinator {
-        Coordinator($text)
-    }
-     
-    class Coordinator: NSObject, UITextViewDelegate {
-        var text: Binding<String>
-     
-        init(_ text: Binding<String>) {
-            self.text = text
-        }
-     
-        func textViewDidChange(_ textView: UITextView) {
-            self.text.wrappedValue = textView.text
-        }
-    }
-    
-    func isPlaceHolder(_ text: String) -> Bool {
+    private func isPlaceHolder(_ text: String) -> Bool {
         return text.range(of: "([A-Z]_[A-Z])", options: .regularExpression) != nil
     }
 }
