@@ -10,7 +10,5 @@ import Foundation
 enum AppointmentAttendanceStatus: String, Codable, Equatable, CaseIterable {
     case didAttend = "didAttend"
     case didNotAttend = "didNotAttend"
-    case unspecified = "unspecified"
-    case expired = "expired"
     case notStarted = "notStarted"
 }

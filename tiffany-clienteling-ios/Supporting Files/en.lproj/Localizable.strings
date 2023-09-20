@@ -24,6 +24,8 @@
 "alert-presenter.no-button.title" = "No";
 /* the alert yes button to show when presenting an alert */
 "alert-presenter.yes-button.title" = "Yes";
+/* Title for appointment form service field */
+"appointment-form.field.service.title" = "appointment-form.field.service.title";
 /* The subtitle for the checkbox in the asset selection view */
 "asset-selection.check-box.subtitle" = "Send your message without any imagery attached";
 /* The title for the checkbox in the asset selection view */

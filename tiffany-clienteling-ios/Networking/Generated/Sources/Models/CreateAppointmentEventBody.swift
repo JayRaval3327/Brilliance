@@ -17,7 +17,7 @@ struct CreateAppointmentEventBody: Codable, Equatable {
     let startTime: ISO8601DateTimeString?
     /// Store id
     let storeCode: String?
-    let type: AppointmentEventType?
+    let type: ChannelKey?
 
     enum CodingKeys: String, CodingKey {
         case category = "category"
@@ -29,7 +29,7 @@ struct CreateAppointmentEventBody: Codable, Equatable {
         case type = "type"
     }
 
-    init(category: AppointmentEventCategory? = nil, clientId: String? = nil, comments: String? = nil, endTime: ISO8601DateTimeString? = nil, startTime: ISO8601DateTimeString? = nil, storeCode: String? = nil, type: AppointmentEventType? = nil) {
+    init(category: AppointmentEventCategory? = nil, clientId: String? = nil, comments: String? = nil, endTime: ISO8601DateTimeString? = nil, startTime: ISO8601DateTimeString? = nil, storeCode: String? = nil, type: ChannelKey? = nil) {
         self.category = category
         self.clientId = clientId
         self.comments = comments
@@ -47,6 +47,6 @@ struct CreateAppointmentEventBody: Codable, Equatable {
         self.endTime = try container.mkDecodeIfPresent(ISO8601DateTimeString.self, forKey: .endTime)
         self.startTime = try container.mkDecodeIfPresent(ISO8601DateTimeString.self, forKey: .startTime)
         self.storeCode = try container.mkDecodeIfPresent(String.self, forKey: .storeCode)
-        self.type = try container.mkDecodeIfPresent(AppointmentEventType.self, forKey: .type)
+        self.type = try container.mkDecodeIfPresent(ChannelKey.self, forKey: .type)
     }
 }

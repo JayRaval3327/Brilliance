@@ -28,9 +28,15 @@ extension ClientListDisplayable {
             if let status = iClientList.status, status != .generated {
                 return Labels.listIsBeingGeneratedErrorTitle
             }
-            return iClientList.header.lastModified.map {
-                String(format: Labels.lastModifiedDateString, $0.value.formatted(date: .abbreviated, time: .omitted))
+            var header = iClientList.header.description
+            let dateModifiedText = iClientList.header.lastModified.map { String(format: Labels.lastModifiedDateString, $0.value.formatted(date: .abbreviated, time: .omitted)) }
+            if let dateModifiedText {
+                if let header {
+                    return header + "\n" + dateModifiedText
+                }
+                return dateModifiedText
             }
+            return header
         }()
         let imageURL = iClientList.header.imageURL
         let listType = listType ?? iClientList.header.listType
@@ -106,10 +112,8 @@ extension ClientListDisplayable {
     init(_ clientList: ClientList, listType: ListType? = nil) {
         let id = clientList.id
         let title = MKLocalizedString(clientList.header.title, comment: "")
-        let header = clientList.header.lastModified.map { String(format: Labels.lastModifiedDateString, $0.value.formatted(date: .abbreviated, time: .omitted)) }
         let backgroundImage = clientList.header.imageURL.map { ImageSource.url($0) } ?? .disk(name: "list-placeholder")
         let listInfo = ListInfo(title: title,
-//                                header: header,
                                 subtitle: nil,
                                 backgroundImage: clientList.listLevel == .personal ? nil : backgroundImage,
                                 context: clientList.header.listType == ._static ? .static : .dynamic,

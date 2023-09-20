@@ -170,7 +170,7 @@ extension TimelineItemDisplayable {
                                      timeRange: TimeRange(startTime: appointment.startTime.value,
                                                           endTime: appointment.endTime.value),
                                      advisorName: appointment.advisor.name,
-                                     storeName: appointment.territory.name)
+                                     storeName: appointment.store?.name)
         case .people, .inStoreAppointment:
             return .consultationItem(id: appointment.id,
                                      filterId: .consultation,
@@ -179,7 +179,7 @@ extension TimelineItemDisplayable {
                                      timeRange: TimeRange(startTime: appointment.startTime.value,
                                                           endTime: appointment.endTime.value),
                                      advisorName: appointment.advisor.name,
-                                     storeName: appointment.territory.name)
+                                     storeName: appointment.store?.name)
         }
     }
     
@@ -210,7 +210,7 @@ extension TimelineItemDisplayable {
                                        filterId: .opportunity,
                                        date: opportunity.closeDate.value,
                                        title: "\(Labels.opportunityItemTitle): \(opportunity.title)",
-                                       footer: opportunity.clientName,
+                                       footer: opportunity.client?.name,
                                        tag: opportunity.stageName,
                                        tagVariant: "highlighted",
                                        mediaItems: products,

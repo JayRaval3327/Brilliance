@@ -519,6 +519,43 @@
         ]
       }
     },
+    "/appointments/v1/appointments/{appointmentId}/attendance/{didAttend}": {
+      "patch": {
+        "summary": "Set appointment attendance status",
+        "description": "Set appointment attendance status",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AppointmentIdPathParam"
+          },
+          {
+            "name": "didAttend",
+            "description": "The appointment attendance status",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContentResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Appointments"
+        ]
+      }
+    },
     "/client360/v1/clients/{clientId}/header": {
       "get": {
         "operationId": "ClientsController_findHeaderOne",
@@ -6349,6 +6386,8 @@
         "type": "string",
         "description": "Identifier key of the channel",
         "enum": [
+          "In-Store Appointment",
+          "Virtual Appointment",
           "Call",
           "Video",
           "People"
@@ -6721,7 +6760,7 @@
             "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
           "type": {
-            "$ref": "#/components/schemas/AppointmentEventType"
+            "$ref": "#/components/schemas/ChannelKey"
           },
           "comments": {
             "type": "string",
@@ -6729,13 +6768,29 @@
           },
           "category": {
             "$ref": "#/components/schemas/AppointmentEventCategory"
+          },
+          "appointmentAttendanceStatus": {
+            "$ref": "#/components/schemas/AppointmentAttendanceStatus"
+          },
+          "isEditable": {
+            "type": "boolean",
+            "description": "Whether the user is allowed do edit the appointment or not",
+            "example": true
+          },
+          "isCancelled": {
+            "type": "boolean",
+            "description": "Whether the appointment is cancelled or not",
+            "example": true
           }
         },
         "required": [
           "id",
           "advisor",
           "startTime",
-          "endTime"
+          "endTime",
+          "appointmentAttendanceStatus",
+          "isCancelled",
+          "isEditable"
         ]
       },
       "AppointmentEventDetail": {
@@ -6761,7 +6816,7 @@
             "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
           "type": {
-            "$ref": "#/components/schemas/AppointmentEventType"
+            "$ref": "#/components/schemas/ChannelKey"
           },
           "comments": {
             "type": "string",
@@ -6774,6 +6829,14 @@
             "type": "boolean",
             "description": "Whether the user is allowed do edit the appointment or not",
             "example": true
+          },
+          "appointmentAttendanceStatus": {
+            "$ref": "#/components/schemas/AppointmentAttendanceStatus"
+          },
+          "isCancelled": {
+            "type": "boolean",
+            "description": "Whether the appointment is cancelled or not",
+            "example": true
           }
         },
         "required": [
@@ -6781,7 +6844,9 @@
           "advisor",
           "startTime",
           "endTime",
-          "isEditable"
+          "isEditable",
+          "isCancelled",
+          "appointmentAttendanceStatus"
         ]
       },
       "AppointmentEventClient": {
@@ -6846,6 +6911,14 @@
           {
             "type": "object",
             "minProperties": 1
+          },
+          {
+            "type": "object",
+            "properties": {
+              "appointmentAttendanceStatus": {
+                "$ref": "#/components/schemas/AppointmentAttendanceStatus"
+              }
+            }
           }
         ]
       },
@@ -6861,7 +6934,7 @@
             "description": "Store id"
           },
           "type": {
-            "$ref": "#/components/schemas/AppointmentEventType"
+            "$ref": "#/components/schemas/ChannelKey"
           },
           "comments": {
             "type": "string",
@@ -6878,14 +6951,6 @@
           }
         }
       },
-      "AppointmentEventType": {
-        "type": "string",
-        "description": "Appointment type",
-        "enum": [
-          "In-Store Appointment",
-          "Virtual Appointment"
-        ]
-      },
       "AppointmentEventCategory": {
         "type": "string",
         "description": "Appointment type",
@@ -6894,6 +6959,15 @@
           "Services",
           "Celebration",
           "Sales_L&E"
+        ]
+      },
+      "AppointmentAttendanceStatus": {
+        "type": "string",
+        "description": "Appointment attendance status",
+        "enum": [
+          "didAttend",
+          "didNotAttend",
+          "notStarted"
         ]
       },
       "PicklistOptionsItem": {
@@ -7626,11 +7700,27 @@
           "channel": {
             "$ref": "#/components/schemas/ChannelKey"
           },
-          "territory": {
-            "$ref": "#/components/schemas/AppointmentTerritory"
+          "store": {
+            "$ref": "#/components/schemas/Store"
           },
           "advisor": {
             "$ref": "#/components/schemas/Advisor"
+          },
+          "category": {
+            "$ref": "#/components/schemas/AppointmentEventCategory"
+          },
+          "appointmentAttendanceStatus": {
+            "$ref": "#/components/schemas/AppointmentAttendanceStatus"
+          },
+          "isEditable": {
+            "type": "boolean",
+            "description": "Whether the user is allowed do edit the appointment or not",
+            "example": true
+          },
+          "isCancelled": {
+            "type": "boolean",
+            "description": "Whether the appointment is cancelled or not",
+            "example": true
           }
         },
         "required": [
@@ -7639,8 +7729,10 @@
           "startTime",
           "endTime",
           "channel",
-          "territory",
-          "advisor"
+          "advisor",
+          "appointmentAttendanceStatus",
+          "isCancelled",
+          "isEditable"
         ]
       },
       "TimelineNpsEntry": {
@@ -10237,6 +10329,11 @@
             "type": "string",
             "description": "Translation key representing the form page subtitle"
           },
+          "pageDisclaimer": {
+            "type": "object",
+            "$ref": "#/components/schemas/FormSchemaDisclaimer",
+            "description": "Disclaimer message like info or alert referring to the page content"
+          },
           "skippable": {
             "type": "boolean",
             "description": "Inform if a page is skippable, meaning that all the fields on this page are optional or already pre-populated."
@@ -10251,6 +10348,22 @@
         "required": [
           "pageId",
           "sections"
+        ]
+      },
+      "FormSchemaDisclaimer": {
+        "type": "object",
+        "properties": {
+          "titleTranslationKey": {
+            "type": "string",
+            "description": "Title of the disclaimer"
+          },
+          "subtitleTranslationKey": {
+            "type": "string",
+            "description": "Subtitle of the disclaimer"
+          }
+        },
+        "required": [
+          "subtitleTranslationKey"
         ]
       },
       "FormSchemaSection": {
@@ -11529,6 +11642,9 @@
           "description": {
             "type": "string"
           },
+          "createable": {
+            "type": "boolean"
+          },
           "records": {
             "type": "array",
             "items": {
@@ -11538,7 +11654,8 @@
         },
         "required": [
           "records",
-          "recordTypeId"
+          "recordTypeId",
+          "createable"
         ]
       },
       "ClientPreferencesTabSectionRecord": {
@@ -11546,6 +11663,9 @@
         "properties": {
           "title": {
             "type": "string"
+          },
+          "editable": {
+            "type": "boolean"
           },
           "recordId": {
             "type": "string"
@@ -11560,7 +11680,8 @@
         "required": [
           "recordId",
           "values",
-          "title"
+          "title",
+          "editable"
         ]
       },
       "UnassignedTags": {
@@ -16578,6 +16699,12 @@
           },
           "user": {
             "$ref": "#/components/schemas/User"
+          },
+          "stores": {
+            "items": {
+              "$ref": "#/components/schemas/UserInfoStore"
+            },
+            "type": "array"
           },
           "signature": {
             "type": "string",

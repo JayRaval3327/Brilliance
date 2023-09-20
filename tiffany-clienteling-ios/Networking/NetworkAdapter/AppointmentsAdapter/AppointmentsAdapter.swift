@@ -8,13 +8,14 @@
 extension NetworkAdapter: AppointmentsAdapter {
     
     func getAppointmentStoreOptions() -> AnyPublisher<Result<FieldOptions<SelectionListItem>, ErrorDisplayable>, Error> {
-
-                let options = [SelectionListItem(id: "00001", title: "New York City - 57th Street")] // TODO: Remove hardcoded value
-                
-                return Just(.success(FieldOptions(options: options, defaultSelection: options.first)))
-                .delay(for: .seconds(1), scheduler: DispatchQueue.main)
-                .setFailureType(to: Error.self)
-                .eraseToAnyPublisher()
+        return self.networking.usersControllerFindCurrent()
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { response in
+                let options = response.data.result.stores?.map {
+                    SelectionListItem(id: $0.id, title: $0.name)
+                } ?? []
+                return FieldOptions(options: options, defaultSelection: options.first)
+            }
     }
     
     func getAppointmentTypeOptions(storeID: String) -> AnyPublisher<Result<FieldOptions<SelectionListItem>, ErrorDisplayable>, Error> {
@@ -84,7 +85,10 @@ extension NetworkAdapter: AppointmentsAdapter {
     }
     
     func setAppointmentAttendance(appointmentID: String, didAttend: Bool) -> Future<Void, ErrorDisplayable> {
-        return Future { $0(.failure(ErrorDisplayable(NotImplementedError()))) }
+        return self.networking.patchAppointmentsV1AppointmentsAppointmentIdAttendanceDidAttend(appointmentId: appointmentID,
+                                                                                               didAttend: didAttend)
+        .unwrapDefaultSuccessResponse()
+        .mapToFutureViewModel { _ in }
     }
     
     func getUnassignedAndFutureAppointments() -> AnyPublisher<Result<AppointmentsContainerDisplayable, ErrorDisplayable>, Error> {
@@ -115,14 +119,16 @@ extension NetworkAdapter: AppointmentsAdapter {
     }
     
     func editAppointment(appointmentID: String, notes: String) -> Future<Void, ErrorDisplayable> {
-        let body = EditAppointmentEventBody(appointmentAttendanceStatus: .unspecified,
-                                            category: nil,
-                                            clientId: nil,
-                                            comments: notes,
-                                            endTime: nil,
-                                            startTime: nil,
-                                            storeCode: nil,
-                                            type: nil)
+        let body = EditAppointmentEventBody(
+            appointmentAttendanceStatus: nil,
+            category: nil,
+            clientId: nil,
+            comments: notes,
+            endTime: nil,
+            startTime: nil,
+            storeCode: nil,
+            type: nil
+        )
         return self.networking.patchAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentID,
                                                                             body: body)
         .unwrapDefaultSuccessResponse()
@@ -139,7 +145,7 @@ extension NetworkAdapter: AppointmentsAdapter {
                                                            endTime: ISO8601DateTime(value: data.date.slot.endTime),
                                                            startTime: ISO8601DateTime(value: data.date.slot.startTime),
                                                            storeCode: data.store.id,
-                                                           type: AppointmentEventType(rawValue: data.type.id))
+                                                           type: ChannelKey(rawValue: data.type.id))
 
          return self.networking.postAppointmentsV1Appointments(body: appointmentEvent)
              .handleEvents(receiveOutput: { [weak self] _ in
@@ -268,9 +274,22 @@ private extension AppointmentDetailsDisplayable {
                                                        startTime: appointmentEvent.startTime.value,
                                                        endTime: appointmentEvent.endTime.value)),
                   notes: appointmentEvent.comments,
-                  isEditable: true,
-                  isCancellable: true,
-                  isCancelled: false,
-                  attendance: .unspecified)
+                  isEditable: appointmentEvent.isEditable,
+                  isCancellable: appointmentEvent.isEditable,
+                  isCancelled: appointmentEvent.isCancelled,
+                  attendance: AppointmentAttendance(from: appointmentEvent.appointmentAttendanceStatus))
+    }
+}
+
+extension AppointmentAttendance {
+    init(from status: AppointmentAttendanceStatus) {
+        switch status {
+        case .didAttend:
+            self = .didAttend
+        case .didNotAttend:
+            self = .didNotAttend
+        case .notStarted:
+            self = .notStarted
+        }
     }
 }
