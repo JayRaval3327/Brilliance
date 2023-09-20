@@ -519,6 +519,43 @@
         ]
       }
     },
+    "/appointments/v1/appointments/{appointmentId}/attendance/{didAttend}": {
+      "patch": {
+        "summary": "Set appointment attendance status",
+        "description": "Set appointment attendance status",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AppointmentIdPathParam"
+          },
+          {
+            "name": "didAttend",
+            "description": "The appointment attendance status",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContentResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Appointments"
+        ]
+      }
+    },
     "/client360/v1/clients/{clientId}/header": {
       "get": {
         "operationId": "ClientsController_findHeaderOne",
@@ -6734,6 +6771,16 @@
           },
           "appointmentAttendanceStatus": {
             "$ref": "#/components/schemas/AppointmentAttendanceStatus"
+          },
+          "isEditable": {
+            "type": "boolean",
+            "description": "Whether the user is allowed do edit the appointment or not",
+            "example": true
+          },
+          "isCancelled": {
+            "type": "boolean",
+            "description": "Whether the appointment is cancelled or not",
+            "example": true
           }
         },
         "required": [
@@ -6741,7 +6788,9 @@
           "advisor",
           "startTime",
           "endTime",
-          "appointmentAttendanceStatus"
+          "appointmentAttendanceStatus",
+          "isCancelled",
+          "isEditable"
         ]
       },
       "AppointmentEventDetail": {
@@ -6783,6 +6832,11 @@
           },
           "appointmentAttendanceStatus": {
             "$ref": "#/components/schemas/AppointmentAttendanceStatus"
+          },
+          "isCancelled": {
+            "type": "boolean",
+            "description": "Whether the appointment is cancelled or not",
+            "example": true
           }
         },
         "required": [
@@ -6791,6 +6845,7 @@
           "startTime",
           "endTime",
           "isEditable",
+          "isCancelled",
           "appointmentAttendanceStatus"
         ]
       },
@@ -6859,9 +6914,6 @@
           },
           {
             "type": "object",
-            "required": [
-              "appointmentAttendanceStatus"
-            ],
             "properties": {
               "appointmentAttendanceStatus": {
                 "$ref": "#/components/schemas/AppointmentAttendanceStatus"
@@ -6915,8 +6967,6 @@
         "enum": [
           "didAttend",
           "didNotAttend",
-          "unspecified",
-          "expired",
           "notStarted"
         ]
       },
@@ -7650,11 +7700,27 @@
           "channel": {
             "$ref": "#/components/schemas/ChannelKey"
           },
-          "territory": {
-            "$ref": "#/components/schemas/AppointmentTerritory"
+          "store": {
+            "$ref": "#/components/schemas/Store"
           },
           "advisor": {
             "$ref": "#/components/schemas/Advisor"
+          },
+          "category": {
+            "$ref": "#/components/schemas/AppointmentEventCategory"
+          },
+          "appointmentAttendanceStatus": {
+            "$ref": "#/components/schemas/AppointmentAttendanceStatus"
+          },
+          "isEditable": {
+            "type": "boolean",
+            "description": "Whether the user is allowed do edit the appointment or not",
+            "example": true
+          },
+          "isCancelled": {
+            "type": "boolean",
+            "description": "Whether the appointment is cancelled or not",
+            "example": true
           }
         },
         "required": [
@@ -7663,8 +7729,10 @@
           "startTime",
           "endTime",
           "channel",
-          "territory",
-          "advisor"
+          "advisor",
+          "appointmentAttendanceStatus",
+          "isCancelled",
+          "isEditable"
         ]
       },
       "TimelineNpsEntry": {

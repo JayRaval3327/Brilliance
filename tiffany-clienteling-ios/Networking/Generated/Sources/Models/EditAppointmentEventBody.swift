@@ -8,7 +8,7 @@ import Foundation
 
 struct EditAppointmentEventBody: Codable, Equatable {
 
-    let appointmentAttendanceStatus: AppointmentAttendanceStatus
+    let appointmentAttendanceStatus: AppointmentAttendanceStatus?
     let category: AppointmentEventCategory?
     /// Client id
     let clientId: String?
@@ -31,7 +31,7 @@ struct EditAppointmentEventBody: Codable, Equatable {
         case type = "type"
     }
 
-    init(appointmentAttendanceStatus: AppointmentAttendanceStatus, category: AppointmentEventCategory? = nil, clientId: String? = nil, comments: String? = nil, endTime: ISO8601DateTimeString? = nil, startTime: ISO8601DateTimeString? = nil, storeCode: String? = nil, type: ChannelKey? = nil) {
+    init(appointmentAttendanceStatus: AppointmentAttendanceStatus? = nil, category: AppointmentEventCategory? = nil, clientId: String? = nil, comments: String? = nil, endTime: ISO8601DateTimeString? = nil, startTime: ISO8601DateTimeString? = nil, storeCode: String? = nil, type: ChannelKey? = nil) {
         self.appointmentAttendanceStatus = appointmentAttendanceStatus
         self.category = category
         self.clientId = clientId
@@ -44,7 +44,7 @@ struct EditAppointmentEventBody: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appointmentAttendanceStatus = try container.mkDecode(AppointmentAttendanceStatus.self, forKey: .appointmentAttendanceStatus)
+        self.appointmentAttendanceStatus = try container.mkDecodeIfPresent(AppointmentAttendanceStatus.self, forKey: .appointmentAttendanceStatus)
         self.category = try container.mkDecodeIfPresent(AppointmentEventCategory.self, forKey: .category)
         self.clientId = try container.mkDecodeIfPresent(String.self, forKey: .clientId)
         self.comments = try container.mkDecodeIfPresent(String.self, forKey: .comments)

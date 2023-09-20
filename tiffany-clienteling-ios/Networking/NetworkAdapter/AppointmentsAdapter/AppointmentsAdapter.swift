@@ -85,18 +85,8 @@ extension NetworkAdapter: AppointmentsAdapter {
     }
     
     func setAppointmentAttendance(appointmentID: String, didAttend: Bool) -> Future<Void, MaisonKit.ErrorDisplayable> {
-        let body = EditAppointmentEventBody(
-            appointmentAttendanceStatus: didAttend ? .didAttend : .didNotAttend,
-            category: nil,
-            clientId: nil,
-            comments: nil,
-            endTime: nil,
-            startTime: nil,
-            storeCode: nil,
-            type: nil
-        )
-        return self.networking.patchAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentID,
-                                                                            body: body)
+        return self.networking.patchAppointmentsV1AppointmentsAppointmentIdAttendanceDidAttend(appointmentId: appointmentID,
+                                                                                               didAttend: didAttend)
         .unwrapDefaultSuccessResponse()
         .mapToFutureViewModel { _ in }
     }
@@ -141,7 +131,7 @@ extension NetworkAdapter: AppointmentsAdapter {
     
     func editAppointment(appointmentID: String, notes: String) -> Future<Void, MaisonKit.ErrorDisplayable> {
         let body = EditAppointmentEventBody(
-            appointmentAttendanceStatus: .unspecified,
+            appointmentAttendanceStatus: nil,
             category: nil,
             clientId: nil,
             comments: notes,
@@ -201,7 +191,6 @@ extension NetworkAdapter: AppointmentsAdapter {
      }
      
      func getAppointmentDetails(appointmentID: String) -> AnyPublisher<Result<AppointmentDetailsDisplayable, ErrorDisplayable>, Error> {
-         
          return self.networking.appointmentFindOne(appointmentId: appointmentID)
              .unwrapDefaultSuccessResponse()
              .mapToResultViewModel { event in
@@ -222,9 +211,9 @@ extension NetworkAdapter: AppointmentsAdapter {
                                                                                            startTime: event.startTime.value,
                                                                                            endTime: event.endTime.value)),
                                                       notes: event.comments,
-                                                      isEditable: .random(),
-                                                      isCancellable: true,
-                                                      isCancelled: false,
+                                                      isEditable: event.isEditable,
+                                                      isCancellable: event.isEditable,
+                                                      isCancelled: event.isCancelled,
                                                       attendance: AppointmentAttendance(from: event.appointmentAttendanceStatus))
              }
      }
@@ -325,38 +314,8 @@ extension AppointmentAttendance {
             self = .didAttend
         case .didNotAttend:
             self = .didNotAttend
-        case .unspecified:
-            self = .unspecified
-        case .expired:
-            self = .expired
         case .notStarted:
             self = .notStarted
         }
     }
 }
-//private extension AppointmentDetailsDisplayable {
-//    init(from appointment: AppointmentDetail) {
-//        var selectedAvatar: SelectedAvatar?
-//        if let advisor = appointment.advisor {
-//            selectedAvatar = SelectedAvatar(id: advisor.id,
-//                                            name: advisor.name,
-//                                            imageURL: advisor.avatar)
-//        }
-//        self.init(
-//            id: appointment.id,
-//            clientID: appointment.client.id,
-//            clientName: appointment.client.name,
-//            advisor: selectedAvatar,
-//            store: SelectionListItem(id: appointment.store.id, title: appointment.store.name),
-//            type: SelectionListItem(id: appointment.channel.key.rawValue, title: appointment.channel.label),
-//            service: SelectionListItem(id: appointment.topic.id, title: appointment.topic.title),
-//            date: DateAndSlot(date: appointment.startTime.value,
-//                              slot: CalendarSlot(startTime: appointment.startTime.value,
-//                                                 endTime: appointment.endTime.value)),
-//            notes: appointment.comments,
-//            isEditable: appointment.isEditable && appointment.startTime.value > Date(),
-//            isCancellable: appointment.isCancellable,
-//            isCancelled: appointment.isCancelled,
-//            attendance: .notStarted)
-//    }
-//}
