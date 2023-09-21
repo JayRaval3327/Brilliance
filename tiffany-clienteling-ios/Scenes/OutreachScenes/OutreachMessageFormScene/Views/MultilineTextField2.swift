@@ -51,9 +51,8 @@ struct TextView: UIViewRepresentable {
     @EnvironmentObject private var styleContainer: UIKitStyleContainer
     private var isInputtingMultistageCharacter = false
     
-    init(text: Binding<String>, isInputtingMultistageCharacter: Bool = false) {
+    init(text: Binding<String>) {
         self._text = text
-        self.isInputtingMultistageCharacter = isInputtingMultistageCharacter
     }
     
     func makeUIView(context: Context) -> UITextView {
