@@ -338,3 +338,11 @@
 "typed-value.bool.no" = "No";
 /* The value to show to a yes */
 "typed-value.bool.yes" = "Yes";
+
+"appointment.type.In-Store Appointment" = "In-Store Appointment";
+"appointment.type.Virtual Appointment" = "Virtual Appointment";
+
+"appointment.category.Sales_All" = "Sales - All";
+"appointment.category.Services" = "Services";
+"appointment.category.Celebration" = "Celebration";
+"appointment.category.Sales_L&E" = "Sales - L&E";
