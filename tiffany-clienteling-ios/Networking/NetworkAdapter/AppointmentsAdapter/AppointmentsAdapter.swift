@@ -77,7 +77,7 @@ extension NetworkAdapter: AppointmentsAdapter {
     func getAppointmentTemplates(appointmentID: String,
                                  clientID: String,
                                  context: AppointmentActionOutreachContext) -> AnyPublisher<Result<TemplatesDisplayable, ErrorDisplayable>, Error> {
-        self.getTemplates(clientId: clientID)
+        return self.getTemplates(clientId: clientID)
     }
     
     func createAppointmentInteraction(interaction: OutreachInteractionCreation, appointmentID: String, context: AppointmentActionOutreachContext) -> VoidResultPublisher {
@@ -119,18 +119,8 @@ extension NetworkAdapter: AppointmentsAdapter {
     }
     
     func editAppointment(appointmentID: String, notes: String) -> Future<Void, ErrorDisplayable> {
-        let body = EditAppointmentEventBody(
-            appointmentAttendanceStatus: nil,
-            category: nil,
-            clientId: nil,
-            comments: notes,
-            endTime: nil,
-            startTime: nil,
-            storeCode: nil,
-            type: nil
-        )
         return self.networking.patchAppointmentsV1AppointmentsAppointmentId(appointmentId: appointmentID,
-                                                                            body: body)
+                                                                            body: EditAppointmentEventBody(comments: notes))
         .unwrapDefaultSuccessResponse()
         .handleEvents(receiveOutput: { [weak self] in
             self?.updateAppointmentDetails(for: appointmentID)

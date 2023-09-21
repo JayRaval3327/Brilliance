@@ -22,7 +22,7 @@ extension NetworkAdapter: HomeAdapter {
                 guard let name = MaisonKitUser.currentLoggedInUser?.name else {
                     throw ErrorDisplayable.dataError
                 }
-                return HomeDisplayable(title: "Hi \(name)",
+                return HomeDisplayable(title: String(format: Labels.homePageTitle, name),
                                        widgets: self.buildWidgets(from: widgets,
                                                                   actionPerformer: actionPerformer,
                                                                   storeCancellable: cancellableProvider))
@@ -134,6 +134,7 @@ extension NetworkAdapter: HomeAdapter {
     }
 
     private enum Labels {
+        static let homePageTitle = MKLocalizedString("home.title", comment: "The title for the home page")
         static let newsHeaderTitle = MKLocalizedString("home.widgets.news.title",
                                                        comment: "The title for the news widget")
         static let kpiWidgetTitle = MKLocalizedString("home.widgets.kpis.title",
