@@ -24,4 +24,8 @@ struct LocalizationOverride {
     let serviceFieldTitle = MKLocalizedString("appointment-form.field.service.title",
                                                      comment: "Title for appointment form service field")
     let transactionDetailsTitle = MKLocalizedString("client360.transactions.title", comment: "Title for the transactions screen")
+    let consultationTimelineItemTitle = MKLocalizedString("client360.timeline.consultation.title",
+                                                                 comment: "The default title to show on the timeline item for a consultation")
+    let consultationFilterTitle = MKLocalizedString("client360.timeline.filters.consultation.title",
+                                                    comment: "Title for the consultation filter type")
 }

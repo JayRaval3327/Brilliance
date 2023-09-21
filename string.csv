@@ -40,6 +40,8 @@ client360.notes-and-preferences.form.alert.delete-confirmation.title + Delete Pr
 client360.notes-and-preferences.form.delete.toast.error.title + Failed to delete preference + Title for the toast shown when deleting a preference fails
 client360.notes-and-preferences.form.save.toast.error.title + Failed to update or save preference + Title for the toast shown when saving a preference fails
 client360.notes-and-preferences.update.success + Updated preference successfully + Text to show when the preference was updated successfully
+client360.timeline.consultation.title + Appointment + The default title to show on the timeline item for a consultation
+client360.timeline.filters.consultation.title + Events + Title for the consultation filter type
 client360.timeline.filters.important-date.title + Special Date + Title for the important date filter type
 client360.timeline.filters.opportunity.title + Opportunity + Title for the opportunity filter type
 client360.timeline.important-date.title + Special Date + The default title to show on the timeline item for an important date
@@ -53,6 +55,7 @@ clients.actions.addToAdressBook.title + Add to my client book + The title of add
 dashboards.toast.refresh-failed + Refreshing dashboards failed + A toast to show with a refresh fail message
 dashboards.toast.refresh-finished + Dashboards have been refreshed + A toast message to tell the user the refresh has finished
 dashboards.toast.refresh-started + Refresh may take a while, you will be notified once refreshing finishes + A toast to show when user starts refreshing
+home.title + Hi, %@ + The title for the home page
 home.widgets.kpis.title + Your last 7 days activity + The title for the KPI widget
 home.widgets.news.title + What's new in Brilliance + The title for the news widget
 jewelry-box.title + Jewelry Box + The title of the jewelry box screen

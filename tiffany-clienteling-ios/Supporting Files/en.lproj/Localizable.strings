@@ -100,6 +100,10 @@
 "client360.notes-and-preferences.navigationBar.title" = "client360.notes-and-preferences.navigationBar.title";
 /* Text to show when the preference was updated successfully */
 "client360.notes-and-preferences.update.success" = "Updated preference successfully";
+/* The default title to show on the timeline item for a consultation */
+"client360.timeline.consultation.title" = "Appointment";
+/* Title for the consultation filter type */
+"client360.timeline.filters.consultation.title" = "Events";
 /* Title for the important date filter type */
 "client360.timeline.filters.important-date.title" = "Special Date";
 /* Title for the opportunity filter type */
@@ -340,11 +344,3 @@
 "typed-value.bool.no" = "No";
 /* The value to show to a yes */
 "typed-value.bool.yes" = "Yes";
-
-"appointment.type.In-Store Appointment" = "In-Store Appointment";
-"appointment.type.Virtual Appointment" = "Virtual Appointment";
-
-"appointment.category.Sales_All" = "Sales - All";
-"appointment.category.Services" = "Services";
-"appointment.category.Celebration" = "Celebration";
-"appointment.category.Sales_L&E" = "Sales - L&E";
