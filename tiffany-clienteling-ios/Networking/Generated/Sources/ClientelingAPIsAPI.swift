@@ -3591,8 +3591,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Get All the widgets for the connected user
     /// @description Get all the widgets for the connected user
-    func usersControllerGetAllWidgets() -> AnyPublisher<UsersControllerGetAllWidgetsResponses, MoyaError> {
-        let target = UsersControllerGetAllWidgets()
+    func usersControllerGetAllWidgets(acceptLanguage: String) -> AnyPublisher<UsersControllerGetAllWidgetsResponses, MoyaError> {
+        let target = UsersControllerGetAllWidgets(acceptLanguage: acceptLanguage)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -3615,8 +3615,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Get a Specified Widget
     /// @description Get a Specified Widget
-    func usersControllerGetOneWidget(widgetId: String) -> AnyPublisher<UsersControllerGetOneWidgetResponses, MoyaError> {
-        let target = UsersControllerGetOneWidget(widgetId: widgetId)
+    func usersControllerGetOneWidget(widgetId: String, acceptLanguage: String?) -> AnyPublisher<UsersControllerGetOneWidgetResponses, MoyaError> {
+        let target = UsersControllerGetOneWidget(widgetId: widgetId, acceptLanguage: acceptLanguage)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {

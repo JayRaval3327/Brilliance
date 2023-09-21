@@ -5810,6 +5810,29 @@
         "operationId": "UsersController_getAllWidgets",
         "summary": "Get All the widgets for the connected user",
         "description": "Get all the widgets for the connected user",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "The returned content's expected language. \nThe format is defined by RFC-4646: https://tools.ietf.org/html/rfc4646\nIf the server is unable to honour this language it will return the content in the default language.\n",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "en"
+            },
+            "examples": {
+              "simpleExample": {
+                "value": "en"
+              },
+              "fullExample": {
+                "value": "zh-hant"
+              },
+              "countryExample": {
+                "value": "fr-CA"
+              }
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful request",
@@ -5846,6 +5869,27 @@
             "in": "path",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "The returned content's expected language. \nThe format is defined by RFC-4646: https://tools.ietf.org/html/rfc4646\nIf the server is unable to honour this language it will return the content in the default language.\n",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "en"
+            },
+            "examples": {
+              "simpleExample": {
+                "value": "en"
+              },
+              "fullExample": {
+                "value": "zh-hant"
+              },
+              "countryExample": {
+                "value": "fr-CA"
+              }
             }
           }
         ],

@@ -15,7 +15,7 @@ extension NetworkAdapter: HomeAdapter {
     func getWidgets(actionPerformer: @escaping (ActionType) -> Void, 
                     cancellableProvider: @escaping (AnyCancellable) -> Void) -> AnyPublisher<Result<HomeDisplayable, ErrorDisplayable>, Error> {
         /// Initial call to get all widget ID's
-        return self.networking.usersControllerGetAllWidgets()
+        return self.networking.usersControllerGetAllWidgets(acceptLanguage: self.currentAcceptLanguageHeaderValue)
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { [weak self] widgets in
                 guard let self else { throw ErrorDisplayable.emptyResult }
@@ -70,7 +70,7 @@ extension NetworkAdapter: HomeAdapter {
     
     func getWidgetById(widgetID: String, 
                        storeCancellable: @escaping (AnyCancellable) -> Void) {
-        let cancellable = self.networking.usersControllerGetOneWidget(widgetId: widgetID)
+        let cancellable = self.networking.usersControllerGetOneWidget(widgetId: widgetID, acceptLanguage: self.currentAcceptLanguageHeaderValue)
             .unwrapDefaultSuccessResponse()
             .sink { _ in
                 
