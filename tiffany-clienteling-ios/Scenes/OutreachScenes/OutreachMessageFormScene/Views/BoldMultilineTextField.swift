@@ -61,6 +61,7 @@ struct TextView: UIViewRepresentable {
             .map { makeBoldIfNeeded(word: $0) }
             .joined(with: " ")
         textView.attributedText = boldText
+        textView.selectedRange = textView.selectedRange
     }
     
     private func makeBoldIfNeeded(word: String) -> NSMutableAttributedString {
