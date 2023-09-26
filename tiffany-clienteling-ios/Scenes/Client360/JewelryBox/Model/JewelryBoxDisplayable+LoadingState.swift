@@ -13,7 +13,8 @@ extension JewelryBoxDisplayable {
             return Order(id: UUID().uuidString,
                          sku: "Loading",
                          title: "Loading" + UUID().uuidString.prefix(maxLength),
-                         productImage: .styledImage(identifier: "logo"))
+                         productImage: .styledImage(identifier: "logo"),
+                         date: ISO8601DateTime(value: Date()))
         }
         return JewelryBoxDisplayable(orders: orders, sortItems: [])
     }

@@ -82,6 +82,10 @@ final class JewelryBoxViewModel: ObservableObject {
             }
     }
     
+    func openFilterScreen() {
+        self.router.presentJewelryFilter()
+    }
+    
     var isSortEnabled: Bool {
 //        guard let purchases = self.purchases.value else { return false }
 //        return !purchases.sortItems.isEmpty

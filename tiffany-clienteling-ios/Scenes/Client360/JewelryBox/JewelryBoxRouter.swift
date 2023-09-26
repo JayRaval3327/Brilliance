@@ -19,6 +19,8 @@ public protocol JewelryBoxRouter {
     /// Presents the order details
     /// - Parameter orderID: order ID of the purchase
     func presentOrderDetails(orderID: String)
+    
+    func presentJewelryFilter()
 
 }
 
@@ -55,5 +57,11 @@ final class DefaultJewelryBoxRouter: Router<JewelryBoxViewController>, JewelryBo
         let scene = self.factory.retrieveScene(with: descriptor)
         let controller = self.factory.createViewController(scene)
         self.push(controller)
+    }
+    
+    func presentJewelryFilter() {
+        let scene = JewelryBoxFilterScene()
+        let controller = self.factory.createViewController(scene)
+        self.presentModally(controller, animated: true, completion: nil)
     }
 }

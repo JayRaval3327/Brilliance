@@ -15,6 +15,8 @@ typealias SpendingBreakdownResultPublisher = AnyPublisher<Result<SpendingBreakdo
 protocol JewelryBoxAdapter {
     func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], sort: SortItem?, clientID: String) async throws -> JewelryBoxDisplayable
     func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable
+    func getFilterForm() -> AnyPublisher<Result<DynamicFormDisplayable, ErrorDisplayable>, Error>
+    func getFilterDates(data: AnyFormData)
 }
 
 extension NetworkAdapter: JewelryBoxAdapter {
@@ -45,7 +47,8 @@ extension NetworkAdapter: JewelryBoxAdapter {
                 return JewelryBoxDisplayable.Order(id: id + "@\(UUID().uuidString)",
                                                    sku: item.sku,
                                                    title: item.productDescription,
-                                                   productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) })
+                                                   productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) },
+                                                   date: item.invoiceDate)
             }, sortItems: [SortItem(id: OrderLineSortKeys.orderNumber.rawValue, title: "Order Number")])
         }
         .value
@@ -74,6 +77,60 @@ extension NetworkAdapter: JewelryBoxAdapter {
             }
             .mapToFutureViewModel { SpendingBreakdownDisplayable(from: $0.spendingBreakdown) }
             .value
+    }
+    
+    func getFilterForm() -> AnyPublisher<Result<DynamicFormDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        
+        let filterData = AnyFormData(data: [
+            FilterFormFieldKeys.startDate: Date(),
+            FilterFormFieldKeys.endDate: Date()
+        ])
+        
+        let form = DynamicFormDisplayable(
+            page: self.getFilterPage(),
+            data: filterData
+        )
+        return Just(.success(form))
+            .delay(for: .milliseconds(10), scheduler: DispatchQueue.main)
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
+    }
+    
+    private func getFilterPage() -> GenericForm.Page<AnyFormData> {
+        GenericForm.Page(
+            id: UUID().uuidString,
+            sections: [
+                GenericForm.Section(title: nil, fields: [
+                    .date(id: "startDate",
+                          title: "Start Date",
+                          placeholder: "Select start date",
+                          keyPath: \AnyFormData[dynamicMember: FilterFormFieldKeys.startDate]),
+                    
+                    .date(id: "endDate",
+                          title: "End Date",
+                          placeholder: "Select end date",
+                          keyPath: \AnyFormData[dynamicMember: FilterFormFieldKeys.endDate])
+                ])
+            ])
+    }
+    
+    func getFilterDates(data: AnyFormData) {
+
+        print(data.data[FilterFormFieldKeys.startDate])
+        print(data.data[FilterFormFieldKeys.startDate])
+        
+        guard let startDate: Date = data.getData(forKey: FilterFormFieldKeys.startDate),
+              let endDate: Date = data.getData(forKey: FilterFormFieldKeys.endDate) else {
+            print("NO startDate")
+            return
+        }
+        print(endDate)
+        print(startDate)
+    }
+    
+    private enum FilterFormFieldKeys {
+        static let startDate = "startDate"
+        static let endDate = "endDate"
     }
     
     private enum Labels {

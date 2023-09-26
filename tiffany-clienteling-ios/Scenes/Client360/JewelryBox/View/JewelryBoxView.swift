@@ -93,15 +93,23 @@ struct JewelryBoxView: View {
                     .style("title")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            if self.viewModel.isSortEnabled {
-                Button(action: self.viewModel.openSortScreen) {
-                    MaisonKitImage(source: .styledImage(identifier: "icon-sort"))
-                        .frame(width: 20, height: 20)
-                    Text(Labels.sortTitle)
-                }
-                .buttonStyle(.plain)
-                .style("button-toolbar/title")
+//            if self.viewModel.isSortEnabled {
+//                Button(action: self.viewModel.openSortScreen) {
+//                    MaisonKitImage(source: .styledImage(identifier: "icon-sort"))
+//                        .frame(width: 20, height: 20)
+//                    Text(Labels.sortTitle)
+//                }
+//                .buttonStyle(.plain)
+//                .style("button-toolbar/title")
+//            }
+            
+            Button(action: self.viewModel.openFilterScreen) {
+                MaisonKitImage(source: .styledImage(identifier: "icon-filters"))
+                    .frame(width: 20, height: 20)
+                Text("Filter")
             }
+            .buttonStyle(.plain)
+            .style("button-toolbar/title")
         }
         .padding(.horizontal)
     }
@@ -177,39 +185,44 @@ struct JewelryBoxView: View {
     }
 }
 
-#if DEBUG
-struct JewelryBoxView_Preview: PreviewProvider {
-    static var previews: some View {
-       Preview()
-    }
-    
-    struct Preview: View {
-        var viewModel = JewelryBoxViewModel(clientID: "", router: PreviewRouter())
-        var body: some View {
-            JewelryBoxView(viewModel: viewModel)
-                .environmentObject(Stylist.create())
-//                .inject {
-//                    Module { MockJewelryBoxAdapter() as JewelryBoxAdapter }
+//#if DEBUG
+//struct JewelryBoxView_Preview: PreviewProvider {
+//    static var previews: some View {
+//       Preview()
+//    }
+//
+//    struct Preview: View {
+//        var viewModel = JewelryBoxViewModel(clientID: "", router: PreviewRouter())
+//        var body: some View {
+//            JewelryBoxView(viewModel: viewModel)
+//                .environmentObject(Stylist.create())
+////                .inject {
+////                    Module { MockJewelryBoxAdapter() as JewelryBoxAdapter }
+////                }
+//                .task {
+//                    await viewModel.fetchData()
 //                }
-                .task {
-                    await viewModel.fetchData()
-                }
-        }
-    }
-    
-    struct PreviewRouter: JewelryBoxRouter {
-        func presentOrderDetails(orderID: String) {}
-        func presentPurchaseSort(sortItems: [SortItem], selectedSortValue: SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
-    }
-    
-    struct MockJewelryBoxAdapter: JewelryBoxAdapter {
-        func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter],
-                                      sort: MaisonKit.SortItem?,
-                                      clientID: String) async throws -> JewelryBoxDisplayable {
-            return JewelryBoxDisplayable.loadingStateOrders
-        }
-        
-        func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable { .loadingStateDisplayable }
-    }
-}
-#endif
+//        }
+//    }
+//
+//    struct PreviewRouter: JewelryBoxRouter {
+//        func presentOrderDetails(orderID: String) {}
+//        func presentPurchaseSort(sortItems: [SortItem], selectedSortValue: SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
+//        func presentJewelryFilter() {}
+//    }
+//
+//    struct MockJewelryBoxAdapter: JewelryBoxAdapter {
+//        func getFilterForm() -> MaisonKit.GenericForm.Page<MaisonKit.AnyFormData> {
+//            <#code#>
+//        }
+//
+//        func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter],
+//                                      sort: MaisonKit.SortItem?,
+//                                      clientID: String) async throws -> JewelryBoxDisplayable {
+//            return JewelryBoxDisplayable.loadingStateOrders
+//        }
+//
+//        func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable { .loadingStateDisplayable }
+//    }
+//}
+//#endif

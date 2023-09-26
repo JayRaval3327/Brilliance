@@ -1,5 +1,5 @@
 //
-//  DynamicOpportunityFormDisplayable.swift
+//  DynamicFormDisplayable.swift
 //  tiffany-clienteling-ios
 //
 //  Created by Jay Raval on 2023-06-07.
@@ -8,7 +8,7 @@ import Foundation
 import MaisonKit
 import SwiftUI
 
-public struct DynamicOpportunityFormDisplayable {
+public struct DynamicFormDisplayable {
     /// The page of the criteria form.
     public let page: GenericForm.Page<AnyFormData>
     /// The set of rules that apply to the fields in the form.
