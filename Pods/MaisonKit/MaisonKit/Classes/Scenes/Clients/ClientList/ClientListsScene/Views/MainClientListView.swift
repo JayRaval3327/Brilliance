@@ -117,6 +117,7 @@ public struct MainClientListView: View {
         VStack {
             self.buildActionItems(actions: self.getActionsForEmptyState(personal: personal))
                 .buttonStyle(.tertiary)
+
         }.frame(maxWidth: .infinity)
     }
 

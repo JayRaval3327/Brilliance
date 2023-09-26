@@ -24,6 +24,8 @@
 "alert-presenter.no-button.title" = "No";
 /* the alert yes button to show when presenting an alert */
 "alert-presenter.yes-button.title" = "Yes";
+/* Title for appointment form service field */
+"appointment-form.field.service.title" = "appointment-form.field.service.title";
 /* The subtitle for the checkbox in the asset selection view */
 "asset-selection.check-box.subtitle" = "Send your message without any imagery attached";
 /* The title for the checkbox in the asset selection view */
@@ -98,6 +100,10 @@
 "client360.notes-and-preferences.navigationBar.title" = "client360.notes-and-preferences.navigationBar.title";
 /* Text to show when the preference was updated successfully */
 "client360.notes-and-preferences.update.success" = "Updated preference successfully";
+/* The default title to show on the timeline item for a consultation */
+"client360.timeline.consultation.title" = "Appointment";
+/* Title for the consultation filter type */
+"client360.timeline.filters.consultation.title" = "Events";
 /* Title for the important date filter type */
 "client360.timeline.filters.important-date.title" = "Special Date";
 /* Title for the opportunity filter type */
@@ -128,6 +134,14 @@
 "general-server-error" = "general-server-error";
 /* A default message to show in a toast view when a value is copied to the pasteboard */
 "general.value-copied.success.title" = "general.value-copied.success.title";
+/* The title for the home page */
+"home.title" = "Hi, %@";
+/* The title for the appointments widget */
+"home.widgets.appointments.title" = "home.widgets.appointments.title";
+/* The title for the KPI widget */
+"home.widgets.kpis.title" = "Your last 7 days activity";
+/* The title for the news widget */
+"home.widgets.news.title" = "What's new in Brilliance";
 /* The title of the jewelry box screen */
 "jewelry-box.title" = "Jewelry Box";
 /* The text to show on the sort button in jewelry box */

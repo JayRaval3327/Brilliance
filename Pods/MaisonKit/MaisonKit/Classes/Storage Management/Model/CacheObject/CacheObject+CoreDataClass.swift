@@ -8,7 +8,7 @@ class CacheObject: NSManagedObject, NSManagedObjectBasic {
 
     @discardableResult
     static func upsertCacheObject<AnyCodable: Codable>(id: String, data: AnyCodable?, type: String? = nil) -> CacheObject? {
-        guard let data = data, let json = ModelUtils.toJson(data: data) else {
+        guard let data, let json = ModelUtils.toJson(data: data) else {
             return nil
         }
         return upsertCacheObject(id: id, json: json, type: type)

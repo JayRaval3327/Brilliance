@@ -7,7 +7,6 @@ import StylableSwiftUI
 public struct FormTypeImage: View {
 
     @Environment(\.isEnabled) private var isEnabled
-
     private let isSelected: Bool
     private let onTap: () -> Void
     private let content: any View
@@ -132,7 +131,7 @@ public struct FormTypeImage: View {
                         }
                     }
                 }
-            }
+            }.accessibilityElement(children: .combine)
         }
     }
 }

@@ -70,6 +70,7 @@ struct MultiPicklistFormField<Object>: View {
             })
             .redacted(self.isLoading)
             .padding(.horizontal, 10)
+            .accessibilityIdentifier(self.fieldID)
         }).onReceive(self.subject) { object in
             self.selection = object[keyPath: self.keyPath]
         }.onChange(of: self.selection, perform: { newValue in

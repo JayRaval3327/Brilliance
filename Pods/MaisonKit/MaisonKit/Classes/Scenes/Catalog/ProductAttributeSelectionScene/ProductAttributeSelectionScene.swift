@@ -44,14 +44,14 @@ struct ProductAttributeSelectionScene: Scene {
                    using factory: SceneFactory) {
         let onCancel = self.onCancel.map { onCancel in
             return { [weak controller] in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 onCancel(controller)
             }
         }
 
         let onDone: ((ProductAttributeItem.ID?) -> Void)? = self.onDone.map { onDone in
             return { [weak controller] selectedItemId in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 onDone(selectedItemId, controller)
             }
         }

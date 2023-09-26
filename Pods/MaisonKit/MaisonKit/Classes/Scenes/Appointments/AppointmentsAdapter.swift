@@ -13,19 +13,19 @@ public protocol AppointmentsAdapter {
 
     /// Requests the store options to show in the appointment form
     /// - Returns: a publisher with the appointment store options
-    func getAppointmentStoreOptions() -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error>
+    func getAppointmentStoreOptions() -> AnyPublisher<Result<FieldOptions<SelectionListItem>, ErrorDisplayable>, Error>
 
     /// Requests the appointment type options to show in the appointment form
     /// - Parameter storeID: the store id the options should be related to
     /// - Returns: a publisher with the appointment type options
-    func getAppointmentTypeOptions(storeID: String) -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error>
+    func getAppointmentTypeOptions(storeID: String) -> AnyPublisher<Result<FieldOptions<SelectionListItem>, ErrorDisplayable>, Error>
 
     /// Requests the service options to show in the appointment form
     /// - Parameters:
     ///   - storeID: the store id the options should be related to
     ///   - advisorID: the advisor id the options should be related to
     /// - Returns: a publisher with the appointment service options
-    func getAppointmentServiceOptions(storeID: String, advisorID: String?) -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error>
+    func getAppointmentServiceOptions(storeID: String, advisorID: String?) -> AnyPublisher<Result<FieldOptions<SelectionListItem>, ErrorDisplayable>, Error>
 
     /// Requests the available time slots to show in the appointment form
     /// - Parameters:
@@ -33,12 +33,12 @@ public protocol AppointmentsAdapter {
     ///   - serviceID: the service id the slots should be related to
     ///   - advisorID: the advisor id the options should be related to
     /// - Returns: a publisher with the available slots to book an appointment on
-    func getAvailableSlots(storeID: String, serviceID: String, advisorID: String?) -> AnyPublisher<Result<[Date: [CalendarSlot]], ErrorDisplayable>, Error>
+    func getAvailableSlots(storeID: String, serviceID: String, advisorID: String?) -> AnyPublisher<Result<[Date: CalendarSlotsDisplayable], ErrorDisplayable>, Error>
 
     /// Requests the available advisors for a given store
     /// - Parameter storeID: the ID of the store for which to fetch advisors
     /// - Returns: A publisher with the avaialble advisors to book an appointment with
-    func getAvailableAdvisors(storeID: String) -> AnyPublisher<Result<[SelectedAvatar], ErrorDisplayable>, Error>
+    func getAvailableAdvisors(storeID: String) -> AnyPublisher<Result<FieldOptions<SelectedAvatar>, ErrorDisplayable>, Error>
 
     /// Requests the appointment details
     /// - Parameter appointmentID: the appointment id
@@ -64,6 +64,11 @@ public protocol AppointmentsAdapter {
     /// Requests the preview of unassigned and future appointments
     /// - Returns: a publisher with the appointments
     func getUnassignedAndFutureAppointments() -> AnyPublisher<Result<AppointmentsContainerDisplayable, ErrorDisplayable>, Error>
+
+    /// Requests the preview of unassigned  appointments
+    /// - Parameter selectedFilters: The list of filters that the user has selected to filter the appointments list by.
+    /// - Returns: a publisher with the appointments
+    func getUnassignedAppointments(selectedFilters: SelectedFilters) -> AnyPublisher<Result<UnassignedAppointmentsList, ErrorDisplayable>, Error>
 
     // MARK: - Outreach from appointments
 
@@ -94,4 +99,10 @@ public protocol AppointmentsAdapter {
     func createAppointmentInteraction(interaction: OutreachInteractionCreation,
                                       appointmentID: String,
                                       context: AppointmentActionOutreachContext) -> VoidResultPublisher
+    /// Tells the adapter whether the the user set the appointment as attended by the client or not.
+    /// - Parameters:
+    ///   - appointmentID: The ID of the appointment.
+    ///   - didAttend: Did the client attend the appointment
+    /// - Returns: A future with a void output.
+    func setAppointmentAttendance(appointmentID: String, didAttend: Bool) -> Future<Void, ErrorDisplayable>
 }

@@ -9,6 +9,7 @@ extension StylableViewController {
         if let item = self.buildMenuItemsBarButton(actions: actions,
                                                    imageIdentifier: imageIdentifier,
                                                    handleActionTypeAction: handleActionTypeAction) {
+            item.accessibilityIdentifier = "right_menu_button"
             self.setRightBarButtonItems([item])
         }
     }
@@ -19,10 +20,15 @@ extension StylableViewController {
         let menuItems: [UIAction] = actions
             .filter { $0.isEnabled }
             .map { action in
+
                 let image = action.imageIdentifier.map { self.stylist.uiImage(for: $0) } ?? nil
-                return UIAction(title: action.localizedTitle, image: image) { _ in
+                let actionResult = UIAction(title: action.localizedTitle, image: image) { _ in
                     handleActionTypeAction(action)
                 }
+                if let accessIdentifier = action.accessibilityIdentifier {
+                    actionResult.accessibilityIdentifier = accessIdentifier
+                }
+                return actionResult
             }
         guard !menuItems.isEmpty else { return nil }
         let menu = UIMenu(children: menuItems)

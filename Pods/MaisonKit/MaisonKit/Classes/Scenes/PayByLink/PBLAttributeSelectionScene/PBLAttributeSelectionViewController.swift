@@ -12,9 +12,9 @@ final class PBLAttributeSelectionViewController: StylableViewController<PBLAttri
         static let navigationBarCancelButtonTitle = MKLocalizedString("pay-by-link.attribute-selection.navigation-bar.leading.cancel",
                                                                       comment: "Title for the navigation bar button that cancel the attribute selection in pay-by-link")
         static let navigationBarDoneButtonTitle = MKLocalizedString("pay-by-link.attribute-selection.navigation-bar.trailing.done",
-                                                                      comment: "Title for the navigation bar button 'Done' in attribute selection in pay-by-link")
+                                                                    comment: "Title for the navigation bar button 'Done' in attribute selection in pay-by-link")
         static let title = MKLocalizedString("pay-by-link.attribute-selection.navigation-bar.title",
-                                                                      comment: "Title for the navigation bar in attribute selection for pay-by-link")
+                                             comment: "Title for the navigation bar in attribute selection for pay-by-link")
     }
 
     var viewModel: PBLAttributeSelectionViewModel! {

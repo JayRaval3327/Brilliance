@@ -40,9 +40,9 @@ struct SmallBarStatBlockView_Previews: PreviewProvider {
         Group {
             SingleValueBarStatBlockView(data: .init(
                                     title: "OUTREACH SUCCESS",
-                                        value: "870",
-                                        subtitle: "of 1000 outreaches",
-                                        progress: 870.0/1000))
+                                    value: "870",
+                                    subtitle: "of 1000 outreaches",
+                                    progress: 870.0/1000))
             SingleValueBarStatBlockView(data: .init(
                                         title: "OUTREACH SUCCESS",
                                         value: "870",

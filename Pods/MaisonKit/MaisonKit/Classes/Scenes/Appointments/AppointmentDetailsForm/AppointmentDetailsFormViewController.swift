@@ -8,15 +8,15 @@ final class AppointmentDetailsFormViewController: StylableViewController<Appoint
     private enum Labels {
         // View mode
         static let readFormTitle = MKLocalizedString("appointment-details.navigationBar.title",
-                                             comment: "Title for appointment details navigation bar")
+                                                     comment: "Title for appointment details navigation bar")
         static let editButtonTitle = MKLocalizedString("appointment-details.navigationBar.edit-button.title",
                                                        comment: "Title for appointment details edit button in the navigation bar")
         static let closeButtonTitle = MKLocalizedString("appointment-details.navigationBar.leading.close",
-                                                         comment: "Title for the navigation bar button to close the appointment details screen")
+                                                        comment: "Title for the navigation bar button to close the appointment details screen")
 
         // Edit mode
         static let editFormTitle = MKLocalizedString("edit-appointment.navigationBar.title",
-                                             comment: "Title for edit appointment navigation bar")
+                                                     comment: "Title for edit appointment navigation bar")
         static let saveButtonTitle = MKLocalizedString("edit-appointment.navigationBar.trailing.save",
                                                        comment: "Title for the save button in edit an appointment navigation bar")
         static let cancelButtonTitle = MKLocalizedString("edit-appointment.navigationBar.leading.cancel",
@@ -32,7 +32,7 @@ final class AppointmentDetailsFormViewController: StylableViewController<Appoint
     }
 
     override var stylistSection: String? {
-        return self.viewModel.mode.isReadOnly ? "clients" : "clients/create"
+        "appointments"
     }
 
     var onClose: ((UIViewController) -> Void)?
@@ -62,9 +62,10 @@ final class AppointmentDetailsFormViewController: StylableViewController<Appoint
         self.viewModel.$displayable.combineLatest(self.viewModel.$isCancelling)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] displayable, isCancelling in
-                guard let self = self else { return }
+                guard let self else { return }
                 if displayable.value?.isEditable == true, !self.viewModel.isCancelled {
                     self.setRightBarButtonItem(NavigationButton(title: .text(Labels.editButtonTitle),
+                                                                accessibilityIdentifier: "edit",
                                                                 isEnabled: !isCancelling,
                                                                 action: self.viewModel.presentEditAppointment))
                 } else {
@@ -75,11 +76,12 @@ final class AppointmentDetailsFormViewController: StylableViewController<Appoint
 
     private func createSaveButton() {
         self.viewModel.$isLoading.combineLatest(self.viewModel.$isCancelling).sink { [weak self] isSaving, isCancelling in
-            guard let self = self else { return }
+            guard let self else { return }
             if isSaving {
                 self.setRightBarButtonItem(.loading)
             } else {
                 self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveButtonTitle),
+                                                            accessibilityIdentifier: "apply",
                                                             isEnabled: !isCancelling,
                                                             action: self.viewModel.saveAppointment))
             }

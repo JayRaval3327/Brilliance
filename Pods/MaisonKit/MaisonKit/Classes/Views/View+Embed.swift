@@ -30,7 +30,7 @@ public extension UIViewController {
         child.view.translatesAutoresizingMaskIntoConstraints = true
         child.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
 
-        if let containerView = containerView {
+        if let containerView {
             containerView.addSubview(child.view)
             child.view.frame = containerView.bounds
         } else {

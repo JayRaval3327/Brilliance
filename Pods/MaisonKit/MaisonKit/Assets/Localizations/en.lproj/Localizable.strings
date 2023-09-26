@@ -8,6 +8,8 @@
 "alert.buttons.cancel.title" = "Cancel";
 /* The default 'OK' button title */
 "alert.buttons.ok.title" = "OK";
+/* The title of a button in the detail of an appointment that set the appointment as attended */
+"appointment-details.appointment-attended.button.label" = "Yes";
 /* The title of a normally styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will dismiss the alert and do no change to the appointment when tapped */
 "appointment-details.appointment-cancelled.alert.button.no" = "No";
 /* The title of a destructive styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will cancel the appointment when tapped */
@@ -18,6 +20,18 @@
 "appointment-details.appointment-cancelled.button.label" = "Cancel appointment";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "Appointment has been cancelled";
+/* The title of a destructive styled button in the alert presented after a tap on the not attended button in the detail of an appointment */
+"appointment-details.appointment-not-attended.alert.button.yes" = "Yes";
+/* The title of an alert presented after a tap on the not attend button in the detail of an appointment */
+"appointment-details.appointment-not-attended.alert.title" = "Do you confirm the absence of the client?";
+/* The title of a button in the detail of an appointment that set the appointment as not attended */
+"appointment-details.appointment-not-attended.button.label" = "No";
+/* The description in the banner if the client has not attended the appointment */
+"appointment-details.appointment-not-attended.description" = "Client didn't show up";
+/* The description in the banner if the client has attended the appointment */
+"appointment-details.appointment.attended.description" = "Client showed up";
+/* Text to show under the attendance button in appointment details */
+"appointment-details.attendance.description.label" = "Did the client show up to the appointment?";
 /* Title for appointment details edit button in the navigation bar */
 "appointment-details.navigationBar.edit-button.title" = "Edit";
 /* Title for the navigation bar button to close the appointment details screen */
@@ -28,6 +42,8 @@
 "appointment-form.field.advisor.placeholder" = "-";
 /* Title for appointment form advisor field */
 "appointment-form.field.advisor.title" = "Client Advisor";
+/* The value for advisor field in appointment form in case of unassigned appointment */
+"appointment-form.field.advisor.value.unassigned" = "Unassigned";
 /* Placeholder for appointment form type field */
 "appointment-form.field.appointment-type.placeholder" = "-";
 /* Title for appointment form type field */
@@ -54,20 +70,26 @@
 "appointment-form.field.store.title" = "Store";
 /* The title to show in the navigation bar for the main appointments scene */
 "appointments-container.navigationBar.title" = "Appointments";
+/* The subtitle for the empty timeline state in the main appointments view */
+"appointments-container.timeline.empty.subtitle" = "Looks like you have a lot of free time today";
+/* The title for the empty timeline state in the main appointments view */
+"appointments-container.timeline.empty.title" = "No appointments";
 /* The title for today date for unassigned appointment item in the main appointments screen */
 "appointments-container.unassigned-appoitment.today-date.title" = "Today";
 /* The title for tomorrow date for unassigned appointment item in the main appointments screen */
 "appointments-container.unassigned-appoitment.tomorrow-date.title" = "Tomorrow";
-/* The toolbar title for showing the unassigned appointments count in the main appointments screen */
-"appointments-container.unassigned.toolbar.appointments-count.title" = "%li unassigned";
 /* The text to show for the view all unassined appointments button in the main appointments screen */
 "appointments-container.unassigned.toolbar.view-all-button" = "View All";
+/* The text to show for the view all appointments button in the main appointments screen */
+"appointments-container.upcoming.toolbar.view-all-button" = "Show calendar";
 /* The title for the done button in the navigation bar */
 "appointments.filters.navigation-bar.done.title" = "Done";
 /* The title for the navigation bar in the filters screen for appointments */
 "appointments.filters.navigation-bar.title" = "Filter appointments";
 /* The title to show in the navigation bar for the appointments scene */
 "appointments.navigationBar.title" = "Appointments";
+/* Unassigned label. this should be displayed when there is no advisor for the appointment. */
+"appointments.timeline.appointments-entry.ca-unassigned" = "Unassigned";
 /* Title for the timeline entry detail for category */
 "appointments.timeline.appointments-entry.category.title" = "Category";
 /* Title for the timeline entry detail for client */
@@ -75,7 +97,7 @@
 /* The subtitle for the empty state in the appointments view */
 "appointments.timeline.empty.subtitle" = "Looks like you have a lot of free time today";
 /* The title for the empty state in the appointments view */
-"appointments.timeline.empty.title" = "No upcoming appointments";
+"appointments.timeline.empty.title" = "No appointments";
 /* Title for the timeline entry for in-store appointments */
 "appointments.timeline.in-store-appointments.title" = "In-Store";
 /* The location for a virtual appointment. This will usually be the string 'Online' */
@@ -90,6 +112,8 @@
 "assets-group.extra-assets-amount.title" = "+%1$@";
 /* The text to show to the user while we are verifying they are logged in */
 "authentication.intermediary.title" = "Verifying login status...";
+/* The avatar title in case of it's the connected user in the avatars list */
+"avatar.picker.myself-item.title" = "Myself";
 /* Title for the apply button in the avatar picker navigation bar */
 "avatar.picker.navigationBar.leading.cancel" = "Close";
 /* Title for the apply button in the avatar picker navigation bar */
@@ -1232,5 +1256,31 @@
 "timeline.default.empty.title" = "Empty timeline";
 /* The label for SKU (Stock Keeping Unit) */
 "transaction-details.item.properties.sku.label" = "SKU";
+/* The title to show in the navigation bar for the unassigned appointments scene */
+"unassigned-appointments.navigationBar.title" = "All unassigned";
+/* The text to show for the filter unassined appointments button in the unassigned appointments screen */
+"unassigned-appointments.toolbar.filter.button" = "Filters";
 /* A range of two items. The first placeholder is the lower bound and the second is the upper bound. Usually used for time ranges and price ranges. */
 "utilities.range" = "%1$@ - %2$@";
+/* The retry button text for appointment widget */
+"widgets.appointments.buttons.retry.text" = "Retry";
+/* The subtitle to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.subtitle" = "Start creating appointments";
+/* The title to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.title" = "There are no appointments to show";
+/* Localized time slot description for an appointment item */
+"widgets.appointments.item.time-slot-description" = "%1@ - %2@";
+/* The text for the see all button title in appointments widget */
+"widgets.appointments.see-all.title" = "See all";
+/* Retry button label of the KPI widget */
+"widgets.kpi.buttons.retry.label" = "Retry";
+/* The subtitle to show when there is no data in the kpi widget */
+"widgets.kpis.empty.subtitle" = "You have no stats currently";
+/* The title to show when there is no data in the kpi widget */
+"widgets.kpis.empty.title" = "No KPIs to show";
+/* Retry button label of the news widget */
+"widgets.news.buttons.retry.label" = "Retry";
+/* The subtitle to show when there are no articles in the news widget */
+"widgets.news.empty.subtitle" = "Here you will see the latest news";
+/* The title to show when there are no articles in the news widget */
+"widgets.news.empty.title" = "No news to show";

@@ -10,12 +10,19 @@ import Moya
 /// @summary Get All the widgets for the connected user
 /// @description Get all the widgets for the connected user
 struct UsersControllerGetAllWidgets: TargetType {
+    ///The returned content's expected language. 
+    /// The format is defined by RFC-4646: https://tools.ietf.org/html/rfc4646
+    /// If the server is unable to honour this language it will return the content in the default language.
+    let acceptLanguage: String
 
-    init() {
+    init(acceptLanguage: String) {
+        self.acceptLanguage = acceptLanguage
     }
 
     var headers: [String: String]? {
-        return nil
+        return [
+            "Accept-Language": self.acceptLanguage
+        ].compactMapValues { $0 }
     }
 
     var path: String {

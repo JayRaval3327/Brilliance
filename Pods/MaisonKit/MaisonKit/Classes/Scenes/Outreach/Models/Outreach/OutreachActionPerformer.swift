@@ -118,7 +118,7 @@ struct OutreachActionPerformer {
     private func showToast(for result: CancellableResult) {
         switch result {
         case .failure(let error):
-            if let error = error {
+            if let error {
                 let format = Labels.outreachFailedToastErrorFormat
                 let message = String(format: format, error.localizedDescription)
                 ToastView.show(text: message, style: .error)

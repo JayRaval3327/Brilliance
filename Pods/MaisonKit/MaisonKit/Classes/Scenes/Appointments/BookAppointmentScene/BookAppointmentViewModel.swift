@@ -26,11 +26,11 @@ final class BookAppointmentViewModel: GenericForm.ViewModel<BookAppointmentFormD
     @Inject private var adapter: AppointmentsAdapter
     private var cancellables = Set<AnyCancellable>()
 
-    @Published private var storeOptions: ResultState<[SelectionListItem], ErrorDisplayable> = .waiting
-    @Published private var advisorOptions: ResultState<[SelectedAvatar], ErrorDisplayable> = .waiting
-    @Published private var typeOptions: ResultState<[SelectionListItem], ErrorDisplayable> = .waiting
-    @Published private var serviceOptions: ResultState<[SelectionListItem], ErrorDisplayable> = .waiting
-    @Published private var availableSlots: ResultState<[Date: [CalendarSlot]], ErrorDisplayable> = .waiting
+    @Published private var storeOptions: ResultState<FieldOptions<SelectionListItem>, ErrorDisplayable> = .waiting
+    @Published private var advisorOptions: ResultState<FieldOptions<SelectedAvatar>, ErrorDisplayable> = .waiting
+    @Published private var typeOptions: ResultState<FieldOptions<SelectionListItem>, ErrorDisplayable> = .waiting
+    @Published private var serviceOptions: ResultState<FieldOptions<SelectionListItem>, ErrorDisplayable> = .waiting
+    @Published private var availableSlots: ResultState<[Date: CalendarSlotsDisplayable], ErrorDisplayable> = .waiting
 
     init(clientID: String? = nil,
          onDone: @escaping (BookAppointmentDoneData?) -> Void,
@@ -155,9 +155,9 @@ private extension BookAppointmentViewModel {
     func observeStoreOptionsPublisher() {
         self.$storeOptions.sink { [weak self] options in
             guard let self else { return }
-            self.data.value[keyPath: \.store] = options.value?.first
+            self.data.value[keyPath: \.store] = options.value?.defaultSelection
             self.setFieldStatus(for: BookAppointmentFormData.FieldID.store,
-                                by: options,
+                                by: options.map { $0.options },
                                 replaceField: self.data.value.getStoreField)
         }
         .store(in: &self.cancellables)
@@ -166,11 +166,9 @@ private extension BookAppointmentViewModel {
     func observeTypeOptionsPublisher() {
         self.$typeOptions.sink { [weak self] options in
             guard let self else { return }
-            if options.value?.count == 1 {
-                self.data.value[keyPath: \.type] = options.value?.first
-            }
+            self.data.value[keyPath: \.type] = options.value?.defaultSelection
             self.setFieldStatus(for: BookAppointmentFormData.FieldID.type,
-                                by: options,
+                                by: options.map { $0.options },
                                 replaceField: self.data.value.getTypeField)
         }
         .store(in: &self.cancellables)
@@ -179,11 +177,9 @@ private extension BookAppointmentViewModel {
     func observeServiceOptionsPublisher() {
         self.$serviceOptions.sink { [weak self] options in
             guard let self else { return }
-            if options.value?.count == 1 {
-                self.data.value[keyPath: \.type] = options.value?.first
-            }
+            self.data.value[keyPath: \.service] = options.value?.defaultSelection
             self.setFieldStatus(for: BookAppointmentFormData.FieldID.service,
-                                by: options,
+                                by: options.map { $0.options },
                                 replaceField: self.data.value.getServiceField)
         }
         .store(in: &self.cancellables)
@@ -202,8 +198,9 @@ private extension BookAppointmentViewModel {
     func observeAdvisorsPublisher() {
         self.$advisorOptions.sink { [weak self] options in
             guard let self else { return }
+            self.data.value[keyPath: \.advisor] = options.value?.defaultSelection
             self.setFieldStatus(for: BookAppointmentFormData.FieldID.advisor,
-                                by: options,
+                                by: options.map { $0.options },
                                 replaceField: self.data.value.getAdvisorField)
         }
         .store(in: &self.cancellables)
@@ -217,7 +214,7 @@ private extension BookAppointmentViewModel {
         self.storeOptions = .loading(nil)
         self.adapter.getAppointmentStoreOptions()
             .tryMap { items in
-                if items.value?.isEmpty == true {
+                if items.value?.options.isEmpty == true {
                     throw EmptyDataError()
                 }
                 return items
@@ -234,7 +231,7 @@ private extension BookAppointmentViewModel {
         self.typeOptions = .loading(nil)
         self.adapter.getAppointmentTypeOptions(storeID: storeID)
             .tryMap { items in
-                if items.value?.isEmpty == true {
+                if items.value?.options.isEmpty == true {
                     throw EmptyDataError()
                 }
                 return items
@@ -252,7 +249,7 @@ private extension BookAppointmentViewModel {
         self.adapter.getAppointmentServiceOptions(storeID: storeID,
                                                   advisorID: self.data.value.advisor?.id)
             .tryMap { items in
-                if items.value?.isEmpty == true {
+                if items.value?.options.isEmpty == true {
                     throw EmptyDataError()
                 }
                 return items
@@ -295,7 +292,7 @@ private extension BookAppointmentViewModel {
         self.advisorOptions = .loading(nil)
         self.adapter.getAvailableAdvisors(storeID: storeID)
             .tryMap { items in
-                if items.value?.isEmpty == true {
+                if items.value?.options.isEmpty == true {
                     throw EmptyDataError()
                 }
                 return items

@@ -3,10 +3,10 @@
 // Configuration settings file format documentation can be found at:
 // https://help.apple.com/xcode/#/dev745c5c974
 
-URL_SCHEME=lvmh
-CLIENT_ID=0oa39gbmop9G3bK0E417
-AUTH_URL=https:/$()/lvmh-sandbox.okta.com/oauth2/aus39dsjh2BHqhXAR417/v1/authorize
-TOKEN_URL=https:/$()/lvmh-sandbox.okta.com/oauth2/aus39dsjh2BHqhXAR417/v1/token
+URL_SCHEME=brilliance
+CLIENT_ID=0oa7dequh2Md0aiFq417
+AUTH_URL=https:/$()/tiffany.okta.com/oauth2/aus7funrymZz1ut4o417/v1/authorize
+TOKEN_URL=https:/$()/tiffany.okta.com/oauth2/aus7funrymZz1ut4o417/v1/token
 RETURN_URL=lvmh:/$()/login-success
-BUNDLE_DISPLAY_NAME=Tiffany Clienteling
+BUNDLE_DISPLAY_NAME=Brilliance
 ENVIRONMENT=prod

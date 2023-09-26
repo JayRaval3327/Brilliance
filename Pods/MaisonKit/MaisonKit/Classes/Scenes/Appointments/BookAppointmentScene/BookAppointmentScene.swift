@@ -22,7 +22,7 @@ struct BookAppointmentScene: Scene {
         let viewModel = BookAppointmentViewModel(
             clientID: self.clientID,
             onDone: { [weak controller] doneData in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 self.onDone(doneData, controller)
             },
             router: router)

@@ -66,7 +66,7 @@ public struct ProductsView<EmptyView: View, WaitingView: View>: View {
                     // We have 2 loading states here.
                     // If we have data, we show a small spinner in the top left while we retrieve the new results
                     // If we don't have any data, then we show a skeleton
-                    if let data = data, !data.items.isEmpty {
+                    if let data, !data.items.isEmpty {
                         self.buildToolBarAndProductsList(productsScreen: data,
                                                          toolbarStatus: .loading).unredacted()
                     } else {

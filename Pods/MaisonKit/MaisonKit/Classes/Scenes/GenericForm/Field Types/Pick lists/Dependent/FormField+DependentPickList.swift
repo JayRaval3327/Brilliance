@@ -40,7 +40,7 @@ public extension GenericForm.Field {
             } ?? []
             if isReadOnly {
                 let selectedItem = subject.value[keyPath: keyPath]
-                ReadTextFormField(title: title, value: selectedItem?.id.isEmpty == true ? nil : selectedItem?.title)
+                ReadTextFormField(fieldID: id, title: title, value: selectedItem?.id.isEmpty == true ? nil : selectedItem?.title)
                     .frame(height: items.isEmpty ? 0 : nil)
                     .clipped()
             } else {
@@ -106,7 +106,8 @@ public extension GenericForm.Field {
                 return itemDictionary[valueMap($0)] ?? []
             } ?? []
             if isReadOnly {
-                ReadTextFormField(title: title,
+                ReadTextFormField(fieldID: id,
+                                  title: title,
                                   value: subject.value[keyPath: keyPath].map { $0.title }.joined(separator: ", "))
                 .frame(height: items.isEmpty ? 0 : nil)
                 .clipped()

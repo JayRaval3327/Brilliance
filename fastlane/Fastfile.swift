@@ -10,25 +10,39 @@ import Foundation
 
 struct DEV {
     static let appId: OptionalConfigValue = "1:817663004794:ios:324a8c80cc4bd362546bc3"
+    static let profile = "Tiffany Brilliance DEV - exp 2024Jun28"
+    static let bundleID = "com.tiffany.brilliance.dev"
 }
 
 struct Staff {
     static let appID: OptionalConfigValue = "1:817663004794:ios:433e2c9991a232b4546bc3"
+    static let profile = "Tiffany Brilliance Staff exp 2024 April 27"
+    static let bundleID = "com.tiffany.brilliance.staff"
 }
+
 struct QA {
     static let appId: OptionalConfigValue = "1:817663004794:ios:645d5b828ee976fe546bc3"
+    static let profile = "Tiffany Brilliance QA - exp 2024 Apr 26"
+    static let bundleID = "com.tiffany.brilliance.qa"
+}
+
+struct Prod {
+    static let appID: OptionalConfigValue = "1:817663004794:ios:d8259fbf79e5d830546bc3"
+    static let profile = "Tiffany Brilliance Prod - exp 2024 April 20"
+    static let bundleID = "com.tiffany.brilliance"
 }
 
 struct Constants {
-//    static let firebaseCLIToken = "1//03e8KO-LAFQsSCgYIARAAGAMSNwF-L9Irmxz3RGUVpsvsSw9e_xLLoYrnz1hlsJjszLutTwmY6Z9GYjcH2spT11RyfyDUef704oo"
     static let firebaseCLIToken = "1//03I3Li41c9sUjCgYIARAAGAMSNwF-L9IrdL445WkZxZzgsr7MAx4OJAFRqS11mT6QRkXlWh34uJiNpI72rCJ7fCyx7I9eImZW5yU"
     static let XCWorkspaceName = "tiffany-clienteling-ios.xcworkspace"
     static let XCProjectName = "tiffany-clienteling-ios.xcodeproj"
+    static let provisioningProfilesKey = "provisioningProfiles"
     static let exportOptions: [String: Any] = [
-        "provisioningProfiles": [
-            "com.tiffany.brilliance.dev": "Tiffany Brilliance DEV - exp 2024Jun28",
-            "com.tiffany.brilliance.qa": "Tiffany Brilliance QA - exp 2024 Apr 26",
-            "com.tiffany.brilliance.staff": "Tiffany Brilliance Staff exp 2024 April 27"
+        Constants.provisioningProfilesKey: [
+            DEV.bundleID: DEV.profile,
+            QA.bundleID: QA.profile,
+            Staff.bundleID: Staff.profile,
+            Prod.bundleID: Prod.profile
         ]
     ]
 }
@@ -56,9 +70,13 @@ extension ReleaseType {
     var bundleID: String? {
         switch self {
         case .dev:
-            return "com.tiffany.brilliance.dev"
+            return DEV.bundleID
         case .staff:
-            return "com.tiffany.brilliance.staff"
+            return Staff.bundleID
+        case .prod:
+            return Prod.bundleID
+        case .qa:
+            return QA.bundleID
         default: return nil
         }
     }
@@ -72,7 +90,7 @@ extension ReleaseType {
         case .preprod:
             return "PreProd"
         case .prod:
-            return "PROD"
+            return "Prod"
         }
     }
     
@@ -84,6 +102,8 @@ extension ReleaseType {
             return "Dev Staff Release"
         case .qa:
             return "Staging Release"
+        case .prod:
+            return "Release"
         default:
             return ""
         }
@@ -98,14 +118,14 @@ extension ReleaseType {
         case .preprod:
             return nil
         case .prod:
-            return nil
+            return Prod.appID
         case .staff:
             return Staff.appID
         }
     }
     
     static var supportedTypes: String {
-        return [dev, staff, qa].map(\.rawValue).joined(separator: ", ")
+        return [dev, prod, staff, qa].map(\.rawValue).joined(separator: ", ")
     }
 }
 
@@ -119,9 +139,9 @@ class Fastfile: LaneFile {
     }
     
     func createReleaseLane(withOptions options: [String: String]?) {
-        let selection = prompt(text: "Choose options:\n1.Dev\n2.Staff\n3.QA")
+        let selection = prompt(text: "Choose options:\n1.Dev\n2.Staff\n3.QA\n4.Prod")
         let index = Int(selection)!
-        let types: [ReleaseType] = [.dev, .staff, .qa]
+        let types: [ReleaseType] = [.dev, .staff, .qa, .prod]
         executeLane(options: options, releaseType: types[index - 1])
     }
     

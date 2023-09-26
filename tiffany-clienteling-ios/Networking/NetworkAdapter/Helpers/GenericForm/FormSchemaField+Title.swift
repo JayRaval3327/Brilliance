@@ -10,6 +10,7 @@ extension FormSchemaField {
 }
 
 extension PicklistOption {
+    /// localized label
     var title: String {
         return MKLocalizedString(self.label, comment: "")
     }

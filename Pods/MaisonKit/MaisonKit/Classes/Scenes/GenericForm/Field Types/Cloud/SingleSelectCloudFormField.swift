@@ -41,6 +41,7 @@ struct SingleSelectCloudFormField<Object>: View {
                                isSelected: self.selection == item,
                                badge: nil,
                                onTap: { self.selection = self.selection == item ? nil : item })
+                .accessibilityIdentifier(self.fieldID)
             })
             .padding(.vertical, 6)
         }

@@ -61,14 +61,20 @@ struct TimelineView: View {
         ForEach(timelineInfo.sections) { section in
             Section(header: self.buildSectionHeader(for: section)) {
                 ForEach(section.items) { entry in
-                    if entry.action != nil {
-                        Button(action: {
-                            self.onSelectTimelineEntry(entry)
-                        }, label: {
-                            self.createTimelineCell(entry: entry)
-                        }).buttonStyle(PlainButtonStyle())
-                    } else {
-                        self.createTimelineCell(entry: entry)
+                    Group {
+                        let cell = self.createTimelineCell(entry: entry)
+                        if entry.action != nil {
+                            Button(action: {
+                                self.onSelectTimelineEntry(entry)
+                            }, label: {
+                                cell
+                            })
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(entry.filterId.value)
+                            .accessibilityIdentifier(entry.id)
+                        } else {
+                            cell
+                        }
                     }
                 }
             }.background {
@@ -97,7 +103,7 @@ struct TimelineView: View {
     @ViewBuilder
     private func buildSectionHeader(for timelineSection: TimelineDisplayable.Section) -> some View {
         TimelineSectionHeader(title: timelineSection.title)
-            .padding(.vertical, 5)
+            .padding(.vertical, 11)
             .id(timelineSection.id)
     }
 

@@ -65,9 +65,9 @@ final public class WebStylist: ObservableObject {
 
     private func subscribeToThemeChanges() {
         self.stylist.$currentTheme.sink { [weak self] theme in
-            guard let self = self else { return }
+            guard let self else { return }
             let themeCss: CSSString = {
-                guard let theme = theme,
+                guard let theme,
                       let themedCss = self.themes.themes[theme.name] else {
                     return self.themes.unthemed
                 }

@@ -60,6 +60,7 @@ struct DeletedClientListEvent: EventType {
     }
 
     var source: Source
+
     func name(for provider: ProviderType) -> String? {
         return "clientListDeleted"
     }

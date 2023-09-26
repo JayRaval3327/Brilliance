@@ -8,7 +8,7 @@ final class NotificationsPermissionsViewController: StylableViewController<Notif
         static let title = MKLocalizedString("notifications.permission-modal.navigation-bar.title",
                                              comment: "The title for the permissions modal's navigation bar")
         static let cancelTitle = MKLocalizedString("notifications.permission-modal.navigation-bar.cancel.title",
-                                             comment: "The title for the permissions modal's navigation bar cancel button")
+                                                   comment: "The title for the permissions modal's navigation bar cancel button")
     }
 
     var viewModel: NotificationsPermissionsViewModel! {

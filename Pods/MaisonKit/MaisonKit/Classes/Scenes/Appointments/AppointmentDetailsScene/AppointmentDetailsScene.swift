@@ -5,14 +5,14 @@ import Foundation
 struct AppointmentDetailsScene: Scene {
 
     private let appointmentID: String
-    private let shouldAllowClient360Navigation: Bool
+    private let allowClient360Navigation: Bool
     private let onClose: ((UIViewController) -> Void)?
 
     init(appointmentID: String,
-         shouldAllowClient360Navigation: Bool,
+         allowClient360Navigation: Bool,
          onClose: ((UIViewController) -> Void)?) {
         self.appointmentID = appointmentID
-        self.shouldAllowClient360Navigation = shouldAllowClient360Navigation
+        self.allowClient360Navigation = allowClient360Navigation
         self.onClose = onClose
     }
 
@@ -23,7 +23,7 @@ struct AppointmentDetailsScene: Scene {
     func configure(controller: AppointmentDetailsFormViewController, using factory: SceneFactory) {
         let router = DefaultAppointmentDetailsRouter(controller: controller, factory: factory)
         let viewModel = AppointmentDetailsFormViewModel(appointmentID: self.appointmentID,
-                                                        mode: .read(shouldAllowClient360Navigation: self.shouldAllowClient360Navigation),
+                                                        mode: .read(allowClient360Navigation: self.allowClient360Navigation),
                                                         router: router)
         controller.viewModel = viewModel
         controller.onClose = onClose

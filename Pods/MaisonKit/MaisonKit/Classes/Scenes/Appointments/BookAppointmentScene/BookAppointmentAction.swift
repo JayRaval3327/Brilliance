@@ -3,7 +3,6 @@
 import Combine
 
 public extension MenuAction {
-
     /// Creates a new `MenuAction` that will be used to display the Client 360 book appointment scene
     /// - Parameters:
     ///   - clientID: The client ID the appointment should booked for
@@ -11,14 +10,20 @@ public extension MenuAction {
     static func bookAppointmentAction(clientID: String) -> MenuAction {
         let title = MKLocalizedString("client360.actions.book-appointment.title",
                                       comment: "The title of the client 360 action for booking an appointment")
-        let action = MenuAction(localizedTitle: title,
-                                imageIdentifier: Self.buildIdentifier(withToken: "icon-calendar"),
-                                preferredPresentationStyle: .modal,
-                                routeDescriptorFactory: { actionTypeHandler in
+        let action = MenuAction( accessibilityIdentifier: "book_appointment",
+                                 localizedTitle: title,
+                                 imageIdentifier: Self.buildIdentifier(withToken: "icon-calendar"),
+                                 preferredPresentationStyle: .modal,
+                                 routeDescriptorFactory: { actionTypeHandler in
             return BookAppointmentRouteDescriptor(clientID: clientID, onDone: { doneData, viewController in
                 actionTypeHandler.onDone?(viewController)
                 guard let doneData else { return }
-                actionTypeHandler.handleActionType?(self.getClientAwarnessAction(data: doneData))
+                if Features.manager.isEnabled(.showClientAwarness) {
+                    actionTypeHandler.handleActionType?(self.getClientAwarnessAction(data: doneData))
+                } else {
+                    actionTypeHandler.handleActionType?(self.getAppointmentDetailsAction(appointmentID: doneData.appointmentID))
+                }
+
             })
         })
         return action
@@ -38,7 +43,7 @@ public extension MenuAction {
 
     private static func getAppointmentDetailsAction(appointmentID: String) -> ActionType {
         return ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
-            return AppointmentDetailsRouteDescriptor(appointmentID: appointmentID, shouldAllowClient360Navigation: false)
+            return AppointmentDetailsRouteDescriptor(appointmentID: appointmentID, allowClient360Navigation: false)
         }, preferredPresentationStyle: .push)
     }
 }
