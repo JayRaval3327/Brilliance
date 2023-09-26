@@ -20,8 +20,7 @@ public protocol JewelryBoxRouter {
     /// - Parameter orderID: order ID of the purchase
     func presentOrderDetails(orderID: String)
     
-    func presentJewelryFilter()
-
+    func presentJewelryFilter(startDate: Date?, endDate: Date?, onDone: @escaping (Date?, Date?) -> Void)
 }
 
 final class DefaultJewelryBoxRouter: Router<JewelryBoxViewController>, JewelryBoxRouter {
@@ -59,8 +58,15 @@ final class DefaultJewelryBoxRouter: Router<JewelryBoxViewController>, JewelryBo
         self.push(controller)
     }
     
-    func presentJewelryFilter() {
-        let scene = JewelryBoxFilterScene()
+    func presentJewelryFilter(startDate: Date?, endDate: Date?, onDone: @escaping (Date?, Date?) -> Void) {
+        let scene = JewelryBoxFilterScene(startDate: startDate, endDate: endDate) { startDate, endDate, controller in
+            controller.dismiss(animated: true) {
+                onDone(startDate, endDate)
+            }
+        } onCancel: { controller in
+            controller.dismiss(animated: true)
+        }
+
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }

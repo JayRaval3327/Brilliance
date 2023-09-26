@@ -9,38 +9,43 @@ import Combine
 import Biodag
 import MaisonKit
 
-final class JewelryBoxFilterViewModel: GenericForm.ViewModel<AnyFormData> {
+final class JewelryBoxFilterViewModel: GenericForm.ViewModel<JewelryBoxFilterData> {
     
     private let router: JewelryBoxFilterRouter
     @Inject private var adapter: JewelryBoxAdapter
     
-    init(router: JewelryBoxFilterRouter) {
+    private let onDone: (_ startDate: Date?, _ endDate: Date?) -> Void
+    private let onCancel: () -> Void
+    
+    init(router: JewelryBoxFilterRouter,
+         startDate: Date?,
+         endDate: Date?,
+         onCancel: @escaping () -> Void,
+         onDone: @escaping (_ startDate: Date?, _ endDate: Date?) -> Void) {
         self.router = router
-        super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])), router: router)
+        self.onDone = onDone
+        self.onCancel = onCancel
+        super.init(page: GenericForm.Page(id: "", sections: []),
+                   data: CurrentValueSubject(JewelryBoxFilterData(startDate: startDate, endDate: endDate)),
+                   router: router)
     }
     
     func prepareForm() {
-        adapter.getFilterForm()
-            .mapErrorToResult({ error in
-                return .failure(ErrorDisplayable(error))
-            })
-            .map({ [weak self] result in
-                switch result {
-                case .success(let response):
-                    self?.data.value = response.data
-                    self?.rules = response.rules
-                    return .found(response.page)
-                case .failure(let error):
-                    return .failed(error)
-                }
-            }).assign(to: &self.$page)
+        self.page = .found(self.data.value.getFilterPage())
+    }
+    
+    private enum FilterFormFieldKeys {
+        static let startDate = "startDate"
+        static let endDate = "endDate"
+    }
+    
+    func didTapCancel() {
+        self.onCancel()
     }
     
     func saveFilter() {
         self.page = .loading(self.page.value)
         let data = self.data.value
-        print(data)
-        print(data.data)
-//        self.adapter.getFilterDates(data: data)
+        self.onDone(data.startDate?.date, data.endDate?.date)
     }
 }

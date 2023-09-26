@@ -473,12 +473,12 @@
 		930098125B9E3B20FD852E13 /* TransactionV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4E08EFE9B5F31CA7BBFC6D0 /* TransactionV2.swift */; };
 		934D0872664DAC9B309F3331 /* NewslettersControllerFindAllV2OperationResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = D163612A15B2E32AA80AF5DD /* NewslettersControllerFindAllV2OperationResponse.swift */; };
 		935852352AA8FAD400F73AD1 /* asset+format.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935852342AA8FAD400F73AD1 /* asset+format.swift */; };
+		935E37602AC348E90003D14B /* JewelryBoxFilterData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935E375F2AC348E90003D14B /* JewelryBoxFilterData.swift */; };
 		936098632A7D44CC00C01060 /* BoldMultilineTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 936098622A7D44CC00C01060 /* BoldMultilineTextField.swift */; };
 		937EFBBC2ABE0A380029870D /* JewelryBoxFilterRouteDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937EFBB62ABE0A380029870D /* JewelryBoxFilterRouteDescriptor.swift */; };
 		937EFBBD2ABE0A380029870D /* JewelryBoxFilterRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937EFBB72ABE0A380029870D /* JewelryBoxFilterRouter.swift */; };
 		937EFBBE2ABE0A380029870D /* JewelryBoxFilterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937EFBB82ABE0A380029870D /* JewelryBoxFilterViewController.swift */; };
 		937EFBBF2ABE0A380029870D /* JewelryBoxFilterScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937EFBB92ABE0A380029870D /* JewelryBoxFilterScene.swift */; };
-		937EFBC02ABE0A380029870D /* JewelryBoxFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937EFBBA2ABE0A380029870D /* JewelryBoxFilterView.swift */; };
 		937EFBC12ABE0A380029870D /* JewelryBoxFilterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937EFBBB2ABE0A380029870D /* JewelryBoxFilterViewModel.swift */; };
 		93859FC62A9B150700F96F46 /* OpportunitiesAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93859FC52A9B150700F96F46 /* OpportunitiesAdapter.swift */; };
 		9385A2D02A9B15A200F96F46 /* DateFormatter+ISO8601.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93859FC92A9B15A100F96F46 /* DateFormatter+ISO8601.swift */; };
@@ -1541,12 +1541,12 @@
 		92E97CFF4C6760133320AD5C /* UpdateConnectLinkBody.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UpdateConnectLinkBody.swift; sourceTree = "<group>"; };
 		935313B51F517A50C32BA8DB /* ProductsControllerScanProductBySKU.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProductsControllerScanProductBySKU.swift; sourceTree = "<group>"; };
 		935852342AA8FAD400F73AD1 /* asset+format.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "asset+format.swift"; sourceTree = "<group>"; };
+		935E375F2AC348E90003D14B /* JewelryBoxFilterData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxFilterData.swift; sourceTree = "<group>"; };
 		936098622A7D44CC00C01060 /* BoldMultilineTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoldMultilineTextField.swift; sourceTree = "<group>"; };
 		937EFBB62ABE0A380029870D /* JewelryBoxFilterRouteDescriptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxFilterRouteDescriptor.swift; sourceTree = "<group>"; };
 		937EFBB72ABE0A380029870D /* JewelryBoxFilterRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxFilterRouter.swift; sourceTree = "<group>"; };
 		937EFBB82ABE0A380029870D /* JewelryBoxFilterViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxFilterViewController.swift; sourceTree = "<group>"; };
 		937EFBB92ABE0A380029870D /* JewelryBoxFilterScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxFilterScene.swift; sourceTree = "<group>"; };
-		937EFBBA2ABE0A380029870D /* JewelryBoxFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxFilterView.swift; sourceTree = "<group>"; };
 		937EFBBB2ABE0A380029870D /* JewelryBoxFilterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxFilterViewModel.swift; sourceTree = "<group>"; };
 		93859FC52A9B150700F96F46 /* OpportunitiesAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesAdapter.swift; sourceTree = "<group>"; };
 		93859FC92A9B15A100F96F46 /* DateFormatter+ISO8601.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "DateFormatter+ISO8601.swift"; sourceTree = "<group>"; };
@@ -2262,8 +2262,8 @@
 				937EFBB72ABE0A380029870D /* JewelryBoxFilterRouter.swift */,
 				937EFBB82ABE0A380029870D /* JewelryBoxFilterViewController.swift */,
 				937EFBB92ABE0A380029870D /* JewelryBoxFilterScene.swift */,
-				937EFBBA2ABE0A380029870D /* JewelryBoxFilterView.swift */,
 				937EFBBB2ABE0A380029870D /* JewelryBoxFilterViewModel.swift */,
+				935E375F2AC348E90003D14B /* JewelryBoxFilterData.swift */,
 			);
 			path = JewelryBoxFilter;
 			sourceTree = "<group>";
@@ -4285,6 +4285,7 @@
 				93B212FA2A6EBCFD00FADC18 /* DynamicFormDisplayable.swift in Sources */,
 				F202EA142A2361AF0005C741 /* OutreachHeaderView.swift in Sources */,
 				F202EA0A2A2361AF0005C741 /* OutlookOutreachAction.swift in Sources */,
+				935E37602AC348E90003D14B /* JewelryBoxFilterData.swift in Sources */,
 				F2F2DCCF2A8297FA00614B24 /* TemplateSelectionAdapter.swift in Sources */,
 				F202E9FD2A2361AF0005C741 /* TemplateSelectionViewModel.swift in Sources */,
 				F28F42B829FAD61E00CF9D78 /* TransactionAdapter.swift in Sources */,
@@ -4471,7 +4472,6 @@
 				F2379AA52AA85162003DB827 /* AssetDisplayable.swift in Sources */,
 				93B212E82A6EBCFD00FADC18 /* ProductItemView.swift in Sources */,
 				93B212ED2A6EBCFD00FADC18 /* SwipeActionModifier.swift in Sources */,
-				937EFBC02ABE0A380029870D /* JewelryBoxFilterView.swift in Sources */,
 				93B2130C2A6EBCFD00FADC18 /* OpportunityProductDetailsViewController.swift in Sources */,
 				F202EA072A2361AF0005C741 /* WhatsappOutreachAction.swift in Sources */,
 				F28F42C429FAD61E00CF9D78 /* AdapterStore.swift in Sources */,
