@@ -176,21 +176,21 @@ private extension OutreachSelectionItemDisplayable {
         static let wechatAppName = MKLocalizedString("outreach-selection.item.wechat",
                                                      comment: "The name of the app WeChat")
         static let faceTimeAppName = MKLocalizedString("outreach-selection.item.facetime",
-                                                     comment: "The name of the app FaceTime")
+                                                       comment: "The name of the app FaceTime")
         static let SMSAppName = MKLocalizedString("outreach-selection.item.sms",
-                                                     comment: "The name of the app SMS")
+                                                  comment: "The name of the app SMS")
         static let emailAppName = MKLocalizedString("outreach-selection.item.email",
-                                                     comment: "The name of the app email")
+                                                    comment: "The name of the app email")
         static let whatsAppAppName = MKLocalizedString("outreach-selection.item.whatsapp",
-                                                     comment: "The name of the app WhatsApp")
+                                                       comment: "The name of the app WhatsApp")
         static let lineAppName = MKLocalizedString("outreach-selection.item.line",
-                                                     comment: "The name of the app Line")
+                                                   comment: "The name of the app Line")
         static let lineWorksAppName = MKLocalizedString("outreach-selection.item.lineworks",
-                                                     comment: "The name of the app LineWorks")
+                                                        comment: "The name of the app LineWorks")
         static let kakaoAppName = MKLocalizedString("outreach-selection.item.kakao",
-                                                     comment: "The name of the app Kakao")
+                                                    comment: "The name of the app Kakao")
         static let outlookAppName = MKLocalizedString("outreach-selection.item.outlook",
-                                                     comment: "The name of the app Outlook")
+                                                      comment: "The name of the app Outlook")
     }
 
     private enum Constants {

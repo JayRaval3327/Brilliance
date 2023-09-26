@@ -110,22 +110,28 @@ struct BookAppointmentFormData {
                                keyPath: \.service)
     }
 
-    func getDateField(availableSlots: [Date: [CalendarSlot]]) -> GenericForm.Field<BookAppointmentFormData> {
+    func getDateField(availableSlots: [Date: CalendarSlotsDisplayable]) -> GenericForm.Field<BookAppointmentFormData> {
         .dateAndSlot(id: FieldID.date,
                      title: AppointmentFormLabels.dateFieldTitle,
                      availableSlotsClosure: { self.getAvailableSlots(for: $0, slots: availableSlots)},
                      shouldDisableDate: { self.shouldDisableDate(date: $0, slots: availableSlots)},
+                     availableDateInterval: self.getAvailableDateInterval(slots: availableSlots),
                      placeholder: AppointmentFormLabels.dateFieldPlaceholder,
                      validator: .required,
                      keyPath: \.date)
     }
 
-    private func getAvailableSlots(for date: Date, slots: [Date: [CalendarSlot]]) -> [CalendarSlot] {
-        return slots[date] ?? []
+    private func getAvailableSlots(for date: Date, slots: [Date: CalendarSlotsDisplayable]) -> CalendarSlotsDisplayable {
+        return slots[date] ?? CalendarSlotsDisplayable(slots: [], numberOfIndicators: 0)
     }
 
-    private func shouldDisableDate(date: Date, slots: [Date: [CalendarSlot]]) -> Bool {
-        return self.getAvailableSlots(for: date, slots: slots).isEmpty
+    private func shouldDisableDate(date: Date, slots: [Date: CalendarSlotsDisplayable]) -> Bool {
+        return self.getAvailableSlots(for: date, slots: slots).slots.isEmpty
+    }
+
+    private func getAvailableDateInterval(slots: [Date: CalendarSlotsDisplayable]) -> DateInterval {
+        let dates = slots.keys.sorted { $0 < $1 }
+        return DateInterval(start: dates.first ?? Date(), end: dates.last ?? Date())
     }
 
     func getRules(allowClientSelection: Bool, allowAdvisorSelection: Bool) -> FieldRuleDictionary<BookAppointmentFormData> {

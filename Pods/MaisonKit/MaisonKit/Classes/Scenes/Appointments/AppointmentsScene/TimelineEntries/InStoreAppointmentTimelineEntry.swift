@@ -13,7 +13,7 @@ public extension TimelineDisplayable.Entry {
     ///   - endTime: the date-time at which the appointment ends.
     ///   - clientName: the name of the client for which the appointment is booked
     ///   - appointmentCategory: the category of the appointment, also known as the theme e.g. "Customer Care"
-    ///   - advisorName: the name of the customer advisor that will host the appointment
+    ///   - advisorName: the name of the client advisor that will host the appointment. If there is no advisor selected for the appointment, then the `advisorName`should bi `nil`.
     ///   - appointmentLocation: the location of the appointment. This is usually the address/name of the store.
     /// - Returns: a new `TimelineDisplayable.Entry` configured for in-store appointments
     static func inStoreAppointmentTimelineEntry(appointmentID: String,
@@ -21,7 +21,7 @@ public extension TimelineDisplayable.Entry {
                                                 endTime: Date,
                                                 clientName: String,
                                                 appointmentCategory: String,
-                                                advisorName: String,
+                                                advisorName: String?,
                                                 appointmentLocation: String) -> Self {
         return TimelineDisplayable.Entry(id: appointmentID,
                                          filterId: .consultation,
@@ -54,7 +54,7 @@ private extension TimelineEntryCellProvider {
                                                 endTime: Date,
                                                 clientName: String,
                                                 appointmentCategory: String,
-                                                advisorName: String,
+                                                advisorName: String?,
                                                 appointmentLocation: String) -> Self {
         return TimelineEntryCellProvider {
             InStoreAppointmentTimelineEntry(startTime: startTime,
@@ -78,15 +78,16 @@ private struct InStoreAppointmentTimelineEntry: View {
     let startTime: Date
     let endTime: Date
     let clientName: String
-    let advisorName: String
+    let advisorName: String?
     let appointmentCategory: String
     let appointmentLocation: String
 
     var body: some View {
+        let advisor = advisorName ?? AppointmentTimelineEntryLabels.unassigned
         return TimelineViewCell(icon: .styledImage(identifier: "icon-store"),
                                 title: Labels.title,
                                 subtitle: DateFormatter.shortTimeRangeFormatter.string(from: startTime, to: endTime),
-                                footer: String(format: TimelineLabels.advisorAndStoreFooterFormat, advisorName, appointmentLocation),
+                                footer: String(format: TimelineLabels.advisorAndStoreFooterFormat, advisor, appointmentLocation),
                                 tag: nil,
                                 mediaItems: [],
                                 detail: TimelineDisplayable.Entry.Detail(attributes: [

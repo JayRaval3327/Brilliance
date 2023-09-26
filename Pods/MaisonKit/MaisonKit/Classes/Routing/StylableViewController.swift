@@ -95,7 +95,10 @@ public extension StylableViewController {
             return MKNavigationButton.buildMKNavigationButton(edge: .trailing,
                                                               from: button,
                                                               stylist: self.stylist,
-                                                              stylistPath: self.stylistPath).asUIBarButtonItem()
+                                                              stylistPath: self.stylistPath)
+            .accessibilityIdentifier(button.accessibilityIdentifier ?? "right_navigation_bar_button")
+            .asUIBarButtonItem()
+
         }
         self.setRightBarButtonItems(items)
     }
@@ -107,6 +110,7 @@ public extension StylableViewController {
                                                                              from: button,
                                                                              stylist: self.stylist,
                                                                              stylistPath: self.stylistPath)
+            .accessibilityIdentifier(button.accessibilityIdentifier ?? "right_navigation_bar_button")
             .asUIBarButtonItem() else { return }
         self.setRightBarButtonItems((self.navigationItem.rightBarButtonItems ?? []) + [barButtonItem])
     }

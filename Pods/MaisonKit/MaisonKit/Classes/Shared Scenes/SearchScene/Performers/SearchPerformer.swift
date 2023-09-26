@@ -57,7 +57,7 @@ final class SearchPerformer<T, Delegate: SearchPerformerDelegate> where Delegate
                 self?.delegate?.searchPerformerDidStartLoading()
             })
             .map { [weak self] (text) -> PipelinePublisher in // Transform search text to network request or failure
-                guard let self = self else { return Just((.waiting, text: text)).eraseToAnyPublisher() }
+                guard let self else { return Just((.waiting, text: text)).eraseToAnyPublisher() }
                 return self.buildNetworkRequestIfNecessary(text: text)
             }
             .switchToLatest()
@@ -80,7 +80,7 @@ final class SearchPerformer<T, Delegate: SearchPerformerDelegate> where Delegate
         } else {
             return delegate.buildRequestForSearchPerformer(withText: text)
                 .map { [weak self] in
-                    guard let self = self else { return (result: .waiting, text: text) }
+                    guard let self else { return (result: .waiting, text: text) }
                     return self.mapResultToResultState($0, with: text)
                 }
                 .catch { error in

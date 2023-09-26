@@ -28,15 +28,16 @@ extension CalendarView {
         HeightPreservingTabView(selection: selection, height: height) {
             ForEach(dates.indices, id: \.self) { index in
                 VStack {
-                    LazyVGrid(columns: Array(repeating: GridItem(), count: self.calendar.weekdaySymbols.count)) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.adaptive(minimum: 49), alignment: .top), count: self.calendar.weekdaySymbols.count)) {
                         ForEach(dates[index], id: \.self) { date in
                             if self.isDateActive(date) {
                                 Button {
                                     self.selectedDate = date
                                 } label: {
                                     CalendarDay(day: CalendarView.dayFormatter?.string(from: date) ?? "",
-                                                variant: calendar.isDate(date, inSameDayAs: selectedDate) ? .selected
-                                                : calendar.isDateInToday(date) ? .highlighted
+                                                numberOfIndicators: self.activityForDate(date),
+                                                variant: self.calendar.isDate(date, inSameDayAs: selectedDate) ? .selected
+                                                : self.calendar.isDateInToday(date) ? .highlighted
                                                 : nil)
                                 }
                             } else {

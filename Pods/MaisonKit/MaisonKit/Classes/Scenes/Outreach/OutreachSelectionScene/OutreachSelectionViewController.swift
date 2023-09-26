@@ -8,7 +8,7 @@ final class OutreachSelectionViewController: StylableViewController<OutreachSele
         static let navigationBarCancelTitle = MKLocalizedString("outreach-selection.navigation-bar.cancel.title",
                                                                 comment: "Cancel button shown in the navigation bar of the outreach selection screen")
         static let navigationTitle = MKLocalizedString("outreach-selection.navigation-bar.title",
-                                                                comment: "Title shown in the navigation bar of the outreach selection screen")
+                                                       comment: "Title shown in the navigation bar of the outreach selection screen")
     }
 
     var viewModel: OutreachSelectionViewModel! {

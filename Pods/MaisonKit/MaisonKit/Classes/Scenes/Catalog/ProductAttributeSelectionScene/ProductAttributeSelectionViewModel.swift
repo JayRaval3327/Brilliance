@@ -49,7 +49,7 @@ final class ProductAttributeSelectionViewModel: ObservableObject {
         self.onCancel = onCancel
         self.onDone = onDone
 
-        if let onUpdate = onUpdate {
+        if let onUpdate {
             self.$selectedAttributeItemId
                 .removeDuplicates()
                 .dropFirst()

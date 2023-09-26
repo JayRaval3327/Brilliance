@@ -49,25 +49,26 @@ public final class AuthenticationViewModel: ObservableObject {
     func didTapLogin() {
         self.authenticationStatus = .loggingIn
         self.performLogin { [weak self] error in
-            guard let self = self else { return }
-            if let error = error {
+            guard let self else { return }
+            if let error {
                 self.authenticationStatus = .errored
                 Analytics.log(LoginFailedEvent(error: error))
                 return
             }
-            self.userAdapter.getUserDetails().sink { completion in
-                switch completion {
-                case .failure(let error):
-                    self.authenticationStatus = .errored
-                    Analytics.log(LoginFailedEvent(error: error))
-                case .finished:
-                    break
-                }
-            } receiveValue: { user in
-                MaisonKitUser.currentLoggedInUser = user
-                Analytics.log(LoginSuccessEvent())
-                self.delegate?.authenticationViewModelDidFetchUser(self)
-            }.store(in: &self.cancellables)
+            self.userAdapter.getUserDetails()
+                .sink { completion in
+                    switch completion {
+                    case .failure(let error):
+                        self.authenticationStatus = .errored
+                        Analytics.log(LoginFailedEvent(error: error))
+                    case .finished:
+                        break
+                    }
+                } receiveValue: { user in
+                    MaisonKitUser.currentLoggedInUser = user
+                    Analytics.log(LoginSuccessEvent())
+                    self.delegate?.authenticationViewModelDidFetchUser(self)
+                }.store(in: &self.cancellables)
         }
     }
 }

@@ -8,7 +8,7 @@ public extension TimelineItemDisplayable {
         static let newsletterTimelineItemTitle = MKLocalizedString("client360.timeline.newsletter.title",
                                                                    comment: "The default title to show on the timeline item for a given newsletter")
         static let newsletterTimelineItemSentBy = MKLocalizedString("client360.timeline.newsletter.sentBy",
-                                                                   comment: "The default 'sent by' entity to show on the timeline item for a newsletter")
+                                                                    comment: "The default 'sent by' entity to show on the timeline item for a newsletter")
     }
 
     /// Creates a new `TimelineItemDisplayable` instance

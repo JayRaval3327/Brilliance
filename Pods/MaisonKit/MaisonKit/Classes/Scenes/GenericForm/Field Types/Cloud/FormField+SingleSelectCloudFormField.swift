@@ -20,7 +20,7 @@ public extension GenericForm.Field {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
             if isReadOnly {
-                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath]?.title)
+                ReadTextFormField(fieldID: id, title: title, value: subject.value[keyPath: keyPath]?.title)
             } else {
                 SingleSelectCloudFormField(fieldID: id,
                                            title: title,

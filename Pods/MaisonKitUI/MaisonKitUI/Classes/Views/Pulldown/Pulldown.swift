@@ -34,18 +34,18 @@ public struct PulldownMenu<Option: Identifiable, Label: View>: View {
     public var body: some View {
         Menu(content: {
             StylableGroup("pulldown") {
-                ForEach(self.options) { option in
+                ForEach(self.options.indices, id: \.self) { index in
                     Button(action: {
-                        self.onSelectedOption(option)
+                        self.onSelectedOption(self.options[index])
                     }, label: {
-                        PulldownItem(title: self.titleForOption(option), icon: self.iconForOption?(option))
+                        PulldownItem(title: self.titleForOption(self.options[index]), icon: self.iconForOption?(self.options[index]))
                     })
+                    .mk_accessibilityIdentifier("pullDown_\(index)")
                 }.style("background")
             }
         }, label: {
             self.label
         })
-
     }
 }
 

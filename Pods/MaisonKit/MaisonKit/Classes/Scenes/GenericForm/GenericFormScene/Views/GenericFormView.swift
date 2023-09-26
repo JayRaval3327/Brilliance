@@ -17,7 +17,7 @@ public struct GenericFormView<Object>: View {
     public var body: some View {
         ResultStateViewBuilder(result: self.viewModel.sections)
             .setLoadingView { sections in
-                if let sections = sections {
+                if let sections {
                     self.buildContent(self.buildSections(sections))
                 } else {
                     self.buildContent(self.buildLoadingFields())

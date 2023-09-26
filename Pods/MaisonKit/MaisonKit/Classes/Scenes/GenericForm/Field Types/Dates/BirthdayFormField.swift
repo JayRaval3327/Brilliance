@@ -54,7 +54,9 @@ struct BirthdayFormField<Object>: View {
                   content: {
             FormTypeBirthdayPicker(birthday: self.$birthday, titleForValue: { birthday in
                 return birthday?.toString() ?? self.placeholder
-            }).padding(.horizontal, 8)
+            })
+            .padding(.horizontal, 8)
+            .accessibilityIdentifier(self.fieldID)
         })
         .onReceive(self.subject) { object in
             self.birthday = object[keyPath: self.keyPath]

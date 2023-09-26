@@ -42,7 +42,7 @@ public extension GenericForm.Field {
         }()
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
             if isReadOnly {
-                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath]?.date.toString(with: formatter))
+                ReadTextFormField(fieldID: id, title: title, value: subject.value[keyPath: keyPath]?.date.toString(with: formatter))
             } else {
                 DateFormField(fieldID: id,
                               subject: subject,
@@ -91,7 +91,7 @@ public extension GenericForm.Field {
         }()
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
             if isReadOnly {
-                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath]?.date.toString(with: formatter))
+                ReadTextFormField(fieldID: id, title: title, value: subject.value[keyPath: keyPath]?.date.toString(with: formatter))
             } else {
                 DateFormField(fieldID: id,
                               subject: subject,
@@ -140,7 +140,7 @@ public extension GenericForm.Field {
         }()
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
             if isReadOnly {
-                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath]?.date.toString(with: formatter))
+                ReadTextFormField(fieldID: id, title: title, value: subject.value[keyPath: keyPath]?.date.toString(with: formatter))
             } else {
                 DateFormField(fieldID: id,
                               subject: subject,

@@ -22,10 +22,10 @@ struct EditClientWizardScene: Scene {
                    using factory: SceneFactory) {
         let router = DefaultEditClientWizardRouter(controller: controller, factory: factory)
         let viewModel = EditClientWizardViewModel(clientID: self.clientID, router: router, onCancel: { [weak controller] in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             self.onCancel(controller)
         }, onSuccess: { [weak controller] in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             self.onSuccess(controller)
         })
         controller.viewModel = viewModel

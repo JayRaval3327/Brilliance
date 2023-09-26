@@ -13,7 +13,7 @@ struct TimelineOpportunityEntry: Codable, Equatable {
     }
 
     let amount: Price?
-    let clientName: String?
+    let client: Client?
     let closeDate: UTCDate
     let createdDate: ISO8601DateTimeString?
     let description: String?
@@ -27,7 +27,7 @@ struct TimelineOpportunityEntry: Codable, Equatable {
 
     enum CodingKeys: String, CodingKey {
         case amount = "amount"
-        case clientName = "clientName"
+        case client = "client"
         case closeDate = "closeDate"
         case createdDate = "createdDate"
         case description = "description"
@@ -40,9 +40,9 @@ struct TimelineOpportunityEntry: Codable, Equatable {
         case type = "type"
     }
 
-    init(amount: Price? = nil, clientName: String? = nil, closeDate: UTCDate, createdDate: ISO8601DateTimeString? = nil, description: String? = nil, id: String, lostReason: String? = nil, opportunityType: String? = nil, skuImages: [String]? = nil, stageName: String? = nil, title: String, type: TimelineOpportunityEntryType? = nil) {
+    init(amount: Price? = nil, client: Client? = nil, closeDate: UTCDate, createdDate: ISO8601DateTimeString? = nil, description: String? = nil, id: String, lostReason: String? = nil, opportunityType: String? = nil, skuImages: [String]? = nil, stageName: String? = nil, title: String, type: TimelineOpportunityEntryType? = nil) {
         self.amount = amount
-        self.clientName = clientName
+        self.client = client
         self.closeDate = closeDate
         self.createdDate = createdDate
         self.description = description
@@ -58,7 +58,7 @@ struct TimelineOpportunityEntry: Codable, Equatable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.amount = try container.mkDecodeIfPresent(Price.self, forKey: .amount)
-        self.clientName = try container.mkDecodeIfPresent(String.self, forKey: .clientName)
+        self.client = try container.mkDecodeIfPresent(Client.self, forKey: .client)
         self.closeDate = try container.mkDecode(UTCDate.self, forKey: .closeDate)
         self.createdDate = try container.mkDecodeIfPresent(ISO8601DateTimeString.self, forKey: .createdDate)
         self.description = try container.mkDecodeIfPresent(String.self, forKey: .description)

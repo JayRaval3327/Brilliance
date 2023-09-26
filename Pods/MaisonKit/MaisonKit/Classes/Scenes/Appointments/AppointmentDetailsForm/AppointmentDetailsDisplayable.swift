@@ -29,7 +29,8 @@ public struct AppointmentDetailsDisplayable {
     public let isCancellable: Bool
     /// Whether the appointment has cancelled, so it's available only to read.
     public let isCancelled: Bool
-
+    /// The status of the attendance of the appointment
+    public let attendance: AppointmentAttendance
     /// Create a new AppointmentDetailsDisplayable for booking a new appointment
     /// - Parameters:
     ///   - id: The appointment identifier
@@ -44,6 +45,7 @@ public struct AppointmentDetailsDisplayable {
     ///   - isEditable: Enable editing the appointment
     ///   - isCancellable: Enable ability to cancel an appointment
     ///   - isCancelled: Whether the appointment has cancelled, so it's availiable only to read.
+    ///   - attendance: The status of the attendance of the appointment
     public init(id: String,
                 clientID: String,
                 clientName: String,
@@ -55,7 +57,8 @@ public struct AppointmentDetailsDisplayable {
                 notes: String?,
                 isEditable: Bool,
                 isCancellable: Bool,
-                isCancelled: Bool = false) {
+                isCancelled: Bool = false,
+                attendance: AppointmentAttendance) {
         self.id = id
         self.clientID = clientID
         self.clientName = clientName
@@ -68,5 +71,6 @@ public struct AppointmentDetailsDisplayable {
         self.isEditable = isEditable
         self.isCancellable = isCancellable
         self.isCancelled = isCancelled
+        self.attendance = attendance
     }
 }

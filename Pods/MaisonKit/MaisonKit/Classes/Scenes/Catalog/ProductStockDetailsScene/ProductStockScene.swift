@@ -29,7 +29,7 @@ struct ProductStockScene: Scene {
                                               datasource: self.datasource,
                                               router: router,
                                               onDismiss: { [weak controller] in
-                                                guard let controller = controller else { return }
+                                                guard let controller else { return }
                                                 self.onDismiss(controller)
                                               })
         controller.viewModel = viewModel

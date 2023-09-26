@@ -29,7 +29,7 @@ public struct AvailableSlotsStatusError: Error {
 /// The available slots data options in date and slots field in generic form
 public struct AvailableSlotsData {
     /// A closure to define the available slots by the selected date
-    public let availableSlotsClosure: (Date) -> [CalendarSlot]
+    public let availableSlotsClosure: (Date) -> CalendarSlotsDisplayable
     /// An optional closure to define the dates to disable
     public let shouldDisableDate: ((Date) -> Bool)?
 
@@ -37,7 +37,7 @@ public struct AvailableSlotsData {
     /// - Parameters:
     ///   - availableSlotsClosure: A closure to define the available slots by the selected date
     ///   - shouldDisableDate: An optional closure to define the dates to disable. Defaults to `nil`.
-    public init(availableSlotsClosure: @escaping (Date) -> [CalendarSlot],
+    public init(availableSlotsClosure: @escaping (Date) -> CalendarSlotsDisplayable,
                 shouldDisableDate: ((Date) -> Bool)? = nil) {
         self.availableSlotsClosure = availableSlotsClosure
         self.shouldDisableDate = shouldDisableDate

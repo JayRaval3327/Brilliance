@@ -14,7 +14,7 @@ struct AuthenticationView: View {
         static let bottomSpacerHeight: CGFloat = 60
         static let titleAndIconSpacer: CGFloat = 20
         static let iconAndButtonSpacer: CGFloat = 41
-        static let iconSize: CGSize = CGSize(width: 36, height: 36)
+        static let iconSize = CGSize(width: 36, height: 36)
     }
 
     private enum Labels {

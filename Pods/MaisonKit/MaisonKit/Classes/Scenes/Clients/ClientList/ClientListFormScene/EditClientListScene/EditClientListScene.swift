@@ -41,7 +41,7 @@ struct EditClientListsScene: Scene {
                                                     context: context,
                                                     router: router,
                                                     onDone: { [weak controller, onDone] isBeingDeleted in
-                                                        guard let controller = controller else { return }
+                                                        guard let controller else { return }
                                                         onDone(controller, isBeingDeleted)
                                                     })
         controller.viewModel = editViewModel

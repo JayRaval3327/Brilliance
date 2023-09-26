@@ -3,6 +3,8 @@
 import Foundation
 import Combine
 import MaisonKit
+import SwiftUI
+import MaisonKitUI
 
 extension NetworkAdapter: ClientsAdapter, ClientAddressBookAdapter {
     /// Gets a list of clients
@@ -42,7 +44,7 @@ private extension ClientSearchRowDisplayable {
         if client.contactable ?? true {
             actions.append(.outreachMenuAction(clientId: clientId))
         }
-        if client.unassigned == true {
+        if client.unassigned == .unassigned {
             actions.append(.addToAddressBook(clientID: clientId))
         }
         let client = MemberRowDisplayable(id: clientId, from: client)
@@ -59,13 +61,22 @@ protocol ClientRowDisplayableInitializable {
     var detailsFields: [TypedValue]? { get }
     var labels: [ClientLabel] { get }
     var contactable: Bool? { get }
+    var unassignedTag: TagFactory? { get }
 }
 
 extension ClientWithSubtitle: ClientRowDisplayableInitializable {
-    var contactable: Bool? { nil }
+    var unassignedTag: MaisonKit.TagFactory? {
+        return self.unassigned.map { tag in
+            TagFactory { Tag.unassiged(tag: tag) }
+        }
+    }
 }
 extension ClientListMember: ClientRowDisplayableInitializable {
-    var contactable: Bool? { nil }
+    var unassignedTag: MaisonKit.TagFactory? {
+        return self.unassigned.map { tag in
+            TagFactory { Tag.unassiged(tag: tag) }
+        }
+    }
 }
 
 extension ClientSearchRowDisplayable {

@@ -36,18 +36,17 @@ public struct BlockAction: View {
             Button(action: self.onTap) {
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading) {
-                        Text(title)
-                            .style("title")
+                        Text.title(title)
                         if let subtitle {
-                            Text(subtitle)
-                                .style("subtitle")
+                            Text.subtitle(subtitle)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .lineLimit(2)
                         }
                     }
                     Spacer()
                     HStack(spacing: 0) {
                         Spacer()
-                        Text(actionTitle)
-                            .style("body")
+                        Text.body(actionTitle)
                         if let iconIdentifier {
                             MaisonKitImage(source: .styledImage(identifier: iconIdentifier))
                                 .frame(width: 12, height: 12)
@@ -56,7 +55,9 @@ public struct BlockAction: View {
                 }
             }
             .buttonStyle(.plain)
-            .padding(5)
+            .padding(.horizontal, 8)
+            .padding(.top, 8)
+            .padding(.bottom, 11)
             .style("background")
         }
         .eraseToAnyView()

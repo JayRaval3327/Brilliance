@@ -185,7 +185,7 @@ open class GenericFormViewModel<Object>: ObservableObject {
         self.$data
             .combineLatest(self.$sections)
             .map { [weak self] data, sections in
-                guard let self = self, !self.isReadOnly else { return true }
+                guard let self, !self.isReadOnly else { return true }
                 guard let sections = sections.value else { return false }
                 return sections.flatMap { $0.fields }
                     .map { $0.validationClosure?(data) }

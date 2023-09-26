@@ -91,22 +91,22 @@ struct ImageFilterBody: View {
             selectedItemIds: self.selectedItems[self.filterId] ?? [],
             onSelect: { item in
                 self.$selectedItems.updateValueIfNecessary(self.filterId,
-                                                     withItem: item.id,
-                                                     isRequired: self.required,
-                                                     selectionMode: self.selectionMode)
+                                                           withItem: item.id,
+                                                           isRequired: self.required,
+                                                           selectionMode: self.selectionMode)
             }
         )
     }
 
     private func selectAllItems() {
-        if self.selectedItems[self.filterId]?.count != 0 && self.selectedItems[self.filterId]?.count != self.filterItems.count {
+        if self.selectedItems[self.filterId]?.isEmpty == false && self.selectedItems[self.filterId]?.count != self.filterItems.count {
             self.selectedItems[self.filterId] = []
         }
         for item in self.filterItems {
             self.$selectedItems.updateValueIfNecessary(self.filterId,
-                                                 withItem: item.id,
-                                                 isRequired: self.required,
-                                                 selectionMode: self.selectionMode)
+                                                       withItem: item.id,
+                                                       isRequired: self.required,
+                                                       selectionMode: self.selectionMode)
         }
     }
 }

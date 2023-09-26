@@ -58,7 +58,7 @@ extension GenericForm.Field where Object == AnyFormData {
                                             keyPath: \AnyFormData[dynamicMember: field.fieldId])
             case .picklistTextOptions(let text):
                 let options = text.options.map {
-                    return SelectionListItem(id: $0.value, title: $0.label)
+                    return SelectionListItem(id: $0.value, title: $0.title)
                 }.sorted(by: { $0.title < $1.title })
                 if options.count > 5 {
                     self = .nestedMultipleSelection(id: field.fieldId,

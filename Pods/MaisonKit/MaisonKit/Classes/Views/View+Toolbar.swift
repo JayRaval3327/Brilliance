@@ -20,7 +20,7 @@ extension View {
                                 .style("button-icon-left/title")
                                 .padding(.horizontal, 7)
                             Spacer()
-                            if let trailingTitle = trailingTitle {
+                            if let trailingTitle {
                                 self.buildTrailingTitle(value: trailingTitle)
                             }
                         }
@@ -42,7 +42,7 @@ extension View {
         StylableGroup("button-icon-right") {
             ResultStateViewBuilder(result: value)
                 .setLoadingView { title in
-                    if let title = title {
+                    if let title {
                         HStack {
                             LoadingView().frame(width: 20, height: 20)
                             Text(title)

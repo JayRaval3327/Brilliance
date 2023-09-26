@@ -1,6 +1,6 @@
 //  Copyright © 2023 LVMH. All rights reserved.
 
-public protocol AppointmentsContainerRouter {
+public protocol AppointmentsContainerRouter: ActionScenePresenterRouter {
 
     /// Presents the book an appointment scene
     func presentBookAppointment()
@@ -20,12 +20,16 @@ public protocol AppointmentsContainerRouter {
     func presentAssignedAppointments()
 }
 
-final class DefaultAppointmentsContainerRouter: Router<AppointmentsContainerViewController>, AppointmentsContainerRouter {
+final class DefaultAppointmentsContainerRouter: Router<AppointmentsContainerViewController>, AppointmentsContainerRouter, DefaultActionScenePresenterRouter {
     func presentBookAppointment() {
-        let descriptor = BookAppointmentRouteDescriptor(onDone: { doneData, controller in
+        let descriptor = BookAppointmentRouteDescriptor(onDone: { [weak self] doneData, controller in
             controller.dismiss(animated: true) {
                 if let doneData {
-                    self.presentClientAwarenessScene(doneData: doneData)
+                    if Features.manager.isEnabled(.showClientAwarness) {
+                        self?.presentClientAwarenessScene(doneData: doneData)
+                    } else {
+                        self?.presentAppointmentDetails(appointmentID: doneData.appointmentID)
+                    }
                 }
             }
         })
@@ -65,7 +69,9 @@ final class DefaultAppointmentsContainerRouter: Router<AppointmentsContainerView
     }
 
     func presentUnassignedAppointments() {
-        // TODO: https://lvmh-maisons.atlassian.net/browse/ISC-6713
+        let scene = self.factory.retrieveScene(with: UnassignedAppointmentsRouteDescriptor())
+        let controller = self.factory.createViewController(scene)
+        self.push(controller)
     }
 
     func presentAssignedAppointments() {

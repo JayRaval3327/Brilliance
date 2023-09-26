@@ -53,7 +53,7 @@ struct ProductImageCarousel: View {
 
     @ViewBuilder
     private func heroMedia(source: MediaType?) -> some View {
-        if let source = source {
+        if let source {
             MediaTypeView(source: source, enableImageZoom: true)
                 .aspectRatio(contentMode: .fit)
                 .asImageBackground()

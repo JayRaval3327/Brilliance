@@ -10,7 +10,7 @@ final class TemplateSelectionViewController: StylableViewController<TemplateSele
         static let navigationBarTitle = MKLocalizedString("outreach.template-selection.navigationBar.title",
                                                           comment: "Title for the screen where the user selects templates")
         static let navigationBarCancelButtonTitle = MKLocalizedString("outreach.template-selection.navigationBar.leading.title",
-                                                                    comment: "Title for the navigation bar button that cancel the template selection")
+                                                                      comment: "Title for the navigation bar button that cancel the template selection")
         static let navigationBarNextButtonTitle = MKLocalizedString("outreach.template-selection.navigationBar.trailing.title",
                                                                     comment: "Title for the navigation bar button that moves from template selection to template editing")
     }
@@ -38,7 +38,7 @@ final class TemplateSelectionViewController: StylableViewController<TemplateSele
     private func addNavigationItems() {
         self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarNextButtonTitle), isEnabled: false, action: self.viewModel.didTapNext))
         self.viewModel.$templateData.sink { [weak self] result in
-            guard let self = self else { return }
+            guard let self else { return }
             let isEnabled = result.isSuccess
             self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarNextButtonTitle),
                                                         isEnabled: isEnabled,

@@ -22,8 +22,8 @@ public struct SimpleStatBlockView: View {
     public var body: some View {
         Group {
             TitleValueAndSubtitleStatView(data: .init(title: self.data.title,
-                                          value: self.data.value,
-                                          subtitle: nil))
+                                                      value: self.data.value,
+                                                      subtitle: nil))
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let subtitle = self.data.subtitle {
                 Spacer().frame(height: 7)
@@ -40,11 +40,11 @@ struct SimpleStatBlockView_Previews: PreviewProvider {
     static var previews: some View {
         Group {
             SimpleStatBlockView(data: .init(title: "OUTREACH SALES",
-                                       value: "24.568€",
-                                       subtitle: nil))
+                                            value: "24.568€",
+                                            subtitle: nil))
             SimpleStatBlockView(data: .init(title: "OUTREACH SALES",
-                                       value: "24.568€",
-                                       subtitle: "150 transactions"))
+                                            value: "24.568€",
+                                            subtitle: "150 transactions"))
         }.previewLayout(.fixed(width: 164, height: 96))
         .environmentObject(Stylist.unstyled)
     }

@@ -22,6 +22,7 @@ public struct SearchClientsSceneView: View {
             .withFloatingActionView {
                 if self.viewModel.showCreateClientButton {
                     Button(title: Labels.createClientButtonTitle,
+                           expandHorizontally: true,
                            action: self.viewModel.didTapCreateClient)
                     .buttonStyle(.primary)
                     .padding()

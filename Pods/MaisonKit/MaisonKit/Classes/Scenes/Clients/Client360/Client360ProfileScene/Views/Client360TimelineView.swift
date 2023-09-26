@@ -11,9 +11,9 @@ struct Client360TimelineView: View {
         static let emptySubtitle = MKLocalizedString("client360.timeline.empty.subtitle",
                                                      comment: "Title for the view shown on the screen when there are no timeline items")
         static let timelineHeading = MKLocalizedString("client360.timeline.heading.title",
-                                                            comment: "Title for the headline in the timeline section")
+                                                       comment: "Title for the headline in the timeline section")
         static let timelineAddEventButton = MKLocalizedString("client360.timeline.button.add.title",
-                                                                   comment: "Title for the 'ADD' button to create a new timeline event")
+                                                              comment: "Title for the 'ADD' button to create a new timeline event")
     }
 
     private let timelineInfo: ResultState<TimelineDisplayable, ErrorDisplayable>

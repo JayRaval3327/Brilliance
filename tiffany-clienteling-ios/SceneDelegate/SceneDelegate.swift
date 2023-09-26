@@ -180,11 +180,10 @@ private extension SceneDelegate {
         controller.styleContainer = styleContainer
         let viewControllers: [UIViewController] = {
             let allControllers = [
+                self.buildHomeTab(factory: factory),
                 self.buildClientsTab(factory: factory),
                 self.buildOpportunitiesTab(factory: factory),
-                self.buildDashboardTab(factory: factory),
-//                self.buildCatalogTab(factory: factory),
-                self.buildSettingsTab(factory: factory)
+                self.buildDashboardTab(factory: factory)
             ]
             if Features.manager.isEnabled(.bookAnAppointment) {
                 return [

@@ -55,15 +55,15 @@ public extension ToastView {
             NotificationKey.toastEntryEdge: edge
         ]
 
-        if let imageSource = imageSource {
+        if let imageSource {
             userInfo[NotificationKey.toastImageSource] = imageSource
         }
 
-        if let onTap = onTap {
+        if let onTap {
             userInfo[NotificationKey.toastAction] = onTap
         }
 
-        if let closeSubject = closeSubject {
+        if let closeSubject {
             userInfo[NotificationKey.toastCloseSubject] = closeSubject
         }
 
