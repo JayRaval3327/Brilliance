@@ -40,6 +40,7 @@ extension NetworkAdapter {
             .unwrapDefaultSuccessResponse()
             .onFinished { [weak self] in
                 self?.updateClientTimeline(for: interaction.clientId)
+                self?.updateClientHeader(for: interaction.clientId)
             }
             .mapToResultViewModel { _ in }
     }
