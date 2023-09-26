@@ -32,7 +32,7 @@ final class AppointmentDetailsFormViewController: StylableViewController<Appoint
     }
 
     override var stylistSection: String? {
-        return self.viewModel.mode.isReadOnly ? "clients" : "clients/create"
+        "appointments"
     }
 
     var onClose: ((UIViewController) -> Void)?

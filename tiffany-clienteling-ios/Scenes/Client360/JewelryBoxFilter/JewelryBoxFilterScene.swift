@@ -1,4 +1,4 @@
-// 
+//
 //  JewelryBoxFilterScene.swift
 //  tiffany-clienteling-ios
 //

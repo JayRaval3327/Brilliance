@@ -19,6 +19,10 @@ final class AppointmentsViewController: TabBarRootViewController<AppointmentsVie
         }
     }
 
+    override var stylistSection: String? {
+        return "appointments"
+    }
+
     override var tabBarImageIcon: String { return "icon-calendar" }
     override var tabBarTitle: String { return MKLocalizedString("tab.appointments.title", comment: "The tab icon title for Appointments") }
 

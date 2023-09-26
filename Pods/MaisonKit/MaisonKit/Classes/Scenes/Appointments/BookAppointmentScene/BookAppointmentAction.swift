@@ -3,7 +3,6 @@
 import Combine
 
 public extension MenuAction {
-
     /// Creates a new `MenuAction` that will be used to display the Client 360 book appointment scene
     /// - Parameters:
     ///   - clientID: The client ID the appointment should booked for
@@ -19,7 +18,12 @@ public extension MenuAction {
             return BookAppointmentRouteDescriptor(clientID: clientID, onDone: { doneData, viewController in
                 actionTypeHandler.onDone?(viewController)
                 guard let doneData else { return }
-                actionTypeHandler.handleActionType?(self.getClientAwarnessAction(data: doneData))
+                if Features.manager.isEnabled(.showClientAwarness) {
+                    actionTypeHandler.handleActionType?(self.getClientAwarnessAction(data: doneData))
+                } else {
+                    actionTypeHandler.handleActionType?(self.getAppointmentDetailsAction(appointmentID: doneData.appointmentID))
+                }
+
             })
         })
         return action

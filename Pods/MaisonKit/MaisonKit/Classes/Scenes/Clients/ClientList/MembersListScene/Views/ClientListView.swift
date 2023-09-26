@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 public struct ClientListView: View {
 
@@ -147,25 +148,18 @@ public struct ClientListView: View {
 
     @ViewBuilder
     private func buildHeader(memberCount: Int) -> some View {
-        SearchToolbarView(
-            title: String(format: Labels.clientCount, memberCount),
-            utilityViews: {
-                Group {
-                    if let sortButtonTapped = self.onSortButtonTapped {
-                        StyledButton(buttonData: ButtonData(label: Labels.sortTitle,
-                                                            icon: "icon-sort",
-                                                            action: sortButtonTapped),
-                                     style: "button-toolbar",
-                                     iconSize: .medium)
-                    }
-                    if let onFilterButtonTapped {
-                        StyledButton(buttonData: ButtonData(label: Labels.filtersTitle,
-                                                            icon: "icon-filters",
-                                                            action: onFilterButtonTapped),
-                                     style: "button-toolbar",
-                                     iconSize: .medium)
-                    }
-                }
-            }).clipped()
+        SearchToolbar(title: String(format: Labels.clientCount, memberCount),
+                      content: {
+            if let sortButtonTapped = self.onSortButtonTapped {
+                ToolbarButton(title: Labels.sortTitle,
+                              icon: .styledImage(identifier: "icon-sort"),
+                              onTap: sortButtonTapped)
+            }
+            if let onFilterButtonTapped {
+                ToolbarButton(title: Labels.filtersTitle,
+                              icon: .styledImage(identifier: "icon-filters"),
+                              onTap: onFilterButtonTapped)
+            }
+        }).clipped()
     }
 }

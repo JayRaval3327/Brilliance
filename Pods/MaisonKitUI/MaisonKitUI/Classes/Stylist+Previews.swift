@@ -5374,7 +5374,7 @@ extension Stylist {
                 }
                 .font(Font.custom("AvenirNext-Medium", size: 12))
                 .foregroundColor(Color(red: 0.39, green: 0.4, blue: 0.46, opacity: 1))
-                .lineSpacing(3)
+                .lineSpacing(1)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.none)

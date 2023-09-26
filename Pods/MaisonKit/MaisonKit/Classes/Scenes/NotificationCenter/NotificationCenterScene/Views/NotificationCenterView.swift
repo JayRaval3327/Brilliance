@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct NotificationCenterView: View {
 
@@ -86,18 +87,14 @@ struct NotificationCenterView: View {
     }
 
     private func buildToolbar(itemsCount: Int) -> some View {
-        SearchToolbarView(
-            title: String(format: Labels.itemsCount, itemsCount),
-            utilityViews: {
-                Group {
-                    StyledButton(buttonData: ButtonData(label: self.viewModel.showOnlyUnread ? Labels.unreadTitle : Labels.allTitle,
-                                                        icon: self.viewModel.showOnlyUnread ? "icon-eye-closed" : "icon-eye-open",
-                                                        action: { withAnimation { self.viewModel.showOnlyUnread.toggle() }}),
-                                 style: "button-toolbar",
-                                 iconSize: .medium)
-                    .transition(.scale)
-                }
-            })
+        SearchToolbar(title: String(format: Labels.itemsCount, itemsCount),
+                      content: {
+            ToolbarButton(title: self.viewModel.showOnlyUnread ? Labels.unreadTitle : Labels.allTitle,
+                          icon: self.viewModel.showOnlyUnread ? .styledImage(identifier: "icon-eye-closed") : .styledImage(identifier: "icon-eye-open"),
+                          badge: nil,
+                          onTap: { withAnimation { self.viewModel.showOnlyUnread.toggle() }})
+            .transition(.scale)
+        })
         .addStyledRowDivider()
     }
 

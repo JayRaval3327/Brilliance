@@ -8,6 +8,7 @@ import Foundation
 
 struct EditAppointmentEventBody: Codable, Equatable {
 
+    let appointmentAttendanceStatus: AppointmentAttendanceStatus?
     let category: AppointmentEventCategory?
     /// Client id
     let clientId: String?
@@ -17,9 +18,10 @@ struct EditAppointmentEventBody: Codable, Equatable {
     let startTime: ISO8601DateTimeString?
     /// Store id
     let storeCode: String?
-    let type: AppointmentEventType?
+    let type: ChannelKey?
 
     enum CodingKeys: String, CodingKey {
+        case appointmentAttendanceStatus = "appointmentAttendanceStatus"
         case category = "category"
         case clientId = "clientId"
         case comments = "comments"
@@ -29,7 +31,8 @@ struct EditAppointmentEventBody: Codable, Equatable {
         case type = "type"
     }
 
-    init(category: AppointmentEventCategory? = nil, clientId: String? = nil, comments: String? = nil, endTime: ISO8601DateTimeString? = nil, startTime: ISO8601DateTimeString? = nil, storeCode: String? = nil, type: AppointmentEventType? = nil) {
+    init(appointmentAttendanceStatus: AppointmentAttendanceStatus? = nil, category: AppointmentEventCategory? = nil, clientId: String? = nil, comments: String? = nil, endTime: ISO8601DateTimeString? = nil, startTime: ISO8601DateTimeString? = nil, storeCode: String? = nil, type: ChannelKey? = nil) {
+        self.appointmentAttendanceStatus = appointmentAttendanceStatus
         self.category = category
         self.clientId = clientId
         self.comments = comments
@@ -41,12 +44,13 @@ struct EditAppointmentEventBody: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.appointmentAttendanceStatus = try container.mkDecodeIfPresent(AppointmentAttendanceStatus.self, forKey: .appointmentAttendanceStatus)
         self.category = try container.mkDecodeIfPresent(AppointmentEventCategory.self, forKey: .category)
         self.clientId = try container.mkDecodeIfPresent(String.self, forKey: .clientId)
         self.comments = try container.mkDecodeIfPresent(String.self, forKey: .comments)
         self.endTime = try container.mkDecodeIfPresent(ISO8601DateTimeString.self, forKey: .endTime)
         self.startTime = try container.mkDecodeIfPresent(ISO8601DateTimeString.self, forKey: .startTime)
         self.storeCode = try container.mkDecodeIfPresent(String.self, forKey: .storeCode)
-        self.type = try container.mkDecodeIfPresent(AppointmentEventType.self, forKey: .type)
+        self.type = try container.mkDecodeIfPresent(ChannelKey.self, forKey: .type)
     }
 }
