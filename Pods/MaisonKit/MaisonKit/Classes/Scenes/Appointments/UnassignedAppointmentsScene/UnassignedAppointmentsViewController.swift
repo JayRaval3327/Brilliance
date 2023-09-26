@@ -16,6 +16,10 @@ final class UnassignedAppointmentsViewController: StylableViewController<Unassig
         }
     }
 
+    override var stylistSection: String? {
+        "appointments"
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.title

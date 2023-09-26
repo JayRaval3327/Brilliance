@@ -18,7 +18,7 @@ struct JewelryBoxFilterScene: Scene {
     func configure(controller: JewelryBoxFilterViewController,
                    using factory: SceneFactory) {
         let router = DefaultJewelryBoxFilterRouter(controller: controller, factory: factory)
-        let viewModel = JewelryBoxFilterViewModel(router: router)
+        let viewModel = JewelryBoxFilterViewModel(router: router, startDate: nil, endDate: nil)
         controller.viewModel = viewModel
     }
 }

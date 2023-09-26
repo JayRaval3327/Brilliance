@@ -2718,6 +2718,33 @@ extension ClientelingAPIsAPI {
             .eraseToAnyPublisher()
     }
 
+    /// @summary Set appointment attendance status
+    /// @description Set appointment attendance status
+    func patchAppointmentsV1AppointmentsAppointmentIdAttendanceDidAttend(appointmentId: String, didAttend: Bool) -> AnyPublisher<PatchAppointmentsV1AppointmentsAppointmentIdAttendanceDidAttendResponses, MoyaError> {
+        let target = PatchAppointmentsV1AppointmentsAppointmentIdAttendanceDidAttend(appointmentId: appointmentId, didAttend: didAttend)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 204:
+                    let val: Void = ()
+                    return .noContentResponse(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
     /// @summary Create an appointment for the currently logged in user
     /// @description Create an appointment for the currently logged in user
     func postAppointmentsV1Appointments(contentType: String = "application/json", body: CreateAppointmentEventBody?) -> AnyPublisher<PostAppointmentsV1AppointmentsResponses, MoyaError> {
@@ -3564,8 +3591,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Get All the widgets for the connected user
     /// @description Get all the widgets for the connected user
-    func usersControllerGetAllWidgets() -> AnyPublisher<UsersControllerGetAllWidgetsResponses, MoyaError> {
-        let target = UsersControllerGetAllWidgets()
+    func usersControllerGetAllWidgets(acceptLanguage: String) -> AnyPublisher<UsersControllerGetAllWidgetsResponses, MoyaError> {
+        let target = UsersControllerGetAllWidgets(acceptLanguage: acceptLanguage)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -3588,8 +3615,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Get a Specified Widget
     /// @description Get a Specified Widget
-    func usersControllerGetOneWidget(widgetId: String) -> AnyPublisher<UsersControllerGetOneWidgetResponses, MoyaError> {
-        let target = UsersControllerGetOneWidget(widgetId: widgetId)
+    func usersControllerGetOneWidget(widgetId: String, acceptLanguage: String?) -> AnyPublisher<UsersControllerGetOneWidgetResponses, MoyaError> {
+        let target = UsersControllerGetOneWidget(widgetId: widgetId, acceptLanguage: acceptLanguage)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {

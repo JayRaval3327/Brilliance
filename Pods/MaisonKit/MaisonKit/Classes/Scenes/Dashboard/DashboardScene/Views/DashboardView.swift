@@ -55,15 +55,13 @@ public struct DashboardView: View {
 
     @ViewBuilder
     private var filtersSection: some View {
-        SearchToolbarView(
-            title: self.viewModel.getToolbarTitle(),
-            utilityViews: {
-                StyledButton(buttonData: ButtonData(label: Labels.dashboardHeadingFilterButton,
-                                                    icon: "icon-filters",
-                                                    action: self.viewModel.presentFilters),
-                             style: "button-toolbar",
-                             iconSize: .medium)
-            })
+        SearchToolbar(title: self.viewModel.getToolbarTitle(),
+                      content: {
+            ToolbarButton(title: Labels.dashboardHeadingFilterButton,
+                          icon: .styledImage(identifier: "icon-filters"),
+                          badge: nil,
+                          onTap: self.viewModel.presentFilters)
+        })
         .addStyledRowDivider()
     }
 

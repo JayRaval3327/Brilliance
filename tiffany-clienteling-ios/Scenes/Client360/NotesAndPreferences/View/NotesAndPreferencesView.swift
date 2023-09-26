@@ -62,11 +62,11 @@ struct NotesAndPreferencesView: View {
                 Group {
                     if let title = section.title {
                         SectionHeaderView(title: title) {
-                            self.buildAddButton(recordTypeId: section.id)
+                            self.buildAddButton(section: section)
                         }
                         .addStyledRowDivider()
                     } else {
-                        self.buildAddButton(recordTypeId: section.id)
+                        self.buildAddButton(section: section)
                             .padding()
                     }
                 }
@@ -94,11 +94,12 @@ struct NotesAndPreferencesView: View {
         } else {
             ForEach(section.records) { record in
                 Button {
-                    self.viewModel.didTapEditPreference(recordTypeId: section.id, preferenceId: record.id)
+                    if record.isEditable {
+                        self.viewModel.didTapEditPreference(recordTypeId: section.id, preferenceId: record.id)
+                    }
                 } label: {
                     self.buildRecordItemView(record: record)
                 }
-                .disabled(!record.isEditable)
             }
         }
     }
@@ -147,12 +148,14 @@ struct NotesAndPreferencesView: View {
         return StylistIdentifier.buildFullIdentifier(for: "button-tabs", variant: isSelected ? "selected" : nil)
     }
     
-    private func buildAddButton(recordTypeId: String) -> some View {
-        TertiaryButton(buttonData: ButtonData(label: Labels.addNewPreferencesButtonText,
-                                              icon: "icon-add",
-                                              action: {
-            self.viewModel.didTapCreateNew(recordTypeId: recordTypeId)
-        }))
+    @ViewBuilder
+    private func buildAddButton(section: NotesAndPreferencesDisplayable.Section) -> some View {
+        if section.isCreatable {
+            Button(title: Labels.addNewPreferencesButtonText,
+                   icon: .styledImage(identifier: "icon-add")) {
+                self.viewModel.didTapCreateNew(recordTypeId: section.id)
+            }.buttonStyle(.tertiary)
+        }
     }
 }
 

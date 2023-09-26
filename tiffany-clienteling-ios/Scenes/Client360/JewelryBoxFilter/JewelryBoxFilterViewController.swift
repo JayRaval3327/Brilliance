@@ -8,7 +8,7 @@
 import UIKit
 import MaisonKit
 
-final class JewelryBoxFilterViewController: StylableViewController<JewelryBoxFilterView> {
+final class JewelryBoxFilterViewController: StylableViewController<GenericForm.FormView<JewelryBoxFilterData>> {
     
     private enum Labels {
         static let title = MKLocalizedString("jewelry.filter.title", comment: "")
@@ -18,7 +18,7 @@ final class JewelryBoxFilterViewController: StylableViewController<JewelryBoxFil
     
     var viewModel: JewelryBoxFilterViewModel! {
         didSet {
-            self.childView = JewelryBoxFilterView(viewModel: viewModel)
+            self.childView = GenericForm.FormView(viewModel: viewModel)
         }
     }
 

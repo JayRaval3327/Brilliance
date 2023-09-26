@@ -62,6 +62,6 @@ final class DefaultJewelryBoxRouter: Router<JewelryBoxViewController>, JewelryBo
     func presentJewelryFilter() {
         let scene = JewelryBoxFilterScene()
         let controller = self.factory.createViewController(scene)
-        self.presentModally(controller, animated: true, completion: nil)
+        self.presentModally(controller, detents: [.medium(), .large()], animated: true, completion: nil)
     }
 }

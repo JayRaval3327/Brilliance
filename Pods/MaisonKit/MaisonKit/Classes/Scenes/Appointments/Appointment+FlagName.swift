@@ -7,6 +7,8 @@ public extension FlagName {
     static let bookAnAppointment: FlagName = "bookAnAppointment"
     /// The flag to show/hide unassigned appointments.
     static let showUnassignedAppointment: FlagName = "showUnassignedAppointment"
+    /// The flag to enable displaying the client awarness screen.
+    static let showClientAwarness: FlagName = "clientAwarness"
 }
 
 extension FlagName {

@@ -174,7 +174,9 @@ final class AppointmentDetailsFormViewModel: GenericForm.ViewModel<AppointmentDe
                 self?.isCancelling = false
                 switch result {
                 case .finished:
-                    self?.onFinishCancelAppointment()
+                    if Features.manager.isEnabled(.showClientAwarness) {
+                        self?.onFinishCancelAppointment()
+                    }
                 case .failure(let error):
                     ToastView.show(text: error.localizedDescription, style: .error)
                 }
