@@ -10135,22 +10135,6 @@
             "type": "string",
             "example": "01234567SK-1234567"
           },
-          "orderLineKey": {
-            "type": "string",
-            "example": "01234567SK179552411000"
-          },
-          "derivedFromOrderLineKey": {
-            "type": "string",
-            "example": "01234567SK179552411000"
-          },
-          "orderLineStatus": {
-            "type": "string",
-            "example": "Closed"
-          },
-          "customerMessageStatus": {
-            "type": "string",
-            "example": "Closed"
-          },
           "sku": {
             "type": "string",
             "example": 17955241
@@ -10163,55 +10147,13 @@
             "type": "string",
             "example": "http://media.example.com/is/image/stage/17955241_123456_ED?wid=250&amp;hei=250&amp;defaultImage=NoImageAvailable"
           },
-          "productDepartment": {
-            "type": "string",
-            "example": "EARRINGS"
-          },
-          "discountUSD": {
-            "type": "number",
-            "example": 0
-          },
-          "discountLocal": {
-            "type": "number",
-            "example": 0
-          },
-          "unitPriceUSD": {
-            "type": "number",
-            "example": 0
-          },
-          "unitPriceLocal": {
-            "type": "number",
-            "example": 0
-          },
           "quantity": {
             "type": "integer",
             "example": 0
           },
-          "extnPriceLocal": {
-            "type": "number",
-            "example": 0
-          },
-          "extnPriceUSD": {
-            "type": "number",
-            "example": 0
-          },
-          "discountPercentage": {
-            "type": "string",
-            "example": "0.00%"
-          },
           "groupName": {
             "type": "string",
             "example": "EARRINGS"
-          },
-          "groupDate": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2010-10-10T00:00:00.000Z"
-          },
-          "invoiceDate": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2010-10-10T00:00:00.000Z"
           },
           "derivedFromOrder": {
             "type": "string"
@@ -10219,63 +10161,15 @@
           "shipmentLine": {
             "type": "string"
           },
-          "repairCharge": {
-            "type": "string"
-          },
-          "accommodationFee": {
-            "type": "string"
-          },
-          "engravingFee": {
-            "type": "string"
-          },
-          "valuationFee": {
-            "type": "string"
-          },
           "salesTax": {
+            "type": "number"
+          },
+          "unitPriceLocal": {
+            "type": "number",
+            "example": 0
+          },
+          "orderLineKey": {
             "type": "string"
-          },
-          "shippingFee": {
-            "type": "string"
-          },
-          "transactionNumber": {
-            "type": "string"
-          },
-          "requestLine": {
-            "type": "string"
-          },
-          "closingTransactionDate": {
-            "type": "string"
-          },
-          "statusDate": {
-            "type": "string"
-          },
-          "creditType": {
-            "type": "string"
-          },
-          "expectedCompletionDate": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2010-10-10T00:00:00.000Z"
-          },
-          "deliveryCode": {
-            "type": "string"
-          },
-          "deliveryDesc": {
-            "type": "string",
-            "example": "Delivered"
-          },
-          "correspondenceCode": {
-            "type": "string"
-          },
-          "correspondenceDesc": {
-            "type": "string"
-          },
-          "priorityCode": {
-            "type": "string"
-          },
-          "priorityDescription": {
-            "type": "string",
-            "example": ""
           }
         }
       },
