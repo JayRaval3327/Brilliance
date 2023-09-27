@@ -12,32 +12,46 @@ struct JewelryBoxFilterData {
     var startDate: DateContext?
     var endDate: DateContext?
     
-    enum FilterFormLabels {
+    private enum Labels {
         static let startDateFieldTitle = MKLocalizedString("filter-form.field.startdate.title",
                                                        comment: "Title for appointment form store field")
         static let endDateFieldTitle = MKLocalizedString("filter-form.field.enddate.title",
                                                              comment: "Placeholder for appointment form store field")
     }
+
+    private enum FilterFormFieldKeys {
+        static let startDate = "startDate"
+        static let endDate = "endDate"
+    }
+
     init(startDate: Date?, endDate: Date?) {
-        if let startDate = startDate {
+        if let startDate {
             self.startDate = DateContext(date: startDate, isDateOnly: true)
         }
-        if let endDate = endDate {
-            self.startDate = DateContext(date: endDate, isDateOnly: true)
+        if let endDate {
+            self.endDate = DateContext(date: endDate, isDateOnly: true)
         }
     }
     
     func getFilterPage() -> GenericForm.Page<JewelryBoxFilterData> {
         let section: [GenericForm.Section<JewelryBoxFilterData>] = [
             .init(fields: [
-                .date(id: "StartDate",
-                      title: FilterFormLabels.startDateFieldTitle,
+                .date(id: FilterFormFieldKeys.startDate,
+                      title: Labels.startDateFieldTitle,
                       keyPath: \.startDate),
-                .date(id: "EndDate",
-                      title: FilterFormLabels.endDateFieldTitle,
+                .date(id: FilterFormFieldKeys.endDate,
+                      title: Labels.endDateFieldTitle,
+                      validator: self.endDateValidor,
                       keyPath: \.endDate)
             ])
         ]
         return GenericForm.Page(id: UUID().uuidString, sections: section)
+    }
+    
+    private var endDateValidor: Validation<Date?> {
+        return Validation(closure: { date in
+            if let date { return date <= .now  }
+            return true
+        }, showIndicator: false)
     }
 }

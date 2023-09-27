@@ -16,6 +16,7 @@ final class JewelryBoxFilterViewModel: GenericForm.ViewModel<JewelryBoxFilterDat
     
     private let onDone: (_ startDate: Date?, _ endDate: Date?) -> Void
     private let onCancel: () -> Void
+    private var cancellables = Set<AnyCancellable>()
     
     init(router: JewelryBoxFilterRouter,
          startDate: Date?,
@@ -28,17 +29,30 @@ final class JewelryBoxFilterViewModel: GenericForm.ViewModel<JewelryBoxFilterDat
         super.init(page: GenericForm.Page(id: "", sections: []),
                    data: CurrentValueSubject(JewelryBoxFilterData(startDate: startDate, endDate: endDate)),
                    router: router)
+        self.setupCustomValidation()
+    }
+
+    func setupCustomValidation() {
+        self.data
+            .sink { [weak self] data in
+                guard let self else { return }
+                guard let startDate = data.startDate?.date,
+                      let endDate = data.endDate?.date else {
+                    return
+                }
+                if endDate < startDate {
+                    DispatchQueue.main.async {
+                        self.data.value.endDate = data.startDate
+                    }
+                }
+        }
+        .store(in: &self.cancellables)
     }
     
     func prepareForm() {
         self.page = .found(self.data.value.getFilterPage())
     }
-    
-    private enum FilterFormFieldKeys {
-        static let startDate = "startDate"
-        static let endDate = "endDate"
-    }
-    
+
     func didTapCancel() {
         self.onCancel()
     }

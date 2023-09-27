@@ -7,6 +7,7 @@
 
 import UIKit
 import MaisonKit
+import Combine
 
 final class JewelryBoxFilterViewController: StylableViewController<GenericForm.FormView<JewelryBoxFilterData>> {
     
@@ -21,6 +22,8 @@ final class JewelryBoxFilterViewController: StylableViewController<GenericForm.F
             self.childView = GenericForm.FormView(viewModel: viewModel)
         }
     }
+    
+    private var cancellables = Set<AnyCancellable>()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -28,11 +31,18 @@ final class JewelryBoxFilterViewController: StylableViewController<GenericForm.F
         self.setLeftBarButtonItem(NavigationButton(title: .text(Labels.cancelTitle), action: { [weak self] in
             self?.viewModel.didTapCancel()
         }))
-        
-        self.setRightBarButtonItem(NavigationButton(title: .text(Labels.doneTitle), action: { [weak self] in
-            self?.viewModel.saveFilter()
-        }))
-        
+        self.setDoneButton()
         viewModel.prepareForm()
+    }
+    
+    func setDoneButton() {
+        self.viewModel.$isValidForm.sink { [weak self] isValid in
+            self?.setRightBarButtonItem(NavigationButton(title: .text(Labels.doneTitle),
+                                                        isEnabled: isValid,
+                                                        action: { [weak self] in
+                self?.viewModel.saveFilter()
+            }))
+        }
+        .store(in: &self.cancellables)
     }
 }

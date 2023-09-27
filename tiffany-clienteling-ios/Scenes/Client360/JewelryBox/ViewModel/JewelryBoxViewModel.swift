@@ -23,6 +23,7 @@ final class JewelryBoxViewModel: ObservableObject {
     
     private var startDate: Date?
     private var endDate: Date?
+    private var filterData: JewelryBoxFilterData?
     
     private var fetchTask: Task<Void, Never>?
     
@@ -98,18 +99,17 @@ final class JewelryBoxViewModel: ObservableObject {
     }
     
     func filterJewelry() {
-        let purchasesData = originalPurchaseData.value!
+        guard let purchasesData = originalPurchaseData.value else { return }
         let filteredOrders = purchasesData.orders.filter { order in
             if let orderDate = order.date?.value {
-                if let start = startDate, let end = endDate {
-                    return start <= orderDate && orderDate <= end
-                } else if let start = startDate {
-                    return start <= orderDate
-                } else if let end = endDate {
-                    return orderDate <= end
-                } else {
-                    return true
+                if let startDate, let endDate {
+                    return (startDate...endDate).contains(orderDate)
+                } else if let startDate {
+                    return startDate <= orderDate
+                } else if let endDate {
+                    return orderDate <= endDate
                 }
+                return true
             }
             return false
         }
