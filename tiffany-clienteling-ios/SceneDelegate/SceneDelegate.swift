@@ -174,26 +174,26 @@ private extension SceneDelegate {
 
 // MARK: - Make initial view controllers
 private extension SceneDelegate {
-
+    
     func createMainController(factory: SceneFactory, styleContainer: UIKitStyleContainer) -> UIViewController {
         let controller = StylableTabBarController()
         controller.styleContainer = styleContainer
-        let viewControllers: [UIViewController] = {
-            let allControllers = [
-                self.buildHomeTab(factory: factory),
-                self.buildClientsTab(factory: factory),
-                self.buildOpportunitiesTab(factory: factory),
-                self.buildDashboardTab(factory: factory)
-            ]
-            if Features.manager.isEnabled(.bookAnAppointment) {
-                return [
-                    self.buildAppointmentsTab(factory: factory)
-                ] + allControllers
-            } else {
-                return allControllers
-            }
-        }()
-
+        //        let viewControllers: [UIViewController] = {
+        let viewControllers = [
+            self.buildHomeTab(factory: factory),
+            self.buildClientsTab(factory: factory),
+            self.buildOpportunitiesTab(factory: factory),
+            self.buildDashboardTab(factory: factory)
+        ]
+        //            if Features.manager.isEnabled(.bookAnAppointment) {
+        //                return [
+        //                    self.buildAppointmentsTab(factory: factory)
+        //                ] + allControllers
+        //            } else {
+        //                return allControllers
+        //            }
+        //        }()
+        
         controller.viewControllers = viewControllers
         return controller
     }
