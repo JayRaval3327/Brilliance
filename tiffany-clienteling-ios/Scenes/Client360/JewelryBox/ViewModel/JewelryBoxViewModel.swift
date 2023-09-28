@@ -101,17 +101,15 @@ final class JewelryBoxViewModel: ObservableObject {
     func filterJewelry() {
         guard let purchasesData = originalPurchaseData.value else { return }
         let filteredOrders = purchasesData.orders.filter { order in
-            if let orderDate = order.date?.value {
-                if let startDate, let endDate {
-                    return (startDate...endDate).contains(orderDate)
-                } else if let startDate {
-                    return startDate <= orderDate
-                } else if let endDate {
-                    return orderDate <= endDate
-                }
-                return true
+            guard let orderDate = order.date else { return true }
+            if let startDate, let endDate {
+                return (startDate...endDate).contains(orderDate)
+            } else if let startDate {
+                return startDate <= orderDate
+            } else if let endDate {
+                return orderDate <= endDate
             }
-            return false
+            return true
         }
         self.purchases = .found(JewelryBoxDisplayable(orders: filteredOrders, sortItems: purchasesData.sortItems))
     }

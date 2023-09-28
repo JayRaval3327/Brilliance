@@ -36,7 +36,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let registry = SceneRegistry()
         MaisonKit.initialize(sceneRegistry: registry)
 
-        self.setupFeatureFlags()
+//        self.setupFeatureFlags()
 
         let stylist = self.createStylist()
         let styleContainer = UIKitStyleContainer.create(with: stylist)

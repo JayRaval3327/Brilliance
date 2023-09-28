@@ -56,16 +56,20 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Crashlytics.setMaisonKitKeysAndValues()
         Analytics.register(provider: ConsoleProvider())
         Analytics.register(provider: FirebaseProvider())
-        Features.manager.addFeatureFlag(Flag(name: .realtimeLocalizations, isEnabled: true))
-        Features.manager.addFeatureFlag(Flag(name: .showClientAwarness, isEnabled: true))
-        Features.manager.addFeatureFlag(Flag(name: .bookAnAppointment, isEnabled: true))
-        Features.manager.addFeatureFlag(Flag(name: .appointmentAttendanceRecording, isEnabled: true))
+        self.setFeatureFlags()
         Localization.setup()
         
         // Set up notifications registration
         Messaging.messaging().delegate = self
 
         return true
+    }
+
+    private func setFeatureFlags() {
+        Features.manager.addFeatureFlag(Flag(name: .realtimeLocalizations, isEnabled: true))
+        Features.manager.addFeatureFlag(Flag(name: .showClientAwarness, isEnabled: true))
+        Features.manager.addFeatureFlag(Flag(name: .bookAnAppointment, isEnabled: true))
+        Features.manager.addFeatureFlag(Flag(name: .appointmentAttendanceRecording, isEnabled: true))
     }
 
     func application(_ application: UIApplication,
