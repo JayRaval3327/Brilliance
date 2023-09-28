@@ -18,7 +18,7 @@ struct JewelryBoxDisplayable {
         let sku: String?
         let title: String?
         let productImage: ImageSource?
-        let date: ISO8601DateTime?
+        let date: Date?
     }
 }
 

@@ -14,7 +14,7 @@ extension JewelryBoxDisplayable {
                          sku: "Loading",
                          title: "Loading" + UUID().uuidString.prefix(maxLength),
                          productImage: .styledImage(identifier: "logo"),
-                         date: ISO8601DateTime(value: Date()))
+                         date: Date())
         }
         return JewelryBoxDisplayable(orders: orders, sortItems: [])
     }
