@@ -7,7 +7,7 @@ import StylableSwiftUI
 public struct ToolbarButton: View {
 
     private enum Constants {
-        static let iconSize: CGFloat = 10
+        static let iconSize: CGFloat = 20
     }
 
     private let title: String

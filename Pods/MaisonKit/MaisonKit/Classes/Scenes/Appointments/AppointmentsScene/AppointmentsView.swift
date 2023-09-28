@@ -49,11 +49,11 @@ struct AppointmentsView: View {
     }
 
     var body: some View {
+        self.filterToolbar
         GeometryReader { geoProxy in
             ScrollViewReader { scrollProxy in
                 ScrollView {
                     LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
-                        self.filterToolbar
                         Section(content: {
                             TimelineView(timelineInfo: self.viewModel.timelineDisplayable,
                                          selectedFilters: .constant([]),
@@ -150,15 +150,11 @@ struct AppointmentsView: View {
 
     @ViewBuilder
     private var filterView: some View {
-        SearchToolbarView(title: Labels.toolbarTitle,
-                          utilityViews: {
-            StyledButton(buttonData: ButtonData(label: Labels.filtersButtonTitle,
-                                                icon: "icon-filters",
-                                                iconPosition: .leading,
-                                                action: self.viewModel.didTapFilter),
-                         style: "button-toolbar",
-                         iconSize: .medium)
-        })
+        SearchToolbar(title: Labels.toolbarTitle) {
+            ToolbarButton(title: Labels.filtersButtonTitle,
+                          icon: .styledImage(identifier: "icon-filters"),
+                          onTap: self.viewModel.didTapFilter)
+        }
         .addStyledRowDivider()
     }
 

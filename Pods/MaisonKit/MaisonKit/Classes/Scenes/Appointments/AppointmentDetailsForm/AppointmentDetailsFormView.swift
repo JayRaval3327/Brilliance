@@ -32,7 +32,6 @@ struct AppointmentDetailsFormView: View {
     var body: some View {
         GenericForm.FormView(viewModel: self.viewModel)
             .accessibilityIdentifier("details_container")
-            .disabled(self.viewModel.isCancelled)
             .withNoticeText(text: self.viewModel.isCancelled ? Labels.appointmentCancelled : nil,
                             variant: "alert")
             .withNoticeText(text: self.viewModel.attendanceText,
@@ -63,13 +62,14 @@ struct AppointmentDetailsFormView: View {
         HStack {
             Button(title: Labels.didNotAttendAppointmentButtonLabel,
                    isLoading: self.viewModel.isLoading,
-                   expandHorizontally: true) {
-                self.viewModel.setAppointmentAttendance(true)
-            }.buttonStyle(.secondary)
-            Button(title: Labels.didAttendAppointmentButtonLabel,
-                   isLoading: self.viewModel.isLoading,
                    expandHorizontally: true,
                    action: self.viewModel.presentAppointmentAttendanceAlert)
+            .buttonStyle(.secondary)
+            Button(title: Labels.didAttendAppointmentButtonLabel,
+                   isLoading: self.viewModel.isLoading,
+                   expandHorizontally: true) {
+                self.viewModel.setAppointmentAttendance(true)
+            }
             .buttonStyle(.primary)
         }
         .padding(.horizontal)

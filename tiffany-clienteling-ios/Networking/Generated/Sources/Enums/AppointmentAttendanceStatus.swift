@@ -6,8 +6,9 @@
 
 import Foundation
 
-/// Appointment type
-enum AppointmentEventType: String, Codable, Equatable, CaseIterable {
-    case inStoreAppointment = "In-Store Appointment"
-    case virtualAppointment = "Virtual Appointment"
+/// Appointment attendance status
+enum AppointmentAttendanceStatus: String, Codable, Equatable, CaseIterable {
+    case didAttend = "didAttend"
+    case didNotAttend = "didNotAttend"
+    case notStarted = "notStarted"
 }

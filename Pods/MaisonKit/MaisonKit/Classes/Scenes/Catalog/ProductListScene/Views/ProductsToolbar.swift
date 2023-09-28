@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 struct ProductsToolbar: View {
 
@@ -53,27 +54,24 @@ struct ProductsToolbar: View {
     }
 
     var body: some View {
-        SearchToolbarView(
-            title: self.title,
-            showSpinner: self.status.isLoading,
-            utilityViews: {
-                Group {
-                    if let handleFilterTapped = self.onFilterTapped {
-                        StyledButton(buttonData: ButtonData(label: Labels.filterTitle,
-                                                            icon: "icon-filters",
-                                                            badge: self.filterBadge,
-                                                            action: handleFilterTapped),
-                                     style: "button-toolbar",
-                                     iconSize: .medium)
-                    }
-                    if let handleSortTapped = self.onSortTapped {
-                        StyledButton(buttonData: ButtonData(label: Labels.sortTitle,
-                                                            icon: "icon-sort",
-                                                            action: handleSortTapped),
-                                     style: "button-toolbar",
-                                     iconSize: .medium)
-                    }
-                }
-            })
+        SearchToolbar(title: {
+            if self.status.isLoading {
+                LoadingView().frame(width: 20, height: 20)
+                    .padding(.trailing, 5)
+            }
+            Text.title(self.title)
+        }, content: {
+            if let handleFilterTapped = self.onFilterTapped {
+                ToolbarButton(title: Labels.filterTitle,
+                              icon: .styledImage(identifier: "icon-filters"),
+                              badge: self.filterBadge,
+                              onTap: handleFilterTapped)
+            }
+            if let handleSortTapped = self.onSortTapped {
+                ToolbarButton(title: Labels.sortTitle,
+                              icon: .styledImage(identifier: "icon-sort"),
+                              onTap: handleSortTapped)
+            }
+        })
     }
 }
