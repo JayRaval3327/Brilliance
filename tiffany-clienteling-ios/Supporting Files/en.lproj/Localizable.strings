@@ -344,3 +344,13 @@
 "typed-value.bool.no" = "No";
 /* The value to show to a yes */
 "typed-value.bool.yes" = "Yes";
+
+"jewelry.filter.button.cancel.title" = "Cancel";
+
+"jewelry.filter.button.done.title" = "Done";
+
+"jewelry.filter.title" = "Filter";
+
+"filter-form.field.startdate.title" = "Start Date";
+
+"filter-form.field.enddate.title" = "End Date";
