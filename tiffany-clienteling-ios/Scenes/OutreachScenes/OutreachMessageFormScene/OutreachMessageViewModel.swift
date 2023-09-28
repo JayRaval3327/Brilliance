@@ -187,7 +187,7 @@ final class OutreachMessageViewModel: ObservableObject {
             let instructionsData = InstructionsData(outreachType: self.outreachType,
                                                     assetURLs: self.assetURLs,
                                                     template: self.template,
-                                                    clientId: self.clientId,
+                                                    clientId: self.clientId + "#" + self.reason,
                                                     recipient: self.recipient,
                                                     subject: self.subject,
                                                     message: getMessage(),
