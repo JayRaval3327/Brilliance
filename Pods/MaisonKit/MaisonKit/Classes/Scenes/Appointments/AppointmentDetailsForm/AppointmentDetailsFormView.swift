@@ -62,13 +62,14 @@ struct AppointmentDetailsFormView: View {
         HStack {
             Button(title: Labels.didNotAttendAppointmentButtonLabel,
                    isLoading: self.viewModel.isLoading,
-                   expandHorizontally: true) {
-                self.viewModel.setAppointmentAttendance(true)
-            }.buttonStyle(.secondary)
-            Button(title: Labels.didAttendAppointmentButtonLabel,
-                   isLoading: self.viewModel.isLoading,
                    expandHorizontally: true,
                    action: self.viewModel.presentAppointmentAttendanceAlert)
+            .buttonStyle(.secondary)
+            Button(title: Labels.didAttendAppointmentButtonLabel,
+                   isLoading: self.viewModel.isLoading,
+                   expandHorizontally: true) {
+                self.viewModel.setAppointmentAttendance(true)
+            }
             .buttonStyle(.primary)
         }
         .padding(.horizontal)
