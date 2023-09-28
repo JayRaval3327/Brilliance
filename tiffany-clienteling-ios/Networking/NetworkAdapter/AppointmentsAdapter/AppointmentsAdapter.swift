@@ -88,7 +88,9 @@ extension NetworkAdapter: AppointmentsAdapter {
         return self.networking.patchAppointmentsV1AppointmentsAppointmentIdAttendanceDidAttend(appointmentId: appointmentID,
                                                                                                didAttend: didAttend)
         .unwrapDefaultSuccessResponse()
-        .mapToFutureViewModel { _ in }
+        .mapToFutureViewModel { [weak self] _ in
+            self?.updateAppointmentDetails(for: appointmentID)
+        }
     }
     
     func getUnassignedAndFutureAppointments() -> AnyPublisher<Result<AppointmentsContainerDisplayable, ErrorDisplayable>, Error> {
@@ -267,19 +269,25 @@ private extension AppointmentDetailsDisplayable {
                   isEditable: appointmentEvent.isEditable,
                   isCancellable: appointmentEvent.isEditable,
                   isCancelled: appointmentEvent.isCancelled,
-                  attendance: AppointmentAttendance(from: appointmentEvent.appointmentAttendanceStatus))
+                  attendance: AppointmentAttendance(from: appointmentEvent.appointmentAttendanceStatus,
+                                                    startTime: appointmentEvent.startTime.value,
+                                                    endTime: appointmentEvent.endTime.value))
     }
 }
 
 extension AppointmentAttendance {
-    init(from status: AppointmentAttendanceStatus) {
+    init(from status: AppointmentAttendanceStatus, startTime: Date, endTime: Date) {
         switch status {
         case .didAttend:
             self = .didAttend
         case .didNotAttend:
             self = .didNotAttend
         case .notStarted:
-            self = .notStarted
+            if .now >= startTime {
+                self = .now <= endTime ? .unspecified : .expired
+            } else {
+                self = .notStarted
+            }
         }
     }
 }

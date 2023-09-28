@@ -47,7 +47,7 @@ public struct NewsWidgetItem {
     /// The description (for example, a summary of the article)
     let content: String
     /// The link to redirect to the article's details
-    let url: URL
+    let url: URL?
     /// Creates a news article
     /// - Parameters:
     ///   - id: The item's ID
@@ -55,7 +55,7 @@ public struct NewsWidgetItem {
     ///   - image: The image to display that is related to the article
     ///   - content: the description (for example, a summary of the article)
     ///   - url: The link to redirect to the article's details
-    public init(id: String, title: String, image: ImageSource, content: String, url: URL) {
+    public init(id: String, title: String, image: ImageSource, content: String, url: URL? = nil) {
         self.id = id
         self.title = title
         self.image = image
@@ -76,7 +76,7 @@ struct NewsWidgetView: View {
         static let emptyNewsTitle = MKLocalizedString("widgets.news.empty.title",
                                                       comment: "The title to show when there are no articles in the news widget")
         static let emptyNewsSubtitle = MKLocalizedString("widgets.news.empty.subtitle",
-                                                      comment: "The subtitle to show when there are no articles in the news widget")
+                                                         comment: "The subtitle to show when there are no articles in the news widget")
     }
 
     private let title: String
@@ -108,9 +108,7 @@ struct NewsWidgetView: View {
             guard self.shouldUpdate else { return }
             self.getItems()
         }
-        .onChange(of: self.isRefreshing) { isRefreshing in
-            self.shouldUpdate = isRefreshing
-        }
+        .onChange(of: self.isRefreshing) { self.shouldUpdate = $0 }
     }
 
     private func getItems() {
@@ -134,8 +132,8 @@ struct NewsWidgetView: View {
         }
     }
 
-    private func openLink(url: URL) {
-        if self.urlOpener.canOpenURL(url) {
+    private func openLink(url: URL?) {
+        if let url, self.urlOpener.canOpenURL(url) {
             self.urlOpener.open(url, options: [:], completionHandler: nil)
         }
     }
@@ -149,9 +147,11 @@ struct NewsWidgetView: View {
                 VStack(alignment: .leading) {
                     Text.title(item.title)
                     Text.subtitle(item.content)
-                        .lineLimit(3)
+                        .lineLimit(5)
                 }
+                .frame(maxWidth: .infinity, alignment: .topLeading)
             }
+            .frame(maxHeight: .infinity, alignment: .top)
         }
     }
 }

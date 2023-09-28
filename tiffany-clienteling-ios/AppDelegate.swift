@@ -57,6 +57,9 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Analytics.register(provider: ConsoleProvider())
         Analytics.register(provider: FirebaseProvider())
         Features.manager.addFeatureFlag(Flag(name: .realtimeLocalizations, isEnabled: true))
+        Features.manager.addFeatureFlag(Flag(name: .showClientAwarness, isEnabled: true))
+        Features.manager.addFeatureFlag(Flag(name: .bookAnAppointment, isEnabled: true))
+        Features.manager.addFeatureFlag(Flag(name: .appointmentAttendanceRecording, isEnabled: true))
         Localization.setup()
         
         // Set up notifications registration
@@ -100,4 +103,8 @@ extension AppDelegate: MessagingDelegate {
             }
         }
     }
+}
+
+extension FlagName {
+    static let appointmentAttendanceRecording: FlagName = "appointmentAttendanceRecording"
 }

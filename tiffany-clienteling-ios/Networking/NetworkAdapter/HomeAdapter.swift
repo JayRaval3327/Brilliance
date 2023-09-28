@@ -50,8 +50,7 @@ extension NetworkAdapter: HomeAdapter {
            return NewsWidgetItem(id: news.id,
                                  title: news.title,
                                  image: .url(url),
-                                 content: news.content,
-                                 url: URL(string: "https://www.tiffany.com/")!)
+                                 content: news.content)
         }
     }
     func buildKPIWidgetData(from kpis: UserKpiWidget) -> [KPIWidgetItem] {
