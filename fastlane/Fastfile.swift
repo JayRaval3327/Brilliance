@@ -137,11 +137,12 @@ class Fastfile: LaneFile {
             "FIREBASE_TOKEN": Constants.firebaseCLIToken
         ]))
     }
-    
+    var releaseToFB: Bool = true
     func createReleaseLane(withOptions options: [String: String]?) {
         let selection = prompt(text: "Choose options:\n1.Dev\n2.Staff\n3.QA\n4.Prod")
         let index = Int(selection)!
         let types: [ReleaseType] = [.dev, .staff, .qa, .prod]
+        self.releaseToFB = prompt(text: "Release to Firebase?", boolean: true) == "y"
         executeLane(options: options, releaseType: types[index - 1])
     }
     
@@ -210,10 +211,12 @@ class Fastfile: LaneFile {
         buildApp(for: releaseType, version: appVersion)
         notification(title: "Finished Building Brilliance \(releaseType.scheme)",
                      message: "uploading to Fireabse")
-        firebaseAppDistribution(app: releaseType.appId,
-                                groups: .userDefined(["testers"].joined(separator: ", ")),
-                                releaseNotes: .userDefined(releaseNotes))
-        notification(message: "uploaded IPA to Firebase")
+        if self.releaseToFB {
+            firebaseAppDistribution(app: releaseType.appId,
+                                    groups: .userDefined(["testers"].joined(separator: ", ")),
+                                    releaseNotes: .userDefined(releaseNotes))
+            notification(message: "uploaded IPA to Firebase")
+        }
         pushGit(type: releaseType, version: appVersion, build: build)
     }
     
