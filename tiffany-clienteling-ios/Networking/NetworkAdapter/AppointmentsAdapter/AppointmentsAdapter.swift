@@ -214,7 +214,7 @@ extension NetworkAdapter: AppointmentsAdapter {
                                                      startTime: appointment.startTime.value,
                                                      endTime: appointment.endTime.value,
                                                      clientName: appointment.client?.name ?? "",
-                                                     appointmentCategory: appointment.category?.rawValue ?? "",
+                                                     appointmentCategory: appointment.localizedCategory,
                                                      advisorName: appointment.advisor.name)
              
          case .inStoreAppointment:
@@ -222,7 +222,7 @@ extension NetworkAdapter: AppointmentsAdapter {
                                                      startTime: appointment.startTime.value,
                                                      endTime: appointment.endTime.value,
                                                      clientName: appointment.client?.name ?? "",
-                                                     appointmentCategory: appointment.category?.rawValue ?? "",
+                                                     appointmentCategory: appointment.localizedCategory,
                                                      advisorName: appointment.advisor.name,
                                                      appointmentLocation: appointment.store?.name ?? "" )
          default:
@@ -231,7 +231,7 @@ extension NetworkAdapter: AppointmentsAdapter {
                                                      startTime: appointment.startTime.value,
                                                      endTime: appointment.endTime.value,
                                                      clientName: appointment.client?.name ?? "",
-                                                     appointmentCategory: appointment.category?.rawValue ?? "",
+                                                     appointmentCategory: appointment.localizedCategory,
                                                      advisorName: appointment.advisor.name)
          }
      }
@@ -258,9 +258,9 @@ private extension AppointmentDetailsDisplayable {
                   store: SelectionListItem(id: appointmentEvent.store?.code ?? "",
                                            title: appointmentEvent.store?.name ?? ""),
                   type: SelectionListItem(id: appointmentEvent.type?.rawValue ?? "",
-                                          title: appointmentEvent.type?.rawValue ?? ""),
+                                          title: appointmentEvent.localizedType),
                   service: SelectionListItem(id: appointmentEvent.category?.rawValue ?? "",
-                                             title: appointmentEvent.category?.rawValue ?? ""),
+                                             title: appointmentEvent.localizedCategory),
                   date: DateAndSlot(date: appointmentEvent.startTime.value,
                                     slot: CalendarSlot(id: UUID().uuidString,
                                                        startTime: appointmentEvent.startTime.value,
@@ -289,5 +289,14 @@ extension AppointmentAttendance {
                 self = .notStarted
             }
         }
+    }
+}
+
+extension AppointmentEventV2 {
+    var localizedCategory: String {
+        return (self.category?.rawValue).map { MKLocalizedString($0, comment: "") } ?? ""
+    }
+    var localizedType: String {
+        return (self.type?.rawValue).map { MKLocalizedString($0, comment: "") } ?? ""
     }
 }
