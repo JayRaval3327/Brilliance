@@ -48,7 +48,7 @@ extension NetworkAdapter: HomeAdapter {
                 return nil
             }
            return NewsWidgetItem(id: news.id,
-                                 title: news.title,
+                                 title: MKLocalizedString(news.title, comment: ""),
                                  image: .url(url),
                                  content: news.content)
         }
@@ -58,7 +58,7 @@ extension NetworkAdapter: HomeAdapter {
             guard let number = typedValue.value as? NSNumber else { return nil }
             let title = NumberFormatter.default.string(from: number) ?? ""
             return KPIWidgetItem(title: title,
-                                 subtitle: MKLocalizedStringOptional(typedValue.translationKey, comment: "") ?? "")
+                                 subtitle: typedValue.title)
         }
     }
 
@@ -163,5 +163,11 @@ extension MenuAction {
     }
     static let openAppointments = MenuAction(localizedTitle: "Appointments") { _ in
         AppointmentsRouteDescriptor()
+    }
+}
+
+extension TypedValueNumber {
+    var title: String {
+        return MKLocalizedStringOptional(self.translationKey, comment: "") ?? ""
     }
 }
