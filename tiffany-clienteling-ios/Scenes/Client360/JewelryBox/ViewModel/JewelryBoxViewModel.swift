@@ -12,7 +12,7 @@ import Biodag
 final class JewelryBoxViewModel: ObservableObject {
     
     @Inject private var purchasesAdapter: JewelryBoxAdapter
-    private let originalPurchaseData = CurrentValueSubject<JewelryBoxDisplayable?, Never>(nil)
+    private var originalPurchaseData: JewelryBoxDisplayable?
     @Published private(set) var purchases = ResultState<JewelryBoxDisplayable, ErrorDisplayable>.waiting
     @Published private(set) var stats = ResultState<SpendingBreakdownDisplayable, ErrorDisplayable>.waiting
     @Published var selectedFilters: Set<JewelryBoxDisplayable.Filter> = []
@@ -56,7 +56,7 @@ final class JewelryBoxViewModel: ObservableObject {
                                                                                      sort: self.selectedSort.map { .init(id: $0, title: "") },
                                                                                      clientID: self.clientID)
             
-            self.originalPurchaseData.send(purchases)
+            self.originalPurchaseData = purchases
             self.filterJewelry()
             //            self.purchases = .found(purchases)
         } catch {
@@ -99,8 +99,8 @@ final class JewelryBoxViewModel: ObservableObject {
     }
     
     func filterJewelry() {
-        guard let purchasesData = originalPurchaseData.value else { return }
-        let filteredOrders = purchasesData.orders.filter { order in
+        guard let originalPurchaseData else { return }
+        let filteredOrders = originalPurchaseData.orders.filter { order in
             guard let orderDate = order.date else { return true }
             if let startDate, let endDate {
                 return (startDate...endDate).contains(orderDate)
@@ -111,7 +111,7 @@ final class JewelryBoxViewModel: ObservableObject {
             }
             return true
         }
-        self.purchases = .found(JewelryBoxDisplayable(orders: filteredOrders, sortItems: purchasesData.sortItems))
+        self.purchases = .found(JewelryBoxDisplayable(orders: filteredOrders, sortItems: originalPurchaseData.sortItems))
     }
     
     var isSortEnabled: Bool {
