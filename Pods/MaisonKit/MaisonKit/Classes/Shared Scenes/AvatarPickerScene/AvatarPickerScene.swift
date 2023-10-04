@@ -45,11 +45,11 @@ struct AvatarPickerScene: Scene {
                                               selectedAvatar: self.selectedAvatar,
                                               stylistSection: self.stylistSection,
                                               onDismiss: { [weak controller, onDismiss] in
-                                                 guard let controller = controller else { return }
+                                                 guard let controller else { return }
                                                  onDismiss(controller)
                                               },
                                               onApply: { [weak controller, onApply] selectedAvatar in
-                                                 guard let controller = controller else { return }
+                                                 guard let controller else { return }
                                                  onApply(controller, selectedAvatar)
                                               })
         controller.viewModel = viewModel

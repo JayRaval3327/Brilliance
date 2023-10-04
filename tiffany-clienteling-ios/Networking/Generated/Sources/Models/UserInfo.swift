@@ -13,6 +13,7 @@ struct UserInfo: Codable, Equatable {
     /// The HTML signature
     let signature: String?
     let store: UserInfoStore
+    let stores: [UserInfoStore]?
     let user: User
 
     enum CodingKeys: String, CodingKey {
@@ -20,14 +21,16 @@ struct UserInfo: Codable, Equatable {
         case displayFields = "displayFields"
         case signature = "signature"
         case store = "store"
+        case stores = "stores"
         case user = "user"
     }
 
-    init(contact: UserInfoContact? = nil, displayFields: [TypedValue], signature: String? = nil, store: UserInfoStore, user: User) {
+    init(contact: UserInfoContact? = nil, displayFields: [TypedValue], signature: String? = nil, store: UserInfoStore, stores: [UserInfoStore]? = nil, user: User) {
         self.contact = contact
         self.displayFields = displayFields
         self.signature = signature
         self.store = store
+        self.stores = stores
         self.user = user
     }
 
@@ -37,6 +40,7 @@ struct UserInfo: Codable, Equatable {
         self.displayFields = try container.mkDecode([TypedValue].self, forKey: .displayFields)
         self.signature = try container.mkDecodeIfPresent(String.self, forKey: .signature)
         self.store = try container.mkDecode(UserInfoStore.self, forKey: .store)
+        self.stores = try container.mkDecodeIfPresent([UserInfoStore].self, forKey: .stores)
         self.user = try container.mkDecode(User.self, forKey: .user)
     }
 }

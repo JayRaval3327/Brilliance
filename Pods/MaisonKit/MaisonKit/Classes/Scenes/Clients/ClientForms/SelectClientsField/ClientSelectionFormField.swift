@@ -61,6 +61,7 @@ struct ClientSelectionFormField<Object>: View {
                 .onTapGesture {
                     self.onTap(self.getClientSelectionAction())
                 }
+                .accessibilityIdentifier(self.fieldID)
         })
         .onReceive(self.subject) { object in
             self.selectedClientIDs = Set(object[keyPath: self.keyPath])
@@ -80,7 +81,9 @@ struct ClientSelectionFormField<Object>: View {
             SearchEditableClientListRouteDescriptor(initialSelectedClientIds: self.selectedClientIDs, title: self.title) {
                 actionTypeHandler.onDone?($0)
             } onDone: { controller, selectedClientIDs in
-                self.selectedClientIDs = selectedClientIDs
+                if self.selectedClientIDs != selectedClientIDs {
+                    self.selectedClientIDs = selectedClientIDs
+                }
                 actionTypeHandler.onDone?(controller)
             }
         }, preferredPresentationStyle: .modal)

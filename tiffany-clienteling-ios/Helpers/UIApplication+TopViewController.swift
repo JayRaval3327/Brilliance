@@ -10,10 +10,9 @@ import UIKit
 
 extension UIApplication {
     public func topViewController(controller: UIViewController? = nil,
-                                  windowScene: UIWindowScene) -> UIViewController? {
-        
+                                  windowScene: UIWindowScene? = UIApplication.shared.connectedScenes.first as? UIWindowScene) -> UIViewController? {
         if controller == nil {
-            return topViewController(controller: windowScene.keyWindow?.rootViewController, windowScene: windowScene)
+            return topViewController(controller: windowScene?.keyWindow?.rootViewController, windowScene: windowScene)
         }
         
         if let navigationController = controller as? UINavigationController {

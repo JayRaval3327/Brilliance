@@ -3,11 +3,15 @@
 import Combine
 import Biodag
 
-final class AppointmentsContainerViewModel: ObservableObject {
+final class AppointmentsContainerViewModel: ObservableObject, ActionHandlerViewModel {
 
     private let router: AppointmentsContainerRouter
+    var actionHandlingRouter: ActionScenePresenterRouter {
+        return self.router
+    }
 
     @Published private(set) var displayable: ResultState<AppointmentsContainerDisplayable, ErrorDisplayable> = .waiting
+    @Published private(set) var timelineDisplayable: ResultState<TimelineDisplayable, ErrorDisplayable> = .waiting
 
     @Inject private var adapter: AppointmentsAdapter
     @Inject private var notificationsAdapter: NotificationsAdapter
@@ -23,12 +27,16 @@ final class AppointmentsContainerViewModel: ObservableObject {
         self.adapter.getUnassignedAndFutureAppointments()
             .handleEvents(receiveSubscription: { [weak self] _ in
                 self?.displayable = .loading(nil)
+                self?.timelineDisplayable = .loading(nil)
             })
             .map(ResultState.fromResult)
             .catch { error in
                 return Just(.failed(ErrorDisplayable(error)))
             }
-            .weakAssign(to: \.displayable, on: self)
+            .sink { displayable in
+                self.displayable = displayable
+                self.timelineDisplayable = displayable.map { TimelineDisplayable(sections: $0.futureAppointments, filters: []) }
+            }
             .store(in: &self.cancellables)
     }
 
@@ -77,5 +85,10 @@ final class AppointmentsContainerViewModel: ObservableObject {
 
     func presentAppointmentDetails(_ appointmentID: String) {
         self.router.presentAppointmentDetails(appointmentID: appointmentID)
+    }
+
+    func onSelectTimelineEntry(_ entry: TimelineDisplayable.Entry) {
+        guard let action = entry.action else { return }
+        self.handleActionType(action: action)
     }
 }

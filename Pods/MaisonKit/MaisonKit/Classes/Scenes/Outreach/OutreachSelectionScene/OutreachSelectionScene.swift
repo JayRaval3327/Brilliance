@@ -35,7 +35,7 @@ struct OutreachSelectionScene: Scene {
                    using factory: SceneFactory) {
         let onSelected: ((OutreachType, String?) -> Void)? = self.onSelected.map { closure in
             return { [weak controller] type, recipient in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 closure(type, recipient, controller)
             }
         }
@@ -45,7 +45,7 @@ struct OutreachSelectionScene: Scene {
                                                           onSelected: onSelected,
                                                           outreachFlowContainer: self.outreachFlowContainer,
                                                           onCancel: { [weak controller] in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             self.onCancel(controller)
         })
     }

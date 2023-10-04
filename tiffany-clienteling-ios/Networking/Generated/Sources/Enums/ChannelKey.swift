@@ -8,6 +8,8 @@ import Foundation
 
 /// Identifier key of the channel
 enum ChannelKey: String, Codable, Equatable, CaseIterable {
+    case inStoreAppointment = "In-Store Appointment"
+    case virtualAppointment = "Virtual Appointment"
     case call = "Call"
     case video = "Video"
     case people = "People"

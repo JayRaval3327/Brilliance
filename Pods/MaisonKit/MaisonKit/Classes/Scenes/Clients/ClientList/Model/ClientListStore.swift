@@ -119,7 +119,7 @@ extension ClientListStore: ClientListStoring {
         publisher
             .catch { return Just(.failure(ErrorDisplayable($0))) }
             .sink { [weak self] result in
-                if !result.isSuccess, let operation = operation {
+                if !result.isSuccess, let operation {
                     self?.clientLists?.revert(operation: operation)
                 }
             }.store(in: &self.cancellables)
@@ -160,7 +160,7 @@ extension ClientListStore: ClientListStoring {
         publisher
             .catch { return Just(.failure(ErrorDisplayable($0))) }
             .sink { [weak self] result in
-                if !result.isSuccess, let operation = operation {
+                if !result.isSuccess, let operation {
                     self?.clientLists?.revert(operation: operation)
                 }
         }.store(in: &self.cancellables)
@@ -170,7 +170,7 @@ extension ClientListStore: ClientListStoring {
     public func upsertClientList(listId: ListID?, sectionID: String?, context: ClientListCreationContext) -> ClientListDisplayableResultPublisher {
         return self.clientListAdapter.upsertClientList(listId: listId, sectionID: sectionID, context: context)
             .handleEvents(receiveOutput: { [weak self] in
-                guard let self = self else { return }
+                guard let self else { return }
                 switch $0 {
                 case .failure:
                     break

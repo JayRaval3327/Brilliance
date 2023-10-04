@@ -8,7 +8,7 @@ extension ClientListDisplayable {
                                      listInfo: ClientListDisplayable.ListInfo(title: "Some list title",
                                                                               subtitle: nil,
                                                                               backgroundImage: .url(URL(string: "https://www.example.com")!),
-                                                                              variant: nil),
+                                                                              tag: nil),
                                      members: nil,
                                      selectedFilters: [:],
                                      totalNumberOfClients: 300)

@@ -24,7 +24,7 @@ extension View {
     }
 
     private func getPrimaryPrice(price: String?, salePrice: String?) -> String? {
-        if let salePrice = salePrice {
+        if let salePrice {
             return salePrice
         }
         return price

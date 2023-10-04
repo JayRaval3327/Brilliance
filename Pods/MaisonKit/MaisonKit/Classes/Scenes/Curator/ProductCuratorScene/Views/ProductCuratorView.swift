@@ -38,7 +38,7 @@ struct ProductCuratorView: View {
         })
         .buildContent { cells in
             self.buildResultsView(cells: cells)
-                .withFloatingActionView(value: self.viewModel.actions.value?.count) {
+                .withFloatingActionView {
                     VStack {
                         ResultStateViewBuilder(result: self.viewModel.actions)
                             .setLoadingView({ actions in
@@ -56,15 +56,17 @@ struct ProductCuratorView: View {
 
     @ViewBuilder
     private func buildResultsView(cells: [CuratedProductDisplayable]) -> some View {
-        VStack(spacing: 20) {
-            ForEach(cells, id: \.id) { cell in
-                CuratorCellView(displayable: cell, onTapDelete: {
-                    self.viewModel.didTapDeleteButton(for: cell.id)
-                }, onImagesEditTap: {
-                    self.viewModel.presentChoosePhotos(for: cell.id)
-                })
-            }
-        }.padding()
+        ScrollView {
+            VStack(spacing: 20) {
+                ForEach(cells, id: \.id) { cell in
+                    CuratorCellView(displayable: cell, onTapDelete: {
+                        self.viewModel.didTapDeleteButton(for: cell.id)
+                    }, onImagesEditTap: {
+                        self.viewModel.presentChoosePhotos(for: cell.id)
+                    })
+                }
+            }.padding()
+        }
     }
 
     @ViewBuilder

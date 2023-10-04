@@ -46,7 +46,7 @@ struct AlertAction {
     
     static func confirm(title: String = Labels.alertYesButtonText,
                         perform action: @escaping () -> Void = { }) -> AlertAction {
-        return AlertAction(title: Labels.alertYesButtonText, action: action)
+        return AlertAction(title: title, action: action)
     }
 }
 
@@ -72,10 +72,9 @@ final class AlertPresenter {
     
     @MainActor
     private func listenToAlerts() async {
-       let notifications = NotificationCenter.default.notifications(named: AlertPresenter.showAlertNotification)
-        for await notification in notifications {
-            guard let userInfo = notification.userInfo,
-                  let title = userInfo[AlertNotificationKey.alertTitle] as? String else { return }
+        let notifications = NotificationCenter.default.notifications(named: AlertPresenter.showAlertNotification)
+        for await userInfo in notifications.map(\.userInfo) {
+            guard let userInfo, let title = userInfo[AlertNotificationKey.alertTitle] as? String else { return }
             let message = userInfo[AlertNotificationKey.alertMessage] as? String
             let actions = userInfo[AlertNotificationKey.alertActions] as? [AlertAction]
             self.presentAlert(title: title, message: message, actions: actions)
@@ -128,8 +127,7 @@ final class AlertPresenter {
             self.presentScene(scene: scene, style: style)
         
         case .sceneProvider(let factory, let style):
-            let scene = factory(handler)
-            self.presentScene(scene: scene, style: style)
+            self.presentScene(scene: factory(handler), style: style)
         
         case .actionExecutor(let action):
             action()

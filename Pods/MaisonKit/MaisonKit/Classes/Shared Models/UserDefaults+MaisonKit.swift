@@ -22,7 +22,7 @@ extension UserDefaults {
     ///   - value: The value to store in `UserDefaults`. If `nil` is passed, this function does nothing.
     ///   - forKey: the key to use to store the value.
     func saveValue<T: Codable>(_ value: T?, forKey: String) {
-        guard let value = value else {
+        guard let value else {
             return
         }
 

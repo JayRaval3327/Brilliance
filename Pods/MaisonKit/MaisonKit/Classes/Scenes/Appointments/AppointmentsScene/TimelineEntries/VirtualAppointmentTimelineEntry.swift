@@ -29,7 +29,7 @@ public extension TimelineDisplayable.Entry {
                                                 endTime: Date,
                                                 clientName: String,
                                                 appointmentCategory: String,
-                                                advisorName: String) -> Self {
+                                                advisorName: String? = nil) -> Self {
         return TimelineDisplayable.Entry(id: appointmentID,
                                          filterId: .consultation,
                                          cellProvider: .virtualAppointmentTimelineEntry(typeIcon: typeIcon,
@@ -62,7 +62,7 @@ private extension TimelineEntryCellProvider {
                                                 endTime: Date,
                                                 clientName: String,
                                                 appointmentCategory: String,
-                                                advisorName: String) -> Self {
+                                                advisorName: String?) -> Self {
         return TimelineEntryCellProvider {
             VirtualAppointmentTimelineEntry(icon: typeIcon,
                                             startTime: startTime,
@@ -88,14 +88,15 @@ private struct VirtualAppointmentTimelineEntry: View {
     let startTime: Date
     let endTime: Date
     let clientName: String
-    let advisorName: String
+    let advisorName: String?
     let appointmentCategory: String
 
     var body: some View {
+        let advisor = advisorName ?? AppointmentTimelineEntryLabels.unassigned
         return TimelineViewCell(icon: icon,
                                 title: Labels.title,
                                 subtitle: DateFormatter.shortTimeRangeFormatter.string(from: startTime, to: endTime),
-                                footer: String(format: TimelineLabels.advisorAndStoreFooterFormat, advisorName, Labels.appointmentLocation),
+                                footer: String(format: TimelineLabels.advisorAndStoreFooterFormat, advisor, Labels.appointmentLocation),
                                 tag: nil,
                                 mediaItems: [],
                                 detail: TimelineDisplayable.Entry.Detail(attributes: [

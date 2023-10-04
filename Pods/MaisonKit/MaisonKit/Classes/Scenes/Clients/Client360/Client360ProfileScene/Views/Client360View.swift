@@ -44,11 +44,13 @@ public struct Client360View: View {
             // Header
             Client360HeaderView(headerInfo: viewModel.headerInfo)
 
-            // Contact button
-            Client360ContactView(hasOutreachChannels: viewModel.hasOutreachChannels,
-                                 action: viewModel.contactButtonAction)
-            .padding(.horizontal)
-            .padding(.top, 20)
+            if self.viewModel.shouldShowContactButton {
+                // Contact button
+                Client360ContactView(hasOutreachChannels: viewModel.hasOutreachChannels,
+                                     action: viewModel.contactButtonAction)
+                .padding(.horizontal)
+                .padding(.top, 20)
+            }
 
             // KPIs
             Client360KPIView(kpiItems: viewModel.kpiInfo)

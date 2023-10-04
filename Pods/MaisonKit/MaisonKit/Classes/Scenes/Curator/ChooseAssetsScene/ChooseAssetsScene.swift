@@ -25,7 +25,7 @@ struct ChooseAssetsScene: Scene {
                                               getAssetsClosure: self.getAssetsClosure,
                                               saveSelectedAssetsClosure: self.saveSelectedAssetsClosure,
                                               onClose: { [weak controller] in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             self.onClose(controller)
         })
         controller.viewModel = viewModel

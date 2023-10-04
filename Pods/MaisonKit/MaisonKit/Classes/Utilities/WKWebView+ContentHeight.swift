@@ -5,7 +5,7 @@ import WebKit
 extension WKWebView {
     func determineContentHeight(done: @escaping (CGFloat?) -> Void) {
         self.evaluateJavaScript("document.readyState", completionHandler: { [weak self] (complete, _) in
-            guard let self = self else {
+            guard let self else {
                 done(nil)
                 return
             }

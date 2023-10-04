@@ -38,7 +38,7 @@ struct ShareDataScene: Scene {
             assets: self.assets,
             adapter: self.adapter,
             onClose: { [weak controller, onClose] in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 onClose?(controller)
             }, router: router)
         controller.viewModel = viewModel

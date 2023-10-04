@@ -34,7 +34,7 @@ public final class SearchIndex {
     public func add(items: [SearchableItem], onDone: ((Result<Void, Error>) -> Void)?) {
         self.getAllRecords(from: items) { [weak self] records in
             self?.spotlightIndex.indexSearchableItems(records) { error in
-                if let error = error {
+                if let error {
                     DispatchQueue.main.async {
                         onDone?(.failure(error))
                     }

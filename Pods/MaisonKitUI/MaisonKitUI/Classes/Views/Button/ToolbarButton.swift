@@ -7,7 +7,7 @@ import StylableSwiftUI
 public struct ToolbarButton: View {
 
     private enum Constants {
-        static let iconSize: CGFloat = 10
+        static let iconSize: CGFloat = 20
     }
 
     private let title: String
@@ -21,7 +21,10 @@ public struct ToolbarButton: View {
     ///   - icon: An image to show in the leading edge of the button
     ///   - badge: A badge to show on the trailign edge of the button
     ///   - onTap: a closure to invoke when the button is tapped
-    public init(title: String, icon: ImageSource?, badge: String?, onTap: @escaping () -> Void) {
+    public init(title: String,
+                icon: ImageSource? = nil,
+                badge: String? = nil,
+                onTap: @escaping () -> Void) {
         self.title = title
         self.icon = icon
         self.badge = badge
@@ -30,9 +33,9 @@ public struct ToolbarButton: View {
 
     private var buttonLabel: some View {
         HStack(spacing: 3) {
-            self.icon.map { MaisonKitImage(source: $0).frame(width: Constants.iconSize, height: Constants.iconSize) }
+            icon.map { MaisonKitImage(source: $0).frame(width: Constants.iconSize, height: Constants.iconSize) }
             Text.title(self.title)
-            self.badge.map { Badge(value: $0) }
+            badge.map { Badge(value: $0) }
         }
     }
 

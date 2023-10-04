@@ -9,7 +9,7 @@ struct AttributeCloudView: View {
                                                                       comment: "The description to show in product details attribute selection screen")
         // swiftlint:disable line_length
         static let attributeLabelFormat = MKLocalizedString("product-details.attributes.selection.remove-attribute.format",
-                                                                      comment: "The format to use to display a selected attribute. First placeholder is the attribute title and second is the selected attribute value")
+                                                            comment: "The format to use to display a selected attribute. First placeholder is the attribute title and second is the selected attribute value")
         // swiftlint:enable line_length
     }
 
@@ -28,10 +28,11 @@ struct AttributeCloudView: View {
                     action: {
                         self.onSelect(attributePair)
                     }))
-            }, horizontalSpacing: 10, verticalSpacing: 10)
+            },
+                     horizontalSpacing: 10,
+                     verticalSpacing: 10)
                 .padding(.horizontal)
                 .padding(.bottom, 5)
         }
-
     }
 }

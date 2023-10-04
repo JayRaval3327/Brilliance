@@ -110,7 +110,7 @@ public extension GenericForm.Field {
     /// - Returns: The validation closure that gets the generic for object and return whether the object is valid or not.
     static func buildValidationClosure<T>(for validator: Validation<T>?,
                                           keyPath: WritableKeyPath<Object, T>) -> ((Object) -> Bool)? {
-        guard let validator = validator else { return nil }
+        guard let validator else { return nil }
         return { object in
             return validator.closure(object[keyPath: keyPath])
         }

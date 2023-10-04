@@ -14,7 +14,7 @@ final class SearchClientsViewController: StylableViewController<SearchClientsSce
         static let navigationBarDoneButtonTitle = MKLocalizedString("clients.search.navigationBar.trailing.done",
                                                                     comment: "Title for the done button in the client search navigation bar")
         static let navigationBarSearchClientsPlaceholder = MKLocalizedString("clients.search.navigationBar.search.placeholder",
-                                                                    comment: "Placeholder for the search bar while searching for clients")
+                                                                             comment: "Placeholder for the search bar while searching for clients")
     }
 
     var viewModel: SearchClientsViewModel! {

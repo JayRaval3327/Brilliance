@@ -4,12 +4,18 @@ import Foundation
 
 struct ClientAwarenessScene: Scene {
 
-    let clientID: String
-    let onDone: (UIViewController) -> Void
+    private let appointmentID: String
+    private let clientID: String
+    private let context: AppointmentActionOutreachContext
+    private let onDone: (UIViewController) -> Void
 
-    init(clientID: String,
+    init(appointmentID: String,
+         clientID: String,
+         context: AppointmentActionOutreachContext,
          onDone: @escaping (UIViewController) -> Void) {
+        self.appointmentID = appointmentID
         self.clientID = clientID
+        self.context = context
         self.onDone = onDone
     }
 
@@ -20,9 +26,11 @@ struct ClientAwarenessScene: Scene {
     func configure(controller: ClientAwarenessViewController, using factory: SceneFactory) {
         let router = ClientAwarenessRouter(controller: controller, factory: factory)
         let viewModel = ClientAwarenessViewModel(
+            appointmentID: self.appointmentID,
             clientID: self.clientID,
+            context: self.context,
             onDone: { [weak controller] in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 self.onDone(controller)
             },
             router: router)

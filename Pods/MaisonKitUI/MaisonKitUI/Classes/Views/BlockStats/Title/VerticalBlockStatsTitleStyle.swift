@@ -4,8 +4,6 @@ import SwiftUI
 import StylableSwiftUI
 /// Displays a vertical stack of title and subtitle.
 public struct VerticalBlockStatsTitleStyle: BlockStatsTitleStyle {
-    /// Creates a new `VerticalBlockStatsTitleStyle`.
-    init() { }
 
     @ViewBuilder
     public func makeBody(configuration: Configuration) -> some View {

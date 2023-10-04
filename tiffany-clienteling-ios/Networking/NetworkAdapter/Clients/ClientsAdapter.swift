@@ -3,6 +3,8 @@
 import Foundation
 import Combine
 import MaisonKit
+import SwiftUI
+import MaisonKitUI
 
 extension NetworkAdapter: ClientsAdapter, ClientAddressBookAdapter {
     /// Gets a list of clients
@@ -24,7 +26,7 @@ extension NetworkAdapter: ClientsAdapter, ClientAddressBookAdapter {
     }
 
     func minimumNumberOfSearchCharacters() -> Int {
-        return 3
+        return 2
     }
     
     func addToAddressBook(clientID: String) -> AnyPublisher<Void, ErrorDisplayable> {
@@ -39,10 +41,10 @@ private extension ClientSearchRowDisplayable {
     init(from client: ClientWithSubtitle) {
         let clientId = client.clientId
         var actions: [MenuAction] = []
-        if client.contactable == true {
+        if client.contactable ?? true {
             actions.append(.outreachMenuAction(clientId: clientId))
         }
-        if client.unassigned == true {
+        if client.unassigned == .unassigned {
             actions.append(.addToAddressBook(clientID: clientId))
         }
         let client = MemberRowDisplayable(id: clientId, from: client)
@@ -59,10 +61,23 @@ protocol ClientRowDisplayableInitializable {
     var detailsFields: [TypedValue]? { get }
     var labels: [ClientLabel] { get }
     var contactable: Bool? { get }
+    var unassignedTag: TagFactory? { get }
 }
 
-extension ClientWithSubtitle: ClientRowDisplayableInitializable { }
-extension ClientListMember: ClientRowDisplayableInitializable {}
+extension ClientWithSubtitle: ClientRowDisplayableInitializable {
+    var unassignedTag: MaisonKit.TagFactory? {
+        return self.unassigned.map { tag in
+            TagFactory { Tag.unassiged(tag: tag) }
+        }
+    }
+}
+extension ClientListMember: ClientRowDisplayableInitializable {
+    var unassignedTag: MaisonKit.TagFactory? {
+        return self.unassigned.map { tag in
+            TagFactory { Tag.unassiged(tag: tag) }
+        }
+    }
+}
 
 extension ClientSearchRowDisplayable {
     /// Creates a new `ClientSearchRowDisplayable`.

@@ -13,6 +13,8 @@ struct AppointmentDetailsFormData {
     var date: String
     var notes: String
 
+    private var advisorName: String
+
     init(from displayable: AppointmentDetailsDisplayable) {
         self.clientID = displayable.clientID
         self.clientName = displayable.clientName
@@ -22,41 +24,25 @@ struct AppointmentDetailsFormData {
         self.store = displayable.store.title
         self.date = DateAndSlotFormatter().string(for: displayable.date) ?? ""
         self.notes = displayable.notes ?? ""
+
+        self.advisorName = self.advisor?.name ?? AppointmentFormLabels.unassignedAdvisorValue
     }
 
-    func getPage(shouldAllowClient360Navigation: Bool) -> GenericForm.Page<AppointmentDetailsFormData> {
-        let clientField: GenericForm.Field<AppointmentDetailsFormData> = {
-            if shouldAllowClient360Navigation {
-                let action = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
-                    Client360RouteDescriptor(clientID: self.clientID, clientName: self.clientName)
-                }, preferredPresentationStyle: .push)
-                return .actionText(id: "clientName",
-                                   title: AppointmentFormLabels.clientFieldTitle,
-                                   actionType: action,
-                                   keyPath: \.clientName)
-            } else {
-                return .text(id: "clientName",
-                             title: AppointmentFormLabels.clientFieldTitle,
-                             keyPath: \.clientName)
-            }
-        }()
+    // TODO: remove default value to `allowEditAdvisor` when we should have the option to edit the advisor field
+    func getPage(allowClient360Navigation: Bool, allowEditAdvisor: Bool = false) -> GenericForm.Page<AppointmentDetailsFormData> {
+
+        let clientField = self.getClientField(allowClient360Navigation: allowClient360Navigation)
+        let advisorField = self.getAdvisorField(allowEditAdvisor: allowEditAdvisor)
 
         let sections: [GenericForm.Section<AppointmentDetailsFormData>] = [
             .init(fields: [
                 .text(id: "store",
                       title: AppointmentFormLabels.storeFieldTitle,
-                      keyPath: \.store)
+                      keyPath: \.store),
+                advisorField
             ]),
             .init(fields: [
                 clientField,
-                .selectAvatar(id: "advisor",
-                              title: AppointmentFormLabels.advisorFieldTitle,
-                              placeholder: AppointmentFormLabels.advisorFieldPlaceholder,
-                              pickerNoteTitle: AppointmentFormLabels.advisorPickerNoteTitle,
-                              pickerNoteSubtitle: AppointmentFormLabels.advisorPickerNoteSubtitle,
-                              stylistSection: "",
-                              options: [],
-                              keyPath: \.advisor),
                 .text(id: "type",
                       title: AppointmentFormLabels.typeFieldTitle,
                       keyPath: \.type),
@@ -75,5 +61,38 @@ struct AppointmentDetailsFormData {
         ]
 
         return GenericForm.Page(id: UUID().uuidString, sections: sections)
+    }
+
+    private func getClientField(allowClient360Navigation: Bool) -> GenericForm.Field<AppointmentDetailsFormData> {
+        if allowClient360Navigation {
+            let action = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
+                Client360RouteDescriptor(clientID: self.clientID, clientName: self.clientName)
+            }, preferredPresentationStyle: .push)
+            return .actionText(id: "clientName",
+                               title: AppointmentFormLabels.clientFieldTitle,
+                               actionType: action,
+                               keyPath: \.clientName)
+        } else {
+            return .text(id: "clientName",
+                         title: AppointmentFormLabels.clientFieldTitle,
+                         keyPath: \.clientName)
+        }
+    }
+
+    private func getAdvisorField(allowEditAdvisor: Bool) -> GenericForm.Field<AppointmentDetailsFormData> {
+        if allowEditAdvisor {
+            return .selectAvatar(id: "advisor",
+                                 title: AppointmentFormLabels.advisorFieldTitle,
+                                 placeholder: AppointmentFormLabels.advisorFieldPlaceholder,
+                                 pickerNoteTitle: AppointmentFormLabels.advisorPickerNoteTitle,
+                                 pickerNoteSubtitle: AppointmentFormLabels.advisorPickerNoteSubtitle,
+                                 stylistSection: "",
+                                 options: [],
+                                 keyPath: \.advisor)
+        } else {
+            return .text(id: "advisor",
+                         title: AppointmentFormLabels.advisorFieldTitle,
+                         keyPath: \.advisorName)
+        }
     }
 }

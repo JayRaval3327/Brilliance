@@ -11,6 +11,8 @@ public struct BookAppointmentDisplayable {
     public let clientID: String
     /// The store this appointment is assosiated for
     public let store: SelectionListItem
+    /// The advisor this appointment is assosiated with
+    public let advisorID: String?
     /// The appointment type
     public let type: SelectionListItem
     /// The appoinement service
@@ -25,6 +27,7 @@ public struct BookAppointmentDisplayable {
     ///   - id: The appointment identifier
     ///   - clientID: The client this appointment is booked for
     ///   - store: The store this appointment is assosiated for
+    ///   - advisorID: The advisor this appointment is assosiated with
     ///   - type: The appointment type
     ///   - service: The appoinement service
     ///   - date: The date and slot time this appointment is booked on
@@ -32,6 +35,7 @@ public struct BookAppointmentDisplayable {
     public init(id: String? = nil,
                 clientID: String,
                 store: SelectionListItem,
+                advisorID: String?,
                 type: SelectionListItem,
                 service: SelectionListItem,
                 date: DateAndSlot,
@@ -39,6 +43,7 @@ public struct BookAppointmentDisplayable {
         self.id = id
         self.clientID = clientID
         self.store = store
+        self.advisorID = advisorID
         self.type = type
         self.service = service
         self.date = date

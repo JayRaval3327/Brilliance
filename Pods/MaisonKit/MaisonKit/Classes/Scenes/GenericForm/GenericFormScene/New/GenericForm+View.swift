@@ -22,7 +22,7 @@ extension GenericForm {
         public var body: some View {
             ResultStateViewBuilder(result: self.viewModel.page)
                 .setLoadingView { page in
-                    if let page = page {
+                    if let page {
                         self.buildContent(self.buildSections(page))
                     } else {
                         self.buildContent(self.buildLoadingFields())
@@ -42,7 +42,7 @@ extension GenericForm {
         private func buildContent<V: View>(_ content: V) -> some View {
             ScrollViewReader { proxy in
                 ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 0) {
+                    VStack(alignment: .leading, spacing: 0) {
                         content
                     }
                     .padding(.top, 15)
@@ -95,9 +95,8 @@ extension GenericForm {
                         self.viewModel.handleActionType(action: actionType)
                     })
                     self.applyRulesToView(view, fieldID: field.id)
-                        .loading(self.viewModel.loadingFields.contains(field.id))
-                        // If there are fields that are loading, and this one is not one of them then this field should be disabled
-                        .disabled(!self.viewModel.loadingFields.isEmpty && !self.viewModel.loadingFields.contains(field.id))
+                        .loading(self.viewModel.isFieldLoading(field))
+                        .disabled(!self.viewModel.isFieldEnabled(field))
                         .eraseToAnyView()
                 }
             }
@@ -137,22 +136,5 @@ private extension GenericForm.FormView {
                                        isMultiline: false,
                                        error: .constant(nil))
         }
-    }
-}
-
-struct SizePreferenceKey: PreferenceKey {
-    static var defaultValue: CGSize = .zero
-    static func reduce(value: inout CGSize, nextValue: () -> CGSize) { }
-}
-
-extension View {
-    func readSize(onChange: @escaping (CGSize) -> Void) -> some View {
-        self.background(
-            GeometryReader { geometryProxy in
-                Color.clear
-                    .preference(key: SizePreferenceKey.self, value: geometryProxy.size)
-            }
-        )
-        .onPreferenceChange(SizePreferenceKey.self, perform: onChange)
     }
 }

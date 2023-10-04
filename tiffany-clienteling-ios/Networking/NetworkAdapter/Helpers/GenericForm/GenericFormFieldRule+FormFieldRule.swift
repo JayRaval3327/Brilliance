@@ -14,7 +14,7 @@ extension GenericForm.Field.Rule where Object == AnyFormData {
              self = .hide(if: { current, previous  in
                  return Self.createCondition(from: rule.condition)(current, previous)
              })
-         case .formFieldReloadAction(let action):
+         case .formFieldReloadAction:
              return nil
          }
      }
@@ -30,7 +30,7 @@ extension GenericForm.Field.Rule where Object == AnyFormData {
                  return !createCondition(from: notOperator.operand)(current, previous)
              }
          case .formFieldOrOperator(let orOperator):
-             return {  current, previous in
+             return { current, previous in
                  return createCondition(from: orOperator.operandA)(current, previous) || createCondition(from: orOperator.operandB)(current, previous)
              }
          case .formFieldTestOperator(let test):
@@ -72,6 +72,10 @@ extension GenericForm.Field.Rule where Object == AnyFormData {
      }
  }
 
- private struct EmptyState: EmptyStateRepresentable {
-     var isEmpty: Bool { return true }
- }
+private struct EmptyState: EmptyStateRepresentable {
+    var isEmpty: Bool { return true }
+}
+
+extension Optional: EmptyStateRepresentable {
+    public var isEmpty: Bool { return self == nil }
+}

@@ -178,7 +178,7 @@ public final class ProductListViewModel: ObservableObject {
                     self?.dataSource = .loading(self?.dataSource.value)
                     self?.fetchProducts()
                 } else {
-                    if case .loading(let dataSourceValue) = self?.dataSource, let dataSourceValue = dataSourceValue {
+                    if case .loading(let dataSourceValue) = self?.dataSource, let dataSourceValue {
                         // If the new selected filters equal to the current one and we are on loading state,
                         // cancel the request and stop the loading.
                         self?.fetchSubscription?.cancel()
@@ -193,7 +193,7 @@ public final class ProductListViewModel: ObservableObject {
     func definePublishersForSearchMode() {
         self.$dataSource
             .sink(receiveValue: { [weak self] dataSource in
-                guard let self = self, self.isSearchMode else { return }
+                guard let self, self.isSearchMode else { return }
                 self.shouldPresentRecentSearches = dataSource.isWaiting || self.searchText.isEmpty
             })
             .store(in: &self.cancellables)

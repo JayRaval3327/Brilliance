@@ -31,17 +31,12 @@ extension NetworkAdapter: JewelryBoxAdapter {
                 return response
             case .badRequestError(let json),
                     .unauthorizedError(let json),
+                    .internalServerError(let json),
                     .notFoundError(let json):
-                guard let message = json["message"].string,
-                        let statusCode = json["statusCode"].string else {
-                    throw ErrorDisplayable.connectionError
+                if let errorMessage = json.getErrorMessage() {
+                    throw ErrorDisplayable(localizedDescription: errorMessage)
                 }
-                throw ErrorDisplayable(localizedDescription: message,
-                                       localizedTitle: String(format: Labels.errorTitle, statusCode))
-            case .internalServerError(let json):
-                let message = json["message"].string ?? String(format: Labels.errorTitle, 500)
-                throw ErrorDisplayable(localizedDescription: message,
-                                       localizedTitle: "Internal Server Error")
+                throw DefaultAPIError()
             }
         })
         .mapToFutureViewModel { response in
@@ -50,7 +45,8 @@ extension NetworkAdapter: JewelryBoxAdapter {
                 return JewelryBoxDisplayable.Order(id: id + "@\(UUID().uuidString)",
                                                    sku: item.sku,
                                                    title: item.productDescription,
-                                                   productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) })
+                                                   productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) },
+                                                   date: item.invoiceDate?.value)
             }, sortItems: [SortItem(id: OrderLineSortKeys.orderNumber.rawValue, title: "Order Number")])
         }
         .value

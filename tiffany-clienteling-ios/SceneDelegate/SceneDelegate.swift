@@ -9,6 +9,7 @@ import MaisonKitAuth
 import FirebaseCrashlytics
 import CoreSpotlight
 import Biodag
+import FirebaseAnalytics
 
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
@@ -35,7 +36,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let registry = SceneRegistry()
         MaisonKit.initialize(sceneRegistry: registry)
 
-        self.setupFeatureFlags()
+//        self.setupFeatureFlags()
 
         let stylist = self.createStylist()
         let styleContainer = UIKitStyleContainer.create(with: stylist)
@@ -166,33 +167,33 @@ private extension SceneDelegate {
             UIApplication.shared.unregisterForRemoteNotifications()
             MaisonKitUser.currentLoggedInUser = nil
             Crashlytics.setMaisonKitKeysAndValues()
+            FirebaseAnalytics.Analytics.setUserID(nil)
         }.store(in: &self.cancellables)
     }
 }
 
 // MARK: - Make initial view controllers
 private extension SceneDelegate {
-
+    
     func createMainController(factory: SceneFactory, styleContainer: UIKitStyleContainer) -> UIViewController {
         let controller = StylableTabBarController()
         controller.styleContainer = styleContainer
-        let viewControllers: [UIViewController] = {
-            let allControllers = [
-                self.buildClientsTab(factory: factory),
-                self.buildOpportunitiesTab(factory: factory),
-                self.buildDashboardTab(factory: factory),
-//                self.buildCatalogTab(factory: factory),
-                self.buildSettingsTab(factory: factory)
-            ]
-            if Features.manager.isEnabled(.bookAnAppointment) {
-                return [
-                    self.buildAppointmentsTab(factory: factory)
-                ] + allControllers
-            } else {
-                return allControllers
-            }
-        }()
-
+        //        let viewControllers: [UIViewController] = {
+        let viewControllers = [
+            self.buildHomeTab(factory: factory),
+            self.buildClientsTab(factory: factory),
+            self.buildOpportunitiesTab(factory: factory),
+            self.buildDashboardTab(factory: factory)
+        ]
+        //            if Features.manager.isEnabled(.bookAnAppointment) {
+        //                return [
+        //                    self.buildAppointmentsTab(factory: factory)
+        //                ] + allControllers
+        //            } else {
+        //                return allControllers
+        //            }
+        //        }()
+        
         controller.viewControllers = viewControllers
         return controller
     }

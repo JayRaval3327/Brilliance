@@ -2,15 +2,20 @@
 
 import SwiftUI
 import MaisonKitUI
-import StylableSwiftUI
 
 struct AppointmentsContainerView: View {
 
     private enum Labels {
-        static let unassignedCount = MKLocalizedString("appointments-container.unassigned.toolbar.appointments-count.title",
-                                                       comment: "The toolbar title for showing the unassigned appointments count in the main appointments screen")
-        static let viewAllTitle = MKLocalizedString("appointments-container.unassigned.toolbar.view-all-button",
-                                                    comment: "The text to show for the view all unassined appointments button in the main appointments screen")
+        static let viewAllUnassignedTitle = MKLocalizedString("appointments-container.unassigned.toolbar.view-all-button",
+                                                              comment: "The text to show for the view all unassined appointments button in the main appointments screen")
+        static let viewAllAppointmentsTitle = MKLocalizedString("appointments-container.upcoming.toolbar.view-all-button",
+                                                                comment: "The text to show for the view all appointments button in the main appointments screen")
+        static let upcomingFeedTitle = MKLocalizedString("appointments-container.timeline.toolbar.title",
+                                                         comment: "The toolbar title for showing the upcoming appointments count in the main appointments screen")
+        static let emptyTitle = MKLocalizedString("appointments-container.timeline.empty.title",
+                                                  comment: "The title for the empty timeline state in the main appointments view")
+        static let emptySubtitle = MKLocalizedString("appointments-container.timeline.empty.subtitle",
+                                                     comment: "The subtitle for the empty timeline state in the main appointments view")
     }
 
     @ObservedObject private var viewModel: AppointmentsContainerViewModel
@@ -28,83 +33,87 @@ struct AppointmentsContainerView: View {
     }
 
     private func buildMain(displayable: AppointmentsContainerDisplayable) -> some View {
-        MKList {
-            self.buildUnassignedToolbar(itemsCount: displayable.unassignedAppointments.count)
-            self.buildUnassinedList(appointments: displayable.unassignedAppointments)
-            self.buildAppointmentsToolbar()
-            self.buildAppointmentsList()
-        }
-        .refreshable {
-            await self.viewModel.refreshAppointments()
+        VStack(spacing: 0) {
+            if Features.manager.isEnabled(.showUnassignedAppointment, defaultValue: false),
+               Grants.manager.contains(.viewUnassignedAppointments) {
+                self.buildUnassignedToolbar(itemsCount: displayable.unassignedAppointments.count)
+                if !displayable.unassignedAppointments.isEmpty {
+                    self.buildUnassinedList(appointments: displayable.unassignedAppointments)
+                }
+            }
+            self.buildAppointmentsToolbar(itemsCount: displayable.futureAppointments.flatMap { $0.items }.count)
+            MKList {
+                self.buildAppointmentsList()
+            }.refreshable {
+                await self.viewModel.refreshAppointments()
+            }.layoutPriority(2)
         }
     }
 
     private func buildUnassignedToolbar(itemsCount: Int) -> some View {
-        SearchToolbarView(title: String(format: Labels.unassignedCount, itemsCount)) {
-            StyledButton(buttonData: ButtonData(label: Labels.viewAllTitle,
-                                                action: self.viewModel.presentUnassignedAppointments),
-                         style: "button-toolbar",
-                         iconSize: .medium)
+        SearchToolbar(title: String(format: AppointmentTimelineEntryLabels.unassignedCount, itemsCount)) {
+            if itemsCount > 0 {
+                ToolbarButton(title: Labels.viewAllUnassignedTitle,
+                              onTap: self.viewModel.presentUnassignedAppointments)
+            }
         }
+        .addStyledRowDivider(if: itemsCount == 0)
     }
 
     private func buildUnassinedList(appointments: [UnassignedAppointmentItem]) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
                 ForEach(appointments) { appointment in
-                    Button {
-                        self.viewModel.presentAppointmentDetails(appointment.id)
-                    } label: {
-                        // TODO: Replace with `ActionBlock`
-                        StylableGroup("block/action") {
-                            VStack(alignment: .leading) {
-                                Text(appointment.date.getUnassignedDateString())
-                                    .style("title")
-                                Text(appointment.clientName)
-                                    .style("subtitle")
-                                Spacer()
-                                Text(appointment.date.getUnassignedTimeString())
-                                    .style("body")
-                            }
-                            .frame(width: 95, height: 80).background(.gray)
-                        }
-                    }
-
+                    BlockAction(title: appointment.date.getUnassignedDateString(),
+                                subtitle: appointment.clientName,
+                                actionTitle: appointment.date.getUnassignedTimeString(),
+                                iconIdentifier: "icon-right",
+                                onTap: { self.viewModel.presentAppointmentDetails(appointment.id) })
+                    .frame(width: 95)
                 }
             }
             .padding(.horizontal, 14)
+            .padding(.bottom, 7)
         }
-        .padding(.bottom, 14)
     }
 
-    private func buildAppointmentsToolbar() -> some View {
-        // TODO: Implement correctly in the relevant ticket
-        SearchToolbarView(title: "All appointment") {
-            StyledButton(buttonData: ButtonData(label: "Filter",
-                                                icon: "icon-filter",
-                                                action: self.viewModel.presentAssignedAppointments),
-                         style: "button-toolbar",
-                         iconSize: .medium)
+    private func buildAppointmentsToolbar(itemsCount: Int) -> some View {
+        SearchToolbar(title: String(format: Labels.upcomingFeedTitle, itemsCount)) {
+            ToolbarButton(title: Labels.viewAllAppointmentsTitle,
+                          onTap: self.viewModel.presentAssignedAppointments)
         }
         .addStyledRowDivider()
     }
 
     private func buildAppointmentsList() -> some View {
-        // TODO: Implement correctly in the relevant ticket
-        Text("Appointments List")
-            .padding()
-            .frame(maxWidth: .infinity)
+        TimelineView(timelineInfo: self.viewModel.timelineDisplayable,
+                     selectedFilters: .constant([]),
+                     filterTapped: { _ in },
+                     onSelectTimelineEntry: self.viewModel.onSelectTimelineEntry(_:),
+                     emptyDataModel: self.emptyViewModel)
+        .padding(.horizontal)
+    }
+
+    private var emptyViewModel: AuxiliaryViewModel {
+        return AuxiliaryViewModel(imageSource: .styledImage(identifier: "icon-lrg-appointment-booking"),
+                                  title: Labels.emptyTitle,
+                                  subtitle: Labels.emptySubtitle)
     }
 }
 
 private extension AppointmentsContainerDisplayable {
-    static var loading = AppointmentsContainerDisplayable(unassignedAppointments: Array(0..<5).map {
-        UnassignedAppointmentItem(id: "\($0)",
-                                  date: DateAndSlot(date: Date(), slot: CalendarSlot(id: UUID().uuidString,
-                                                                                     startTime: Date(),
-                                                                                     endTime: Date())),
-                                  clientName: "Client Name")
-    })
+
+    static var loading: AppointmentsContainerDisplayable {
+        let unassignedAppointments = Array(0..<5).map {
+            UnassignedAppointmentItem(id: "\($0)",
+                                      date: DateAndSlot(date: Date(), slot: CalendarSlot(id: UUID().uuidString,
+                                                                                         startTime: Date(),
+                                                                                         endTime: Date())),
+                                      clientName: "Client Name")
+        }
+        return AppointmentsContainerDisplayable(unassignedAppointments: unassignedAppointments,
+                                                futureAppointments: [])
+    }
 }
 
 private extension DateAndSlot {
@@ -117,13 +126,20 @@ private extension DateAndSlot {
     }
 
     func getUnassignedDateString() -> String {
+        // 1. if today: "Today"
+        // 2. if tomorrow: "Tomorrow"
+        // 3. if in the next days of this week: the weekday
+        // 4. else: short date formatter
         if Calendar.gregorian.isDateInToday(self.date) {
             return Labels.today
         } else if Calendar.gregorian.isDateInTomorrow(self.date) {
             return Labels.tomorrow
-        } else if self.date > Date() && Calendar.gregorian.isDateInWeekend(self.date) {
-            let weekday = Calendar.gregorian.component(.weekday, from: self.date)
-            return Calendar.gregorian.weekdaySymbols[weekday - 1]
+        } else if self.date > Date() {
+            let intervalOfWeek = Calendar.gregorian.dateInterval(of: .weekOfYear, for: Date())
+            if let endOfWeek = intervalOfWeek?.end, self.date < endOfWeek {
+                let weekday = Calendar.gregorian.component(.weekday, from: self.date)
+                return Calendar.gregorian.weekdaySymbols[weekday - 1]
+            }
         }
         return date.toString(with: .short)
     }

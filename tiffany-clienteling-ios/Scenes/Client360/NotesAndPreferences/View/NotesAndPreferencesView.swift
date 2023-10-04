@@ -29,7 +29,7 @@ struct NotesAndPreferencesView: View {
     var mainView: some View {
         ResultStateViewBuilder(result: self.viewModel.notesAndPreferences)
             .setLoadingView { displayable in
-                self.buildContent(notesAndPreferences: displayable ?? .loading)
+                self.buildLoadingContent(displayable ?? .loadingStateDisplayable)
             }
             .buildContent(self.buildContent)
             .padding(.top)
@@ -44,7 +44,17 @@ struct NotesAndPreferencesView: View {
             Spacer()
         }
     }
-    
+
+    private func buildLoadingContent(_ displayable: NotesAndPreferencesDisplayable?) -> some View {
+        VStack(spacing: 0) {
+            self.buildTabs(displayable?.tabs ?? [])
+            if let tab = displayable?.tabs.first {
+                self.buildTabView(tab: tab)
+            }
+            Spacer()
+        }
+    }
+
     @ViewBuilder
     private func buildTabView(tab: NotesAndPreferencesDisplayable.Tab) -> some View {
         MKList {
@@ -52,15 +62,15 @@ struct NotesAndPreferencesView: View {
                 Group {
                     if let title = section.title {
                         SectionHeaderView(title: title) {
-                            self.buildAddButton(recordTypeId: section.id)
+                            self.buildAddButton(section: section)
                         }
+                        .addStyledRowDivider()
                     } else {
-                        self.buildAddButton(recordTypeId: section.id)
+                        self.buildAddButton(section: section)
                             .padding()
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .addStyledRowDivider(if: section.title != nil, dividerVariant: nil)
                 .padding(.horizontal)
                 if let subtitle = section.subtitle {
                     Text(subtitle)
@@ -84,7 +94,9 @@ struct NotesAndPreferencesView: View {
         } else {
             ForEach(section.records) { record in
                 Button {
-                    self.viewModel.didTapEditPreference(recordTypeId: section.id, preferenceId: record.id)
+                    if record.isEditable {
+                        self.viewModel.didTapEditPreference(recordTypeId: section.id, preferenceId: record.id)
+                    }
                 } label: {
                     self.buildRecordItemView(record: record)
                 }
@@ -136,12 +148,14 @@ struct NotesAndPreferencesView: View {
         return StylistIdentifier.buildFullIdentifier(for: "button-tabs", variant: isSelected ? "selected" : nil)
     }
     
-    private func buildAddButton(recordTypeId: String) -> some View {
-        TertiaryButton(buttonData: ButtonData(label: Labels.addNewPreferencesButtonText,
-                                              icon: "icon-add",
-                                              action: {
-            self.viewModel.didTapCreateNew(recordTypeId: recordTypeId)
-        }))
+    @ViewBuilder
+    private func buildAddButton(section: NotesAndPreferencesDisplayable.Section) -> some View {
+        if section.isCreatable {
+            Button(title: Labels.addNewPreferencesButtonText,
+                   icon: .styledImage(identifier: "icon-add")) {
+                self.viewModel.didTapCreateNew(recordTypeId: section.id)
+            }.buttonStyle(.tertiary)
+        }
     }
 }
 

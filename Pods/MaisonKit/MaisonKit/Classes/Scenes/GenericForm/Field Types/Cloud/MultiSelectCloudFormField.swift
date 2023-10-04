@@ -42,6 +42,7 @@ struct MultiSelectCloudFormField<Object>: View {
                                isSelected: self.selection.contains(item),
                                badge: nil,
                                onTap: { self.didSelectItem(item) })
+                .accessibilityIdentifier(self.fieldID)
             })
             .padding(.vertical, 6)
         }

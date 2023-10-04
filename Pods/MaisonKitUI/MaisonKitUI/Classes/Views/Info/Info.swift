@@ -25,7 +25,7 @@ public struct Info: View {
     ///   - label: The title to display on the leading edge of the component.
     ///   - value: The value to display on the trailign edge of the component.
     ///   - variant: Optional. A variant to use to style this component. MaisonKitUI ships with defaults of `error` and `highlighted`.
-    ///   - alignment: The alignment that defines the position of the whitespace of the component. Defaults to `.trailing`.
+    ///   - alignment: Optional. The alignment that defines the position of the whitespace of the component. Defaults to `nil`.
     public init(label: String, value: String, variant: InfoVariant? = nil, alignment: HorizontalAlignment? = nil) {
         self.mode = .label(label)
         self.value = value
@@ -38,7 +38,7 @@ public struct Info: View {
     ///   - icon: The icon to display on the leading edge of this component. It will have a 20x20pt size.
     ///   - value: The value to display on the trailign edge of the component.
     ///   - variant: Optional. A variant to use to style this component. MaisonKitUI ships with defaults of `error` and `highlighted`.
-    ///   - alignment: The alignment that defines the position of the whitespace of the component. Defaults to `.trailing`.
+    ///   - alignment: Optional. The alignment that defines the position of the whitespace of the component. Defaults to `nil`.
     public init(icon: ImageSource, value: String, variant: InfoVariant? = nil, alignment: HorizontalAlignment? = nil) {
         self.mode = .icon(icon)
         self.value = value
@@ -50,8 +50,8 @@ public struct Info: View {
     /// - Parameters:
     ///   - value: The value to display on the component.
     ///   - variant: Optional. A variant to use to style this component. MaisonKitUI ships with defaults of `error` and `highlighted`.
-    ///   - alignment: The alignment that defines the position of the whitespace of the component. Defaults to `.trailing`.
-    public init(value: String, variant: InfoVariant? = nil, alignment: HorizontalAlignment = .trailing) {
+    ///   - alignment: Optional. The alignment that defines the position of the whitespace of the component. Defaults to `.trailing`.
+    public init(value: String, variant: InfoVariant? = nil, alignment: HorizontalAlignment? = .trailing) {
         self.mode = nil
         self.value = value
         self.variant = variant
@@ -123,9 +123,9 @@ public struct Info: View {
 private extension Optional where Wrapped == Info.Mode {
     var stylistIdentifier: StylistIdentifier {
         switch self {
-        case .icon:
+        case .icon, .none:
             return "info"
-        case .label, .none:
+        case .label:
             return "info-label"
         }
     }

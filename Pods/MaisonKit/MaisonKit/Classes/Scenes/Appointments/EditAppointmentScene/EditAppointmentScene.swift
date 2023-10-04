@@ -25,10 +25,10 @@ struct EditAppointmentScene: Scene {
         let viewModel = AppointmentDetailsFormViewModel(
             appointmentID: self.appointmentID,
             mode: .edit(didCancel: { [weak controller] in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 self.didCancel(controller)
             }, onDismiss: { [weak controller] in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 self.onDismiss(controller)
             }),
             router: router)

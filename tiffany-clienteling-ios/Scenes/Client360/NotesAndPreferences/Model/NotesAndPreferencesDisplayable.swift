@@ -12,6 +12,7 @@ struct NotesAndPreferencesDisplayable {
     struct Record: Identifiable {
         let id: String
         let title: String
+        let isEditable: Bool
         let values: [String]
     }
     
@@ -20,6 +21,7 @@ struct NotesAndPreferencesDisplayable {
         let title: String?
         let subtitle: String?
         let records: [Record]
+        let isCreatable: Bool
     }
     
     struct Tab: Identifiable {
@@ -32,13 +34,33 @@ struct NotesAndPreferencesDisplayable {
 }
 
 extension NotesAndPreferencesDisplayable {
-    static var loading: Self {
+    static var loadingStateDisplayable: Self {
         return NotesAndPreferencesDisplayable(tabs: [
-            Tab(id: "loading Content", title: "loading Content", sections: [
-                Section(id: "loading Content", title: "loading Content", subtitle: "loading Content", records: [
-                    Record(id: "loading Content", title: "loading Content", values: ["loading Content"])
-                ])
-            ])
+            Tab(id: "1", title: "loading Content", sections: [
+                Section(id: "1",
+                        title: "loading Content",
+                        subtitle: "loading Content",
+                        records: [
+                            Record(id: "loading Content1", title: "loading Content", isEditable: true, values: ["loading Content"]),
+                            Record(id: "loading Content2", title: "loading Content", isEditable: true, values: ["loading Content"]),
+                            Record(id: "loading Content3", title: "loading Content", isEditable: true, values: ["loading Content"]),
+                            Record(id: "loading Content4", title: "loading Content", isEditable: true, values: ["loading Content"])
+                        ],
+                        isCreatable: true),
+                Section(id: "2",
+                        title: "loading Content",
+                        subtitle: "loading Content",
+                        records: [
+                            Record(id: "loading Content1", title: "loading Content", isEditable: true, values: ["loading Content"]),
+                            Record(id: "loading Content2", title: "loading Content", isEditable: true, values: ["loading Content"]),
+                            Record(id: "loading Content3", title: "loading Content", isEditable: true, values: ["loading Content"]),
+                            Record(id: "loading Content4", title: "loading Content", isEditable: true, values: ["loading Content"])
+                        ],
+                        isCreatable: true)
+            ]),
+            Tab(id: "2", title: "loading tab", sections: []),
+            Tab(id: "3", title: "loading tab", sections: []),
+            Tab(id: "4", title: "loading tab", sections: [])
         ])
     }
 }

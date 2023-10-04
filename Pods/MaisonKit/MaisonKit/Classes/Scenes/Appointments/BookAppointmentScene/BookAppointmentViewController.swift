@@ -24,7 +24,7 @@ final class BookAppointmentViewController: StylableViewController<GenericForm.Fo
     }
 
     override var stylistSection: String? {
-        return "clients/create"
+        "appointments"
     }
 
     override func viewDidLoad() {
@@ -44,11 +44,12 @@ final class BookAppointmentViewController: StylableViewController<GenericForm.Fo
 
     private func createSaveButton() {
         self.viewModel.$isValidForm.combineLatest(self.viewModel.$isLoading) .sink { [weak self] isValid, isSaving in
-            guard let self = self else { return }
+            guard let self else { return }
             if isSaving {
                 self.setRightBarButtonItem(.loading)
             } else {
                 self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveButtonTitle),
+                                                            accessibilityIdentifier: "save_button",
                                                             isEnabled: isValid,
                                                             action: self.viewModel.createAppointment))
             }

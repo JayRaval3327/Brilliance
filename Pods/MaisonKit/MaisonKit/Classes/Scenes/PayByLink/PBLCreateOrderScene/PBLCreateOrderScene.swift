@@ -31,7 +31,7 @@ public struct PBLCreateOrderScene: Scene {
                           using factory: SceneFactory) {
         let router = DefaultPBLCreateOrderRouter(controller: controller, factory: factory)
         let viewModel = PBLCreateOrderViewModel(payByLinkData: self.data, title: self.title, onClose: { [weak controller, onClose] in
-            guard let controller = controller else { return }
+            guard let controller else { return }
             onClose?(controller)
         }, router: router)
         controller.viewModel = viewModel

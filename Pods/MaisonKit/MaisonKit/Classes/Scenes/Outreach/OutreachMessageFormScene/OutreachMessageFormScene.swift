@@ -42,7 +42,7 @@ struct OutreachMessageFormScene: Scene {
                                                  template: self.template,
                                                  validator: self.validator ?? OutreachValidator(),
                                                  onDone: { [weak controller] result in
-                                                    guard let controller = controller else { return }
+                                                    guard let controller else { return }
                                                     self.onDone(controller, result)
                                                  },
                                                  router: router)

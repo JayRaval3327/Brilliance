@@ -31,7 +31,7 @@ public extension GenericForm.Field {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
             if isReadOnly {
-                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath])
+                ReadTextFormField(fieldID: id, title: title, value: subject.value[keyPath: keyPath])
             } else {
                 TextFormField(fieldID: id,
                               subject: subject,
@@ -72,7 +72,7 @@ public extension GenericForm.Field {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
             if isReadOnly {
-                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath])
+                ReadTextFormField(fieldID: id, title: title, value: subject.value[keyPath: keyPath])
             } else {
                 TextFormField(fieldID: id,
                               subject: subject,
@@ -124,7 +124,7 @@ public extension GenericForm.Field {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
             if isReadOnly {
-                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath])
+                ReadTextFormField(fieldID: id, title: title, value: subject.value[keyPath: keyPath])
             } else {
                 TextFormField(fieldID: id,
                               subject: subject,

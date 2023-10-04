@@ -32,6 +32,7 @@ struct Client360JewerlyBoxView: View {
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .onTapGesture(perform: performAction)
+            .padding(.horizontal)
             FormTypeGroupCarousel(scrollInset: 0) {
                 ForEach(self.items) { item in
                     self.buildItemView(item)
@@ -39,7 +40,7 @@ struct Client360JewerlyBoxView: View {
                 .frame(height: 148, alignment: .top)
             }
         }
-        .padding(.horizontal)
+        .padding(.horizontal, 0)
     }
     
     @ViewBuilder
@@ -47,6 +48,7 @@ struct Client360JewerlyBoxView: View {
         StylableGroup("jewelry-box-tile") {
             VStack {
                 MaisonKitImage(source: item.icon)
+                    .padding(16)
                     .asImageBackground()
                     .clipShape(Circle())
                     .frame(width: 80, height: 80)
@@ -77,5 +79,6 @@ struct Client360JewerlyBoxView_Preview: PreviewProvider {
             ]
         )
         .environmentObject(Stylist.create())
+        .frame(height: 250)
     }
 }
