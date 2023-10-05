@@ -967,6 +967,7 @@
 		F2648B752A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */; };
 		F2648B772A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */; };
 		F2648B792A41CF310090B41D /* ClientListDisplayable+init.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B782A41CF310090B41D /* ClientListDisplayable+init.swift */; };
+		F26673992ACD9EB5000522CF /* Appointments+TimelineEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F26673982ACD9EB5000522CF /* Appointments+TimelineEntry.swift */; };
 		F2671EA1232A3EDE76A0491B /* NpsFeedbackAnswer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7833227C8DEDB16D14BEBDF8 /* NpsFeedbackAnswer.swift */; };
 		F2695EB12A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */; };
 		F26C91CA2A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F26C91C92A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift */; };
@@ -2142,6 +2143,7 @@
 		F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DynamicClientListForm+Extensions.swift"; sourceTree = "<group>"; };
 		F2648B782A41CF310090B41D /* ClientListDisplayable+init.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClientListDisplayable+init.swift"; sourceTree = "<group>"; };
 		F264E24D5D4ADD24EFC9E569 /* Dashboards.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Dashboards.swift; sourceTree = "<group>"; };
+		F26673982ACD9EB5000522CF /* Appointments+TimelineEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Appointments+TimelineEntry.swift"; sourceTree = "<group>"; };
 		F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResignKeyboardOnTapGesture.swift; sourceTree = "<group>"; };
 		F26C91C92A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClientListSectionAction+CreateListActions.swift"; sourceTree = "<group>"; };
 		F26FE0D0C7A23FD498C49B23 /* InteractionMetadata.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InteractionMetadata.swift; sourceTree = "<group>"; };
@@ -3897,6 +3899,7 @@
 			isa = PBXGroup;
 			children = (
 				F28F3FF229FAD61C00CF9D78 /* AppointmentsAdapter.swift */,
+				F26673982ACD9EB5000522CF /* Appointments+TimelineEntry.swift */,
 			);
 			path = AppointmentsAdapter;
 			sourceTree = "<group>";
@@ -4971,6 +4974,7 @@
 				8BEDBB3D8121F96F3B165291 /* UsersControllerInsertToAddressBookOperationResponse.swift in Sources */,
 				D35DC0AFE8C9114228AE6D74 /* ClientListsControllerCreateOperationResponse.swift in Sources */,
 				85436F8242625D39BCC6EB57 /* PutConsultationV2ConsultationConnectLinksExternalIdOperationResponse.swift in Sources */,
+				F26673992ACD9EB5000522CF /* Appointments+TimelineEntry.swift in Sources */,
 				A16080872762C0C2D3675811 /* ClientsControllerFindAllOperationResponse.swift in Sources */,
 				B101E962DB8D83DBF806D500 /* TransactionsControllerFindOneV2OperationResponse.swift in Sources */,
 				4D7FB9A3707CEAAD29DCCDCB /* OpportunitiesControllerCreateClientOperationResponse.swift in Sources */,
@@ -5786,7 +5790,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "$BUNDLE_DISPLAY_NAME";
+				INFOPLIST_KEY_CFBundleDisplayName = $BUNDLE_DISPLAY_NAME;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
@@ -5989,7 +5993,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "$BUNDLE_DISPLAY_NAME";
+				INFOPLIST_KEY_CFBundleDisplayName = $BUNDLE_DISPLAY_NAME;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
@@ -6037,7 +6041,7 @@
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = KUNVX46TMX;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "$BUNDLE_DISPLAY_NAME";
+				INFOPLIST_KEY_CFBundleDisplayName = $BUNDLE_DISPLAY_NAME;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
@@ -6221,7 +6225,7 @@
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = KUNVX46TMX;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "$BUNDLE_DISPLAY_NAME";
+				INFOPLIST_KEY_CFBundleDisplayName = $BUNDLE_DISPLAY_NAME;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
@@ -6371,7 +6375,7 @@
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = KUNVX46TMX;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "$BUNDLE_DISPLAY_NAME";
+				INFOPLIST_KEY_CFBundleDisplayName = $BUNDLE_DISPLAY_NAME;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";
@@ -6524,7 +6528,7 @@
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = KUNVX46TMX;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "tiffany-clienteling-ios/Config/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "$BUNDLE_DISPLAY_NAME";
+				INFOPLIST_KEY_CFBundleDisplayName = $BUNDLE_DISPLAY_NAME;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MaisonKit requires access to your camera to take pictures and video";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Video Consultation requires access to your location if you are to share it.";

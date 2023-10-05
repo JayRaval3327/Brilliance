@@ -2,29 +2,24 @@
 
 import SwiftUI
 import StylableSwiftUI
-
-private struct NoticeMessageView: View {
-
-    let text: String
-
-    var body: some View {
-        return Text.title(self.text)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 5)
-    }
-}
+import MaisonKitUI
 
 extension View {
+
+    private func buildVariant(from variant: String?) -> BannerVariant? {
+        if let variant {
+            return BannerVariant(rawValue: variant)
+        }
+        return nil
+    }
+
     func withNoticeText(text: String?, variant: String? = nil) -> some View {
         VStack(spacing: 0) {
             if let text {
-                StylableGroup(StylistIdentifier.buildFullIdentifier(for: "banners", variant: variant)) {
-                    NoticeMessageView(text: text)
-                        .style("background")
-                }
-                .transition(.move(edge: .top))
-                .animation(.easeOut, value: text)
-                .accessibilityIdentifier("banner")
+                Banner(title: text, variant: self.buildVariant(from: variant))
+                    .transition(.move(edge: .top))
+                    .animation(.easeOut, value: text)
+                    .accessibilityIdentifier("banner")
             }
             self
         }

@@ -13,13 +13,7 @@ struct HomeView: View {
 
     public var body: some View {
         ResultStateViewBuilder(result: self.viewModel.result)
-            .setLoadingView { loadingDisplayable in
-                self.buildMainView(home: loadingDisplayable ?? .loadingDisplayable)
-            }
             .buildContent(self.buildMainView)
-            .refreshable {
-                await self.viewModel.refreshHomeItems()
-            }
     }
 
     @ViewBuilder
@@ -31,6 +25,8 @@ struct HomeView: View {
                         .eraseToAnyView()
                 }
                 .environment(\.isLoading, self.viewModel.isRefreshing)
+            }.refreshable {
+                self.viewModel.fetchHomeItems()
             }
         }
     }

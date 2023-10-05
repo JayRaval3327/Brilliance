@@ -2,8 +2,8 @@
 
 import Foundation
 
-/// A list of appointments. Usually used in an agenda format where we want to show a set of appointments as well as a calendar.
-public struct UnassignedAppointmentsList {
+/// A list of unassigned appointments. Usually used in a dedicated screen for showing in a timeline all the unassigned appointments.
+public struct UnassignedAppointmentsDisplayable {
     /// The unassigned appointments, divided by date components. Each date will have a timeline section to be displayed.
     public let unassignedAppointments: [TimelineDisplayable.Section]
     /// The set of available filters for this list.
@@ -12,7 +12,7 @@ public struct UnassignedAppointmentsList {
     /// The filters here should match a subset of the filters in the `filters` parameter.
     public let selectedFilters: SelectedFilters
 
-    /// Creates a new `UnassignedAppointmentsList`. This list contains the list of appointments organised by date and the
+    /// Creates a new `UnassignedAppointmentsDisplayable`. This list contains the list of appointments organised by date and the
     /// list of filters that can be applied to this list.
     /// - Parameters:
     ///   - unassignedAppointments: The unassigned appointments, divided by date components. Each date will have a timeline section to be displayed.

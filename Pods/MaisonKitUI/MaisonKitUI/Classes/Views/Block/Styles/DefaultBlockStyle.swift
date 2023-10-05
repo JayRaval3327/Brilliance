@@ -12,7 +12,7 @@ public struct DefaultBlockStyle: BlockStyle {
 
     @ViewBuilder
     public func makeBody(configuration: Configuration) -> some View {
-        VStack {
+        VStack(alignment: .leading) {
             configuration.title
             configuration.subtitle
         }

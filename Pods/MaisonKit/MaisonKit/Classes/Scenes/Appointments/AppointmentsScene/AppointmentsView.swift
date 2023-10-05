@@ -1,166 +1,159 @@
-// Copyright © 2022 LVMH. All rights reserved.
+//  Copyright © 2023 LVMH. All rights reserved.
 
 import SwiftUI
-import Combine
-import StylableSwiftUI
 import MaisonKitUI
 
 struct AppointmentsView: View {
 
     private enum Labels {
-        // swiftlint:disable line_length
-        static let toolbarTitle = MKLocalizedString("appointments.toolbar.title",
-                                                    comment: "The title for the appointments toolbar. This value is shown in an appointments screen where the appointments for the whole store are shown. The user can filter by customer advisor and then this text would change to the advisor's name. So this value means we are searching the whole store.")
-        // swiftlint:enable line_length
-        static let filtersButtonTitle = MKLocalizedString("appointments.toolbar.filters.title",
-                                                          comment: "The title for the filters button in appointments toolbar")
-
-        static let emptyTitle = MKLocalizedString("appointments.timeline.empty.title",
-                                                  comment: "The title for the empty state in the appointments view")
-        static let emptySubtitle = MKLocalizedString("appointments.timeline.empty.subtitle",
-                                                     comment: "The subtitle for the empty state in the appointments view")
-        static let todayButtonTitle = MKLocalizedString("calendar.todayButton.title",
-                                                        comment: "Title for today button in calendar view")
+        static let viewAllUnassignedTitle = MKLocalizedString("appointments-screen.unassigned.toolbar.view-all-button",
+                                                              comment: "The text to show for the view all unassined appointments button in the main appointments screen")
+        static let viewAllAppointmentsTitle = MKLocalizedString("appointments-screen.upcoming.toolbar.view-all-button",
+                                                                comment: "The text to show for the view all appointments button in the main appointments screen")
+        static let upcomingFeedTitle = MKLocalizedString("appointments-screen.timeline.toolbar.title",
+                                                         comment: "The toolbar title for showing the upcoming appointments count in the main appointments screen")
+        static let emptyTitle = MKLocalizedString("appointments-screen.timeline.empty.title",
+                                                  comment: "The title for the empty timeline state in the main appointments view")
+        static let emptySubtitle = MKLocalizedString("appointments-screen.timeline.empty.subtitle",
+                                                     comment: "The subtitle for the empty timeline state in the main appointments view")
     }
 
     private enum AccessibilityIdentifiers {
-        static let appointmentsList = "appointments_list"
-    }
-
-    private enum Constants {
-        static let animationDuration: CGFloat = 0.3
+        static let unassignedToolbar = "unassigned_toolbar"
+        static let appointmentToolbar = "appointment_toolbar"
     }
 
     @ObservedObject private var viewModel: AppointmentsViewModel
-
-    // We hold on to the total height of the calendar so we are able to
-    // work out the amount that needs scrolled when the user changes selected date
-    @State private var calendarTotalHeight: CGFloat = 1
-    // A local variable to disable updating the selected date if we are currently scrolling programmatically
-    @State private var isScrolling = false
-    // This is the frame of the "marker" view that we use to decide which section
-    // is currently at the top of the appointment list
-    @State private var zoneFrame: CGRect = .zero
-    // Defines whether the appointments calendar is in week view or monthly view
-    @State private var isWeek: Bool = true
 
     init(viewModel: AppointmentsViewModel) {
         self.viewModel = viewModel
     }
 
     var body: some View {
-        self.filterToolbar
-        GeometryReader { geoProxy in
-            ScrollViewReader { scrollProxy in
-                ScrollView {
-                    LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
-                        Section(content: {
-                            TimelineView(timelineInfo: self.viewModel.timelineDisplayable,
-                                         selectedFilters: .constant([]),
-                                         filterTapped: { _ in },
-                                         onSelectTimelineEntry: self.viewModel.onSelectTimelineEntry(_:),
-                                         emptyDataModel: self.emptyViewModel,
-                                         elementScrolled: { newRect, section in
-                                if self.isScrolling { return }
-                                if newRect.intersects(self.zoneFrame) {
-                                    self.viewModel.updateSelectedDateOnCalendar(sectionID: section.id)
-                                }
-                            })
-                            .padding(.horizontal)
-                        }, header: {
-                            // Align the marker to the bottom of the calendar
-                            // so when we scsroll we can select the correct date
-                            ZStack(alignment: .bottom) {
-                                self.calendar
-                                self.marker
-                            }
-                        })
-                        .style("background")
-                        Spacer()
-                    }
-                }
-                .accessibilityIdentifier(AccessibilityIdentifiers.appointmentsList)
-                .onReceive(self.viewModel.$scrollToID) { id in
-                    self.isScrolling = true
-                    withAnimation(.easeOut(duration: Constants.animationDuration)) {
-                        let yValue = (self.calendarTotalHeight / geoProxy.size.height)
-                        scrollProxy.scrollTo(id, anchor: UnitPoint(x: 0, y: yValue))
-                    }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + Constants.animationDuration, execute: {
-                        self.isScrolling = false
-                    })
-                }
-            }
-        }
-        .animation(.easeOut(duration: Constants.animationDuration), value: self.isWeek)
-    }
-
-    // This view is used to mark the frame where views that are scrolled in the timeline
-    // intersect with to decide what date is currently selected
-    @ViewBuilder
-    private var marker: some View {
-        Color.clear.frame(height: 1)
-            .background {
-                GeometryReader { proxy in
-                    Color.clear.onChange(of: proxy.frame(in: .global), perform: { newFrame in
-                        self.zoneFrame = newFrame
-                    })
-                }
-            }
-    }
-
-    @ViewBuilder
-    private var calendar: some View {
-        MaisonKitUI.CalendarView(todayButtonTitle: Labels.todayButtonTitle,
-                                 isWeek: self.$isWeek,
-                                 dateInterval: self.$viewModel.availableDateInterval,
-                                 isDateActive: { date in
-            return !self.viewModel.shouldDisableDate(date)
-        },
-                                 activityForDate: self.viewModel.activityForDate(_:),
-                                 selectedDate: self.$viewModel.selectedDate,
-                                 showDivider: false)
-        .padding(.horizontal)
-        .padding(.vertical, 4)
-        .addStyledRowDivider()
-        .background(self.calendarBackground)
-    }
-
-    @ViewBuilder
-    private var calendarBackground: some View {
-        GeometryReader { proxy in
-            Color.clear
-                .onChange(of: proxy.size) { size in
-                    self.calendarTotalHeight = size.height
-                }
-        }
-    }
-
-    @ViewBuilder
-    private var filterToolbar: some View {
-        ResultStateViewBuilder(result: self.viewModel.filters)
+        ResultStateViewBuilder(result: self.viewModel.displayable)
             .setLoadingView {
-                self.filterView
+                self.buildMain(displayable: AppointmentsDisplayable.loading)
             }
-            .setEmptyView { }
-            .buildContent { _ in
-                self.filterView
-            }
+            .setErroredAction(ButtonData(label: GeneralErrorLabel.retryButtonTitle,
+                                         icon: "icon-retry",
+                                         action: self.viewModel.fetchAppointments))
+            .buildContent(self.buildMain)
     }
 
-    @ViewBuilder
-    private var filterView: some View {
-        SearchToolbar(title: Labels.toolbarTitle) {
-            ToolbarButton(title: Labels.filtersButtonTitle,
-                          icon: .styledImage(identifier: "icon-filters"),
-                          onTap: self.viewModel.didTapFilter)
+    private func buildMain(displayable: AppointmentsDisplayable) -> some View {
+        VStack(spacing: 0) {
+            if Features.manager.isEnabled(.showUnassignedAppointment, defaultValue: false),
+               Grants.manager.contains(.viewUnassignedAppointments) {
+                self.buildUnassignedToolbar(itemsCount: displayable.unassignedAppointments.count)
+                if !displayable.unassignedAppointments.isEmpty {
+                    self.buildUnassinedList(appointments: displayable.unassignedAppointments)
+                }
+            }
+            self.buildAppointmentsToolbar(itemsCount: displayable.futureAppointments.flatMap { $0.items }.count)
+            MKList {
+                self.buildAppointmentsList()
+            }.layoutPriority(2)
+        }
+    }
+
+    private func buildUnassignedToolbar(itemsCount: Int) -> some View {
+        SearchToolbar(title: String(format: AppointmentTimelineEntryLabels.unassignedCount, itemsCount)) {
+            if itemsCount > 0 {
+                ToolbarButton(title: Labels.viewAllUnassignedTitle,
+                              onTap: self.viewModel.presentUnassignedAppointments)
+            }
+        }
+        .addStyledRowDivider(if: itemsCount == 0)
+        .accessibilityIdentifier(AccessibilityIdentifiers.unassignedToolbar)
+    }
+
+    private func buildUnassinedList(appointments: [UnassignedAppointmentItem]) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack {
+                ForEach(appointments) { appointment in
+                    BlockAction(title: appointment.date.getUnassignedDateString(),
+                                subtitle: appointment.clientName,
+                                actionTitle: appointment.date.getUnassignedTimeString(),
+                                iconIdentifier: "icon-right",
+                                onTap: { self.viewModel.presentAppointmentDetails(appointment.id) })
+                    .frame(width: 95)
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.bottom, 7)
+        }
+    }
+
+    private func buildAppointmentsToolbar(itemsCount: Int) -> some View {
+        SearchToolbar(title: String(format: Labels.upcomingFeedTitle, itemsCount)) {
+            ToolbarButton(title: Labels.viewAllAppointmentsTitle,
+                          onTap: self.viewModel.presentAssignedAppointments)
         }
         .addStyledRowDivider()
+        .accessibilityIdentifier(AccessibilityIdentifiers.appointmentToolbar)
+    }
+
+    private func buildAppointmentsList() -> some View {
+        TimelineView(timelineInfo: self.viewModel.timelineDisplayable,
+                     selectedFilters: .constant([]),
+                     filterTapped: { _ in },
+                     onSelectTimelineEntry: self.viewModel.onSelectTimelineEntry(_:),
+                     emptyDataModel: self.emptyViewModel)
+        .padding(.horizontal)
     }
 
     private var emptyViewModel: AuxiliaryViewModel {
         return AuxiliaryViewModel(imageSource: .styledImage(identifier: "icon-lrg-appointment-booking"),
                                   title: Labels.emptyTitle,
                                   subtitle: Labels.emptySubtitle)
+    }
+}
+
+private extension AppointmentsDisplayable {
+
+    static var loading: AppointmentsDisplayable {
+        let unassignedAppointments = Array(0..<5).map {
+            UnassignedAppointmentItem(id: "\($0)",
+                                      date: DateAndSlot(date: Date(), slot: CalendarSlot(id: UUID().uuidString,
+                                                                                         startTime: Date(),
+                                                                                         endTime: Date())),
+                                      clientName: "Client Name")
+        }
+        return AppointmentsDisplayable(unassignedAppointments: unassignedAppointments,
+                                       futureAppointments: [])
+    }
+}
+
+private extension DateAndSlot {
+
+    private enum Labels {
+        static let today = MKLocalizedString("appointments-screen.unassigned-appoitment.today-date.title",
+                                             comment: "The title for today date for unassigned appointment item in the main appointments screen")
+        static let tomorrow = MKLocalizedString("appointments-screen.unassigned-appoitment.tomorrow-date.title",
+                                                comment: "The title for tomorrow date for unassigned appointment item in the main appointments screen")
+    }
+
+    func getUnassignedDateString() -> String {
+        // 1. if today: "Today"
+        // 2. if tomorrow: "Tomorrow"
+        // 3. if in the next days of this week: the weekday
+        // 4. else: short date formatter
+        if Calendar.gregorian.isDateInToday(self.date) {
+            return Labels.today
+        } else if Calendar.gregorian.isDateInTomorrow(self.date) {
+            return Labels.tomorrow
+        } else if self.date > Date() {
+            let intervalOfWeek = Calendar.gregorian.dateInterval(of: .weekOfYear, for: Date())
+            if let endOfWeek = intervalOfWeek?.end, self.date < endOfWeek {
+                let weekday = Calendar.gregorian.component(.weekday, from: self.date)
+                return Calendar.gregorian.weekdaySymbols[weekday - 1]
+            }
+        }
+        return date.toString(with: .short)
+    }
+
+    func getUnassignedTimeString() -> String {
+        let dateInterval = DateInterval(start: self.slot.startTime, end: self.slot.endTime)
+        return DateFormatter.shortTimeRangeFormatter.string(from: dateInterval) ?? ""
     }
 }

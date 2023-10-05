@@ -45,10 +45,10 @@ public protocol AppointmentsAdapter {
     /// - Returns: a publisher with the appointment details
     func getAppointmentDetails(appointmentID: String) -> AnyPublisher<Result<AppointmentDetailsDisplayable, ErrorDisplayable>, Error>
 
-    /// Requests the appointments
+    /// Requests the appointments calendar data
     /// - Parameter selectedFilters: The list of filters that the user has selected to filter the appointments list by.
     /// - Returns: a publisher with the the filtered list of appointments
-    func getAppointments(selectedFilters: SelectedFilters) -> AnyPublisher<Result<AppointmentsList, ErrorDisplayable>, Error>
+    func getAppointmentsCalendar(selectedFilters: SelectedFilters) -> AnyPublisher<Result<AppointmentsCalendarDisplayable, ErrorDisplayable>, Error>
 
     /// Asks the implementer to cancel an appointment with the given appointment ID.
     /// - Parameter appointmentID: the appointment id
@@ -63,12 +63,12 @@ public protocol AppointmentsAdapter {
 
     /// Requests the preview of unassigned and future appointments
     /// - Returns: a publisher with the appointments
-    func getUnassignedAndFutureAppointments() -> AnyPublisher<Result<AppointmentsContainerDisplayable, ErrorDisplayable>, Error>
+    func getAppointmentsData() -> AnyPublisher<Result<AppointmentsDisplayable, ErrorDisplayable>, Error>
 
-    /// Requests the preview of unassigned  appointments
+    /// Requests all the unassigned appointments
     /// - Parameter selectedFilters: The list of filters that the user has selected to filter the appointments list by.
     /// - Returns: a publisher with the appointments
-    func getUnassignedAppointments(selectedFilters: SelectedFilters) -> AnyPublisher<Result<UnassignedAppointmentsList, ErrorDisplayable>, Error>
+    func getUnassignedAppointments(selectedFilters: SelectedFilters) -> AnyPublisher<Result<UnassignedAppointmentsDisplayable, ErrorDisplayable>, Error>
 
     // MARK: - Outreach from appointments
 

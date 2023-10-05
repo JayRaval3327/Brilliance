@@ -60,7 +60,7 @@ final class Client360ViewController: StylableViewController<Client360View> {
 
     private func setSpinnerAppearance() {
         let appearance = UIRefreshControl.appearance(whenContainedInInstancesOf: [ListAppearance.appearanceContainer, Client360ViewController.self])
-        appearance.tintColor = self.styleContainer.backgroundColor(for: "navbar-profile/spinner/background")
+        appearance.tintColor = self.styleContainer.backgroundColor(for: "navbar/spinner/background")
     }
 
     private func buildRightBarButtonItems() {

@@ -8,6 +8,7 @@ final class UnassignedAppointmentsViewModel: ObservableObject, ActionHandlerView
     @Published private(set) var timelineDisplayable: ResultState<TimelineDisplayable, ErrorDisplayable> = .waiting
     @Published private(set) var filters: ResultState<[FilterData], ErrorDisplayable> = .waiting
     @Published private(set) var selectedFilters: SelectedFilters = [:]
+    @Published private(set) var isRefreshing: Bool = true
 
     @Inject private var adapter: AppointmentsAdapter
     private var cancellables = Set<AnyCancellable>()
@@ -21,11 +22,19 @@ final class UnassignedAppointmentsViewModel: ObservableObject, ActionHandlerView
     }
 
     func fetchTimelineDetails(newFilters: SelectedFilters = [:]) {
+        self.timelineDisplayable = .loading(nil)
+        self.filters = .loading(nil)
+
+        self.getTimelineDetails(newFilters: newFilters)
+    }
+
+    func refreshTimelineDetails() {
+        self.isRefreshing = true
+        self.getTimelineDetails(newFilters: self.selectedFilters)
+    }
+
+    func getTimelineDetails(newFilters: SelectedFilters = [:]) {
         self.adapter.getUnassignedAppointments(selectedFilters: newFilters)
-            .handleEvents(receiveSubscription: { [weak self] _ in
-                self?.timelineDisplayable = .loading(nil)
-                self?.filters = .loading(nil)
-            })
             .sink { [weak self] completion in
                 switch completion {
                 case .failure(let error):
@@ -34,6 +43,7 @@ final class UnassignedAppointmentsViewModel: ObservableObject, ActionHandlerView
                     break
                 }
             } receiveValue: { [weak self] componentsResult in
+                self?.isRefreshing = false
                 self?.timelineDisplayable = .found(TimelineDisplayable(sections: componentsResult.value?.unassignedAppointments ?? [],
                                                                        filters: []))
                 self?.filters = .found(componentsResult.value?.filters ?? [])

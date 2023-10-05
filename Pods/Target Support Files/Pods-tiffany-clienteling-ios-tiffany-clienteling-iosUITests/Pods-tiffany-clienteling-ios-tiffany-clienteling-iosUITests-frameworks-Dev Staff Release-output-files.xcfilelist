@@ -25,3 +25,4 @@ ${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Promises.framework
 ${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/StylableSwiftUI.framework
 ${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/nanopb.framework
 ${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/nmbr_icu.framework
+${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/BambuserLiveShoppingOnetoOne.framework

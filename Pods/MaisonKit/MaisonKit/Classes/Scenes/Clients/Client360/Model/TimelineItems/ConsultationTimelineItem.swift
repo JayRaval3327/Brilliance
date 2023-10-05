@@ -19,6 +19,8 @@ public extension TimelineItemDisplayable {
     internal enum ConsultationLabels {
         static let consultationTimelineItemTitle = MKLocalizedString("client360.timeline.consultation.title",
                                                                      comment: "The default title to show on the timeline item for a consultation")
+        static let consultationInvatationTimelineItemTitle = MKLocalizedString("client360.timeline.consultation-invitation.title",
+                                                                               comment: "The default title to show on the timeline item for a consultation invitation")
     }
 
     /// Creates a new `TimelineItemDisplayable` instance
@@ -55,6 +57,37 @@ public extension TimelineItemDisplayable {
                                        footer: storeName.map { String(format: TimelineLabels.advisorAndStoreFooterFormat, advisorName, $0) } ?? advisorName,
                                        detail: Detail(attributes: [
                                         TypedField(value: .text(lines: [consultationType]))
+                                       ]),
+                                       action: action)
+    }
+
+    /// Creates a new `TimelineItemDisplayable` instance for virtual consultation invitation
+    /// - Parameters:
+    ///   - invitationId: the ID of the invitation. This is so we can get the details if the item is tapped
+    ///   - filterId: a filter ID for this item. This will control when the filter is shown or hidden.
+    ///   - date: the date at which the invitation happened. This is so we can get the details if the item is tapped
+    ///   - linkId: the id of the meeting to rejoin.
+    ///   - advisorName: the name of the advisor that carried or will carry out the consultation.
+    ///   - storeName: the name of the store iin which the client advisor that carries out the consultation is attributed to.
+    /// - Returns: A fully initialized timeline `Item`.
+    static func virtualConsultationInvitationItem(id invitationId: String,
+                                                  filterId: TimelineFilterID = .consultation,
+                                                  date: Date,
+                                                  linkId: String,
+                                                  advisorName: String,
+                                                  storeName: String? = nil) -> Self {
+
+        let action = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
+            return VirtualConsultationLinkRouteDescriptor(linkID: linkId)
+        })
+        return TimelineItemDisplayable(id: invitationId,
+                                       filterId: filterId,
+                                       date: date,
+                                       title: ConsultationLabels.consultationInvatationTimelineItemTitle,
+                                       subtitle: DateFormatter.timeOnlyFormatter.string(for: date),
+                                       footer: storeName.map { String(format: TimelineLabels.advisorAndStoreFooterFormat, advisorName, $0) } ?? advisorName,
+                                       detail: Detail(attributes: [
+                                        TypedField(value: .text(lines: [ConsultationTypeTitle.virtual]))
                                        ]),
                                        action: action)
     }

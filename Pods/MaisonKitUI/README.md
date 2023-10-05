@@ -40,6 +40,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 
 - [x] Accordion
 - [ ] Alert
+- [x] Appointment
 - [ ] Attributes
 - [x] Badge
 - [x] Banners
