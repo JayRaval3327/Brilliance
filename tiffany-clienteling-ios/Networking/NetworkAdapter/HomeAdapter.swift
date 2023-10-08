@@ -36,7 +36,7 @@ extension NetworkAdapter: HomeAdapter {
                                          endTime: event.endTime.value,
                                          subtitle: event.store?.name ?? "",
                                          advisor: event.advisor.name,
-                                         tag: TagFactory(title: event.category?.rawValue ?? ""))
+                                         tag: TagFactory(title: event.localizedCategory))
         }
         return .init(title: String(format: Labels.appointmentsWidgetTitle, appointments.count),
                      appointments: items)

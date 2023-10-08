@@ -14,7 +14,8 @@ extension NetworkAdapter: AppointmentsAdapter {
                 let options = response.data.result.stores?.map {
                     SelectionListItem(id: $0.code, title: $0.name)
                 } ?? []
-                return FieldOptions(options: options, defaultSelection: options.first)
+                let defaultSelection = options.first { $0.id == response.data.result.store.code }
+                return FieldOptions(options: options, defaultSelection: defaultSelection)
             }
     }
     
