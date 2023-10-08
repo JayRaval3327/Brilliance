@@ -1,16 +1,15 @@
-// Copyright © 2022 LVMH. All rights reserved.
-
-import Foundation
+//  Copyright © 2023 LVMH. All rights reserved.
 
 struct AppointmentsScene: Scene {
 
-    init() { }
+    init() {}
 
     func createViewController() -> AppointmentsViewController {
         return AppointmentsViewController()
     }
 
-    func configure(controller: AppointmentsViewController, using factory: SceneFactory) {
+    func configure(controller: AppointmentsViewController,
+                   using factory: SceneFactory) {
         let router = DefaultAppointmentsRouter(controller: controller, factory: factory)
         let viewModel = AppointmentsViewModel(router: router)
         controller.viewModel = viewModel

@@ -12,7 +12,7 @@ import Biodag
 final class JewelryBoxViewModel: ObservableObject {
     
     @Inject private var purchasesAdapter: JewelryBoxAdapter
-    private let originalPurchaseData = CurrentValueSubject<JewelryBoxDisplayable?, Never>(nil)
+    private var originalPurchaseData: JewelryBoxDisplayable?
     @Published private(set) var purchases = ResultState<JewelryBoxDisplayable, ErrorDisplayable>.waiting
     @Published private(set) var stats = ResultState<SpendingBreakdownDisplayable, ErrorDisplayable>.waiting
     @Published private(set) var selectedSort: String?
@@ -51,7 +51,7 @@ final class JewelryBoxViewModel: ObservableObject {
                                                                                      sort: self.selectedSort.map { .init(id: $0, title: "") },
                                                                                      clientID: self.clientID)
             
-            self.originalPurchaseData.send(purchases)
+            self.originalPurchaseData = purchases
             self.filterJewelry()
         } catch {
             self.purchases = .failed(ErrorDisplayable(error))
@@ -92,21 +92,19 @@ final class JewelryBoxViewModel: ObservableObject {
     }
     
     func filterJewelry() {
-        guard let purchasesData = originalPurchaseData.value else { return }
-        let filteredOrders = purchasesData.orders.filter { order in
-            if let orderDate = order.date?.value {
-                if let startDate = self.filterData?.startDate?.date, let endDate = self.filterData?.endDate?.date {
-                    return (startDate...endDate).contains(orderDate)
-                } else if let startDate = self.filterData?.startDate?.date {
-                    return startDate <= orderDate
-                } else if let endDate = self.filterData?.endDate?.date {
-                    return orderDate <= endDate
-                }
-                return true
+        guard let originalPurchaseData else { return }
+        let filteredOrders = originalPurchaseData.orders.filter { order in
+            guard let orderDate = order.date else { return true }
+            if let startDate = self.filterData?.startDate?.date, let endDate = self.filterData?.endDate?.date {
+                return (startDate...endDate).contains(orderDate)
+            } else if let startDate = self.filterData?.startDate?.date {
+                return startDate <= orderDate
+            } else if let endDate = self.filterData?.endDate?.date {
+                return orderDate <= endDate
             }
-            return false
+            return true
         }
-        self.purchases = .found(JewelryBoxDisplayable(orders: filteredOrders, sortItems: purchasesData.sortItems))
+        self.purchases = .found(JewelryBoxDisplayable(orders: filteredOrders, sortItems: originalPurchaseData.sortItems))
     }
     
     var isSortEnabled: Bool {

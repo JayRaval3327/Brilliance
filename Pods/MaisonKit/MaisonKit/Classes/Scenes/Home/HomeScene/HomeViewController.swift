@@ -40,6 +40,15 @@ final class HomeViewController: TabBarRootViewController<HomeView> {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        // Set the appearance for the refresh control in pull-to-refresh
+        // TODO: We should be able to remove this when we drop iOS 15, by using the List's `scrollContentBackground(_:)`
+        self.setSpinnerAppearance()
+        self.stylist.$currentTheme
+            .receive(on: DispatchQueue.main) // required to make sure the the `stylist` has the correct theme set.
+            .sink { [weak self] _ in
+                self?.setSpinnerAppearance()
+        }.store(in: &self.cancellables)
+        // END TODO
         self.title = Labels.title
         self.searchController?.stylistSection = self.stylistSection
         self.searchController?.isPresentedInModalContext = self.isModal
@@ -51,12 +60,16 @@ final class HomeViewController: TabBarRootViewController<HomeView> {
         self.setRightNavigationBarButtons()
         self.setLeftNavigationBarButtons()
     }
+    private func setSpinnerAppearance() {
+        let appearance = UIRefreshControl.appearance(whenContainedInInstancesOf: [ListAppearance.appearanceContainer, HomeViewController.self])
+        appearance.tintColor = self.styleContainer.backgroundColor(for: "navbar/spinner/background")
+    }
 
     private func setRightNavigationBarButtons() {
         self.viewModel.$availableNavigationRightBarActions
             .sink { [weak self] actions in
                 self?.addItemsBarButtonIfNeeded(actions: actions, edge: .trailing, handleActionTypeAction: { action in
-                    self?.viewModel.handleActionType(action: action.type)
+                    self?.viewModel.handleActionType(action: action)
                 })
             }
             .store(in: &self.cancellables)
@@ -67,7 +80,7 @@ final class HomeViewController: TabBarRootViewController<HomeView> {
         self.viewModel.$availableNavigationLeftBarActions
             .sink { [weak self] actions in
                 self?.addItemsBarButtonIfNeeded(actions: actions, edge: .leading, handleActionTypeAction: { action in
-                    self?.viewModel.handleActionType(action: action.type)
+                    self?.viewModel.handleActionType(action: action)
                 })
             }
             .store(in: &self.cancellables)
@@ -75,12 +88,12 @@ final class HomeViewController: TabBarRootViewController<HomeView> {
 
     func addItemsBarButtonIfNeeded(actions: [NavigationBarAction],
                                    edge: MKNavigationButton<AnyView>.EdgeStyle,
-                                   handleActionTypeAction: @escaping (MenuAction) -> Void) {
+                                   handleActionTypeAction: @escaping (ActionType) -> Void) {
         let items = actions.compactMap { action -> UIBarButtonItem? in
             switch action {
-            case .single(let title, let action, let badge):
+            case .single(let title, let action, let isEnabled, let badge):
                 let button = NavigationButton(title: title,
-                                              isEnabled: action.isEnabled,
+                                              isEnabled: isEnabled,
                                               badgeTitle: badge,
                                               action: {
                     handleActionTypeAction(action)
@@ -92,8 +105,10 @@ final class HomeViewController: TabBarRootViewController<HomeView> {
                 .asUIBarButtonItem()
             case .menu(let icon, let actions):
                 return self.buildMenuItemsBarButton(actions: actions,
-                                                    imageIdentifier: icon,
-                                                    handleActionTypeAction: handleActionTypeAction)
+                                                    title: icon,
+                                                    handleActionTypeAction: { menuAction in
+                    handleActionTypeAction(menuAction.type)
+                })
             }
         }
         switch edge {

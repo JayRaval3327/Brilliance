@@ -26,3 +26,4 @@ ${BUILT_PRODUCTS_DIR}/PromisesSwift/Promises.framework
 ${BUILT_PRODUCTS_DIR}/StylableSwiftUI/StylableSwiftUI.framework
 ${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework
 ${BUILT_PRODUCTS_DIR}/nmbr-icu/nmbr_icu.framework
+${PODS_XCFRAMEWORKS_BUILD_DIR}/MaisonKit/VirtualConsultation/BambuserLiveShoppingOnetoOne.framework/BambuserLiveShoppingOnetoOne

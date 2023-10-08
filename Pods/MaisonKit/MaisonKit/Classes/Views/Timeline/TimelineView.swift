@@ -2,6 +2,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 typealias TimelineItemConfirmationClosure = (String, TimelineEntryConfirmationAction) -> Void
 
@@ -18,6 +19,7 @@ struct TimelineView: View {
     private let filterTapped: (TimelineDisplayable.Filter) -> Void
     private let onSelectTimelineEntry: (TimelineDisplayable.Entry) -> Void
     private let emptyDataModel: AuxiliaryViewModel
+    private let actionButtonData: ButtonData?
     private let timelineItemConfirmationClosure: TimelineItemConfirmationClosure?
     @Binding private var selectedFilters: Set<TimelineDisplayable.Filter>
     private var elementScrolled: ((CGRect, TimelineDisplayable.Section) -> Void)?
@@ -28,6 +30,7 @@ struct TimelineView: View {
          onSelectTimelineEntry: @escaping (TimelineDisplayable.Entry) -> Void,
          emptyDataModel: AuxiliaryViewModel = .emptyDataModel(title: Labels.emptyTimelineTitle,
                                                               subtitle: Labels.emptyTimelineSubtitle),
+         actionButtonData: ButtonData? = nil,
          timelineItemConfirmationClosure: TimelineItemConfirmationClosure? = nil,
          elementScrolled: ((CGRect, TimelineDisplayable.Section) -> Void)? = nil) {
         self.timelineInfo = timelineInfo
@@ -35,6 +38,7 @@ struct TimelineView: View {
         self.filterTapped = filterTapped
         self.onSelectTimelineEntry = onSelectTimelineEntry
         self.emptyDataModel = emptyDataModel
+        self.actionButtonData = actionButtonData
         self.timelineItemConfirmationClosure = timelineItemConfirmationClosure
         self.elementScrolled = elementScrolled
     }
@@ -48,6 +52,9 @@ struct TimelineView: View {
                 self.buildFilters(filters: .loadingData)
                 self.buildInteractionTimeline(timelineInfo: .loadingData)
             }
+            .setErrorView { error in
+                ErrorView(error: error, actionButtonData: self.actionButtonData)
+            }
             .buildContent { timelineInfo in
                 if !timelineInfo.filters.isEmpty {
                     self.buildFilters(filters: timelineInfo.filters)
@@ -60,22 +67,13 @@ struct TimelineView: View {
     private func buildInteractionTimeline(timelineInfo: TimelineDisplayable) -> some View {
         ForEach(timelineInfo.sections) { section in
             Section(header: self.buildSectionHeader(for: section)) {
-                ForEach(section.items) { entry in
-                    Group {
-                        let cell = self.createTimelineCell(entry: entry)
-                        if entry.action != nil {
-                            Button(action: {
-                                self.onSelectTimelineEntry(entry)
-                            }, label: {
-                                cell
-                            })
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(entry.filterId.value)
-                            .accessibilityIdentifier(entry.id)
-                        } else {
-                            cell
-                        }
-                    }
+                if section.items.isEmpty {
+                    Divider(orientation: .vertical)
+                        .frame(height: 20)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.leading, 17)
+                } else {
+                    self.buildSectionItems(items: section.items)
                 }
             }.background {
                 GeometryReader { proxy in
@@ -88,8 +86,28 @@ struct TimelineView: View {
         }
     }
 
+    private func buildSectionItems(items: [TimelineDisplayable.Entry]) -> some View {
+        ForEach(items) { entry in
+            Group {
+                let cell = self.buildTimelineCell(entry: entry)
+                if entry.action != nil {
+                    Button(action: {
+                        self.onSelectTimelineEntry(entry)
+                    }, label: {
+                        cell
+                    })
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(entry.filterId.value)
+                    .accessibilityIdentifier(entry.id)
+                } else {
+                    cell
+                }
+            }
+        }
+    }
+
     @ViewBuilder
-    private func createTimelineCell(entry: TimelineDisplayable.Entry) -> some View {
+    private func buildTimelineCell(entry: TimelineDisplayable.Entry) -> some View {
         if let timelineItemConfirmationClosure {
             entry.cellProvider.entryCreation({ action in
                 timelineItemConfirmationClosure(entry.id, action)

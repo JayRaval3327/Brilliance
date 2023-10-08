@@ -29,17 +29,18 @@ extension NetworkAdapter: HomeAdapter {
             }
     }
     
-    func getAppointmentsWidgetData(from appointments: AppointmentsWidget) -> MaisonKit.AppointmentsWidget {
+    func getAppointmentsWidgetData(from appointments: AppointmentsWidget) -> [AppointmentWidgetItem] {
         let items = appointments.map { event in
             return AppointmentWidgetItem(id: event.id,
                                          startTime: event.startTime.value,
                                          endTime: event.endTime.value,
                                          subtitle: event.store?.name ?? "",
                                          advisor: event.advisor.name,
-                                         tag: TagFactory(title: event.category?.rawValue ?? ""))
+                                         tag: event.localizedCategory)
         }
-        return .init(title: String(format: Labels.appointmentsWidgetTitle, appointments.count),
-                     appointments: items)
+//        return .init(title: String(format: Labels.appointmentsWidgetTitle, appointments.count),
+//                     appointments: items)
+        return items
     }
 
     func buildNewsWidgetData(from news: NewsWidget) -> [NewsWidgetItem] {
@@ -48,7 +49,7 @@ extension NetworkAdapter: HomeAdapter {
                 return nil
             }
            return NewsWidgetItem(id: news.id,
-                                 title: news.title,
+                                 title: MKLocalizedString(news.title, comment: ""),
                                  image: .url(url),
                                  content: news.content,
                                  url: URL(string: "https://www.tiffany.com/")!)
@@ -59,7 +60,7 @@ extension NetworkAdapter: HomeAdapter {
             guard let number = typedValue.value as? NSNumber else { return nil }
             let title = NumberFormatter.default.string(from: number) ?? ""
             return KPIWidgetItem(title: title,
-                                 subtitle: MKLocalizedStringOptional(typedValue.translationKey, comment: "") ?? "")
+                                 subtitle: typedValue.title)
         }
     }
 
@@ -103,33 +104,31 @@ extension NetworkAdapter: HomeAdapter {
         self.fillWidgets(from: .appointmentsWidget(widgets.appointments))
         self.fillWidgets(from: .newsWidget(widgets.news))
         return [
-            .buildKPIWidget(title: Labels.kpiWidgetTitle,
-                            handler: WidgetDataHandler(
-                                buildPublisher: { [weak self] in
-                                    guard let self else { return Just(.failed(.emptyResult)).eraseToAnyPublisher() }
-                                    return self.KPIsWidgetSubject.eraseToAnyPublisher()
-                                },
-                                storeCancellable: storeCancellable
-                            )
-                           ),
-            .appointmentsWidget(actionPerformer: actionPerformer,
-                                handler: WidgetDataHandler(
-                                    buildPublisher: { [weak self] in
-                                        guard let self else { return Just(.failed(.emptyResult)).eraseToAnyPublisher() }
-                                        return self.appointmentsWidgetSubject.eraseToAnyPublisher()
-                                    },
-                                    storeCancellable: storeCancellable
-                                )
-                               ),
-            .buildNewsWidget(title: Labels.newsHeaderTitle,
-                             handler: WidgetDataHandler(
-                                buildPublisher: { [weak self] in
-                                    guard let self else { return Just(.failed(.emptyResult)).eraseToAnyPublisher() }
-                                    return self.newsWidgetSubject.eraseToAnyPublisher()
-                                },
-                                storeCancellable: storeCancellable
-                             )
-                            )
+            .init(id: UUID().uuidString, builder:
+                    KPIWidget(title: Labels.kpiWidgetTitle, dataHandler: WidgetDataHandler(
+                        buildPublisher: { [weak self] in
+                            guard let self else { return Just(.failed(.emptyResult)).eraseToAnyPublisher() }
+                            return self.KPIsWidgetSubject.eraseToAnyPublisher()
+                        },
+                        storeCancellable: storeCancellable
+                    ))),
+                .init(id: UUID().uuidString,
+                      builder: MaisonKit.AppointmentsWidget(title: String(format: Labels.appointmentsWidgetTitle, widgets.appointments.count),
+                                                            perform: actionPerformer,
+                                                            handler: .init(buildPublisher: {
+                          self.appointmentsWidgetSubject.eraseToAnyPublisher()
+                      }, storeCancellable: storeCancellable))),
+                .init(id: UUID().uuidString,
+                      builder:  MaisonKit.NewsWidget(title: Labels.newsHeaderTitle,
+                                                     handler: WidgetDataHandler(
+                                                        buildPublisher: { [weak self] in
+                                                            guard let self else { return Just(.failed(.emptyResult)).eraseToAnyPublisher() }
+                                                            return self.newsWidgetSubject.eraseToAnyPublisher()
+                                                        },
+                                                        storeCancellable: storeCancellable
+                                                     )
+                                                    ))
+           
         ]
     }
 
@@ -158,11 +157,17 @@ extension NavigationBarAction {
     )
 }
 
-extension MenuAction {
-    static let openSettings = MenuAction(localizedTitle: "Settings") { _ in
-        SettingsRouteDescriptor()
-    }
-    static let openAppointments = MenuAction(localizedTitle: "Appointments") { _ in
+extension ActionType {
+    static let openSettings = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
+        return SettingsRouteDescriptor()
+    }, preferredPresentationStyle: .push)
+    static let openAppointments = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
         AppointmentsRouteDescriptor()
+    }, preferredPresentationStyle: .push)
+}
+
+extension TypedValueNumber {
+    var title: String {
+        return MKLocalizedStringOptional(self.translationKey, comment: "") ?? ""
     }
 }

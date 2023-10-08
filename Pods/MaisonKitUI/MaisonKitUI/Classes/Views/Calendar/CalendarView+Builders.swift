@@ -42,6 +42,7 @@ extension CalendarView {
                                 }
                             } else {
                                 CalendarDay(day: CalendarView.dayFormatter?.string(from: date) ?? "",
+                                            numberOfIndicators: self.activityForDate(date),
                                             variant: .disabled)
                             }
                         }

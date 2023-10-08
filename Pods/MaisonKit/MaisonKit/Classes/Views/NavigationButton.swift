@@ -29,7 +29,11 @@ public struct NavigationButton {
     ///   - isEnabled: whether the button will be enabled or not. Defaults to `true`.
     ///   - badgeTitle: a string to display in a badge on the top right of the navigation button. Defaults to `nil`.
     ///   - action: a closure to invoke when the navigation button is pressed.
-    public init(title: Title, accessibilityIdentifier: String? = nil, isEnabled: Bool = true, badgeTitle: String? = nil, action: @escaping () -> Void) {
+    public init(title: Title,
+                accessibilityIdentifier: String? = nil,
+                isEnabled: Bool = true,
+                badgeTitle: String? = nil,
+                action: @escaping () -> Void) {
         self.title = title
         self.action = action
         self.accessibilityIdentifier = accessibilityIdentifier
@@ -41,6 +45,25 @@ public struct NavigationButton {
 public extension NavigationButton {
     /// A loading navigation button
     static var loading: NavigationButton {
-        return NavigationButton(title: .loading, isEnabled: false, action: {})
+        return NavigationButton(title: .loading,
+                                accessibilityIdentifier: "loading_button",
+                                isEnabled: false,
+                                action: {})
+    }
+}
+
+extension NavigationButton {
+    static func getRefreshButton(isRefreshing: Bool,
+                                 hasData: Bool,
+                                 onRefresh: @escaping () -> Void) -> NavigationButton? {
+        if !hasData {
+            return nil
+        } else if isRefreshing {
+            return .loading
+        } else {
+            return NavigationButton(title: .image(.styledImage(identifier: "icon-retry")),
+                                    accessibilityIdentifier: "reload_button",
+                                    action: onRefresh)
+        }
     }
 }
