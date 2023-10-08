@@ -8,17 +8,14 @@
 import MaisonKit
 
 struct JewelryBoxFilterScene: Scene {
-    private let onDone: (_ startDate: Date?, _ endDate: Date?, UIViewController) -> Void
+    private let onDone: (_ filterData: JewelryBoxFilterData?, UIViewController) -> Void
     private let onCancel: ((UIViewController) -> Void)?
-    private var startDate: Date?
-    private var endDate: Date?
+    private var filterData: JewelryBoxFilterData?
     
-    init(startDate: Date?,
-         endDate: Date?,
-         onDone: @escaping (_ startDate: Date?, _ endDate: Date?, UIViewController) -> Void,
+    init(filterData: JewelryBoxFilterData?,
+         onDone: @escaping (_ filterData: JewelryBoxFilterData?, UIViewController) -> Void,
          onCancel: ((UIViewController) -> Void)?) {
-        self.startDate = startDate
-        self.endDate = endDate
+        self.filterData = filterData
         self.onDone = onDone
         self.onCancel = onCancel
     }
@@ -32,16 +29,15 @@ struct JewelryBoxFilterScene: Scene {
         
         let onCancelAction = { [weak controller] in
             guard let controller else { return }
-            self.onDone(nil, nil, controller)
+            self.onDone(nil, controller)
         }
         
         let router = DefaultJewelryBoxFilterRouter(controller: controller, factory: factory)
         let viewModel = JewelryBoxFilterViewModel(router: router,
-                                                  startDate: self.startDate,
-                                                  endDate: self.endDate,
-                                                  onCancel: onCancelAction) { [weak controller] startDate, endDate in
+                                                  filterData: self.filterData,
+                                                  onCancel: onCancelAction) { [weak controller] filterData in
             guard let controller else { return }
-            self.onDone(startDate, endDate, controller)
+            self.onDone(filterData, controller)
         }
         controller.viewModel = viewModel
     }
