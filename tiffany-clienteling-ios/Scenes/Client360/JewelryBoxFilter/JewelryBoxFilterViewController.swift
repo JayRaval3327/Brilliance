@@ -12,9 +12,12 @@ import Combine
 final class JewelryBoxFilterViewController: StylableViewController<GenericForm.FormView<JewelryBoxFilterData>> {
     
     private enum Labels {
-        static let title = MKLocalizedString("jewelry.filter.title", comment: "")
-        static let doneTitle = MKLocalizedString("jewelry.filter.button.done.title", comment: "")
-        static let cancelTitle = MKLocalizedString("jewelry.filter.button.cancel.title", comment: "")
+        static let title = MKLocalizedString("jewelry.filter.title",
+                                             comment: "The title for the jewelry box filters screen")
+        static let doneTitle = MKLocalizedString("jewelry.filter.button.done.title",
+                                                 comment: "The save button title for the jewelry box filters screen")
+        static let cancelTitle = MKLocalizedString("jewelry.filter.button.cancel.title",
+                                                   comment: "The cancel button title for the jewelry box filters screen")
     }
     
     var viewModel: JewelryBoxFilterViewModel! {
@@ -38,10 +41,8 @@ final class JewelryBoxFilterViewController: StylableViewController<GenericForm.F
     func setDoneButton() {
         self.viewModel.$isValidForm.sink { [weak self] isValid in
             self?.setRightBarButtonItem(NavigationButton(title: .text(Labels.doneTitle),
-                                                        isEnabled: isValid,
-                                                        action: { [weak self] in
-                self?.viewModel.saveFilter()
-            }))
+                                                         isEnabled: isValid,
+                                                         action: { [weak self] in self?.viewModel.saveFilter() }))
         }
         .store(in: &self.cancellables)
     }
