@@ -35,7 +35,7 @@ extension NetworkAdapter: AppointmentsAdapter {
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { topics in
                 let options = topics.topics.map {
-                    SelectionListItem(id: $0.id, title: MKLocalizedString($0.title, comment: $0.description ?? ""))
+                    SelectionListItem(id: $0.id, title: $0.localizedTitle)
                 }
                 return FieldOptions(options: options)
             }
@@ -156,7 +156,7 @@ extension NetworkAdapter: AppointmentsAdapter {
              .unwrapDefaultSuccessResponse()
              .mapToViewModel { topics in
                  return topics.topics.map {
-                     SelectionListItem(id: $0.id, title: $0.title)
+                     SelectionListItem(id: $0.id, title: $0.localizedTitle)
                  }
              }
      }
@@ -299,5 +299,11 @@ extension AppointmentEventV2 {
     }
     var localizedType: String {
         return (self.type?.rawValue).map { MKLocalizedString($0, comment: "") } ?? ""
+    }
+}
+
+extension TopicGroup {
+    var localizedTitle: String {
+        return MKLocalizedString(self.title, comment: "")
     }
 }
