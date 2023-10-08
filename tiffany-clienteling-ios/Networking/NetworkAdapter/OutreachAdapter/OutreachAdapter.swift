@@ -6,16 +6,16 @@ import Combine
 import Moya
 
 extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter, TemplateSelectionAdapter {
-    func getReasons() -> AnyPublisher<Result<[OutreachReasons], MaisonKit.ErrorDisplayable>, Error> {
+    func getReasonSelection() -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error> {
         return networking.templatesControllerFindReasons()
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { response in
-                var reasons = response.data.result.reasons
-                reasons.insert(.reasonPlaceholder, at: 0)
-                return reasons
+                return [.reasonPlaceholder] + response.data.result.reasons.map {
+                    SelectionListItem(id: $0.code, title: MKLocalizedString($0.displayName, comment: ""))
+                }
             }
     }
-    
+
     func getAssetLibrary() -> AnyPublisher<Result<AssetsDisplayable, ErrorDisplayable>, Error> {
         return networking.assetsControllerFindAll()
             .unwrapDefaultSuccessResponse()
@@ -132,6 +132,6 @@ extension Template.ContentType {
     }
 }
 
-extension OutreachReasons {
-    public static let reasonPlaceholder = OutreachReasons(code: "__SELECT_REASON__", displayName: "Select reason")
+extension SelectionListItem {
+     static let reasonPlaceholder = SelectionListItem(id: "__SELECT_REASON__", title: "Select reason")
 }

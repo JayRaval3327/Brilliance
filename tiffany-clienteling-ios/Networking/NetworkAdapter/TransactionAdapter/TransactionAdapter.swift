@@ -73,7 +73,7 @@ extension TransactionDetailsDisplayable {
                                                                    numberOfFractionalUnitsInMonetaryUnit: transaction.totalPrice.divisor,
                                                                    currencyCode: transaction.totalPrice.currency), nil)),
             quantity: transaction.products.count,
-            status: MaisonKit.TransactionStatus(orderStatus: transaction.status),
+            status: nil,
             transactionReference: transaction.id,
             additionalInformation: [
                 transaction.store.map { TypedField(value: .text(lines: [$0.name]), icon: "icon-location") },

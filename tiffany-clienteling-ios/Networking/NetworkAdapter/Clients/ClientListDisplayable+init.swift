@@ -23,12 +23,11 @@ extension ClientListDisplayable {
          listType: ListType? = nil) {
         let iClientList = result.items
         let id = iClientList.id
-        let title = MKLocalizedString(iClientList.header.title, comment: "")
         let header: String? = {
             if let status = iClientList.status, status != .generated {
                 return Labels.listIsBeingGeneratedErrorTitle
             }
-            var header = iClientList.header.description
+            let header = iClientList.header.localizedDescription
             let dateModifiedText = iClientList.header.lastModified.map { String(format: Labels.lastModifiedDateString, $0.value.formatted(date: .abbreviated, time: .omitted)) }
             if let dateModifiedText {
                 if let header {
@@ -42,8 +41,7 @@ extension ClientListDisplayable {
         let listType = listType ?? iClientList.header.listType
         let isEditable = iClientList.isEditable
         let backgroundImage = imageURL.map { ImageSource.url($0) } ?? .disk(name: "list-placeholder")
-        let listInfo = ListInfo(title: title,
-//                                header: header,
+        let listInfo = ListInfo(title: iClientList.header.localizedTitle,
                                 subtitle: header,
                                 backgroundImage: iClientList.listLevel == .personal ? nil : backgroundImage,
                                 context: listType == ._static ? .static : .dynamic,
@@ -111,9 +109,8 @@ extension ClientListDisplayable {
     
     init(_ clientList: ClientList, listType: ListType? = nil) {
         let id = clientList.id
-        let title = MKLocalizedString(clientList.header.title, comment: "")
         let backgroundImage = clientList.header.imageURL.map { ImageSource.url($0) } ?? .disk(name: "list-placeholder")
-        let listInfo = ListInfo(title: title,
+        let listInfo = ListInfo(title: clientList.header.localizedTitle,
                                 subtitle: nil,
                                 backgroundImage: clientList.listLevel == .personal ? nil : backgroundImage,
                                 context: clientList.header.listType == ._static ? .static : .dynamic,
@@ -205,4 +202,14 @@ extension TagFactory {
 
 func MKLocalizedStringOptional(_ key: String?, defaultValue: String? = nil, comment: String) -> String? {
     return key.map { MKLocalizedString($0, defaultValue: defaultValue, comment: comment) }
+}
+
+extension ClientListHeader {
+    var localizedTitle: String {
+        return MKLocalizedString(self.title, comment: "")
+    }
+    
+    var localizedDescription: String? {
+        return MKLocalizedStringOptional(self.description, comment: "")
+    }
 }
