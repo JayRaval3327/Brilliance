@@ -14,20 +14,19 @@ final class JewelryBoxFilterViewModel: GenericForm.ViewModel<JewelryBoxFilterDat
     private let router: JewelryBoxFilterRouter
     @Inject private var adapter: JewelryBoxAdapter
     
-    private let onDone: (_ startDate: Date?, _ endDate: Date?) -> Void
+    private let onDone: (_ filterData: JewelryBoxFilterData?) -> Void
     private let onCancel: () -> Void
     private var cancellables = Set<AnyCancellable>()
     
     init(router: JewelryBoxFilterRouter,
-         startDate: Date?,
-         endDate: Date?,
+         filterData: JewelryBoxFilterData?,
          onCancel: @escaping () -> Void,
-         onDone: @escaping (_ startDate: Date?, _ endDate: Date?) -> Void) {
+         onDone: @escaping (_ filterData: JewelryBoxFilterData?) -> Void) {
         self.router = router
         self.onDone = onDone
         self.onCancel = onCancel
         super.init(page: GenericForm.Page(id: "", sections: []),
-                   data: CurrentValueSubject(JewelryBoxFilterData(startDate: startDate, endDate: endDate)),
+                   data: CurrentValueSubject(JewelryBoxFilterData(startDate: filterData?.startDate?.date, endDate: filterData?.endDate?.date)),
                    router: router)
         self.setupCustomValidation()
     }
@@ -60,6 +59,6 @@ final class JewelryBoxFilterViewModel: GenericForm.ViewModel<JewelryBoxFilterDat
     func saveFilter() {
         self.page = .loading(self.page.value)
         let data = self.data.value
-        self.onDone(data.startDate?.date, data.endDate?.date)
+        self.onDone(data)
     }
 }

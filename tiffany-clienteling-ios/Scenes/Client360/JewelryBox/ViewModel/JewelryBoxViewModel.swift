@@ -15,16 +15,11 @@ final class JewelryBoxViewModel: ObservableObject {
     private var originalPurchaseData: JewelryBoxDisplayable?
     @Published private(set) var purchases = ResultState<JewelryBoxDisplayable, ErrorDisplayable>.waiting
     @Published private(set) var stats = ResultState<SpendingBreakdownDisplayable, ErrorDisplayable>.waiting
-    @Published var selectedFilters: Set<JewelryBoxDisplayable.Filter> = []
     @Published private(set) var selectedSort: String?
     
     private let clientID: String
     private let router: any JewelryBoxRouter
-    
-    private var startDate: Date?
-    private var endDate: Date?
     private var filterData: JewelryBoxFilterData?
-    
     private var fetchTask: Task<Void, Never>?
     
     init(clientID: String, router: any JewelryBoxRouter) {
@@ -58,7 +53,6 @@ final class JewelryBoxViewModel: ObservableObject {
             
             self.originalPurchaseData = purchases
             self.filterJewelry()
-            //            self.purchases = .found(purchases)
         } catch {
             self.purchases = .failed(ErrorDisplayable(error))
         }
@@ -91,9 +85,8 @@ final class JewelryBoxViewModel: ObservableObject {
     }
     
     func openFilterScreen() {
-        self.router.presentJewelryFilter(startDate: self.startDate, endDate: self.endDate) { startDate, endDate in
-            self.startDate = startDate
-            self.endDate = endDate
+        self.router.presentJewelryFilter(filterData: self.filterData) { filterData in
+            self.filterData = filterData
             self.filterJewelry()
         }
     }
@@ -102,11 +95,11 @@ final class JewelryBoxViewModel: ObservableObject {
         guard let originalPurchaseData else { return }
         let filteredOrders = originalPurchaseData.orders.filter { order in
             guard let orderDate = order.date else { return true }
-            if let startDate, let endDate {
+            if let startDate = self.filterData?.startDate?.date, let endDate = self.filterData?.endDate?.date {
                 return (startDate...endDate).contains(orderDate)
-            } else if let startDate {
+            } else if let startDate = self.filterData?.startDate?.date {
                 return startDate <= orderDate
-            } else if let endDate {
+            } else if let endDate = self.filterData?.endDate?.date {
                 return orderDate <= endDate
             }
             return true
@@ -118,14 +111,6 @@ final class JewelryBoxViewModel: ObservableObject {
         //        guard let purchases = self.purchases.value else { return false }
         //        return !purchases.sortItems.isEmpty
         false
-    }
-    
-    func didTapFilter(_ filter: JewelryBoxDisplayable.Filter) {
-        if self.selectedFilters.contains(filter) {
-            self.selectedFilters.remove(filter)
-        } else {
-            self.selectedFilters.insert(filter)
-        }
     }
     
     func onDisappear() {
