@@ -11,7 +11,7 @@ final class NetworkAdapter {
     let networking: MaisonKitNetworking
     var cancellables = Set<AnyCancellable>()
 
-    let appointmentStore = AdapterStore<[AppointmentEventV2]>()
+    let allAppointmentsStore = AdapterStore<[AppointmentEventV2]>()
     let appointmentDetailsStore = IdentifiedAdapterStore<AppointmentEventV2, String>()
     let clientDetailsStore = IdentifiedAdapterStore<ClientDetails, String>()
     let clientHeaderStore = IdentifiedAdapterStore<ClientHeader, String>()
@@ -24,7 +24,7 @@ final class NetworkAdapter {
     let clientListStore = IdentifiedAdapterStore<ClientListJSendSuccess, String>()
     let dashboardStore = IdentifiedAdapterStore<DashboardsV2, String>()
     var clientListStatusTask: Task<Void, Never>?
-    var appointmentsWidgetSubject = CurrentValueSubject<ResultState<MaisonKit.AppointmentsWidget, ErrorDisplayable>, Never>(.waiting)
+    var appointmentsWidgetSubject = CurrentValueSubject<ResultState<[AppointmentWidgetItem], ErrorDisplayable>, Never>(.waiting)
     var KPIsWidgetSubject = CurrentValueSubject<ResultState<[KPIWidgetItem], ErrorDisplayable>, Never>(.waiting)
     var newsWidgetSubject = CurrentValueSubject<ResultState<[NewsWidgetItem], ErrorDisplayable>, Never>(.waiting)
 

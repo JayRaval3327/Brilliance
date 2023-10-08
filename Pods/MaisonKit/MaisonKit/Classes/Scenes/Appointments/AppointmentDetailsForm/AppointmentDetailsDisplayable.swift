@@ -58,7 +58,7 @@ public struct AppointmentDetailsDisplayable {
                 isEditable: Bool,
                 isCancellable: Bool,
                 isCancelled: Bool = false,
-                attendance: AppointmentAttendance) {
+                attendance: AppointmentAttendance = .unspecified) {
         self.id = id
         self.clientID = clientID
         self.clientName = clientName

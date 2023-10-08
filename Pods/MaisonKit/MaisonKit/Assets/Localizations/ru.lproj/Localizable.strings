@@ -1,9 +1,15 @@
 /* The title of the outreach action that gives the option to contact with a client */
 "actions.client-outreach.title" = "Связаться";
+/* This text will gives information the fact that the list shows available advisors for that date & time */
+"advisor-picker.note.subtitle" = "Члены команды, показанные ниже, доступны на выбранную дату и время";
+/* This text will gives information about the task that will be fullfilled by the choosen advisor */
+"advisor-picker.note.title" = "Какой член команды будет способствовать этой встрече?";
 /* The default 'cancel' button title */
 "alert.buttons.cancel.title" = "Отменить";
 /* The default 'OK' button title */
 "alert.buttons.ok.title" = "Хорошо";
+/* The title of a button in the detail of an appointment that set the appointment as attended */
+"appointment-details.appointment-attended.button.label" = "Да";
 /* The title of a normally styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will dismiss the alert and do no change to the appointment when tapped */
 "appointment-details.appointment-cancelled.alert.button.no" = "Нет";
 /* The title of a destructive styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will cancel the appointment when tapped */
@@ -14,10 +20,30 @@
 "appointment-details.appointment-cancelled.button.label" = "Отменить запись";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "Визит отменен";
+/* The title of a destructive styled button in the alert presented after a tap on the not attended button in the detail of an appointment */
+"appointment-details.appointment-not-attended.alert.button.yes" = "Да";
+/* The title of an alert presented after a tap on the not attend button in the detail of an appointment */
+"appointment-details.appointment-not-attended.alert.title" = "Вы подтверждаете отсутствие клиента?";
+/* The title of a button in the detail of an appointment that set the appointment as not attended */
+"appointment-details.appointment-not-attended.button.label" = "Нет";
+/* The description in the banner if the client has not attended the appointment */
+"appointment-details.appointment-not-attended.description" = "Клиент не явился";
+/* The description in the banner if the client has attended the appointment */
+"appointment-details.appointment.attended.description" = "Клиент явился";
+/* Text to show under the attendance button in appointment details */
+"appointment-details.attendance.description.label" = "Клиент явился на встречу?";
 /* Title for appointment details edit button in the navigation bar */
 "appointment-details.navigationBar.edit-button.title" = "Редактировать";
+/* Title for the navigation bar button to close the appointment details screen */
+"appointment-details.navigationBar.leading.close" = "Закрывать";
 /* Title for appointment details navigation bar */
 "appointment-details.navigationBar.title" = "Сведения о визите";
+/* Placeholder for appointment form advisor field */
+"appointment-form.field.advisor.placeholder" = "-";
+/* Title for appointment form advisor field */
+"appointment-form.field.advisor.title" = "Консультант по работе с клиентами";
+/* The value for advisor field in appointment form in case of unassigned appointment */
+"appointment-form.field.advisor.value.unassigned" = "Не назначено";
 /* Placeholder for appointment form type field */
 "appointment-form.field.appointment-type.placeholder" = "-";
 /* Title for appointment form type field */
@@ -42,36 +68,54 @@
 "appointment-form.field.store.placeholder" = "-";
 /* Title for appointment form store field */
 "appointment-form.field.store.title" = "Магазин";
-/* The text to show on a toast when an appointment has been successfully booked */
-"appointments.appointment-booked.toast.title" = "Визит успешно назначен";
+/* The title to show in the navigation bar for the appointments calendar scene */
+"appointments-calendar.navigationBar.title" = "Визиты";
+/* The subtitle for the empty state in the appointments calendar view */
+"appointments-calendar.timeline.empty.subtitle" = "Похоже, у вас сегодня много свободного времени";
+/* The title for the empty state in the appointments calendar view */
+"appointments-calendar.timeline.empty.title" = "Нет назначенных встреч";
+/* The title for the filters button in appointments calendar toolbar */
+"appointments-calendar.toolbar.filters.title" = "Фильтры";
+/* The title to show in the navigation bar for the main appointments scene */
+"appointments-screen.navigationBar.title" = "Визиты";
+/* The subtitle for the empty timeline state in the main appointments view */
+"appointments-screen.timeline.empty.subtitle" = "Похоже, у тебя сегодня много свободного времени";
+/* The title for the empty timeline state in the main appointments view */
+"appointments-screen.timeline.empty.title" = "Нет назначенных встреч";
+/* The title for today date for unassigned appointment item in the main appointments screen */
+"appointments-screen.unassigned-appoitment.today-date.title" = "Сегодня";
+/* The title for tomorrow date for unassigned appointment item in the main appointments screen */
+"appointments-screen.unassigned-appoitment.tomorrow-date.title" = "Завтра";
+/* The text to show for the view all unassined appointments button in the main appointments screen */
+"appointments-screen.unassigned.toolbar.view-all-button" = "Просмотреть все";
+/* The text to show for the view all appointments button in the main appointments screen */
+"appointments-screen.upcoming.toolbar.view-all-button" = "Показать календарь";
 /* The title for the done button in the navigation bar */
 "appointments.filters.navigation-bar.done.title" = "Готово";
 /* The title for the navigation bar in the filters screen for appointments */
 "appointments.filters.navigation-bar.title" = "Фильтровать встречи";
-/* The title to show in the navigation bar for the appointments scene */
-"appointments.navigationBar.title" = "Визиты";
+/* Unassigned label. this should be displayed when we there is no advisor for the appointment. */
+"appointments.timeline.appointments-entry.ca-unassigned" = "Не назначено";
 /* Title for the timeline entry detail for category */
 "appointments.timeline.appointments-entry.category.title" = "Категория";
 /* Title for the timeline entry detail for client */
 "appointments.timeline.appointments-entry.client.title" = "Клиент";
-/* The subtitle for the empty state in the appointments view */
-"appointments.timeline.empty.subtitle" = "Похоже, у вас сегодня много свободного времени";
-/* The title for the empty state in the appointments view */
-"appointments.timeline.empty.title" = "Нет предстоящих встреч";
 /* Title for the timeline entry for in-store appointments */
 "appointments.timeline.in-store-appointments.title" = "В магазине";
 /* The location for a virtual appointment. This will usually be the string 'Online' */
 "appointments.timeline.virtual-appointments.location.title" = "Онлайн";
 /* Title for the timeline entry for virtual appointments */
 "appointments.timeline.virtual-appointments.title" = "Виртуальная";
-/* The title for the filters button in appointments toolbar */
-"appointments.toolbar.filters.title" = "Фильтры";
-/* The title for the appointments toolbar. This value is shown in an appointments screen where the appointments for the whole store are shown. The user can filter by customer advisor and then this text would change to the advisor's name. So this value means we are searching the whole store. */
-"appointments.toolbar.title" = "Весь магазин";
 /* The title of extra assets amount in assets group block */
 "assets-group.extra-assets-amount.title" = "+%1$@";
 /* The text to show to the user while we are verifying they are logged in */
 "authentication.intermediary.title" = "Проверка статуса входа...";
+/* The avatar title in case of it's the connected user in the avatars list */
+"avatar.picker.myself-item.title" = "Самостоятельно";
+/* Title for the apply button in the avatar picker navigation bar */
+"avatar.picker.navigationBar.leading.cancel" = "Закрывать";
+/* Title for the apply button in the avatar picker navigation bar */
+"avatar.picker.navigationBar.trailing.apply" = "Применить";
 /* Title for the button that tells users to enable camera use */
 "barcode-scanner.enable-camera.button.title" = "Нажмите, чтобы разрешить доступ к камере";
 /* Title for the navigation bar button that cancels the barcode scanning */
@@ -96,10 +140,16 @@
 "calendar-and-slots.navigationBar.leading.cancel" = "Отменить";
 /* Title for the done button in the calendar and slots screen navigation bar */
 "calendar-and-slots.navigationBar.trailing.done" = "Готово";
+/* The afternoon section title to mention the avaliable afternoon slots in the calendar */
+"calendar.slots.afternoon.title" = "Дневное время";
 /* Empty view subtitle when there are no calendar slots available */
 "calendar.slots.empty.subtitle" = "К сожалению, на этот день нет свободного времени. Попробуй в другой день.";
 /* Empty view title when there are no calendar slots available */
 "calendar.slots.empty.title" = "Недоступно";
+/* The morning section title to mention the avaliable morning slots in the calendar */
+"calendar.slots.morning.title" = "Утро";
+/* This text is shown in a time slot element and tells in a word the user that the sellor is already busy on that specific slot */
+"calendar.slots.tag.busy" = "Занят";
 /* Title for today button in calendar view */
 "calendar.todayButton.title" = "Сегодня";
 /* An error to show when the device we are using does not have a camera but we are trying to show the camera feed */
@@ -168,8 +218,10 @@
 "choose-assets.save.error.message" = "Не удалось сохранить активы. Пожалуйста, попробуйте еще раз.";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "Не удалось сохранить";
-/* A title of the screen present in the navigation bar */
-"client-awareness.view-model.navigation.title" = "Записаться на прием";
+/* The navigation bar title of the client awareness screen for notifing the client after booking a new appointment for him */
+"client-awareness.book-appointment.navigation.title" = "Записаться на прием";
+/* The navigation bar title of the client awareness screen for notifing the client after canceling an appointment */
+"client-awareness.cancel-appointment.navigation.title" = "Отменить встречу";
 /* A warning present in a Banner to tell that the user haven't provided an email address */
 "client-awareness.view.banner.title" = "Ваш клиент не предоставил канал для контакта. Вам нужно будет связаться с ним самостоятельно.";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
@@ -316,6 +368,12 @@
 "client360.timeline-item.confirmation.deny-failed.title" = "Не удалось удалить это событие. Пожалуйста, попробуйте еще раз.";
 /* Title for the 'ADD' button to create a new timeline event */
 "client360.timeline.button.add.title" = "Добавить";
+/* The subtitle to show on the client awareness timeline item for book an appointment awareness reason */
+"client360.timeline.client-awareness.book-appointment.subtitle" = "Встреча подтверждена";
+/* The subtitle to show on the client awareness timeline item for cancel an appointment awareness reason */
+"client360.timeline.client-awareness.cancel-appointment.subtitle" = "Запись отменена";
+/* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
+"client360.timeline.client-awareness.title" = "Информирование клиентов";
 /* The default title to show on the timeline item for a consultation */
 "client360.timeline.consultation.title" = "Консультация";
 /* The type of a consultation that is in-store */
@@ -638,6 +696,12 @@
 "generic-form.wizard.navigation-bar.next" = "Следующий";
 /* The title for the navigation bar in a form wizard. The first parameter is the page number and the second is the total number of pages. */
 "generic-form.wizard.navigation-bar.title" = "Шаг %1$li из %2$li";
+/* The title of the placeholder for searching clients globally */
+"home.navigation-bar.search.placeholder.title" = "Поиск клиентов";
+/* The title of the home screen */
+"home.navigationBar.title" = "Главная";
+/* this is the title the user will tap to trigger the selection or deselection of every elements in the list */
+"image-filter.select-all.title" = "Выбрать все";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
 "labeled-value.label.format" = "%1$@:";
 /* Title of the delete list button */
@@ -726,8 +790,8 @@
 "notifications.permission-modal.not-permitted.title" = "Включить уведомления";
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "Открыть настройки";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-assigned.subtitle" = "У вас назначена новая запись на %@ в %@";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-assigned.subtitle" = "У вас новая встреча на %1@ в %2@";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-assigned.title" = "Вам назначена запись";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
@@ -746,8 +810,6 @@
 "notifications.push-notification.payment-made.subtitle" = "%1$@! Ваш клиент произвел оплату с помощью Pay-by-Link 🎉";
 /* The title for the payment made notification. */
 "notifications.push-notification.payment-made.title" = "Pay-by-link";
-/* The title of the close button in views that are presented after a navigation view */
-"notifications.window.close-button.title" = "Закрыть";
 /* The title for the NPS details screen */
 "nps.details.navigation-bar.title" = "Отзыв клиента";
 /* The title for an NPS that originated after an in-store payment */
@@ -1134,6 +1196,8 @@
 "settings.actions.my-profile.title" = "Мой профиль";
 /* Title for 'Themes' button in settings */
 "settings.actions.themes.title" = "Тема";
+/* Title for 'Version' field in settings */
+"settings.fields.version.title" = "Версия";
 /* Cancel button title for alert asking user to confirm they want to log out */
 "settings.logout.alert.button.cancel.title" = "Отменить";
 /* Button title for alert asking user to confirm they want to log out */
@@ -1196,5 +1260,9 @@
 "timeline.default.empty.title" = "Пустая лента";
 /* The label for SKU (Stock Keeping Unit) */
 "transaction-details.item.properties.sku.label" = "Артикул";
+/* The title to show in the navigation bar for the unassigned appointments scene */
+"unassigned-appointments.navigationBar.title" = "Все не назначены";
+/* The text to show for the filter unassined appointments button in the unassigned appointments screen */
+"unassigned-appointments.toolbar.filter.button" = "Фильтры";
 /* A range of two items. The first placeholder is the lower bound and the second is the upper bound. Usually used for time ranges and price ranges. */
 "utilities.range" = "%1$@ - %2$@";

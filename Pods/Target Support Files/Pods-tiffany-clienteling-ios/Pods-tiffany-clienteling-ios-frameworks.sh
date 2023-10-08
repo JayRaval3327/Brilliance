@@ -203,6 +203,7 @@ if [[ "$CONFIGURATION" == "Dev" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/StylableSwiftUI/StylableSwiftUI.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/nmbr-icu/nmbr_icu.framework"
+  install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/MaisonKit/VirtualConsultation/BambuserLiveShoppingOnetoOne.framework"
 fi
 if [[ "$CONFIGURATION" == "Dev Release" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework"
@@ -232,6 +233,7 @@ if [[ "$CONFIGURATION" == "Dev Release" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/StylableSwiftUI/StylableSwiftUI.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/nmbr-icu/nmbr_icu.framework"
+  install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/MaisonKit/VirtualConsultation/BambuserLiveShoppingOnetoOne.framework"
 fi
 if [[ "$CONFIGURATION" == "Dev Staff Release" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework"
@@ -261,6 +263,7 @@ if [[ "$CONFIGURATION" == "Dev Staff Release" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/StylableSwiftUI/StylableSwiftUI.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/nmbr-icu/nmbr_icu.framework"
+  install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/MaisonKit/VirtualConsultation/BambuserLiveShoppingOnetoOne.framework"
 fi
 if [[ "$CONFIGURATION" == "Release" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework"
@@ -290,6 +293,7 @@ if [[ "$CONFIGURATION" == "Release" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/StylableSwiftUI/StylableSwiftUI.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/nmbr-icu/nmbr_icu.framework"
+  install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/MaisonKit/VirtualConsultation/BambuserLiveShoppingOnetoOne.framework"
 fi
 if [[ "$CONFIGURATION" == "Staging" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework"
@@ -319,6 +323,7 @@ if [[ "$CONFIGURATION" == "Staging" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/StylableSwiftUI/StylableSwiftUI.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/nmbr-icu/nmbr_icu.framework"
+  install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/MaisonKit/VirtualConsultation/BambuserLiveShoppingOnetoOne.framework"
 fi
 if [[ "$CONFIGURATION" == "Staging Release" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework"
@@ -348,6 +353,7 @@ if [[ "$CONFIGURATION" == "Staging Release" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/StylableSwiftUI/StylableSwiftUI.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/nmbr-icu/nmbr_icu.framework"
+  install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/MaisonKit/VirtualConsultation/BambuserLiveShoppingOnetoOne.framework"
 fi
 if [ "${COCOAPODS_PARALLEL_CODE_SIGN}" == "true" ]; then
   wait

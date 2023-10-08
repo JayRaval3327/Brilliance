@@ -2,6 +2,26 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
   <dict>
+    <key>appointments-screen.timeline.toolbar.title</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@appointments@</string>
+      <key>appointments</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li предстоящая</string>
+        <key>few</key>
+        <string>%li предстоящих</string>
+        <key>many</key>
+        <string>%li предстоящих</string>
+        <key>other</key>
+        <string>%li предстоящие</string>
+      </dict>
+    </dict>
     <key>client-list.toolbar.matched-clients.title</key>
     <dict>
       <key>NSStringLocalizedFormatKey</key>
@@ -200,6 +220,26 @@
         <string>штук</string>
         <key>other</key>
         <string>штук</string>
+      </dict>
+    </dict>
+    <key>unassigned-appointments.toolbar.appointments-count.title</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@unassigned@</string>
+      <key>unassigned</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li не назначено</string>
+        <key>few</key>
+        <string>%li не назначено</string>
+        <key>many</key>
+        <string>%li не назначены</string>
+        <key>other</key>
+        <string>%li не назначены</string>
       </dict>
     </dict>
   </dict>
