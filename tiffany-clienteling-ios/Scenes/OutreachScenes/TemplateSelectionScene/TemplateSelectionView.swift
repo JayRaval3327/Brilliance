@@ -101,8 +101,7 @@ struct TemplateSelectionView: View {
         Button(action: self.viewModel.didTapReasons) {
             FormFieldView(subtitle: Labels.reasonFormTitle, isRequired: true) {
                 HStack {
-                    Text(verbatim: data.selectedReason.displayName)
-                        .style("title")
+                    Text.title(data.selectedReason.title)
                     Spacer()
                     MaisonKitImage(source: .styledImage(identifier: "icon-right"))
                         .frame(width: 20, height: 20)
@@ -171,8 +170,8 @@ private extension TemplateSelectionData {
                                      ],
                                      selectedLanguage: TemplateLanguage(code: "en",
                                                                         name: "English"),
-                                     availableReasons: [OutreachReasons(code: "Anniversary", displayName: "Anniversary")],
-                                     selectedReason: OutreachReasons(code: "Anniversary", displayName: "Anniversary"))
+                                     availableReasons: [.reasonPlaceholder],
+                                     selectedReason: .reasonPlaceholder)
     }
 }
 

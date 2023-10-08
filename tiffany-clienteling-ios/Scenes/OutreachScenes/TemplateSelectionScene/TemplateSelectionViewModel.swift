@@ -13,10 +13,10 @@ struct TemplateSelectionData: Equatable {
     let availableLanguages: [TemplateLanguage]
     /// The selected language to filter templates by.
     let selectedLanguage: TemplateLanguage
+    /// The available reasons. These don't change once we've retrieved them from the network.
+    let availableReasons: [SelectionListItem]
     /// The selected reason for the outreach.
-    let availableReasons: [OutreachReasons]
-    
-    let selectedReason: OutreachReasons
+    let selectedReason: SelectionListItem
 }
 
 /// A view-model to handle the retrieval and display of templates.
@@ -116,8 +116,8 @@ final class TemplateSelectionViewModel: ObservableObject {
     
     private func handleReasonLanguageChanges(selectedLanguageID: TemplateLanguage.ID, selectedReason: String, originalData: TemplateSelectionData) -> TemplateSelectionData {
         
-        let selectedReason = originalData.availableReasons.first { $0.code == selectedReason }
-        self.isValidReasonSelection = selectedReason?.code != OutreachReasons.reasonPlaceholder.code
+        let selectedReason = originalData.availableReasons.first { $0.id == selectedReason }
+        self.isValidReasonSelection = selectedReason?.id != SelectionListItem.reasonPlaceholder.id
 
         // If we selected all languages, no filtering just return the original server data
         if selectedLanguageID == TemplateLanguage.allLanguages.code {
@@ -147,7 +147,7 @@ final class TemplateSelectionViewModel: ObservableObject {
             return
         }
         
-        let reasonsPublisher = self.adapter.getReasons().mapErrorToResult { error in
+        let reasonsPublisher = self.adapter.getReasonSelection().mapErrorToResult { error in
             return .failure(ErrorDisplayable(error))
         }
 
@@ -169,7 +169,7 @@ final class TemplateSelectionViewModel: ObservableObject {
                 let templates = templateDisplayable.templates.filter {
                     contentTypes.contains($0.contentType) || $0.skipsFiltering
                 }
-                self?.selectedReason = reasons.first!.code
+                self?.selectedReason = reasons.first!.id
                 self?.originalTemplateData.send(TemplateSelectionData(
                     availableTemplates: templates,
                     availableLanguages: templateDisplayable.languages,
@@ -197,8 +197,8 @@ final class TemplateSelectionViewModel: ObservableObject {
     }
     
     func didTapReasons() {
-        self.router.presentReasonsSelection(reasons: self.originalTemplateData.value!.availableReasons,
-                                            selectedReason: self.selectedReason) { [weak self] reason in
+        guard let reasons = self.originalTemplateData.value?.availableReasons else { return }
+        self.router.presentReasonsSelection(reasons: reasons, selectedReason: self.selectedReason) { [weak self] reason in
             self?.selectedReason = reason
         }
     }
