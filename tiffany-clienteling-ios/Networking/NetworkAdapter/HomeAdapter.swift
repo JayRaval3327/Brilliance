@@ -38,8 +38,6 @@ extension NetworkAdapter: HomeAdapter {
                                          advisor: event.advisor.name,
                                          tag: event.localizedCategory)
         }
-//        return .init(title: String(format: Labels.appointmentsWidgetTitle, appointments.count),
-//                     appointments: items)
         return items
     }
 
@@ -113,21 +111,21 @@ extension NetworkAdapter: HomeAdapter {
                         storeCancellable: storeCancellable
                     ))),
                 .init(id: UUID().uuidString,
-                      builder: MaisonKit.AppointmentsWidget(title: String(format: Labels.appointmentsWidgetTitle, widgets.appointments.count),
+                      builder: MaisonKit.AppointmentsWidget(title: String(format: Labels.upcomingFeedTitle, widgets.appointments.count),
                                                             perform: actionPerformer,
                                                             handler: .init(buildPublisher: {
                           self.appointmentsWidgetSubject.eraseToAnyPublisher()
                       }, storeCancellable: storeCancellable))),
                 .init(id: UUID().uuidString,
-                      builder:  MaisonKit.NewsWidget(title: Labels.newsHeaderTitle,
-                                                     handler: WidgetDataHandler(
+                      builder: MaisonKit.NewsWidget(title: Labels.newsHeaderTitle,
+                                                    handler: WidgetDataHandler(
                                                         buildPublisher: { [weak self] in
                                                             guard let self else { return Just(.failed(.emptyResult)).eraseToAnyPublisher() }
                                                             return self.newsWidgetSubject.eraseToAnyPublisher()
                                                         },
                                                         storeCancellable: storeCancellable
-                                                     )
-                                                    ))
+                                                    )
+                                                   ))
            
         ]
     }
@@ -140,17 +138,20 @@ extension NetworkAdapter: HomeAdapter {
                                                       comment: "The title for the KPI widget")
         static let appointmentsWidgetTitle = MKLocalizedString("home.widgets.appointments.title",
                                                       comment: "The title for the appointments widget")
+        /// Temporary because translations are not that fun for this
+        static let upcomingFeedTitle = MKLocalizedString("appointments-screen.timeline.toolbar.title",
+                                                         comment: "The toolbar title for showing the upcoming appointments count in the main appointments screen")
     }
 }
 
 extension NavigationBarAction {
-    static let settingsAction = NavigationBarAction.single(
+    static let settingsAction: Self = .single(
         title: .image(.styledImage(identifier: "icon-profile-settings")),
         action: .openSettings,
         badge: nil
     )
 
-    static let appointmentsPageAction = NavigationBarAction.single(
+    static let appointmentsPageAction: Self = .single(
         title: .image(.styledImage(identifier: "icon-map-location")),
         action: .openAppointments,
         badge: nil
