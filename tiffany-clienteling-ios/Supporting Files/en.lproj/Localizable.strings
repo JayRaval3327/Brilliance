@@ -26,6 +26,8 @@
 "alert-presenter.yes-button.title" = "Yes";
 /* Title for appointment form service field */
 "appointment-form.field.service.title" = "appointment-form.field.service.title";
+/* The toolbar title for showing the upcoming appointments count in the main appointments screen */
+"appointments-container.timeline.toolbar.title" = "appointments-container.timeline.toolbar.title";
 /* The subtitle for the checkbox in the asset selection view */
 "asset-selection.check-box.subtitle" = "Send your message without any imagery attached";
 /* The title for the checkbox in the asset selection view */
@@ -130,6 +132,10 @@
 "dashboards.toast.refresh-finished" = "Dashboards have been refreshed";
 /* A toast to show when user starts refreshing */
 "dashboards.toast.refresh-started" = "Refresh may take a while, you will be notified once refreshing finishes";
+/* Placeholder for appointment form store field */
+"filter-form.field.enddate.title" = "End Date";
+/* Title for appointment form store field */
+"filter-form.field.startdate.title" = "Start Date";
 /* General server error to show */
 "general-server-error" = "general-server-error";
 /* A default message to show in a toast view when a value is copied to the pasteboard */
@@ -148,6 +154,12 @@
 "jewelry-box.toolbar.sort.title" = "Sort";
 /* The title of the jewelry box toolbar */
 "jewelry-box.toolbar.title" = "Client Purchases";
+/* The cancel button title for the jewelry box filters screen */
+"jewelry.filter.button.cancel.title" = "Cancel";
+/* The save button title for the jewelry box filters screen */
+"jewelry.filter.button.done.title" = "Done";
+/* The title for the jewelry box filters screen */
+"jewelry.filter.title" = "Filter";
 /* Placeholder for title for creating a new list */
 "list.form-field.list-name.placeholder" = "list.form-field.list-name.placeholder";
 /* Title for the name field in the form */
@@ -344,13 +356,3 @@
 "typed-value.bool.no" = "No";
 /* The value to show to a yes */
 "typed-value.bool.yes" = "Yes";
-"jewelry.filter.button.cancel.title" = "Cancel";
-
-"jewelry.filter.button.done.title" = "Done";
-
-"jewelry.filter.title" = "Filter";
-
-/* Title for appointment form store field */
-"filter-form.field.startdate.title" = "Start Date";
-/* Placeholder for appointment form store field */
-"filter-form.field.enddate.title" = "End Date";

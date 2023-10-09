@@ -55,12 +55,17 @@ clients.actions.addToAdressBook.title + Add to my client book + The title of add
 dashboards.toast.refresh-failed + Refreshing dashboards failed + A toast to show with a refresh fail message
 dashboards.toast.refresh-finished + Dashboards have been refreshed + A toast message to tell the user the refresh has finished
 dashboards.toast.refresh-started + Refresh may take a while, you will be notified once refreshing finishes + A toast to show when user starts refreshing
+filter-form.field.enddate.title + End Date + Placeholder for appointment form store field
+filter-form.field.startdate.title + Start Date + Title for appointment form store field
 home.title + Hi, %@ + The title for the home page
 home.widgets.kpis.title + Your last 7 days activity + The title for the KPI widget
 home.widgets.news.title + What's new in Brilliance + The title for the news widget
 jewelry-box.title + Jewelry Box + The title of the jewelry box screen
 jewelry-box.toolbar.sort.title + Sort + The text to show on the sort button in jewelry box
 jewelry-box.toolbar.title + Client Purchases + The title of the jewelry box toolbar
+jewelry.filter.button.cancel.title + Cancel + The cancel button title for the jewelry box filters screen
+jewelry.filter.button.done.title + Done + The save button title for the jewelry box filters screen
+jewelry.filter.title + Filter + The title for the jewelry box filters screen
 localizations.not-logged-in.title + Not logged in + An error to return when we request localizations but we are not logged in
 notes-and-preferences.form.navigation-bar.cancel.title + Cancel + Cancel button shown in the navigation bar of the notes and preferences form screen
 notes-and-preferences.form.navigation-bar.title + Edit Preference + Title shown in the navigation bar of the notes and preferences form screen
@@ -138,8 +143,3 @@ timeline-client-event.fields.date.title + Date + The title of date field in time
 timeline-client-event.fields.time.title + Time + The title of time field in timeline client event
 typed-value.bool.no + No + The value to show to a no
 typed-value.bool.yes + Yes + The value to show to a yes
-jewelry.filter.button.cancel.title + Cancel
-jewelry.filter.button.done.title + Done
-jewelry.filter.title + Filter
-filter-form.field.startdate.title + Start Date + Title for appointment form store field
-filter-form.field.enddate.title + End Date + Placeholder for appointment form store field

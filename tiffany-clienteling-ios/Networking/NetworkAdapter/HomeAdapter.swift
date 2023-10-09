@@ -140,6 +140,9 @@ extension NetworkAdapter: HomeAdapter {
                                                       comment: "The title for the KPI widget")
         static let appointmentsWidgetTitle = MKLocalizedString("home.widgets.appointments.title",
                                                       comment: "The title for the appointments widget")
+        /// Temporary because translations are not that fun for this
+        static let upcomingFeedTitle = MKLocalizedString("appointments-container.timeline.toolbar.title",
+                                                         comment: "The toolbar title for showing the upcoming appointments count in the main appointments screen")
     }
 }
 
