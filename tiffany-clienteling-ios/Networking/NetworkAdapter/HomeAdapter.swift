@@ -38,7 +38,7 @@ extension NetworkAdapter: HomeAdapter {
                                          advisor: event.advisor.name,
                                          tag: TagFactory(title: event.localizedCategory))
         }
-        return .init(title: String(format: Labels.appointmentsWidgetTitle, appointments.count),
+        return .init(title: String(format: Labels.upcomingFeedTitle, appointments.count),
                      appointments: items)
     }
 
@@ -141,19 +141,19 @@ extension NetworkAdapter: HomeAdapter {
         static let appointmentsWidgetTitle = MKLocalizedString("home.widgets.appointments.title",
                                                       comment: "The title for the appointments widget")
         /// Temporary because translations are not that fun for this
-        static let upcomingFeedTitle = MKLocalizedString("appointments-container.timeline.toolbar.title",
+        static let upcomingFeedTitle = MKLocalizedString("appointments-screen.timeline.toolbar.title",
                                                          comment: "The toolbar title for showing the upcoming appointments count in the main appointments screen")
     }
 }
 
 extension NavigationBarAction {
-    static let settingsAction = NavigationBarAction.single(
+    static let settingsAction: Self = .single(
         title: .image(.styledImage(identifier: "icon-profile-settings")),
         action: .openSettings,
         badge: nil
     )
 
-    static let appointmentsPageAction = NavigationBarAction.single(
+    static let appointmentsPageAction: Self = .single(
         title: .image(.styledImage(identifier: "icon-map-location")),
         action: .openAppointments,
         badge: nil
