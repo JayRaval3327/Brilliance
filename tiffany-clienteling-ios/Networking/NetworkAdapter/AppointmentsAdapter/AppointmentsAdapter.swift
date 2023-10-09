@@ -48,10 +48,12 @@ extension NetworkAdapter: AppointmentsAdapter {
                                                                       endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .weekOfYear, value: 1, to: Date())!))
         .unwrapDefaultSuccessResponse()
         .mapToResultViewModel { timeslots in
-            let slotsArray = timeslots.timeslots.map {
-                CalendarSlot(startTime: $0.startTime.value,
-                             endTime: $0.endTime.value)
-            }
+            let slotsArray = timeslots.timeslots
+                .filter { $0.startTime.value >= .now }
+                .map {
+                    CalendarSlot(startTime: $0.startTime.value,
+                                 endTime: $0.endTime.value)
+                }
             return Dictionary(grouping: slotsArray) {
                 Calendar.current.startOfDay(for: $0.startTime)
             }.mapValues { slotsArray in
