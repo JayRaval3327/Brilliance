@@ -27,7 +27,7 @@
 /* Title for appointment form service field */
 "appointment-form.field.service.title" = "appointment-form.field.service.title";
 /* The toolbar title for showing the upcoming appointments count in the main appointments screen */
-"appointments-container.timeline.toolbar.title" = "appointments-container.timeline.toolbar.title";
+"appointments-screen.timeline.toolbar.title" = "appointments-screen.timeline.toolbar.title";
 /* The subtitle for the checkbox in the asset selection view */
 "asset-selection.check-box.subtitle" = "Send your message without any imagery attached";
 /* The title for the checkbox in the asset selection view */
@@ -140,6 +140,10 @@
 "general-server-error" = "general-server-error";
 /* A default message to show in a toast view when a value is copied to the pasteboard */
 "general.value-copied.success.title" = "general.value-copied.success.title";
+/* The title of the placeholder for searching clients globally */
+"home.navigation-bar.search.placeholder.title" = "home.navigation-bar.search.placeholder.title";
+/* The title of the home screen */
+"home.navigationBar.title" = "home.navigationBar.title";
 /* The title for the home page */
 "home.title" = "Hi, %@";
 /* The title for the appointments widget */
@@ -356,3 +360,23 @@
 "typed-value.bool.no" = "No";
 /* The value to show to a yes */
 "typed-value.bool.yes" = "Yes";
+/* The retry button text for appointment widget */
+"widgets.appointments.buttons.retry.text" = "widgets.appointments.buttons.retry.text";
+/* The subtitle to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.subtitle" = "widgets.appointments.empty.subtitle";
+/* The title to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.title" = "widgets.appointments.empty.title";
+/* The text for the see all button title in appointments widget */
+"widgets.appointments.see-all.title" = "widgets.appointments.see-all.title";
+/* Retry button label of the KPI widget */
+"widgets.kpi.buttons.retry.label" = "widgets.kpi.buttons.retry.label";
+/* The subtitle to show when there is no data in the kpi widget */
+"widgets.kpis.empty.subtitle" = "widgets.kpis.empty.subtitle";
+/* The title to show when there is no data in the kpi widget */
+"widgets.kpis.empty.title" = "widgets.kpis.empty.title";
+/* Retry button label of the news widget */
+"widgets.news.buttons.retry.label" = "widgets.news.buttons.retry.label";
+/* The subtitle to show when there are no articles in the news widget */
+"widgets.news.empty.subtitle" = "widgets.news.empty.subtitle";
+/* The title to show when there are no articles in the news widget */
+"widgets.news.empty.title" = "widgets.news.empty.title";

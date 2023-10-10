@@ -22,6 +22,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     // To be removed. temporary code until we place notification center in the correct place.
     @Inject var notificationCenterAdapter: NotificationCenterAdapter
+    @Inject private var userAdapter: UserAdapter
     var cancellables = Set<AnyCancellable>()
     var dashboardManager: DashboardRefresher?
 
@@ -66,6 +67,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let createMainController: () -> UIViewController = {
             let controller = self.createMainController(factory: factory, styleContainer: styleContainer)
             // Configure the InboundItemHandler to handle notifications when the user is logged in only
+            self.updateUserDetails()
             InboundItemHandler.default.configure(withWindowScene: windowScene, sceneFactory: factory, stylist: stylist)
             return controller
         }
@@ -122,6 +124,14 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 // MARK: - Theming
 extension SceneDelegate {
 
+    func updateUserDetails() {
+        self.userAdapter.getUserDetails()
+            .sink { _ in } receiveValue: { user in
+                MaisonKitUser.currentLoggedInUser = user
+            }
+            .store(in: &self.cancellables)
+    }
+    
     func sceneDidBecomeActive(_ scene: UIScene) {
         // Check if the current theme is system default
         // If it is, then we reset the theme in the stylist to make sure we're on the latest theme
