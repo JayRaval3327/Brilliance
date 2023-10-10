@@ -28,4 +28,39 @@ struct LocalizationOverride {
                                                                  comment: "The default title to show on the timeline item for a consultation")
     let consultationFilterTitle = MKLocalizedString("client360.timeline.filters.consultation.title",
                                                     comment: "Title for the consultation filter type")
+    
+    enum HomeLabels {
+
+        static let title = MKLocalizedString("home.navigationBar.title",
+                                             comment: "The title of the home screen")
+        static let searchPlaceholder = MKLocalizedString("home.navigation-bar.search.placeholder.title",
+                                                         comment: "The title of the placeholder for searching clients globally")
+        private enum News {
+            static let retryButtonText = MKLocalizedString("widgets.news.buttons.retry.label",
+                                                           comment: "Retry button label of the news widget")
+            static let emptyNewsTitle = MKLocalizedString("widgets.news.empty.title",
+                                                          comment: "The title to show when there are no articles in the news widget")
+            static let emptyNewsSubtitle = MKLocalizedString("widgets.news.empty.subtitle",
+                                                             comment: "The subtitle to show when there are no articles in the news widget")
+        }
+        
+        private enum KPIS {
+            static let retryButtonText = MKLocalizedString("widgets.kpi.buttons.retry.label",
+                                                           comment: "Retry button label of the KPI widget")
+            static let emptyKPIsTitle = MKLocalizedString("widgets.kpis.empty.title",
+                                                          comment: "The title to show when there is no data in the kpi widget")
+            static let emptyKPIsSubtitle = MKLocalizedString("widgets.kpis.empty.subtitle",
+                                                          comment: "The subtitle to show when there is no data in the kpi widget")
+        }
+        private enum Appointments {
+            static let viewAllButtonTitle = MKLocalizedString("widgets.appointments.see-all.title",
+                                                              comment: "The text for the see all button title in appointments widget")
+            static let retryButtonText = MKLocalizedString("widgets.appointments.buttons.retry.text",
+                                                           comment: "The retry button text for appointment widget")
+            static let emptyAppointmentsTitle = MKLocalizedString("widgets.appointments.empty.title",
+                                                          comment: "The title to show when there are no appointments in the appointments widget")
+            static let emptyAppointmentsSubtitle = MKLocalizedString("widgets.appointments.empty.subtitle",
+                                                          comment: "The subtitle to show when there are no appointments in the appointments widget")
+        }
+    }
 }

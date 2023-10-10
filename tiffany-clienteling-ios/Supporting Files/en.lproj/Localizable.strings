@@ -130,10 +130,18 @@
 "dashboards.toast.refresh-finished" = "Dashboards have been refreshed";
 /* A toast to show when user starts refreshing */
 "dashboards.toast.refresh-started" = "Refresh may take a while, you will be notified once refreshing finishes";
+/* Placeholder for appointment form store field */
+"filter-form.field.enddate.title" = "End Date";
+/* Title for appointment form store field */
+"filter-form.field.startdate.title" = "Start Date";
 /* General server error to show */
 "general-server-error" = "general-server-error";
 /* A default message to show in a toast view when a value is copied to the pasteboard */
 "general.value-copied.success.title" = "general.value-copied.success.title";
+/* The title of the placeholder for searching clients globally */
+"home.navigation-bar.search.placeholder.title" = "Search clients";
+/* The title of the home screen */
+"home.navigationBar.title" = "Home";
 /* The title for the home page */
 "home.title" = "Hi, %@";
 /* The title for the appointments widget */
@@ -148,6 +156,12 @@
 "jewelry-box.toolbar.sort.title" = "Sort";
 /* The title of the jewelry box toolbar */
 "jewelry-box.toolbar.title" = "Client Purchases";
+/* The cancel button title for the jewelry box filters screen */
+"jewelry.filter.button.cancel.title" = "Cancel";
+/* The save button title for the jewelry box filters screen */
+"jewelry.filter.button.done.title" = "Done";
+/* The title for the jewelry box filters screen */
+"jewelry.filter.title" = "Filter";
 /* Placeholder for title for creating a new list */
 "list.form-field.list-name.placeholder" = "list.form-field.list-name.placeholder";
 /* Title for the name field in the form */
@@ -344,13 +358,23 @@
 "typed-value.bool.no" = "No";
 /* The value to show to a yes */
 "typed-value.bool.yes" = "Yes";
-"jewelry.filter.button.cancel.title" = "Cancel";
-
-"jewelry.filter.button.done.title" = "Done";
-
-"jewelry.filter.title" = "Filter";
-
-/* Title for appointment form store field */
-"filter-form.field.startdate.title" = "Start Date";
-/* Placeholder for appointment form store field */
-"filter-form.field.enddate.title" = "End Date";
+/* The retry button text for appointment widget */
+"widgets.appointments.buttons.retry.text" = "Retry";
+/* The subtitle to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.subtitle" = "Start creating appointments";
+/* The title to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.title" = "There are no appointments to show";
+/* The text for the see all button title in appointments widget */
+"widgets.appointments.see-all.title" = "See all";
+/* Retry button label of the KPI widget */
+"widgets.kpi.buttons.retry.label" = "Retry";
+/* The subtitle to show when there is no data in the kpi widget */
+"widgets.kpis.empty.subtitle" = "You have no stats currently";
+/* The title to show when there is no data in the kpi widget */
+"widgets.kpis.empty.title" = "No KPIs to show";
+/* Retry button label of the news widget */
+"widgets.news.buttons.retry.label" = "Retry";
+/* The subtitle to show when there are no articles in the news widget */
+"widgets.news.empty.subtitle" = "Here you will see the latest news";
+/* The title to show when there are no articles in the news widget */
+"widgets.news.empty.title" = "No news to show";
