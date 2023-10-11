@@ -13,6 +13,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 
     private let networkAdapter = NetworkAdapter()
     @AppStorage("fcmToken") private var firebaseNotificationToken: String?
+    @AppStorage("currentLanguageKey") private var currentLanguage: String?
 
     private lazy var dependencies = DependencyResolver {
         Module { self.networkAdapter as ClientsAdapter }
@@ -57,6 +58,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Analytics.register(provider: ConsoleProvider())
         Analytics.register(provider: FirebaseProvider())
         self.setFeatureFlags()
+        self.updateCurrentLanguageIfNeeded()
         Localization.setup()
         
         // Set up notifications registration
@@ -104,6 +106,22 @@ extension AppDelegate: MessagingDelegate {
             } catch {
                 UIApplication.shared.unregisterForRemoteNotifications()
                 self?.firebaseNotificationToken = nil
+            }
+        }
+    }
+}
+
+extension AppDelegate {
+    private func updateCurrentLanguageIfNeeded() {
+        let currentLanguage = Bundle.main.preferredLocalizations.first?.lowercased()
+        guard currentLanguage != self.currentLanguage else { return }
+        Task {
+            guard let currentLanguage else { return }
+            do {
+                try await self.networkAdapter.updateCurrentLanguage(language: currentLanguage)
+                self.currentLanguage = currentLanguage
+            } catch {
+                print(error)
             }
         }
     }

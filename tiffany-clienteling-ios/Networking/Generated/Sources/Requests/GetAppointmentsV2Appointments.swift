@@ -16,11 +16,14 @@ struct GetAppointmentsV2Appointments: TargetType {
     let startDate: UTCDate?
     ///The date representation of the appointment's ending time.
     let endDate: UTCDate?
+    ///True to retrieve appointments of the day based on the CA's timezone
+    let today: Bool?
 
-    init(clientId: String?, startDate: UTCDate?, endDate: UTCDate?) {
+    init(clientId: String?, startDate: UTCDate?, endDate: UTCDate?, today: Bool?) {
         self.clientId = clientId
         self.startDate = startDate
         self.endDate = endDate
+        self.today = today
     }
 
     var headers: [String: String]? {
@@ -50,6 +53,10 @@ struct GetAppointmentsV2Appointments: TargetType {
                             isDeepObject: false)
         queryEncoder.encode(self.endDate,
                             forKey: "endDate",
+                            explode: true,
+                            isDeepObject: false)
+        queryEncoder.encode(self.today,
+                            forKey: "today",
                             explode: true,
                             isDeepObject: false)
         // We pass in empty parameters because they are encoded by URLQueryEncoder

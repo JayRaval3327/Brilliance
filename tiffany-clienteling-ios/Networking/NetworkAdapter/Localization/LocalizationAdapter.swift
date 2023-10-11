@@ -35,4 +35,10 @@ extension NetworkAdapter: LocalizationAdapter {
                 }
             }
     }
+    
+    func updateCurrentLanguage(language: String) async throws {
+        return try await self.networking.usersControllerUpdateUserLanguage(language: language)
+            .unwrapDefaultSuccessResponse()
+            .asyncValue
+    }
 }
