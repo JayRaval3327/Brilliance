@@ -182,6 +182,11 @@ extension NetworkAdapter: AppointmentsAdapter {
          let publisher = self.networking.getAppointmentsV2Appointments(clientId: nil, startDate: startDate, endDate: endDate, today: nil)
              .unwrapDefaultSuccessResponse()
              .map { $0.appointments }
+             .handleEvents(receiveOutput: { [weak self] appointments in
+                 guard let self else { return }
+                 let todayAppointments = appointments.filter { Calendar.current.isDateInToday($0.startTime.value) }
+                 self.appointmentsWidgetSubject.send(.found(self.getAppointmentsWidgetData(from: todayAppointments)))
+             })
          self.appointmentStore.update(from: publisher)
      }
 

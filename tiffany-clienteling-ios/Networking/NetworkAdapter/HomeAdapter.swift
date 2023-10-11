@@ -35,7 +35,7 @@ extension NetworkAdapter: HomeAdapter {
                                          startTime: event.startTime.value,
                                          endTime: event.endTime.value,
                                          subtitle: event.store?.name ?? "",
-                                         advisor: event.advisor.name,
+                                         advisor: event.client?.name ?? "",
                                          tag: TagFactory(title: event.localizedCategory))
         }
         return .init(title: String(format: Labels.upcomingFeedTitle, appointments.count),
@@ -146,13 +146,13 @@ extension NetworkAdapter: HomeAdapter {
     }
 }
 
-extension NavigationBarAction {
+private extension NavigationBarAction {
     static let settingsAction: Self = .single(
         title: .image(.styledImage(identifier: "icon-profile-settings")),
         action: .openSettings,
         badge: nil
     )
-
+    
     static let appointmentsPageAction: Self = .single(
         title: .image(.styledImage(identifier: "icon-map-location")),
         action: .openAppointments,
@@ -160,7 +160,7 @@ extension NavigationBarAction {
     )
 }
 
-extension MenuAction {
+private extension MenuAction {
     static let openSettings = MenuAction(localizedTitle: "Settings") { _ in
         SettingsRouteDescriptor()
     }
