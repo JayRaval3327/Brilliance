@@ -225,7 +225,7 @@ extension NetworkAdapter: AppointmentsAdapter {
                                                      appointmentCategory: appointment.localizedCategory,
                                                      advisorName: appointment.advisor.name)
              
-        default:
+         default:
              return .inStoreAppointmentTimelineEntry(appointmentID: appointment.id,
                                                      startTime: appointment.startTime.value,
                                                      endTime: appointment.endTime.value,
@@ -283,11 +283,7 @@ extension AppointmentAttendance {
         case .didNotAttend:
             self = .didNotAttend
         case .notStarted:
-            if .now >= startTime {
-                self = .now <= endTime ? .unspecified : .expired
-            } else {
-                self = .notStarted
-            }
+            self = .now >= startTime ? .unspecified : .notStarted
         }
     }
 }
