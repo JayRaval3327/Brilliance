@@ -691,3 +691,8 @@
 "client360.timeline.filters.consultation.title" = "お約束事";
 "jewelry.filter.button.cancel.title" = "キャンセル";
 "jewelry.filter.button.done.title" = "終了";
+
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "予約に関して顧客に通知せずに続行します。";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "選択して,予約の変更に関して顧客にメッセージを送信します。";

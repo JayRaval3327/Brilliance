@@ -149,3 +149,8 @@
 "asset-selection.check-box.title" = "Sin activo";
 "asset-selection.header.subtitle" = "Añadir imágenes opcionales a su mensaje";
 "asset-selection.header.title" = "Añadir activo";
+
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "Siga sin notificar al cliente sobre su reserva.";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "Seleccione a su cliente y envíele un mensaje acerca de los cambios en la reserva.";
