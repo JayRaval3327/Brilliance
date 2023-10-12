@@ -8,8 +8,10 @@ import Foundation
 
 /// Appointment type
 enum AppointmentEventCategory: String, Codable, Equatable, CaseIterable {
-    case salesAll = "Sales_All"
-    case services = "Services"
+    case jewelryWatches = "Jewelry & Watches"
+    case loveEngagement = "Love & Engagement"
+    case homeAccessories = "Home & Accessories"
+    case productCarePersonalization = "Product Care & Personalization"
     case celebration = "Celebration"
-    case salesLE = "Sales_L&E"
+    case otherInquiries = "Other inquiries"
 }

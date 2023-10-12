@@ -5813,7 +5813,7 @@
         ]
       }
     },
-    "/users/v1/language/{language}": {
+    "/users/v1/users/language/{language}": {
       "patch": {
         "operationId": "UsersController_updateUserLanguage",
         "summary": "Update the current user language",
@@ -7042,10 +7042,12 @@
         "type": "string",
         "description": "Appointment type",
         "enum": [
-          "Sales_All",
-          "Services",
+          "Jewelry & Watches",
+          "Love & Engagement",
+          "Home & Accessories",
+          "Product Care & Personalization",
           "Celebration",
-          "Sales_L&E"
+          "Other inquiries"
         ]
       },
       "AppointmentAttendanceStatus": {
@@ -7815,7 +7817,6 @@
           "type",
           "startTime",
           "endTime",
-          "channel",
           "advisor",
           "appointmentAttendanceStatus",
           "isCancelled",
@@ -9358,7 +9359,6 @@
           }
         },
         "required": [
-          "reason",
           "clientId",
           "type",
           "datetime",
@@ -10559,6 +10559,9 @@
                 "signature": "#/components/schemas/FormFieldSignatureValue"
               }
             }
+          },
+          "transform": {
+            "$ref": "#/components/schemas/FormFieldTransform"
           }
         },
         "required": [
@@ -10566,6 +10569,26 @@
           "isEditable",
           "isRequired",
           "value"
+        ]
+      },
+      "FormFieldTransform": {
+        "type": "object",
+        "properties": {
+          "sourceFieldId": {
+            "type": "string",
+            "description": "The Id of the field which triggers the transform action"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "KatakanaToRomanji"
+            ],
+            "description": "The type of transform action"
+          }
+        },
+        "required": [
+          "sourceFieldId",
+          "type"
         ]
       },
       "FormFieldRule": {

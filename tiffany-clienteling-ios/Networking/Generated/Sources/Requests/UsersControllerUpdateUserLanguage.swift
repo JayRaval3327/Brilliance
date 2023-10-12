@@ -22,7 +22,7 @@ struct UsersControllerUpdateUserLanguage: TargetType {
     }
 
     var path: String {
-        var path = "/users/v1/language/{language}"
+        var path = "/users/v1/users/language/{language}"
         let formatter = PathFormatter()
         let languageSafe = formatter.format(value: self.language)
         path = path.replacingOccurrences(of: "{language}", with: languageSafe)
