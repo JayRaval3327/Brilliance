@@ -693,3 +693,8 @@
 "client360.timeline.filters.consultation.title" = "Veranstaltungen";
 "jewelry.filter.button.cancel.title" = "Abbrechen";
 "jewelry.filter.button.done.title" = "Fertig";
+
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "Fortfahren, ohne den Kunden über seine Buchung zu informieren.";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "Auswählen und Ihrem Kunden eine Nachricht betreffend die Änderungen an der Buchung zusenden.";

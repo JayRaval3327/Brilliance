@@ -149,3 +149,8 @@
 "asset-selection.check-box.title" = "無素材";
 "asset-selection.header.subtitle" = "在您的訊息中加入一些可選圖像";
 "asset-selection.header.title" = "新增素材";
+
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "繼續進行,不向客戶通知有關預訂的資訊。";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "選擇並向您的客戶傳送有關預訂變更的訊息。";

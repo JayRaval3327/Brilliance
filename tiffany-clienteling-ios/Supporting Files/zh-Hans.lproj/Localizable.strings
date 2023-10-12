@@ -330,3 +330,8 @@
 "clientlist.sectionTitle.IncludeAllClients" = "包括我上次交易的客戶";
 "clientlist.sectionTitle.WasCICCompleted" = "僅顯示可聯絡的客戶";
 "clientlist.sectionTitle.Segment10K" = "追蹤 10K 客戶";
+
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "继续,但不向客户告知其预订的情况。";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "选择一条消息并将其发送给您的客户,告知预订的变化情况。";
