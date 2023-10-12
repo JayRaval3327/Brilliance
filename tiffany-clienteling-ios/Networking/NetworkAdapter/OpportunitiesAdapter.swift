@@ -75,12 +75,9 @@ extension NetworkAdapter: OpportunitiesAdapter {
                         }
                     return [genericPage]
                 }()
-                let rules = FieldRuleDictionary.create(schema: schema).merging([
-                    FieldID.accountNameId: [.alwaysDisable]
-                ], uniquingKeysWith: { $0 + $1 })
-                
                 return AnyFormWizardDisplayable(
-                    structure: GenericForm.Structure(pages: pages, rules: rules),
+                    structure: GenericForm.Structure(pages: pages, 
+                                                     rules: .create(schema: schema)),
                     data: AnyFormData(data: schema.formFieldsAsDynamicData)
                 )
             }

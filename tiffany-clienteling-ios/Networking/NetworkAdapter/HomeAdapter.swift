@@ -102,7 +102,7 @@ extension NetworkAdapter: HomeAdapter {
         self.fillWidgets(from: .appointmentsWidget(widgets.appointments))
         self.fillWidgets(from: .newsWidget(widgets.news))
         return [
-            .buildKPIWidget(title: Labels.kpiWidgetTitle,
+            .buildKPIWidget(title: String(format: Labels.kpiWidgetTitle, "7"),
                             handler: WidgetDataHandler(
                                 buildPublisher: { [weak self] in
                                     guard let self else { return Just(.failed(.emptyResult)).eraseToAnyPublisher() }
