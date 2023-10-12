@@ -149,3 +149,8 @@
 "asset-selection.check-box.title" = "관련 에셋 없음";
 "asset-selection.header.subtitle" = "메시지에 선택가능한 이미지를 추가합니다’";
 "asset-selection.header.title" = "관련 에셋 추가";
+
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "고객에게 예약에 대해 알리지 않고 계속 진행합니다.";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "예약 변경에 대한 메시지를 선택하고 고객에게 전송합니다.";

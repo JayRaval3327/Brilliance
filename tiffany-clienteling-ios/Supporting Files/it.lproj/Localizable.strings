@@ -149,3 +149,8 @@
 "asset-selection.check-box.title" = "Nessuna risorsa";
 "asset-selection.header.subtitle" = "Aggiungi alcune immagini facoltative al tuo messaggio";
 "asset-selection.header.title" = "Aggiungi risorsa";
+
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "Continua senza notificare il cliente sulla sua prenotazione.";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "Seleziona e invia un messaggio al tuo cliente sulle modifiche alla prenotazione.";
