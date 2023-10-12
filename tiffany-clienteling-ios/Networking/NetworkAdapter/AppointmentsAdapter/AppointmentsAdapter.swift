@@ -45,7 +45,7 @@ extension NetworkAdapter: AppointmentsAdapter {
                            serviceID: String,
                            advisorID: String?) -> AnyPublisher<Result<[Date: CalendarSlotsDisplayable], ErrorDisplayable>, Error> {
         return self.networking.getAppointmentsV1AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .now),
-                                                                      endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .weekOfYear, value: 1, to: Date())!))
+                                                                      endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .month, value: 3, to: Date())!))
         .unwrapDefaultSuccessResponse()
         .mapToResultViewModel { timeslots in
             let slotsArray = timeslots.timeslots
@@ -225,7 +225,7 @@ extension NetworkAdapter: AppointmentsAdapter {
                                                      appointmentCategory: appointment.localizedCategory,
                                                      advisorName: appointment.advisor.name)
              
-         case .inStoreAppointment:
+        default:
              return .inStoreAppointmentTimelineEntry(appointmentID: appointment.id,
                                                      startTime: appointment.startTime.value,
                                                      endTime: appointment.endTime.value,
@@ -233,14 +233,6 @@ extension NetworkAdapter: AppointmentsAdapter {
                                                      appointmentCategory: appointment.localizedCategory,
                                                      advisorName: appointment.advisor.name,
                                                      appointmentLocation: appointment.store?.name ?? "" )
-         default:
-             return .virtualAppointmentTimelineEntry(appointmentID: appointment.id,
-                                                     typeIcon: .virtualAppointmentVideoIcon,
-                                                     startTime: appointment.startTime.value,
-                                                     endTime: appointment.endTime.value,
-                                                     clientName: appointment.client?.name ?? "",
-                                                     appointmentCategory: appointment.localizedCategory,
-                                                     advisorName: appointment.advisor.name)
          }
      }
     
