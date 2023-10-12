@@ -75,10 +75,12 @@ extension NetworkAdapter: OpportunitiesAdapter {
                         }
                     return [genericPage]
                 }()
+                let rules = FieldRuleDictionary.create(schema: schema).merging([
+                    FieldID.accountNameId: [.alwaysDisable]
+                ], uniquingKeysWith: { $0 + $1 })
                 
                 return AnyFormWizardDisplayable(
-                    structure: GenericForm.Structure(pages: pages,
-                                                     rules: .create(schema: schema)),
+                    structure: GenericForm.Structure(pages: pages, rules: rules),
                     data: AnyFormData(data: schema.formFieldsAsDynamicData)
                 )
             }
@@ -189,6 +191,10 @@ extension NetworkAdapter: OpportunitiesAdapter {
         
         return self.clientOpportunityProductsStore.update(objectID: opportunityID, from: publisher)
     }
+
+    private enum FieldID {
+        static let accountNameId = "accountNameId"
+    }
 }
 
 extension Publisher where Output == ClientControllerCreateOpportunityResponses {
@@ -270,4 +276,8 @@ extension OpportunityDisplayable {
                   clientName: opportunity.clientName,
                   type: opportunity.type)
     }
+}
+
+extension GenericForm.Field.Rule where Object == AnyFormData {
+    static let alwaysDisable: Self = .disable(if: { _, _ in true })
 }
