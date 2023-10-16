@@ -162,10 +162,10 @@ private extension NavigationBarAction {
 
 private extension MenuAction {
     static let openSettings = MenuAction(localizedTitle: "Settings") { _ in
-        SettingsRouteDescriptor()
+        return SettingsRouteDescriptor()
     }
     static let openAppointments = MenuAction(localizedTitle: "Appointments") { _ in
-        AppointmentsRouteDescriptor()
+        return AppointmentsRouteDescriptor()
     }
 }
 
