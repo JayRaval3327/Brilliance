@@ -16,7 +16,7 @@ client-list.header.description.being-generated + This client list is still being
 client-list.header.description.last-modified + Last modified on %@ + The last modified date description for a client list header
 client-list.subtitle.advisor + Advisor + The advisor subtitle
 client-list.subtitle.cart + Cart + The cart subtitle
-client-list.subtitle.last-contact-date + Last contacted + The last contact date subtitle
+client-list.subtitle.last-contact-date + Last contacted date + The last contact date subtitle
 client-list.subtitle.last-purchase-date + Last purchase date + The last purchase date subtitle
 client-list.subtitle.newsletter + Newsletter + The newsletter subtitle
 client-list.subtitle.outreach-template + Outreach template + The outreach template subtitle
@@ -28,7 +28,7 @@ client-lists.navigationBar.title + Clients + The title of the client lists scree
 client-lists.sections.personal.title + My Lists + The title for the personal client lists section
 client360.actions.additional-information.title + Client Details + The title of the client 360 action for additional information
 client360.actions.jewelry-box.title + Jewelry Box + The title of the jewelry box button in the client 360 menu
-client360.actions.opportunities.title + Add Opportunity + The title of the opportunities button in the client 360 menu
+client360.actions.opportunities.title + Opportunities + The title of the opportunities button in the client 360 menu
 client360.notes-and-preferences.create.success + Created preference successfully + Text to show when the preference was created successfully
 client360.notes-and-preferences.delete.success + Delete preference successfully + Text to show when the preference was deleted successfully
 client360.notes-and-preferences.empty.button.title + Add new preference + text to show when preferences and notes are empty
@@ -57,9 +57,14 @@ dashboards.toast.refresh-finished + Dashboards have been refreshed + A toast mes
 dashboards.toast.refresh-started + Refresh may take a while, you will be notified once refreshing finishes + A toast to show when user starts refreshing
 filter-form.field.enddate.title + End Date + Placeholder for appointment form store field
 filter-form.field.startdate.title + Start Date + Title for appointment form store field
+home.navigation-bar.search.placeholder.title + Search Clients + The title of the placeholder for searching clients globally
+home.navigationBar.title + Home + The title of the home screen
 home.title + Hi, %@ + The title for the home page
-home.widgets.kpis.title + Your last 7 days activity + The title for the KPI widget
-home.widgets.news.title + What's new in Brilliance + The title for the news widget
+home.widgets.appointments.title + Upcoming + The title for the appointments widget
+home.widgets.kpis.title + Your last %@ days activity + The title for the KPI widget
+home.widgets.news.title + What's New in Brilliance? + The title for the news widget
+jewelry-box.empty-purchases.title + No purchases to show + The title to show when the purchases are empty
+jewelry-box.empty-stats.title + Jewelry Box Data is currently empty + The title to show when the stats are empty
 jewelry-box.title + Jewelry Box + The title of the jewelry box screen
 jewelry-box.toolbar.sort.title + Sort + The text to show on the sort button in jewelry box
 jewelry-box.toolbar.title + Client Purchases + The title of the jewelry box toolbar
@@ -117,7 +122,7 @@ outreach.asset-selection.navigationBar.title + 3 of 3 + Title for the screen whe
 outreach.asset-selection.navigationBar.trailing.title + Next + Title for the navigation bar button that moves from asset selection to instructions page
 outreach.asset-selection.navigationBar.trailing.title.finish + Send + Title for the navigation bar button that moves from asset selection to sending a message
 outreach.message.form.navigationBar.title + 2 of 3 + Title for the outreach message form scene
-outreach.message.heading.subtitle + Personalize a message to celebrate your connection + The heading title to show above the message form view
+outreach.message.heading.subtitle + Please ensure your message is polite + The heading title to show above the message form view
 outreach.message.heading.title + Write your message + The heading title to show above the message form view
 outreach.navigationBar.trailing.title + Next + Button for navigation bar in outreach 'Next'
 outreach.template-selection.heading.subtitle + Using a template is optional + The heading subtitle to show above the page
@@ -143,3 +148,13 @@ timeline-client-event.fields.date.title + Date + The title of date field in time
 timeline-client-event.fields.time.title + Time + The title of time field in timeline client event
 typed-value.bool.no + No + The value to show to a no
 typed-value.bool.yes + Yes + The value to show to a yes
+widgets.appointments.buttons.retry.text + Retry + The retry button text for appointment widget
+widgets.appointments.empty.subtitle + Start creating appointments + The subtitle to show when there are no appointments in the appointments widget
+widgets.appointments.empty.title + There are no appointments to show + The title to show when there are no appointments in the appointments widget
+widgets.appointments.see-all.title + See All + The text for the see all button title in appointments widget
+widgets.kpi.buttons.retry.label + Retry + Retry button label of the KPI widget
+widgets.kpis.empty.subtitle + You have no stats currently + The subtitle to show when there is no data in the kpi widget
+widgets.kpis.empty.title + No KPIs to show + The title to show when there is no data in the kpi widget
+widgets.news.buttons.retry.label + Retry + Retry button label of the news widget
+widgets.news.empty.subtitle + Here you will see the latest news + The subtitle to show when there are no articles in the news widget
+widgets.news.empty.title + No news to show + The title to show when there are no articles in the news widget
