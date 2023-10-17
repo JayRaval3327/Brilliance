@@ -65,8 +65,8 @@ struct OpportunityItemView: View {
 
     @ViewBuilder
     private func buildClientNameView() -> some View {
-        if let clientName = clientOpportunity.clientName {
-            LabeledValueView(values: [LabeledValue(label: Labels.clientNameLabel, value: clientName)])
+        if let client = clientOpportunity.client {
+            LabeledValueView(values: [LabeledValue(label: Labels.clientNameLabel, value: client.name)])
                 .style("info-label")
         }
     }
@@ -76,8 +76,7 @@ struct OpportunityItemView_Preview: PreviewProvider {
     static var previews: some View {
         OpportunityItemView(clientOpportunity: .init(id: "123",
                                                     amount: "123",
-                                                    name: "Opportunity",
-                                                    clientName: "Yona Harel"))
+                                                    name: "Opportunity"))
             .environmentObject(Stylist.create())
     }
 }
