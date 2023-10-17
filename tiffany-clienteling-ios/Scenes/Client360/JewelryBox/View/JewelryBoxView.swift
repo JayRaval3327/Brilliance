@@ -235,17 +235,6 @@ struct JewelryBoxView: View {
 //}
 //#endif
 
-extension JewelryBoxDisplayable: EmptyStateRepresentable {
-    var isEmpty: Bool {
-        self.orders.isEmpty
-    }
-}
-extension SpendingBreakdownDisplayable: EmptyStateRepresentable {
-    var isEmpty: Bool {
-        self.cards.isEmpty
-    }
-}
-
 extension AuxiliaryViewModel {
     /// A static function to create `AuxiliaryViewModel` that handle empty data
     /// - Parameters:

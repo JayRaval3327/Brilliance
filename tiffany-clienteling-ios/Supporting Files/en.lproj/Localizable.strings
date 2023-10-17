@@ -337,9 +337,9 @@
 /* Text to show when the sku search fails */
 "product.sku.search.fail" = "Product Not Found";
 /* Sort ascending title */
-"sort.ascending.title" = "%@ (ascending)";
+"sort.ascending.title" = "%@ (Low to High)";
 /* Sort descending title */
-"sort.descending.title" = "%@ (descending)";
+"sort.descending.title" = "%@ (High to Low)";
 "tab.opportunities.title" = "Opportunities";
 
 /* Empty view subtitle when there are no templates */

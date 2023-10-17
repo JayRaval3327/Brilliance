@@ -79,3 +79,14 @@ extension JewelryBoxDisplayable {
         }
     }
 }
+
+extension JewelryBoxDisplayable: EmptyStateRepresentable {
+    var isEmpty: Bool {
+        return self.orders.isEmpty
+    }
+}
+extension SpendingBreakdownDisplayable: EmptyStateRepresentable {
+    var isEmpty: Bool {
+        return self.cards.isEmpty
+    }
+}
