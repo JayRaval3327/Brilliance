@@ -14,20 +14,20 @@ struct OpportunityDisplayable: Identifiable {
     let tag: TagFactory?
     let amount: String
     let name: String
-    let client: Client?
+    let clientName: String?
     let type: String?
     
     init(id: String,
          tag: TagFactory? = nil,
          amount: String,
          name: String,
-         client: Client? = nil,
+         clientName: String? = nil,
          type: String? = nil) {
         self.id = id
         self.tag = tag
         self.amount = amount
         self.name = name
-        self.client = client
+        self.clientName = clientName
         self.type = type
     }
 }

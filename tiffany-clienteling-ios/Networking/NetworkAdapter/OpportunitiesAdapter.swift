@@ -267,7 +267,7 @@ extension OpportunityDisplayable {
                                               numberOfFractionalUnitsInMonetaryUnit: opportunity.amount?.divisor ?? 0,
                                               currencyCode: opportunity.amount?.currency ?? "USD").toString(),
                   name: opportunity.name,
-                  client: opportunity.client,
+                  clientName: opportunity.client?.name,
                   type: opportunity.type)
     }
 }

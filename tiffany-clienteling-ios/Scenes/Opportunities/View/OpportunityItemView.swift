@@ -65,8 +65,8 @@ struct OpportunityItemView: View {
 
     @ViewBuilder
     private func buildClientNameView() -> some View {
-        if let client = clientOpportunity.client {
-            LabeledValueView(values: [LabeledValue(label: Labels.clientNameLabel, value: client.name)])
+        if let client = clientOpportunity.clientName {
+            LabeledValueView(values: [LabeledValue(label: Labels.clientNameLabel, value: client)])
                 .style("info-label")
         }
     }
