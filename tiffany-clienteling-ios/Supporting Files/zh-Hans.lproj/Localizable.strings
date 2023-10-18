@@ -1,21 +1,24 @@
+
+
+
 "sort.ascending.title" = "%@（升序）";
 "sort.descending.title" = "%@（降序）";
 "outreach.template-selection.navigationBar.title" = "第一节（共三节）";
-"clientlist.sortOptions.10kSpend" = "10k (rolling, excl tax)";
-"homepage.widget.kpi.purchasingClientKpi" = "10K Clients";
-"clientlist.filterOptions.CY10k" = "10k CY (rolling, no tax)";
-"clientlist.filterOptions.PY10k" = "10k PY (rolling, no tax)";
+"clientlist.sortOptions.10kSpend" = "花费 10,000 元以上（滚动累计，不含税费）";
+"homepage.widget.kpi.purchasingClientKpi" = "花费 10,000 元以上的顾客";
+"clientlist.filterOptions.CY10k" = "当年消费达 10,000 元（滚动累计，不含税费）";
+"clientlist.filterOptions.PY10k" = "前一年度消费达 10,000 元（滚动累计，不含税费）";
 "outreach.message.form.navigationBar.title" = "第二节（共三节）";
 "outreach.asset-selection.navigationBar.title" = "第三节（共三节）";
-"clientlist.sortOptions.36MonthSpend" = "36 Month Spend";
-"clientlist.picklist.36MonthSpendLevel" = "36 Month Spend Level";
+"clientlist.sortOptions.36MonthSpend" = "36 个月累计消费";
+"clientlist.picklist.36MonthSpendLevel" = "36 个月支累计消费水平";
 "client.is10K" = "高于$10K";
 "opprtunity-details.add.product.button.title" = "添加";
 "asset-selection.header.title" = "添加资产";
 "opportunity.name.placeholder" = "添加名称";
 "notes-and-preferences.sections.buttons.add-preference.title" = "新增";
 "client360.notes-and-preferences.empty.button.title" = "添加新偏好设置";
-"opportunity.empty.button.title" = "Add opportunity";
+"opportunity.empty.button.title" = "添加机会";
 "add-product.title" = "添加作品";
 "asset-selection.header.subtitle" = "在您的消息中添加一些可选图像";
 "clients.actions.addToAddressBook.title" = "添加至我的顾客名册";
@@ -32,12 +35,12 @@
 "header.advisorName" = "顾问";
 "calendar.slots.afternoon.title" = "Afternoon";
 "opportunity.amount" = "金额";
-"clientlist.picklist.AND" = "AND";
+"clientlist.picklist.AND" = "与";
 "client.anniversary" = "周年纪念";
 "clientPreference.section.additionalInfoDescription" = "任何能够帮助我们改善顾客体验的支持信息。";
-"client360.timeline.consultation.title" = "Appointment";
+"client360.timeline.consultation.title" = "预约";
 
-"homepage.widget.kpi.appointmentKpi" = "Appointments";
+"homepage.widget.kpi.appointmentKpi" = "预约总览";
 "opprtunity-details.alert.delete-confirmation.message" = "您确定要删除该机会吗？";
 "client360.notes-and-preferences.form.alert.delete-confirmation.message" = "您确定要删除该机会吗？";
 "opprtunity-details.product.alert.delete-confirmation.message" = "您确定要删除该机会吗？";
@@ -50,7 +53,7 @@
 "client.billingState" = "账单邮寄州";
 "client.billingStreet" = "账单邮寄街道";
 "client.birthdate" = "出身日期";
-"client-awareness.book-appointment.navigation.title" = "Book an Appointment";
+"client-awareness.book-appointment.navigation.title" = "预约到访";
 "dashboards.opportunity.closedate.plural" = "截至截止日期";
 "add-product.navigationBar.leading.title" = "取消";
 "jewelry.filter.button.cancel.title" = "取消";
@@ -62,8 +65,8 @@
 
 
 "client-list.subtitle.cart" = "购物车";
-"appointment.category.Celebration" = "Celebration";
-"clientlist.picklist.Checked" = "Checked";
+"appointment.category.Celebration" = "庆祝";
+"clientlist.picklist.Checked" = "已确认";
 "client.gender.placeholder" = "选择性别";
 "client.addressCity" = "城市";
 "clientlist.transaltionKey.city" = "城市";
@@ -101,23 +104,23 @@
 "client.section.contactAddress" = "联系地址";
 "client.section.contact" = "联系信息";
 "client.section.contactPhone" = "联系电话";
-"clientlist.filterOptions.contactable" = "contactable";
+"clientlist.filterOptions.contactable" = "可联系";
 "clientlist.transaltionKey.wasCICCompleted" = "可联系（不包括请勿联系）";
 "clientlist.translationKey.wasCICCompleted" = "可联系（不包括请勿联系）";
-"clientlist.picklist.ContactedWithin" = "Contacted Within";
+"clientlist.picklist.ContactedWithin" = "已联系于：";
 
 "clientlist.transaltionKey.country" = "国家/地区";
 "client360.notes-and-preferences.create.success" = "已成功创建偏好设置";
 "clientPreference.tab.criticalComments" = "Critical Comments";
-"clientlist.picklist.CY" = "CY";
-"clientlist.picklist.CY12MonthSpend" = "CY 12 Month Spend";
+"clientlist.picklist.CY" = "当年";
+"clientlist.picklist.CY12MonthSpend" = "当年 12 个月消费";
 "client.us12MonthAmount" = "当年 (CY) 消费情况";
-"clientlist.picklist.CYYTDSpend" = "CY YTD Spend";
+"clientlist.picklist.CYYTDSpend" = "当年（年初至今）消费";
 "theme.appearance.dark" = "暗";
-"dashboards.toast.refresh-finished" = "Dashboards have been refreshed";
+"dashboards.toast.refresh-finished" = "面板已刷新";
 "clientPreference.date" = "日期";
 "timeline-client-event.fields.date.title" = "日期";
-"clientlist.sortOptions.dateOfLastContact" = "Date of Last Contact";
+"clientlist.sortOptions.dateOfLastContact" = "上次联系日期";
 "clientPreference.tab.dates" = "日期";
 "client360.notes-and-preferences.form.alert.delete-confirmation.button.title" = "删除";
 "opprtunity-details.alert.delete-confirmation.button.title" = "删除";
@@ -153,7 +156,7 @@
 "client.email" = "电子邮件地址";
 "client.emailType" = "电子邮件类型";
 "client.employeeNumber" = "员工编号";
-"filter-form.field.enddate.title" = "End Date";
+"filter-form.field.enddate.title" = "结束日期";
 "clientlist.transaltionKey.enterNumberofTransactions" = "输入交易数量";
 "clientlist.translationKey.enterNumberofTransactions" = "输入交易数量";
 "client.address2.placeholder" = "输入地址（其他行）";
@@ -161,7 +164,7 @@
 "client.birthdate.placeholder" = "输入出生日期";
 "client.addressCity.placeholder" = "输入城市";
 "clientlist.placeholder.enterCity" = "输入城市";
-"opportunity.closeDate.placeholder" = "Enter close date";
+"opportunity.closeDate.placeholder" = "输入结束日期";
 "clientPreference.comments.placeholder" = "输入备注";
 "clientPreference.date.placeholder" = "输入日期";
 "clientlist.placeholder.days" = "输入天数...";
@@ -195,7 +198,7 @@
 "opprtunity.delete.fail" = "未能删除机会";
 "opprtunity.delete.product.fail" = "未能删除机会作品";
 "client360.notes-and-preferences.form.toast.error.title" = "未能删除偏好设置";
-"jewelry.filter.title" = "Filter";
+"jewelry.filter.title" = "筛选";
 "client.firstName" = "名字";
 "user.firstName" = "名字";
 "clientlist.transaltionKey.from" = "开始";
@@ -210,10 +213,10 @@
 "clientlist.sectionTitle.General" = "一般信息";
 "general.value-copied.success.title" = "数值拷贝成功";
 "general-server-error" = "服务器错误";
-"clientlist.picklist.HasInfo" = "Has Info";
-"clientlist.picklist.HasNoInfo" = "Has No Info";
+"clientlist.picklist.HasInfo" = "含有信息";
+"clientlist.picklist.HasNoInfo" = "无信息";
 "widgets.news.empty.subtitle" = "Here you will see the latest news";
-"home.title" = "Hi, %@";
+"home.title" = "您好，%@";
 "clientPreference.page.holidays" = "节日";
 "clientPreference.section.holiday" = "节日";
 "home.navigationBar.title" = "首页";
@@ -230,7 +233,7 @@
 "clientlist.translationKey.includeYearInDate" = "日期中包括年份";
 "clientlist.transaltionKey.includeAllClients" = "包括所有上次与我进行交易的顾客";
 "user.information" = "资讯";
-"appointment.type.In-Store Appointment" = "In-Store Appointment";
+"appointment.type.In-Store Appointment" = "精品店预约";
 "clientPreference.page.interests" = "兴趣爱好";
 "clientPreference.tab.interests" = "兴趣爱好";
 "appointment.category.Jewelry & Watches" = "Jewelry & Watches";
@@ -241,7 +244,7 @@
 "client-list.subtitle.last-contact-date" = "上次联系日期";
 "header.lastContacted" = "上次联系日期";
 "clientlist.sectionTitle.LastContacted" = "上次与顾客联系的日期";
-"client-list.header.description.last-modified" = "Last modified on %@";
+"client-list.header.description.last-modified" = "上次修改日期：%@";
 "client.lastName" = "姓氏";
 "user.lastName" = "姓氏";
 "clientlist.sortOptions.lastPurchaseDate" = "上次购买日期";
@@ -270,10 +273,10 @@
 "clientPreference.tab.merch" = "商品偏好";
 "clientPreference.page.merch" = "商品偏好";
 "calendar.slots.morning.title" = "Morning";
-"client-lists.sections.personal.title" = "My Lists";
+"client-lists.sections.personal.title" = "我的列表";
 "clientlist.placeholder.listName" = "命名您的新列表";
 "client.nationality" = "国籍";
-"clientlist.filterOptions.nearing10kCY" = "Nearing 10k CY (rolling, no tax)";
+"clientlist.filterOptions.nearing10kCY" = "当年消费接近 10,000 元（滚动累计，不含税费）";
 "client.page.opportunity.title" = "新的机会";
 "opportunity.form.title" = "新的机会";
 "client-list.subtitle.newsletter" = "时事通讯";
@@ -282,8 +285,8 @@
 "outreach.asset-selection.navigationBar.trailing.title" = "下一个";
 "outreach.navigationBar.trailing.title" = "下一个";
 "outreach.template-selection.navigationBar.trailing.title" = "下一个";
-"clientlist.picklist.Next30Days" = "Next 30 Days";
-"clientlist.picklist.Next60Days" = "Next 60 Days";
+"clientlist.picklist.Next30Days" = "未来 30 天";
+"clientlist.picklist.Next60Days" = "未来 60 天";
 "alert-presenter.no-button.title" = "否";
 "typed-value.bool.no" = "否";
 
@@ -292,12 +295,12 @@
 "widgets.kpis.empty.title" = "No KPIs to show";
 "No name" = "无姓名";
 "widgets.news.empty.title" = "No news to show";
-"opportunity.empty.title" = "No opportunity";
+"opportunity.empty.title" = "无机会";
 "client360.notes-and-preferences.empty.title" = "未找到偏好设置";
 "opportunity.product.attributes.selection.empty.title" = "无作品";
 "opportunity.products.title.empty" = "无作品";
-"clientlist.filterOptions.lastContacted" = "Not contacted in the last 30 days";
-"clientlist.picklist.NotContactedWithin" = "Not Contacted Within";
+"clientlist.filterOptions.lastContacted" = "在过去 30 天内未联系";
+"clientlist.picklist.NotContactedWithin" = "不曾联系于：";
 "localizations.not-logged-in.title" = "未登录";
 
 
@@ -309,16 +312,16 @@
 "opportunities.title" = "机会";
 "tab.opportunities.title" = "机会";
 "opportunities.details.title" = "机会详情";
-"opportunity.empty.subtitle" = "Opportunities will appear here when you add them to this client";
-"client360.timeline.filters.opportunity.title" = "Opportunity";
-"client360.timeline.opportunity.title" = "Opportunity";
-"client360.timeline.opportunity-item" = "Opportunity";
+"opportunity.empty.subtitle" = "当您将机会添加到此顾客时，机会将显示在此处";
+"client360.timeline.filters.opportunity.title" = "机会";
+"client360.timeline.opportunity.title" = "机会";
+"client360.timeline.opportunity-item" = "机会";
 "opportunity.name" = "机会名称";
 "opportunity.product.navigationBar.title" = "机会作品";
 "clientlist.transaltionKey.opportunityStage" = "机会阶段";
 "clientlist.translationKey.opportunityStage" = "机会阶段";
 "opprtunity.product.fail" = "机会.作品.失败";
-"clientlist.picklist.OR" = "OR";
+"clientlist.picklist.OR" = "或";
 "appointment.category.Other inquiries" = "Other inquiries";
 "client-list.subtitle.outreach-template" = "联系模板";
 "outreach.languages.navigationBar.title" = "顾客沟通.语言.导航栏";
@@ -334,7 +337,7 @@
 "outreach.toast.error.no-sms-available.title" = "outreach.toast.error.no-sms-available.title";
 "outreach.toast.error.unknown.title" = "outreach.toast.error.unknown.title";
 "outreach.toast.success.title" = "outreach.toast.success.title";
-"homepage.widget.kpi.outreachKpi" = "Outreaches";
+"homepage.widget.kpi.outreachKpi" = "沟通总览";
 
 "payment-information.pay-by-link.title" = "通过链接付款";
 "client.section.personal" = "个人";
@@ -345,7 +348,7 @@
 "client.phoneType" = "电话号码类型";
 "outreach.message.heading.subtitle" = "请确保您的消息用语礼貌";
 "client.addressPostalCode" = "邮政编码";
-"clientlist.picklist.Potential" = "Potential";
+"clientlist.picklist.Potential" = "潜力";
 "transaction.price" = "价格";
 "client.label.primary" = "基本的";
 "client.primaryAddress" = "主要地址";
@@ -361,18 +364,18 @@
 "clientPreference.page.profession" = "职业";
 "clientPreference.tab.professions" = "职业";
 "client.pronoun" = "称呼";
-"clientlist.picklist.PY" = "PY";
-"clientlist.picklist.PY12MonthSpend" = "PY 12 Month Spend";
+"clientlist.picklist.PY" = "前一年度";
+"clientlist.picklist.PY12MonthSpend" = "前一年度 12 个月消费";
 "client.usprior12MonthsNet" = "上一年 (PY) 消费情况";
 "opportunities.product.quantity" = "数量";
-"outreach.template-selection.reason.form.title" = "Reason";
-"clientlist.filterOptions.lastTransactionDate" = "Recently Purchased (Last 30 days)";
-"dashboards.toast.refresh-started" = "Refresh may take a while, you will be notified once refreshing finishes";
-"dashboards.toast.refresh-failed" = "Refreshing dashboards failed";
+"outreach.template-selection.reason.form.title" = "原因";
+"clientlist.filterOptions.lastTransactionDate" = "最近购买（最近 30 天）";
+"dashboards.toast.refresh-started" = "刷新可能需要一段时间，刷新完成后您将收到通知";
+"dashboards.toast.refresh-failed" = "刷新面板失败";
 "client.addressRegionState" = "地区/州";
-"widgets.appointments.buttons.retry.text" = "Retry";
-"widgets.kpi.buttons.retry.label" = "Retry";
-"widgets.news.buttons.retry.label" = "Retry";
+"widgets.appointments.buttons.retry.text" = "重试";
+"widgets.kpi.buttons.retry.label" = "重试";
+"widgets.news.buttons.retry.label" = "重试";
 "clientPreference.ringSize" = "戒指尺寸";
 "opportunity.product.details.sales.price.title" = "销售价格";
 "client.salutation" = "称谓";
@@ -384,9 +387,9 @@
 "add-product.scan.product.title" = "扫描作品";
 "clientlist.transaltionKey.searchByKeyword" = "按关键字搜索";
 "clientlist.translationKey.searchByKeyword" = "按关键字搜索";
-"home.navigation-bar.search.placeholder.title" = "Search Clients";
+"home.navigation-bar.search.placeholder.title" = "搜索顾客";
 "add-product.search.placeholder" = "搜索 SKU";
-"widgets.appointments.see-all.title" = "See All";
+"widgets.appointments.see-all.title" = "查看所有";
 "client.addressCountry.placeholder" = "选择地址所在国家/地区";
 "client.addressType.placeholder" = "选择地址类型";
 
@@ -431,8 +434,8 @@
 "clientPreference.page.specialDate" = "特殊日期";
 "clientPreference.section.specialDates" = "特殊日期";
 "opportunity.stage" = "阶段";
-"widgets.appointments.empty.subtitle" = "Start creating appointments";
-"filter-form.field.startdate.title" = "Start Date";
+"widgets.appointments.empty.subtitle" = "开始创建预约";
+"filter-form.field.startdate.title" = "开始日期";
 "clientlist.transaltionKey.state" = "州";
 "clientlist.translationKey.state" = "州";
 
@@ -449,7 +452,7 @@
 "template-selection.empty.subtitle" = "模板-选择.空.标题";
 "template-selection.empty.title" = "模板-选择.空";
 "clientPreference.section.specialDates.description" = "对顾客重要的日期。";
-"widgets.appointments.empty.title" = "There are no appointments to show";
+"widgets.appointments.empty.title" = "没有可显示的预约";
 "client360.notes-and-preferences.empty.subtitle" = "这部分没有偏好设置。如果您需要，您可以添加部分偏好设置。";
 "clientPreference.section.holiday.description" = "这些是我们所知道的庆祝节日";
 "timeline-client-event.fields.time.title" = "时间";
@@ -466,7 +469,7 @@
 "clientlist.sectionTitle.Segment10K" = "追踪 10,000 名顾客";
 "clientlist.transaltionKey.transactionAmount" = "交易金额";
 "clientlist.translationKey.transactionAmount" = "交易金额";
-"client360.transactions.title" = "Transaction Details";
+"client360.transactions.title" = "交易详情";
 "clientlist.transaltionKey.type" = "类型";
 "clientlist.translationKey.type" = "类型";
 "clientPreference.type" = "类型";
@@ -474,18 +477,18 @@
 "client.dateUnassigned" = "未分配";
 "client.unassigned" = "未分配";
 "clientlist.filterOptions.unassigned" = "未分配";
-"clientlist.picklist.Unchecked" = "Unchecked";
+"clientlist.picklist.Unchecked" = "未确认";
 "Unsupported interaction type" = "若干筛选器";
 "home.widgets.appointments.title" = "即将开始";
 "opprtunity.update.success" = "成功更新机会";
 "client360.notes-and-preferences.update.success" = "已成功更新偏好设置";
 "outreach.template-selection.heading.subtitle" = "是否使用模板任选";
 "outreach.template-selection.heading.subtitle" = "是否使用模板任选";
-"settings.fields.version.title" = "Version";
-"settings.fields.versions.title" = "Version";
-"appointment.type.VirtualAppointment" = "Virtual";
-"appointment.type.Virtual Appointment" = "Virtual Appointment";
-"home.widgets.news.title" = "What's New in Brilliance?";
+"settings.fields.version.title" = "版本";
+"settings.fields.versions.title" = "版本";
+"appointment.type.VirtualAppointment" = "线上预约";
+"appointment.type.Virtual Appointment" = "线上预约";
+"home.widgets.news.title" = "Brilliance 新功能";
 "clientPreference.additionalInfo.warning" = "填写此部分时，请注意，当您提及个人时，他们可能会阅读此部分。您的评论不得超出恰当范围、攻击他人，或包含敏感信息，如健康、性取向信息等…… 如果您还有任何问题，请联系您的经理。";
 "opportunity.description.placeholder" = "在此处填写您的评论";
 "timeline-client-event.fields.comment.placeholder" = "在此处填写您的评论";
@@ -495,7 +498,7 @@
 "typed-value.bool.yes" = "是";
 
 "widgets.kpis.empty.subtitle" = "You have no stats currently";
-"home.widgets.kpis.title" = "Your last %@ days activity";
+"home.widgets.kpis.title" = "您最近 %@ 天的活动";
 "clientlist.transaltionKey.zipCode" = "邮政编码";
 "clientlist.translationKey.zipCode" = "邮政编码";
 /* The title of a destructive styled button in the alert presented after a tap on the not attended button in the detail of an appointment */
@@ -512,3 +515,10 @@
 "appointment-details.attendance.description.label" = "Did the client show up to the appointment?";
 /* The title of a button in the detail of an appointment that set the appointment as attended */
 "appointment-details.appointment-attended.button.label" = "Yes";
+"client360.actions.notes-and-preferences.title" = "顾客360.计划.注释和喜好";
+"client360.notes-and-preferences.navigationBar.title" = "顾客360.计划.注释和喜好.导航栏";
+"client-list.create-dynamic-list.button.title" = "顾客列表，创建动态顾客列表按钮";
+"client-list.create-list.button.title" = "顾客列表，创建列表按钮";
+"client-list.create-static-list.button.title" = "顾客列表，创建静态顾客列表按钮";
+
+"client.label.criticalcommnet" = "Critical Comments";

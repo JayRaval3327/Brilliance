@@ -1,24 +1,21 @@
-
-
-
 "sort.ascending.title" = "%@（昇順）";
 "sort.descending.title" = "%@（降順）";
 "outreach.template-selection.navigationBar.title" = "1／3";
-"clientlist.sortOptions.10kSpend" = "10k (rolling, excl tax)";
-"homepage.widget.kpi.purchasingClientKpi" = "10K Clients";
+"clientlist.sortOptions.10kSpend" = "10k（累計、税別）";
+"homepage.widget.kpi.purchasingClientKpi" = "10Kクライアント";
 "clientlist.filterOptions.CY10k" = "10k CY (rolling, no tax)";
 "clientlist.filterOptions.PY10k" = "10k PY (rolling, no tax)";
 "outreach.message.form.navigationBar.title" = "2／3";
 "outreach.asset-selection.navigationBar.title" = "3／3";
 "clientlist.sortOptions.36MonthSpend" = "36か月累計";
-"clientlist.picklist.36MonthSpendLevel" = "36 Month Spend Level";
+"clientlist.picklist.36MonthSpendLevel" = "36か月累計レベル";
 "client.is10K" = "10K達成";
 "opprtunity-details.add.product.button.title" = "追加";
 "asset-selection.header.title" = "画像素材を追加する";
 "opportunity.name.placeholder" = "販売機会名を入力";
 "notes-and-preferences.sections.buttons.add-preference.title" = "新規に追加する";
 "client360.notes-and-preferences.empty.button.title" = "新規メモを追加する";
-"opportunity.empty.button.title" = "Add opportunity";
+"opportunity.empty.button.title" = "販売機会を追加";
 "add-product.title" = "商品を追加";
 "asset-selection.header.subtitle" = "任意の画像をメッセージに追加する";
 "clients.actions.addToAddressBook.title" = "クライアントブックに追加する";
@@ -35,12 +32,12 @@
 "header.advisorName" = "CA";
 "calendar.slots.afternoon.title" = "Afternoon";
 "opportunity.amount" = "金額";
-"clientlist.picklist.AND" = "AND";
+"clientlist.picklist.AND" = "および";
 "client.anniversary" = "記念日";
 "clientPreference.section.additionalInfoDescription" = "お客様に提供できるエクスペリエンスを向上させる補足情報";
-"client360.timeline.consultation.title" = "Appointment";
+"client360.timeline.consultation.title" = "アポイントメント";
 
-"homepage.widget.kpi.appointmentKpi" = "Appointments";
+"homepage.widget.kpi.appointmentKpi" = "アポイントメント";
 "opprtunity-details.alert.delete-confirmation.message" = "この商談を削除してもよろしいですか？";
 "client360.notes-and-preferences.form.alert.delete-confirmation.message" = "このメモを削除しますか？";
 "opprtunity-details.product.alert.delete-confirmation.message" = "この商品を削除してもよろしいですか？";
@@ -53,7 +50,7 @@
 "client.billingState" = "請求先の都道府県";
 "client.billingStreet" = "請求先の番地";
 "client.birthdate" = "生年月日";
-"client-awareness.book-appointment.navigation.title" = "Book an Appointment";
+"client-awareness.book-appointment.navigation.title" = "アポイントメントを予約する";
 "dashboards.opportunity.closedate.plural" = "締切日まで";
 "add-product.navigationBar.leading.title" = "キャンセルする";
 "jewelry.filter.button.cancel.title" = "キャンセル";
@@ -65,8 +62,8 @@
 
 
 "client-list.subtitle.cart" = "カート";
-"appointment.category.Celebration" = "Celebration";
-"clientlist.picklist.Checked" = "Checked";
+"appointment.category.Celebration" = "お祝い";
+"clientlist.picklist.Checked" = "確認済み";
 "client.gender.placeholder" = "性別を選択";
 "client.addressCity" = "市区郡";
 "clientlist.transaltionKey.city" = "市区郡";
@@ -104,23 +101,23 @@
 "client.section.contactAddress" = "連絡先住所";
 "client.section.contact" = "コンタクト情報";
 "client.section.contactPhone" = "連絡先電話";
-"clientlist.filterOptions.contactable" = "contactable";
+"clientlist.filterOptions.contactable" = "連絡可能";
 "clientlist.transaltionKey.wasCICCompleted" = "「アウトリーチ不可」を除く";
 "clientlist.translationKey.wasCICCompleted" = "「アウトリーチ不可」を除く";
-"clientlist.picklist.ContactedWithin" = "Contacted Within";
+"clientlist.picklist.ContactedWithin" = "以下の日数内に連絡済み";
 
 "clientlist.transaltionKey.country" = "国";
 "client360.notes-and-preferences.create.success" = "メモを作成しました";
 "clientPreference.tab.criticalComments" = "Critical Comments";
-"clientlist.picklist.CY" = "CY";
-"clientlist.picklist.CY12MonthSpend" = "CY 12 Month Spend";
+"clientlist.picklist.CY" = "本年度";
+"clientlist.picklist.CY12MonthSpend" = "12ヶ月累計";
 "client.us12MonthAmount" = "本年度累計購入額";
-"clientlist.picklist.CYYTDSpend" = "CY YTD Spend";
+"clientlist.picklist.CYYTDSpend" = "今年度YTD";
 "theme.appearance.dark" = "ダーク";
-"dashboards.toast.refresh-finished" = "Dashboards have been refreshed";
+"dashboards.toast.refresh-finished" = "ダッシュボードが更新されました";
 "clientPreference.date" = "日付";
 "timeline-client-event.fields.date.title" = "日付";
-"clientlist.sortOptions.dateOfLastContact" = "Date of Last Contact";
+"clientlist.sortOptions.dateOfLastContact" = "最終連絡日";
 "clientPreference.tab.dates" = "特別な日";
 "client360.notes-and-preferences.form.alert.delete-confirmation.button.title" = "削除";
 "opprtunity-details.alert.delete-confirmation.button.title" = "削除";
@@ -156,7 +153,7 @@
 "client.email" = "Eメールアドレス";
 "client.emailType" = "Eメールタイプ";
 "client.employeeNumber" = "従業員番号";
-"filter-form.field.enddate.title" = "End Date";
+"filter-form.field.enddate.title" = "終了日";
 "clientlist.transaltionKey.enterNumberofTransactions" = "取引件数を入力";
 "clientlist.translationKey.enterNumberofTransactions" = "取引件数を入力";
 "client.address2.placeholder" = "住所を入力（追加行）";
@@ -164,7 +161,7 @@
 "client.birthdate.placeholder" = "生年月日を入力";
 "client.addressCity.placeholder" = "市区郡を入力";
 "clientlist.placeholder.enterCity" = "市区郡を入力";
-"opportunity.closeDate.placeholder" = "Enter close date";
+"opportunity.closeDate.placeholder" = "クローズ日を入力する";
 "clientPreference.comments.placeholder" = "コメントを入力";
 "clientPreference.date.placeholder" = "日付を入力";
 "clientlist.placeholder.days" = "日数を入力...";
@@ -198,7 +195,7 @@
 "opprtunity.delete.fail" = "商談を削除できませんでした";
 "opprtunity.delete.product.fail" = "商談商品を削除できませんでした";
 "client360.notes-and-preferences.form.toast.error.title" = "メモを削除できませんでした";
-"jewelry.filter.title" = "Filter";
+"jewelry.filter.title" = "絞り込み";
 "client.firstName" = "名";
 "user.firstName" = "名";
 "clientlist.transaltionKey.from" = "開始";
@@ -213,10 +210,10 @@
 "clientlist.sectionTitle.General" = "一般";
 "general.value-copied.success.title" = "general.value-copied.success.title";
 "general-server-error" = "サーバーエラー";
-"clientlist.picklist.HasInfo" = "Has Info";
-"clientlist.picklist.HasNoInfo" = "Has No Info";
+"clientlist.picklist.HasInfo" = "情報あり";
+"clientlist.picklist.HasNoInfo" = "情報なし";
 "widgets.news.empty.subtitle" = "Here you will see the latest news";
-"home.title" = "Hi, %@";
+"home.title" = "こんにちは、%@";
 "clientPreference.page.holidays" = "行事・祝日等";
 "clientPreference.section.holiday" = "行事・祝日等";
 "home.navigationBar.title" = "ホーム";
@@ -233,7 +230,7 @@
 "clientlist.translationKey.includeYearInDate" = "月日のみではなく年も指定";
 "clientlist.transaltionKey.includeAllClients" = "最終販売担当のお客様を含める";
 "user.information" = "情報";
-"appointment.type.In-Store Appointment" = "In-Store Appointment";
+"appointment.type.In-Store Appointment" = "ブティック アポイントメント";
 "clientPreference.page.interests" = "趣味・関心事";
 "clientPreference.tab.interests" = "趣味・関心事";
 "appointment.category.Jewelry & Watches" = "Jewelry & Watches";
@@ -244,7 +241,7 @@
 "client-list.subtitle.last-contact-date" = "最終コンタクト日";
 "header.lastContacted" = "最終コンタクト日";
 "clientlist.sectionTitle.LastContacted" = "最終コンタクト日";
-"client-list.header.description.last-modified" = "Last modified on %@";
+"client-list.header.description.last-modified" = "最終変更日：%@";
 "client.lastName" = "姓";
 "user.lastName" = "姓";
 "clientlist.sortOptions.lastPurchaseDate" = "最終購入日";
@@ -273,10 +270,10 @@
 "clientPreference.tab.merch" = "商品趣向";
 "clientPreference.page.merch" = "商品趣向";
 "calendar.slots.morning.title" = "Morning";
-"client-lists.sections.personal.title" = "My Lists";
+"client-lists.sections.personal.title" = "マイリスト";
 "clientlist.placeholder.listName" = "新規リストに名前を付ける";
 "client.nationality" = "国籍";
-"clientlist.filterOptions.nearing10kCY" = "Nearing 10k CY (rolling, no tax)";
+"clientlist.filterOptions.nearing10kCY" = "もうすぐ本年度10k達成（累計、税抜）";
 "client.page.opportunity.title" = "新規販売機会";
 "opportunity.form.title" = "新規商談";
 "client-list.subtitle.newsletter" = "ニュースレター";
@@ -285,8 +282,8 @@
 "outreach.asset-selection.navigationBar.trailing.title" = "次へ";
 "outreach.navigationBar.trailing.title" = "次へ";
 "outreach.template-selection.navigationBar.trailing.title" = "次へ";
-"clientlist.picklist.Next30Days" = "Next 30 Days";
-"clientlist.picklist.Next60Days" = "Next 60 Days";
+"clientlist.picklist.Next30Days" = "今後30日間";
+"clientlist.picklist.Next60Days" = "今後60日間";
 "alert-presenter.no-button.title" = "いいえ";
 "typed-value.bool.no" = "いいえ";
 
@@ -295,12 +292,12 @@
 "widgets.kpis.empty.title" = "No KPIs to show";
 "No name" = "名前なし";
 "widgets.news.empty.title" = "No news to show";
-"opportunity.empty.title" = "No opportunity";
+"opportunity.empty.title" = "販売機会なし";
 "client360.notes-and-preferences.empty.title" = "メモが見つかりません";
 "opportunity.product.attributes.selection.empty.title" = "商品なし";
 "opportunity.products.title.empty" = "商品なし";
-"clientlist.filterOptions.lastContacted" = "Not contacted in the last 30 days";
-"clientlist.picklist.NotContactedWithin" = "Not Contacted Within";
+"clientlist.filterOptions.lastContacted" = "過去30日間連絡せず";
+"clientlist.picklist.NotContactedWithin" = "以下の日数内に連絡せず";
 "localizations.not-logged-in.title" = "ログインしていません";
 
 
@@ -312,7 +309,7 @@
 "opportunities.title" = "商談";
 "tab.opportunities.title" = "商談";
 "opportunities.details.title" = "商談の詳細";
-"opportunity.empty.subtitle" = "Opportunities will appear here when you add them to this client";
+"opportunity.empty.subtitle" = "このクライアントに販売機会を追加すると、ここに表示されます";
 "client360.timeline.filters.opportunity.title" = "販売機会";
 "client360.timeline.opportunity.title" = "販売機会";
 "client360.timeline.opportunity-item" = "販売機会";
@@ -321,7 +318,7 @@
 "clientlist.transaltionKey.opportunityStage" = "ステータス";
 "clientlist.translationKey.opportunityStage" = "ステータス";
 "opprtunity.product.fail" = "opprtunity.product.fail";
-"clientlist.picklist.OR" = "OR";
+"clientlist.picklist.OR" = "または";
 "appointment.category.Other inquiries" = "Other inquiries";
 "client-list.subtitle.outreach-template" = "アウトリーチ テンプレート";
 "outreach.languages.navigationBar.title" = "outreach.languages.navigationBar.title";
@@ -337,7 +334,7 @@
 "outreach.toast.error.no-sms-available.title" = "outreach.toast.error.no-sms-available.title";
 "outreach.toast.error.unknown.title" = "outreach.toast.error.unknown.title";
 "outreach.toast.success.title" = "outreach.toast.success.title";
-"homepage.widget.kpi.outreachKpi" = "Outreaches";
+"homepage.widget.kpi.outreachKpi" = "アウトリーチ";
 
 "payment-information.pay-by-link.title" = "決済リンク";
 "client.section.personal" = "プロフィール";
@@ -348,7 +345,7 @@
 "client.phoneType" = "電話タイプ";
 "outreach.message.heading.subtitle" = "送信するメッセージの内容を確認してください";
 "client.addressPostalCode" = "郵便番号";
-"clientlist.picklist.Potential" = "Potential";
+"clientlist.picklist.Potential" = "ポテンシャル";
 "transaction.price" = "価格";
 "client.label.primary" = "プライマリ";
 "client.primaryAddress" = "住所（メイン）";
@@ -364,18 +361,18 @@
 "clientPreference.page.profession" = "職業";
 "clientPreference.tab.professions" = "職業";
 "client.pronoun" = "代名詞";
-"clientlist.picklist.PY" = "PY";
-"clientlist.picklist.PY12MonthSpend" = "PY 12 Month Spend";
+"clientlist.picklist.PY" = "前年度";
+"clientlist.picklist.PY12MonthSpend" = "前年の12ヶ月累計";
 "client.usprior12MonthsNet" = "前年の12ヶ月累計";
 "opportunities.product.quantity" = "数量";
-"outreach.template-selection.reason.form.title" = "Reason";
-"clientlist.filterOptions.lastTransactionDate" = "Recently Purchased (Last 30 days)";
-"dashboards.toast.refresh-started" = "Refresh may take a while, you will be notified once refreshing finishes";
-"dashboards.toast.refresh-failed" = "Refreshing dashboards failed";
+"outreach.template-selection.reason.form.title" = "理由";
+"clientlist.filterOptions.lastTransactionDate" = "最近購入あり（過去30日間）";
+"dashboards.toast.refresh-started" = "更新には時間がかかる場合があります。更新が完了次第、通知されます";
+"dashboards.toast.refresh-failed" = "ダッシュボードの更新に失敗しました";
 "client.addressRegionState" = "都道府県";
-"widgets.appointments.buttons.retry.text" = "Retry";
-"widgets.kpi.buttons.retry.label" = "Retry";
-"widgets.news.buttons.retry.label" = "Retry";
+"widgets.appointments.buttons.retry.text" = "リトライ";
+"widgets.kpi.buttons.retry.label" = "リトライ";
+"widgets.news.buttons.retry.label" = "リトライ";
 "clientPreference.ringSize" = "リングサイズ";
 "opportunity.product.details.sales.price.title" = "販売価格";
 "client.salutation" = "敬称";
@@ -387,9 +384,9 @@
 "add-product.scan.product.title" = "バーコードをスキャン";
 "clientlist.transaltionKey.searchByKeyword" = "キーワードで検索";
 "clientlist.translationKey.searchByKeyword" = "キーワードで検索";
-"home.navigation-bar.search.placeholder.title" = "Search Clients";
+"home.navigation-bar.search.placeholder.title" = "クライアントを検索";
 "add-product.search.placeholder" = "SKUを入力し、エンター";
-"widgets.appointments.see-all.title" = "See All";
+"widgets.appointments.see-all.title" = "すべて見る";
 "client.addressCountry.placeholder" = "住所の国を選択";
 "client.addressType.placeholder" = "住所タイプを選択";
 
@@ -434,8 +431,8 @@
 "clientPreference.page.specialDate" = "お客様の特別な日";
 "clientPreference.section.specialDates" = "お客様の特別な日";
 "opportunity.stage" = "ステータス";
-"widgets.appointments.empty.subtitle" = "Start creating appointments";
-"filter-form.field.startdate.title" = "Start Date";
+"widgets.appointments.empty.subtitle" = "アポイントメント作成を開始する";
+"filter-form.field.startdate.title" = "開始日";
 "clientlist.transaltionKey.state" = "都道府県";
 "clientlist.translationKey.state" = "都道府県";
 
@@ -452,7 +449,7 @@
 "template-selection.empty.subtitle" = "template-selection.empty.subtitle";
 "template-selection.empty.title" = "template-selection.empty.title";
 "clientPreference.section.specialDates.description" = "お客様の大切な日";
-"widgets.appointments.empty.title" = "There are no appointments to show";
+"widgets.appointments.empty.title" = "表示するアポイントメントがありません";
 "client360.notes-and-preferences.empty.subtitle" = "このセクションにはメモがありません 必要に応じて追加できます";
 "clientPreference.section.holiday.description" = "お客様の大切な行事・祝日等";
 "timeline-client-event.fields.time.title" = "時刻";
@@ -469,7 +466,7 @@
 "clientlist.sectionTitle.Segment10K" = "10K達成状況";
 "clientlist.transaltionKey.transactionAmount" = "取引金額";
 "clientlist.translationKey.transactionAmount" = "取引金額";
-"client360.transactions.title" = "Transaction Details";
+"client360.transactions.title" = "取引の詳細";
 "clientlist.transaltionKey.type" = "タイプ";
 "clientlist.translationKey.type" = "タイプ";
 "clientPreference.type" = "タイプ";
@@ -477,18 +474,18 @@
 "client.dateUnassigned" = "未割当";
 "client.unassigned" = "未割当";
 "clientlist.filterOptions.unassigned" = "未割当";
-"clientlist.picklist.Unchecked" = "Unchecked";
+"clientlist.picklist.Unchecked" = "未確認";
 "Unsupported interaction type" = "サポートされていないインタラクションタイプ";
 "home.widgets.appointments.title" = "今後の予定";
 "opprtunity.update.success" = "商談が更新されました";
 "client360.notes-and-preferences.update.success" = "メモを更新しました";
 "outreach.template-selection.heading.subtitle" = "テンプレートの使用は任意です";
 "outreach.template-selection.heading.subtitle" = "テンプレートの使用は任意です";
-"settings.fields.version.title" = "Version";
-"settings.fields.versions.title" = "Version";
-"appointment.type.VirtualAppointment" = "Virtual";
-"appointment.type.Virtual Appointment" = "Virtual Appointment";
-"home.widgets.news.title" = "What's New in Brilliance?";
+"settings.fields.version.title" = "バージョン";
+"settings.fields.versions.title" = "バージョン";
+"appointment.type.VirtualAppointment" = "バーチャル アポイントメント";
+"appointment.type.Virtual Appointment" = "バーチャル アポイントメント";
+"home.widgets.news.title" = "Brillianceの新機能とは？";
 "clientPreference.additionalInfo.warning" = "このセクションに記入した内容は他のユーザーから閲覧可能なため記載事項には留意してください。判断に迷う場合は上長へご相談ください。";
 "opportunity.description.placeholder" = "コメントを入力";
 "timeline-client-event.fields.comment.placeholder" = "コメントを入力";
@@ -498,7 +495,7 @@
 "typed-value.bool.yes" = "はい";
 
 "widgets.kpis.empty.subtitle" = "You have no stats currently";
-"home.widgets.kpis.title" = "Your last %@ days activity";
+"home.widgets.kpis.title" = "過去７日間のアクション";
 "clientlist.transaltionKey.zipCode" = "郵便番号";
 "clientlist.translationKey.zipCode" = "郵便番号";
 /* The title of a destructive styled button in the alert presented after a tap on the not attended button in the detail of an appointment */
@@ -515,3 +512,6 @@
 "appointment-details.attendance.description.label" = "Did the client show up to the appointment?";
 /* The title of a button in the detail of an appointment that set the appointment as attended */
 "appointment-details.appointment-attended.button.label" = "Yes";
+"client360.actions.notes-and-preferences.title" = "備考メモ";
+
+"client.label.criticalcommnet" = "Critical Comments";

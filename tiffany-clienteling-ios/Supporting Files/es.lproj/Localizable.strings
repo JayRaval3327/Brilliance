@@ -4,21 +4,21 @@
 "sort.ascending.title" = "%@ (ascendente)";
 "sort.descending.title" = "%@ (descendente)";
 "outreach.template-selection.navigationBar.title" = "1 de 3";
-"clientlist.sortOptions.10kSpend" = "10k (rolling, excl tax)";
-"homepage.widget.kpi.purchasingClientKpi" = "10K Clients";
-"clientlist.filterOptions.CY10k" = "10k CY (rolling, no tax)";
-"clientlist.filterOptions.PY10k" = "10k PY (rolling, no tax)";
+"clientlist.sortOptions.10kSpend" = "10K (consecutivo, no incluye impuestos)";
+"homepage.widget.kpi.purchasingClientKpi" = "10K clientes";
+"clientlist.filterOptions.CY10k" = "10K año natural (consecutivo, sin impuestos)";
+"clientlist.filterOptions.PY10k" = "10K año pasado (consecutivo, sin impuestos)";
 "outreach.message.form.navigationBar.title" = "2 de 3";
 "outreach.asset-selection.navigationBar.title" = "3 de 3";
-"clientlist.sortOptions.36MonthSpend" = "36 Month Spend";
-"clientlist.picklist.36MonthSpendLevel" = "36 Month Spend Level";
+"clientlist.sortOptions.36MonthSpend" = "Gasto de 36 meses";
+"clientlist.picklist.36MonthSpendLevel" = "Nivel de gasto de 36 meses";
 "client.is10K" = "Por encima de 10 000";
 "opprtunity-details.add.product.button.title" = "Añadir";
 "asset-selection.header.title" = "Añadir activo";
 "opportunity.name.placeholder" = "Añadir nombre";
 "notes-and-preferences.sections.buttons.add-preference.title" = "Añadir nuevo";
 "client360.notes-and-preferences.empty.button.title" = "Añadir nueva preferencia";
-"opportunity.empty.button.title" = "Add opportunity";
+"opportunity.empty.button.title" = "Agregar oportunidad";
 "add-product.title" = "Añadir producto";
 "asset-selection.header.subtitle" = "Añadir imágenes opcionales a su mensaje";
 "clients.actions.addToAddressBook.title" = "Añadir a mi agenda de clientes";
@@ -35,12 +35,12 @@
 "header.advisorName" = "Asesor";
 "calendar.slots.afternoon.title" = "Afternoon";
 "opportunity.amount" = "Importe";
-"clientlist.picklist.AND" = "AND";
+"clientlist.picklist.AND" = "Y";
 "client.anniversary" = "Aniversario";
 "clientPreference.section.additionalInfoDescription" = "Cualquier información complementaria que pueda mejorar la experiencia que le ofrecemos al cliente.";
-"client360.timeline.consultation.title" = "Appointment";
+"client360.timeline.consultation.title" = "Cita";
 
-"homepage.widget.kpi.appointmentKpi" = "Appointments";
+"homepage.widget.kpi.appointmentKpi" = "Citas";
 "opprtunity-details.alert.delete-confirmation.message" = "¿Seguro que desea eliminar esta oportunidad?";
 "client360.notes-and-preferences.form.alert.delete-confirmation.message" = "¿Seguro que desea eliminar esta preferencia?";
 "opprtunity-details.product.alert.delete-confirmation.message" = "¿Seguro que desea eliminar este producto?";
@@ -53,7 +53,7 @@
 "client.billingState" = "Estado de facturación";
 "client.billingStreet" = "Calle de facturación";
 "client.birthdate" = "Fecha de nacimiento";
-"client-awareness.book-appointment.navigation.title" = "Book an Appointment";
+"client-awareness.book-appointment.navigation.title" = "Programar una cita";
 "dashboards.opportunity.closedate.plural" = "Por fecha de cierre";
 "add-product.navigationBar.leading.title" = "Cancelar";
 "jewelry.filter.button.cancel.title" = "Cancelar";
@@ -65,8 +65,8 @@
 
 
 "client-list.subtitle.cart" = "Carrito";
-"appointment.category.Celebration" = "Celebration";
-"clientlist.picklist.Checked" = "Checked";
+"appointment.category.Celebration" = "Celebración";
+"clientlist.picklist.Checked" = "Verificado";
 "client.gender.placeholder" = "Elegir el sexo";
 "client.addressCity" = "Ciudad";
 "clientlist.transaltionKey.city" = "Ciudad";
@@ -107,20 +107,20 @@
 "clientlist.filterOptions.contactable" = "contactable";
 "clientlist.transaltionKey.wasCICCompleted" = "Se puede contactar (Excluir no contactar)";
 "clientlist.translationKey.wasCICCompleted" = "Se puede contactar (Excluir no contactar)";
-"clientlist.picklist.ContactedWithin" = "Contacted Within";
+"clientlist.picklist.ContactedWithin" = "Contactado dentro de";
 
 "clientlist.transaltionKey.country" = "País";
 "client360.notes-and-preferences.create.success" = "Preferencia creada correctamente";
 "clientPreference.tab.criticalComments" = "Critical Comments";
-"clientlist.picklist.CY" = "CY";
-"clientlist.picklist.CY12MonthSpend" = "CY 12 Month Spend";
+"clientlist.picklist.CY" = "Año natural";
+"clientlist.picklist.CY12MonthSpend" = "Gasto de 12 meses por año natural";
 "client.us12MonthAmount" = "Gasto acumulado en el año natural";
-"clientlist.picklist.CYYTDSpend" = "CY YTD Spend";
+"clientlist.picklist.CYYTDSpend" = "Gasto del año natural hasta la fecha";
 "theme.appearance.dark" = "Oscuro";
-"dashboards.toast.refresh-finished" = "Dashboards have been refreshed";
+"dashboards.toast.refresh-finished" = "Se han actualizado los paneles";
 "clientPreference.date" = "Fecha";
 "timeline-client-event.fields.date.title" = "Fecha";
-"clientlist.sortOptions.dateOfLastContact" = "Date of Last Contact";
+"clientlist.sortOptions.dateOfLastContact" = "Fecha del último contacto";
 "clientPreference.tab.dates" = "Fechas";
 "client360.notes-and-preferences.form.alert.delete-confirmation.button.title" = "Eliminar";
 "opprtunity-details.alert.delete-confirmation.button.title" = "Eliminar";
@@ -156,7 +156,7 @@
 "client.email" = "Dirección de correo electrónico";
 "client.emailType" = "Tipo de correo electrónico";
 "client.employeeNumber" = "Número de empleado";
-"filter-form.field.enddate.title" = "End Date";
+"filter-form.field.enddate.title" = "Fecha de finalización";
 "clientlist.transaltionKey.enterNumberofTransactions" = "Introducir n.º de transacciones";
 "clientlist.translationKey.enterNumberofTransactions" = "Introducir n.º de transacciones";
 "client.address2.placeholder" = "Introducir dirección (línea adicional)";
@@ -164,7 +164,7 @@
 "client.birthdate.placeholder" = "Introducir fecha de nacimiento";
 "client.addressCity.placeholder" = "Introducir ciudad";
 "clientlist.placeholder.enterCity" = "Introducir ciudad";
-"opportunity.closeDate.placeholder" = "Enter close date";
+"opportunity.closeDate.placeholder" = "Ingrese la fecha de cierre";
 "clientPreference.comments.placeholder" = "Introducir comentarios";
 "clientPreference.date.placeholder" = "Introducir fecha";
 "clientlist.placeholder.days" = "Introducir días...";
@@ -198,7 +198,7 @@
 "opprtunity.delete.fail" = "Error al eliminar la oportunidad";
 "opprtunity.delete.product.fail" = "Error al eliminar el producto de la oportunidad";
 "client360.notes-and-preferences.form.toast.error.title" = "Error al eliminar la preferencia";
-"jewelry.filter.title" = "Filter";
+"jewelry.filter.title" = "Filtro";
 "client.firstName" = "Nombre";
 "user.firstName" = "Nombre";
 "clientlist.transaltionKey.from" = "Desde";
@@ -213,14 +213,14 @@
 "clientlist.sectionTitle.General" = "General";
 "general.value-copied.success.title" = "general.value-copied.success.title";
 "general-server-error" = "general-server-error";
-"clientlist.picklist.HasInfo" = "Has Info";
-"clientlist.picklist.HasNoInfo" = "Has No Info";
+"clientlist.picklist.HasInfo" = "Tiene información";
+"clientlist.picklist.HasNoInfo" = "No tiene información";
 "widgets.news.empty.subtitle" = "Here you will see the latest news";
-"home.title" = "Hi, %@";
+"home.title" = "Hola, %@";
 "clientPreference.page.holidays" = "Festividades";
 "clientPreference.section.holiday" = "Festividades";
 "home.navigationBar.title" = "Hogar";
-"appointment.category.Home & Accessories" = "Home & Accessories";
+"appointment.category.Home & Accessories" = "Hogar y Accesorios";
 "clientPreference.page.hospitality" = "Hospitalidad";
 "clientPreference.tab.hospitality" = "Hospitalidad";
 "appointment.type.In-StoreAppointment" = "In Store";
@@ -233,10 +233,10 @@
 "clientlist.translationKey.includeYearInDate" = "Incluir el año en la fecha";
 "clientlist.transaltionKey.includeAllClients" = "Incluye todos los clientes a los que he atendido recientemente";
 "user.information" = "Informaciones";
-"appointment.type.In-Store Appointment" = "In-Store Appointment";
+"appointment.type.In-Store Appointment" = "Cita en la boutique";
 "clientPreference.page.interests" = "Intereses";
 "clientPreference.tab.interests" = "Intereses";
-"appointment.category.Jewelry & Watches" = "Jewelry & Watches";
+"appointment.category.Jewelry & Watches" = "Joyas y Relojes";
 "client360.actions.jewelry-box.title" = "Joyero";
 "jewelryBox.title" = "Joyero";
 "jewelry-box.title" = "Joyero";
@@ -244,7 +244,7 @@
 "client-list.subtitle.last-contact-date" = "Última fecha de contacto";
 "header.lastContacted" = "Última fecha de contacto";
 "clientlist.sectionTitle.LastContacted" = "Última fecha de contacto con el cliente";
-"client-list.header.description.last-modified" = "Last modified on %@";
+"client-list.header.description.last-modified" = "Última modificación el %@";
 "client.lastName" = "Apellido";
 "user.lastName" = "Apellido";
 "clientlist.sortOptions.lastPurchaseDate" = "Última fecha de compra";
@@ -262,7 +262,7 @@
 "list.form-field.list-name.title" = "list.form-field.list-name.title";
 "list.form-field.selected-clients.title" = "list.form-field.selected-clients.title";
 "opportunity.lostReason" = "Motivo de la pérdida";
-"appointment.category.Love & Engagement" = "Love & Engagement";
+"appointment.category.Love & Engagement" = "Amor y Compromiso";
 "client.mailingCity" = "Ciudad de la dirección postal";
 "client.mailingCountry" = "País de la dirección postal";
 "client.mailingPostalCode" = "Código postal de la dirección postal";
@@ -273,10 +273,10 @@
 "clientPreference.tab.merch" = "Preferencias de mercancía";
 "clientPreference.page.merch" = "Preferencias de mercancía";
 "calendar.slots.morning.title" = "Morning";
-"client-lists.sections.personal.title" = "My Lists";
+"client-lists.sections.personal.title" = "Mis listas";
 "clientlist.placeholder.listName" = "Nombrar su nueva lista";
 "client.nationality" = "Nacionalidad";
-"clientlist.filterOptions.nearing10kCY" = "Nearing 10k CY (rolling, no tax)";
+"clientlist.filterOptions.nearing10kCY" = "Cerca de 10K en el año natural (consecutivo, sin impuestos)";
 "client.page.opportunity.title" = "Nueva oportunidad";
 "opportunity.form.title" = "Nueva oportunidad";
 "client-list.subtitle.newsletter" = "Boletín informativo";
@@ -285,8 +285,8 @@
 "outreach.asset-selection.navigationBar.trailing.title" = "Siguiente";
 "outreach.navigationBar.trailing.title" = "Siguiente";
 "outreach.template-selection.navigationBar.trailing.title" = "Siguiente";
-"clientlist.picklist.Next30Days" = "Next 30 Days";
-"clientlist.picklist.Next60Days" = "Next 60 Days";
+"clientlist.picklist.Next30Days" = "Próximos 30 días";
+"clientlist.picklist.Next60Days" = "Próximos 60 días";
 "alert-presenter.no-button.title" = "No";
 "typed-value.bool.no" = "No";
 
@@ -295,12 +295,12 @@
 "widgets.kpis.empty.title" = "No KPIs to show";
 "No name" = "Sin nombre";
 "widgets.news.empty.title" = "No news to show";
-"opportunity.empty.title" = "No opportunity";
+"opportunity.empty.title" = "No hay oportunidad";
 "client360.notes-and-preferences.empty.title" = "No se han encontrado preferencias";
 "opportunity.product.attributes.selection.empty.title" = "No hay productos";
 "opportunity.products.title.empty" = "No hay productos";
-"clientlist.filterOptions.lastContacted" = "Not contacted in the last 30 days";
-"clientlist.picklist.NotContactedWithin" = "Not Contacted Within";
+"clientlist.filterOptions.lastContacted" = "No contactado en los últimos 30 días";
+"clientlist.picklist.NotContactedWithin" = "No contactado en";
 "localizations.not-logged-in.title" = "No ha iniciado sesión";
 
 
@@ -312,17 +312,17 @@
 "opportunities.title" = "Oportunidades";
 "tab.opportunities.title" = "Oportunidades";
 "opportunities.details.title" = "Detalles de oportunidades";
-"opportunity.empty.subtitle" = "Opportunities will appear here when you add them to this client";
-"client360.timeline.filters.opportunity.title" = "Opportunity";
-"client360.timeline.opportunity.title" = "Opportunity";
-"client360.timeline.opportunity-item" = "Opportunity";
+"opportunity.empty.subtitle" = "Las oportunidades aparecerán aquí cuando las agregue a este cliente";
+"client360.timeline.filters.opportunity.title" = "Oportunidad";
+"client360.timeline.opportunity.title" = "Oportunidad";
+"client360.timeline.opportunity-item" = "Oportunidad";
 "opportunity.name" = "Nombre de la oportunidad";
 "opportunity.product.navigationBar.title" = "Productos de oportunidad";
 "clientlist.transaltionKey.opportunityStage" = "Fase de la oportunidad";
 "clientlist.translationKey.opportunityStage" = "Fase de la oportunidad";
 "opprtunity.product.fail" = "opprtunity.product.fail";
-"clientlist.picklist.OR" = "OR";
-"appointment.category.Other inquiries" = "Other inquiries";
+"clientlist.picklist.OR" = "O";
+"appointment.category.Other inquiries" = "Otras preguntas";
 "client-list.subtitle.outreach-template" = "Plantilla de contacto";
 "outreach.languages.navigationBar.title" = "outreach.languages.navigationBar.title";
 "outreach.message.input.message.placeholder" = "outreach.message.input.message.placeholder";
@@ -337,7 +337,7 @@
 "outreach.toast.error.no-sms-available.title" = "outreach.toast.error.no-sms-available.title";
 "outreach.toast.error.unknown.title" = "outreach.toast.error.unknown.title";
 "outreach.toast.success.title" = "outreach.toast.success.title";
-"homepage.widget.kpi.outreachKpi" = "Outreaches";
+"homepage.widget.kpi.outreachKpi" = "Relaciones";
 
 "payment-information.pay-by-link.title" = "Pagar por enlace";
 "client.section.personal" = "Personal";
@@ -348,12 +348,12 @@
 "client.phoneType" = "Tipo de número de teléfono";
 "outreach.message.heading.subtitle" = "Asegúrese de que su mensaje sea cortés";
 "client.addressPostalCode" = "Código postal";
-"clientlist.picklist.Potential" = "Potential";
+"clientlist.picklist.Potential" = "Potencial";
 "transaction.price" = "Precio";
 "client.label.primary" = "Primario";
 "client.primaryAddress" = "Dirección principal";
 "opprtunity.add.product.success" = "Producto añadido a la oportunidad correctamente";
-"appointment.category.Product Care & Personalization" = "Product Care & Personalization";
+"appointment.category.Product Care & Personalization" = "Cuidado del producto y Personalizació";
 "client-list.subtitle.product-share" = "Participación de productos";
 "product-list.sort.done.title" = "product-list.sort.done.title";
 "product-list.toolbar.sort.title" = "product-list.toolbar.sort.title";
@@ -364,18 +364,18 @@
 "clientPreference.page.profession" = "Profesión";
 "clientPreference.tab.professions" = "Profesiones";
 "client.pronoun" = "Pronombre";
-"clientlist.picklist.PY" = "PY";
-"clientlist.picklist.PY12MonthSpend" = "PY 12 Month Spend";
+"clientlist.picklist.PY" = "Año pasado";
+"clientlist.picklist.PY12MonthSpend" = "Gasto de 12 meses el año pasado";
 "client.usprior12MonthsNet" = "Gasto acumulado en el año anterior";
 "opportunities.product.quantity" = "Cantidad";
-"outreach.template-selection.reason.form.title" = "Reason";
-"clientlist.filterOptions.lastTransactionDate" = "Recently Purchased (Last 30 days)";
-"dashboards.toast.refresh-started" = "Refresh may take a while, you will be notified once refreshing finishes";
-"dashboards.toast.refresh-failed" = "Refreshing dashboards failed";
+"outreach.template-selection.reason.form.title" = "Motivo";
+"clientlist.filterOptions.lastTransactionDate" = "Comprado recientemente (últimos 30 días)";
+"dashboards.toast.refresh-started" = "La actualización puede tardar un tiempo, se le notificará una vez que esta finalice";
+"dashboards.toast.refresh-failed" = "Error al actualizar los paneles";
 "client.addressRegionState" = "Estado/provincia";
-"widgets.appointments.buttons.retry.text" = "Retry";
-"widgets.kpi.buttons.retry.label" = "Retry";
-"widgets.news.buttons.retry.label" = "Retry";
+"widgets.appointments.buttons.retry.text" = "Rever";
+"widgets.kpi.buttons.retry.label" = "Rever";
+"widgets.news.buttons.retry.label" = "Rever";
 "clientPreference.ringSize" = "Talla de anillo";
 "opportunity.product.details.sales.price.title" = "Precio de venta";
 "client.salutation" = "Tratamiento";
@@ -387,9 +387,9 @@
 "add-product.scan.product.title" = "Escanear producto";
 "clientlist.transaltionKey.searchByKeyword" = "Buscar por palabra clave";
 "clientlist.translationKey.searchByKeyword" = "Buscar por palabra clave";
-"home.navigation-bar.search.placeholder.title" = "Search Clients";
+"home.navigation-bar.search.placeholder.title" = "Buscar clientes";
 "add-product.search.placeholder" = "Buscar SKU";
-"widgets.appointments.see-all.title" = "See All";
+"widgets.appointments.see-all.title" = "Ver todo";
 "client.addressCountry.placeholder" = "Seleccionar el país de la dirección";
 "client.addressType.placeholder" = "Seleccionar tipo de dirección";
 
@@ -434,8 +434,8 @@
 "clientPreference.page.specialDate" = "Fecha especial";
 "clientPreference.section.specialDates" = "Fechas especiales";
 "opportunity.stage" = "Fase";
-"widgets.appointments.empty.subtitle" = "Start creating appointments";
-"filter-form.field.startdate.title" = "Start Date";
+"widgets.appointments.empty.subtitle" = "Comience a crear citas";
+"filter-form.field.startdate.title" = "Fecha de inicio";
 "clientlist.transaltionKey.state" = "Estado";
 "clientlist.translationKey.state" = "Estado";
 
@@ -452,7 +452,7 @@
 "template-selection.empty.subtitle" = "template-selection.empty.subtitle";
 "template-selection.empty.title" = "template-selection.empty.title";
 "clientPreference.section.specialDates.description" = "Las fechas que son importantes para su cliente.";
-"widgets.appointments.empty.title" = "There are no appointments to show";
+"widgets.appointments.empty.title" = "No hay citas para mostrar";
 "client360.notes-and-preferences.empty.subtitle" = "No hay preferencias en esta sección. Si lo desea, puede añadir algunas.";
 "clientPreference.section.holiday.description" = "Estas son las festividades que sabemos que celebra";
 "timeline-client-event.fields.time.title" = "Hora";
@@ -469,7 +469,7 @@
 "clientlist.sectionTitle.Segment10K" = "Hacer seguimiento de 10 000 clientes";
 "clientlist.transaltionKey.transactionAmount" = "Importe de la transacción";
 "clientlist.translationKey.transactionAmount" = "Importe de la transacción";
-"client360.transactions.title" = "Transaction Details";
+"client360.transactions.title" = "Detalles de la transacción";
 "clientlist.transaltionKey.type" = "Tipo";
 "clientlist.translationKey.type" = "Tipo";
 "clientPreference.type" = "Tipo";
@@ -477,18 +477,18 @@
 "client.dateUnassigned" = "Sin asignar";
 "client.unassigned" = "Sin asignar";
 "clientlist.filterOptions.unassigned" = "Sin asignar";
-"clientlist.picklist.Unchecked" = "Unchecked";
-"Unsupported interaction type" = "Unsupported interaction type";
+"clientlist.picklist.Unchecked" = "Sin marcar";
+
 "home.widgets.appointments.title" = "Próximamente";
 "opprtunity.update.success" = "Oportunidad actualizada correctamente";
 "client360.notes-and-preferences.update.success" = "Preferencia actualizada correctamente";
 "outreach.template-selection.heading.subtitle" = "El uso de una plantilla es opcional";
 "outreach.template-selection.heading.subtitle" = "El uso de una plantilla es opcional";
-"settings.fields.version.title" = "Version";
-"settings.fields.versions.title" = "Version";
-"appointment.type.VirtualAppointment" = "Virtual";
-"appointment.type.Virtual Appointment" = "Virtual Appointment";
-"home.widgets.news.title" = "What's New in Brilliance?";
+"settings.fields.version.title" = "Versión";
+"settings.fields.versions.title" = "Versión";
+"appointment.type.VirtualAppointment" = "Cita virtual";
+"appointment.type.Virtual Appointment" = "Cita virtual";
+"home.widgets.news.title" = "¿Qué hay de nuevo en el brillo?";
 "clientPreference.additionalInfo.warning" = "Al rellenar esta sección, cuando se refiera a un individuo, tenga en cuenta que dicha persona tal vez lea esta sección. Su comentario no debe ser inapropiado, ofensivo ni contener información confidencial, como información sobre la salud, la orientación sexual, etc. Si tiene alguna pregunta, póngase en contacto con su superior.";
 "opportunity.description.placeholder" = "Escriba aquí su comentario";
 "timeline-client-event.fields.comment.placeholder" = "Escriba aquí su comentario";
@@ -498,8 +498,17 @@
 "typed-value.bool.yes" = "Sí";
 
 "widgets.kpis.empty.subtitle" = "You have no stats currently";
-"home.widgets.kpis.title" = "Your last %@ days activity";
+"home.widgets.kpis.title" = "Su actividad de los últimos %@ días";
 "clientlist.transaltionKey.zipCode" = "Código postal";
+"clientlist.translationKey.zipCode" = "Código postal";
+
+
+
+
+
+
+"client.label.criticalcommnet" = "Critical Comments";
+
 "clientlist.translationKey.zipCode" = "Código postal";
 /* The title of a destructive styled button in the alert presented after a tap on the not attended button in the detail of an appointment */
 "appointment-details.appointment-not-attended.alert.button.yes" = "Yes";
