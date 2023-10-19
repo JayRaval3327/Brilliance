@@ -23,8 +23,8 @@ import Foundation
 private extension SettingsRoutes {
 
     static func registerSettingsRoute(onto registry: SceneRegistry) {
-        registry.registerScene { (_: SettingsRouteDescriptor) in
-            return SettingsScene()
+        registry.registerScene { (descriptor: SettingsRouteDescriptor) in
+            return SettingsScene(onClose: descriptor.onClose)
         }
     }
 

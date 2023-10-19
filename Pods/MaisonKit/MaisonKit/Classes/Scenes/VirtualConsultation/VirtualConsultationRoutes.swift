@@ -9,12 +9,12 @@ import Foundation
     static func registerRoutes(onto registry: SceneRegistry) {
 
         registry.registerScene { (descriptor: VirtualConsultationLinkRouteDescriptor) in
-            return VirtualConsultationLinkScene(linkID: descriptor.linkID)
+            return VirtualConsultationLinkScene(connectID: descriptor.connectID)
         }
 
         registry.registerScene { (descriptor: VirtualConsultationRouteDescriptor) in
-            return VirtualConsultationScene(onLeave: descriptor.onLeave,
-                                            onFinish: descriptor.onFinish)
+            return VirtualConsultationScene(connectID: descriptor.connectID,
+                                            onLeave: descriptor.onLeave)
         }
     }
 }

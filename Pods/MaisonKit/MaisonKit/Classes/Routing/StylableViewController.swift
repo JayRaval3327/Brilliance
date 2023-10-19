@@ -59,7 +59,7 @@ open class StylableViewController<ChildView: View>: UIViewController, Stylable, 
     func styleNavigationBar(path: StylistIdentifier.Path = "navbar") {
         let backgroundIdentifier = StylistIdentifier("background").within(path).within(self.stylistPath)
         let titleIdentifier = StylistIdentifier("title").within(path).within(self.stylistPath)
-        let largeTitleIdentifier = StylistIdentifier("large-title").within(path).within(self.stylistPath)
+        let largeTitleIdentifier = StylistIdentifier("large/title").within(path).within(self.stylistPath)
         let leftButtonTitleIdentifier = StylistIdentifier("button-icon-left/title").within(path).within(self.stylistPath)
         let leftButtonIconIdentifier = StylistIdentifier("button-icon-left/icon-left").within(path).within(self.stylistPath)
 
@@ -77,8 +77,6 @@ open class StylableViewController<ChildView: View>: UIViewController, Stylable, 
         self.navigationItem.scrollEdgeAppearance = navBarAppearance
     }
 }
-
-extension UIKitStyleContainer: ObservableObject { }
 
 // MARK: - Right Bar button items
 public extension StylableViewController {

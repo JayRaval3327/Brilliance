@@ -4,40 +4,32 @@ import Foundation
 import SwiftUI
 import Combine
 
-/// A widget that displays appointments to use in the home page
-public struct AppointmentsWidget: WidgetDisplayable {
-    private let title: String
-    private let perform: (ActionType) -> Void
-    private let handler: WidgetDataHandler<[AppointmentWidgetItem]>
-    /// Creates a new `AppointmentsWidgetDisplayable`
-    /// - Parameter title: the title text to show above the appointments
-    /// - Parameter perform: a closure with an action to perform
-    /// - Parameter handler: The data handler for this widget.
+/// A widget to display appointments
+public struct AppointmentsWidget {
+
+    private enum Labels {
+        static let numberOfAppointments = MKLocalizedString("appointments.widget.title",
+                                                            comment: "The title for the appointments widget. The placeholder is the number of appointments.")
+    }
+
+    /// The text to show for the appointments widget. If you create this widget with the initialiser that only has appointments, the title will be the number of appointments.
+    public let title: String
+    /// The appointments that will be displayed in the widget. You should keep this to a small number.
+    public let appointments: [AppointmentWidgetItem]
+
+    /// Creates a new `AppointmentsWidget`
+    /// - Parameter title: The text to show for the appointments widget.
+    /// - Parameter appointments: The appointments to display in the widget.
     public init(title: String,
-                perform: @escaping (ActionType) -> Void,
-                handler: WidgetDataHandler<[AppointmentWidgetItem]>) {
+                appointments: [AppointmentWidgetItem]) {
         self.title = title
-        self.perform = perform
-        self.handler = handler
+        self.appointments = appointments
     }
 
-    public func buildWidget() -> some View {
-        AppointmentsWidgetView(title: self.title, dataHandler: self.handler) {
-            self.perform(self.openAppointmentsAction)
-        } onItemTapped: { id in
-            self.perform(self.openAppointmentDetailsAction(appointmentID: id))
-        }
-    }
-
-    private var openAppointmentsAction: ActionType {
-        return .routeDescriptorProvider(routeDescriptorFactory: { _ in
-            AppointmentsRouteDescriptor()
-        }, preferredPresentationStyle: .push)
-    }
-
-    private func openAppointmentDetailsAction(appointmentID: String) -> ActionType {
-        return .routeDescriptorProvider(routeDescriptorFactory: { _ in
-            AppointmentDetailsRouteDescriptor(appointmentID: appointmentID)
-        }, preferredPresentationStyle: .push)
+    /// Creates a new `AppointmentsWidget` with a title that is the number of appointments
+    /// - Parameter appointments: The appointments to display in the widget.
+    public init(appointments: [AppointmentWidgetItem]) {
+        self.title = String(format: Labels.numberOfAppointments, appointments.count)
+        self.appointments = appointments
     }
 }

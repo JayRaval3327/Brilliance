@@ -1,6 +1,8 @@
 //  Copyright © 2023 LVMH. All rights reserved.
 
 import Combine
+import Biodag
+import BambuserLiveShoppingOnetoOne
 
 final class VirtualConsultationViewModel: ObservableObject {
     enum Labels {
@@ -15,27 +17,30 @@ final class VirtualConsultationViewModel: ObservableObject {
     }
 
     private let router: VirtualConsultationRouter
-    private let onLeave: () -> Void
-    private let onFinish: () -> Void
+
     @Published var alertContext: AlertContext?
+    @Inject private var adapter: VirtualConsultationAdapter
+    @Published private(set) var configuration: ResultState<VirtualConsultationConfiguration, ErrorDisplayable> = .waiting
+    let virtualConsultationEvent = PassthroughSubject<BambuserLiveShoppingOnetoOne.AgentEvent, Never>()
+
+    private var cancellables: Set<AnyCancellable> = []
+    let connectID: String
 
     init(router: VirtualConsultationRouter,
-         onLeave: @escaping (() -> Void),
-         onFinish: @escaping (() -> Void)) {
+         connectID: String) {
+        self.connectID = connectID
         self.router = router
-        self.onLeave = onLeave
-        self.onFinish = onFinish
     }
 
-    func presentLeavingConfirmation() {
+    func presentLeavingConfirmation(onConfirm: @escaping () -> Void) {
         let primaryButton = AlertContext.Button(
             title: Labels.cancelAlertButtonTitle,
             style: .default(action: {})
         )
         let secondaryButton = AlertContext.Button(
             title: Labels.leaveSessionAlertButtonTitle,
-            style: .destructive(action: { [weak self] in
-                self?.onLeave()
+            style: .destructive(action: {
+                onConfirm()
             })
         )
         self.alertContext = AlertContext(
@@ -46,8 +51,40 @@ final class VirtualConsultationViewModel: ObservableObject {
         )
     }
 
-    func finishVirtualconsultation() {
-        self.onFinish()
+    func startVirtualConsultation() {
+        self.adapter.getConfiguration()
+            .handleEvents(receiveSubscription: { [weak self] _ in
+                self?.configuration = .loading(nil)
+            })
+            .map(ResultState.fromResult)
+            .sink { [weak self] completion in
+                switch completion {
+                case .failure(let error):
+                    self?.configuration = .failed(ErrorDisplayable(error))
+                case .finished:
+                    break
+                }
+            } receiveValue: { [weak self] result in
+                self?.configuration = result
+            }.store(in: &self.cancellables)
     }
 
+    func getToken(onDone: @escaping (String?) -> Void) {
+        self.adapter.getCurrentIDToken()
+            .sink(receiveCompletion: { completion in
+                switch completion {
+                case .finished:
+                    break
+                case .failure:
+                    onDone(nil)
+                }
+            }, receiveValue: { idToken in
+                onDone(idToken)
+            })
+            .store(in: &self.cancellables)
+    }
+
+    func handleVCEvents(_ event: BambuserLiveShoppingOnetoOne.AgentEvent) {
+        self.virtualConsultationEvent.send(event)
+    }
 }

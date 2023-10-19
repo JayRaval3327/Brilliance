@@ -2,10 +2,10 @@
 
 struct VirtualConsultationLinkScene: Scene {
 
-    private let linkID: String
+    private let connectID: String
 
-    init(linkID: String) {
-        self.linkID = linkID
+    init(connectID: String) {
+        self.connectID = connectID
     }
 
     func createViewController() -> VirtualConsultationLinkViewController {
@@ -14,7 +14,7 @@ struct VirtualConsultationLinkScene: Scene {
 
     func configure(controller: VirtualConsultationLinkViewController,
                    using factory: SceneFactory) {
-        let viewModel = VirtualConsultationLinkViewModel(linkID: self.linkID)
+        let viewModel = VirtualConsultationLinkViewModel(connectID: self.connectID)
         controller.viewModel = viewModel
     }
 }

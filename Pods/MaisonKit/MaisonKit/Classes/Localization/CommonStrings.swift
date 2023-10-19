@@ -11,5 +11,8 @@ public extension Localization {
         /// A convenience to show a "Not available" text. Usually a short string like "N/A".
         public static let notAvailable = MKLocalizedString("general.not-available",
                                                            comment: "Generic text to show when information is not available")
+
+        static let labelFormat = MKLocalizedString("labeled-value.label.format",
+                                                   comment: "The format of a labeled value. In English, this will simply be the value passed in with a colon at the end.")
     }
 }

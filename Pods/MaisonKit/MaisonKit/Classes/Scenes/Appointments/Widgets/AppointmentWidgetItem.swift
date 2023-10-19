@@ -12,8 +12,8 @@ public struct AppointmentWidgetItem: Identifiable {
     public let endTime: Date
     /// The appointment's subtitle
     public let subtitle: String
-    /// The sales advisor's name related to the appointment.
-    public let advisor: String
+    /// The client's name related to the appointment.
+    public let client: String
     /// a tag to display for the appointment
     public let tag: String?
     /// Creates a new `AppointmentWidgetItem`
@@ -22,14 +22,14 @@ public struct AppointmentWidgetItem: Identifiable {
     ///   - startTime: The start time of the appointment.
     ///   - endTime: The end time of the appointment
     ///   - subtitle: The appointment's subtitle
-    ///   - advisor: The sales advisor's name related to the appointment.
-    ///   - tag: a string to display as the tag for the appointment 
-    public init(id: String, startTime: Date, endTime: Date, subtitle: String, advisor: String, tag: String?) {
+    ///   - client: The client's name related to the appointment.
+    ///   - tag: a string to display as the tag for the appointment
+    public init(id: String, startTime: Date, endTime: Date, subtitle: String, client: String, tag: String?) {
         self.id = id
         self.startTime = startTime
         self.endTime = endTime
         self.subtitle = subtitle
-        self.advisor = advisor
+        self.client = client
         self.tag = tag
     }
 }

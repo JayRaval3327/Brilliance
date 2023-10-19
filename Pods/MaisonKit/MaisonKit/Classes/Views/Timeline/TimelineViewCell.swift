@@ -94,9 +94,7 @@ struct TimelineViewCell: View {
                 self.buildTitleView()
                 if !self.detail.attributes.isEmpty {
                     Spacer().frame(height: 6)
-                    StylableGroup("info") {
-                        DetailsView(detail: self.detail)
-                    }
+                    DetailsView(detail: self.detail)
                 }
             }.padding(.leading, 14)
                 .padding(.trailing, 12)
@@ -165,7 +163,6 @@ struct TimelineViewCell: View {
 }
 
 private struct DetailsView: View {
-
     private let detail: TimelineDisplayable.Entry.Detail
 
     init(detail: TimelineDisplayable.Entry.Detail) {
@@ -186,11 +183,11 @@ private struct DetailsView: View {
                     }
                     Group {
                         if !attribute.title.isEmpty {
-                            Text(verbatim: attribute.title)
-                                .style("subtitle")
+                            Info(label: String(format: Localization.Strings.labelFormat, attribute.title),
+                                 value: attribute.value.toString())
+                        } else {
+                            Info(value: attribute.value.toString())
                         }
-                        Text(verbatim: attribute.value.toString())
-                            .style("title")
                     }
                     .lineLimit(2)
                     .frame(minHeight: 16)

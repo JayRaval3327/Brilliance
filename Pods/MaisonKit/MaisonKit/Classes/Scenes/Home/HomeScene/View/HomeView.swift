@@ -13,6 +13,9 @@ struct HomeView: View {
 
     public var body: some View {
         ResultStateViewBuilder(result: self.viewModel.result)
+            .setLoadingView {
+                StylableAnimatedView("loading")
+            }
             .buildContent(self.buildMainView)
     }
 

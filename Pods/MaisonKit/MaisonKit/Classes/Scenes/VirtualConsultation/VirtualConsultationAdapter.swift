@@ -24,4 +24,21 @@ public protocol VirtualConsultationAdapter {
     ///   - connectID: the ID of virtual consultation to add information to the interaction
     /// - Returns: A publisher that will return either a result with not data to indicate success or an error
     func createInteraction(interaction: OutreachInteractionCreation, connectID: String) -> VoidResultPublisher
+
+    /// Creates a new connect ID for Virtual Consultation.
+    /// - Parameters:
+    ///   - externalID: Related ID to create a link for. Can be either an client id, an appointment id, or a random string you define.
+    ///   - title: `Optional`. The title of the consultation.
+    ///   - startTime: `Optional`. The date the consultation starts at.
+    ///   - endTime: `Optional`. The date the consultation ends at.
+    /// - Returns: A publisher that will return either a result with a connection ID or an error
+    func createVirtualConsultationConnectID(externalID: String, title: String?, startTime: Date, endTime: Date) -> AnyPublisher<Result<String, ErrorDisplayable>, Error>
+
+    /// Asks for the configs to be used
+    /// - Returns: A publisher that will either succeed with the required information or error
+    func getConfiguration() -> AnyPublisher<Result<VirtualConsultationConfiguration, ErrorDisplayable>, Error>
+
+    /// Asks the adapter to retrive the current connected user token.
+    /// - Returns: A publisher that will return the token as a string or an error.
+    func getCurrentIDToken() -> AnyPublisher<String?, ErrorDisplayable>
 }

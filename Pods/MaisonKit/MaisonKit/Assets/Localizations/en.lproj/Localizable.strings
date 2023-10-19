@@ -225,11 +225,11 @@
 /* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "Your client has not provided a contact channel, you will need to contact them manually.";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
-"client-awareness.view.button-action-row.do-notify.description" = "Continue without notifying the client about their booking.";
+"client-awareness.view.button-action-row.do-notify.description" = "Select and send a message to your client about the changes to the booking.";
 /* The title of a selectable button that is used to notify the client about the appointment changes */
 "client-awareness.view.button-action-row.do-notify.title" = "Notify my client.";
 /* The description of a selectable button that is used to not notify the client about the appointment changes */
-"client-awareness.view.button-action-row.dont-notify.description" = "Select and send a message to your client about the changes to the booking.";
+"client-awareness.view.button-action-row.dont-notify.description" = "Continue without notifying the client about their booking.";
 /* The title of a selectable button that is used to not notify the client about the appointment changes */
 "client-awareness.view.button-action-row.dont-notify.title" = "Do not notify my client.";
 /* The title of the button that is used to validate selection in the screen */
@@ -374,7 +374,7 @@
 "client360.timeline.client-awareness.book-appointment.subtitle" = "Appointment confirmed";
 /* The subtitle to show on the client awareness timeline item for cancel an appointment awareness reason */
 "client360.timeline.client-awareness.cancel-appointment.subtitle" = "Appointment cancelled";
-/* The default title to show on the timeline item for a client awareness event */
+/* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
 "client360.timeline.client-awareness.title" = "Client Awareness";
 /* The default title to show on the timeline item for a consultation invitation */
 "client360.timeline.consultation-invitation.title" = "Consultation invitation";
@@ -560,6 +560,8 @@
 "dashboard.heading.button.title" = "Filter";
 /* The title for the dashboard heading */
 "dashboard.heading.title" = "Dashboard";
+/* The title to display above the KPIs widget */
+"dashboard.widget.title" = "Recent activity";
 /* The error description to present when the device authentication has failed */
 "device-authentication.error.description" = "We need to use the device authentication for performing this action.";
 /* The error title to present when the device authentication has failed */
@@ -678,7 +680,7 @@
 "generic-form.select-client.validation.error.message" = "Invalid value";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "No clients selected";
-/* The default error message to show on a selected clients form field when validation fails */
+/* The default error message to show on selected clients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "Invalid value";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "Invalid value";
@@ -704,6 +706,12 @@
 "home.navigation-bar.search.placeholder.title" = "Search clients";
 /* The title of the home screen */
 "home.navigationBar.title" = "Home";
+/* The error message to show when we want to load a URL but we are unable to */
+"home.widgets.news.error.unable-open-url.message" = "Unable to open this news item";
+/* The text to show above the news widget as a title. */
+"home.widgets.news.title" = "Latest News";
+/* Title for close button in the html screen */
+"html.navigationBar.leading.close.title" = "Done";
 /* this is the title the user will tap to trigger the selection or deselection of every elements in the list */
 "image-filter.select-all.title" = "Select All";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
@@ -794,7 +802,7 @@
 "notifications.permission-modal.not-permitted.title" = "Enable notifications";
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "Open Settings";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
 "notifications.push-notification.appointment-assigned.subtitle" = "You have a new appointment on %1@ at %2@";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-assigned.title" = "An appointment has been assigned to you";
@@ -1210,6 +1218,8 @@
 "settings.logout.alert.message" = "Are you sure you want to log out?";
 /* Title for alert asking user to confirm they want to log out */
 "settings.logout.alert.title" = "Logout?";
+/* Title for close button in the settings screen */
+"settings.navigationBar.leading.close.title" = "Close";
 /* Title for 'Settings' screen */
 "settings.navigationBar.title" = "Settings";
 /* Title for 'My profile' screen in settings */
@@ -1236,6 +1246,24 @@
 "tab.dashboard.title" = "Dashboard";
 /* The tab icon title for Settings */
 "tab.settings.title" = "Settings";
+/* The title to show in the navigation bar for the tasks management scene */
+"tasks.navigationBar.title" = "Tasks";
+/* The section title for overdue tasks in the tasks scene */
+"tasks.ongoing.section.overdue.title" = "Overdue";
+/* The section title for today tasks in the tasks scene */
+"tasks.ongoing.section.today.title" = "Today";
+/* The section title for tomorrow tasks in the tasks scene */
+"tasks.ongoing.section.tomorrow.title" = "Tomorrow";
+/* The section title for upcoming tasks in the tasks scene */
+"tasks.ongoing.section.upcoming.title" = "Upcoming";
+/* The archive tab title in the tasks scene */
+"tasks.tabs.archive.title" = "Archive";
+/* The ongoing tab title in the tasks scene */
+"tasks.tabs.ongoing.title" = "Ongoing";
+/* The client title for task row in the tasks scene */
+"tasks.task-row.client.title" = "Client:";
+/* The due date title for task row in the tasks scene */
+"tasks.task-row.due-date.title" = "Due:";
 /* Empty view subtitle when there are no templates */
 "template-selection.empty.subtitle" = "It seems there are no templates for this language.";
 /* Empty view title when there are no templates */
@@ -1288,7 +1316,7 @@
 "widgets.appointments.empty.subtitle" = "Start creating appointments";
 /* The title to show when there are no appointments in the appointments widget */
 "widgets.appointments.empty.title" = "There are no appointments to show";
-/* Localized time slot description for an appointment item */
+/* Localized time slot description for an appointment item. The first placeholder is the start time and the second one is the end time. */
 "widgets.appointments.item.time-slot-description" = "%1@ - %2@";
 /* The text for the see all button title in appointments widget */
 "widgets.appointments.see-all.title" = "See all";
@@ -1304,4 +1332,3 @@
 "widgets.news.empty.subtitle" = "Here you will see the latest news";
 /* The title to show when there are no articles in the news widget */
 "widgets.news.empty.title" = "No news to show";
-

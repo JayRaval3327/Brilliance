@@ -4592,6 +4592,28 @@ extension Stylist {
                 .background(Color(red: 0.34, green: 0.34, blue: 0.34, opacity: 1))
                 .clipShape(RoundedRectangle(cornerRadius: 4))
         }
+        stylist.addStyle(identifier: "@dark/task-row/background") {
+            $0
+                .background(Color(red: 0.18, green: 0.18, blue: 0.18, opacity: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+        }
+        stylist.addStyle(identifier: "@dark/task-row/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("AvenirNext-Medium", size: 17))
+                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .lineSpacing(3)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "@dark/task-row[completed]/background") {
+            $0
+                .background(Color(red: 0.07, green: 0.07, blue: 0.07, opacity: 1))
+                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Color(red: 0.18, green: 0.18, blue: 0.18, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+        }
         stylist.addStyle(identifier: "@dark/tasks/block[icon-selected]/background") {
             $0
                 .background(Color(red: 0.18, green: 0.18, blue: 0.18, opacity: 1))
@@ -9032,6 +9054,32 @@ extension Stylist {
                 .frame(alignment: .leading)
                 .withTextCase(.none)
         }
+        stylist.addStyle(identifier: "info-label[success]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 15))
+                .foregroundColor(Color(red: 0.42, green: 0.6, blue: 0.04, opacity: 1))
+                .lineSpacing(2)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "info-label[warning]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 15))
+                .foregroundColor(Color(red: 0.88, green: 0.57, blue: 0, opacity: 1))
+                .lineSpacing(2)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "info/background") {
             $0
                 .background(Color(red: 0.95, green: 0.95, blue: 0.95, opacity: 0))
@@ -9083,6 +9131,32 @@ extension Stylist {
                 }
                 .font(Font.custom("SFProDisplay-Semibold", size: 15))
                 .foregroundColor(Color(red: 0.12, green: 0.14, blue: 0.23, opacity: 1))
+                .lineSpacing(2)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "info[success]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 15))
+                .foregroundColor(Color(red: 0.42, green: 0.6, blue: 0.04, opacity: 1))
+                .lineSpacing(2)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "info[warning]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 15))
+                .foregroundColor(Color(red: 0.88, green: 0.57, blue: 0, opacity: 1))
                 .lineSpacing(2)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
@@ -10959,6 +11033,42 @@ extension Stylist {
                 .background(Color(red: 0.91, green: 0.93, blue: 0.95, opacity: 1))
                 .clipShape(RoundedRectangle(cornerRadius: 4))
         }
+        stylist.addStyle(identifier: "tag-secondary/fail/background") {
+            $0
+                .background(Color(red: 0.82, green: 0.04, blue: 0.04, opacity: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 4))
+        }
+        stylist.addStyle(identifier: "tag-secondary/fail/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Medium", size: 11))
+                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .lineSpacing(-1)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.uppercase)
+        }
+        stylist.addStyle(identifier: "tag-secondary/success/background") {
+            $0
+                .background(Color(red: 0.27, green: 0.69, blue: 0.04, opacity: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 4))
+        }
+        stylist.addStyle(identifier: "tag-secondary/success/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Medium", size: 11))
+                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .lineSpacing(-1)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.uppercase)
+        }
         stylist.addStyle(identifier: "tag-secondary/title") {
             $0
                 .styleText { text in
@@ -11261,6 +11371,28 @@ extension Stylist {
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
                 .withTextCase(.uppercase)
+        }
+        stylist.addStyle(identifier: "task-row/background") {
+            $0
+                .background(Color(red: 0.95, green: 0.96, blue: 0.98, opacity: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+        }
+        stylist.addStyle(identifier: "task-row/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("AvenirNext-Medium", size: 17))
+                .foregroundColor(Color(red: 0.13, green: 0.15, blue: 0.23, opacity: 1))
+                .lineSpacing(3)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "task-row[completed]/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Color(red: 0.91, green: 0.93, blue: 0.95, opacity: 1), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
         }
         stylist.addStyle(identifier: "tasks/block[icon-selected]/background") {
             $0
@@ -15303,6 +15435,24 @@ extension UIKitStyleContainer {
                             .backgroundColor(UIColor(red: 0.3393342391304348, green: 0.3393342391304348, blue: 0.3393342391304348, alpha: 1))
                     ]
                 }
+                container.addProperty(identifier: "@dark/task-row/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.1764705882352941, green: 0.1764705882352941, blue: 0.1764705882352941, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "@dark/task-row/title") {
+                    return [
+                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .font(UIFont(name: "AvenirNext-Medium", size: 17)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "@dark/task-row[completed]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.07058823529411765, green: 0.07058823529411765, blue: 0.07058823529411765, alpha: 1))
+                    ]
+                }
                 container.addProperty(identifier: "@dark/tasks/block[icon-selected]/background") {
                     return [
                             .backgroundColor(UIColor(red: 0.1764705882352941, green: 0.1764705882352941, blue: 0.1764705882352941, alpha: 1))
@@ -18614,6 +18764,22 @@ extension UIKitStyleContainer {
                             .kerning(0.2)
                     ]
                 }
+                container.addProperty(identifier: "info-label[success]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.4156862745098039, green: 0.6039215686274509, blue: 0.04313725490196076, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 15)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "info-label[warning]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.8784313725490196, green: 0.5686274509803921, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 15)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
                 container.addProperty(identifier: "info/background") {
                     return [
                             .backgroundColor(UIColor(red: 0.9529411764705882, green: 0.9529411764705882, blue: 0.9529411764705882, alpha: 0))
@@ -18647,6 +18813,22 @@ extension UIKitStyleContainer {
                     return [
                             .textColor(UIColor(red: 0.1235505566000938, green: 0.1434680819511414, blue: 0.2327242195606232, alpha: 1)),
                             .font(UIFont(name: "SFProDisplay-Semibold", size: 15)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "info[success]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.4156862745098039, green: 0.6039215686274509, blue: 0.04313725490196076, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 15)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "info[warning]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.8784313725490196, green: 0.5686274509803921, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 15)!),
                             .textCase(.none),
                             .kerning(0.2)
                     ]
@@ -20053,6 +20235,32 @@ extension UIKitStyleContainer {
                             .backgroundColor(UIColor(red: 0.9058823529411765, green: 0.9254901960784314, blue: 0.9490196078431372, alpha: 1))
                     ]
                 }
+                container.addProperty(identifier: "tag-secondary/fail/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.8156862745098039, green: 0.03529411764705882, blue: 0.03529411764705882, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "tag-secondary/fail/title") {
+                    return [
+                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Medium", size: 11)!),
+                            .textCase(.uppercase),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "tag-secondary/success/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.2745098039215687, green: 0.6941176470588235, blue: 0.03529411764705882, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "tag-secondary/success/title") {
+                    return [
+                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Medium", size: 11)!),
+                            .textCase(.uppercase),
+                            .kerning(0.2)
+                    ]
+                }
                 container.addProperty(identifier: "tag-secondary/title") {
                     return [
                             .textColor(UIColor(red: 0.3158311964556201, green: 0.3359064695705046, blue: 0.4362828351449275, alpha: 1)),
@@ -20280,6 +20488,24 @@ extension UIKitStyleContainer {
                             .font(UIFont(name: "SFProDisplay-Medium", size: 11)!),
                             .textCase(.uppercase),
                             .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "task-row/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.9529411764705882, green: 0.9647058823529412, blue: 0.9764705882352941, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "task-row/title") {
+                    return [
+                            .textColor(UIColor(red: 0.1254901960784314, green: 0.1450980392156863, blue: 0.2313725490196079, alpha: 1)),
+                            .font(UIFont(name: "AvenirNext-Medium", size: 17)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "task-row[completed]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "tasks/block[icon-selected]/background") {
@@ -20826,7 +21052,7 @@ public extension StrokeStyle {
          miterLimit: CGFloat? = nil,
          dash: [CGFloat]? = nil,
          dashPhase: CGFloat? = nil) {
-        self.init(lineWidth: lineWidth ?? 1, 
+        self.init(lineWidth: lineWidth ?? 1,
                   lineCap: lineCap ?? .butt,
                   lineJoin: lineJoin ?? .miter,
                   miterLimit: miterLimit ?? 10,

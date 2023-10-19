@@ -94,7 +94,7 @@
 "appointments.filters.navigation-bar.done.title" = "Готово";
 /* The title for the navigation bar in the filters screen for appointments */
 "appointments.filters.navigation-bar.title" = "Фильтровать встречи";
-/* Unassigned label. this should be displayed when we there is no advisor for the appointment. */
+/* Unassigned label. this should be displayed when there is no advisor for the appointment. */
 "appointments.timeline.appointments-entry.ca-unassigned" = "Не назначено";
 /* Title for the timeline entry detail for category */
 "appointments.timeline.appointments-entry.category.title" = "Категория";
@@ -222,19 +222,19 @@
 "client-awareness.book-appointment.navigation.title" = "Записаться на прием";
 /* The navigation bar title of the client awareness screen for notifing the client after canceling an appointment */
 "client-awareness.cancel-appointment.navigation.title" = "Отменить встречу";
-/* A warning present in a Banner to tell that the user haven't provided an email address */
+/* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "Ваш клиент не предоставил канал для контакта. Вам нужно будет связаться с ним самостоятельно.";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
-"client-awareness.view.button-action-row.do-notify.description" = "Продолжить без уведомления клиента о бронировании.";
+"client-awareness.view.button-action-row.do-notify.description" = "Выберите и отправьте сообщение своему клиенту об изменениях в бронировании.";
 /* The title of a selectable button that is used to notify the client about the appointment changes */
 "client-awareness.view.button-action-row.do-notify.title" = "Уведомить моего клиента.";
 /* The description of a selectable button that is used to not notify the client about the appointment changes */
-"client-awareness.view.button-action-row.dont-notify.description" = "Выберите и отправьте сообщение своему клиенту об изменениях в бронировании.";
+"client-awareness.view.button-action-row.dont-notify.description" = "Продолжить без уведомления клиента о бронировании.";
 /* The title of a selectable button that is used to not notify the client about the appointment changes */
 "client-awareness.view.button-action-row.dont-notify.title" = "Не уведомлять моего клиента.";
 /* The title of the button that is used to validate selection in the screen */
 "client-awareness.view.button.next-screen" = "ДАЛЕЕ";
-/* The title that details the screen function */
+/* The title that details the client awareness function about contacting client when a change is made to their bookings */
 "client-awareness.view.heading.title" = "Уведомление клиента";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "Создать динамический список";
@@ -326,6 +326,8 @@
 "client360.actions.book-appointment.title" = "Записаться на прием";
 /* The title of the notes and preferences button in the client 360 menu */
 "client360.actions.notes-and-preferences.title" = "Примечания и предпочтения";
+/* The title of the client 360 action for sending virtual consultation link through outreach */
+"client360.actions.virtual-consultation-outreach.title" = "Отправить ссылку на виртуальную консультацию";
 /* Title for the contact disabled button in Client 360 view */
 "client360.contact.button-disabled.title" = "Нет каналов связи";
 /* Title for the contact button in Client 360 view */
@@ -374,6 +376,8 @@
 "client360.timeline.client-awareness.cancel-appointment.subtitle" = "Запись отменена";
 /* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
 "client360.timeline.client-awareness.title" = "Информирование клиентов";
+/* The default title to show on the timeline item for a consultation invitation */
+"client360.timeline.consultation-invitation.title" = "Приглашение на консультацию";
 /* The default title to show on the timeline item for a consultation */
 "client360.timeline.consultation.title" = "Консультация";
 /* The type of a consultation that is in-store */
@@ -556,6 +560,8 @@
 "dashboard.heading.button.title" = "Фильтр";
 /* The title for the dashboard heading */
 "dashboard.heading.title" = "Панель управления";
+/* The title to display above the KPIs widget */
+"dashboard.widget.title" = "Недавние действия";
 /* The error description to present when the device authentication has failed */
 "device-authentication.error.description" = "Нам нужно использовать аутентификацию устройства для выполнения этого действия.";
 /* The error title to present when the device authentication has failed */
@@ -674,7 +680,7 @@
 "generic-form.select-client.validation.error.message" = "Неверное значение";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "Клиенты не выбраны";
-/* The default error message to show on a selectedClients form field when validation fails */
+/* The default error message to show on selected clients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "Неверное значение";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "Неверное значение";
@@ -700,6 +706,12 @@
 "home.navigation-bar.search.placeholder.title" = "Поиск клиентов";
 /* The title of the home screen */
 "home.navigationBar.title" = "Главная";
+/* The error message to show when we want to load a URL but we are unable to */
+"home.widgets.news.error.unable-open-url.message" = "Не удается открыть эту новость";
+/* The text to show above the news widget as a title. */
+"home.widgets.news.title" = "Последние новости";
+/* Title for close button in the html screen */
+"html.navigationBar.leading.close.title" = "Сделанный";
 /* this is the title the user will tap to trigger the selection or deselection of every elements in the list */
 "image-filter.select-all.title" = "Выбрать все";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
@@ -1206,6 +1218,8 @@
 "settings.logout.alert.message" = "Вы уверены, что хотите выйти?";
 /* Title for alert asking user to confirm they want to log out */
 "settings.logout.alert.title" = "Выйти?";
+/* Title for close button in the settings screen */
+"settings.navigationBar.leading.close.title" = "Закрывать";
 /* Title for 'Settings' screen */
 "settings.navigationBar.title" = "Настройки";
 /* Title for 'My profile' screen in settings */
@@ -1266,3 +1280,37 @@
 "unassigned-appointments.toolbar.filter.button" = "Фильтры";
 /* A range of two items. The first placeholder is the lower bound and the second is the upper bound. Usually used for time ranges and price ranges. */
 "utilities.range" = "%1$@ - %2$@";
+/* The title of the cancel button in alert to allow user to continue the virtual consulatation */
+"virtual-consultation.leave-alert.button.cancel.title" = "Отменить";
+/* The title of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.button.leave.title" = "Выйти из сеанса";
+/* The message of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.message" = "К сеансу можно повторно присоединиться из временной шкалы клиента или создать и отправить новое приглашение на виртуальную консультацию.";
+/* The title of the confirmation alert to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.title" = "Выйти из сеанса?";
+/* Title for the navigation bar button that leave the consultation */
+"virtual-consultation.navigationBar.leading.leave-button.title" = "Покинуть";
+/* Title for the virtual consulation screen */
+"virtual-consultation.title" = "Виртуальная консультация";
+/* The retry button text for appointment widget */
+"widgets.appointments.buttons.retry.text" = "Повторить попытку";
+/* The subtitle to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.subtitle" = "Начать создавать встречи";
+/* The title to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.title" = "Нет встреч для показа";
+/* Localized time slot description for an appointment item. The first placeholder is the start time and the second one is the end time. */
+"widgets.appointments.item.time-slot-description" = "%1@ - %2@";
+/* The text for the see all button title in appointments widget */
+"widgets.appointments.see-all.title" = "Увидеть все";
+/* Retry button label of the KPI widget */
+"widgets.kpi.buttons.retry.label" = "Повторить попытку";
+/* The subtitle to show when there is no data in the kpi widget */
+"widgets.kpis.empty.subtitle" = "На данный момент у вас нет статистики";
+/* The title to show when there is no data in the kpi widget */
+"widgets.kpis.empty.title" = "Нет KPI для показа";
+/* Retry button label of the news widget */
+"widgets.news.buttons.retry.label" = "Повторить попытку";
+/* The subtitle to show when there are no articles in the news widget */
+"widgets.news.empty.subtitle" = "Здесь вы увидите последние новости";
+/* The title to show when there are no articles in the news widget */
+"widgets.news.empty.title" = "Нет новостей для показа";

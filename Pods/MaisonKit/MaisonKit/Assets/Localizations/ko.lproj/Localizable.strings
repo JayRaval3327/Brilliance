@@ -94,7 +94,7 @@
 "appointments.filters.navigation-bar.done.title" = "완료";
 /* The title for the navigation bar in the filters screen for appointments */
 "appointments.filters.navigation-bar.title" = "약속 필터링";
-/* Unassigned label. this should be displayed when we there is no advisor for the appointment. */
+/* Unassigned label. this should be displayed when there is no advisor for the appointment. */
 "appointments.timeline.appointments-entry.ca-unassigned" = "할당되지 않음";
 /* Title for the timeline entry detail for category */
 "appointments.timeline.appointments-entry.category.title" = "카테고리";
@@ -222,19 +222,19 @@
 "client-awareness.book-appointment.navigation.title" = "약속을 잡다";
 /* The navigation bar title of the client awareness screen for notifing the client after canceling an appointment */
 "client-awareness.cancel-appointment.navigation.title" = "약속 취소";
-/* A warning present in a Banner to tell that the user haven't provided an email address */
+/* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "고객이 연락 채널을 제공하지 않아 직접 연락해야 합니다.";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
-"client-awareness.view.button-action-row.do-notify.description" = "고객에게 예약에 대해 알리지 않고 계속 진행합니다.";
+"client-awareness.view.button-action-row.do-notify.description" = "예약 변경에 대한 메시지를 선택하고 고객에게 전송합니다.";
 /* The title of a selectable button that is used to notify the client about the appointment changes */
 "client-awareness.view.button-action-row.do-notify.title" = "고객에게 알립니다.";
 /* The description of a selectable button that is used to not notify the client about the appointment changes */
-"client-awareness.view.button-action-row.dont-notify.description" = "예약 변경에 대한 메시지를 선택하고 고객에게 전송합니다.";
+"client-awareness.view.button-action-row.dont-notify.description" = "고객에게 예약에 대해 알리지 않고 계속 진행합니다.";
 /* The title of a selectable button that is used to not notify the client about the appointment changes */
 "client-awareness.view.button-action-row.dont-notify.title" = "고객에게 알리지 않습니다.";
 /* The title of the button that is used to validate selection in the screen */
 "client-awareness.view.button.next-screen" = "다음";
-/* The title that details the screen function */
+/* The title that details the client awareness function about contacting client when a change is made to their bookings */
 "client-awareness.view.heading.title" = "고객 알림";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "동적 리스트 만들기";
@@ -326,6 +326,8 @@
 "client360.actions.book-appointment.title" = "예약";
 /* The title of the notes and preferences button in the client 360 menu */
 "client360.actions.notes-and-preferences.title" = "비고 및 선호 사항";
+/* The title of the client 360 action for sending virtual consultation link through outreach */
+"client360.actions.virtual-consultation-outreach.title" = "가상 상담 링크 보내기";
 /* Title for the contact disabled button in Client 360 view */
 "client360.contact.button-disabled.title" = "연락 채널이 없습니다";
 /* Title for the contact button in Client 360 view */
@@ -374,6 +376,8 @@
 "client360.timeline.client-awareness.cancel-appointment.subtitle" = "방문 예약 취소됨";
 /* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
 "client360.timeline.client-awareness.title" = "고객에게 알림";
+/* The default title to show on the timeline item for a consultation invitation */
+"client360.timeline.consultation-invitation.title" = "상담 초대";
 /* The default title to show on the timeline item for a consultation */
 "client360.timeline.consultation.title" = "상담";
 /* The type of a consultation that is in-store */
@@ -556,6 +560,8 @@
 "dashboard.heading.button.title" = "필터";
 /* The title for the dashboard heading */
 "dashboard.heading.title" = "대시보드";
+/* The title to display above the KPIs widget */
+"dashboard.widget.title" = "최근 활동";
 /* The error description to present when the device authentication has failed */
 "device-authentication.error.description" = "이 동작을 수행하려면 기기 인증을 사용해야 합니다.";
 /* The error title to present when the device authentication has failed */
@@ -674,7 +680,7 @@
 "generic-form.select-client.validation.error.message" = "유효하지 않은 값";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "선택한 클라이언트 없음";
-/* The default error message to show on a selectedClients form field when validation fails */
+/* The default error message to show on selected clients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "유효하지 않은 값";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "유효하지 않은 값";
@@ -700,6 +706,12 @@
 "home.navigation-bar.search.placeholder.title" = "고객 검색";
 /* The title of the home screen */
 "home.navigationBar.title" = "홈";
+/* The error message to show when we want to load a URL but we are unable to */
+"home.widgets.news.error.unable-open-url.message" = "이 뉴스 항목을 열 수 없습니다";
+/* The text to show above the news widget as a title. */
+"home.widgets.news.title" = "최신 뉴스";
+/* Title for close button in the html screen */
+"html.navigationBar.leading.close.title" = "완료";
 /* this is the title the user will tap to trigger the selection or deselection of every elements in the list */
 "image-filter.select-all.title" = "모두 선택";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
@@ -1206,6 +1218,8 @@
 "settings.logout.alert.message" = "로그아웃하시겠습니까?";
 /* Title for alert asking user to confirm they want to log out */
 "settings.logout.alert.title" = "로그아웃하시겠습니까?";
+/* Title for close button in the settings screen */
+"settings.navigationBar.leading.close.title" = "닫다";
 /* Title for 'Settings' screen */
 "settings.navigationBar.title" = "설정";
 /* Title for 'My profile' screen in settings */
@@ -1266,3 +1280,37 @@
 "unassigned-appointments.toolbar.filter.button" = "필터";
 /* A range of two items. The first placeholder is the lower bound and the second is the upper bound. Usually used for time ranges and price ranges. */
 "utilities.range" = "%1$@ ~ %2$@";
+/* The title of the cancel button in alert to allow user to continue the virtual consulatation */
+"virtual-consultation.leave-alert.button.cancel.title" = "취소";
+/* The title of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.button.leave.title" = "세션 나가기";
+/* The message of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.message" = "클라이언트 타임라인에서 세션에 다시 참여하거나 새 가상 상담 초대를 만들어 보낼 수 있습니다.";
+/* The title of the confirmation alert to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.title" = "세션에서 나가시겠습니까?";
+/* Title for the navigation bar button that leave the consultation */
+"virtual-consultation.navigationBar.leading.leave-button.title" = "나가기";
+/* Title for the virtual consulation screen */
+"virtual-consultation.title" = "가상 상담";
+/* The retry button text for appointment widget */
+"widgets.appointments.buttons.retry.text" = "다시 해 보다";
+/* The subtitle to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.subtitle" = "약속 만들기 시작";
+/* The title to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.title" = "표시할 약속이 없습니다";
+/* Localized time slot description for an appointment item. The first placeholder is the start time and the second one is the end time. */
+"widgets.appointments.item.time-slot-description" = "%1@ - %2@";
+/* The text for the see all button title in appointments widget */
+"widgets.appointments.see-all.title" = "모두 보기";
+/* Retry button label of the KPI widget */
+"widgets.kpi.buttons.retry.label" = "다시 해 보다";
+/* The subtitle to show when there is no data in the kpi widget */
+"widgets.kpis.empty.subtitle" = "현재 통계가 없습니다";
+/* The title to show when there is no data in the kpi widget */
+"widgets.kpis.empty.title" = "표시할 KPI 없음";
+/* Retry button label of the news widget */
+"widgets.news.buttons.retry.label" = "다시 해 보다";
+/* The subtitle to show when there are no articles in the news widget */
+"widgets.news.empty.subtitle" = "여기에서 최신 뉴스를 볼 수 있습니다";
+/* The title to show when there are no articles in the news widget */
+"widgets.news.empty.title" = "표시할 뉴스 없음";

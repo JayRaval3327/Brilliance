@@ -94,7 +94,7 @@
 "appointments.filters.navigation-bar.done.title" = "Hecho";
 /* The title for the navigation bar in the filters screen for appointments */
 "appointments.filters.navigation-bar.title" = "Filtrar citas";
-/* Unassigned label. this should be displayed when we there is no advisor for the appointment. */
+/* Unassigned label. this should be displayed when there is no advisor for the appointment. */
 "appointments.timeline.appointments-entry.ca-unassigned" = "Sin asignar";
 /* Title for the timeline entry detail for category */
 "appointments.timeline.appointments-entry.category.title" = "Categoría";
@@ -222,19 +222,19 @@
 "client-awareness.book-appointment.navigation.title" = "Reservar una cita";
 /* The navigation bar title of the client awareness screen for notifing the client after canceling an appointment */
 "client-awareness.cancel-appointment.navigation.title" = "Cancelar cita";
-/* A warning present in a Banner to tell that the user haven't provided an email address */
+/* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "Su cliente no ha facilitado ningún canal de contacto. Tendrá que contactar con él manualmente.";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
-"client-awareness.view.button-action-row.do-notify.description" = "Siga sin notificar al cliente sobre su reserva.";
+"client-awareness.view.button-action-row.do-notify.description" = "Seleccione a su cliente y envíele un mensaje acerca de los cambios en la reserva.";
 /* The title of a selectable button that is used to notify the client about the appointment changes */
 "client-awareness.view.button-action-row.do-notify.title" = "Notificar a mi cliente.";
 /* The description of a selectable button that is used to not notify the client about the appointment changes */
-"client-awareness.view.button-action-row.dont-notify.description" = "Seleccione a su cliente y envíele un mensaje acerca de los cambios en la reserva.";
+"client-awareness.view.button-action-row.dont-notify.description" = "Siga sin notificar al cliente sobre su reserva.";
 /* The title of a selectable button that is used to not notify the client about the appointment changes */
 "client-awareness.view.button-action-row.dont-notify.title" = "No notificar a mi cliente.";
 /* The title of the button that is used to validate selection in the screen */
 "client-awareness.view.button.next-screen" = "SIGUIENTE";
-/* The title that details the screen function */
+/* The title that details the client awareness function about contacting client when a change is made to their bookings */
 "client-awareness.view.heading.title" = "Notificación del cliente";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "Crear lista dinámica";
@@ -326,6 +326,8 @@
 "client360.actions.book-appointment.title" = "Reservar una cita";
 /* The title of the notes and preferences button in the client 360 menu */
 "client360.actions.notes-and-preferences.title" = "Notas y preferencias";
+/* The title of the client 360 action for sending virtual consultation link through outreach */
+"client360.actions.virtual-consultation-outreach.title" = "Enviar un enlace para una consulta virtual";
 /* Title for the contact disabled button in Client 360 view */
 "client360.contact.button-disabled.title" = "No hay canales de contacto";
 /* Title for the contact button in Client 360 view */
@@ -374,6 +376,8 @@
 "client360.timeline.client-awareness.cancel-appointment.subtitle" = "Cita cancelada";
 /* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
 "client360.timeline.client-awareness.title" = "Concientización del cliente";
+/* The default title to show on the timeline item for a consultation invitation */
+"client360.timeline.consultation-invitation.title" = "Invitación para una consulta";
 /* The default title to show on the timeline item for a consultation */
 "client360.timeline.consultation.title" = "Consulta";
 /* The type of a consultation that is in-store */
@@ -556,6 +560,8 @@
 "dashboard.heading.button.title" = "Filtrar";
 /* The title for the dashboard heading */
 "dashboard.heading.title" = "Panel";
+/* The title to display above the KPIs widget */
+"dashboard.widget.title" = "Actividad reciente";
 /* The error description to present when the device authentication has failed */
 "device-authentication.error.description" = "Necesitamos utilizar la autenticación del dispositivo para realizar esta acción.";
 /* The error title to present when the device authentication has failed */
@@ -674,7 +680,7 @@
 "generic-form.select-client.validation.error.message" = "Valor no válido";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "No hay clientes seleccionados";
-/* The default error message to show on a selectedClients form field when validation fails */
+/* The default error message to show on selected clients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "Valor no válido";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "Valor no válido";
@@ -700,6 +706,12 @@
 "home.navigation-bar.search.placeholder.title" = "Buscar clientes";
 /* The title of the home screen */
 "home.navigationBar.title" = "Inicio";
+/* The error message to show when we want to load a URL but we are unable to */
+"home.widgets.news.error.unable-open-url.message" = "No se ha podido abrir esta noticia";
+/* The text to show above the news widget as a title. */
+"home.widgets.news.title" = "Últimas noticias";
+/* Title for close button in the html screen */
+"html.navigationBar.leading.close.title" = "Hecho";
 /* this is the title the user will tap to trigger the selection or deselection of every elements in the list */
 "image-filter.select-all.title" = "Seleccionar todo";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
@@ -799,7 +811,7 @@
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "Se le ha asignado una nueva cita para mañana, a las %@.";
 /* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-cancelled.subtitle" = "Su cita en %1@ en %2@ ha sido cancelada";
+"notifications.push-notification.appointment-cancelled.subtitle" = "Se ha cancelado su cita del %1@, a las %2@.";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "Cita cancelada";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
@@ -1206,6 +1218,8 @@
 "settings.logout.alert.message" = "¿Está seguro de que desea cerrar la sesión?";
 /* Title for alert asking user to confirm they want to log out */
 "settings.logout.alert.title" = "¿Cerrar sesión?";
+/* Title for close button in the settings screen */
+"settings.navigationBar.leading.close.title" = "Cerrar";
 /* Title for 'Settings' screen */
 "settings.navigationBar.title" = "Configuración";
 /* Title for 'My profile' screen in settings */
@@ -1266,3 +1280,37 @@
 "unassigned-appointments.toolbar.filter.button" = "Filtros";
 /* A range of two items. The first placeholder is the lower bound and the second is the upper bound. Usually used for time ranges and price ranges. */
 "utilities.range" = "%1$@ - %2$@";
+/* The title of the cancel button in alert to allow user to continue the virtual consulatation */
+"virtual-consultation.leave-alert.button.cancel.title" = "Cancelar";
+/* The title of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.button.leave.title" = "Cerrar sesión";
+/* The message of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.message" = "Puede volver a unirse a la sesión desde la cronología del cliente o enviar una nueva invitación para una consulta virtual.";
+/* The title of the confirmation alert to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.title" = "¿Cerrar sesión?";
+/* Title for the navigation bar button that leave the consultation */
+"virtual-consultation.navigationBar.leading.leave-button.title" = "Salir";
+/* Title for the virtual consulation screen */
+"virtual-consultation.title" = "Consulta virtual";
+/* The retry button text for appointment widget */
+"widgets.appointments.buttons.retry.text" = "Reintentar";
+/* The subtitle to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.subtitle" = "Empezar a crear citas";
+/* The title to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.title" = "No hay ninguna cita que mostrar";
+/* Localized time slot description for an appointment item. The first placeholder is the start time and the second one is the end time. */
+"widgets.appointments.item.time-slot-description" = "%1@ - %2@";
+/* The text for the see all button title in appointments widget */
+"widgets.appointments.see-all.title" = "Ver todo";
+/* Retry button label of the KPI widget */
+"widgets.kpi.buttons.retry.label" = "Reintentar";
+/* The subtitle to show when there is no data in the kpi widget */
+"widgets.kpis.empty.subtitle" = "En estos momentos no tiene ninguna estadística";
+/* The title to show when there is no data in the kpi widget */
+"widgets.kpis.empty.title" = "No hay ningún KPI que mostrar";
+/* Retry button label of the news widget */
+"widgets.news.buttons.retry.label" = "Reintentar";
+/* The subtitle to show when there are no articles in the news widget */
+"widgets.news.empty.subtitle" = "Aquí verá las últimas noticias";
+/* The title to show when there are no articles in the news widget */
+"widgets.news.empty.title" = "No hay ninguna noticia que mostrar";

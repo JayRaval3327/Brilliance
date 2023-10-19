@@ -13,7 +13,7 @@ struct VirtualConsultationLinkView: View {
     var body: some View {
         VStack {
             Text("VirtualConsultationLinkView")
-            Text(self.viewModel.linkID)
+            Text(self.viewModel.connectID)
         }
     }
 }

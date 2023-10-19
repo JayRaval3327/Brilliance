@@ -4,21 +4,32 @@ import Foundation
 import SwiftUI
 
 /// A built-in widget that presents user's KPI information
-public struct KPIWidget: WidgetDisplayable {
+public struct KPIWidget {
 
-    private let title: String
-    private let dataHandler: WidgetDataHandler<[KPIWidgetItem]>
+    private enum Labels {
+        static let kpiTitle = MKLocalizedString("dashboard.widget.title",
+                                                comment: "The title to display above the KPIs widget")
+    }
+
+    /// The title of the widget. Usually you will use this to describe the contents of the KPIs.
+    public let title: String
+    /// The KPIs that will be shown in this widget
+    public let items: [KPIWidgetItem]
 
     /// Creates a new `KPIWidget`
     /// - Parameters:
     ///   - title: The title of the widget. Usually you will use this to describe the contents of the KPIs.
-    ///   - dataHandler: A handler for the KPI widget data.
-    public init(title: String, dataHandler: WidgetDataHandler<[KPIWidgetItem]>) {
+    ///   - items: The KPIs that will be shown in this widget
+    public init(title: String, items: [KPIWidgetItem]) {
         self.title = title
-        self.dataHandler = dataHandler
+        self.items = items
     }
 
-    public func buildWidget() -> some View {
-        return KPIWidgetView(title: self.title, dataHandler: self.dataHandler)
+    /// Creates a new `KPIWidget` with a default title
+    /// - Parameters:
+    ///   - items: The KPIs that will be shown in this widget
+    public init(items: [KPIWidgetItem]) {
+        self.title = Labels.kpiTitle
+        self.items = items
     }
 }

@@ -18,6 +18,22 @@
         <string>%li demnächst</string>
       </dict>
     </dict>
+    <key>appointments.widget.title</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@appointments@</string>
+      <key>appointments</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>Ein Termin</string>
+        <key>other</key>
+        <string>%li Termine</string>
+      </dict>
+    </dict>
     <key>client-list.toolbar.matched-clients.title</key>
     <dict>
       <key>NSStringLocalizedFormatKey</key>

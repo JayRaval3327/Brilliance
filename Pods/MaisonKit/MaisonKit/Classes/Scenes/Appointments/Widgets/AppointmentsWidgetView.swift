@@ -5,19 +5,16 @@ import MaisonKitUI
 import StylableSwiftUI
 
 struct AppointmentsWidgetView: View {
-    private let dataHandler: WidgetDataHandler<[AppointmentWidgetItem]>
+    private let dataHandler: WidgetDataHandler<AppointmentsWidget>
     private let onViewAllTapped: () -> Void
     private let onItemTapped: (AppointmentWidgetItem.ID) -> Void
-    private let title: String
-    @State private var result: ResultState<[AppointmentWidgetItem], ErrorDisplayable> = .waiting
+    @State private var result: ResultState<AppointmentsWidget, ErrorDisplayable> = .waiting
     @State private var shouldUpdate = true
     @Environment(\.isLoading) private var isRefreshing
 
-    init(title: String,
-         dataHandler: WidgetDataHandler<[AppointmentWidgetItem]>,
+    init(dataHandler: WidgetDataHandler<AppointmentsWidget>,
          onViewAllTapped: @escaping () -> Void,
          onItemTapped: @escaping (AppointmentWidgetItem.ID) -> Void) {
-        self.title = title
         self.onViewAllTapped = onViewAllTapped
         self.onItemTapped = onItemTapped
         self.dataHandler = dataHandler
@@ -36,13 +33,15 @@ struct AppointmentsWidgetView: View {
 
     var body: some View {
         ResultStateViewBuilder(result: self.result)
-            .setLoadingView { loadingData in
-                self.buildContent(appointments: loadingData ?? .loading)
+            .setLoadingView {
+                self.buildContent(title: "Loading...", appointments: .loading)
             }
             .setErroredAction(
                 ButtonData(label: Labels.retryButtonText, action: self.retry)
             )
-            .buildContent(self.buildContent)
+            .buildContent { widget in
+                self.buildContent(title: widget.title, appointments: widget.appointments)
+            }
             .padding()
             .task(id: self.shouldUpdate) {
                 guard self.shouldUpdate else { return }
@@ -70,25 +69,31 @@ struct AppointmentsWidgetView: View {
          self.shouldUpdate = true
     }
 
-    private func buildContent(appointments: [AppointmentWidgetItem]) -> some View {
-        VStack {
-            Heading(title: self.title,
+    private func buildContent(title: String, appointments: [AppointmentWidgetItem]) -> some View {
+        VStack(spacing: 0) {
+            Heading(title: title,
                     buttons: [self.viewAllButton],
                     variant: "action-right")
             if appointments.isEmpty {
                 AuxiliaryView(viewModel: .emptyDataModel(title: Labels.emptyAppointmentsTitle,
                                                          subtitle: Labels.emptyAppointmentsSubtitle))
             } else {
-                ForEach(appointments) { appointment in
-                    Button {
-                        self.onItemTapped(appointment.id)
-                    } label: {
-                        Appointment(title: appointment.timeSlotDescription, body: appointment.subtitle, subtitle: appointment.advisor, tag: appointment.tag)
+                VStack {
+                    ForEach(appointments) { appointment in
+                        Button {
+                            self.onItemTapped(appointment.id)
+                        } label: {
+                            Appointment(title: appointment.timeSlotDescription, body: appointment.subtitle, subtitle: appointment.client, tag: appointment.tag)
+                        }
                     }
                 }
             }
         }
     }
+}
+
+extension AppointmentsWidget: EmptyStateRepresentable {
+    public var isEmpty: Bool { return self.appointments.isEmpty }
 }
 
 extension Array where Element == AppointmentWidgetItem {
@@ -98,19 +103,19 @@ extension Array where Element == AppointmentWidgetItem {
                                   startTime: .now,
                                   endTime: .now,
                                   subtitle: "Subtitle",
-                                  advisor: "Advisor",
+                                  client: "Advisor",
                                   tag: "Tag"),
             AppointmentWidgetItem(id: "loading-2",
                                   startTime: .now,
                                   endTime: .now,
                                   subtitle: "Subtitle",
-                                  advisor: "Advisor",
+                                  client: "Advisor",
                                   tag: "Tag"),
-            AppointmentWidgetItem(id: "loading-2",
+            AppointmentWidgetItem(id: "loading-3",
                                   startTime: .now,
                                   endTime: .now,
                                   subtitle: "Subtitle",
-                                  advisor: "Advisor",
+                                  client: "Advisor",
                                   tag: "Tag")
         ]
     }

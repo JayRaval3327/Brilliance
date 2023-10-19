@@ -3,6 +3,7 @@
 import SwiftUI
 import Combine
 import StylableSwiftUI
+import MaisonKitUI
 
 struct OutreachMessageFormView: View {
 
@@ -55,7 +56,8 @@ struct OutreachMessageFormView: View {
         if self.viewModel.shouldShowSubject {
             self.buildSubjectField()
         }
-        WebView(htmlSource: .string(self.viewModel.message))
+        // We don't want to have a navigation for this web view so we block the link tapping by having an empty closure for `didTapLink`
+        WebView(htmlSource: .string(self.viewModel.message), didTapLink: { _ in })
             .padding(.top)
     }
 

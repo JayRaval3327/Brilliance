@@ -28,39 +28,6 @@ extension NetworkAdapter: HomeAdapter {
                                                                   storeCancellable: cancellableProvider))
             }
     }
-    
-    func getAppointmentsWidgetData(from appointments: AppointmentsWidget) -> [AppointmentWidgetItem] {
-        let items = appointments.map { event in
-            return AppointmentWidgetItem(id: event.id,
-                                         startTime: event.startTime.value,
-                                         endTime: event.endTime.value,
-                                         subtitle: event.store?.name ?? "",
-                                         advisor: event.advisor.name,
-                                         tag: event.localizedCategory)
-        }
-        return items
-    }
-
-    func buildNewsWidgetData(from news: NewsWidget) -> [NewsWidgetItem] {
-       return news.compactMap { news in
-            guard let urlString = news.pictureUrl, let url = URL(string: urlString) else {
-                return nil
-            }
-           return NewsWidgetItem(id: news.id,
-                                 title: MKLocalizedString(news.title, comment: ""),
-                                 image: .url(url),
-                                 content: news.content,
-                                 url: url)
-        }
-    }
-    func buildKPIWidgetData(from kpis: UserKpiWidget) -> [KPIWidgetItem] {
-        return kpis.compactMap { typedValue -> KPIWidgetItem? in
-            guard let number = typedValue.value as? NSNumber else { return nil }
-            let title = NumberFormatter.default.string(from: number) ?? ""
-            return KPIWidgetItem(title: title,
-                                 subtitle: typedValue.title)
-        }
-    }
 
     func getLeadingNavigationActions() -> AnyPublisher<[MaisonKit.NavigationBarAction], Never> {
         return Just([.settingsAction])
@@ -82,14 +49,14 @@ extension NetworkAdapter: HomeAdapter {
     func fillWidgets(from widget: BrillianceWidget) {
         switch widget {
         case .appointmentsWidget(let appointmentsWidget):
-            self.appointmentsWidgetSubject.send(.found(self.getAppointmentsWidgetData(from: appointmentsWidget)))
+            self.appointmentsWidgetSubject.send(.found(.init(from: appointmentsWidget)))
         case .newsWidget(let newsWidget):
-            self.newsWidgetSubject.send(.found(self.buildNewsWidgetData(from: newsWidget)))
-        case .userKpiWidget(let widget):
-            self.KPIsWidgetSubject.send(.found(self.buildKPIWidgetData(from: widget)))
+            self.newsWidgetSubject.send(.found(.init(from: newsWidget)))
+        case .userKpiWidget(let kpiWidget):
+            self.KPIsWidgetSubject.send(.found(.init(from: kpiWidget)))
         }
     }
-    
+
     func getTrailingNavigationActions() -> AnyPublisher<[MaisonKit.NavigationBarAction], Never> {
         return Just([.appointmentsPageAction])
             .eraseToAnyPublisher()
@@ -102,8 +69,9 @@ extension NetworkAdapter: HomeAdapter {
         self.fillWidgets(from: .appointmentsWidget(widgets.appointments))
         self.fillWidgets(from: .newsWidget(widgets.news))
         return [
-            .init(id: UUID().uuidString, builder:
-                    KPIWidget(title: Labels.kpiWidgetTitle, dataHandler: WidgetDataHandler(
+            .init(id: UUID().uuidString, 
+                  builder:
+                    KPIWidgetDisplayable(dataHandler: WidgetDataHandler(
                         buildPublisher: { [weak self] in
                             guard let self else { return Just(.failed(.emptyResult)).eraseToAnyPublisher() }
                             return self.KPIsWidgetSubject.eraseToAnyPublisher()
@@ -111,21 +79,19 @@ extension NetworkAdapter: HomeAdapter {
                         storeCancellable: storeCancellable
                     ))),
                 .init(id: UUID().uuidString,
-                      builder: MaisonKit.AppointmentsWidget(title: String(format: Labels.upcomingFeedTitle, widgets.appointments.count),
-                                                            perform: actionPerformer,
-                                                            handler: .init(buildPublisher: {
+                      builder: AppointmentsWidgetDisplayable(perform: actionPerformer, handler: .init(buildPublisher: {
                           self.appointmentsWidgetSubject.eraseToAnyPublisher()
                       }, storeCancellable: storeCancellable))),
                 .init(id: UUID().uuidString,
-                      builder: MaisonKit.NewsWidget(title: Labels.newsHeaderTitle,
-                                                    handler: WidgetDataHandler(
+                      builder: NewsWidgetDisplayable(perform: actionPerformer,
+                                                     handler: WidgetDataHandler(
                                                         buildPublisher: { [weak self] in
                                                             guard let self else { return Just(.failed(.emptyResult)).eraseToAnyPublisher() }
                                                             return self.newsWidgetSubject.eraseToAnyPublisher()
                                                         },
                                                         storeCancellable: storeCancellable
-                                                    )
-                                                   ))
+                                                     )
+                                                    ))
            
         ]
     }
@@ -170,5 +136,42 @@ private extension ActionType {
 extension TypedValueNumber {
     var title: String {
         return MKLocalizedStringOptional(self.translationKey, comment: "") ?? ""
+    }
+}
+
+extension MaisonKit.AppointmentsWidget {
+   init(from appointments: AppointmentsWidget) {
+        let items = appointments.map { event in
+            return AppointmentWidgetItem(id: event.id,
+                                         startTime: event.startTime.value,
+                                         endTime: event.endTime.value,
+                                         subtitle: event.store?.name ?? Localization.Strings.notAvailable,
+                                         client: event.client?.name ?? Localization.Strings.notAvailable,
+                                         tag: event.localizedCategory)
+        }
+       self.init(appointments: items)
+    }
+}
+
+extension MaisonKit.NewsWidget {
+    init(from news: NewsWidget) {
+        self.init(items: news.compactMap { news in
+            guard let urlString = news.pictureUrl, let url = URL(string: urlString) else {
+                return nil
+            }
+            return NewsWidgetItem(id: news.id, title: news.title, image: .url(url), content: news.content)
+        })
+    }
+}
+
+extension KPIWidget {
+    init(from kpis: UserKpiWidget) {
+         let items = kpis.compactMap { typedValue -> KPIWidgetItem? in
+            guard let number = typedValue.value as? NSNumber else { return nil }
+            let title = NumberFormatter.default.string(from: number) ?? ""
+            return KPIWidgetItem(title: title,
+                                 subtitle: typedValue.title)
+        }
+        self.init(items: items)
     }
 }

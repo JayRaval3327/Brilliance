@@ -7,9 +7,8 @@ import MaisonKitUI
 
 struct KPIWidgetView: View {
 
-    private let title: String
-    private let dataHandler: WidgetDataHandler<[KPIWidgetItem]>
-    @State private var result: ResultState<[KPIWidgetItem], ErrorDisplayable> = .waiting
+    private let dataHandler: WidgetDataHandler<KPIWidget>
+    @State private var result: ResultState<KPIWidget, ErrorDisplayable> = .waiting
     @State private var shouldUpdate = true
     @Environment(\.isLoading) private var isRefreshing
 
@@ -27,8 +26,7 @@ struct KPIWidgetView: View {
         static let lineHeight: CGFloat = 45
     }
 
-    init(title: String, dataHandler: WidgetDataHandler<[KPIWidgetItem]>) {
-        self.title = title
+    init(dataHandler: WidgetDataHandler<KPIWidget>) {
         self.dataHandler = dataHandler
         self.result = result
     }
@@ -40,7 +38,12 @@ struct KPIWidgetView: View {
                 AuxiliaryView(viewModel: .emptyDataModel(title: Labels.emptyKPIsTitle,
                                                          subtitle: Labels.emptyKPIsSubtitle))
             }
-            .buildContent(self.buildContent)
+            .setLoadingView {
+                self.buildContent(title: "Loading...", items: .loading)
+            }
+            .buildContent { widget in
+                self.buildContent(title: widget.title, items: widget.items)
+            }
             .task(id: self.shouldUpdate) {
                 guard self.shouldUpdate else { return }
                 self.getItems()
@@ -60,14 +63,30 @@ struct KPIWidgetView: View {
         self.shouldUpdate = true
     }
 
-    private func buildContent(items: [KPIWidgetItem]) -> some View {
-        VStack(alignment: .leading) {
-            Heading(title: self.title, showDivider: false)
+    private func buildContent(title: String, items: [KPIWidgetItem]) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Heading(title: title, showDivider: false)
                 .padding(.horizontal)
             CarouselView(numberOfItems: items.count, itemAtIndex: { index, _ in
                 Block(title: items[index].title, subtitle: items[index].subtitle)
             })
         }
         .style("background")
+    }
+}
+
+extension KPIWidget: EmptyStateRepresentable {
+    public var isEmpty: Bool { return self.items.isEmpty }
+}
+
+private extension Array where Element == KPIWidgetItem {
+    static var loading: Self {
+        return [
+            KPIWidgetItem(title: "Loading", subtitle: "Loading 1"),
+            KPIWidgetItem(title: "Load", subtitle: "Loading 2"),
+            KPIWidgetItem(title: "Loadi", subtitle: "Loading 3"),
+            KPIWidgetItem(title: "Loading", subtitle: "Loading 4"),
+            KPIWidgetItem(title: "Loading", subtitle: "Loading 5")
+        ]
     }
 }

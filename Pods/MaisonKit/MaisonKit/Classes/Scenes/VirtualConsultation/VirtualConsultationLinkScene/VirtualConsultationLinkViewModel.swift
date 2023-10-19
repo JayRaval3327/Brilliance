@@ -3,9 +3,9 @@
 import Combine
 
 final class VirtualConsultationLinkViewModel: ObservableObject {
-    let linkID: String
+    let connectID: String
 
-    init(linkID: String) {
-        self.linkID = linkID
+    init(connectID: String) {
+        self.connectID = connectID
     }
 }

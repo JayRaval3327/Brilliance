@@ -7,12 +7,12 @@ public struct VirtualConsultationLinkRouteDescriptor: RouteDescriptor {
     public static let identifier: Identifier = "VirtualConsultationLinkRouteDescriptor"
 
     /// The ID of the virtual meeting for joining the meeting
-    public let linkID: String
+    public let connectID: String
 
     /// Creates a new `VirtualConsultationLinkRouteDescriptor`
     /// - Parameters:
-    ///   - linkID: The ID of the virtual meeting for joining the meeting
-    public init(linkID: String) {
-        self.linkID = linkID
+    ///   - connectID: The ID of the virtual meeting for joining the meeting
+    public init(connectID: String) {
+        self.connectID = connectID
     }
 }

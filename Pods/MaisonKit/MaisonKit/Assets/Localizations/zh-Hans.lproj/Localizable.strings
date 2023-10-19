@@ -94,7 +94,7 @@
 "appointments.filters.navigation-bar.done.title" = "完成";
 /* The title for the navigation bar in the filters screen for appointments */
 "appointments.filters.navigation-bar.title" = "筛选约会";
-/* Unassigned label. this should be displayed when we there is no advisor for the appointment. */
+/* Unassigned label. this should be displayed when there is no advisor for the appointment. */
 "appointments.timeline.appointments-entry.ca-unassigned" = "未分配";
 /* Title for the timeline entry detail for category */
 "appointments.timeline.appointments-entry.category.title" = "类别";
@@ -222,19 +222,19 @@
 "client-awareness.book-appointment.navigation.title" = "预约";
 /* The navigation bar title of the client awareness screen for notifing the client after canceling an appointment */
 "client-awareness.cancel-appointment.navigation.title" = "取消预约";
-/* A warning present in a Banner to tell that the user haven't provided an email address */
+/* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "您的客户没有提供联系通道,您需要手动联系他们。";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
-"client-awareness.view.button-action-row.do-notify.description" = "继续,但不向客户告知其预订的情况。";
+"client-awareness.view.button-action-row.do-notify.description" = "选择一条消息并将其发送给您的客户,告知预订的变化情况。";
 /* The title of a selectable button that is used to notify the client about the appointment changes */
 "client-awareness.view.button-action-row.do-notify.title" = "通知我的客户。";
 /* The description of a selectable button that is used to not notify the client about the appointment changes */
-"client-awareness.view.button-action-row.dont-notify.description" = "选择一条消息并将其发送给您的客户,告知预订的变化情况。";
+"client-awareness.view.button-action-row.dont-notify.description" = "继续,但不向客户告知其预订的情况。";
 /* The title of a selectable button that is used to not notify the client about the appointment changes */
 "client-awareness.view.button-action-row.dont-notify.title" = "不通知我的客户。";
 /* The title of the button that is used to validate selection in the screen */
 "client-awareness.view.button.next-screen" = "下一步";
-/* The title that details the screen function */
+/* The title that details the client awareness function about contacting client when a change is made to their bookings */
 "client-awareness.view.heading.title" = "客户通知";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "创建动态列表";
@@ -326,6 +326,8 @@
 "client360.actions.book-appointment.title" = "预约";
 /* The title of the notes and preferences button in the client 360 menu */
 "client360.actions.notes-and-preferences.title" = "备注与偏好";
+/* The title of the client 360 action for sending virtual consultation link through outreach */
+"client360.actions.virtual-consultation-outreach.title" = "发送在线咨询链接";
 /* Title for the contact disabled button in Client 360 view */
 "client360.contact.button-disabled.title" = "没有联系渠道";
 /* Title for the contact button in Client 360 view */
@@ -374,6 +376,8 @@
 "client360.timeline.client-awareness.cancel-appointment.subtitle" = "已取消预约";
 /* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
 "client360.timeline.client-awareness.title" = "客户知晓";
+/* The default title to show on the timeline item for a consultation invitation */
+"client360.timeline.consultation-invitation.title" = "咨询邀请";
 /* The default title to show on the timeline item for a consultation */
 "client360.timeline.consultation.title" = "咨询";
 /* The type of a consultation that is in-store */
@@ -556,6 +560,8 @@
 "dashboard.heading.button.title" = "筛选条件";
 /* The title for the dashboard heading */
 "dashboard.heading.title" = "概要面板";
+/* The title to display above the KPIs widget */
+"dashboard.widget.title" = "最近活动";
 /* The error description to present when the device authentication has failed */
 "device-authentication.error.description" = "为了执行这一操作,我们需要使用设备验证。";
 /* The error title to present when the device authentication has failed */
@@ -674,7 +680,7 @@
 "generic-form.select-client.validation.error.message" = "无效值";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "未选择客户";
-/* The default error message to show on a selectedClients form field when validation fails */
+/* The default error message to show on selected clients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "无效值";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "无效值";
@@ -700,6 +706,12 @@
 "home.navigation-bar.search.placeholder.title" = "搜索客户";
 /* The title of the home screen */
 "home.navigationBar.title" = "首页";
+/* The error message to show when we want to load a URL but we are unable to */
+"home.widgets.news.error.unable-open-url.message" = "无法打开此新闻项";
+/* The text to show above the news widget as a title. */
+"home.widgets.news.title" = "最新新闻";
+/* Title for close button in the html screen */
+"html.navigationBar.leading.close.title" = "完成";
 /* this is the title the user will tap to trigger the selection or deselection of every elements in the list */
 "image-filter.select-all.title" = "全选";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
@@ -1206,6 +1218,8 @@
 "settings.logout.alert.message" = "您确定要退出登录吗？";
 /* Title for alert asking user to confirm they want to log out */
 "settings.logout.alert.title" = "退出登录？";
+/* Title for close button in the settings screen */
+"settings.navigationBar.leading.close.title" = "关闭";
 /* Title for 'Settings' screen */
 "settings.navigationBar.title" = "设置";
 /* Title for 'My profile' screen in settings */
@@ -1266,3 +1280,37 @@
 "unassigned-appointments.toolbar.filter.button" = "筛选条件";
 /* A range of two items. The first placeholder is the lower bound and the second is the upper bound. Usually used for time ranges and price ranges. */
 "utilities.range" = "%1$@ - %2$@";
+/* The title of the cancel button in alert to allow user to continue the virtual consulatation */
+"virtual-consultation.leave-alert.button.cancel.title" = "取消";
+/* The title of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.button.leave.title" = "离开会话";
+/* The message of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.message" = "您可以从客户时间线重新加入会话，或者创建并发送新的在线咨询邀请。";
+/* The title of the confirmation alert to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.title" = "离开会话？";
+/* Title for the navigation bar button that leave the consultation */
+"virtual-consultation.navigationBar.leading.leave-button.title" = "离开";
+/* Title for the virtual consulation screen */
+"virtual-consultation.title" = "在线咨询";
+/* The retry button text for appointment widget */
+"widgets.appointments.buttons.retry.text" = "重试";
+/* The subtitle to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.subtitle" = "开始创建预约";
+/* The title to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.title" = "无可显示预约";
+/* Localized time slot description for an appointment item. The first placeholder is the start time and the second one is the end time. */
+"widgets.appointments.item.time-slot-description" = "%1@ - %2@";
+/* The text for the see all button title in appointments widget */
+"widgets.appointments.see-all.title" = "查看全部";
+/* Retry button label of the KPI widget */
+"widgets.kpi.buttons.retry.label" = "重试";
+/* The subtitle to show when there is no data in the kpi widget */
+"widgets.kpis.empty.subtitle" = "您目前没有统计数据";
+/* The title to show when there is no data in the kpi widget */
+"widgets.kpis.empty.title" = "无可显示 KPI";
+/* Retry button label of the news widget */
+"widgets.news.buttons.retry.label" = "重试";
+/* The subtitle to show when there are no articles in the news widget */
+"widgets.news.empty.subtitle" = "在这里您会看到最新新闻";
+/* The title to show when there are no articles in the news widget */
+"widgets.news.empty.title" = "无可显示新闻";
