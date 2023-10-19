@@ -49,7 +49,8 @@ extension NetworkAdapter: HomeAdapter {
            return NewsWidgetItem(id: news.id,
                                  title: MKLocalizedString(news.title, comment: ""),
                                  image: .url(url),
-                                 content: news.content)
+                                 content: news.content,
+                                 url: url)
         }
     }
     func buildKPIWidgetData(from kpis: UserKpiWidget) -> [KPIWidgetItem] {
@@ -157,13 +158,13 @@ private extension NavigationBarAction {
     )
 }
 
-private extension MenuAction {
-    static let openSettings = MenuAction(localizedTitle: "Settings") { _ in
+private extension ActionType {
+    static let openSettings: Self = .routeDescriptorProvider(routeDescriptorFactory: { _ in
         return SettingsRouteDescriptor()
-    }
-    static let openAppointments = MenuAction(localizedTitle: "Appointments") { _ in
+    }, preferredPresentationStyle: .push)
+    static let openAppointments: Self = .routeDescriptorProvider(routeDescriptorFactory: { _ in
         return AppointmentsRouteDescriptor()
-    }
+    }, preferredPresentationStyle: .push)
 }
 
 extension TypedValueNumber {
