@@ -1747,8 +1747,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Get appointments for the current logged in user
     /// @description Get appointments for the current logged in user
-    func getAppointmentsV2Appointments(clientId: String?, startDate: UTCDate?, endDate: UTCDate?) -> AnyPublisher<GetAppointmentsV2AppointmentsResponses, MoyaError> {
-        let target = GetAppointmentsV2Appointments(clientId: clientId, startDate: startDate, endDate: endDate)
+    func getAppointmentsV2Appointments(clientId: String?, startDate: UTCDate?, endDate: UTCDate?, today: Bool?) -> AnyPublisher<GetAppointmentsV2AppointmentsResponses, MoyaError> {
+        let target = GetAppointmentsV2Appointments(clientId: clientId, startDate: startDate, endDate: endDate, today: today)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
@@ -3982,6 +3982,33 @@ extension ClientelingAPIsAPI {
                 case 201:
                     let val = try response.mkMap(DefaultSuccessResponse.self, using: JSONDecoder.withISO8601Date)
                     return .status201(val)
+                case 400:
+                    let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendBadRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Update the current user language
+    /// @description Update the current user language
+    func usersControllerUpdateUserLanguage(language: String) -> AnyPublisher<UsersControllerUpdateUserLanguageResponses, MoyaError> {
+        let target = UsersControllerUpdateUserLanguage(language: language)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 204:
+                    let val: Void = ()
+                    return .noContentResponse(val)
                 case 400:
                     let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
                     return .jSendBadRequestError(val)

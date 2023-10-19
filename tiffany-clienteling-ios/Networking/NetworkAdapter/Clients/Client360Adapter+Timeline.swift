@@ -171,7 +171,7 @@ extension TimelineItemDisplayable {
                                                           endTime: appointment.endTime.value),
                                      advisorName: appointment.advisor.name,
                                      storeName: appointment.store?.name)
-        case .people, .inStoreAppointment:
+        case .people, .inStoreAppointment, .none:
             return .consultationItem(id: appointment.id,
                                      filterId: .consultation,
                                      date: appointment.startTime.value,

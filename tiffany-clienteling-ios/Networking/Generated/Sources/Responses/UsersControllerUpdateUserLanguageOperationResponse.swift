@@ -7,15 +7,14 @@
 import Foundation
 import Combine
 
-enum CurationControllerAddProductResponses {
+enum UsersControllerUpdateUserLanguageResponses {
     case noContentResponse(Void)
-    case badRequestError(JSON)
-    case notFoundError(JSON)
-    case conflictError(JSON)
-    case internalServerError(JSON)
+    case jSendBadRequestError(JSendFail)
+    case unauthorizedError(JSON)
+    case jSendInternalServerError(JSendError)
 }
 
-extension Publisher where Output == CurationControllerAddProductResponses {
+extension Publisher where Output == UsersControllerUpdateUserLanguageResponses {
     func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, Void> {
         self.tryMap { response in
             switch response {

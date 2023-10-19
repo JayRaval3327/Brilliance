@@ -34,6 +34,8 @@ struct JewelryBoxView: View {
     private enum Labels {
         static let sortTitle = MKLocalizedString("jewelry-box.toolbar.sort.title", comment: "The text to show on the sort button in jewelry box")
         static let toolbarTitle = MKLocalizedString("jewelry-box.toolbar.title", comment: "The title of the jewelry box toolbar")
+        static let emptyPurchasesTitle = MKLocalizedString("jewelry-box.empty-purchases.title", comment: "The title to show when the purchases are empty")
+        static let emptyStatsTitle = MKLocalizedString("jewelry-box.empty-stats.title", comment: "The title to show when the stats are empty")
     }
     
     init(viewModel: JewelryBoxViewModel) {
@@ -61,6 +63,9 @@ struct JewelryBoxView: View {
     @ViewBuilder
     private func buildPurchaseList() -> some View {
         ResultStateViewBuilder(result: self.viewModel.purchases)
+            .setEmptyView {
+                AuxiliaryView(viewModel: .emptyDataModel(title: Labels.emptyPurchasesTitle))
+            }
             .setLoadingView { loadingState in
                 self.buildOrdersView(jewelryBox: loadingState ?? JewelryBoxDisplayable.loadingStateOrders)
             }
@@ -134,6 +139,9 @@ struct JewelryBoxView: View {
     @ViewBuilder
     private func buildStatsView() -> some View {
         ResultStateViewBuilder(result: viewModel.stats)
+            .setEmptyView {
+                AuxiliaryView(viewModel: .emptyDataModel(title: Labels.emptyStatsTitle))
+            }
             .setLoadingView { breakdown in
                 self.buildStatsCards(breakdown: breakdown!)
             }
@@ -226,3 +234,14 @@ struct JewelryBoxView: View {
 //    }
 //}
 //#endif
+
+extension AuxiliaryViewModel {
+    /// A static function to create `AuxiliaryViewModel` that handle empty data
+    /// - Parameters:
+    ///   - title: The empty data title
+    ///   - buttonData: An optional button next to the message
+    /// - Returns: an `AuxiliaryViewModel` pre-configured to show for empty results.
+    static func emptyDataModel(title: String, buttonData: ButtonData? = nil) -> AuxiliaryViewModel {
+        self.init(imageSource: .styledImage(identifier: "icon-lrg-fail-results"), title: title, buttonData: buttonData)
+    }
+}

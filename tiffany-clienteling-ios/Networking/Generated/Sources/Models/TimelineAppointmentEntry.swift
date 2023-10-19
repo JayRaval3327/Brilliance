@@ -15,7 +15,7 @@ struct TimelineAppointmentEntry: Codable, Equatable {
     let advisor: Advisor
     let appointmentAttendanceStatus: AppointmentAttendanceStatus
     let category: AppointmentEventCategory?
-    let channel: ChannelKey
+    let channel: ChannelKey?
     let endTime: ISO8601DateTimeString
     /// The ID for the appointment. Use this to get the appointment details.
     let id: String
@@ -41,7 +41,7 @@ struct TimelineAppointmentEntry: Codable, Equatable {
         case type = "type"
     }
 
-    init(advisor: Advisor, appointmentAttendanceStatus: AppointmentAttendanceStatus, category: AppointmentEventCategory? = nil, channel: ChannelKey, endTime: ISO8601DateTimeString, id: String, isCancelled: Bool, isEditable: Bool, startTime: ISO8601DateTimeString, store: Store? = nil, type: TimelineAppointmentEntryType) {
+    init(advisor: Advisor, appointmentAttendanceStatus: AppointmentAttendanceStatus, category: AppointmentEventCategory? = nil, channel: ChannelKey? = nil, endTime: ISO8601DateTimeString, id: String, isCancelled: Bool, isEditable: Bool, startTime: ISO8601DateTimeString, store: Store? = nil, type: TimelineAppointmentEntryType) {
         self.advisor = advisor
         self.appointmentAttendanceStatus = appointmentAttendanceStatus
         self.category = category
@@ -60,7 +60,7 @@ struct TimelineAppointmentEntry: Codable, Equatable {
         self.advisor = try container.mkDecode(Advisor.self, forKey: .advisor)
         self.appointmentAttendanceStatus = try container.mkDecode(AppointmentAttendanceStatus.self, forKey: .appointmentAttendanceStatus)
         self.category = try container.mkDecodeIfPresent(AppointmentEventCategory.self, forKey: .category)
-        self.channel = try container.mkDecode(ChannelKey.self, forKey: .channel)
+        self.channel = try container.mkDecodeIfPresent(ChannelKey.self, forKey: .channel)
         self.endTime = try container.mkDecode(ISO8601DateTimeString.self, forKey: .endTime)
         self.id = try container.mkDecode(String.self, forKey: .id)
         self.isCancelled = try container.mkDecode(Bool.self, forKey: .isCancelled)

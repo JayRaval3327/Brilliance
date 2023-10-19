@@ -41,8 +41,8 @@ extension NetworkAdapter: AppointmentsAdapter {
                 let options = response.data.result.stores?.map {
                     SelectionListItem(id: $0.code, title: $0.name)
                 } ?? []
-                let defaultStore = options.first(where: { $0.id == NetworkAdapter.currentStoreCode})
-                return FieldOptions(options: options, defaultSelection: defaultStore)
+                let defaultSelection = options.first { $0.id == response.data.result.store.code }
+                return FieldOptions(options: options, defaultSelection: defaultSelection)
             }
     }
     
@@ -72,7 +72,7 @@ extension NetworkAdapter: AppointmentsAdapter {
                            serviceID: String,
                            advisorID: String?) -> AnyPublisher<Result<[Date: CalendarSlotsDisplayable], ErrorDisplayable>, Error> {
         return self.networking.getAppointmentsV1AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .now),
-                                                                      endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .weekOfYear, value: 1, to: Date())!))
+                                                                      endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .month, value: 3, to: Date())!))
         .unwrapDefaultSuccessResponse()
         .mapToResultViewModel { timeslots in
             let slotsArray = timeslots.timeslots
@@ -185,7 +185,7 @@ extension NetworkAdapter: AppointmentsAdapter {
          let startDate = Calendar.current.date(byAdding: .month, value: -1, to: Date()).map { UTCDate(value: $0) }
          let endDate = Calendar.current.date(byAdding: .month, value: 3, to: Date()).map { UTCDate(value: $0) }
 
-         let publisher = self.networking.getAppointmentsV2Appointments(clientId: nil, startDate: startDate, endDate: endDate)
+         let publisher = self.networking.getAppointmentsV2Appointments(clientId: nil, startDate: startDate, endDate: endDate, today: nil)
              .unwrapDefaultSuccessResponse()
              .map { $0.appointments }
          self.allAppointmentsStore.update(from: publisher)
@@ -238,11 +238,7 @@ extension AppointmentAttendance {
         case .didNotAttend:
             self = .didNotAttend
         case .notStarted:
-            if .now >= startTime {
-                self = .now <= endTime ? .unspecified : .expired
-            } else {
-                self = .notStarted
-            }
+            self = .now >= startTime ? .unspecified : .notStarted
         }
     }
 }

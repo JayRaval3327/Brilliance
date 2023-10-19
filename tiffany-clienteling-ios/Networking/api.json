@@ -6294,6 +6294,41 @@
         ]
       }
     },
+    "/users/v1/users/language/{language}": {
+      "patch": {
+        "operationId": "UsersController_updateUserLanguage",
+        "summary": "Update the current user language",
+        "description": "Update the current user language",
+        "parameters": [
+          {
+            "name": "language",
+            "description": "the language",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContentResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/JSendBadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
     "/users/v1/widget": {
       "get": {
         "operationId": "UsersController_getAllWidgets",
