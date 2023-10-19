@@ -265,13 +265,17 @@ extension ProductOpportunityDisplayable {
 extension OpportunityDisplayable {
     init(from opportunity: ClientOpportunity) {
         self.init(id: opportunity.id,
-                  tag: opportunity.stageName.map { TagFactory(title: $0, style: .secondary) },
-                  amount: CurrencyConvertable(fractionalUnitAmount: opportunity.amount?.value ?? 0,
-                                              numberOfFractionalUnitsInMonetaryUnit: opportunity.amount?.divisor ?? 0,
-                                              currencyCode: opportunity.amount?.currency ?? "USD").toString(),
+                  tag: opportunity.stageName.map { TagFactory(title: MKLocalizedString($0, comment: ""), style: .secondary) },
+                  amount: opportunity.amount.toString(),
                   name: opportunity.name,
                   clientName: opportunity.client?.name,
-                  type: opportunity.type)
+                  type: MKLocalizedStringOptional(opportunity.type, comment: ""))
+    }
+}
+
+extension Optional where Wrapped == Price {
+    func toString(with formatter: NumberFormatter? = nil) ->  String {
+       return self.map { CurrencyConvertable(from: $0).toString(with: formatter) } ?? Localization.Strings.notAvailable
     }
 }
 
