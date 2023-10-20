@@ -13,9 +13,10 @@ public extension MenuAction {
         let title = MKLocalizedString("client360.actions.additional-information.title",
                                       comment: "The title of the client 360 action for additional information")
 
-        return MenuAction(localizedTitle: title,
-                          imageIdentifier: Self.buildIdentifier(withToken: "icon-info"),
-                          routeDescriptorFactory: { _ in
+        return MenuAction( accessibilityIdentifier: "additional_info_action",
+                           localizedTitle: title,
+                           imageIdentifier: Self.buildIdentifier(withToken: "icon-info"),
+                           routeDescriptorFactory: { _ in
             return Client360DetailsRouteDescriptor(clientId: clientId, clientName: clientName)
         })
     }

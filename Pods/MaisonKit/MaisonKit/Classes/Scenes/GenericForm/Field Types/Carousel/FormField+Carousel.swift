@@ -20,7 +20,7 @@ public extension GenericForm.Field {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
             if isReadOnly {
-                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath]?.subtitle)
+                ReadTextFormField(fieldID: id, title: title, value: subject.value[keyPath: keyPath]?.subtitle)
             } else {
                 ImageCarouselFormField(fieldID: id,
                                        title: title,
@@ -49,7 +49,8 @@ public extension GenericForm.Field {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
             if isReadOnly {
-                ReadTextFormField(title: title,
+                ReadTextFormField(fieldID: id,
+                                  title: title,
                                   value: subject.value[keyPath: keyPath].map { $0.subtitle }.joined(separator: ", "))
             } else {
                 MultiSelectImageCarouselFormField(fieldID: id,

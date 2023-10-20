@@ -123,3 +123,8 @@
 "stock-details.my-store.title" = "Мой магазин";
 "theme.appearance.dark" = "Темный";
 "theme.appearance.light" = "Свет";
+
+/* The description of a selectable button that is used to not notify the client about the appointment changes */
+"client-awareness.view.button-action-row.dont-notify.description" = "Продолжить без уведомления клиента о бронировании.";
+/* The description of a selectable button that is used to notify the client about the appointment changes */
+"client-awareness.view.button-action-row.do-notify.description" = "Выберите и отправьте сообщение своему клиенту об изменениях в бронировании.";

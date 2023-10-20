@@ -15,9 +15,9 @@ protocol TemplateSelectionRouter {
                                   selectedLanguageId: TemplateLanguage.ID?,
                                   onSelectLanguage: @escaping (TemplateLanguage.ID) -> Void)
     
-    func presentReasonsSelection(reasons: [OutreachReasons],
-                                  selectedReason: String,
-                                  onSelectReason: @escaping (String) -> Void)
+    func presentReasonsSelection(reasons: [SelectionListItem],
+                                 selectedReason: String,
+                                 onSelectReason: @escaping (String) -> Void)
 
     // swiftlint:disable function_parameter_count
     /// Present the outreach message form scene
@@ -89,12 +89,10 @@ final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewControll
         self.push(controller)
     }
     
-    func presentReasonsSelection(reasons: [OutreachReasons], selectedReason: String, onSelectReason: @escaping (String) -> Void) {
-
-        let title =  MKLocalizedString("outreach-selection.reason.navigation-bar.title",
+    func presentReasonsSelection(reasons: [SelectionListItem], selectedReason: String, onSelectReason: @escaping (String) -> Void) {
+        let title = MKLocalizedString("outreach-selection.reason.navigation-bar.title",
                                        comment: "Title shown in the navigation bar of the outreach selection screen")
-        let items = reasons.map { SelectionListItem(id: $0.code, title: $0.displayName) }
-        let scene = SelectionListScene.singleSelectionListScene(items: items,
+        let scene = SelectionListScene.singleSelectionListScene(items: reasons,
                                                                 selection: selectedReason,
                                                                 title: title,
                                                                 doneButtonTitle: "Done") { controller, selectedReason in

@@ -29,7 +29,7 @@ struct Client360Scene: Scene {
         // If we have an onClose closure, call it.
         if let onClose = self.onClose {
             controller.onClose = { [weak controller] in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 onClose(controller)
             }
         }

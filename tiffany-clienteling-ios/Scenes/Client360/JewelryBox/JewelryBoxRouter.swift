@@ -8,7 +8,7 @@
 import Foundation
 import MaisonKit
 
-public protocol JewelryBoxRouter {
+protocol JewelryBoxRouter {
     /// Presents the product sort scene
     /// - Parameters:
     ///   - sortItems: a set of sort criteria that will be available for sorting
@@ -19,7 +19,8 @@ public protocol JewelryBoxRouter {
     /// Presents the order details
     /// - Parameter orderID: order ID of the purchase
     func presentOrderDetails(orderID: String)
-
+    
+    func presentJewelryFilter(filterData: JewelryBoxFilterData?, onDone: @escaping (JewelryBoxFilterData?) -> Void)
 }
 
 final class DefaultJewelryBoxRouter: Router<JewelryBoxViewController>, JewelryBoxRouter {
@@ -55,5 +56,18 @@ final class DefaultJewelryBoxRouter: Router<JewelryBoxViewController>, JewelryBo
         let scene = self.factory.retrieveScene(with: descriptor)
         let controller = self.factory.createViewController(scene)
         self.push(controller)
+    }
+    
+    func presentJewelryFilter(filterData: JewelryBoxFilterData?, onDone: @escaping (JewelryBoxFilterData?) -> Void) {
+        let scene = JewelryBoxFilterScene(filterData: filterData) { filterData, controller in
+            controller.dismiss(animated: true) {
+                onDone(filterData)
+            }
+        } onCancel: { controller in
+            controller.dismiss(animated: true)
+        }
+
+        let controller = self.factory.createViewController(scene)
+        self.presentModally(controller, detents: [.medium(), .large()], animated: true, completion: nil)
     }
 }

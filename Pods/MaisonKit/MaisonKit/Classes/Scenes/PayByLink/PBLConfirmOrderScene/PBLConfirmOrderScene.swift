@@ -23,11 +23,11 @@ struct PBLConfirmOrderScene: Scene {
         let viewModel = PBLConfirmOrderViewModel(orderId: self.orderId,
                                                  router: router,
                                                  onClose: { [weak controller, onClose] in
-                                                    guard let controller = controller else { return }
+                                                    guard let controller else { return }
                                                     onClose(controller)
                                                  },
                                                  onShareCompletion: { [weak controller, onShareCompletion] in
-                                                    guard let controller = controller else { return }
+                                                    guard let controller else { return }
                                                     onShareCompletion(controller)
                                                  })
         controller.viewModel = viewModel

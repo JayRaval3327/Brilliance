@@ -56,6 +56,7 @@ struct SelectClientFormField<Object>: View {
                 .onTapGesture {
                     self.onTap(self.getClientSelectionAction())
                 }
+                .accessibilityIdentifier(self.fieldID)
         })
         .onReceive(self.subject) { object in
             self.selectedClient = object[keyPath: self.keyPath]

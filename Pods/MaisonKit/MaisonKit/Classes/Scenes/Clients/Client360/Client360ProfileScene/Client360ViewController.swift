@@ -47,7 +47,7 @@ final class Client360ViewController: StylableViewController<Client360View> {
             .compactMap { $0 }
             .receive(on: DispatchQueue.main)
             .sink { [weak self] title in
-                guard let self = self else { return }
+                guard let self else { return }
                 self.title = title
             }.store(in: &self.cancellables)
 
@@ -67,7 +67,7 @@ final class Client360ViewController: StylableViewController<Client360View> {
         Publishers.CombineLatest(self.viewModel.$availableNavigationBarActions, self.stylist.$currentTheme)
             .receive(on: DispatchQueue.main) // required to make sure the the `stylist` has the correct theme set.
             .sink { [weak self] actions, _ in
-                guard let self = self else { return }
+                guard let self else { return }
                 self.addMenuItemsBarButtonIfNeeded(actions: actions,
                                                    imageIdentifier: "navbar-profile/icon-more",
                                                    handleActionTypeAction: self.viewModel.handleActionTypeAction)

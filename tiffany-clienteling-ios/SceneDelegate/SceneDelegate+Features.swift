@@ -37,7 +37,7 @@ extension SceneDelegate {
             Features.manager.addFeatureFlag(Flag(name: .notificationCenter, isEnabled: isNotificationCenterEnabled.boolValue))
             Features.manager.addFeatureFlag(Flag(name: .editClient, isEnabled: isEditClientEnabled.boolValue))
             Features.manager.addFeatureFlag(Flag(name: .createClient, isEnabled: isCreateClientEnabled.boolValue))
-//            Features.manager.addFeatureFlag(Flag(name: .realtimeLocalizations, isEnabled: isRealtimeLocalizationsEnabled.boolValue))
+            Features.manager.addFeatureFlag(Flag(name: .realtimeLocalizations, isEnabled: isRealtimeLocalizationsEnabled.boolValue))
         }
     }
 }

@@ -162,7 +162,7 @@ extension TimelineItemDisplayable {
     
     private static func buildAppointmentItem(appointment: TimelineAppointmentEntry) -> Self {
         switch appointment.channel {
-        case .call, .video:
+        case .call, .video, .virtualAppointment:
             return .consultationItem(id: appointment.id,
                                      filterId: .consultation,
                                      date: appointment.startTime.value,
@@ -170,8 +170,8 @@ extension TimelineItemDisplayable {
                                      timeRange: TimeRange(startTime: appointment.startTime.value,
                                                           endTime: appointment.endTime.value),
                                      advisorName: appointment.advisor.name,
-                                     storeName: appointment.territory.name)
-        case .people:
+                                     storeName: appointment.store?.name)
+        case .people, .inStoreAppointment, .none:
             return .consultationItem(id: appointment.id,
                                      filterId: .consultation,
                                      date: appointment.startTime.value,
@@ -179,7 +179,7 @@ extension TimelineItemDisplayable {
                                      timeRange: TimeRange(startTime: appointment.startTime.value,
                                                           endTime: appointment.endTime.value),
                                      advisorName: appointment.advisor.name,
-                                     storeName: appointment.territory.name)
+                                     storeName: appointment.store?.name)
         }
     }
     
@@ -210,7 +210,7 @@ extension TimelineItemDisplayable {
                                        filterId: .opportunity,
                                        date: opportunity.closeDate.value,
                                        title: "\(Labels.opportunityItemTitle): \(opportunity.title)",
-                                       footer: opportunity.clientName,
+                                       footer: opportunity.client?.name,
                                        tag: opportunity.stageName,
                                        tagVariant: "highlighted",
                                        mediaItems: products,

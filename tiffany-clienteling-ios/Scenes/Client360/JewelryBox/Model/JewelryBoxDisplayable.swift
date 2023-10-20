@@ -18,6 +18,7 @@ struct JewelryBoxDisplayable {
         let sku: String?
         let title: String?
         let productImage: ImageSource?
+        let date: Date?
     }
 }
 
@@ -76,5 +77,16 @@ extension JewelryBoxDisplayable {
             self.id = id
             self.name = name
         }
+    }
+}
+
+extension JewelryBoxDisplayable: EmptyStateRepresentable {
+    var isEmpty: Bool {
+        return self.orders.isEmpty
+    }
+}
+extension SpendingBreakdownDisplayable: EmptyStateRepresentable {
+    var isEmpty: Bool {
+        return self.cards.isEmpty
     }
 }

@@ -17,6 +17,8 @@ public struct CalendarView: View {
     // A closure that is invoked with each date in the dateInterval to decide if it should
     // be active or not
     let isDateActive: (Date) -> Bool
+    // A closure that given a date will return a number of activity indicators to show for that date.
+    let activityForDate: (Date) -> UInt
 
     // The date selected in the calendar
     @Binding var selectedDate: Date
@@ -51,18 +53,21 @@ public struct CalendarView: View {
     ///   - isWeek: Whether the calendar will be shown in weekly or monthly view.
     ///   - dateInterval: The interval of dates that should be displayed in the calendar
     ///   - isDateActive: A closure to indicate whether a date should be active or not
+    ///   - activityForDate: A closure that given a date will return a number of activity indicators to show for that date. Defaults to a closure that returns `0`.
     ///   - selectedDate: The date should be displayed as selected.
     ///   - showDivider: decide when ever we have to dispaly the divider betweend weekdays and the dates. Defaults to `true`.
     public init(todayButtonTitle: String,
                 isWeek: Binding<Bool>,
                 dateInterval: Binding<DateInterval>,
                 isDateActive: @escaping (Date) -> Bool = { _ in return true },
+                activityForDate: @escaping (Date) -> UInt = { _ in return 0 },
                 selectedDate: Binding<Date>,
                 showDivider: Bool = true) {
         self.todayButtonTitle = todayButtonTitle
         self._isWeek = isWeek
         self._dateInterval = dateInterval
         self.isDateActive = isDateActive
+        self.activityForDate = activityForDate
         self._selectedDate = selectedDate
         self.showDivider = showDivider
     }
@@ -135,6 +140,7 @@ struct CalendarView_Previews: PreviewProvider {
                      isWeek: .constant(false),
                      dateInterval: .constant(DateInterval(start: Calendar.current.startOfMonth(for: .now),
                                                           end: Calendar.current.endOfMonth(for: .now))),
+                     activityForDate: { _ in UInt.random(in: 0...3) },
                      selectedDate: .constant(Date()))
         .environment(\.calendar, Calendar.current)
         .environmentObject(Stylist.create())

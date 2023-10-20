@@ -45,12 +45,12 @@ struct SearchClientsScene: Scene {
                                                showCreateClientButton: self.showCreateClientButton,
                                                router: router,
                                                onDismiss: self.onDismiss.map { [weak controller] onDismissFunc in {
-                                                guard let controller = controller else { return }
+                                                guard let controller else { return }
                                                 onDismissFunc(controller)
                                                }},
                                                onDone: self.onDone.map { onDone in
                                                 return { [weak controller] in
-                                                    guard let controller = controller else { return }
+                                                    guard let controller else { return }
                                                     onDone(controller, $0)
                                                 }
                                                })

@@ -6,7 +6,7 @@ public extension TimelineItemDisplayable {
 
     private enum Labels {
         static let importantDateTimelineItemTitle = MKLocalizedString("client360.timeline.important-date.title",
-                                                                   comment: "The default title to show on the timeline item for an important date")
+                                                                      comment: "The default title to show on the timeline item for an important date")
     }
 
     /// Creates a new `TimelineItemDisplayable` instance

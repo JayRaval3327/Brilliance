@@ -131,7 +131,7 @@ final class OutreachMessageViewModel: ObservableObject {
         self.$message.combineLatest(self.$subject).flatMap { [weak self, outreachType] in
             Just($0)
                 .tryMap { (message, subject) -> Bool in
-                    guard let self = self else { return false }
+                    guard let self else { return false }
                     try self.validator.validate(outreachType: outreachType, contentType: self.templateContentType, subject: subject, message: message)
                     return true
                 }.catch { _ in

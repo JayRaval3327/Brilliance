@@ -134,7 +134,8 @@ extension NotesAndPreferencesDisplayable.Section {
         self.init(id: section.recordTypeId,
                   title: section.title.map { MKLocalizedString($0, comment: "title of the section") },
                   subtitle: section.description.map { MKLocalizedString($0, comment: "description of the section") },
-                  records: section.records.map(NotesAndPreferencesDisplayable.Record.init))
+                  records: section.records.map(NotesAndPreferencesDisplayable.Record.init),
+                  isCreatable: section.createable)
     }
 }
 
@@ -142,6 +143,7 @@ extension NotesAndPreferencesDisplayable.Record {
     init(from record: ClientPreferencesTabSectionRecord) {
         self.init(id: record.recordId,
                   title: MKLocalizedString(record.title, comment: ""),
+                  isEditable: record.editable,
                   values: record.values.map { MKTypedValue(from: $0).toString() })
     }
 }

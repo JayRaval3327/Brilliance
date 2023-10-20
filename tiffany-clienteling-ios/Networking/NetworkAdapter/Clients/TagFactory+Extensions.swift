@@ -11,11 +11,15 @@ import MaisonKitUI
 import MaisonKit
 import SwiftUI
 
-public extension Tag {
-
-    /// A convenience to create a `Tag` for with the 'icon-mine' image identifier.
-    static func rombo(type: TagFactory.DiamondType) -> some View {
+extension Tag {
+    /// A convenience to create a `Tag` with the client's 10K status.
+    static func icon10K(type: TagFactory.TenKType) -> some View {
         return Tag(icon: .styledImage(identifier: type.icon))
+            .tagStyle(.plainIcon)
+    }
+    
+    static func unassiged(tag: UnassignedTags) -> some View {
+        return Tag(icon: .styledImage(identifier: tag.icon))
             .tagStyle(.plainIcon)
     }
 }
@@ -32,27 +36,27 @@ struct PlainIconTagStyle: TagStyle {
 }
 
 extension TagFactory {
-    public enum DiamondType: String {
-        case full = "fullDiamond"
-        case half = "halfDiamond"
-        case empty = "emptyDiamond"
+    enum TenKType: String {
+        case tenK = "fullDiamond"
+        case close = "halfDiamond"
+        case notClose = "emptyDiamond"
     
         var icon: StylistIdentifier {
             switch self {
-            case .full:
-                return "icon-rombo"
-            case .half:
-                return "icon-rombo-half"
-            case .empty:
-                return "icon-rombo-empty"
+            case .tenK:
+                return "icon-10k"
+            case .close:
+                return "icon-close-10k"
+            case .notClose:
+                return "icon-notclose-10k"
             }
         }
     }
     
     init(from label: ClientLabel) {
-        if let diamondType = DiamondType(rawValue: label.value) {
+        if let type = TenKType(rawValue: label.value) {
             self.init {
-                Tag.rombo(type: diamondType)
+                Tag.icon10K(type: type)
             }
         } else {
             self.init(title: MKLocalizedString(label.translationKey, comment: "The translation key for the badge"),
@@ -72,6 +76,19 @@ extension ClientLabel {
             return .secondary
         case .quarternary:
             return .secondary
+        }
+    }
+}
+
+extension UnassignedTags {
+    var icon: StylistIdentifier {
+        switch self {
+        case .unassigned:
+            return "icon-unassigned"
+        case .myClient:
+            return "icon-my-client"
+        case .notMyClient:
+            return "icon-else-client"
         }
     }
 }

@@ -12,14 +12,14 @@ import Biodag
 final class JewelryBoxViewModel: ObservableObject {
     
     @Inject private var purchasesAdapter: JewelryBoxAdapter
+    private var originalPurchaseData: JewelryBoxDisplayable?
     @Published private(set) var purchases = ResultState<JewelryBoxDisplayable, ErrorDisplayable>.waiting
     @Published private(set) var stats = ResultState<SpendingBreakdownDisplayable, ErrorDisplayable>.waiting
-    @Published var selectedFilters: Set<JewelryBoxDisplayable.Filter> = []
     @Published private(set) var selectedSort: String?
-
+    
     private let clientID: String
     private let router: any JewelryBoxRouter
-    
+    private var filterData: JewelryBoxFilterData?
     private var fetchTask: Task<Void, Never>?
     
     init(clientID: String, router: any JewelryBoxRouter) {
@@ -50,7 +50,9 @@ final class JewelryBoxViewModel: ObservableObject {
             let purchases = try await self.purchasesAdapter.getAllPurchasesForClient(filters: [],
                                                                                      sort: self.selectedSort.map { .init(id: $0, title: "") },
                                                                                      clientID: self.clientID)
-            self.purchases = .found(purchases)
+            
+            self.originalPurchaseData = purchases
+            self.filterJewelry()
         } catch {
             self.purchases = .failed(ErrorDisplayable(error))
         }
@@ -72,7 +74,7 @@ final class JewelryBoxViewModel: ObservableObject {
             self.fetchTask = nil
         }
     }
-
+    
     func openSortScreen() {
         self.router.presentPurchaseSort(
             sortItems: self.purchases.value?.sortItems ?? [],
@@ -82,18 +84,33 @@ final class JewelryBoxViewModel: ObservableObject {
             }
     }
     
-    var isSortEnabled: Bool {
-//        guard let purchases = self.purchases.value else { return false }
-//        return !purchases.sortItems.isEmpty
-        false
-    }
-
-    func didTapFilter(_ filter: JewelryBoxDisplayable.Filter) {
-        if self.selectedFilters.contains(filter) {
-            self.selectedFilters.remove(filter)
-        } else {
-            self.selectedFilters.insert(filter)
+    func openFilterScreen() {
+        self.router.presentJewelryFilter(filterData: self.filterData) { filterData in
+            self.filterData = filterData
+            self.filterJewelry()
         }
+    }
+    
+    func filterJewelry() {
+        guard let originalPurchaseData else { return }
+        let filteredOrders = originalPurchaseData.orders.filter { order in
+            guard let orderDate = order.date else { return true }
+            if let startDate = self.filterData?.startDate?.date, let endDate = self.filterData?.endDate?.date {
+                return (startDate...endDate).contains(orderDate)
+            } else if let startDate = self.filterData?.startDate?.date {
+                return startDate <= orderDate
+            } else if let endDate = self.filterData?.endDate?.date {
+                return orderDate <= endDate
+            }
+            return true
+        }
+        self.purchases = .found(JewelryBoxDisplayable(orders: filteredOrders, sortItems: originalPurchaseData.sortItems))
+    }
+    
+    var isSortEnabled: Bool {
+        //        guard let purchases = self.purchases.value else { return false }
+        //        return !purchases.sortItems.isEmpty
+        false
     }
     
     func onDisappear() {
@@ -103,9 +120,9 @@ final class JewelryBoxViewModel: ObservableObject {
     func didTapOrder(order: JewelryBoxDisplayable.Order) {
         self.router.presentOrderDetails(orderID: order.id)
     }
-
+    
     deinit {
-//        self.fetchTask?.cancel()
+        //        self.fetchTask?.cancel()
         print("VM DEINIT")
     }
 }

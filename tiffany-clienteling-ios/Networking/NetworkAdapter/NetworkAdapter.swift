@@ -11,7 +11,8 @@ final class NetworkAdapter {
     let networking: MaisonKitNetworking
     var cancellables = Set<AnyCancellable>()
 
-    let appointmentStore = AdapterStore<[AppointmentV2]>()
+    let appointmentStore = AdapterStore<[AppointmentEventV2]>()
+    let appointmentDetailsStore = IdentifiedAdapterStore<AppointmentEventV2, String>()
     let clientDetailsStore = IdentifiedAdapterStore<ClientDetails, String>()
     let clientHeaderStore = IdentifiedAdapterStore<ClientHeader, String>()
     let clientTimelineStore = IdentifiedAdapterStore<ClientTimelineV3, String>()
@@ -23,6 +24,10 @@ final class NetworkAdapter {
     let clientListStore = IdentifiedAdapterStore<ClientListJSendSuccess, String>()
     let dashboardStore = IdentifiedAdapterStore<DashboardsV2, String>()
     var clientListStatusTask: Task<Void, Never>?
+    var appointmentsWidgetSubject = CurrentValueSubject<ResultState<MaisonKit.AppointmentsWidget, ErrorDisplayable>, Never>(.waiting)
+    var KPIsWidgetSubject = CurrentValueSubject<ResultState<[KPIWidgetItem], ErrorDisplayable>, Never>(.waiting)
+    var newsWidgetSubject = CurrentValueSubject<ResultState<[NewsWidgetItem], ErrorDisplayable>, Never>(.waiting)
+
     enum NetworkLabels {
         static let generalServerError = MKLocalizedString("general-server-error", comment: "General server error to show")
     }
@@ -63,7 +68,7 @@ final class NetworkAdapter {
     var currentAcceptLanguageHeaderValue: String {
         // The LVMH API only accepts these languages,
         // so we map the preferred localization to the first one that we find
-        let acceptedLanguages = ["en", "fr", "it", "ja", "ko", "zh-CN"]
+        let acceptedLanguages = ["en", "fr", "es", "de", "it", "ja", "ko", "zh-CN"]
         let preferredLocalization = Bundle.main.preferredLocalizations.compactMap { localization -> String? in
             if localization.lowercased() == "zh-hans" {
                 return "zh-CN"

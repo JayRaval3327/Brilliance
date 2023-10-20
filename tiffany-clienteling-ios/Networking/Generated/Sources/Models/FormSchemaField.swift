@@ -94,6 +94,7 @@ struct FormSchemaField: Codable, Equatable {
     /// Translation key for field's placeholder text
     let placeholder: String?
     let rules: [FormFieldRule]?
+    let transform: FormFieldTransform?
     let translationKey: String?
     let validation: [FormSchemaFieldValidation]?
     let value: FormSchemaFieldValue
@@ -104,17 +105,19 @@ struct FormSchemaField: Codable, Equatable {
         case isRequired = "isRequired"
         case placeholder = "placeholder"
         case rules = "rules"
+        case transform = "transform"
         case translationKey = "translationKey"
         case validation = "validation"
         case value = "value"
     }
 
-    init(fieldId: String, isEditable: Bool, isRequired: Bool, placeholder: String? = nil, rules: [FormFieldRule]? = nil, translationKey: String? = nil, validation: [FormSchemaFieldValidation]? = nil, value: FormSchemaFieldValue) {
+    init(fieldId: String, isEditable: Bool, isRequired: Bool, placeholder: String? = nil, rules: [FormFieldRule]? = nil, transform: FormFieldTransform? = nil, translationKey: String? = nil, validation: [FormSchemaFieldValidation]? = nil, value: FormSchemaFieldValue) {
         self.fieldId = fieldId
         self.isEditable = isEditable
         self.isRequired = isRequired
         self.placeholder = placeholder
         self.rules = rules
+        self.transform = transform
         self.translationKey = translationKey
         self.validation = validation
         self.value = value
@@ -127,6 +130,7 @@ struct FormSchemaField: Codable, Equatable {
         self.isRequired = try container.mkDecode(Bool.self, forKey: .isRequired)
         self.placeholder = try container.mkDecodeIfPresent(String.self, forKey: .placeholder)
         self.rules = try container.mkDecodeIfPresent([FormFieldRule].self, forKey: .rules)
+        self.transform = try container.mkDecodeIfPresent(FormFieldTransform.self, forKey: .transform)
         self.translationKey = try container.mkDecodeIfPresent(String.self, forKey: .translationKey)
         self.validation = try container.mkDecodeIfPresent([FormSchemaFieldValidation].self, forKey: .validation)
         self.value = try container.mkDecode(FormSchemaFieldValue.self, forKey: .value)

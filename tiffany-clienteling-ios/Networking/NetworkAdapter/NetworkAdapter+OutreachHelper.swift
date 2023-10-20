@@ -86,15 +86,14 @@ enum MKInteractionContext {
 
 extension CreateStandardInteraction {
     init?(interaction: OutreachInteractionCreation) {
-        guard let channel = StandardInteractionChannel(interaction.channel),
-              let reason = CreateStandardInteraction.extractReason(from: interaction) else {
+        guard let channel = StandardInteractionChannel(interaction.channel) else {
             return nil
         }
         self.init(channel: channel,
                   clientId: interaction.clientId.components(separatedBy: "#").first ?? interaction.clientId,
                   datetime: ISO8601DateTime(value: interaction.date),
                   metadata: .interactionOutreachCreationMetadata(InteractionOutreachCreationMetadata(context: .outreachTemplate)),
-                  reason: reason,
+                  reason: Self.extractReason(from: interaction),
                   type: .standardInteraction)
     }
 

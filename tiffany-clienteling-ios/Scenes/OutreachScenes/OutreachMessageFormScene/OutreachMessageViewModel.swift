@@ -162,7 +162,7 @@ final class OutreachMessageViewModel: ObservableObject {
             // present SMS/Mail
             let onDoneClosure: (CancellableResult) -> Void = { [weak self]  result in
                 guard let self = self else { return }
-                onDone(OutreachResult(outreachType: self.outreachType,
+                self.onDone(OutreachResult(outreachType: self.outreachType,
                                       templateId: "\(self.template?.id ?? "")" + ("#\(self.reason)"),
                                       clientId: self.clientId,
                                       resultStatus: result))
@@ -213,7 +213,7 @@ final class OutreachMessageViewModel: ObservableObject {
             return message
         }
         let assetToInsert = self.assetURLs.isEmpty ? "" : self.assetURLs.first?.absoluteString ?? ""
-        let tag = assetToInsert.isEmpty ? "" : "<img style= \"width: 100%\" src=\(assetToInsert)/>"
+        let tag = assetToInsert.isEmpty ? "" : "<img width= \"500\" src=\(assetToInsert)/>"
         return self.message.replacingOccurrences(of: "{asset}", with: tag)
     }
 }

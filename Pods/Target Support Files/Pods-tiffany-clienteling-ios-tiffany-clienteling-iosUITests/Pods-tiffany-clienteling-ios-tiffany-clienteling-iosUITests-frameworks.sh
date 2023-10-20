@@ -233,7 +233,7 @@ if [[ "$CONFIGURATION" == "Dev Release" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/nmbr-icu/nmbr_icu.framework"
 fi
-if [[ "$CONFIGURATION" == "Production" ]]; then
+if [[ "$CONFIGURATION" == "Dev Staff Release" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/AppAuth/AppAuth.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/Biodag/Biodag.framework"

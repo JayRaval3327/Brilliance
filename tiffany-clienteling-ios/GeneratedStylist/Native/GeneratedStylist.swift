@@ -2145,7 +2145,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "badge/background") {
             $0
-                .background(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .background(Color(red: 0.18, green: 0.73, blue: 0.74, opacity: 1))
                 .clipShape(RoundedRectangle(cornerRadius: 25))
         }
         stylist.addStyle(identifier: "badge/title") {
@@ -2156,7 +2156,7 @@ extension Stylist {
                 }
                 .font(Font.custom("SantralW01-Regular", size: 10))
                 .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
-                .lineSpacing(1)
+                .lineSpacing(3)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
                 .withTextCase(.uppercase)
@@ -5860,6 +5860,14 @@ extension Stylist {
             $0
                 .background(Color(red: 0, green: 0, blue: 0, opacity: 0.12))
         }
+        stylist.addStyle(identifier: "navbar/large/background") {
+            $0
+                .background(Color(red: 0.98, green: 0.98, blue: 0.97, opacity: 1))
+        }
+        stylist.addStyle(identifier: "navbar/large/search/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+        }
         stylist.addStyle(identifier: "navbar/large/title") {
             $0
                 .styleText { text in
@@ -8605,7 +8613,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "badge/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.1764705882352941, green: 0.7333333333333333, blue: 0.7372549019607844, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "badge/title") {
@@ -11416,6 +11424,16 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "navbar/divider/background") {
                     return [
                             .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 0.12))
+                    ]
+                }
+                container.addProperty(identifier: "navbar/large/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.984313725490196, green: 0.9764705882352941, blue: 0.9686274509803922, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "navbar/large/search/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "navbar/large/title") {

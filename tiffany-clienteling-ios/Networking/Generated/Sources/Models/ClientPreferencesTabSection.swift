@@ -8,19 +8,22 @@ import Foundation
 
 struct ClientPreferencesTabSection: Codable, Equatable {
 
+    let createable: Bool
     let description: String?
     let recordTypeId: String
     let records: [ClientPreferencesTabSectionRecord]
     let title: String?
 
     enum CodingKeys: String, CodingKey {
+        case createable = "createable"
         case description = "description"
         case recordTypeId = "recordTypeId"
         case records = "records"
         case title = "title"
     }
 
-    init(description: String? = nil, recordTypeId: String, records: [ClientPreferencesTabSectionRecord], title: String? = nil) {
+    init(createable: Bool, description: String? = nil, recordTypeId: String, records: [ClientPreferencesTabSectionRecord], title: String? = nil) {
+        self.createable = createable
         self.description = description
         self.recordTypeId = recordTypeId
         self.records = records
@@ -29,6 +32,7 @@ struct ClientPreferencesTabSection: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.createable = try container.mkDecode(Bool.self, forKey: .createable)
         self.description = try container.mkDecodeIfPresent(String.self, forKey: .description)
         self.recordTypeId = try container.mkDecode(String.self, forKey: .recordTypeId)
         self.records = try container.mkDecode([ClientPreferencesTabSectionRecord].self, forKey: .records)
