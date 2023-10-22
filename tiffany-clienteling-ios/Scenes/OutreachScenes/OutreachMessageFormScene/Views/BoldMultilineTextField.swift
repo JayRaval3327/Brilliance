@@ -63,12 +63,12 @@ struct TextView: UIViewRepresentable {
     }
  
     func updateUIView(_ textView: UITextView, context: Context) {
-        let selectedRange = textView.selectedRange
-        if !self.isInputtingMultistageCharacter {
-            let attributedText = text.components(separatedBy: " ")
-                .map(self.makeBoldIfNeeded)
+        if !isInputtingMultistageCharacter {
+            let selectedRange = textView.selectedRange
+            let boldText = text.components(separatedBy: " ")
+                .map { makeBoldIfNeeded(word: $0) }
                 .joined(with: " ")
-            textView.attributedText = attributedText
+            textView.attributedText = boldText
             textView.selectedRange = selectedRange
         }
     }
