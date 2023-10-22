@@ -396,7 +396,9 @@ PODS:
   - PromisesObjC (2.3.1)
   - PromisesSwift (2.3.1):
     - PromisesObjC (= 2.3.1)
-  - StylableSwiftUI (4.2.1)
+  - StylableSwiftUI (4.0.0):
+    - StylableSwiftUI/Core (= 4.0.0)
+  - StylableSwiftUI/Core (4.0.0)
 
 DEPENDENCIES:
   - Firebase/Analytics
@@ -404,7 +406,7 @@ DEPENDENCIES:
   - Firebase/Messaging
   - Firebase/RemoteConfig
   - LVMHMoyaPlugins
-  - MaisonKit (from `https://github.com/lvmh-clienteling/maisonkit`, branch `yona/ISC-6352-add-widgets`)
+  - MaisonKit (from `https://github.com/lvmh-clienteling/maisonkit`, branch `commit_rescued`)
   - MaisonKitAuth (~> 0.4.0)
   - Moya/Combine (from `https://github.com/lvmh-clienteling/moya.git`, branch `master`)
 
@@ -414,7 +416,6 @@ SPEC REPOS:
     - LVMHMoyaPlugins
     - MaisonKitAuth
     - MaisonKitUI
-    - StylableSwiftUI
   trunk:
     - Alamofire
     - AppAuth
@@ -439,10 +440,11 @@ SPEC REPOS:
     - nmbr-icu
     - PromisesObjC
     - PromisesSwift
+    - StylableSwiftUI
 
 EXTERNAL SOURCES:
   MaisonKit:
-    :branch: yona/ISC-6352-add-widgets
+    :branch: commit_rescued
     :git: https://github.com/lvmh-clienteling/maisonkit
   Moya:
     :branch: master
@@ -450,7 +452,7 @@ EXTERNAL SOURCES:
 
 CHECKOUT OPTIONS:
   MaisonKit:
-    :commit: 5fcedaed9af194c11354949d436948bddcf77999
+    :commit: cbe06f80cd68b19e3a3d3fef561ffc265fdd00c6
     :git: https://github.com/lvmh-clienteling/maisonkit
   Moya:
     :commit: 8afb23f670a197e113c10d37fbc1d7bead4678da
@@ -486,8 +488,8 @@ SPEC CHECKSUMS:
   nmbr-icu: 18da300c10b8ac9ed891607c37bd05b77adb0d37
   PromisesObjC: c50d2056b5253dadbd6c2bea79b0674bd5a52fa4
   PromisesSwift: 28dca69a9c40779916ac2d6985a0192a5cb4a265
-  StylableSwiftUI: 423d7d7c3ed4154b2f5b881f8e92af0b889eac3c
+  StylableSwiftUI: 82c4a8a7f10a9314bd404ad689b92ff049e94dc0
 
-PODFILE CHECKSUM: 7ed14fd4f06d31522c282e97f0213c2243ee9c5c
+PODFILE CHECKSUM: a9b609d216cf037851d35c02d9248ac0f4685b60
 
-COCOAPODS: 1.12.1
+COCOAPODS: 1.13.0
