@@ -11,13 +11,6 @@ final class ClientAwarenessViewModel: ObservableObject {
         case dontNotifyButton
     }
 
-    private enum Labels {
-        // swiftlint:disable line_length
-        static let navigationTitle = MKLocalizedString("client-awareness.view-model.navigation.title",
-                                                              comment: "A title present in the navigation bar of the client awareness screen which give the ability to contact a client when a change is made to their bookings to inform them")
-        // swiftlint:enable line_length
-    }
-
     private let appointmentID: String
     private let clientID: String
     private let context: AppointmentActionOutreachContext

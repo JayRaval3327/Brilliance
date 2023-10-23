@@ -40,6 +40,7 @@ extension NetworkAdapter {
             .unwrapDefaultSuccessResponse()
             .onFinished { [weak self] in
                 self?.updateClientTimeline(for: interaction.clientId)
+                self?.updateClientHeader(for: interaction.clientId)
             }
             .mapToResultViewModel { _ in }
     }
@@ -85,16 +86,25 @@ enum MKInteractionContext {
 
 extension CreateStandardInteraction {
     init?(interaction: OutreachInteractionCreation) {
-        guard let channel = StandardInteractionChannel(interaction.channel),
-              let reason = interaction.templateId?.components(separatedBy: "#").last else {
+        guard let channel = StandardInteractionChannel(interaction.channel) else {
             return nil
         }
         self.init(channel: channel,
-                  clientId: interaction.clientId,
+                  clientId: interaction.clientId.components(separatedBy: "#").first ?? interaction.clientId,
                   datetime: ISO8601DateTime(value: interaction.date),
                   metadata: .interactionOutreachCreationMetadata(InteractionOutreachCreationMetadata(context: .outreachTemplate)),
-                  reason: reason,
+                  reason: Self.extractReason(from: interaction),
                   type: .standardInteraction)
+    }
+
+    private static func extractReason(from interaction: OutreachInteractionCreation) -> String? {
+        if interaction.templateId?.contains("#") == true {
+            return interaction.templateId?.components(separatedBy: "#").last
+        }
+        if interaction.clientId.contains("#") {
+            return interaction.clientId.components(separatedBy: "#").last
+        }
+        return nil
     }
 }
 

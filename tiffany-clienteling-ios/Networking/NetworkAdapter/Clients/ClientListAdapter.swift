@@ -197,7 +197,7 @@ extension ClientMemberDisplayable {
         if iClientListMember.contactable ?? true {
             actions.append(.outreachMenuAction(clientId: iClientListMember.clientId))
         }
-        if iClientListMember.unassigned == true {
+        if iClientListMember.unassigned == .unassigned {
             actions.append(.addToAddressBook(clientID: iClientListMember.clientId))
         }
         let memberId = iClientListMember.clientListMemberId

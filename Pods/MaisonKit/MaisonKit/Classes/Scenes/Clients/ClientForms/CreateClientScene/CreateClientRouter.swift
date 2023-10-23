@@ -18,9 +18,9 @@ final class DefaultCreateClientRouter: Router<CreateClientViewController>, Creat
         static let welcomeTitle = MKLocalizedString("clients.welcome-client.welcome.title",
                                                     comment: "The title for welcome the new client. The placeholder is the client name.")
         static let welcomeSubtitle = MKLocalizedString("clients.welcome-client.welcome.subtitle",
-                                                    comment: "The subtitle for welcome the new client. The placeholder is the client name.")
+                                                       comment: "The subtitle for welcome the new client. The placeholder is the client name.")
         static let instructionTitle = MKLocalizedString("clients.welcome-client.instruction",
-                                                    comment: "The instruction in welcome client screen. The placeholder is the user name.")
+                                                        comment: "The instruction in welcome client screen. The placeholder is the user name.")
     }
 
     func presentThankYouClient(clientID: String, onDismiss: @escaping () -> Void) {

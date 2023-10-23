@@ -5,12 +5,14 @@ import MaisonKitUI
 
 struct ReadTextFormField: View {
 
+    private let fieldID: String
     private let title: String?
     private let value: String?
     private let icon: ImageSource?
     private let onTap: (() -> Void)?
 
-    init(title: String?, value: String?, icon: ImageSource? = nil, onTap: (() -> Void)? = nil) {
+    init(fieldID: String, title: String?, value: String?, icon: ImageSource? = nil, onTap: (() -> Void)? = nil) {
+        self.fieldID = fieldID
         self.title = title
         self.value = value
         self.icon = icon
@@ -24,6 +26,7 @@ struct ReadTextFormField: View {
                 .contentShape(Rectangle())
                 .padding(.horizontal, 10)
                 .onTapGesture(action: self.onTap)
+                .accessibilityIdentifier(self.fieldID)
         })
     }
 }

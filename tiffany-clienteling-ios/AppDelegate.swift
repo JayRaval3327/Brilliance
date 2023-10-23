@@ -13,6 +13,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 
     private let networkAdapter = NetworkAdapter()
     @AppStorage("fcmToken") private var firebaseNotificationToken: String?
+    @AppStorage("currentLanguageKey") private var currentLanguage: String?
 
     private lazy var dependencies = DependencyResolver {
         Module { self.networkAdapter as ClientsAdapter }
@@ -30,9 +31,12 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module { self.networkAdapter as LocalizationAdapter }
         Module { self.networkAdapter as ClientAddressBookAdapter }
         Module { self.networkAdapter as DashboardAdapter }
+        Module { self.networkAdapter as AppointmentsAdapter }
         Module { self.networkAdapter as DashboardRefreshing }
         Module { self.networkAdapter as TemplateSelectionAdapter }
+        Module { self.networkAdapter as HomeAdapter }
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
+        Module(scope: .singleton) { DisabledNotificationAdapter() as NotificationsAdapter }
     }
 
     func application(_ application: UIApplication,
@@ -53,13 +57,21 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Crashlytics.setMaisonKitKeysAndValues()
         Analytics.register(provider: ConsoleProvider())
         Analytics.register(provider: FirebaseProvider())
-        Features.manager.addFeatureFlag(Flag(name: .realtimeLocalizations, isEnabled: true))
+        self.setFeatureFlags()
+        self.updateCurrentLanguageIfNeeded()
         Localization.setup()
         
         // Set up notifications registration
         Messaging.messaging().delegate = self
 
         return true
+    }
+
+    private func setFeatureFlags() {
+        Features.manager.addFeatureFlag(Flag(name: .realtimeLocalizations, isEnabled: true))
+        Features.manager.addFeatureFlag(Flag(name: .showClientAwarness, isEnabled: true))
+        Features.manager.addFeatureFlag(Flag(name: .bookAnAppointment, isEnabled: true))
+        Features.manager.addFeatureFlag(Flag(name: .appointmentAttendanceRecording, isEnabled: true))
     }
 
     func application(_ application: UIApplication,
@@ -97,4 +109,24 @@ extension AppDelegate: MessagingDelegate {
             }
         }
     }
+}
+
+extension AppDelegate {
+    private func updateCurrentLanguageIfNeeded() {
+        let currentLanguage = Bundle.main.preferredLocalizations.first?.lowercased()
+        guard currentLanguage != self.currentLanguage else { return }
+        Task {
+            guard let currentLanguage else { return }
+            do {
+                try await self.networkAdapter.updateCurrentLanguage(language: currentLanguage)
+                self.currentLanguage = currentLanguage
+            } catch {
+                print(error)
+            }
+        }
+    }
+}
+
+extension FlagName {
+    static let appointmentAttendanceRecording: FlagName = "appointmentAttendanceRecording"
 }

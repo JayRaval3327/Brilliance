@@ -46,7 +46,7 @@ public struct CurrencyConvertable: Codable {
 
     private func getFormatterToUse(preferred: NumberFormatter?) -> NumberFormatter {
         // If we are given a preferred formatter, use that
-        if let preferred = preferred {
+        if let preferred {
             return preferred
         }
         // If we have a currency code, we should use a formatter that uses currency

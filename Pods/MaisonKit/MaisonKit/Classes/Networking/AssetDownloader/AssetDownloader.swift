@@ -98,7 +98,7 @@ final class AssetDownloader {
                         PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: videoLocalFile)
                     }
                 } completionHandler: { [weak self] (succeeded, error) in
-                    if let error = error {
+                    if let error {
                         promise(.failure(error))
                     } else {
                         promise(.success(succeeded))

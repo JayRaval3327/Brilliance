@@ -9,7 +9,7 @@ public extension NotificationCenterItem {
         static let payByLinkURLExpired = MKLocalizedString("notification-center.items.pbl-url-expired.title",
                                                            comment: "The title for the notification that tells the user a link has expired")
         static let payByLinkPaymentMade = MKLocalizedString("notification-center.items.pbl-payment-made.title",
-                                                           comment: "The title for the notification that tells the user a payment has been made")
+                                                            comment: "The title for the notification that tells the user a payment has been made")
     }
 
     private enum Constants {

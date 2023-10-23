@@ -4,8 +4,6 @@ import SwiftUI
 import StylableSwiftUI
 /// Displays a horizontal stack of title and subtitle.
 public struct HorizontalBlockStatsTitleStyle: BlockStatsTitleStyle {
-    /// Creates a new `HorizontalBlockStatsTitleStyle`.
-    init() { }
 
     @ViewBuilder
     public func makeBody(configuration: Configuration) -> some View {

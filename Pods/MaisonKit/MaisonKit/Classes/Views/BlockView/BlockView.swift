@@ -20,7 +20,7 @@ struct BlockView<TitleView: View>: View {
         VStack(alignment: self.alignment, spacing: 5) {
             self.titleView
                 .frame(maxHeight: .infinity)
-            if let subtitle = subtitle {
+            if let subtitle {
                 Text(verbatim: subtitle)
                     .frame(alignment: .bottom)
                     .style("subtitle")

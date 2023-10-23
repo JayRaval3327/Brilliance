@@ -22,6 +22,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     // To be removed. temporary code until we place notification center in the correct place.
     @Inject var notificationCenterAdapter: NotificationCenterAdapter
+    @Inject private var userAdapter: UserAdapter
     var cancellables = Set<AnyCancellable>()
     var dashboardManager: DashboardRefresher?
 
@@ -36,7 +37,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let registry = SceneRegistry()
         MaisonKit.initialize(sceneRegistry: registry)
 
-        self.setupFeatureFlags()
+//        self.setupFeatureFlags()
 
         let stylist = self.createStylist()
         let styleContainer = UIKitStyleContainer.create(with: stylist)
@@ -66,6 +67,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let createMainController: () -> UIViewController = {
             let controller = self.createMainController(factory: factory, styleContainer: styleContainer)
             // Configure the InboundItemHandler to handle notifications when the user is logged in only
+            self.updateUserDetails()
             InboundItemHandler.default.configure(withWindowScene: windowScene, sceneFactory: factory, stylist: stylist)
             return controller
         }
@@ -122,6 +124,14 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 // MARK: - Theming
 extension SceneDelegate {
 
+    func updateUserDetails() {
+        self.userAdapter.getUserDetails()
+            .sink { _ in } receiveValue: { user in
+                MaisonKitUser.currentLoggedInUser = user
+            }
+            .store(in: &self.cancellables)
+    }
+    
     func sceneDidBecomeActive(_ scene: UIScene) {
         // Check if the current theme is system default
         // If it is, then we reset the theme in the stylist to make sure we're on the latest theme
@@ -174,27 +184,26 @@ private extension SceneDelegate {
 
 // MARK: - Make initial view controllers
 private extension SceneDelegate {
-
+    
     func createMainController(factory: SceneFactory, styleContainer: UIKitStyleContainer) -> UIViewController {
         let controller = StylableTabBarController()
         controller.styleContainer = styleContainer
-        let viewControllers: [UIViewController] = {
-            let allControllers = [
-                self.buildClientsTab(factory: factory),
-                self.buildOpportunitiesTab(factory: factory),
-                self.buildDashboardTab(factory: factory),
-//                self.buildCatalogTab(factory: factory),
-                self.buildSettingsTab(factory: factory)
-            ]
-            if Features.manager.isEnabled(.bookAnAppointment) {
-                return [
-                    self.buildAppointmentsTab(factory: factory)
-                ] + allControllers
-            } else {
-                return allControllers
-            }
-        }()
-
+        //        let viewControllers: [UIViewController] = {
+        let viewControllers = [
+            self.buildHomeTab(factory: factory),
+            self.buildClientsTab(factory: factory),
+            self.buildOpportunitiesTab(factory: factory),
+            self.buildDashboardTab(factory: factory)
+        ]
+        //            if Features.manager.isEnabled(.bookAnAppointment) {
+        //                return [
+        //                    self.buildAppointmentsTab(factory: factory)
+        //                ] + allControllers
+        //            } else {
+        //                return allControllers
+        //            }
+        //        }()
+        
         controller.viewControllers = viewControllers
         return controller
     }

@@ -11,7 +11,7 @@ public extension GenericForm.Field {
         static var trueValue: String { MKLocalizedString("generic-form.readonly.bool.value.true.title",
                                                          comment: "The title for true value in a boolean generic form field") }
         static var falseValue: String { MKLocalizedString("generic-form.readonly.bool.value.false.title",
-                                                         comment: "The title for false value in a boolean generic form field") }
+                                                          comment: "The title for false value in a boolean generic form field") }
     }
 
     /// Creates a generic form toggle with an interface of the default iOS toggle
@@ -28,7 +28,7 @@ public extension GenericForm.Field {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
             if isReadOnly {
-                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath] == true ? Labels.trueValue : Labels.falseValue)
+                ReadTextFormField(fieldID: id, title: title, value: subject.value[keyPath: keyPath] == true ? Labels.trueValue : Labels.falseValue)
             } else {
                 ToggleFormField(fieldID: id,
                                 subject: subject,
@@ -54,7 +54,7 @@ public extension GenericForm.Field {
         let validationClosure = Self.buildValidationClosure(for: validator, keyPath: keyPath)
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
             if isReadOnly {
-                ReadTextFormField(title: title, value: subject.value[keyPath: keyPath] == true ? Labels.trueValue : Labels.falseValue)
+                ReadTextFormField(fieldID: id, title: title, value: subject.value[keyPath: keyPath] == true ? Labels.trueValue : Labels.falseValue)
             } else {
                 ToggleFormField(fieldID: id,
                                 subject: subject,
@@ -116,6 +116,7 @@ private struct ToggleFormField<Object>: View {
                            subtitle: nil,
                            trailingIcon: nil)
             .padding(.horizontal, 10)
+            .accessibilityIdentifier(self.fieldID)
         }).onReceive(self.subject) { object in
             self.value = object[keyPath: self.keyPath]
         }.onChange(of: self.value, perform: { newValue in

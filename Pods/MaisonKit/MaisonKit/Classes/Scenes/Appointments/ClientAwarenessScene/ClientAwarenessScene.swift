@@ -30,7 +30,7 @@ struct ClientAwarenessScene: Scene {
             clientID: self.clientID,
             context: self.context,
             onDone: { [weak controller] in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 self.onDone(controller)
             },
             router: router)

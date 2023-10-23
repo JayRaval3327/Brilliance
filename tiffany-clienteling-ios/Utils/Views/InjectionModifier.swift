@@ -7,6 +7,7 @@
 
 import SwiftUI
 import Biodag
+import MaisonKit
 
 struct InjectableViewModifier: ViewModifier {
     
@@ -25,5 +26,11 @@ extension View {
     /// - Returns: view
     func inject(@DependencyResolver.ModuleBuilder _ modules: () -> [Module]) -> some View {
         self.modifier(InjectableViewModifier(resolver: DependencyResolver(modules)))
+    }
+    func injectForPreview<T>(adapter: Any, type: T.Type) -> some View {
+        self.modifier(InjectableViewModifier(resolver: DependencyResolver({
+            Module(scope: .singleton) { adapter as! T }
+            Module(scope: .singleton) { NetworkAdapter() as LocalizationAdapter }
+        })))
     }
 }

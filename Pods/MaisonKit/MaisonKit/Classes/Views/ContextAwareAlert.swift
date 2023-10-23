@@ -42,7 +42,7 @@ public struct AlertContext: Identifiable {
         func makeButton() -> Alert.Button {
             switch self.style {
             case .cancel(let action):
-                if let action = action {
+                if let action {
                     return .cancel(Text(verbatim: self.title),
                                    action: action)
                 } else {

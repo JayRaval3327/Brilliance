@@ -28,6 +28,12 @@ extension SceneDelegate {
         return StylableNavigationController(rootViewController: controller)
     }
 
+    func buildHomeTab(factory: SceneFactory) -> UIViewController {
+        let scene = factory.retrieveScene(with: HomeRouteDescriptor(searchRouteDescriptor: GlobalClientSearchRouteDescriptor(title: nil)))
+        let controller = factory.createViewController(scene)
+        return StylableNavigationController(rootViewController: controller)
+    }
+    
     func buildDashboardTab(factory: SceneFactory) -> UIViewController {
         let scene = factory.retrieveScene(with: DashboardRouteDescriptor())
         let controller = factory.createViewController(scene)
@@ -36,14 +42,6 @@ extension SceneDelegate {
             self.dashboardManager = DashboardRefresher(controller: dashboardsController, stylist: stylist)
         }
         return dashboardsController
-    }
-
-    func buildSettingsTab(factory: SceneFactory) -> UIViewController {
-        let scene = factory.retrieveScene(with: SettingsRouteDescriptor())
-        let controller = factory.createViewController(scene)
-        // To be removed. temporary code until we place notification center in the correct place.
-        self.subscribeToNotificationCenterIfNecessary(controller: controller)
-        return StylableNavigationController(rootViewController: controller)
     }
 
     func buildCatalogTab(factory: SceneFactory) -> UIViewController {

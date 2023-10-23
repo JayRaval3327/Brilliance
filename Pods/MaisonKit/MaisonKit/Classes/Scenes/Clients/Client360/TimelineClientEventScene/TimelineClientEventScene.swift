@@ -25,7 +25,7 @@ struct TimelineClientEventScene: Scene {
         let router = DefaultTimelineClientEventRouter(controller: controller, factory: factory)
         let onDismiss = self.onDismiss.map { onDismiss in
             return { [weak controller] in
-                guard let controller = controller else { return }
+                guard let controller else { return }
                 onDismiss(controller)
             }
         }

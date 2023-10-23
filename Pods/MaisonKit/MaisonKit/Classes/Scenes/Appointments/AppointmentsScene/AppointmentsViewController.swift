@@ -19,6 +19,10 @@ final class AppointmentsViewController: TabBarRootViewController<AppointmentsVie
         }
     }
 
+    override var stylistSection: String? {
+        return "appointments"
+    }
+
     override var tabBarImageIcon: String { return "icon-calendar" }
     override var tabBarTitle: String { return MKLocalizedString("tab.appointments.title", comment: "The tab icon title for Appointments") }
 
@@ -29,6 +33,8 @@ final class AppointmentsViewController: TabBarRootViewController<AppointmentsVie
         self.viewModel.fetchTimelineDetails()
 
         self.setRightBarButtonItem(NavigationButton(title: .image(.styledImage(identifier: "icon-add")),
+                                                    accessibilityIdentifier: "add_appointment",
                                                     action: self.viewModel.presentBookAppointment))
+
     }
 }

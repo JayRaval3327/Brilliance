@@ -8,6 +8,8 @@ import Foundation
 
 struct FormSchemaPage: Codable, Equatable {
 
+    /// Disclaimer message like info or alert referring to the page content
+    let pageDisclaimer: FormSchemaDisclaimer?
     /// Integer representing the page ID, can be useful for navigation
     let pageId: Int
     /// Translation key representing the form page subtitle
@@ -19,6 +21,7 @@ struct FormSchemaPage: Codable, Equatable {
     let skippable: Bool?
 
     enum CodingKeys: String, CodingKey {
+        case pageDisclaimer = "pageDisclaimer"
         case pageId = "pageId"
         case pageSubtitle = "pageSubtitle"
         case pageTitle = "pageTitle"
@@ -26,7 +29,8 @@ struct FormSchemaPage: Codable, Equatable {
         case skippable = "skippable"
     }
 
-    init(pageId: Int, pageSubtitle: String? = nil, pageTitle: String? = nil, sections: [FormSchemaSection], skippable: Bool? = nil) {
+    init(pageDisclaimer: FormSchemaDisclaimer? = nil, pageId: Int, pageSubtitle: String? = nil, pageTitle: String? = nil, sections: [FormSchemaSection], skippable: Bool? = nil) {
+        self.pageDisclaimer = pageDisclaimer
         self.pageId = pageId
         self.pageSubtitle = pageSubtitle
         self.pageTitle = pageTitle
@@ -36,6 +40,7 @@ struct FormSchemaPage: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.pageDisclaimer = try container.mkDecodeIfPresent(FormSchemaDisclaimer.self, forKey: .pageDisclaimer)
         self.pageId = try container.mkDecode(Int.self, forKey: .pageId)
         self.pageSubtitle = try container.mkDecodeIfPresent(String.self, forKey: .pageSubtitle)
         self.pageTitle = try container.mkDecodeIfPresent(String.self, forKey: .pageTitle)

@@ -39,7 +39,7 @@ final class CameraViewModel {
             localID = request.placeholderForCreatedAsset?.localIdentifier
         }, completionHandler: { success, _ in
             guard success else { return onError() }
-            guard let localID = localID else { return onError() }
+            guard let localID else { return onError() }
             DispatchQueue.main.async {
                 onDone(localID)
             }

@@ -11,9 +11,9 @@ struct BarcodeScannerView: View {
         static let subtitle = MKLocalizedString("barcode-scanner.scan-barcode.subtitle",
                                                 comment: "Subtitle for the scan barcode screen which informs the user of what they need to do to open a product page")
         static let enableCameraButtonTitle = MKLocalizedString("barcode-scanner.enable-camera.button.title",
-                                                comment: "Title for the button that tells users to enable camera use")
+                                                               comment: "Title for the button that tells users to enable camera use")
         static let openSettignsButtonTitle = MKLocalizedString("barcode-scanner.open-settings.button.title",
-                                                comment: "Title for the button that tells users to open the settings app to enable camera use")
+                                                               comment: "Title for the button that tells users to open the settings app to enable camera use")
     }
 
     @ObservedObject private var viewModel: BarcodeScannerViewModel

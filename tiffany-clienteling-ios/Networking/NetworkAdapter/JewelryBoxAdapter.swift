@@ -45,7 +45,8 @@ extension NetworkAdapter: JewelryBoxAdapter {
                 return JewelryBoxDisplayable.Order(id: id + "@\(UUID().uuidString)",
                                                    sku: item.sku,
                                                    title: item.productDescription,
-                                                   productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) })
+                                                   productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) },
+                                                   date: item.invoiceDate?.value)
             }, sortItems: [SortItem(id: OrderLineSortKeys.orderNumber.rawValue, title: "Order Number")])
         }
         .value

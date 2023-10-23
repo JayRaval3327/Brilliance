@@ -66,6 +66,7 @@ struct DateFormField<Object>: View {
                                isExpanded: self.isExpanded,
                                titleForValue: self.titleForValue)
             .padding(.horizontal, 8)
+            .accessibilityIdentifier(self.fieldID)
         })
         .onReceive(self.subject) { object in
             self.date = object[keyPath: self.keyPath]?.date

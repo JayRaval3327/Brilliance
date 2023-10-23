@@ -9,7 +9,7 @@ struct ProductStockInformationView: View {
         static let stockMissingAttributes = MKLocalizedString("product-details.stock-information.caption.missing-attributes",
                                                               comment: "The caption shown if attributes (size, coulour, material) are missing to check the stock")
         static let stockDetailsButtonTitle = MKLocalizedString("product-details.stock-information.details-button.title",
-                                                              comment: "The title to show on the stock details button")
+                                                               comment: "The title to show on the stock details button")
     }
 
     enum ViewType {

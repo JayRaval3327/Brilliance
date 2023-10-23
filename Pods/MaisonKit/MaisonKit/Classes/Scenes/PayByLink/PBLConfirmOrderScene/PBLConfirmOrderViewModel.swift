@@ -61,7 +61,7 @@ final class PBLConfirmOrderViewModel: ObservableObject {
         let doneButton = AlertContext.Button(
             title: Labels.alertConfirmationCloseButtonTitle,
             style: .destructive(action: { [weak self] in
-                guard let self = self else { return }
+                guard let self else { return }
                 self.payByLinkAdapter.cancelOrder(orderId: self.orderId)
                 self.onClose()
             })

@@ -54,7 +54,7 @@ final class ProductDetailsViewModel: ObservableObject {
         }.store(in: &self.cancellables)
 
         NotificationCenter.default.publisher(for: .presentStockNotification).sink { [weak self] _ in
-            guard let self = self else { return }
+            guard let self else { return }
             self.router.presentStockDetails(context: self.context, datasource: self)
         }.store(in: &self.cancellables)
 
@@ -90,7 +90,7 @@ final class ProductDetailsViewModel: ObservableObject {
             .map(ResultState.fromResult)
             .catch { return Just(.failed(ErrorDisplayable($0))) }
             .sink(receiveValue: { [weak self] state in
-                guard let self = self else { return }
+                guard let self else { return }
                 self.detailsDisplayable = state
                 if let displayable = state.value {
                     self.initFoundResult(displayable: displayable)
@@ -154,7 +154,7 @@ extension ProductDetailsViewModel {
                                              attribute: attribute,
                                              otherSelectedAttributes: self.selectedAttributesValues,
                                              initiallySelectedItemID: self.selectedAttributesValues[attribute.id]?.id, onDone: { [weak self] newSelectedAttribute in
-            guard let self = self else { return }
+            guard let self else { return }
             if let newId = newSelectedAttribute {
                 guard let title = attribute.row.items.first(where: { $0.id == newId })?.title else { return }
 
@@ -164,7 +164,7 @@ extension ProductDetailsViewModel {
                 self.selectedAttributesValues.removeValue(forKey: attribute.id)
             }
         }, onSelectedAttributeRemoved: { [weak self] removedAttributeId in
-            guard let self = self else { return }
+            guard let self else { return }
             self.selectedAttributesValues.removeValue(forKey: removedAttributeId)
         })
     }

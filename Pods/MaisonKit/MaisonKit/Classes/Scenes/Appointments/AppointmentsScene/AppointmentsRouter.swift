@@ -22,10 +22,14 @@ public protocol AppointmentsRouter: ActionScenePresenterRouter {
 final class DefaultAppointmentsRouter: Router<AppointmentsViewController>, AppointmentsRouter, DefaultActionScenePresenterRouter {
 
     func presentBookAppointment() {
-        let descriptor = BookAppointmentRouteDescriptor(onDone: { doneData, controller in
+        let descriptor = BookAppointmentRouteDescriptor(onDone: {[weak self] doneData, controller in
             controller.dismiss(animated: true) {
                 if let doneData {
-                    self.presentClientAwarenessScene(doneData: doneData)
+                    if Features.manager.isEnabled(.showClientAwarness) {
+                        self?.presentClientAwarenessScene(doneData: doneData)
+                    } else {
+                        self?.pushAppointmentDetails(appointmentID: doneData.appointmentID)
+                    }
                 }
             }
         })

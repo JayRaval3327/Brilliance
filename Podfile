@@ -6,7 +6,7 @@ source 'https://cdn.cocoapods.org/'
 source 'https://github.com/lvmh-clienteling/ios-pod-specs.git'
 
 def default_pods
-  pod 'MaisonKit', :git => 'https://github.com/lvmh-clienteling/maisonkit', :branch => 'master'
+  pod 'MaisonKit', :git => 'https://github.com/lvmh-clienteling/maisonkit', :branch => 'commit_rescued'
   pod 'MaisonKitAuth', "~> 0.4.0" # Authentication framework
   pod 'Firebase/Analytics' # We send analytics to firebase
   pod 'Firebase/Messaging' # We use push notification

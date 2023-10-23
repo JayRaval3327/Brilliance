@@ -29,7 +29,7 @@ struct MemberListScene: Scene {
                                                    sectionID: self.sectionID,
                                                    router: router,
                                                    onDeleted: { [weak controller] in
-                                                    guard let controller = controller else { return }
+                                                    guard let controller else { return }
                                                     self.onDeleted?(controller)
                                                    })
 

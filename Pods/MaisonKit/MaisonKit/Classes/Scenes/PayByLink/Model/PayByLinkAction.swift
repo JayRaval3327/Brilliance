@@ -13,7 +13,7 @@ public extension MenuAction {
                                       comment: "The title of the pay by link action in the action sheet")
 
         let iconIdentifier: StylistIdentifier = Self.buildIdentifier(withToken: "icon-pay-by-link")
-        if let payByLinkData = payByLinkData {
+        if let payByLinkData {
             return self.payByLinkAction(payByLinkData: payByLinkData, title: title, iconIdentifier: iconIdentifier)
         } else {
             let action = MenuAction(localizedTitle: title,

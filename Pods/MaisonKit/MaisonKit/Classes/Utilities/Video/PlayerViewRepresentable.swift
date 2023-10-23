@@ -60,7 +60,7 @@ final class VideoPlayerView: UIView {
             self.configureLayer(with: AVPlayerItem(url: url))
         case .closure(let closure):
             closure { [weak self] playerItem in
-                guard let playerItem = playerItem else { return }
+                guard let playerItem else { return }
                 self?.configureLayer(with: playerItem)
             }
         }

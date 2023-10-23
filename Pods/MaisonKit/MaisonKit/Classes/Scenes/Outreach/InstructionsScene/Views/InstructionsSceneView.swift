@@ -11,7 +11,7 @@ struct InstructionsSceneView: View {
         static let toggleTitle = MKLocalizedString("outreach.instructions.toggle.title",
                                                    comment: "The title for the toggle button in the instructions view")
         static let savingAssetsTitle = MKLocalizedString("outreach.instructions.saving-pictures.title",
-                                                           comment: "The title for the bottom button when download and saving product pictures")
+                                                         comment: "The title for the bottom button when download and saving product pictures")
     }
 
     @Environment(\.isModalPresentationStyle) private var isPresentedModally

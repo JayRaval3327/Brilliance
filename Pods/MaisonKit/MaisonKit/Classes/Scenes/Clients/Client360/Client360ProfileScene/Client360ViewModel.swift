@@ -204,10 +204,10 @@ extension Client360ViewModel {
 
     func contactButtonAction() {
         self.router.presentOutreachSelection { [weak self] in
-            guard let self = self else { return Fail(error: ReleasedSelfError()).eraseToAnyPublisher() }
+            guard let self else { return Fail(error: ReleasedSelfError()).eraseToAnyPublisher() }
             return self.outreachAdapter.getClientOutreachChannels(clientID: self.clientId)
         } onItemSelected: { [weak self] outreachType, recipient in
-            guard let self = self else { return }
+            guard let self else { return }
             self.handleOutreachFlowItem(OutreachFlowItem(clientID: self.clientId,
                                                          type: outreachType,
                                                          recipient: recipient))

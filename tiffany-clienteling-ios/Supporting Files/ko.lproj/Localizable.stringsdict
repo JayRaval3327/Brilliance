@@ -1,38 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-  <dict>
-    <key>more display values</key>
-    <dict>
-      <key>NSStringLocalizedFormatKey</key>
-      <string>%1$@ %2$#@전체@</string>
-      <key>total</key>
-      <dict>
-        <key>NSStringFormatSpecTypeKey</key>
-        <string>NSStringPluralRuleType</string>
-        <key>NSStringFormatValueTypeKey</key>
-        <string>li</string>
-        <key>one</key>
-        <string></string>
-        <key>other</key>
-        <string>및 %li 개 이상</string>
-      </dict>
-    </dict>
-    <key>transaction items</key>
-    <dict>
-      <key>NSStringLocalizedFormatKey</key>
-      <string></string>
-      <key>items</key>
-      <dict>
-        <key>NSStringFormatSpecTypeKey</key>
-        <string>NSStringPluralRuleType</string>
-        <key>NSStringFormatValueTypeKey</key>
-        <string>li</string>
-        <key>one</key>
-        <string>1개 항목</string>
-        <key>other</key>
-        <string>%li 개 항목</string>
-      </dict>
-    </dict>
-  </dict>
+<dict>
+	<key>more display values</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$@ %2$#@전체@</string>
+		<key>total</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>li</string>
+			<key>one</key>
+			<string></string>
+			<key>other</key>
+			<string>및 %li 개 이상</string>
+		</dict>
+	</dict>
+	<key>transaction items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string></string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>li</string>
+			<key>one</key>
+			<string>1개 항목</string>
+			<key>other</key>
+			<string>%li 개 항목</string>
+		</dict>
+	</dict>
+	<key>appointments-screen.timeline.toolbar.title</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@appointments@</string>
+		<key>appointments</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>li</string>
+			<key>other</key>
+			<string>%li 예정</string>
+		</dict>
+	</dict>
+</dict>
 </plist>

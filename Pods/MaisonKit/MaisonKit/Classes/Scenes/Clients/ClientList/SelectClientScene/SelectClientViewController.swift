@@ -11,7 +11,7 @@ final class SelectClientViewController: StylableViewController<SelectClientView>
         static let navigationBarDoneButtonTitle = MKLocalizedString("clients.search.navigationBar.trailing.done",
                                                                     comment: "Title for the done button in the client search navigation bar")
         static let navigationBarSearchClientsPlaceholder = MKLocalizedString("client-lists.navigation-bar.search.placeholder.title",
-                                                                      comment: "The title of the placeholder for searching clients globally")
+                                                                             comment: "The title of the placeholder for searching clients globally")
     }
 
     private var cancellables = Set<AnyCancellable>()
@@ -38,6 +38,8 @@ final class SelectClientViewController: StylableViewController<SelectClientView>
             self.searchController?.automaticallyShowsCancelButton = false
             self.searchController?.hidesNavigationBarDuringPresentation = false
             self.navigationItem.searchController = self.searchController
+            self.searchController?.searchBar.accessibilityIdentifier = "search_bar"
+            self.searchController?.searchBar.searchTextField.accessibilityIdentifier = "search_client_field"
         }
     }
 
@@ -58,8 +60,9 @@ final class SelectClientViewController: StylableViewController<SelectClientView>
 
     private func createDoneButton() {
         self.viewModel.$enableDoneButton.sink { [weak self] isEnabled in
-            guard let self = self else { return }
+            guard let self else { return }
             self.setRightBarButtonItem(NavigationButton(title: .text(Labels.navigationBarDoneButtonTitle),
+                                                        accessibilityIdentifier: "done_button",
                                                         isEnabled: isEnabled,
                                                         action: self.viewModel.didTapDone))
         }.store(in: &self.cancellables)
