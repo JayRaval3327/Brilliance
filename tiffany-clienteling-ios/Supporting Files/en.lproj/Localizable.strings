@@ -802,6 +802,8 @@
 "outreach.message.input.subject.title" = "outreach.message.input.subject.title";
 /* Button for navigation bar in outreach 'Next' */
 "outreach.navigationBar.trailing.title" = "Next";
+/* The place holder of the select reason instruction text */
+"outreach.reasons.placeholder" = "Select Reason";
 /* A title to show above the email to tell the user they can edit it on the next step */
 "outreach.template-preview.email-notice.title" = "outreach.template-preview.email-notice.title";
 /* The heading subtitle to show above the page */

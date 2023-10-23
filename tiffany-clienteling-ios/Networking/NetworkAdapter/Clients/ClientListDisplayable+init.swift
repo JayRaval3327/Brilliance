@@ -102,6 +102,7 @@ extension SelectionTextFilterView.Item {
 }
 
 extension AvailableClientlistFilter {
+    /// The localized display string
     var title: String {
         return MKLocalizedString(self.display, comment: "")
     }
