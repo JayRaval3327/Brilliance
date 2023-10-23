@@ -97,7 +97,9 @@ extension FilterData {
 
 extension SelectionTextFilterView.Item {
     init(from filter: AvailableClientlistFilter) {
-        self.init(displayName: filter.display, value: filter.key)
+        let localizedString = Bundle.main.localizedString(forKey: filter.display, value: nil, table: nil)
+//        self.init(displayName: MKLocalizedString(filter.display, comment: "The text translation key"), value: filter.key)
+        self.init(displayName: localizedString, value: filter.key)
     }
 }
 
