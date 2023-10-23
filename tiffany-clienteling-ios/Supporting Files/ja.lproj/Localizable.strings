@@ -515,3 +515,14 @@
 "client360.actions.notes-and-preferences.title" = "備考メモ";
 
 "client.label.criticalcommnet" = "Critical Comments";
+
+"jewelry-box.toolbar.title__1" = "Client Purchases";
+"client.section.contact__1" = "Contact Information";
+"opportunity.closeDate__1" = "Select close date";
+"outreach-selection.reason.navigation-bar.title__1" = "Select reason";
+"outreach.template-selection.heading.title__1" = "Select Template";
+"client-list.subtitle.store__1" = "Store";
+"outreach.template-selection.heading.subtitle__1" = "Using a template is optional";
+"outreach.message.heading.title__1" = "Write your message";
+"widgets.appointments.item-slot-description" = "";
+"widgets.appointments.item.time-slot" = "";
