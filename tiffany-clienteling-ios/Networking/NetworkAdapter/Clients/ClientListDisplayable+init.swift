@@ -97,7 +97,14 @@ extension FilterData {
 
 extension SelectionTextFilterView.Item {
     init(from filter: AvailableClientlistFilter) {
-        self.init(displayName: filter.display, value: filter.key)
+        self.init(displayName: filter.title, value: filter.key)
+    }
+}
+
+extension AvailableClientlistFilter {
+    /// The localized display string
+    var title: String {
+        return MKLocalizedString(self.display, comment: "")
     }
 }
 

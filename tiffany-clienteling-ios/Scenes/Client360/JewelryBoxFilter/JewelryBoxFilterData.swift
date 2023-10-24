@@ -55,3 +55,16 @@ struct JewelryBoxFilterData {
         }, showIndicator: false)
     }
 }
+
+extension JewelryBoxFilterData {
+    var filterBadge: String? {
+        let selectedFiltersCount = [self.endDate, self.startDate].count { $0 != nil }
+        return selectedFiltersCount == 0 ? nil : "\(selectedFiltersCount)"
+    }
+}
+
+extension Collection {
+    func count(where closure: @escaping (Element) -> Bool) -> Int {
+        self.lazy.filter(closure).count
+    }
+}
