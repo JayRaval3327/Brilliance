@@ -666,6 +666,8 @@
 "jewelry-box.empty-stats.title" = "Jewelry Box Data is currently empty";
 /* The title of the jewelry box screen */
 "jewelry-box.title" = "Jewelry Box";
+/* The title for the toolbar filter button in Jewelry Box Screen */
+"jewelry-box.toolbar.filter.title" = "Filter";
 /* The text to show on the sort button in jewelry box */
 "jewelry-box.toolbar.sort.title" = "Sort";
 /* The title of the jewelry box toolbar */
