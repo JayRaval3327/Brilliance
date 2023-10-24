@@ -125,6 +125,7 @@ outreach.message.form.navigationBar.title + 2 of 3 + Title for the outreach mess
 outreach.message.heading.subtitle + Please ensure your message is polite + The heading title to show above the message form view
 outreach.message.heading.title + Write your message + The heading title to show above the message form view
 outreach.navigationBar.trailing.title + Next + Button for navigation bar in outreach 'Next'
+outreach.reasons.placeholder + Select Reason + The place holder of the select reason instruction text
 outreach.template-selection.heading.subtitle + Using a template is optional + The heading subtitle to show above the page
 outreach.template-selection.heading.title + Select Template + The heading title to show above the page
 outreach.template-selection.navigationBar.leading.title + Cancel + Title for the navigation bar button that cancel the template selection
