@@ -134,6 +134,7 @@ def strings_from_folder(folder_path, extensions=None):
     logging.debug('Running genstrings')
     temp_folder_path = tempfile.mkdtemp()
     arguments = ['genstrings', '-u', '-o', temp_folder_path, '-s', 'MKLocalizedString']
+    arguments.extend(['-s', 'MKLocalizedStringEnglishFallBack'])
     arguments.extend(code_file_paths)
     subprocess.call(arguments)
 
