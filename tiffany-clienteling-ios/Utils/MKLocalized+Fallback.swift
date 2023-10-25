@@ -15,18 +15,16 @@ func MKLocalizedStringEnglishFallBack(_ key: String, defaultValue: String? = nil
 }
 
 private func englishLocalized(_ key: String, defaultValue: String? = nil, comment: String) -> String {
-    if let bundle = Bundle.englishLocalization {
-        var translatedString = if let defaultValue {
-            NSLocalizedString(key, bundle: bundle, value: defaultValue, comment: comment)
-        } else {
-            NSLocalizedString(key, bundle: bundle, comment: comment)
-        }
-        if translatedString == key {
-            translatedString = appLocalization(for: key, comment: comment, defaultValue: defaultValue)
-        }
-        return translatedString
+    guard let bundle = Bundle.englishLocalization else { return defaultValue ?? key }
+    var translatedString = if let defaultValue {
+        NSLocalizedString(key, bundle: bundle, value: defaultValue, comment: comment)
+    } else {
+        NSLocalizedString(key, bundle: bundle, comment: comment)
     }
-    return defaultValue ?? key
+    if translatedString == key {
+        translatedString = appLocalization(for: key, comment: comment, defaultValue: defaultValue)
+    }
+    return translatedString
 }
 
 private func appLocalization(for key: String, comment: String, defaultValue: String?) -> String {
