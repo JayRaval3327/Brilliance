@@ -33,20 +33,14 @@ struct JewelryBoxView: View {
     @ObservedObject private var viewModel: JewelryBoxViewModel
 
     private enum Labels {
-        static let sortTitle = MKLocalizedString("jewelry-box.toolbar.sort.title", 
-                                                 defaultValue: "Sort",
-                                                 comment: "The text to show on the sort button in jewelry box")
-        static let filterButtonTitle = MKLocalizedString("jewelry-box.toolbar.filter.title",
-                                                         defaultValue: "Filter",
-                                                         comment: "The title for the toolbar filter button in Jewelry Box Screen")
-        static let toolbarTitle = MKLocalizedString("jewelry-box.toolbar.title",
-                                                    comment: "The title of the jewelry box toolbar")
-        static let emptyPurchasesTitle = MKLocalizedString("jewelry-box.empty-purchases.title",
-                                                           defaultValue: "No purchases to show",
-                                                           comment: "The title to show when the purchases are empty")
-        static let emptyStatsTitle = MKLocalizedString("jewelry-box.empty-stats.title", 
-                                                       defaultValue: "Jewelry Box Data is currently empty",
-                                                       comment: "The title to show when the stats are empty")
+        static let filterButtonTitle = MKLocalizedStringEnglishFallBack("jewelry-box.toolbar.filter.title",
+                                                                        comment: "The text to show on the sort button in jewelry box")
+        static let toolbarTitle = MKLocalizedStringEnglishFallBack("jewelry-box.toolbar.title",
+                                                                   comment: "The title of the jewelry box toolbar")
+        static let emptyPurchasesTitle = MKLocalizedStringEnglishFallBack("jewelry-box.empty-purchases.title",
+                                                                          comment: "The title to show when the purchases are empty")
+        static let emptyStatsTitle = MKLocalizedStringEnglishFallBack("jewelry-box.empty-stats.title",
+                                                                      comment: "The title to show when the stats are empty")
     }
     
     init(viewModel: JewelryBoxViewModel) {
