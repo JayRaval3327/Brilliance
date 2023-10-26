@@ -374,7 +374,7 @@
 "client360.timeline.client-awareness.book-appointment.subtitle" = "Appointment confirmed";
 /* The subtitle to show on the client awareness timeline item for cancel an appointment awareness reason */
 "client360.timeline.client-awareness.cancel-appointment.subtitle" = "Appointment cancelled";
-/* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
+/* The default title to show on the timeline item for a client awareness event */
 "client360.timeline.client-awareness.title" = "Client Awareness";
 /* The default title to show on the timeline item for a consultation invitation */
 "client360.timeline.consultation-invitation.title" = "Consultation invitation";
@@ -680,7 +680,7 @@
 "generic-form.select-client.validation.error.message" = "Invalid value";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "No clients selected";
-/* The default error message to show on selected clients form field when validation fails */
+/* The default error message to show on a selected clients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "Invalid value";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "Invalid value";
@@ -802,7 +802,7 @@
 "notifications.permission-modal.not-permitted.title" = "Enable notifications";
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "Open Settings";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
 "notifications.push-notification.appointment-assigned.subtitle" = "You have a new appointment on %1@ at %2@";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-assigned.title" = "An appointment has been assigned to you";
@@ -1246,6 +1246,12 @@
 "tab.dashboard.title" = "Dashboard";
 /* The tab icon title for Settings */
 "tab.settings.title" = "Settings";
+/* The tab icon title for Tasks */
+"tab.tasks.title" = "Tasks";
+/* TThe subtitle for the empty view in the tasks scene */
+"tasks.empty.subtitle" = "It seems there are no tasks";
+/* The title for the empty view in the tasks scene */
+"tasks.empty.title" = "No tasks found";
 /* The title to show in the navigation bar for the tasks management scene */
 "tasks.navigationBar.title" = "Tasks";
 /* The section title for overdue tasks in the tasks scene */
@@ -1316,7 +1322,7 @@
 "widgets.appointments.empty.subtitle" = "Start creating appointments";
 /* The title to show when there are no appointments in the appointments widget */
 "widgets.appointments.empty.title" = "There are no appointments to show";
-/* Localized time slot description for an appointment item. The first placeholder is the start time and the second one is the end time. */
+/* Localized time slot description for an appointment item */
 "widgets.appointments.item.time-slot-description" = "%1@ - %2@";
 /* The text for the see all button title in appointments widget */
 "widgets.appointments.see-all.title" = "See all";

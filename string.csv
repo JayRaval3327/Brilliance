@@ -153,9 +153,8 @@ client360.notes-and-preferences.form.save.toast.error.title + Failed to update o
 client360.timeline.filters.important-date.title + Special Date + Title for the important date filter type
 jewelry-box.empty-purchases.title + No purchases to show + The title to show when the purchases are empty
 jewelry-box.empty-stats.title + Jewelry Box Data is currently empty + The title to show when the stats are empty
-jewelry-box.toolbar.filter.title + Filter + The text to show on the sort button in jewelry box
 opportunity.product.navigationBar.trailing.cancel.title + Cancel
-outreach.reasons.placeholder + Select Reason + The place holder of the select reason instruction text
+jewelry-box.toolbar.filter.title + Filter + The text to show on the sort button in jewelry box
 product-details.navigationBar.trailing.add.title + Add
 product-details.title + Product Details
 product.sku.search.fail + Product Not Found + Text to show when the sku search fails

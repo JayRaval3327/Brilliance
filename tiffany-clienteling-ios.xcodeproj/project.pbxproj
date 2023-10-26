@@ -851,6 +851,7 @@
 		F2124D212A03E928005A39DE /* JewelryBoxScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2124D1C2A03E928005A39DE /* JewelryBoxScene.swift */; };
 		F2124D222A03E928005A39DE /* JewelryBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2124D1D2A03E928005A39DE /* JewelryBoxView.swift */; };
 		F2124D232A03E928005A39DE /* JewelryBoxViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2124D1E2A03E928005A39DE /* JewelryBoxViewModel.swift */; };
+		F2131B752AEA7A1400ABFFCA /* MKLocalized+Fallback.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2131B732AE956F300ABFFCA /* MKLocalized+Fallback.swift */; };
 		F218F87583DF99A929BC7D8A /* CreateInteractionV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBA1C58E878684DC194ABFBA /* CreateInteractionV2.swift */; };
 		F21CECE92A54551000C9B13B /* AddressBookProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21CECE82A54551000C9B13B /* AddressBookProvider.swift */; };
 		F21CECEB2A546EEA00C9B13B /* AlertPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F21CECEA2A546EEA00C9B13B /* AlertPresenter.swift */; };
@@ -4419,7 +4420,6 @@
 				F25732122A4880D100FC590E /* MKTypedValue.swift in Sources */,
 				93930FB12ADF065600E002A7 /* DateFormatter+ISO8601.swift in Sources */,
 				F2379AA52AA85162003DB827 /* AssetDisplayable.swift in Sources */,
-				F2131B742AE956F300ABFFCA /* MKLocalized+Fallback.swift in Sources */,
 				93B212E82A6EBCFD00FADC18 /* ProductItemView.swift in Sources */,
 				93B212ED2A6EBCFD00FADC18 /* SwipeActionModifier.swift in Sources */,
 				93B2130C2A6EBCFD00FADC18 /* OpportunityProductDetailsViewController.swift in Sources */,
@@ -5052,6 +5052,7 @@
 				1A8DF0DCAA520720CEEC964D /* URLQueryEncoder+ParameterEncoding.swift in Sources */,
 				598A0D0001013531A47B6CBB /* ClientelingAPIsAPI.swift in Sources */,
 				4C53954F38F9A44AD4EC11FE /* JSONDecoder+Date.swift in Sources */,
+				F2131B752AEA7A1400ABFFCA /* MKLocalized+Fallback.swift in Sources */,
 				B9FE5731F6CF1E2F95CF5E0B /* JSON.swift in Sources */,
 				9B8EED05777E339FD3B147C2 /* Server.swift in Sources */,
 				16DFF6E7CF24DD87B7484B52 /* UnregisterToNotifications.swift in Sources */,

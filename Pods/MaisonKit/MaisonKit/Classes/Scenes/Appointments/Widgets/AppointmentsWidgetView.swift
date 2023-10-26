@@ -70,7 +70,7 @@ struct AppointmentsWidgetView: View {
     }
 
     private func buildContent(title: String, appointments: [AppointmentWidgetItem]) -> some View {
-        VStack(spacing: 0) {
+        VStack {
             Heading(title: title,
                     buttons: [self.viewAllButton],
                     variant: "action-right")
@@ -78,13 +78,11 @@ struct AppointmentsWidgetView: View {
                 AuxiliaryView(viewModel: .emptyDataModel(title: Labels.emptyAppointmentsTitle,
                                                          subtitle: Labels.emptyAppointmentsSubtitle))
             } else {
-                VStack {
-                    ForEach(appointments) { appointment in
-                        Button {
-                            self.onItemTapped(appointment.id)
-                        } label: {
-                            Appointment(title: appointment.timeSlotDescription, body: appointment.subtitle, subtitle: appointment.client, tag: appointment.tag)
-                        }
+                ForEach(appointments) { appointment in
+                    Button {
+                        self.onItemTapped(appointment.id)
+                    } label: {
+                        Appointment(title: appointment.timeSlotDescription, body: appointment.subtitle, subtitle: appointment.client, tag: appointment.tag)
                     }
                 }
             }

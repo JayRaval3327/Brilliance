@@ -159,7 +159,11 @@ extension MaisonKit.NewsWidget {
             guard let urlString = news.pictureUrl, let url = URL(string: urlString) else {
                 return nil
             }
-            return NewsWidgetItem(id: news.id, title: news.title, image: .url(url), content: news.content)
+            return NewsWidgetItem(id: news.id,
+                                  title: news.title,
+                                  image: .url(url),
+                                  subtitle: news.content,
+                                  content: news.content)
         })
     }
 }

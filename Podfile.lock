@@ -255,6 +255,7 @@ PODS:
     - MaisonKit/Outreach
     - MaisonKit/PayByLink
     - MaisonKit/ProductShare
+    - MaisonKit/Tasks
     - MaisonKit/VirtualConsultation
     - MaisonKitUI (= 0.0.43)
     - nmbr-icu
@@ -376,6 +377,15 @@ PODS:
     - MaisonKitUI (= 0.0.43)
     - nmbr-icu
     - StylableSwiftUI/Animated
+  - MaisonKit/Tasks (0.29.1):
+    - Biodag
+    - KeychainAccess
+    - Kingfisher
+    - MaisonKit/ClientsRouteDescriptors
+    - MaisonKit/Core
+    - MaisonKitUI (= 0.0.43)
+    - nmbr-icu
+    - StylableSwiftUI/Animated
   - MaisonKit/VirtualConsultation (0.29.1):
     - Biodag
     - KeychainAccess
@@ -475,7 +485,7 @@ EXTERNAL SOURCES:
 
 CHECKOUT OPTIONS:
   MaisonKit:
-    :commit: 51a228f9506b66b2c5c0de26fc71c92f5e3d439d
+    :commit: 1f02386350c30b0523119bdd45dd2f665753d0bd
     :git: https://github.com/lvmh-clienteling/maisonkit
   Moya:
     :commit: 8afb23f670a197e113c10d37fbc1d7bead4678da
@@ -504,7 +514,7 @@ SPEC CHECKSUMS:
   Kingfisher: 1d14e9f59cbe19389f591c929000332bf70efd32
   lottie-ios: 25e7b2675dad5c3ddad369ac9baab03560c5bfdd
   LVMHMoyaPlugins: 54eb9c3eec4cc69ea4f377b7aacfa5e88b6fada8
-  MaisonKit: d411880537ea19dd6452e3164a4648aefdbecf08
+  MaisonKit: 0aa80f9516af96147227b7e55a6d77972d509227
   MaisonKitAuth: c984895eed0f0d4fbd11d5b9d1c055a21acd3367
   MaisonKitUI: 4581d4052a87296f2bab02ac4985b387af117118
   Moya: d3845c0e01c21ae58c1ca96c5344768a115d77cd

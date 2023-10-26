@@ -33,7 +33,7 @@ struct VirtualConsultationView: View {
             .onAppear {
                 guard let agentView = self.agentContext.agentView else { return }
                 agentView.eventHandler = { event in
-                    if event == .previewStarted {
+                    if event == .previewStarted || event == .unauthorized {
                         self.isLoadingInitialCallUI = false
                     }
                     self.viewModel.handleVCEvents(event)
