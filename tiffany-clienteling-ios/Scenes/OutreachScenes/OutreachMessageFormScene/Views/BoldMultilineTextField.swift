@@ -63,7 +63,7 @@ struct TextView: UIViewRepresentable {
     }
  
     func updateUIView(_ textView: UITextView, context: Context) {
-        if !isInputtingMultistageCharacter {
+        if !self.isInputtingMultistageCharacter {
             let selectedRange = textView.selectedRange
             let boldText = text.components(separatedBy: " ")
                 .map { makeBoldIfNeeded(word: $0) }
@@ -86,10 +86,10 @@ struct TextView: UIViewRepresentable {
 
         func textViewDidChange(_ textView: UITextView) {
             if textView.markedTextRange != nil {
-                parent.isInputtingMultistageCharacter = true
+                self.parent.isInputtingMultistageCharacter = true
             } else {
-                parent.isInputtingMultistageCharacter = false
-                parent.text = textView.text
+                self.parent.isInputtingMultistageCharacter = false
+                self.parent.text = textView.text
             }
         }
     }

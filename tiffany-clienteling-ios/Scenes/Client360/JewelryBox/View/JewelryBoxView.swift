@@ -10,6 +10,7 @@ import MaisonKit
 import StylableSwiftUI
 import Biodag
 import Combine
+import MaisonKitUI
 
 extension NumberFormatter {
     static var percentFormatter: NumberFormatter {
@@ -66,23 +67,23 @@ struct JewelryBoxView: View {
     
     @ViewBuilder
     private func buildPurchaseList() -> some View {
+        self.buildToolbar()
         ResultStateViewBuilder(result: self.viewModel.purchases)
             .setEmptyView {
                 AuxiliaryView(viewModel: .emptyDataModel(title: Labels.emptyPurchasesTitle))
             }
             .setLoadingView { loadingState in
-                self.buildOrdersView(jewelryBox: loadingState ?? JewelryBoxDisplayable.loadingStateOrders)
+                self.buildOrdersView(orders: loadingState ?? .loadingStateOrders)
             }
             .buildContent(self.buildOrdersView)
     }
 
     @ViewBuilder
-    private func buildOrdersView(jewelryBox: JewelryBoxDisplayable) -> some View {
+    private func buildOrdersView(orders: [JewelryBoxOrderDisplayable]) -> some View {
         VStack {
-            self.buildToolbar()
             let columns = [GridItem(), GridItem()]
             LazyVGrid(columns: columns) {
-                ForEach(jewelryBox.orders) { order in
+                ForEach(orders, id: \.id) { order in
                     Button {
                         self.viewModel.didTapOrder(order: order)
                     } label: {
@@ -96,35 +97,20 @@ struct JewelryBoxView: View {
     
     @ViewBuilder
     private func buildToolbar() -> some View {
-        HStack {
-            StylableGroup("heading") {
-                Text(Labels.toolbarTitle)
-                    .style("title")
+        Heading(title: Labels.toolbarTitle, showDivider: false) {
+            if self.viewModel.showFiltersButton {
+                ToolbarButton(title: Labels.filterButtonTitle,
+                              icon: .styledImage(identifier: "icon-filters"),
+                              badge: self.viewModel.selectedFiltersBadge,
+                              onTap: self.viewModel.openFilterScreen)
+                .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-//            if self.viewModel.isSortEnabled {
-//                Button(action: self.viewModel.openSortScreen) {
-//                    MaisonKitImage(source: .styledImage(identifier: "icon-sort"))
-//                        .frame(width: 20, height: 20)
-//                    Text(Labels.sortTitle)
-//                }
-//                .buttonStyle(.plain)
-//                .style("button-toolbar/title")
-//            }
-            
-            Button(action: self.viewModel.openFilterScreen) {
-                MaisonKitImage(source: .styledImage(identifier: "icon-filters"))
-                    .frame(width: 20, height: 20)
-                Text("Filter")
-            }
-            .buttonStyle(.plain)
-            .style("button-toolbar/title")
         }
         .padding(.horizontal)
     }
     
     @ViewBuilder
-    private func buildPurchaseCard(purchase: JewelryBoxDisplayable.Order) -> some View {
+    private func buildPurchaseCard(purchase: JewelryBoxOrderDisplayable) -> some View {
         StylableGroup("box-purchase-thumbnail") {
             VStack(alignment: .leading) {
                 if let source = purchase.productImage {
@@ -161,8 +147,7 @@ struct JewelryBoxView: View {
                 case .list(let list):
                     self.buildListCard(list)
                 case .custom(let custom):
-                    custom.content()
-                        .eraseToAnyView()
+                    AnyView(custom.content())
                 }
             }
         }

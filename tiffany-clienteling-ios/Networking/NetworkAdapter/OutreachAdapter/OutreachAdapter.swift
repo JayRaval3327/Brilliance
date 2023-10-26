@@ -133,5 +133,10 @@ extension Template.ContentType {
 }
 
 extension SelectionListItem {
-     static let reasonPlaceholder = SelectionListItem(id: "__SELECT_REASON__", title: "Select reason")
+    private enum Labels {
+        static let selectReasonPlaceholderText = MKLocalizedString("outreach.reasons.placeholder", 
+                                                                   defaultValue: "Select reason",
+                                                                   comment: "The place holder of the select reason instruction text")
+    }
+    static let reasonPlaceholder = SelectionListItem(id: "__SELECT_REASON__", title: Labels.selectReasonPlaceholderText)
 }

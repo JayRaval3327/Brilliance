@@ -7,18 +7,18 @@
 
 import Foundation
 
-extension JewelryBoxDisplayable {
+extension Array where Element == JewelryBoxOrderDisplayable {
     static var loadingStateOrders: Self {
-        let orders: [JewelryBoxDisplayable.Order] = (0...9).map { maxLength in
-            return Order(id: UUID().uuidString,
+        return (0...9).map { maxLength in
+            return JewelryBoxOrderDisplayable(id: UUID().uuidString,
                          sku: "Loading",
                          title: "Loading" + UUID().uuidString.prefix(maxLength),
                          productImage: .styledImage(identifier: "logo"),
                          date: Date())
         }
-        return JewelryBoxDisplayable(orders: orders, sortItems: [])
     }
 }
+
 extension SpendingBreakdownDisplayable {
     static var loadingStateDisplayable: Self {
         return SpendingBreakdownDisplayable(cards: (0..<2).map { _ in

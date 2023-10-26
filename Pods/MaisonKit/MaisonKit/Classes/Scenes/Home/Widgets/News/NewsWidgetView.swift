@@ -91,9 +91,6 @@ struct NewsWidgetView: View {
 
                 VStack(alignment: .leading) {
                     Text.title(item.title)
-                    if let subtitle = item.subtitle {
-                        Text.subtitle(subtitle)
-                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .topLeading)
             }

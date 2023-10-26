@@ -13,18 +13,17 @@ import Combine
 typealias SpendingBreakdownResultPublisher = AnyPublisher<Result<SpendingBreakdownDisplayable, ErrorDisplayable>, Error>
 
 protocol JewelryBoxAdapter {
-    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], sort: SortItem?, clientID: String) async throws -> JewelryBoxDisplayable
+    func getAllPurchasesForClient(clientID: String) async throws -> [JewelryBoxOrderDisplayable]
     func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable
 }
 
 extension NetworkAdapter: JewelryBoxAdapter {
     
-    func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter], sort: SortItem?, clientID: String) async throws -> JewelryBoxDisplayable {
+    func getAllPurchasesForClient(clientID: String) async throws -> [JewelryBoxOrderDisplayable] {
         return try await self.networking.transactionsControllerJewelleryBoxOrderLine(clientId: clientID,
                                                                                      pageIndex: nil,
                                                                                      pageSize: nil,
-                                                                                     sort: sort.map { Sort(availableSorts: [],
-                                                                                                           selectedSort: SelectedSort(key: $0.id, order: .asc))})
+                                                                                     sort: nil)
         .tryMap({ responses in
             switch responses {
             case .status200(let response):
@@ -40,14 +39,14 @@ extension NetworkAdapter: JewelryBoxAdapter {
             }
         })
         .mapToFutureViewModel { response in
-            return JewelryBoxDisplayable(orders: response.orderline.compactMap { item in
+            return response.orderline.compactMap { item in
                 guard let id = item.orderNumber else { return nil }
-                return JewelryBoxDisplayable.Order(id: id + "@\(UUID().uuidString)",
-                                                   sku: item.sku,
-                                                   title: item.productDescription,
-                                                   productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) },
-                                                   date: item.invoiceDate?.value)
-            }, sortItems: [SortItem(id: OrderLineSortKeys.orderNumber.rawValue, title: "Order Number")])
+                return JewelryBoxOrderDisplayable(id: id + "@\(UUID().uuidString)",
+                                                  sku: item.sku,
+                                                  title: item.productDescription,
+                                                  productImage: item.productImageURL.map { URL(string: $0) }?.map { .url($0) },
+                                                  date: item.invoiceDate?.value)
+            }
         }
         .value
     }

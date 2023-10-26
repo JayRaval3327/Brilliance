@@ -46,7 +46,7 @@ extension MaisonKit.User {
         }()
         let crmInfo: UserContact? = {
             if let email = userInfo.contact?.email, let information = userInfo.contact?.information {
-                return UserContact(information: information, email: email)
+                return UserContact(information: MKLocalizedString(information, comment: ""), email: email)
             }
             return nil
         }()
