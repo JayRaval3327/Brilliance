@@ -177,7 +177,7 @@ private extension SceneDelegate {
             UIApplication.shared.unregisterForRemoteNotifications()
             MaisonKitUser.currentLoggedInUser = nil
             Crashlytics.setMaisonKitKeysAndValues()
-            FirebaseAnalytics.Analytics.setUserID(nil)
+            FirebaseAnalytics.Analytics.setUserProperty(nil, forName: "email")
         }.store(in: &self.cancellables)
     }
 }
