@@ -2,10 +2,20 @@
 
 import Combine
 import Photos
+import Kingfisher
+
+typealias ImageFormat = Kingfisher.ImageFormat
 
 private struct AssetDownload {
     let originalURL: URL
     let data: Data
+    let imageFormat: ImageFormat
+
+    init(originalURL: URL, data: Data) {
+        self.originalURL = originalURL
+        self.data = data
+        self.imageFormat = data.kf.imageFormat
+    }
 }
 
 final class AssetDownloader {
@@ -73,15 +83,17 @@ final class AssetDownloader {
         return Future { promise in
             var images = [UIImage]()
             var videoLocalFiles = [URL]()
+            var gifLocalFiles = [URL]()
 
             do {
                 for (index, download) in allData.enumerated() {
-                    if let image = UIImage(data: download.data) {
+                    if download.imageFormat == .GIF {
+                        let filePath = try self.saveToLocalURL(from: download, pathExtension: "gif", index: index)
+                        gifLocalFiles.append(filePath)
+                    } else if let image = UIImage(data: download.data) {
                         images.append(image)
                     } else {
-                        let pathExtension = download.originalURL.pathExtension.isEmpty ? "mp4" : download.originalURL.pathExtension
-                        let filePath = FileManager.default.temporaryDirectory.appendingPathComponent("\(index).\(pathExtension)")
-                        try download.data.write(to: filePath)
+                        let filePath = try self.saveToLocalURL(from: download, pathExtension: "mp4", index: index)
                         videoLocalFiles.append(filePath)
                     }
                 }
@@ -97,21 +109,31 @@ final class AssetDownloader {
                     for videoLocalFile in videoLocalFiles {
                         PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: videoLocalFile)
                     }
+                    for gifLocalFile in gifLocalFiles {
+                        PHAssetChangeRequest.creationRequestForAssetFromImage(atFileURL: gifLocalFile)
+                    }
                 } completionHandler: { [weak self] (succeeded, error) in
                     if let error {
                         promise(.failure(error))
                     } else {
                         promise(.success(succeeded))
                     }
-                    self?.deleteVideosFromTemporaryFolder(files: videoLocalFiles)
+                    self?.deleteFilesFromTemporaryFolder(files: videoLocalFiles + gifLocalFiles)
                 }
             }
         }.eraseToAnyPublisher()
     }
 
-    private func deleteVideosFromTemporaryFolder(files: [URL]) {
+    private func deleteFilesFromTemporaryFolder(files: [URL]) {
         for file in files {
             try? FileManager.default.removeItem(at: file)
         }
+    }
+
+    private func saveToLocalURL(from download: AssetDownload, pathExtension: String, index: Int) throws -> URL {
+        let pathExtension = download.originalURL.pathExtension.isEmpty ? pathExtension : download.originalURL.pathExtension
+        let filePath = FileManager.default.temporaryDirectory.appendingPathComponent("\(index).\(pathExtension)")
+        try download.data.write(to: filePath)
+        return filePath
     }
 }

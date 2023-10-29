@@ -107,9 +107,7 @@ final class JewelryBoxViewModel: ObservableObject {
         self.router.presentOrderDetails(orderID: order.id)
     }
     
-    var selectedFiltersBadge: String? { return self.filterData?.filterBadge }
-    
-    deinit {
-        print("VM DEINIT")
+    var selectedFiltersBadge: String? {
+        return self.filterData?.filterBadge
     }
 }
