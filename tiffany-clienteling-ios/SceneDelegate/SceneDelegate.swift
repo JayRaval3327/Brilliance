@@ -52,17 +52,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         
         let factory = SceneFactory(stylist: stylist, styleContainer: styleContainer, webStylist: webstylist, registry: registry)
 
-        registry.registerScene { (descriptor: TemplateSelectionRouteDescriptor) in
-            return TemplateSelectionScene(outreachFlowItem: descriptor.outreachFlowItem,
-                                          assetURLs: descriptor.assetURLs,
-                                          getTemplates: descriptor.getTemplates,
-                                          onDone: descriptor.onDone,
-                                          onCancel: descriptor.onCancel)
-        }
-        
-        registry.registerScene { (descriptor: SMSComposerRouteDescriptor) in
-            return SMSComposerScene(messageData: MessageData(from: descriptor.messageData), onDone: descriptor.onDone)
-        }
+        self.registerOutreachScenes(registry: registry)
 
         let createMainController: () -> UIViewController = {
             let controller = self.createMainController(factory: factory, styleContainer: styleContainer)
@@ -113,6 +103,23 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
     }
 
+    private func registerOutreachScenes(registry: SceneRegistry) {
+        registry.registerScene { (descriptor: TemplateSelectionRouteDescriptor) in
+            return TemplateSelectionScene(outreachFlowItem: descriptor.outreachFlowItem,
+                                          assetURLs: descriptor.assetURLs,
+                                          getTemplates: descriptor.getTemplates,
+                                          onDone: descriptor.onDone,
+                                          onCancel: descriptor.onCancel)
+        }
+        
+        registry.registerScene { (descriptor: MaisonKit.SMSComposerRouteDescriptor) in
+            let messageData = MessageData(recipients: descriptor.messageData.recipients,
+                                          content: descriptor.messageData.content,
+                                          assets: ImageCache.shared.getCurrentImageDatas())
+            return SMSComposerScene(messageData: messageData, onDone: descriptor.onDone)
+        }
+    }
+    
     private func createStylist() -> Stylist {
         let stylist = Stylist.create()
         self.stylist = stylist
@@ -248,33 +255,5 @@ extension SceneDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         self.handleNotification(content: response.notification.request.content)
         completionHandler()
-    }
-}
-
-extension Mirror {
-    static func match<T>(for thing: Any,
-                         name: String,
-                         matching: T.Type = T.self) -> T? {
-        return Mirror(reflecting: thing).children.first { $0.label == name }?.value as? T
-    }
-    func match<T>(name: String,
-                  matching: T.Type = T.self) -> T? {
-        self.children.first { $0.label == name }?.value as? T
-    }
-}
-
-extension MessageData {
-    private struct Constants {
-        static let messageContentKey = "content"
-        static let messageRecipientsKey = "recipients"
-    }
-    
-    init(from messageData: MaisonKit.MessageData) {
-        let reflection = Mirror(reflecting: messageData)
-        let message: String = reflection.match(name: Constants.messageContentKey) ?? ""
-        let recipients: [String] = reflection.match(name: Constants.messageRecipientsKey) ?? []
-        self.init(recipients: recipients,
-                  content: message,
-                  assets: ImageCache.shared.getCurrentImageDatas())
     }
 }
