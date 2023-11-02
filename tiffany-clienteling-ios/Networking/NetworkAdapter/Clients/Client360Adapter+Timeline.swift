@@ -197,11 +197,6 @@ extension TimelineItemDisplayable {
             }
             return AnyScene(scene: scene)
         }, preferredPresentationStyle: .push)
-        
-        let amount = CurrencyConvertable(fractionalUnitAmount: opportunity.amount?.value ?? 0,
-                                        numberOfFractionalUnitsInMonetaryUnit: opportunity.amount?.divisor ?? 0,
-                                        currencyCode: opportunity.amount?.currency ?? "USD")
-        
         let products: [MediaType] = (opportunity.skuImages ?? []).compactMap { imageUrlString in
             return URL(string: imageUrlString).map { .image(source: .url($0)) }
         }
@@ -216,8 +211,8 @@ extension TimelineItemDisplayable {
                                        mediaItems: products,
                                        detail: Detail(attributes: [
                                         TypedField(value: .text(lines: [opportunity.opportunityType ?? ""])),
-                                        TypedField(value: .currency(amount))
-                                       ]),
+                                        opportunity.amount.map { TypedField(value: .currency(CurrencyConvertable(from: $0))) }
+                                       ].compactMap { $0 }),
                                        action: opportunityAction)
     }
     

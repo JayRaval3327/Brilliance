@@ -115,7 +115,7 @@ extension SpendingBreakdownDisplayable.GraphCard {
             let title = $0.title.isEmpty ? Localization.Strings.notAvailable : MKLocalizedString($0.title,
                                                                                                  comment: "title of the stat")
             return SpendingBreakdownDisplayable.GraphItem(title: title,
-                                                          subtitle: MKLocalizedStringOptional($0.subtitle, comment: ""),
+                                                          subtitle: NumberFormatter.percentFormatter.string(from: $0.value as NSNumber),
                                                           color: Color(hex: $0.color),
                                                           value: $0.value)
         })

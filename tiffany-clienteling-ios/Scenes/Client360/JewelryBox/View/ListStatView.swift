@@ -79,7 +79,8 @@ struct ListStatView_Preview: PreviewProvider {
         StylableGroup("block-stat") {
             ListStatView(title: "Country Shopped", items: [
                 .init(id: UUID().uuidString, title: "US", color: .blue),
-                .init(id: UUID().uuidString, title: "US", color: .red)
+                .init(id: UUID().uuidString, title: "US", color: .red),
+                .init(id: UUID().uuidString, title: "US", image: .url(URL(string: "https://raw.githubusercontent.com/stevenrskelton/flag-icon/master/svg/country-4x3/us.svg.png")!))
             ])
         }
         .environmentObject(Stylist.create())
