@@ -21,7 +21,7 @@ clients.actions.addToAdressBook.alert.title + Assign this client? + the alert ti
 add-product.navigationBar.leading.title + Cancel + The title for the cancel button of the add product screen
 jewelry.filter.button.cancel.title + Cancel + The cancel button title for the jewelry box filters screen
 notes-and-preferences.form.navigation-bar.cancel.title + Cancel + Cancel button shown in the navigation bar of the notes and preferences form screen
-opportunity.form.navigationBar.leading.title + Cancel
+opportunity.form.navigationBar.leading.title + Cancel + The cancel button title of the navigation bar in the opportunity form page
 outreach.asset-selection.navigationBar.leading.title + Cancel + Title for the navigation bar button that cancel the asset selection
 outreach.template-selection.navigationBar.leading.title + Cancel + Title for the navigation bar button that cancel the template selection
 client-list.subtitle.cart + Cart + The cart subtitle
@@ -48,7 +48,7 @@ clients.actions.addToAdressBook.alert.message + Do you have permission from your
 jewelry.filter.button.done.title + Done + The save button title for the jewelry box filters screen
 add-product.scan.product.sku.title + Don't know the SKU? + The title for the text that displays the sku
 opprtunity-details.edit.product.button.title + Edit + Title of the edit product button
-opportunity.form.edit.title + Edit Opportunity
+opportunity.form.edit.title + Edit Opportunity + The edit button title of the navigation bar in the opportunity form page
 notes-and-preferences.form.navigation-bar.title + Edit Preference + Title shown in the navigation bar of the notes and preferences form screen
 filter-form.field.enddate.title + End Date + Placeholder for appointment form store field
 client360.timeline.filters.consultation.title + Events + Title for the consultation filter type
@@ -68,10 +68,10 @@ client-list.subtitle.last-purchase-date + Last purchase date + The last purchase
 theme.appearance.light + Light + Light mode title
 opportunity.product.details.line.description.title + Line Description + Title For Line description
 client-lists.sections.personal.title + My Lists + The title for the personal client lists section
-opportunity.form.title + New Opportunity
+opportunity.form.title + New Opportunity + The title of the navigation bar in the opportunity form page
 client-list.subtitle.newsletter + Newsletter + The newsletter subtitle
 add-product.navigationBar.trailing.next.title + Next + The title for the next button of the add product screen
-opportunity.form.navigationBar.trailing.next.title + Next
+opportunity.form.navigationBar.trailing.next.title + Next + The next button title of the navigation bar in the opportunity form page
 outreach.asset-selection.navigationBar.trailing.title + Next + Title for the navigation bar button that moves from asset selection to instructions page
 outreach.navigationBar.trailing.title + Next + Button for navigation bar in outreach 'Next'
 outreach.template-selection.navigationBar.trailing.title + Next + Title for the navigation bar button that moves from template selection to template editing
@@ -87,12 +87,12 @@ opportunity.products.title.empty + No Products + the title to show for empty pro
 localizations.not-logged-in.title + Not logged in + An error to return when we request localizations but we are not logged in
 client360.actions.opportunities.title + Add Opportunity + The title of the opportunities button in the client 360 menu
 opportunities.title + Opportunities + The title of the opportunities navigation title
-tab.opportunities.title + Opportunities
-opportunities.details.title + Opportunities Details
+tab.opportunities.title + Opportunities + The title of the opportunities tab
+opportunities.details.title + Opportunities Details + The navigation bar title for the opportunity details page
 opportunity.empty.subtitle + Opportunities will appear here when you add them to this client + The subtitle to show for empty attribute items in opportunity screen
 client360.timeline.filters.opportunity.title + Opportunity + Title for the opportunity filter type
 client360.timeline.opportunity-item + Opportunity + Prefix for the opportunity item's title in timeline
-opportunity.product.navigationBar.title + Opportunity Products
+opportunity.product.navigationBar.title + Opportunity Products + The title of the opportunity products  page
 client-list.subtitle.outreach-template + Outreach template + The outreach template subtitle
 payment-information.pay-by-link.title + Pay by link + The title for pay by link
 outreach.message.heading.subtitle + Please ensure your message is polite + The heading title to show above the message form view
@@ -111,7 +111,7 @@ widgets.news.buttons.retry.label + Retry + Retry button label of the news widget
 opportunity.product.details.sales.price.title + Sales Price + Title For Sales Price
 add-product.navigationBar.trailing.save.title + Save + The title for the save button of the add product screen
 notes-and-preferences.form.navigation-bar.trailing.save + Save + The title of the save button when creating/editing a preferences
-opportunity.form.navigationBar.trailing.save.title + Save
+opportunity.form.navigationBar.trailing.save.title + Save + The save button title of the navigation bar in the opportunity form page
 opportunity.product.navigationBar.trailing.save.title + Save
 add-product.scan.product.title + Scan product + The title for the scan button
 home.navigation-bar.search.placeholder.title + Search Clients + The title of the placeholder for searching clients globally
@@ -154,8 +154,8 @@ client360.timeline.filters.important-date.title + Special Date + Title for the i
 jewelry-box.empty-purchases.title + No purchases to show + The title to show when the purchases are empty
 jewelry-box.empty-stats.title + Jewelry Box Data is currently empty + The title to show when the stats are empty
 jewelry-box.toolbar.filter.title + Filter + The text to show on the sort button in jewelry box
-opportunity.product.navigationBar.trailing.cancel.title + Cancel
+opportunity.product.navigationBar.trailing.cancel.title + Cancel + The cancel button title of the opportunity products page
 outreach.reasons.placeholder + Select Reason + The place holder of the select reason instruction text
-product-details.navigationBar.trailing.add.title + Add
-product-details.title + Product Details
+product-details.navigationBar.trailing.add.title + Add + The add button title of the product details page when viewing a product of an opportunity
+product-details.title + Product Details + The title of the product details page when viewing a product of an opportunity
 product.sku.search.fail + Product Not Found + Text to show when the sku search fails

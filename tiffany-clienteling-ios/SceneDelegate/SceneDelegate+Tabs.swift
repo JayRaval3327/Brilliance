@@ -22,7 +22,8 @@ extension SceneDelegate {
     func buildOpportunitiesTab(factory: SceneFactory) -> UIViewController {
         let scene = OpportunitiesScene(clientId: nil)
         let controller = factory.createViewController(scene)
-        controller.tabBarItem = UITabBarItem(title: MKLocalizedString("tab.opportunities.title", comment: ""),
+        controller.tabBarItem = UITabBarItem(title: MKLocalizedString("tab.opportunities.title", 
+                                                                      comment: "The title of the opportunities tab"),
                                              image: controller.stylist.uiImage(for: "button-tabbar[disabled]_icon-opportunity"),
                                              selectedImage: controller.stylist.uiImage(for: "icon-opportunity"))
         return StylableNavigationController(rootViewController: controller)
