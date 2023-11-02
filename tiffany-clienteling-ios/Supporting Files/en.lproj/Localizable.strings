@@ -666,6 +666,8 @@
 "jewelry-box.empty-stats.title" = "Jewelry Box Data is currently empty";
 /* The title of the jewelry box screen */
 "jewelry-box.title" = "Jewelry Box";
+/* The title for the toolbar filter button in Jewelry Box Screen */
+"jewelry-box.toolbar.filter.title" = "Filter";
 /* The text to show on the sort button in jewelry box */
 "jewelry-box.toolbar.sort.title" = "Sort";
 /* The title of the jewelry box toolbar */
@@ -802,6 +804,8 @@
 "outreach.message.input.subject.title" = "outreach.message.input.subject.title";
 /* Button for navigation bar in outreach 'Next' */
 "outreach.navigationBar.trailing.title" = "Next";
+/* The place holder of the select reason instruction text */
+"outreach.reasons.placeholder" = "Select Reason";
 /* A title to show above the email to tell the user they can edit it on the next step */
 "outreach.template-preview.email-notice.title" = "outreach.template-preview.email-notice.title";
 /* The heading subtitle to show above the page */
@@ -892,3 +896,14 @@
 "widgets.news.empty.subtitle" = "Here you will see the latest news";
 /* The title to show when there are no articles in the news widget */
 "widgets.news.empty.title" = "No news to show";
+
+"jewelry-box.toolbar.title__1" = "Client Purchases";
+"client.section.contact__1" = "Contact Information";
+"opportunity.closeDate__1" = "Select close date";
+"outreach-selection.reason.navigation-bar.title__1" = "Select reason";
+"outreach.template-selection.heading.title__1" = "Select Template";
+"client-list.subtitle.store__1" = "Store";
+"outreach.template-selection.heading.subtitle__1" = "Using a template is optional";
+"outreach.message.heading.title__1" = "Write your message";
+"widgets.appointments.item-slot-description" = "";
+"widgets.appointments.item.time-slot" = "";

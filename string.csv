@@ -28,7 +28,7 @@ client-lists.navigationBar.title + Clients + The title of the client lists scree
 client-lists.sections.personal.title + My Lists + The title for the personal client lists section
 client360.actions.additional-information.title + Client Details + The title of the client 360 action for additional information
 client360.actions.jewelry-box.title + Jewelry Box + The title of the jewelry box button in the client 360 menu
-client360.actions.opportunities.title + Opportunities + The title of the opportunities button in the client 360 menu
+client360.actions.opportunities.title + Add Opportunity + The title of the opportunities button in the client 360 menu
 client360.notes-and-preferences.create.success + Created preference successfully + Text to show when the preference was created successfully
 client360.notes-and-preferences.delete.success + Delete preference successfully + Text to show when the preference was deleted successfully
 client360.notes-and-preferences.empty.button.title + Add new preference + text to show when preferences and notes are empty
@@ -125,6 +125,7 @@ outreach.message.form.navigationBar.title + 2 of 3 + Title for the outreach mess
 outreach.message.heading.subtitle + Please ensure your message is polite + The heading title to show above the message form view
 outreach.message.heading.title + Write your message + The heading title to show above the message form view
 outreach.navigationBar.trailing.title + Next + Button for navigation bar in outreach 'Next'
+outreach.reasons.placeholder + Select Reason + The place holder of the select reason instruction text
 outreach.template-selection.heading.subtitle + Using a template is optional + The heading subtitle to show above the page
 outreach.template-selection.heading.title + Select Template + The heading title to show above the page
 outreach.template-selection.navigationBar.leading.title + Cancel + Title for the navigation bar button that cancel the template selection
@@ -136,8 +137,8 @@ preference.edit.button.delete + Delete Preference + Title of the delete list but
 product-details.navigationBar.trailing.add.title + Add
 product-details.title + Product Details
 product.sku.search.fail + Product Not Found + Text to show when the sku search fails
-sort.ascending.title + %@ (ascending) + Sort ascending title
-sort.descending.title + %@ (descending) + Sort descending title
+sort.ascending.title + %@ (Low to High) + Sort ascending title
+sort.descending.title + %@ (High to Low) + Sort descending title
 tab.opportunities.title + Opportunities
 theme.appearance.dark + Dark + Dark mode title
 theme.appearance.light + Light + Light mode title

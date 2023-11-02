@@ -16,7 +16,7 @@ extension NetworkAdapter: UserAdapter {
                 NetworkAdapter.currentStoreCode = userResponse.data.result.store.code
                 NetworkAdapter.userSignature = userResponse.data.result.signature
                 Crashlytics.setMaisonKitKeysAndValues()
-                FirebaseAnalytics.Analytics.setUserID(userResponse.data.result.user.email)
+                FirebaseAnalytics.Analytics.setUserProperty(userResponse.data.result.user.email, forName: "email")
             }, receiveCompletion: { completion in
                 if case .failure(let error) = completion,
                    let error = error as? MoyaError,
@@ -46,7 +46,7 @@ extension MaisonKit.User {
         }()
         let crmInfo: UserContact? = {
             if let email = userInfo.contact?.email, let information = userInfo.contact?.information {
-                return UserContact(information: information, email: email)
+                return UserContact(information: MKLocalizedString(information, comment: ""), email: email)
             }
             return nil
         }()

@@ -39,8 +39,8 @@ extension NetworkAdapter {
         return self.networking.interactionsControllerCreateV3(body: .createStandardInteraction(standartInteraction))
             .unwrapDefaultSuccessResponse()
             .onFinished { [weak self] in
-                self?.updateClientTimeline(for: interaction.clientId)
-                self?.updateClientHeader(for: interaction.clientId)
+                self?.updateClientTimeline(for: standartInteraction.clientId)
+                self?.updateClientHeader(for: standartInteraction.clientId)
             }
             .mapToResultViewModel { _ in }
     }
