@@ -706,7 +706,6 @@
 		92EE2D5CA74CB1F632CD0251 /* CreateStandardInteraction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94E496E3B7BF4E06E62DE049 /* CreateStandardInteraction.swift */; };
 		92EF4349FDE78E7C8EFD8292 /* PreferencesControllerDelete.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12252D048A0BE16F2A3C63CD /* PreferencesControllerDelete.swift */; };
 		930E35AC434E7AC061626574 /* CurationControllerEmptyCurationOperationResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09C5A8BC5304FA094C6A030F /* CurationControllerEmptyCurationOperationResponse.swift */; };
-		935852352AA8FAD400F73AD1 /* asset+format.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935852342AA8FAD400F73AD1 /* asset+format.swift */; };
 		935A82BFDF65895FF5A0B2A1 /* Client.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C44D0CF2D10144273F6CA80 /* Client.swift */; };
 		936098632A7D44CC00C01060 /* BoldMultilineTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 936098622A7D44CC00C01060 /* BoldMultilineTextField.swift */; };
 		937035872AC37906001A0F96 /* JewelryBoxFilterData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937035862AC37906001A0F96 /* JewelryBoxFilterData.swift */; };
@@ -2158,7 +2157,6 @@
 		92719A058A908D28AC839289 /* ClientelingAPIsAPI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClientelingAPIsAPI.swift; sourceTree = "<group>"; };
 		92CEBD2343B324053E79A16E /* URLQueryEncoder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = URLQueryEncoder.swift; sourceTree = "<group>"; };
 		932367D7EE78BAB544ED13E8 /* PicklistTextOptions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PicklistTextOptions.swift; sourceTree = "<group>"; };
-		935852342AA8FAD400F73AD1 /* asset+format.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "asset+format.swift"; sourceTree = "<group>"; };
 		936098622A7D44CC00C01060 /* BoldMultilineTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoldMultilineTextField.swift; sourceTree = "<group>"; };
 		9362854EDB3B17F9C0F65FB4 /* AppointmentControllerDelete.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppointmentControllerDelete.swift; sourceTree = "<group>"; };
 		936650ACDF159794656A49E6 /* InteractionsControllerGetInteractionByIdV3.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InteractionsControllerGetInteractionByIdV3.swift; sourceTree = "<group>"; };
@@ -4544,15 +4542,12 @@
 		F202E9E62A2361AF0005C741 /* OutreachAssetSelection */ = {
 			isa = PBXGroup;
 			children = (
-				F2379AA42AA85162003DB827 /* AssetDisplayable.swift */,
-				F202E9E72A2361AF0005C741 /* AssetView.swift */,
+				F28FF5982AEFE49A00A77F60 /* Model */,
+				F28FF5972AEFE48F00A77F60 /* View */,
+				F28FF5992AEFE4A100A77F60 /* ViewModel */,
 				F202E9E82A2361AF0005C741 /* OutreachAssetSelectionViewController.swift */,
-				F202E9E92A2361AF0005C741 /* OutreachAssetSelectionView.swift */,
-				F202E9EA2A2361AF0005C741 /* MediaTypeView.swift */,
 				F202E9EB2A2361AF0005C741 /* OutreachAssetSelectionScene.swift */,
-				F202E9EC2A2361AF0005C741 /* OutreachAssetSelectionViewModel.swift */,
 				F202E9ED2A2361AF0005C741 /* OutreachAssetSelectionRouteDescriptor.swift */,
-				F202E9EE2A2361AF0005C741 /* OutreachHeaderView.swift */,
 			);
 			path = OutreachAssetSelection;
 			sourceTree = "<group>";
@@ -4601,7 +4596,6 @@
 				F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */,
 				F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */,
 				F2FED5EC2A5ABC8600ED5147 /* HapticGenerator.swift */,
-				935852342AA8FAD400F73AD1 /* asset+format.swift */,
 			);
 			path = SMSComposer;
 			sourceTree = "<group>";
@@ -4945,6 +4939,33 @@
 				F28F403B29FAD61C00CF9D78 /* AppGroup.swift */,
 			);
 			path = Utils;
+			sourceTree = "<group>";
+		};
+		F28FF5972AEFE48F00A77F60 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				F202E9E72A2361AF0005C741 /* AssetView.swift */,
+				F202E9E92A2361AF0005C741 /* OutreachAssetSelectionView.swift */,
+				F202E9EA2A2361AF0005C741 /* MediaTypeView.swift */,
+				F202E9EE2A2361AF0005C741 /* OutreachHeaderView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		F28FF5982AEFE49A00A77F60 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				F2379AA42AA85162003DB827 /* AssetDisplayable.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		F28FF5992AEFE4A100A77F60 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				F202E9EC2A2361AF0005C741 /* OutreachAssetSelectionViewModel.swift */,
+			);
+			path = ViewModel;
 			sourceTree = "<group>";
 		};
 		F29354DE2A0A6F6A00406C9E /* Model */ = {
@@ -5472,7 +5493,6 @@
 				F28F42A129FAD61E00CF9D78 /* Client360Adapter.swift in Sources */,
 				F2124D232A03E928005A39DE /* JewelryBoxViewModel.swift in Sources */,
 				F2CC81D22A2F51AE0030DC17 /* NotesAndPreferencesView.swift in Sources */,
-				935852352AA8FAD400F73AD1 /* asset+format.swift in Sources */,
 				F2124D222A03E928005A39DE /* JewelryBoxView.swift in Sources */,
 				F28F42D229FAD61E00CF9D78 /* Config.swift in Sources */,
 				9385A2D62A9B15A200F96F46 /* UTCDate.swift in Sources */,
@@ -7052,7 +7072,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios.staging";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -7077,7 +7097,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -7096,7 +7116,7 @@
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -7197,7 +7217,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios.staging";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -7222,7 +7242,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -7241,7 +7261,7 @@
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -7399,7 +7419,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.balink.brilliance.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -7446,7 +7466,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tiffany.brilliance;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -7472,7 +7492,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -7493,7 +7513,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -7512,7 +7532,7 @@
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -7531,7 +7551,7 @@
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -7629,7 +7649,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tiffany.brilliance.qa;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -7655,7 +7675,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -7674,7 +7694,7 @@
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -7778,7 +7798,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tiffany.brilliance.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -7807,7 +7827,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -7826,7 +7846,7 @@
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -7930,7 +7950,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tiffany.brilliance.staff;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -7959,7 +7979,7 @@
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -7978,7 +7998,7 @@
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;

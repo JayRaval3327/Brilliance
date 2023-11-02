@@ -41,10 +41,22 @@ struct OutreachAssetSelectionView: View {
     
     private func buildAssetSelection() -> some View {
         ResultStateViewBuilder(result: self.viewModel.assets)
+            .setLoadingView {
+                self.buildAssets(displayable: .loadingDisplayable)
+            }
             .buildContent(self.buildAssets)
             .padding()
     }
     
+//    private func buildLoadingView() -> some View {
+//        let columns: [GridItem] = Array(repeating: .init(.flexible()), count: 2)
+//        LazyVGrid(columns: columns, spacing: Constants.itemsSpacing) {
+//            ForEach(AssetsDisplayable.loadingDisplayable.assets) { item in
+//                self.buildAsset(item: item, width: smallAssetSize.width, height: smallAssetSize.height)
+//            }
+//        }
+//    }
+//    
     private func buildAssetToggle() -> some View {
         FormTypeToggle(value: self.$viewModel.assetsToggledOff,
                        icon: nil,
@@ -88,8 +100,8 @@ struct OutreachAssetSelectionView: View {
                   onTap: { self.viewModel.didSelect(item: item) },
                   checkBoxIdentifier: Constants.checkBoxIdentifier)
         .frame(width: width, height: height)
+//        .asImageBackground()
         .clipped()
-        .asImageBackground()
     }
 }
 
@@ -110,9 +122,7 @@ struct OutreachAssetSelectionView_Previews: PreviewProvider {
         let viewModel = OutreachAssetSelectionViewModel(onDone: { _ in })
         OutreachAssetSelectionView(viewModel: viewModel)
             .environmentObject(Stylist.create())
-//            .inject {
-//                Module { MockAdapter() as CustomOutreachAdapter }
-//            }
+            .injectForPreview(adapter: MockAdapter(), type: AssetSelectionAdapter.self)
             .onAppear {
                 viewModel.fetchAssets()
             }
@@ -132,6 +142,7 @@ struct OutreachAssetSelectionView_Previews: PreviewProvider {
                 )
             )
             .setFailureType(to: Error.self)
+            .delay(for: .seconds(3), scheduler: DispatchQueue.main)
             .eraseToAnyPublisher()
         }
     }
@@ -173,4 +184,14 @@ final class MockData {
         ]
             .map { URL(string: $0)! }
     }
+}
+
+extension AssetsDisplayable: EmptyStateRepresentable {
+    var isEmpty: Bool { self.assets.isEmpty }
+    static let loadingDisplayable: Self = AssetsDisplayable(
+        assets: MockData.getMockImages().map {
+            AssetsItem(id: UUID().uuidString, asset: .image(source: .url($0)))
+        },
+        selectedAssetsIds: []
+    )
 }

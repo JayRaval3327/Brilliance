@@ -101,7 +101,7 @@ extension SpendingBreakdownDisplayable.ListCard {
                   title: MKLocalizedString(stat.title, comment: ""),
                   subtitle: nil,
                   items: stat.items.map { item in
-            SelectionListItem(id: item.title, title: item.title, content: URL(string: item.icon).map { .image(.url($0)) })
+            SelectionListItem(id: UUID().uuidString, title: item.title, image: URL(string: item.icon).map { .url($0) })
         })
     }
 }

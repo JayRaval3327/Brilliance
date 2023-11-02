@@ -57,10 +57,12 @@ final class OutreachAssetSelectionViewModel: ObservableObject {
 
     func fetchAssets() {
         self.adapter.getAssetLibrary()
+            .handleEvents(receiveSubscription: { [weak self] _ in
+                self?.assets = .loading(.loadingDisplayable)
+            })
             .mapErrorToResult { .failure(ErrorDisplayable($0)) }
             .map(ResultState.fromResult)
             .assign(to: &self.$assets)
-            
     }
     
     func didSelect(item: AssetsItem) {
