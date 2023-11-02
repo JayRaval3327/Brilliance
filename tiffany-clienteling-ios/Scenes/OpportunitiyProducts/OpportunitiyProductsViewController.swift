@@ -22,7 +22,7 @@ final class OpportunitiyProductsViewController: StylableViewController<Opportuni
     
     private enum Labels {
         static let saveTitle = MKLocalizedString("opportunity.product.navigationBar.trailing.save.title", comment: "")
-        static let cancelTitle = MKLocalizedString("opportunity.product.navigationBar.trailing.cancel.title", comment: "")
+        static let cancelTitle = MKLocalizedStringEnglishFallBack("opportunity.product.navigationBar.trailing.cancel.title", comment: "")
         static let title = MKLocalizedString("opportunity.product.navigationBar.title", comment: "")
     }
 
