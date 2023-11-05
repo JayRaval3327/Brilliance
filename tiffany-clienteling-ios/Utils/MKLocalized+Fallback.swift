@@ -55,3 +55,10 @@ extension Bundle {
         } else { nil }
     }
 }
+
+/// TODO:
+/// Homepage:
+/// Loading view
+/// Pull to refresh on error
+/// Appointments -> show only 2 (but the title will say how many real)
+///
