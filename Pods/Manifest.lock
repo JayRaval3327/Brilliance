@@ -133,6 +133,7 @@ PODS:
     - GoogleUtilities/Logger
   - KeychainAccess (4.2.2)
   - Kingfisher (7.9.1)
+  - lottie-ios (4.3.3)
   - LVMHMoyaPlugins (0.2.0):
     - Moya
   - MaisonKit (0.27.0):
@@ -398,6 +399,9 @@ PODS:
     - PromisesObjC (= 2.3.1)
   - StylableSwiftUI (4.0.0):
     - StylableSwiftUI/Core (= 4.0.0)
+  - StylableSwiftUI/Animated (4.0.0):
+    - lottie-ios
+    - StylableSwiftUI/Core
   - StylableSwiftUI/Core (4.0.0)
 
 DEPENDENCIES:
@@ -409,6 +413,7 @@ DEPENDENCIES:
   - MaisonKit (from `https://github.com/lvmh-clienteling/maisonkit`, branch `commit_rescued`)
   - MaisonKitAuth (~> 0.4.0)
   - Moya/Combine (from `https://github.com/lvmh-clienteling/moya.git`, branch `master`)
+  - StylableSwiftUI/Animated
 
 SPEC REPOS:
   https://github.com/lvmh-clienteling/ios-pod-specs.git:
@@ -436,6 +441,7 @@ SPEC REPOS:
     - GoogleUtilities
     - KeychainAccess
     - Kingfisher
+    - lottie-ios
     - nanopb
     - nmbr-icu
     - PromisesObjC
@@ -479,6 +485,7 @@ SPEC CHECKSUMS:
   GoogleUtilities: 13e2c67ede716b8741c7989e26893d151b2b2084
   KeychainAccess: c0c4f7f38f6fc7bbe58f5702e25f7bd2f65abf51
   Kingfisher: 1d14e9f59cbe19389f591c929000332bf70efd32
+  lottie-ios: 25e7b2675dad5c3ddad369ac9baab03560c5bfdd
   LVMHMoyaPlugins: 54eb9c3eec4cc69ea4f377b7aacfa5e88b6fada8
   MaisonKit: 4cae6749cd77fc6a085fb16de6c5f27b3f119928
   MaisonKitAuth: c984895eed0f0d4fbd11d5b9d1c055a21acd3367
@@ -490,6 +497,6 @@ SPEC CHECKSUMS:
   PromisesSwift: 28dca69a9c40779916ac2d6985a0192a5cb4a265
   StylableSwiftUI: 82c4a8a7f10a9314bd404ad689b92ff049e94dc0
 
-PODFILE CHECKSUM: a9b609d216cf037851d35c02d9248ac0f4685b60
+PODFILE CHECKSUM: 7fd6046310c2f3cb93769c80a9f6b2b837268f94
 
 COCOAPODS: 1.13.0

@@ -14,6 +14,7 @@ def default_pods
   pod 'Firebase/Crashlytics' # We track the app crashes on firebase crashlytics
   pod 'Moya/Combine', :git => 'https://github.com/lvmh-clienteling/moya.git', :branch => 'master' # Auto-generating networking uses Moya
   pod 'LVMHMoyaPlugins'
+  pod 'StylableSwiftUI/Animated' # For styling the app using sketch files
 end
 
 target 'tiffany-clienteling-ios' do
