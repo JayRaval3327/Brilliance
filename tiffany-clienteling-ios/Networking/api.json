@@ -6824,6 +6824,11 @@
           "startTime"
         ]
       },
+      "DateTimeString": {
+        "type": "string",
+        "description": "Format: YYYY-MM-DDThh:mm:ss",
+        "example": "2020-07-23T07:11:26"
+      },
       "AppointmentEventV2": {
         "type": "object",
         "properties": {
@@ -7979,6 +7984,21 @@
           "datetime",
           "status",
           "owner"
+        ]
+      },
+      "GetAppointmentTimeSlotsResponse1": {
+        "type": "object",
+        "properties": {
+          "timeslots": {
+            "type": "array",
+            "description": "An array of requested timeslot entries",
+            "items": {
+              "$ref": "#/components/schemas/TimeSlot"
+            }
+          }
+        },
+        "required": [
+          "timeslots"
         ]
       },
       "NpsFeedbacks": {
