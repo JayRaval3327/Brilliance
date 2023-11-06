@@ -97,7 +97,7 @@ extension NetworkAdapter {
                                                             tabId: tabID,
                                                             pageIndex: nil)
             .unwrapDefaultSuccessResponse()
-        return self.clientListStore.update(objectID: listID, from: publisher)
+        return self.clientListStore.update(objectID: listID + (cursor ?? ""), from: publisher)
     }
     
     @discardableResult
