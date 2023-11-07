@@ -35,6 +35,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module { self.networkAdapter as DashboardRefreshing }
         Module { self.networkAdapter as TemplateSelectionAdapter }
         Module { self.networkAdapter as HomeAdapter }
+        Module(scope: .singleton) { MockCreateClientAdapter() as CreateClientAdapter }
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
         Module(scope: .singleton) { DisabledNotificationAdapter() as NotificationsAdapter }
     }
@@ -72,6 +73,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Features.manager.addFeatureFlag(Flag(name: .showClientAwarness, isEnabled: true))
         Features.manager.addFeatureFlag(Flag(name: .bookAnAppointment, isEnabled: true))
         Features.manager.addFeatureFlag(Flag(name: .appointmentAttendanceRecording, isEnabled: true))
+        Features.manager.addFeatureFlag(Flag(name: .createClient, isEnabled: true))
+        Features.manager.addFeatureFlag(Flag(name: .editClientWizard, isEnabled: true))
     }
 
     func application(_ application: UIApplication,

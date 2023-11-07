@@ -71,7 +71,6 @@ extension ClientListDisplayable {
                       members: members,
                       filters: result.filters.map { [FilterData(from: $0.availableClientlistFilters)] } ?? [],
                       selectedFilters: ["selectedFilter": result.filters?.selectedClientlistFilters ?? []],
-                      totalNumberOfClients: iClientList.totalMembers ?? members.count,
                       sortItems: sortItems,
                       selectedSortValue: selectedSortValue,
                       currentListCursor: iClientList.nextCursor)

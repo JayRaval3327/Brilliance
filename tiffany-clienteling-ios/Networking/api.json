@@ -8467,6 +8467,21 @@
           "owner"
         ]
       },
+      "GetAppointmentTimeSlotsResponse1": {
+        "type": "object",
+        "properties": {
+          "timeslots": {
+            "type": "array",
+            "description": "An array of requested timeslot entries",
+            "items": {
+              "$ref": "#/components/schemas/TimeSlot"
+            }
+          }
+        },
+        "required": [
+          "timeslots"
+        ]
+      },
       "NpsFeedbacks": {
         "type": "object",
         "properties": {
