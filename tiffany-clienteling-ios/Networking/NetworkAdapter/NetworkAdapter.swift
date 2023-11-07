@@ -5,6 +5,7 @@ import Combine
 import MaisonKit
 import MaisonKitAuth
 import StylableSwiftUI
+import Alamofire
 
 /// A class like this must be implemented by every client of the library
 final class NetworkAdapter {
@@ -81,9 +82,18 @@ final class NetworkAdapter {
         }.first ?? "en"
         return preferredLocalization
     }
+    final class var defaultSession: Session {
+        let configuration = URLSessionConfiguration.default
+        configuration.headers = .default
+        return Session(configuration: configuration,
+                       delegate: RedirectingSessionDelegate(statusCodes: [503]),
+                       startRequestsImmediately: false,
+                       interceptor: .retryPolicy(retryLimit: 3, retryableHTTPStatusCodes: [503]))
+    }
 
     init() {
-        self.networking = MaisonKitNetworking(tokenRefresher: AuthTokenRefresher(tokenRefreshAdapter: MaisonKitAuth.refreshToken))
+        self.networking = MaisonKitNetworking(tokenRefresher: AuthTokenRefresher(tokenRefreshAdapter: MaisonKitAuth.refreshToken),
+                                              session: NetworkAdapter.defaultSession)
     }
 }
 
