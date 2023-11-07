@@ -12,7 +12,7 @@ import Alamofire
 class RedirectingSessionDelegate: SessionDelegate {
     private let statusCodes: Set<Int>
     
-    init(statusCodes: Set<Int>) {
+    init(statusCodes: Set<Int> = RetryPolicy.defaultRetryableHTTPStatusCodes) {
         self.statusCodes = statusCodes
         super.init()
     }
@@ -21,12 +21,9 @@ class RedirectingSessionDelegate: SessionDelegate {
     override func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
         if let response = task.response as? HTTPURLResponse, self.statusCodes.contains(response.statusCode) {
             let newError = MoyaError.statusCode(Response(statusCode: response.statusCode, data: Data()))
-            super.urlSession(session,
-                             task: task,
-                             didCompleteWithError: error ?? newError)
-        } else {
-            super.urlSession(session, task: task, didCompleteWithError: error)
+            return super.urlSession(session, task: task, didCompleteWithError: error ?? newError)
         }
+        return super.urlSession(session, task: task, didCompleteWithError: error)
     }
 }
 

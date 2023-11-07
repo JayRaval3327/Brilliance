@@ -33,9 +33,11 @@ final class HomeViewModel: ObservableObject {
     }
 
     func fetchHomeItems() {
-        self.result = .loading(nil)
         self.task = Task { @MainActor in
             let stream = self.buildWidgetsPublisher()
+                .handleEvents(receiveSubscription: { [weak self] _ in
+                    self?.result = .loading(nil)
+                })
                 .catch { Just(.failure(ErrorDisplayable($0))) }
                 .values
             for await result in stream {

@@ -82,13 +82,14 @@ final class NetworkAdapter {
         }.first ?? "en"
         return preferredLocalization
     }
+
     final class var defaultSession: Session {
         let configuration = URLSessionConfiguration.default
         configuration.headers = .default
         return Session(configuration: configuration,
                        delegate: RedirectingSessionDelegate(statusCodes: [503]),
                        startRequestsImmediately: false,
-                       interceptor: .retryPolicy(retryLimit: 3, retryableHTTPStatusCodes: [503]))
+                       interceptor: .retryPolicy())
     }
 
     init() {
