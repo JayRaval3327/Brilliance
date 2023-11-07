@@ -65,10 +65,7 @@ struct TextView: UIViewRepresentable {
     func updateUIView(_ textView: UITextView, context: Context) {
         if !self.isInputtingMultistageCharacter {
             let selectedRange = textView.selectedRange
-            let boldText = text.components(separatedBy: " ")
-                .map { makeBoldIfNeeded(word: $0) }
-                .joined(with: " ")
-            textView.attributedText = boldText
+            textView.attributedText = makeBoldIfNeeded()
             textView.selectedRange = selectedRange
         }
     }
@@ -94,15 +91,20 @@ struct TextView: UIViewRepresentable {
         }
     }
     
-    private func makeBoldIfNeeded(word: String) -> NSMutableAttributedString {
+    private func makeBoldIfNeeded() -> NSMutableAttributedString {
         let font = self.styleContainer.font(for: "input/title") ?? .systemFont(ofSize: 20)
         let boldFont = UIFont(descriptor: font.fontDescriptor.withSymbolicTraits(.traitBold)!, size: font.pointSize)
-        let attributes = [NSAttributedString.Key.font: self.isPlaceHolder(word) ? boldFont : font]
-        return NSMutableAttributedString(string: word, attributes: attributes)
-    }
-    
-    private func isPlaceHolder(_ text: String) -> Bool {
-        return text.range(of: "([A-Z]_[A-Z])", options: .regularExpression) != nil
+        let attributedString = NSMutableAttributedString(string: text)
+        let normalAttributes: [NSAttributedString.Key: Any] = [.font: font]
+        attributedString.addAttributes(normalAttributes, range: NSRange(location: 0, length: attributedString.length))
+        let pattern = #"\b[A-Z]+(_[A-Z]+)+\b"#
+        if let regex = try? NSRegularExpression(pattern: pattern, options: []) {
+            let matches = regex.matches(in: text, options: [], range: NSRange(location: 0, length: text.utf16.count))
+            for match in matches {
+                attributedString.addAttribute(.font, value: boldFont, range: match.range)
+            }
+        }
+        return attributedString
     }
 }
 
