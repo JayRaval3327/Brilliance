@@ -111,8 +111,8 @@ extension NetworkAdapter: OpportunitiesAdapter {
                                                                        pageId: nil,
                                                                        acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                        patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
-            .mapToFutureViewModel {[weak self] _ in
-                self?.updateclientOpportunities(for: clientID)
+            .mapToFutureViewModel { [weak self] _ in
+                self?.updateOpportunities(clientID: clientID)
                 return opportunityId
             }
         }
@@ -124,8 +124,11 @@ extension NetworkAdapter: OpportunitiesAdapter {
                                                                  validationOnly: nil,
                                                                  pageId: nil,
                                                                  acceptLanguage: self.currentAcceptLanguageHeaderValue,
-                                                                 patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
+                                                                 patchOrPostClient: .createChanges(from: data.data))
         .unwrapDefaultSuccessResponse()
+        .handleEvents(receiveOutput: { [weak self] _ in
+            self?.updateOpportunities(clientID: upsertedClientID)
+        })
         .mapToFutureViewModel { $0 }
     }
     
