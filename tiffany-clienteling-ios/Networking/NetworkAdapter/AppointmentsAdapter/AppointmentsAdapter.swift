@@ -76,10 +76,12 @@ extension NetworkAdapter: AppointmentsAdapter {
         .unwrapDefaultSuccessResponse()
         .mapToResultViewModel { timeslots in
             let slotsArray = timeslots.timeslots
-                .filter { $0.startTime.value >= .now }
-                .map {
-                    CalendarSlot(startTime: $0.startTime.value,
-                                 endTime: $0.endTime.value)
+                .filter { $0.startTimeDate.map { $0 >= .now } ?? false }
+                .compactMap { timeSlot -> CalendarSlot? in
+                    guard let startTime = timeSlot.startTimeDate, let endTime = timeSlot.endTimeDate else {
+                        return nil
+                    }
+                    return CalendarSlot(startTime: startTime, endTime: endTime)
                 }
             return Dictionary(grouping: slotsArray) {
                 Calendar.current.startOfDay(for: $0.startTime)
@@ -317,3 +319,22 @@ extension TopicGroup {
         return MKLocalizedString(self.title, comment: "")
     }
 }
+
+extension TimeSlot {
+    var startTimeDate : Date? {
+        return DateFormatter.utcDateTimeOnly.date(from: self.startTime)
+    }
+    
+    var endTimeDate : Date? {
+        return DateFormatter.utcDateTimeOnly.date(from: self.endTime)
+    }
+}
+
+private extension DateFormatter {
+    static let utcDateTimeOnly: DateFormatter = {
+        let formatter = utcDateOnly
+        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        return formatter
+    }()
+}
+
