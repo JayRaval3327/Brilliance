@@ -20,6 +20,8 @@
 "opportunity.empty.button.title" = "Add opportunity";
 /* Title for the add producct page */
 "add-product.title" = "Add product";
+/* Title for the timeline entry detail for subject */
+"appointments.timeline.appointments-entry.subject.title" = "Subject";
 /* Header subtitle for the asset selection view */
 "asset-selection.header.subtitle" = "Add some optional imagery to your message";
 /* The title of adding to address book action */
