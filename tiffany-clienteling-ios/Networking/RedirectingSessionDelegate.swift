@@ -4,9 +4,7 @@
 //
 //  Created by Yona Harel on 08/11/2023.
 //
-
 import Foundation
-import Moya
 import Alamofire
 
 class RedirectingSessionDelegate: SessionDelegate {
@@ -20,8 +18,7 @@ class RedirectingSessionDelegate: SessionDelegate {
     /// with a new error
     override func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
         if let response = task.response as? HTTPURLResponse, self.statusCodes.contains(response.statusCode) {
-            let newError = MoyaError.statusCode(Response(statusCode: response.statusCode, data: Data()))
-            return super.urlSession(session, task: task, didCompleteWithError: error ?? newError)
+            return super.urlSession(session, task: task, didCompleteWithError: error ?? URLError(.badServerResponse))
         }
         return super.urlSession(session, task: task, didCompleteWithError: error)
     }
