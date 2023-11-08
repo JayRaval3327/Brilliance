@@ -92,3 +92,4 @@ iOSInjectionProject/
 .DS_Store
 *.xcscheme
 xcschememanagement.plist
+venv/

@@ -6,4 +6,4 @@
 
 import Foundation
 
-typealias AppointmentsWidget = [AppointmentEventV2]
+typealias AppointmentsWidget = [AppointmentEventDetail]

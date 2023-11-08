@@ -103,7 +103,7 @@ extension ClientelingAPIsAPI {
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(AppointmentEventV2.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(AppointmentEventDetail.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)

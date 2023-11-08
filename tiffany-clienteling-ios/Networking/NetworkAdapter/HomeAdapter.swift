@@ -31,12 +31,7 @@ extension NetworkAdapter: HomeAdapter {
     
     func getAppointmentsWidgetData(from appointments: AppointmentsWidget) -> MaisonKit.AppointmentsWidget {
         let items = appointments.map { event in
-            return AppointmentWidgetItem(id: event.id,
-                                         startTime: event.startTime.value,
-                                         endTime: event.endTime.value,
-                                         subtitle: event.store?.name ?? "",
-                                         advisor: event.client?.name ?? "",
-                                         tag: TagFactory(title: event.localizedCategory))
+            return AppointmentWidgetItem(from: event)
         }
         return .init(title: String(format: Labels.upcomingFeedTitle, appointments.count),
                      appointments: items)
@@ -172,5 +167,33 @@ private extension MenuAction {
 extension TypedValueNumber {
     var title: String {
         return MKLocalizedStringOptional(self.translationKey, comment: "") ?? ""
+    }
+}
+
+extension AppointmentWidgetItem {
+    init(from eventDetail: AppointmentEventDetail) {
+        switch eventDetail {
+        case .basicAppointmentEventDetail(let appointment):
+            self.init(from: appointment)
+        case .legacyAppointmentEventDetail(let appointment):
+            self.init(from: appointment)
+        }
+    }
+    private init(from event: BasicAppointmentEventDetail) {
+        self.init(id: event.id,
+                  startTime: event.startTime.value,
+                  endTime: event.endTime.value,
+                  subtitle: event.store?.name ?? Localization.Strings.notAvailable,
+                  advisor: event.client?.name ?? Localization.Strings.notAvailable,
+                  tag: .init(title: event.localizedCategory))
+    }
+    
+    private init(from appointment: LegacyAppointmentEventDetail) {
+        self.init(id: appointment.id,
+                  startTime: appointment.startTime.value,
+                  endTime: appointment.endTime.value,
+                  subtitle: appointment.store?.name ?? Localization.Strings.notAvailable,
+                  advisor: appointment.client?.name ?? Localization.Strings.notAvailable,
+                  tag: .init(title: appointment.subject))
     }
 }

@@ -228,7 +228,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AppointmentEventV2"
+                  "$ref": "#/components/schemas/AppointmentEventDetail"
                 }
               }
             }
@@ -7289,10 +7289,10 @@
         "type": "object",
         "properties": {
           "endTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
+            "$ref": "#/components/schemas/DateTimeString"
           },
           "startTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
+            "$ref": "#/components/schemas/DateTimeString"
           },
           "isAvailable": {
             "type": "boolean",
@@ -7305,63 +7305,29 @@
           "startTime"
         ]
       },
-      "AppointmentEventV2": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Appointment id"
-          },
-          "advisor": {
-            "$ref": "#/components/schemas/Advisor"
-          },
-          "client": {
-            "$ref": "#/components/schemas/AppointmentEventClient"
-          },
-          "store": {
-            "$ref": "#/components/schemas/Store"
-          },
-          "startTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "endTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "type": {
-            "$ref": "#/components/schemas/ChannelKey"
-          },
-          "comments": {
-            "type": "string",
-            "description": "Comments regarding the appointment"
-          },
-          "category": {
-            "$ref": "#/components/schemas/AppointmentEventCategory"
-          },
-          "appointmentAttendanceStatus": {
-            "$ref": "#/components/schemas/AppointmentAttendanceStatus"
-          },
-          "isEditable": {
-            "type": "boolean",
-            "description": "Whether the user is allowed do edit the appointment or not",
-            "example": true
-          },
-          "isCancelled": {
-            "type": "boolean",
-            "description": "Whether the appointment is cancelled or not",
-            "example": true
-          }
-        },
-        "required": [
-          "id",
-          "advisor",
-          "startTime",
-          "endTime",
-          "appointmentAttendanceStatus",
-          "isCancelled",
-          "isEditable"
-        ]
+      "DateTimeString": {
+        "type": "string",
+        "description": "Format: YYYY-MM-DDThh:mm:ss",
+        "example": "2020-07-23T07:11:26"
       },
       "AppointmentEventDetail": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/BasicAppointmentEventDetail"
+          },
+          {
+            "$ref": "#/components/schemas/LegacyAppointmentEventDetail"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "responseType",
+          "mapping": {
+            "basic": "#/components/schemas/BasicAppointmentEventDetail",
+            "legacy": "#/components/schemas/LegacyAppointmentEventDetail"
+          }
+        }
+      },
+      "BasicAppointmentEventDetail": {
         "type": "object",
         "properties": {
           "id": {
@@ -7405,6 +7371,12 @@
             "type": "boolean",
             "description": "Whether the appointment is cancelled or not",
             "example": true
+          },
+          "responseType": {
+            "type": "string",
+            "enum": [
+              "basic"
+            ]
           }
         },
         "required": [
@@ -7414,7 +7386,70 @@
           "endTime",
           "isEditable",
           "isCancelled",
-          "appointmentAttendanceStatus"
+          "appointmentAttendanceStatus",
+          "responseType"
+        ]
+      },
+      "LegacyAppointmentEventDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Appointment id"
+          },
+          "advisor": {
+            "$ref": "#/components/schemas/Advisor"
+          },
+          "client": {
+            "$ref": "#/components/schemas/AppointmentEventClient"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Store"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject of the appointment"
+          },
+          "comments": {
+            "type": "string",
+            "description": "Comments regarding the appointment"
+          },
+          "isEditable": {
+            "type": "boolean",
+            "description": "Whether the user is allowed do edit the appointment or not",
+            "example": true
+          },
+          "appointmentAttendanceStatus": {
+            "$ref": "#/components/schemas/AppointmentAttendanceStatus"
+          },
+          "isCancelled": {
+            "type": "boolean",
+            "description": "Whether the appointment is cancelled or not",
+            "example": true
+          },
+          "responseType": {
+            "type": "string",
+            "enum": [
+              "legacy"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "advisor",
+          "startTime",
+          "endTime",
+          "subject",
+          "isEditable",
+          "isCancelled",
+          "appointmentAttendanceStatus",
+          "responseType"
         ]
       },
       "AppointmentEventClient": {
@@ -7448,7 +7483,7 @@
           "appointments": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/AppointmentEventV2"
+              "$ref": "#/components/schemas/AppointmentEventDetail"
             }
           }
         },
@@ -10932,6 +10967,21 @@
         },
         "required": [
           "subtitleTranslationKey"
+        ]
+      },
+      "FormOptions": {
+        "type": "object",
+        "properties": {
+          "formOptions": {
+            "type": "array",
+            "description": "Array of form fields representing the form options",
+            "items": {
+              "$ref": "#/components/schemas/FormSchemaField"
+            }
+          }
+        },
+        "required": [
+          "formOptions"
         ]
       },
       "FormSchemaSection": {
@@ -17697,7 +17747,7 @@
       "AppointmentsWidget": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/AppointmentEventV2"
+          "$ref": "#/components/schemas/AppointmentEventDetail"
         }
       },
       "News": {
