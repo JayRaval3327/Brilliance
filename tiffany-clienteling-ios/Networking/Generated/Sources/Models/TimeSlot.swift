@@ -7,6 +7,7 @@
 import Foundation
 
 struct TimeSlot: Codable, Equatable {
+
     let endTime: DateTimeString
     /// Whether the timeSlot is available or not
     let isAvailable: Bool?

@@ -6,21 +6,21 @@
 
 import Foundation
 
-struct GetAppointmentTimeSlotsResponse1: Codable, Equatable {
+struct FormOptions: Codable, Equatable {
 
-    /// An array of requested timeslot entries
-    let timeslots: [TimeSlot]
+    /// Array of form fields representing the form options
+    let formOptions: [FormSchemaField]
 
     enum CodingKeys: String, CodingKey {
-        case timeslots = "timeslots"
+        case formOptions = "formOptions"
     }
 
-    init(timeslots: [TimeSlot]) {
-        self.timeslots = timeslots
+    init(formOptions: [FormSchemaField]) {
+        self.formOptions = formOptions
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timeslots = try container.mkDecode([TimeSlot].self, forKey: .timeslots)
+        self.formOptions = try container.mkDecode([FormSchemaField].self, forKey: .formOptions)
     }
 }

@@ -6,7 +6,11 @@
 
 import Foundation
 
-struct AppointmentEventDetail: Codable, Equatable {
+struct BasicAppointmentEventDetail: Codable, Equatable {
+
+    enum BasicAppointmentEventDetailResponseType: String, Codable, Equatable, CaseIterable {
+        case basic = "basic"
+    }
 
     let advisor: Advisor
     let appointmentAttendanceStatus: AppointmentAttendanceStatus
@@ -21,6 +25,7 @@ struct AppointmentEventDetail: Codable, Equatable {
     let isCancelled: Bool
     /// Whether the user is allowed do edit the appointment or not
     let isEditable: Bool
+    let responseType: BasicAppointmentEventDetailResponseType
     let startTime: ISO8601DateTimeString
     let store: Store?
     let type: ChannelKey?
@@ -35,12 +40,13 @@ struct AppointmentEventDetail: Codable, Equatable {
         case id = "id"
         case isCancelled = "isCancelled"
         case isEditable = "isEditable"
+        case responseType = "responseType"
         case startTime = "startTime"
         case store = "store"
         case type = "type"
     }
 
-    init(advisor: Advisor, appointmentAttendanceStatus: AppointmentAttendanceStatus, category: AppointmentEventCategory? = nil, client: AppointmentEventClient? = nil, comments: String? = nil, endTime: ISO8601DateTimeString, id: String, isCancelled: Bool, isEditable: Bool, startTime: ISO8601DateTimeString, store: Store? = nil, type: ChannelKey? = nil) {
+    init(advisor: Advisor, appointmentAttendanceStatus: AppointmentAttendanceStatus, category: AppointmentEventCategory? = nil, client: AppointmentEventClient? = nil, comments: String? = nil, endTime: ISO8601DateTimeString, id: String, isCancelled: Bool, isEditable: Bool, responseType: BasicAppointmentEventDetailResponseType, startTime: ISO8601DateTimeString, store: Store? = nil, type: ChannelKey? = nil) {
         self.advisor = advisor
         self.appointmentAttendanceStatus = appointmentAttendanceStatus
         self.category = category
@@ -50,6 +56,7 @@ struct AppointmentEventDetail: Codable, Equatable {
         self.id = id
         self.isCancelled = isCancelled
         self.isEditable = isEditable
+        self.responseType = responseType
         self.startTime = startTime
         self.store = store
         self.type = type
@@ -66,6 +73,7 @@ struct AppointmentEventDetail: Codable, Equatable {
         self.id = try container.mkDecode(String.self, forKey: .id)
         self.isCancelled = try container.mkDecode(Bool.self, forKey: .isCancelled)
         self.isEditable = try container.mkDecode(Bool.self, forKey: .isEditable)
+        self.responseType = try container.mkDecode(BasicAppointmentEventDetailResponseType.self, forKey: .responseType)
         self.startTime = try container.mkDecode(ISO8601DateTimeString.self, forKey: .startTime)
         self.store = try container.mkDecodeIfPresent(Store.self, forKey: .store)
         self.type = try container.mkDecodeIfPresent(ChannelKey.self, forKey: .type)

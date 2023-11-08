@@ -8,7 +8,7 @@ import Foundation
 import Combine
 
 enum AppointmentFindOneResponses {
-    case status200(AppointmentEventV2)
+    case status200(AppointmentEventDetail)
     case badRequestError(JSON)
     case unauthorizedError(JSON)
     case notFoundError(JSON)
@@ -16,7 +16,7 @@ enum AppointmentFindOneResponses {
 }
 
 extension Publisher where Output == AppointmentFindOneResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, AppointmentEventV2> {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, AppointmentEventDetail> {
         self.tryMap { response in
             switch response {
             case .status200(let value):
