@@ -11,7 +11,22 @@ import Foundation
 import MaisonKit
 
 extension TimelineDisplayable.Entry {
-    init(appointment: AppointmentEventV2) {
+    init(event: AppointmentEventDetail) {
+        switch event {
+        case .basicAppointmentEventDetail(let appointment):
+            self.init(appointment: appointment)
+        case .legacyAppointmentEventDetail(let appointment):
+            self = .inStoreAppointmentTimelineEntry(appointmentID: appointment.id,
+                                                    startTime: appointment.startTime.value,
+                                                    endTime: appointment.endTime.value,
+                                                    clientName: appointment.client?.name ?? "",
+                                                    appointmentCategory: appointment.subject,
+                                                    advisorName: appointment.advisor.name,
+                                                    appointmentLocation: appointment.store?.name ?? "")
+        }
+    }
+    
+    init(appointment: BasicAppointmentEventDetail) {
         switch appointment.type {
         case .call, .virtualAppointment:
             self = .virtualAppointmentTimelineEntry(appointmentID: appointment.id,
