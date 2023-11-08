@@ -246,8 +246,15 @@ extension AppointmentAttendance {
 }
 
 extension AppointmentEventV2 {
+    
+    private enum Labels {
+        static let categoryValueLabel = MKLocalizedString("appointment.category.value", comment: "")
+        static let typeValueLabel = MKLocalizedString("appointment.type.value",
+                                                       comment: "")
+    }
+    
     var localizedCategory: String {
-        return (self.category?.rawValue).map { MKLocalizedString($0, comment: "") } ?? ""
+        return (self.category?.rawValue).map { String(format: Labels.categoryValueLabel, $0) } ?? ""
     }
     var localizedType: String {
         return (self.type?.rawValue).map { MKLocalizedString($0, comment: "") } ?? ""

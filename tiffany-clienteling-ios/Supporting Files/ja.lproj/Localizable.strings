@@ -526,3 +526,5 @@
 "outreach.message.heading.title__1" = "Write your message";
 "widgets.appointments.item-slot-description" = "";
 "widgets.appointments.item.time-slot" = "";
+"appointment.category.value" = "appointment.category.%@";
+"appointment.type.value" = "appointment.type.%@";
