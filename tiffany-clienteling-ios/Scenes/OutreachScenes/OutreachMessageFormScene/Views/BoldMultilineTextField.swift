@@ -66,7 +66,7 @@ struct TextView: UIViewRepresentable {
         guard !self.isInputtingMultistageCharacter else { return }
         
         let selectedRange = textView.selectedRange
-        textView.attributedText = getAttributedText()
+        textView.attributedText = self.getAttributedText()
         textView.selectedRange = selectedRange
     }
     
@@ -97,12 +97,11 @@ struct TextView: UIViewRepresentable {
 
         let attributedString = NSMutableAttributedString(string: self.text)
         attributedString.addAttributes([.font: font], range: NSRange(location: 0, length: attributedString.length))
-
-        let words = self.text.components(separatedBy: .whitespaces)
-        for word in words {
-            let range = (self.text as NSString).range(of: word)
-            if isPlaceHolder(word) {
-                attributedString.addAttribute(.font, value: boldFont, range: range)
+        let text = self.text
+        for word in text.components(separatedBy: .whitespaces) {
+            let range = (text as NSString).localizedStandardRange(of: word)
+            if self.isPlaceHolder(word) {
+                attributedString.addAttribute(.font, value: boldFont, range: range as NSRange)
             }
         }
         return attributedString
@@ -110,22 +109,5 @@ struct TextView: UIViewRepresentable {
 
     private func isPlaceHolder(_ word: String) -> Bool {
         return word.range(of: "([A-Z]_[A-Z])", options: .regularExpression) != nil
-    }
-
-}
-
-extension Sequence where Iterator.Element == NSMutableAttributedString {
-    func joined(with separator: NSAttributedString) -> NSMutableAttributedString {
-        return self.reduce(NSMutableAttributedString()) { (r, e) in
-            if r.length > 0 {
-                r.append(separator)
-            }
-            r.append(e)
-            return r
-        }
-    }
-
-    func joined(with separator: String = "") -> NSMutableAttributedString {
-        return self.joined(with: NSAttributedString(string: separator))
     }
 }
