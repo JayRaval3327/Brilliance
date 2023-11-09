@@ -258,8 +258,11 @@ extension TimeSlotV2 {
 
 private extension DateFormatter {
     static let utcDateTimeOnly: DateFormatter = {
-        let formatter = utcDateOnly.copy() as! DateFormatter
+        let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        formatter.calendar = Calendar(identifier: .iso8601)
+        formatter.timeZone = TimeZone(abbreviation: "UTC")
+        formatter.locale = Locale(identifier: "en_US_POSIX")
         return formatter
     }()
 }
