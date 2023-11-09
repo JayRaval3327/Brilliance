@@ -44,7 +44,7 @@ extension NetworkAdapter: AppointmentsAdapter {
     func getAvailableSlots(storeID: String,
                            serviceID: String,
                            advisorID: String?) -> AnyPublisher<Result<[Date: CalendarSlotsDisplayable], ErrorDisplayable>, Error> {
-        return self.networking.getAppointmentsV1AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .now),
+        return self.networking.getAppointmentsV2AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .now),
                                                                       endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .month, value: 3, to: Date())!))
         .unwrapDefaultSuccessResponse()
         .mapToResultViewModel { timeslots in
@@ -215,8 +215,7 @@ extension NetworkAdapter: AppointmentsAdapter {
 
          return AppointmentsList(appointments: result, filters: [])
      }
-    
-    
+
     @discardableResult
     private func updateAppointmentDetails(for appointmentID: String) -> AnyPublisher<Result<AppointmentEventDetail, ErrorDisplayable>, Never> {
         let publisher = self.networking
@@ -247,7 +246,7 @@ extension TopicGroup {
     }
 }
 
-extension TimeSlot {
+extension TimeSlotV2 {
     var startTimeDate: Date? {
         return DateFormatter.utcDateTimeOnly.date(from: self.startTime)
     }

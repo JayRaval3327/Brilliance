@@ -77,12 +77,6 @@ extension TimelineDisplayable.Entry {
 
 private extension TimelineDisplayable.Entry {
     static func legacyAppointmentTimelineEntry(appointment: LegacyAppointmentEventDetail) -> Self {
-//        return .init(id: appointment.id,
-//                     filterId: .consultation,
-//                     cellProvider: .legacyAppointmentTimelineEntry(appointment: appointment),
-//                     action: .routeDescriptorProvider(routeDescriptorFactory: { _ in
-//            return AppointmentDetailsRouteDescriptor(appointmentID: appointment.id)
-//        }))
         return .inStoreAppointmentTimelineEntry(appointmentID: appointment.id,
                                                 startTime: appointment.startTime.value,
                                                 endTime: appointment.endTime.value,
