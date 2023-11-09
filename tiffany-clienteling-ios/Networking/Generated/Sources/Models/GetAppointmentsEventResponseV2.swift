@@ -8,18 +8,18 @@ import Foundation
 
 struct GetAppointmentsEventResponseV2: Codable, Equatable {
 
-    let appointments: [AppointmentEventV2]
+    let appointments: [AppointmentEventDetail]
 
     enum CodingKeys: String, CodingKey {
         case appointments = "appointments"
     }
 
-    init(appointments: [AppointmentEventV2]) {
+    init(appointments: [AppointmentEventDetail]) {
         self.appointments = appointments
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appointments = try container.mkDecode([AppointmentEventV2].self, forKey: .appointments)
+        self.appointments = try container.mkDecode([AppointmentEventDetail].self, forKey: .appointments)
     }
 }

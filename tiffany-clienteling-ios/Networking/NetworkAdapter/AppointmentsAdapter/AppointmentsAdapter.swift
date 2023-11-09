@@ -71,15 +71,17 @@ extension NetworkAdapter: AppointmentsAdapter {
     func getAvailableSlots(storeID: String,
                            serviceID: String,
                            advisorID: String?) -> AnyPublisher<Result<[Date: CalendarSlotsDisplayable], ErrorDisplayable>, Error> {
-        return self.networking.getAppointmentsV1AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .now),
+        return self.networking.getAppointmentsV2AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .now),
                                                                       endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .month, value: 3, to: Date())!))
         .unwrapDefaultSuccessResponse()
         .mapToResultViewModel { timeslots in
             let slotsArray = timeslots.timeslots
-                .filter { $0.startTime.value >= .now }
-                .map {
-                    CalendarSlot(startTime: $0.startTime.value,
-                                 endTime: $0.endTime.value)
+                .filter { $0.startTimeDate.map { $0 >= .now } ?? false }
+                .compactMap { timeSlot -> CalendarSlot? in
+                    guard let startTime = timeSlot.startTimeDate, let endTime = timeSlot.endTimeDate else {
+                        return nil
+                    }
+                    return CalendarSlot(startTime: startTime, endTime: endTime)
                 }
             return Dictionary(grouping: slotsArray) {
                 Calendar.current.startOfDay(for: $0.startTime)
@@ -192,7 +194,7 @@ extension NetworkAdapter: AppointmentsAdapter {
      }
     
     @discardableResult
-    private func updateAppointmentDetails(for appointmentID: String) -> AnyPublisher<Result<AppointmentEventV2, ErrorDisplayable>, Never> {
+    private func updateAppointmentDetails(for appointmentID: String) -> AnyPublisher<Result<AppointmentEventDetail, ErrorDisplayable>, Never> {
         let publisher = self.networking
             .appointmentFindOne(appointmentId: appointmentID)
             .unwrapDefaultSuccessResponse()
@@ -201,34 +203,6 @@ extension NetworkAdapter: AppointmentsAdapter {
         return self.appointmentDetailsStore.update(objectID: appointmentID, from: publisher)
     }
  }
-
-private extension AppointmentDetailsDisplayable {
-    init(from appointmentEvent: AppointmentEventV2) {
-        self.init(id: appointmentEvent.id,
-                  clientID: appointmentEvent.client?.id ?? "",
-                  clientName: appointmentEvent.client?.name ?? "",
-                  advisor: SelectedAvatar(id: appointmentEvent.advisor.id,
-                                          name: appointmentEvent.advisor.name,
-                                          imageURL: nil),
-                  store: SelectionListItem(id: appointmentEvent.store?.code ?? "",
-                                           title: appointmentEvent.store?.name ?? ""),
-                  type: SelectionListItem(id: appointmentEvent.type?.rawValue ?? "",
-                                          title: appointmentEvent.localizedType),
-                  service: SelectionListItem(id: appointmentEvent.category?.rawValue ?? "",
-                                             title: appointmentEvent.localizedCategory),
-                  date: DateAndSlot(date: appointmentEvent.startTime.value,
-                                    slot: CalendarSlot(id: UUID().uuidString,
-                                                       startTime: appointmentEvent.startTime.value,
-                                                       endTime: appointmentEvent.endTime.value)),
-                  notes: appointmentEvent.comments,
-                  isEditable: appointmentEvent.isEditable,
-                  isCancellable: appointmentEvent.isEditable,
-                  isCancelled: appointmentEvent.isCancelled,
-                  attendance: AppointmentAttendance(from: appointmentEvent.appointmentAttendanceStatus,
-                                                    startTime: appointmentEvent.startTime.value,
-                                                    endTime: appointmentEvent.endTime.value))
-    }
-}
 
 extension AppointmentAttendance {
     init(from status: AppointmentAttendanceStatus, startTime: Date, endTime: Date) {
@@ -243,16 +217,8 @@ extension AppointmentAttendance {
     }
 }
 
-extension AppointmentEventV2 {
-    var localizedCategory: String {
-        return (self.category?.rawValue).map { MKLocalizedString($0, comment: "") } ?? ""
-    }
-    var localizedType: String {
-        return (self.type?.rawValue).map { MKLocalizedString($0, comment: "") } ?? ""
-    }
-}
 extension Array where Element == TimelineDisplayable.Section {
-    init(from appointments: [AppointmentEventV2]) {
+    init(from appointments: [AppointmentEventDetail]) {
         let appointmentsByDate = Dictionary(grouping: appointments) { appointment in
             return Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: appointment.startTime.value)
         }
@@ -316,4 +282,22 @@ extension TopicGroup {
     var localizedTitle: String {
         return MKLocalizedString(self.title, comment: "")
     }
+}
+
+extension TimeSlotV2 {
+    var startTimeDate: Date? {
+        return DateFormatter.utcDateTimeOnly.date(from: self.startTime)
+    }
+    
+    var endTimeDate: Date? {
+        return DateFormatter.utcDateTimeOnly.date(from: self.endTime)
+    }
+}
+
+private extension DateFormatter {
+    static let utcDateTimeOnly: DateFormatter = {
+        let formatter = utcDateOnly
+        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        return formatter
+    }()
 }

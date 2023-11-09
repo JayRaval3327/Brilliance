@@ -103,7 +103,7 @@ extension ClientelingAPIsAPI {
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(AppointmentEventV2.self, using: JSONDecoder.withISO8601Date)
+                    let val = try response.mkMap(AppointmentEventDetail.self, using: JSONDecoder.withISO8601Date)
                     return .status200(val)
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
@@ -1423,6 +1423,36 @@ extension ClientelingAPIsAPI {
                 case 400:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
                     return .badRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 404:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .notFoundError(val)
+                case 500:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .internalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Get available timeslots for the currently logged in user
+    /// @description Get available timeslots for the currently logged in user
+    /// 
+    /// This endpoint takes two optional parameters: `beginPeriod` and `endPeriod`. These two params form a pair, that means if one is specified, you need to specify the other.
+    /// In case you only provide one of these parameters, you'll receive a 400 bad request asking to provide the other parameter.
+    func getAppointmentsV2AppointmentsTimeslots(beginPeriod: ISO8601DateString, endPeriod: ISO8601DateString) -> AnyPublisher<GetAppointmentsV2AppointmentsTimeslotsResponses, MoyaError> {
+        let target = GetAppointmentsV2AppointmentsTimeslots(beginPeriod: beginPeriod, endPeriod: endPeriod)
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(GetAppointmentTimeSlotsResponseV2.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
                 case 401:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
                     return .unauthorizedError(val)

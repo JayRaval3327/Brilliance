@@ -141,14 +141,7 @@ extension TypedValueNumber {
 
 extension MaisonKit.AppointmentsWidget {
    init(from appointments: AppointmentsWidget) {
-        let items = appointments.map { event in
-            return AppointmentWidgetItem(id: event.id,
-                                         startTime: event.startTime.value,
-                                         endTime: event.endTime.value,
-                                         subtitle: event.store?.name ?? Localization.Strings.notAvailable,
-                                         client: event.client?.name ?? Localization.Strings.notAvailable,
-                                         tag: event.localizedCategory)
-        }
+       let items = appointments.map(AppointmentWidgetItem.init)
        self.init(appointments: items)
     }
 }

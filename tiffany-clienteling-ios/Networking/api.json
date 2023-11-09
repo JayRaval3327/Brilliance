@@ -228,7 +228,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AppointmentEventV2"
+                  "$ref": "#/components/schemas/AppointmentEventDetail"
                 }
               }
             }
@@ -508,6 +508,56 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GetAppointmentTimeSlotsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Appointments"
+        ]
+      }
+    },
+    "/appointments/v2/appointments/timeslots": {
+      "get": {
+        "summary": "Get available timeslots for the currently logged in user",
+        "description": "Get available timeslots for the currently logged in user\n\nThis endpoint takes two optional parameters: `beginPeriod` and `endPeriod`. These two params form a pair, that means if one is specified, you need to specify the other.\nIn case you only provide one of these parameters, you'll receive a 400 bad request asking to provide the other parameter.\n",
+        "parameters": [
+          {
+            "name": "beginPeriod",
+            "description": "The date from which you wanna book an appointment",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ISO8601DateString"
+            }
+          },
+          {
+            "name": "endPeriod",
+            "description": "The deadline for booking an appointment",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ISO8601DateString"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetAppointmentTimeSlotsResponseV2"
                 }
               }
             }
@@ -6824,68 +6874,24 @@
           "startTime"
         ]
       },
-      "DateTimeString": {
-        "type": "string",
-        "description": "Format: YYYY-MM-DDThh:mm:ss",
-        "example": "2020-07-23T07:11:26"
-      },
-      "AppointmentEventV2": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Appointment id"
-          },
-          "advisor": {
-            "$ref": "#/components/schemas/Advisor"
-          },
-          "client": {
-            "$ref": "#/components/schemas/AppointmentEventClient"
-          },
-          "store": {
-            "$ref": "#/components/schemas/Store"
-          },
-          "startTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "endTime": {
-            "$ref": "#/components/schemas/ISO8601DateTimeString"
-          },
-          "type": {
-            "$ref": "#/components/schemas/ChannelKey"
-          },
-          "comments": {
-            "type": "string",
-            "description": "Comments regarding the appointment"
-          },
-          "category": {
-            "$ref": "#/components/schemas/AppointmentEventCategory"
-          },
-          "appointmentAttendanceStatus": {
-            "$ref": "#/components/schemas/AppointmentAttendanceStatus"
-          },
-          "isEditable": {
-            "type": "boolean",
-            "description": "Whether the user is allowed do edit the appointment or not",
-            "example": true
-          },
-          "isCancelled": {
-            "type": "boolean",
-            "description": "Whether the appointment is cancelled or not",
-            "example": true
-          }
-        },
-        "required": [
-          "id",
-          "advisor",
-          "startTime",
-          "endTime",
-          "appointmentAttendanceStatus",
-          "isCancelled",
-          "isEditable"
-        ]
-      },
       "AppointmentEventDetail": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/BasicAppointmentEventDetail"
+          },
+          {
+            "$ref": "#/components/schemas/LegacyAppointmentEventDetail"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "responseType",
+          "mapping": {
+            "basic": "#/components/schemas/BasicAppointmentEventDetail",
+            "legacy": "#/components/schemas/LegacyAppointmentEventDetail"
+          }
+        }
+      },
+      "BasicAppointmentEventDetail": {
         "type": "object",
         "properties": {
           "id": {
@@ -6929,6 +6935,12 @@
             "type": "boolean",
             "description": "Whether the appointment is cancelled or not",
             "example": true
+          },
+          "responseType": {
+            "type": "string",
+            "enum": [
+              "basic"
+            ]
           }
         },
         "required": [
@@ -6938,7 +6950,70 @@
           "endTime",
           "isEditable",
           "isCancelled",
-          "appointmentAttendanceStatus"
+          "appointmentAttendanceStatus",
+          "responseType"
+        ]
+      },
+      "LegacyAppointmentEventDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Appointment id"
+          },
+          "advisor": {
+            "$ref": "#/components/schemas/Advisor"
+          },
+          "client": {
+            "$ref": "#/components/schemas/AppointmentEventClient"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Store"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject of the appointment"
+          },
+          "comments": {
+            "type": "string",
+            "description": "Comments regarding the appointment"
+          },
+          "isEditable": {
+            "type": "boolean",
+            "description": "Whether the user is allowed do edit the appointment or not",
+            "example": true
+          },
+          "appointmentAttendanceStatus": {
+            "$ref": "#/components/schemas/AppointmentAttendanceStatus"
+          },
+          "isCancelled": {
+            "type": "boolean",
+            "description": "Whether the appointment is cancelled or not",
+            "example": true
+          },
+          "responseType": {
+            "type": "string",
+            "enum": [
+              "legacy"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "advisor",
+          "startTime",
+          "endTime",
+          "subject",
+          "isEditable",
+          "isCancelled",
+          "appointmentAttendanceStatus",
+          "responseType"
         ]
       },
       "AppointmentEventClient": {
@@ -6972,7 +7047,7 @@
           "appointments": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/AppointmentEventV2"
+              "$ref": "#/components/schemas/AppointmentEventDetail"
             }
           }
         },
@@ -7062,6 +7137,46 @@
           "didAttend",
           "didNotAttend",
           "notStarted"
+        ]
+      },
+      "DateTimeString": {
+        "type": "string",
+        "description": "Format: YYYY-MM-DDThh:mm:ss",
+        "example": "2020-07-23T07:11:26"
+      },
+      "TimeSlotV2": {
+        "type": "object",
+        "properties": {
+          "endTime": {
+            "$ref": "#/components/schemas/DateTimeString"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/DateTimeString"
+          },
+          "isAvailable": {
+            "type": "boolean",
+            "description": "Whether the timeSlot is available or not",
+            "example": true
+          }
+        },
+        "required": [
+          "endTime",
+          "startTime"
+        ]
+      },
+      "GetAppointmentTimeSlotsResponseV2": {
+        "type": "object",
+        "properties": {
+          "timeslots": {
+            "type": "array",
+            "description": "An array of requested timeslot entries",
+            "items": {
+              "$ref": "#/components/schemas/TimeSlotV2"
+            }
+          }
+        },
+        "required": [
+          "timeslots"
         ]
       },
       "PicklistOptionsItem": {
@@ -7984,21 +8099,6 @@
           "datetime",
           "status",
           "owner"
-        ]
-      },
-      "GetAppointmentTimeSlotsResponse1": {
-        "type": "object",
-        "properties": {
-          "timeslots": {
-            "type": "array",
-            "description": "An array of requested timeslot entries",
-            "items": {
-              "$ref": "#/components/schemas/TimeSlot"
-            }
-          }
-        },
-        "required": [
-          "timeslots"
         ]
       },
       "NpsFeedbacks": {
@@ -10471,6 +10571,21 @@
         },
         "required": [
           "subtitleTranslationKey"
+        ]
+      },
+      "FormOptions": {
+        "type": "object",
+        "properties": {
+          "formOptions": {
+            "type": "array",
+            "description": "Array of form fields representing the form options",
+            "items": {
+              "$ref": "#/components/schemas/FormSchemaField"
+            }
+          }
+        },
+        "required": [
+          "formOptions"
         ]
       },
       "FormSchemaSection": {
@@ -16939,7 +17054,7 @@
       "AppointmentsWidget": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/AppointmentEventV2"
+          "$ref": "#/components/schemas/AppointmentEventDetail"
         }
       },
       "News": {
