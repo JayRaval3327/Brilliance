@@ -66,7 +66,7 @@ struct TextView: UIViewRepresentable {
         guard !self.isInputtingMultistageCharacter else { return }
         
         let selectedRange = textView.selectedRange
-        textView.attributedText = makeBoldIfNeeded()
+        textView.attributedText = getAttributedText()
         textView.selectedRange = selectedRange
     }
     
@@ -91,7 +91,7 @@ struct TextView: UIViewRepresentable {
         }
     }
     
-    private func makeBoldIfNeeded() -> NSMutableAttributedString {
+    private func getAttributedText() -> NSMutableAttributedString {
         let font = self.styleContainer.font(for: "input/title") ?? .systemFont(ofSize: 20)
         let boldFont = UIFont(descriptor: font.fontDescriptor.withSymbolicTraits(.traitBold)!, size: font.pointSize)
 
