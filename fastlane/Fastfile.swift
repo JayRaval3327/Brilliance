@@ -165,10 +165,16 @@ class Fastfile: LaneFile {
     }
     // MARK: - QA Release Lane
     func qaLane(withOptions options: [String: String]?) {
-        desc("Push a new dev version")
+        desc("Push a new qa version")
         executeLane(options: options, releaseType: .qa)
     }
 
+    // MARK: - QA Release Lane
+    func prodLane(withOptions options: [String: String]?) {
+        desc("Push a new prod version")
+        let firebaseEnabled = prompt(text: "Release to Firebase?", boolean: true) == "y"
+        executeLane(options: options, releaseType: .prod, releaseToFirebase: firebaseEnabled)
+    }
 
     // MARK: - Staff Release Lane
     func staffLane(withOptions options: [String: String]?) {
