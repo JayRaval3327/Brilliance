@@ -63,14 +63,11 @@ struct TextView: UIViewRepresentable {
     }
  
     func updateUIView(_ textView: UITextView, context: Context) {
-        if !self.isInputtingMultistageCharacter {
-            let selectedRange = textView.selectedRange
-            let boldText = text.components(separatedBy: " ")
-                .map { makeBoldIfNeeded(word: $0) }
-                .joined(with: " ")
-            textView.attributedText = boldText
-            textView.selectedRange = selectedRange
-        }
+        guard !self.isInputtingMultistageCharacter else { return }
+        
+        let selectedRange = textView.selectedRange
+        textView.attributedText = self.getAttributedText()
+        textView.selectedRange = selectedRange
     }
     
     func makeCoordinator() -> Coordinator {
@@ -94,30 +91,23 @@ struct TextView: UIViewRepresentable {
         }
     }
     
-    private func makeBoldIfNeeded(word: String) -> NSMutableAttributedString {
+    private func getAttributedText() -> NSMutableAttributedString {
         let font = self.styleContainer.font(for: "input/title") ?? .systemFont(ofSize: 20)
         let boldFont = UIFont(descriptor: font.fontDescriptor.withSymbolicTraits(.traitBold)!, size: font.pointSize)
-        let attributes = [NSAttributedString.Key.font: self.isPlaceHolder(word) ? boldFont : font]
-        return NSMutableAttributedString(string: word, attributes: attributes)
-    }
-    
-    private func isPlaceHolder(_ text: String) -> Bool {
-        return text.range(of: "([A-Z]_[A-Z])", options: .regularExpression) != nil
-    }
-}
 
-extension Sequence where Iterator.Element == NSMutableAttributedString {
-    func joined(with separator: NSAttributedString) -> NSMutableAttributedString {
-        return self.reduce(NSMutableAttributedString()) { (r, e) in
-            if r.length > 0 {
-                r.append(separator)
+        let attributedString = NSMutableAttributedString(string: self.text)
+        attributedString.addAttributes([.font: font], range: NSRange(location: 0, length: attributedString.length))
+        let text = self.text
+        for word in text.components(separatedBy: .whitespaces) {
+            let range = (text as NSString).localizedStandardRange(of: word)
+            if self.isPlaceHolder(word) {
+                attributedString.addAttribute(.font, value: boldFont, range: range as NSRange)
             }
-            r.append(e)
-            return r
         }
+        return attributedString
     }
 
-    func joined(with separator: String = "") -> NSMutableAttributedString {
-        return self.joined(with: NSAttributedString(string: separator))
+    private func isPlaceHolder(_ word: String) -> Bool {
+        return word.range(of: "([A-Z]_[A-Z])", options: .regularExpression) != nil
     }
 }
