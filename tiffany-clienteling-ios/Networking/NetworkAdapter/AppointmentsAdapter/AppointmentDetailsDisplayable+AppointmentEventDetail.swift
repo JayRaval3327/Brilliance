@@ -68,11 +68,16 @@ extension AppointmentDetailsDisplayable {
 }
 
 extension BasicAppointmentEventDetail {
+    private enum Constants {
+        static let categoryPrefix = "appointment.category."
+        static let typePrefix = "appointment.type."
+    }
+    
     var localizedCategory: String {
-        return (self.category?.rawValue).map { MKLocalizedString($0, comment: "") } ?? ""
+        return (self.category?.rawValue).map { MKLocalizedString(Constants.categoryPrefix + $0, comment: "") } ?? ""
     }
     var localizedType: String {
-        return (self.type?.rawValue).map { MKLocalizedString($0, comment: "") } ?? ""
+        return (self.type?.rawValue).map { MKLocalizedString(Constants.typePrefix + $0, comment: "") } ?? ""
     }
     
 }
