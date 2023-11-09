@@ -388,6 +388,3 @@
 
 /* Text to show when the sku search fails */
 "product.sku.search.fail" = "Product Not Found";
-
-"appointment.category.value" = "appointment.category.%@";
-"appointment.type.value" = "appointment.type.%@";
