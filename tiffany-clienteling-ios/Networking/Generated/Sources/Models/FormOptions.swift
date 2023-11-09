@@ -6,20 +6,21 @@
 
 import Foundation
 
-struct Curations: Codable, Equatable {
+struct FormOptions: Codable, Equatable {
 
-    let curations: [Curation]
+    /// Array of form fields representing the form options
+    let formOptions: [FormSchemaField]
 
     enum CodingKeys: String, CodingKey {
-        case curations = "curations"
+        case formOptions = "formOptions"
     }
 
-    init(curations: [Curation]) {
-        self.curations = curations
+    init(formOptions: [FormSchemaField]) {
+        self.formOptions = formOptions
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.curations = try container.mkDecode([Curation].self, forKey: .curations)
+        self.formOptions = try container.mkDecode([FormSchemaField].self, forKey: .formOptions)
     }
 }

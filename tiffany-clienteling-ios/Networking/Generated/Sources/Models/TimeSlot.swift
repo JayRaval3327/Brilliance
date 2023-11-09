@@ -7,10 +7,11 @@
 import Foundation
 
 struct TimeSlot: Codable, Equatable {
-    let endTime: DateTimeString
+
+    let endTime: ISO8601DateTimeString
     /// Whether the timeSlot is available or not
     let isAvailable: Bool?
-    let startTime: DateTimeString
+    let startTime: ISO8601DateTimeString
 
     enum CodingKeys: String, CodingKey {
         case endTime = "endTime"
@@ -18,7 +19,7 @@ struct TimeSlot: Codable, Equatable {
         case startTime = "startTime"
     }
 
-    init(endTime: DateTimeString, isAvailable: Bool? = nil, startTime: DateTimeString) {
+    init(endTime: ISO8601DateTimeString, isAvailable: Bool? = nil, startTime: ISO8601DateTimeString) {
         self.endTime = endTime
         self.isAvailable = isAvailable
         self.startTime = startTime
@@ -26,8 +27,8 @@ struct TimeSlot: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endTime = try container.mkDecode(DateTimeString.self, forKey: .endTime)
+        self.endTime = try container.mkDecode(ISO8601DateTimeString.self, forKey: .endTime)
         self.isAvailable = try container.mkDecodeIfPresent(Bool.self, forKey: .isAvailable)
-        self.startTime = try container.mkDecode(DateTimeString.self, forKey: .startTime)
+        self.startTime = try container.mkDecode(ISO8601DateTimeString.self, forKey: .startTime)
     }
 }

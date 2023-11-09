@@ -6,21 +6,21 @@
 
 import Foundation
 
-struct GetAppointmentTimeSlotsResponse1: Codable, Equatable {
+struct GetAppointmentTimeSlotsResponseV2: Codable, Equatable {
 
     /// An array of requested timeslot entries
-    let timeslots: [TimeSlot]
+    let timeslots: [TimeSlotV2]
 
     enum CodingKeys: String, CodingKey {
         case timeslots = "timeslots"
     }
 
-    init(timeslots: [TimeSlot]) {
+    init(timeslots: [TimeSlotV2]) {
         self.timeslots = timeslots
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timeslots = try container.mkDecode([TimeSlot].self, forKey: .timeslots)
+        self.timeslots = try container.mkDecode([TimeSlotV2].self, forKey: .timeslots)
     }
 }
