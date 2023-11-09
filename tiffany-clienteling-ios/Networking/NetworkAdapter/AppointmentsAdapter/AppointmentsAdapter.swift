@@ -247,17 +247,16 @@ extension AppointmentAttendance {
 
 extension AppointmentEventV2 {
     
-    private enum Labels {
-        static let categoryValueLabel = MKLocalizedString("appointment.category.value", comment: "")
-        static let typeValueLabel = MKLocalizedString("appointment.type.value",
-                                                       comment: "")
+    private enum Constants {
+        static let categoryPrefix = "appointment.category."
+        static let typePrefix = "appointment.type."
     }
     
     var localizedCategory: String {
-        return (self.category?.rawValue).map { String(format: Labels.categoryValueLabel, $0) } ?? ""
+        return (self.category?.rawValue).map { MKLocalizedString(Constants.categoryPrefix + $0, comment: "") } ?? ""
     }
     var localizedType: String {
-        return (self.type?.rawValue).map { MKLocalizedString($0, comment: "") } ?? ""
+        return (self.type?.rawValue).map { MKLocalizedString(Constants.typePrefix + $0, comment: "") } ?? ""
     }
 }
 extension Array where Element == TimelineDisplayable.Section {
