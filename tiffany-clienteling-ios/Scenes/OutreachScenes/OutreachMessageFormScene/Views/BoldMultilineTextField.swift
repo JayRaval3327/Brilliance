@@ -94,17 +94,24 @@ struct TextView: UIViewRepresentable {
     private func makeBoldIfNeeded() -> NSMutableAttributedString {
         let font = self.styleContainer.font(for: "input/title") ?? .systemFont(ofSize: 20)
         let boldFont = UIFont(descriptor: font.fontDescriptor.withSymbolicTraits(.traitBold)!, size: font.pointSize)
+
         let attributedString = NSMutableAttributedString(string: self.text)
         attributedString.addAttributes([.font: font], range: NSRange(location: 0, length: attributedString.length))
-        let pattern = #"\b[A-Za-z0-9_']+(?:_[A-Za-z0-9_']+)+\b"#
 
-        if let regex = try? NSRegularExpression(pattern: pattern) {
-            let matches = regex.matches(in: self.text, range: NSRange(self.text.startIndex..., in: self.text))
-            let modifiedRanges = matches.map { $0.range }
-            modifiedRanges.forEach { attributedString.addAttribute(.font, value: boldFont, range: $0) }
+        let words = self.text.components(separatedBy: .whitespaces)
+        for word in words {
+            let range = (self.text as NSString).range(of: word)
+            if isPlaceHolder(word) {
+                attributedString.addAttribute(.font, value: boldFont, range: range)
+            }
         }
         return attributedString
     }
+
+    private func isPlaceHolder(_ word: String) -> Bool {
+        return word.range(of: "([A-Z]_[A-Z])", options: .regularExpression) != nil
+    }
+
 }
 
 extension Sequence where Iterator.Element == NSMutableAttributedString {
