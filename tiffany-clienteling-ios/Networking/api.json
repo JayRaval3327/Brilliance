@@ -527,6 +527,56 @@
         ]
       }
     },
+    "/appointments/v2/appointments/timeslots": {
+      "get": {
+        "summary": "Get available timeslots for the currently logged in user",
+        "description": "Get available timeslots for the currently logged in user\n\nThis endpoint takes two optional parameters: `beginPeriod` and `endPeriod`. These two params form a pair, that means if one is specified, you need to specify the other.\nIn case you only provide one of these parameters, you'll receive a 400 bad request asking to provide the other parameter.\n",
+        "parameters": [
+          {
+            "name": "beginPeriod",
+            "description": "The date from which you wanna book an appointment",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ISO8601DateString"
+            }
+          },
+          {
+            "name": "endPeriod",
+            "description": "The deadline for booking an appointment",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ISO8601DateString"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetAppointmentTimeSlotsResponseV2"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "tags": [
+          "Appointments"
+        ]
+      }
+    },
     "/appointments/v1/appointments/{appointmentId}/attendance/{didAttend}": {
       "patch": {
         "summary": "Set appointment attendance status",
@@ -6808,10 +6858,10 @@
         "type": "object",
         "properties": {
           "endTime": {
-            "$ref": "#/components/schemas/DateTimeString"
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
           "startTime": {
-            "$ref": "#/components/schemas/DateTimeString"
+            "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
           "isAvailable": {
             "type": "boolean",
@@ -6823,11 +6873,6 @@
           "endTime",
           "startTime"
         ]
-      },
-      "DateTimeString": {
-        "type": "string",
-        "description": "Format: YYYY-MM-DDThh:mm:ss",
-        "example": "2020-07-23T07:11:26"
       },
       "AppointmentEventDetail": {
         "oneOf": [
@@ -7092,6 +7137,46 @@
           "didAttend",
           "didNotAttend",
           "notStarted"
+        ]
+      },
+      "DateTimeString": {
+        "type": "string",
+        "description": "Format: YYYY-MM-DDThh:mm:ss",
+        "example": "2020-07-23T07:11:26"
+      },
+      "TimeSlotV2": {
+        "type": "object",
+        "properties": {
+          "endTime": {
+            "$ref": "#/components/schemas/DateTimeString"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/DateTimeString"
+          },
+          "isAvailable": {
+            "type": "boolean",
+            "description": "Whether the timeSlot is available or not",
+            "example": true
+          }
+        },
+        "required": [
+          "endTime",
+          "startTime"
+        ]
+      },
+      "GetAppointmentTimeSlotsResponseV2": {
+        "type": "object",
+        "properties": {
+          "timeslots": {
+            "type": "array",
+            "description": "An array of requested timeslot entries",
+            "items": {
+              "$ref": "#/components/schemas/TimeSlotV2"
+            }
+          }
+        },
+        "required": [
+          "timeslots"
         ]
       },
       "PicklistOptionsItem": {

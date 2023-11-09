@@ -71,7 +71,7 @@ extension NetworkAdapter: AppointmentsAdapter {
     func getAvailableSlots(storeID: String,
                            serviceID: String,
                            advisorID: String?) -> AnyPublisher<Result<[Date: CalendarSlotsDisplayable], ErrorDisplayable>, Error> {
-        return self.networking.getAppointmentsV1AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .now),
+        return self.networking.getAppointmentsV2AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .now),
                                                                       endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .month, value: 3, to: Date())!))
         .unwrapDefaultSuccessResponse()
         .mapToResultViewModel { timeslots in
@@ -284,12 +284,12 @@ extension TopicGroup {
     }
 }
 
-extension TimeSlot {
-    var startTimeDate : Date? {
+extension TimeSlotV2 {
+    var startTimeDate: Date? {
         return DateFormatter.utcDateTimeOnly.date(from: self.startTime)
     }
     
-    var endTimeDate : Date? {
+    var endTimeDate: Date? {
         return DateFormatter.utcDateTimeOnly.date(from: self.endTime)
     }
 }
@@ -301,4 +301,3 @@ private extension DateFormatter {
         return formatter
     }()
 }
-
