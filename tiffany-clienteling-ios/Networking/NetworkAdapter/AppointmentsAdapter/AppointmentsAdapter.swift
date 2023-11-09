@@ -258,7 +258,7 @@ extension TimeSlotV2 {
 
 private extension DateFormatter {
     static let utcDateTimeOnly: DateFormatter = {
-        let formatter = utcDateOnly
+        let formatter = utcDateOnly.copy() as! DateFormatter
         formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
         return formatter
     }()
