@@ -63,11 +63,11 @@ struct TextView: UIViewRepresentable {
     }
  
     func updateUIView(_ textView: UITextView, context: Context) {
-        if !self.isInputtingMultistageCharacter {
-            let selectedRange = textView.selectedRange
-            textView.attributedText = makeBoldIfNeeded()
-            textView.selectedRange = selectedRange
-        }
+        guard !self.isInputtingMultistageCharacter else { return }
+        
+        let selectedRange = textView.selectedRange
+        textView.attributedText = makeBoldIfNeeded()
+        textView.selectedRange = selectedRange
     }
     
     func makeCoordinator() -> Coordinator {
@@ -94,15 +94,14 @@ struct TextView: UIViewRepresentable {
     private func makeBoldIfNeeded() -> NSMutableAttributedString {
         let font = self.styleContainer.font(for: "input/title") ?? .systemFont(ofSize: 20)
         let boldFont = UIFont(descriptor: font.fontDescriptor.withSymbolicTraits(.traitBold)!, size: font.pointSize)
-        let attributedString = NSMutableAttributedString(string: text)
-        let normalAttributes: [NSAttributedString.Key: Any] = [.font: font]
-        attributedString.addAttributes(normalAttributes, range: NSRange(location: 0, length: attributedString.length))
-        let pattern = #"\b[A-Z]+(_[A-Z]+)+\b"#
-        if let regex = try? NSRegularExpression(pattern: pattern, options: []) {
-            let matches = regex.matches(in: text, options: [], range: NSRange(location: 0, length: text.utf16.count))
-            for match in matches {
-                attributedString.addAttribute(.font, value: boldFont, range: match.range)
-            }
+        let attributedString = NSMutableAttributedString(string: self.text)
+        attributedString.addAttributes([.font: font], range: NSRange(location: 0, length: attributedString.length))
+        let pattern = #"\b[A-Za-z0-9_']+(?:_[A-Za-z0-9_']+)+\b"#
+
+        if let regex = try? NSRegularExpression(pattern: pattern) {
+            let matches = regex.matches(in: self.text, range: NSRange(self.text.startIndex..., in: self.text))
+            let modifiedRanges = matches.map { $0.range }
+            modifiedRanges.forEach { attributedString.addAttribute(.font, value: boldFont, range: $0) }
         }
         return attributedString
     }
