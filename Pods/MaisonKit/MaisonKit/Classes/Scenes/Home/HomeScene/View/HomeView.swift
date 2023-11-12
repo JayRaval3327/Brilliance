@@ -16,11 +16,7 @@ struct HomeView: View {
             .setLoadingView {
                 StylableAnimatedView("loading")
             }
-            .setErroredAction(ButtonData(label: GeneralErrorLabel.retryButtonTitle,
-                                         icon: "icon-retry",
-                                         action: self.viewModel.fetchHomeItems))
             .buildContent(self.buildMainView)
-         
     }
 
     @ViewBuilder
@@ -33,9 +29,6 @@ struct HomeView: View {
                 }
                 .environment(\.isLoading, self.viewModel.isRefreshing)
             }.refreshable {
-                self.viewModel.fetchHomeItems()
-            }
-            .refreshable {
                 self.viewModel.fetchHomeItems()
             }
         }

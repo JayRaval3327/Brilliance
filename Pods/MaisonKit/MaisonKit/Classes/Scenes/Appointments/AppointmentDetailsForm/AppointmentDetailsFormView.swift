@@ -53,7 +53,7 @@ struct AppointmentDetailsFormView: View {
     private func buildAttendanceView() -> some View {
         VStack {
             self.buildAttendanceButtons()
-            Info(value: Labels.attendanceInfoTextLabel, alignment: nil)
+            Info(infoValue: Labels.attendanceInfoTextLabel)
         }
     }
 

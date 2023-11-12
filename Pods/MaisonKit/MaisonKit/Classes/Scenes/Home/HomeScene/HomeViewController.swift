@@ -55,7 +55,6 @@ final class HomeViewController: TabBarRootViewController<HomeView> {
         self.searchController?.styleSearchBar()
         self.viewModel.fetchHomeItems()
         self.viewModel.$title
-            .compactMap { $0 }
             .weakAssign(to: \.title, on: self)
             .store(in: &self.cancellables)
         self.setRightNavigationBarButtons()

@@ -190,11 +190,13 @@ extension NetworkAdapter: AppointmentsAdapter {
          let publisher = self.networking.getAppointmentsV2Appointments(clientId: nil, startDate: startDate, endDate: endDate, today: nil)
              .unwrapDefaultSuccessResponse()
              .map { $0.appointments }
+             .handleEvents(receiveOutput: { appointments in
+                 let todayAppointments = appointments.filter { Calendar.current.isDateInToday($0.startTime.value) }
+                 self.fillWidgets(from: .appointmentsWidget(appointments))
+             })
          self.allAppointmentsStore.update(from: publisher)
      }
-    
-                 self.appointmentsWidgetSubject.send(.found(self.getAppointmentsWidgetData(from: todayAppointments)))
-                 let todayAppointments = appointments.filter { Calendar.current.isDateInToday($0.startTime.value) }
+            
     @discardableResult
     private func updateAppointmentDetails(for appointmentID: String) -> AnyPublisher<Result<AppointmentEventDetail, ErrorDisplayable>, Never> {
         let publisher = self.networking

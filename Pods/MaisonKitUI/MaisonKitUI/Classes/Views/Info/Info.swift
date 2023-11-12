@@ -48,12 +48,12 @@ public struct Info: View {
 
     /// Creates a new `Info` view with just a value
     /// - Parameters:
-    ///   - value: The value to display on the component.
+    ///   - infoValue: The value to display on the component.
     ///   - variant: Optional. A variant to use to style this component. MaisonKitUI ships with defaults of `error` and `highlighted`.
-    ///   - alignment: Optional. The alignment that defines the position of the whitespace of the component. Defaults to `.trailing`.
-    public init(value: String, variant: InfoVariant? = nil, alignment: HorizontalAlignment? = .trailing) {
+    ///   - alignment: Optional. The alignment that defines the position of the whitespace of the component. Defaults to `nil`.
+    public init(infoValue: String, variant: InfoVariant? = nil, alignment: HorizontalAlignment? = nil) {
         self.mode = nil
-        self.value = value
+        self.value = infoValue
         self.variant = variant
         self.alignment = alignment
     }
@@ -151,9 +151,9 @@ struct Info_Previews: PreviewProvider {
                 Info(label: "Label", value: "Value", alignment: .trailing)
                 Info(label: "Label", value: "Value", variant: .error, alignment: .trailing)
                 Info(label: "Label", value: "Value", variant: .highlighted, alignment: .trailing)
-                Info(value: "Value", alignment: .trailing)
-                Info(value: "Value", variant: .error, alignment: .trailing)
-                Info(value: "Value", variant: .highlighted, alignment: .trailing)
+                Info(infoValue: "Value", alignment: .trailing)
+                Info(infoValue: "Value", variant: .error, alignment: .trailing)
+                Info(infoValue: "Value", variant: .highlighted, alignment: .trailing)
             }
             VStack {
                 Info(icon: .system(name: "star"), value: "Value")
@@ -162,9 +162,9 @@ struct Info_Previews: PreviewProvider {
                 Info(label: "Label", value: "Value")
                 Info(label: "Label", value: "Value", variant: .error)
                 Info(label: "Label", value: "Value", variant: .highlighted)
-                Info(value: "Value")
-                Info(value: "Value", variant: .error)
-                Info(value: "Value", variant: .highlighted)
+                Info(infoValue: "Value")
+                Info(infoValue: "Value", variant: .error)
+                Info(infoValue: "Value", variant: .highlighted)
             }
             VStack {
                 Info(icon: .system(name: "star"), value: "Value", alignment: .center)
@@ -173,9 +173,9 @@ struct Info_Previews: PreviewProvider {
                 Info(label: "Label", value: "Value", alignment: .center)
                 Info(label: "Label", value: "Value", variant: .error, alignment: .center)
                 Info(label: "Label", value: "Value", variant: .highlighted, alignment: .center)
-                Info(value: "Value", alignment: .center)
-                Info(value: "Value", variant: .error, alignment: .center)
-                Info(value: "Value", variant: .highlighted, alignment: .center)
+                Info(infoValue: "Value", alignment: .center)
+                Info(infoValue: "Value", variant: .error, alignment: .center)
+                Info(infoValue: "Value", variant: .highlighted, alignment: .center)
             }
             VStack {
                 Info(icon: .system(name: "star"), value: "Value", alignment: .leading)
@@ -184,9 +184,9 @@ struct Info_Previews: PreviewProvider {
                 Info(label: "Label", value: "Value", alignment: .leading)
                 Info(label: "Label", value: "Value", variant: .error, alignment: .leading)
                 Info(label: "Label", value: "Value", variant: .highlighted, alignment: .leading)
-                Info(value: "Value", alignment: .leading)
-                Info(value: "Value", variant: .error, alignment: .leading)
-                Info(value: "Value", variant: .highlighted, alignment: .leading)
+                Info(infoValue: "Value", alignment: .leading)
+                Info(infoValue: "Value", variant: .error, alignment: .leading)
+                Info(infoValue: "Value", variant: .highlighted, alignment: .leading)
             }
         }
         .inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)

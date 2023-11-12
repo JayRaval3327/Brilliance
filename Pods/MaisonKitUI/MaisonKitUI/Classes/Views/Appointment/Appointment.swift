@@ -10,7 +10,7 @@ public struct Appointment: View {
     private let title: String
     private let bodyText: String?
     private let subtitle: String?
-    private let tag: String?
+    private let tag: (any View)?
 
     /// Creates a new `Appointment`
     /// - Parameters:
@@ -20,10 +20,43 @@ public struct Appointment: View {
     ///   - tag: A tag to display on the trailing edge of the appointment. 
     ///   Usually this will be used for the type of service the appointment will cater. For example "repair" or "service".
     public init(title: String, body: String? = nil, subtitle: String? = nil, tag: String? = nil) {
+        self.init(title: title, body: body, subtitle: subtitle, trailingView: {
+            tag.map { Tag(title: $0).tagStyle(.primary) }
+        })
+    }
+
+    /// Creates a new `Appointment`
+    /// - Parameters:
+    ///   - title: The text to show as the title of the appointment. Usually you will show the time of the appointment here.
+    ///   - body: The text to show as the body of the appointment. Usually you will show the type of appointment (e.g. virtual or in-store) here.
+    ///   - subtitle: The text to show as the subtitle of the appointment. Usually you will show the name of the client for the appoinment here.
+    ///   - tags: An array of tags to display on the trailing edge of the appointment.
+    ///   Usually this will be used for the type of service the appointment will cater. For example "repair" or "service".
+    public init(title: String, body: String? = nil, subtitle: String? = nil, tags: [String]) {
+        self.init(title: title, body: body, subtitle: subtitle, trailingView: {
+            HStack(spacing: 5) {
+                ForEach(0..<tags.count, id: \.self) { index in
+                    Tag(title: tags[index]).tagStyle(.primary)
+                }
+            }
+        })
+    }
+
+    /// Creates a new `Appointment`
+    /// - Parameters:
+    ///   - title: The text to show as the title of the appointment. Usually you will show the time of the appointment here.
+    ///   - body: The text to show as the body of the appointment. Usually you will show the type of appointment (e.g. virtual or in-store) here.
+    ///   - subtitle: The text to show as the subtitle of the appointment. Usually you will show the name of the client for the appoinment here.
+    ///   - trailingView: A
+    ///   Usually this will be used for the type of service the appointment will cater. For example "repair" or "service".
+    public init<Trailing: View>(title: String,
+                                body: String? = nil,
+                                subtitle: String? = nil,
+                                @ViewBuilder trailingView: () -> Trailing) {
         self.title = title
         self.bodyText = body
         self.subtitle = subtitle
-        self.tag = tag
+        self.tag = trailingView()
     }
 
     public var body: some View {
@@ -33,20 +66,19 @@ public struct Appointment: View {
                     Text.title(self.title)
                     Spacer()
                     if let tag {
-                        Tag(title: tag).tagStyle(.primary)
+                        tag.eraseToAnyView()
                     }
                 }
                 if let bodyText {
-                    Spacer().frame(height: 6)
+                    Spacer().frame(height: 7)
                     Text.body(bodyText)
                 }
                 if let subtitle {
-                    Spacer().frame(height: 11)
+                    Spacer().frame(height: 3)
                     Text.subtitle(subtitle)
                 }
             }
-            .padding(.vertical, 7)
-            .padding(.horizontal, 8)
+            .padding(12)
             .style("background")
         }
     }
@@ -57,6 +89,14 @@ struct Appointment_Previews: PreviewProvider {
     static var previews: some View {
         VStack {
             Appointment(title: "Title", body: "Body", subtitle: "Subtitle", tag: "TAG")
+            Appointment(title: "Title", body: "Body", subtitle: "Subtitle", tags: ["TAG", "Label"])
+            Appointment(title: "Title", body: "Body", subtitle: "Subtitle", trailingView: {
+                HStack(spacing: 5) {
+                    Tag(title: "Hello").tagStyle(.primary)
+                    Tag(title: "Hello").tagStyle(.secondary)
+                    Tag(title: "Hello", variant: .highlighted).tagStyle(.primary)
+                }
+            })
             Appointment(title: "Title", body: "Body", subtitle: "Subtitle")
             Appointment(title: "Title", body: "Body")
             Appointment(title: "Title")

@@ -23,7 +23,9 @@ public struct Accordion: View {
         StylableGroup("accordion") {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(self.items) { item in
-                    Divider()
+                    if item.showDivider {
+                        MaisonKitUI.Divider()
+                    }
                     self.buildTitle(for: item)
                     self.buildBody(for: item)
                         .padding(.bottom, self.expandedItemIDs.contains(item.id) ? 8 : 0)
