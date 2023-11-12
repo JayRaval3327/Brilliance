@@ -286,18 +286,18 @@ extension TopicGroup {
 
 extension TimeSlotV2 {
     var startTimeDate: Date? {
-        return DateFormatter.utcDateTimeOnly.date(from: self.startTime)
+        return Self.dateFormatter.date(from: self.startTime)
     }
     
     var endTimeDate: Date? {
-        return DateFormatter.utcDateTimeOnly.date(from: self.endTime)
+        return Self.dateFormatter.date(from: self.endTime)
     }
-}
 
-private extension DateFormatter {
-    static let utcDateTimeOnly: DateFormatter = {
-        let formatter = utcDateOnly
+    static let dateFormatter: DateFormatter = {
+        var formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .iso8601)
         formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        formatter.locale = Locale(identifier: "en_US_POSIX")
         return formatter
     }()
 }
