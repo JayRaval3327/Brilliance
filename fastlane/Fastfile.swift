@@ -133,8 +133,7 @@ class Fastfile: LaneFile {
         let selection = prompt(text: "Choose options:\n1.Dev\n2.Staff\n3.QA\n4.Prod")
         let index = Int(selection)!
         let types: [ReleaseType] = [.dev, .staff, .qa, .prod]
-        let firebaseEnabled = prompt(text: "Release to Firebase?", boolean: true) == "y"
-        self.executeLane(options: options, releaseType: types[index - 1], releaseToFirebase: firebaseEnabled)
+        self.executeLane(options: options, releaseType: types[index - 1])
     }
     
     func releaseLane(withOptions options: [String: String]?) {
@@ -172,8 +171,7 @@ class Fastfile: LaneFile {
     // MARK: - QA Release Lane
     func prodLane(withOptions options: [String: String]?) {
         desc("Push a new prod version")
-        let firebaseEnabled = prompt(text: "Release to Firebase?", boolean: true) == "y"
-        executeLane(options: options, releaseType: .prod, releaseToFirebase: firebaseEnabled)
+        executeLane(options: options, releaseType: .prod)
     }
 
     // MARK: - Staff Release Lane
@@ -196,7 +194,7 @@ class Fastfile: LaneFile {
             exportOptions: .userDefined(Constants.exportOptions))
     }
     
-    func executeLane(options: [String: String]?, releaseType: ReleaseType, releaseToFirebase: Bool = true) {
+    func executeLane(options: [String: String]?, releaseType: ReleaseType) {
         let releaseNotes = updateVersion(
             version: options?["version"],
             for: releaseType
@@ -208,7 +206,7 @@ class Fastfile: LaneFile {
         buildApp(for: releaseType, version: appVersion)
         notification(title: "Finished Building Brilliance \(releaseType.scheme)",
                      message: "uploading to Fireabse")
-        if releaseToFirebase {
+        if (options?["firebase"] as? Bool) ?? true {
             firebaseAppDistribution(app: releaseType.appId,
                                     groups: .userDefined(["testers"].joined(separator: ", ")),
                                     releaseNotes: .userDefined(releaseNotes))
