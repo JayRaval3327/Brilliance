@@ -45,7 +45,7 @@ extension NetworkAdapter: AppointmentsAdapter {
                            serviceID: String,
                            advisorID: String?) -> AnyPublisher<Result<[Date: CalendarSlotsDisplayable], ErrorDisplayable>, Error> {
         return self.networking.getAppointmentsV2AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .now),
-                                                                      endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .month, value: 3, to: Date())!))
+                                                                      endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .day, value: 7, to: Date())!))
         .unwrapDefaultSuccessResponse()
         .mapToResultViewModel { timeslots in
             let slotsArray = timeslots.timeslots
@@ -261,7 +261,6 @@ private extension DateFormatter {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
         formatter.calendar = Calendar(identifier: .iso8601)
-        formatter.timeZone = TimeZone(abbreviation: "UTC")
         formatter.locale = Locale(identifier: "en_US_POSIX")
         return formatter
     }()
