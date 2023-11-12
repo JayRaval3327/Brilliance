@@ -127,6 +127,7 @@ private extension FilterData {
                                                                                 TextFilterView.Item(displayName: "displayName",
                                                                                                     value: UUID().uuidString),
                                                                                 TextFilterView.Item(displayName: "displayName",
-                                                                                                    value: UUID().uuidString)]))),
+                                                                                                    value: UUID().uuidString)],
+                                                                  displayType: .cloud))),
         count: 5)
 }

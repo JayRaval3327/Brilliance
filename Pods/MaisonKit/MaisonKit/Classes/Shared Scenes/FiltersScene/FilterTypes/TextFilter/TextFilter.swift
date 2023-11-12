@@ -2,6 +2,7 @@
 
 import SwiftUI
 import Combine
+import MaisonKitUI
 
 /// An implementation of `FilterDisplayView` that creates a `TextFilterView`
 public struct TextFilter: FilterDisplayView {
@@ -13,6 +14,8 @@ public struct TextFilter: FilterDisplayView {
     public let selectionMode: SelectionMode
     /// Whether the selection is required or not
     public let required: Bool
+    /// The type of filter to be displayed 
+    private let displayType: TextFilterView.FilterDisplay
 
     /// Creates a new `TextFilter` with the given ID and array of filter options.
     /// - Parameters:
@@ -20,14 +23,17 @@ public struct TextFilter: FilterDisplayView {
     ///   - filterItems: The items to be filtered
     ///   - selectionMode: Whether the text filter allows for more than one item to be selected at a time
     ///   - required: Whether the selection is required or not
+    ///   - displayType: The type of filter to be displayed 
     public init(id: FilterID,
                 filterItems: [TextFilterView.Item],
                 selectionMode: SelectionMode = .single,
-                required: Bool = false) {
+                required: Bool = false,
+                displayType: TextFilterView.FilterDisplay = .cloud) {
         self.filterItems = filterItems
         self.filterId = id
         self.selectionMode = selectionMode
         self.required = required
+        self.displayType = displayType
     }
 
     @ViewBuilder
@@ -35,17 +41,16 @@ public struct TextFilter: FilterDisplayView {
                          totalItems: AnyPublisher<ResultState<String, ErrorDisplayable>, Never>?,
                          stylistHostingPath: String?,
                          onSelectedPresent: @escaping (Never) -> Void) -> some View {
-        TextFilterView(
-            filterItems: self.filterItems,
-            selectedItemIds: selectedItems.wrappedValue[self.filterId] ?? [],
-            selectionMode: self.selectionMode,
-            onSelect: { item in
-                selectedItems.updateValueIfNecessary(self.filterId,
-                                                     withItem: item.value,
-                                                     isRequired: self.required,
-                                                     selectionMode: self.selectionMode)
-            }
-        )
+        TextFilterView(displayType: self.displayType,
+                       filterItems: self.filterItems,
+                       selectedItemIds: selectedItems.wrappedValue[self.filterId] ?? [],
+                       selectionMode: self.selectionMode,
+                       onSelect: { item in
+            selectedItems.updateValueIfNecessary(self.filterId,
+                                                 withItem: item.value,
+                                                 isRequired: self.required,
+                                                 selectionMode: self.selectionMode)
+        })
     }
 
     public func getFilterItemTitle(value: FilterValue) -> String? {

@@ -10,6 +10,10 @@ public struct InfoVariant: Variant {
     public static let error: InfoVariant = "error"
     /// The `highlighted` type variant. Use this to grab the user's attention.
     public static let highlighted: InfoVariant = "highlighted"
+    /// The `success` type variant. Use this show success status.
+    public static let success: InfoVariant = "success"
+    /// The `warning` type variant. Use this show warning status.
+    public static let warning: InfoVariant = "warning"
 
     public let rawValue: String
 

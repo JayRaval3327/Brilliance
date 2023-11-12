@@ -1,9 +1,15 @@
 /* The title of the outreach action that gives the option to contact with a client */
 "actions.client-outreach.title" = "聯絡";
+/* This text will gives information the fact that the list shows available advisors for that date & time */
+"advisor-picker.note.subtitle" = "下面顯示的團隊成員在選定的日期和時間有空";
+/* This text will gives information about the task that will be fullfilled by the choosen advisor */
+"advisor-picker.note.title" = "哪位團隊成員將協助這次預約？";
 /* The default 'cancel' button title */
 "alert.buttons.cancel.title" = "取消";
 /* The default 'OK' button title */
 "alert.buttons.ok.title" = "確定";
+/* The title of a button in the detail of an appointment that set the appointment as attended */
+"appointment-details.appointment-attended.button.label" = "是的";
 /* The title of a normally styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will dismiss the alert and do no change to the appointment when tapped */
 "appointment-details.appointment-cancelled.alert.button.no" = "不";
 /* The title of a destructive styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will cancel the appointment when tapped */
@@ -14,10 +20,30 @@
 "appointment-details.appointment-cancelled.button.label" = "取消預約";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "已取消預約";
+/* The title of a destructive styled button in the alert presented after a tap on the not attended button in the detail of an appointment */
+"appointment-details.appointment-not-attended.alert.button.yes" = "是的";
+/* The title of an alert presented after a tap on the not attend button in the detail of an appointment */
+"appointment-details.appointment-not-attended.alert.title" = "確認客戶缺席？";
+/* The title of a button in the detail of an appointment that set the appointment as not attended */
+"appointment-details.appointment-not-attended.button.label" = "不";
+/* The description in the banner if the client has not attended the appointment */
+"appointment-details.appointment-not-attended.description" = "客戶未赴約";
+/* The description in the banner if the client has attended the appointment */
+"appointment-details.appointment.attended.description" = "客戶已赴約";
+/* Text to show under the attendance button in appointment details */
+"appointment-details.attendance.description.label" = "客戶是否赴約？";
 /* Title for appointment details edit button in the navigation bar */
 "appointment-details.navigationBar.edit-button.title" = "編輯";
+/* Title for the navigation bar button to close the appointment details screen */
+"appointment-details.navigationBar.leading.close" = "關閉";
 /* Title for appointment details navigation bar */
 "appointment-details.navigationBar.title" = "預約詳細資訊";
+/* Placeholder for appointment form advisor field */
+"appointment-form.field.advisor.placeholder" = "-";
+/* Title for appointment form advisor field */
+"appointment-form.field.advisor.title" = "客戶顧問";
+/* The value for advisor field in appointment form in case of unassigned appointment */
+"appointment-form.field.advisor.value.unassigned" = "未指派";
 /* Placeholder for appointment form type field */
 "appointment-form.field.appointment-type.placeholder" = "-";
 /* Title for appointment form type field */
@@ -42,36 +68,54 @@
 "appointment-form.field.store.placeholder" = "-";
 /* Title for appointment form store field */
 "appointment-form.field.store.title" = "商店";
-/* The text to show on a toast when an appointment has been successfully booked */
-"appointments.appointment-booked.toast.title" = "預約成功";
+/* The title to show in the navigation bar for the appointments calendar scene */
+"appointments-calendar.navigationBar.title" = "預約";
+/* The subtitle for the empty state in the appointments calendar view */
+"appointments-calendar.timeline.empty.subtitle" = "看來你今天有很多空閒時間";
+/* The title for the empty state in the appointments calendar view */
+"appointments-calendar.timeline.empty.title" = "無預約";
+/* The title for the filters button in appointments calendar toolbar */
+"appointments-calendar.toolbar.filters.title" = "篩選條件";
+/* The title to show in the navigation bar for the main appointments scene */
+"appointments-screen.navigationBar.title" = "預約";
+/* The subtitle for the empty timeline state in the main appointments view */
+"appointments-screen.timeline.empty.subtitle" = "看來你今天有很多空閒時間";
+/* The title for the empty timeline state in the main appointments view */
+"appointments-screen.timeline.empty.title" = "無預約";
+/* The title for today date for unassigned appointment item in the main appointments screen */
+"appointments-screen.unassigned-appoitment.today-date.title" = "今天";
+/* The title for tomorrow date for unassigned appointment item in the main appointments screen */
+"appointments-screen.unassigned-appoitment.tomorrow-date.title" = "明天";
+/* The text to show for the view all unassined appointments button in the main appointments screen */
+"appointments-screen.unassigned.toolbar.view-all-button" = "查看全部";
+/* The text to show for the view all appointments button in the main appointments screen */
+"appointments-screen.upcoming.toolbar.view-all-button" = "顯示行事曆";
 /* The title for the done button in the navigation bar */
 "appointments.filters.navigation-bar.done.title" = "完成";
 /* The title for the navigation bar in the filters screen for appointments */
 "appointments.filters.navigation-bar.title" = "篩選預約";
-/* The title to show in the navigation bar for the appointments scene */
-"appointments.navigationBar.title" = "預約";
+/* Unassigned label. this should be displayed when there is no advisor for the appointment. */
+"appointments.timeline.appointments-entry.ca-unassigned" = "未指派";
 /* Title for the timeline entry detail for category */
 "appointments.timeline.appointments-entry.category.title" = "類別";
 /* Title for the timeline entry detail for client */
 "appointments.timeline.appointments-entry.client.title" = "顾客";
-/* The subtitle for the empty state in the appointments view */
-"appointments.timeline.empty.subtitle" = "看來您今天有很多空閒時間";
-/* The title for the empty state in the appointments view */
-"appointments.timeline.empty.title" = "沒有即將到來的預約";
 /* Title for the timeline entry for in-store appointments */
 "appointments.timeline.in-store-appointments.title" = "店內";
 /* The location for a virtual appointment. This will usually be the string 'Online' */
 "appointments.timeline.virtual-appointments.location.title" = "線上";
 /* Title for the timeline entry for virtual appointments */
 "appointments.timeline.virtual-appointments.title" = "虛擬";
-/* The title for the filters button in appointments toolbar */
-"appointments.toolbar.filters.title" = "篩選條件";
-/* The title for the appointments toolbar. This value is shown in an appointments screen where the appointments for the whole store are shown. The user can filter by customer advisor and then this text would change to the advisor's name. So this value means we are searching the whole store. */
-"appointments.toolbar.title" = "所有商店";
 /* The title of extra assets amount in assets group block */
 "assets-group.extra-assets-amount.title" = "+%1$@";
 /* The text to show to the user while we are verifying they are logged in */
 "authentication.intermediary.title" = "正在驗證登入狀態…";
+/* The avatar title in case of it's the connected user in the avatars list */
+"avatar.picker.myself-item.title" = "我自己";
+/* Title for the apply button in the avatar picker navigation bar */
+"avatar.picker.navigationBar.leading.cancel" = "關閉";
+/* Title for the apply button in the avatar picker navigation bar */
+"avatar.picker.navigationBar.trailing.apply" = "套用";
 /* Title for the button that tells users to enable camera use */
 "barcode-scanner.enable-camera.button.title" = "點選以允許相機存取權限";
 /* Title for the navigation bar button that cancels the barcode scanning */
@@ -96,10 +140,16 @@
 "calendar-and-slots.navigationBar.leading.cancel" = "取消";
 /* Title for the done button in the calendar and slots screen navigation bar */
 "calendar-and-slots.navigationBar.trailing.done" = "完成";
+/* The afternoon section title to mention the avaliable afternoon slots in the calendar */
+"calendar.slots.afternoon.title" = "下午";
 /* Empty view subtitle when there are no calendar slots available */
 "calendar.slots.empty.subtitle" = "不幸的是，這一天沒有可用的時間段。改天試試。";
 /* Empty view title when there are no calendar slots available */
 "calendar.slots.empty.title" = "沒有空房";
+/* The morning section title to mention the avaliable morning slots in the calendar */
+"calendar.slots.morning.title" = "早上";
+/* This text is shown in a time slot element and tells in a word the user that the sellor is already busy on that specific slot */
+"calendar.slots.tag.busy" = "忙碌";
 /* Title for today button in calendar view */
 "calendar.todayButton.title" = "今天";
 /* An error to show when the device we are using does not have a camera but we are trying to show the camera feed */
@@ -168,21 +218,23 @@
 "choose-assets.save.error.message" = "儲存資產失敗。請重試。";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "儲存失敗";
-/* A title of the screen present in the navigation bar */
-"client-awareness.view-model.navigation.title" = "預約";
-/* A warning present in a Banner to tell that the user haven't provided an email address */
+/* The navigation bar title of the client awareness screen for notifing the client after booking a new appointment for him */
+"client-awareness.book-appointment.navigation.title" = "預約";
+/* The navigation bar title of the client awareness screen for notifing the client after canceling an appointment */
+"client-awareness.cancel-appointment.navigation.title" = "取消預約";
+/* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "客戶未提供聯絡管道,您需要手動與他們聯絡。";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
-"client-awareness.view.button-action-row.do-notify.description" = "繼續進行,不向客戶通知有關預訂的資訊。";
+"client-awareness.view.button-action-row.do-notify.description" = "選擇並向您的客戶傳送有關預訂變更的訊息。";
 /* The title of a selectable button that is used to notify the client about the appointment changes */
 "client-awareness.view.button-action-row.do-notify.title" = "通知我的客戶。";
 /* The description of a selectable button that is used to not notify the client about the appointment changes */
-"client-awareness.view.button-action-row.dont-notify.description" = "選擇並向您的客戶傳送有關預訂變更的訊息。";
+"client-awareness.view.button-action-row.dont-notify.description" = "繼續進行,不向客戶通知有關預訂的資訊。";
 /* The title of a selectable button that is used to not notify the client about the appointment changes */
 "client-awareness.view.button-action-row.dont-notify.title" = "不要通知我的客戶。";
 /* The title of the button that is used to validate selection in the screen */
 "client-awareness.view.button.next-screen" = "下一步";
-/* The title that details the screen function */
+/* The title that details the client awareness function about contacting client when a change is made to their bookings */
 "client-awareness.view.heading.title" = "客戶通知";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "建立動態清單";
@@ -274,6 +326,8 @@
 "client360.actions.book-appointment.title" = "預約";
 /* The title of the notes and preferences button in the client 360 menu */
 "client360.actions.notes-and-preferences.title" = "備註與偏好";
+/* The title of the client 360 action for sending virtual consultation link through outreach */
+"client360.actions.virtual-consultation-outreach.title" = "傳送虛擬諮詢連結";
 /* Title for the contact disabled button in Client 360 view */
 "client360.contact.button-disabled.title" = "沒有聯絡管道";
 /* Title for the contact button in Client 360 view */
@@ -316,6 +370,14 @@
 "client360.timeline-item.confirmation.deny-failed.title" = "移除此事件失敗,請再試一次。";
 /* Title for the 'ADD' button to create a new timeline event */
 "client360.timeline.button.add.title" = "新增";
+/* The subtitle to show on the client awareness timeline item for book an appointment awareness reason */
+"client360.timeline.client-awareness.book-appointment.subtitle" = "預約已確認";
+/* The subtitle to show on the client awareness timeline item for cancel an appointment awareness reason */
+"client360.timeline.client-awareness.cancel-appointment.subtitle" = "預約已取消";
+/* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
+"client360.timeline.client-awareness.title" = "知會客戶";
+/* The default title to show on the timeline item for a consultation invitation */
+"client360.timeline.consultation-invitation.title" = "諮詢邀請";
 /* The default title to show on the timeline item for a consultation */
 "client360.timeline.consultation.title" = "諮詢";
 /* The type of a consultation that is in-store */
@@ -498,6 +560,8 @@
 "dashboard.heading.button.title" = "篩選";
 /* The title for the dashboard heading */
 "dashboard.heading.title" = "儀表板";
+/* The title to display above the KPIs widget */
+"dashboard.widget.title" = "近期活動";
 /* The error description to present when the device authentication has failed */
 "device-authentication.error.description" = "我們需要使用裝置驗證來執行此動作。";
 /* The error title to present when the device authentication has failed */
@@ -616,7 +680,7 @@
 "generic-form.select-client.validation.error.message" = "無效值";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "未選擇客戶";
-/* The default error message to show on a selectedClients form field when validation fails */
+/* The default error message to show on selected clients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "無效值";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "無效值";
@@ -638,6 +702,18 @@
 "generic-form.wizard.navigation-bar.next" = "下一個";
 /* The title for the navigation bar in a form wizard. The first parameter is the page number and the second is the total number of pages. */
 "generic-form.wizard.navigation-bar.title" = "步驟 %1$li / %2$li";
+/* The title of the placeholder for searching clients globally */
+"home.navigation-bar.search.placeholder.title" = "搜尋客戶";
+/* The title of the home screen */
+"home.navigationBar.title" = "首頁";
+/* The error message to show when we want to load a URL but we are unable to */
+"home.widgets.news.error.unable-open-url.message" = "無法打開此消息";
+/* The text to show above the news widget as a title. */
+"home.widgets.news.title" = "最新消息";
+/* Title for close button in the html screen */
+"html.navigationBar.leading.close.title" = "完畢";
+/* this is the title the user will tap to trigger the selection or deselection of every elements in the list */
+"image-filter.select-all.title" = "選擇全部";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
 "labeled-value.label.format" = "%1$@ ：";
 /* Title of the delete list button */
@@ -726,8 +802,8 @@
 "notifications.permission-modal.not-permitted.title" = "啟用通知";
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "開啟設定";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-assigned.subtitle" = "您於 %@ 有一筆新預約,時間為 %@";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-assigned.subtitle" = "您在 %1@ %2@ 有一個新的預約";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-assigned.title" = "有一筆預約已指派給您";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
@@ -746,8 +822,6 @@
 "notifications.push-notification.payment-made.subtitle" = "%1$@ ！您的客戶透過連結付款結帳 🎉";
 /* The title for the payment made notification. */
 "notifications.push-notification.payment-made.title" = "Pay-by-link";
-/* The title of the close button in views that are presented after a navigation view */
-"notifications.window.close-button.title" = "關閉";
 /* The title for the NPS details screen */
 "nps.details.navigation-bar.title" = "客戶回饋";
 /* The title for an NPS that originated after an in-store payment */
@@ -1134,6 +1208,8 @@
 "settings.actions.my-profile.title" = "我的個人資料";
 /* Title for 'Themes' button in settings */
 "settings.actions.themes.title" = "主題";
+/* Title for 'Version' field in settings */
+"settings.fields.version.title" = "版本";
 /* Cancel button title for alert asking user to confirm they want to log out */
 "settings.logout.alert.button.cancel.title" = "取消";
 /* Button title for alert asking user to confirm they want to log out */
@@ -1142,6 +1218,8 @@
 "settings.logout.alert.message" = "您確定要登出嗎？";
 /* Title for alert asking user to confirm they want to log out */
 "settings.logout.alert.title" = "登出？";
+/* Title for close button in the settings screen */
+"settings.navigationBar.leading.close.title" = "關閉";
 /* Title for 'Settings' screen */
 "settings.navigationBar.title" = "設定";
 /* Title for 'My profile' screen in settings */
@@ -1196,5 +1274,43 @@
 "timeline.default.empty.title" = "空的時間線";
 /* The label for SKU (Stock Keeping Unit) */
 "transaction-details.item.properties.sku.label" = "SKU";
+/* The title to show in the navigation bar for the unassigned appointments scene */
+"unassigned-appointments.navigationBar.title" = "所有未指派者";
+/* The text to show for the filter unassined appointments button in the unassigned appointments screen */
+"unassigned-appointments.toolbar.filter.button" = "篩選條件";
 /* A range of two items. The first placeholder is the lower bound and the second is the upper bound. Usually used for time ranges and price ranges. */
 "utilities.range" = "%1$@ - %2$@";
+/* The title of the cancel button in alert to allow user to continue the virtual consulatation */
+"virtual-consultation.leave-alert.button.cancel.title" = "取消";
+/* The title of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.button.leave.title" = "離開對話";
+/* The message of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.message" = "您可以從客戶時間線重新加入對話，或建立並傳送新虛擬諮詢邀請。";
+/* The title of the confirmation alert to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.title" = "離開對話？";
+/* Title for the navigation bar button that leave the consultation */
+"virtual-consultation.navigationBar.leading.leave-button.title" = "離開";
+/* Title for the virtual consulation screen */
+"virtual-consultation.title" = "虛擬諮詢";
+/* The retry button text for appointment widget */
+"widgets.appointments.buttons.retry.text" = "重試";
+/* The subtitle to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.subtitle" = "開始建立預約";
+/* The title to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.title" = "沒有可顯示的預約";
+/* Localized time slot description for an appointment item. The first placeholder is the start time and the second one is the end time. */
+"widgets.appointments.item.time-slot-description" = "%1@ - %2@";
+/* The text for the see all button title in appointments widget */
+"widgets.appointments.see-all.title" = "查看全部";
+/* Retry button label of the KPI widget */
+"widgets.kpi.buttons.retry.label" = "重試";
+/* The subtitle to show when there is no data in the kpi widget */
+"widgets.kpis.empty.subtitle" = "您目前沒有統計資料";
+/* The title to show when there is no data in the kpi widget */
+"widgets.kpis.empty.title" = "沒有可顯示的 KPI";
+/* Retry button label of the news widget */
+"widgets.news.buttons.retry.label" = "重試";
+/* The subtitle to show when there are no articles in the news widget */
+"widgets.news.empty.subtitle" = "您可在此處查看最新消息";
+/* The title to show when there are no articles in the news widget */
+"widgets.news.empty.title" = "沒有可顯示的消息";

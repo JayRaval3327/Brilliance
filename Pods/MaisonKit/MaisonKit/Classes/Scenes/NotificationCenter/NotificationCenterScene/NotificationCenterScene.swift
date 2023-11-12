@@ -6,6 +6,8 @@ import Foundation
 /// This scene creates and configures a `NotificationCenterViewController`
 struct NotificationCenterScene: Scene {
 
+    init() { }
+
     func createViewController() -> NotificationCenterViewController {
         return NotificationCenterViewController()
     }

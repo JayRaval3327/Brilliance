@@ -89,3 +89,10 @@ public extension AnyFilterDisplayView {
         return AnyFilterDisplayView(filterDisplay: nestedFilter)
     }
 }
+
+public extension SelectedFilters {
+    var filterButtonBadge: String? {
+        let filters = self.filter { !$1.isEmpty }
+        return filters.isEmpty ? nil : "\(filters.count)"
+    }
+}

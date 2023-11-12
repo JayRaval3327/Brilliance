@@ -32,6 +32,8 @@ struct HomeView: View {
                         .eraseToAnyView()
                 }
                 .environment(\.isLoading, self.viewModel.isRefreshing)
+            }.refreshable {
+                self.viewModel.fetchHomeItems()
             }
             .refreshable {
                 self.viewModel.fetchHomeItems()

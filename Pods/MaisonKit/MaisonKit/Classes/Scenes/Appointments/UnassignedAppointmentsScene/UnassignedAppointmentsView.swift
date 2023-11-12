@@ -10,6 +10,10 @@ struct UnassignedAppointmentsView: View {
                                                    comment: "The text to show for the filter unassined appointments button in the unassigned appointments screen")
     }
 
+    private enum AccessibilityIdentifiers {
+        static let unasignedAppointmentsList = "unassigned_timeline_list"
+    }
+
     @ObservedObject private var viewModel: UnassignedAppointmentsViewModel
 
     init(viewModel: UnassignedAppointmentsViewModel) {
@@ -18,9 +22,14 @@ struct UnassignedAppointmentsView: View {
 
     var body: some View {
         ResultStateViewBuilder(result: self.viewModel.timelineDisplayable)
-            .setLoadingView({
+            .setLoadingView {
                 self.buildBody()
-            })
+            }
+            .setErroredAction(ButtonData(label: GeneralErrorLabel.retryButtonTitle,
+                                         icon: "icon-retry",
+                                         action: {
+                self.viewModel.fetchTimelineDetails(newFilters: [:])
+            }))
             .buildContent { displayable in
                 self.buildBody(displayable: displayable)
             }
@@ -36,6 +45,7 @@ struct UnassignedAppointmentsView: View {
                              filterTapped: { _ in },
                              onSelectTimelineEntry: self.viewModel.onSelectTimelineEntry(_:))
                 .padding(.horizontal)
+                .accessibilityIdentifier(AccessibilityIdentifiers.unasignedAppointmentsList)
             }
         }
     }

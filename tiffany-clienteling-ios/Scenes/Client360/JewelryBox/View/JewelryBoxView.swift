@@ -132,9 +132,7 @@ struct JewelryBoxView: View {
             .setEmptyView {
                 AuxiliaryView(viewModel: .emptyDataModel(title: Labels.emptyStatsTitle))
             }
-            .setLoadingView { breakdown in
-                self.buildStatsCards(breakdown: breakdown!)
-            }
+            .buildUnwrappedLoadingView(self.buildStatsCards)
             .buildContent(self.buildStatsCards)
     }
     
@@ -234,5 +232,13 @@ extension AuxiliaryViewModel {
     /// - Returns: an `AuxiliaryViewModel` pre-configured to show for empty results.
     static func emptyDataModel(title: String, buttonData: ButtonData? = nil) -> AuxiliaryViewModel {
         self.init(imageSource: .styledImage(identifier: "icon-lrg-fail-results"), title: title, buttonData: buttonData)
+    }
+}
+
+extension ResultStateViewBuilder {
+    func buildUnwrappedLoadingView<Loading: View>(@ViewBuilder _ loading: @escaping (T) -> Loading) -> Self {
+        return self.setLoadingView { content in
+            if let content { loading(content) }
+        }
     }
 }

@@ -2,6 +2,34 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
   <dict>
+    <key>appointments-screen.timeline.toolbar.title</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@appointments@</string>
+      <key>appointments</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%li 예정</string>
+      </dict>
+    </dict>
+    <key>appointments.widget.title</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@appointments@</string>
+      <key>appointments</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%li개의 약속</string>
+      </dict>
+    </dict>
     <key>client-list.toolbar.matched-clients.title</key>
     <dict>
       <key>NSStringLocalizedFormatKey</key>
@@ -140,6 +168,20 @@
         <string>li</string>
         <key>other</key>
         <string>개의 단위</string>
+      </dict>
+    </dict>
+    <key>unassigned-appointments.toolbar.appointments-count.title</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@unassigned@</string>
+      <key>unassigned</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%li 할당되지 않음</string>
       </dict>
     </dict>
   </dict>

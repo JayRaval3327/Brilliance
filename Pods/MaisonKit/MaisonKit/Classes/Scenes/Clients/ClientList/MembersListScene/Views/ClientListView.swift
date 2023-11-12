@@ -22,6 +22,7 @@ public struct ClientListView: View {
     private let headerText: String?
     private let headerView: (any View)?
     private let totalNumberOfMembers: Int?
+    private let filterBadge: String?
 
     private let onDelete: (IndexSet) -> Void
     private let onSortButtonTapped: (() -> Void)?
@@ -37,6 +38,7 @@ public struct ClientListView: View {
     ///   - isEditable: whether this list is editable or not
     ///   - emptyMembersViewModel: a view model used for displaying the contents of an empty list
     ///   - headerText: the text to show on the header of the list
+    ///   - filterBadge: the badge text to appear next to the filter button icon.
     ///   - headerView: A view to display above the list. This is usually used to show a utility view like a tab switcher.
     ///   - onSortButtonTapped: an action to execute when the sort button is tapped.
     ///   - onFilterButtonTapped: a closure to invoke when the filter button has been tapped.
@@ -49,6 +51,7 @@ public struct ClientListView: View {
                 isEditable: Bool,
                 emptyMembersViewModel: AuxiliaryViewModel,
                 headerText: String? = nil,
+                filterBadge: String? = nil,
                 headerView: (() -> (any View))? = nil,
                 onSortButtonTapped: (() -> Void)?,
                 onFilterButtonTapped: (() -> Void)?,
@@ -61,6 +64,7 @@ public struct ClientListView: View {
         self.isEditable = isEditable
         self.emptyMembersViewModel = emptyMembersViewModel
         self.headerText = headerText
+        self.filterBadge = filterBadge
         self.onSortButtonTapped = onSortButtonTapped
         self.onFilterButtonTapped = onFilterButtonTapped
         self.onDelete = onDelete
@@ -158,6 +162,7 @@ public struct ClientListView: View {
             if let onFilterButtonTapped {
                 ToolbarButton(title: Labels.filtersTitle,
                               icon: .styledImage(identifier: "icon-filters"),
+                              badge: self.filterBadge,
                               onTap: onFilterButtonTapped)
             }
         }).clipped()

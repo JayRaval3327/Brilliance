@@ -6,7 +6,11 @@ import Foundation
 /// This scene creates and configures a `SettingsViewController`
 struct SettingsScene: Scene {
 
-    init() { }
+    private let onClose: ((UIViewController) -> Void)?
+
+    init(onClose: ((UIViewController) -> Void)?) {
+        self.onClose = onClose
+    }
 
     func createViewController() -> SettingsViewController {
         return SettingsViewController()
@@ -17,5 +21,12 @@ struct SettingsScene: Scene {
         let router = DefaultSettingsRouter(controller: controller, factory: factory)
         let viewModel = SettingsViewModel(router: router)
         controller.viewModel = viewModel
+
+        if let onClose {
+            controller.onClose = { [weak controller] in
+                guard let controller else { return }
+                onClose(controller)
+            }
+        }
     }
 }

@@ -1,6 +1,6 @@
 {
   "name": "MaisonKit",
-  "version": "0.27.0",
+  "version": "0.29.1",
   "summary": "A Swift library with components for quickly building clienteling apps.",
   "description": "A Swift library with components for quickly building clienteling apps. This library contains a set\nof composable components to make developing clienteling apps quicker and more efficient.",
   "homepage": "https://github.com/lvmh-clienteling/MaisonKit",
@@ -14,14 +14,14 @@
   },
   "source": {
     "git": "https://github.com/lvmh-clienteling/MaisonKit.git",
-    "tag": "0.27.0"
+    "tag": "0.29.1"
   },
   "platforms": {
     "ios": "15.0"
   },
   "swift_versions": "5.7",
   "dependencies": {
-    "StylableSwiftUI": [
+    "StylableSwiftUI/Animated": [
 
     ],
     "Kingfisher": [
@@ -37,7 +37,7 @@
 
     ],
     "MaisonKitUI": [
-      "0.0.39"
+      "0.0.43"
     ]
   },
   "default_subspecs": "Full",
@@ -89,6 +89,12 @@
         ],
         "MaisonKit/Home": [
 
+        ],
+        "MaisonKit/VirtualConsultation": [
+
+        ],
+        "MaisonKit/Tasks": [
+
         ]
       }
     },
@@ -139,12 +145,6 @@
       "dependencies": {
         "MaisonKit/Core": [
 
-        ],
-        "MaisonKit/Appointments": [
-
-        ],
-        "MaisonKit/Clients": [
-
         ]
       }
     },
@@ -194,10 +194,13 @@
       "name": "Clients",
       "source_files": "MaisonKit/Classes/Scenes/Clients/**/*{.swift}",
       "dependencies": {
+        "MaisonKit/ClientsRouteDescriptors": [
+
+        ],
         "MaisonKit/AppointmentsRouteDescriptors": [
 
         ],
-        "MaisonKit/ClientsRouteDescriptors": [
+        "MaisonKit/VirtualConsultationRouteDescriptors": [
 
         ],
         "MaisonKit/Core": [
@@ -397,6 +400,43 @@
     {
       "name": "NotificationCenterRouteDescriptors",
       "source_files": "MaisonKit/Classes/Route Descriptors/NotificationCenter/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ]
+      }
+    },
+    {
+      "name": "VirtualConsultation",
+      "source_files": "MaisonKit/Classes/Scenes/VirtualConsultation/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/VirtualConsultationRouteDescriptors": [
+
+        ],
+        "MaisonKit/OutreachRouteDescriptors": [
+
+        ]
+      },
+      "vendored_frameworks": "MaisonKit/Classes/Scenes/VirtualConsultation/BambuserLiveShoppingOnetoOne.xcframework"
+    },
+    {
+      "name": "Tasks",
+      "source_files": "MaisonKit/Classes/Scenes/Tasks/**/*{.swift}",
+      "dependencies": {
+        "MaisonKit/Core": [
+
+        ],
+        "MaisonKit/ClientsRouteDescriptors": [
+
+        ]
+      }
+    },
+    {
+      "name": "VirtualConsultationRouteDescriptors",
+      "source_files": "MaisonKit/Classes/Route Descriptors/VirtualConsultation/**/*{.swift}",
       "dependencies": {
         "MaisonKit/Core": [
 

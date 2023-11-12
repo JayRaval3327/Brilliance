@@ -68,46 +68,44 @@
 "appointment-form.field.store.placeholder" = "-";
 /* Title for appointment form store field */
 "appointment-form.field.store.title" = "Store";
+/* The title to show in the navigation bar for the appointments calendar scene */
+"appointments-calendar.navigationBar.title" = "Appointments";
+/* The subtitle for the empty state in the appointments calendar view */
+"appointments-calendar.timeline.empty.subtitle" = "Looks like you have a lot of free time today";
+/* The title for the empty state in the appointments calendar view */
+"appointments-calendar.timeline.empty.title" = "No appointments";
+/* The title for the filters button in appointments calendar toolbar */
+"appointments-calendar.toolbar.filters.title" = "Filters";
 /* The title to show in the navigation bar for the main appointments scene */
-"appointments-container.navigationBar.title" = "Appointments";
+"appointments-screen.navigationBar.title" = "Appointments";
 /* The subtitle for the empty timeline state in the main appointments view */
-"appointments-container.timeline.empty.subtitle" = "Looks like you have a lot of free time today";
+"appointments-screen.timeline.empty.subtitle" = "Looks like you have a lot of free time today";
 /* The title for the empty timeline state in the main appointments view */
-"appointments-container.timeline.empty.title" = "No appointments";
+"appointments-screen.timeline.empty.title" = "No appointments";
 /* The title for today date for unassigned appointment item in the main appointments screen */
-"appointments-container.unassigned-appoitment.today-date.title" = "Today";
+"appointments-screen.unassigned-appoitment.today-date.title" = "Today";
 /* The title for tomorrow date for unassigned appointment item in the main appointments screen */
-"appointments-container.unassigned-appoitment.tomorrow-date.title" = "Tomorrow";
+"appointments-screen.unassigned-appoitment.tomorrow-date.title" = "Tomorrow";
 /* The text to show for the view all unassined appointments button in the main appointments screen */
-"appointments-container.unassigned.toolbar.view-all-button" = "View All";
+"appointments-screen.unassigned.toolbar.view-all-button" = "View All";
 /* The text to show for the view all appointments button in the main appointments screen */
-"appointments-container.upcoming.toolbar.view-all-button" = "Show calendar";
+"appointments-screen.upcoming.toolbar.view-all-button" = "Show calendar";
 /* The title for the done button in the navigation bar */
 "appointments.filters.navigation-bar.done.title" = "Done";
 /* The title for the navigation bar in the filters screen for appointments */
 "appointments.filters.navigation-bar.title" = "Filter appointments";
-/* The title to show in the navigation bar for the appointments scene */
-"appointments.navigationBar.title" = "Appointments";
 /* Unassigned label. this should be displayed when there is no advisor for the appointment. */
 "appointments.timeline.appointments-entry.ca-unassigned" = "Unassigned";
 /* Title for the timeline entry detail for category */
 "appointments.timeline.appointments-entry.category.title" = "Category";
 /* Title for the timeline entry detail for client */
 "appointments.timeline.appointments-entry.client.title" = "Client";
-/* The subtitle for the empty state in the appointments view */
-"appointments.timeline.empty.subtitle" = "Looks like you have a lot of free time today";
-/* The title for the empty state in the appointments view */
-"appointments.timeline.empty.title" = "No appointments";
 /* Title for the timeline entry for in-store appointments */
 "appointments.timeline.in-store-appointments.title" = "In-Store";
 /* The location for a virtual appointment. This will usually be the string 'Online' */
 "appointments.timeline.virtual-appointments.location.title" = "Online";
 /* Title for the timeline entry for virtual appointments */
 "appointments.timeline.virtual-appointments.title" = "Virtual";
-/* The title for the filters button in appointments toolbar */
-"appointments.toolbar.filters.title" = "Filters";
-/* The title for the appointments toolbar. This value is shown in an appointments screen where the appointments for the whole store are shown. The user can filter by customer advisor and then this text would change to the advisor's name. So this value means we are searching the whole store. */
-"appointments.toolbar.title" = "All store";
 /* The title of extra assets amount in assets group block */
 "assets-group.extra-assets-amount.title" = "+%1$@";
 /* The text to show to the user while we are verifying they are logged in */
@@ -227,11 +225,11 @@
 /* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "Your client has not provided a contact channel, you will need to contact them manually.";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
-"client-awareness.view.button-action-row.do-notify.description" = "Continue without notifying the client about their booking.";
+"client-awareness.view.button-action-row.do-notify.description" = "Select and send a message to your client about the changes to the booking.";
 /* The title of a selectable button that is used to notify the client about the appointment changes */
 "client-awareness.view.button-action-row.do-notify.title" = "Notify my client.";
 /* The description of a selectable button that is used to not notify the client about the appointment changes */
-"client-awareness.view.button-action-row.dont-notify.description" = "Select and send a message to your client about the changes to the booking.";
+"client-awareness.view.button-action-row.dont-notify.description" = "Continue without notifying the client about their booking.";
 /* The title of a selectable button that is used to not notify the client about the appointment changes */
 "client-awareness.view.button-action-row.dont-notify.title" = "Do not notify my client.";
 /* The title of the button that is used to validate selection in the screen */
@@ -328,6 +326,8 @@
 "client360.actions.book-appointment.title" = "Book an Appointment";
 /* The title of the notes and preferences button in the client 360 menu */
 "client360.actions.notes-and-preferences.title" = "Notes & Preferences";
+/* The title of the client 360 action for sending virtual consultation link through outreach */
+"client360.actions.virtual-consultation-outreach.title" = "Send a Virtual Consultation link";
 /* Title for the contact disabled button in Client 360 view */
 "client360.contact.button-disabled.title" = "No contact channels";
 /* Title for the contact button in Client 360 view */
@@ -370,6 +370,14 @@
 "client360.timeline-item.confirmation.deny-failed.title" = "Removing this event failed. Please try again.";
 /* Title for the 'ADD' button to create a new timeline event */
 "client360.timeline.button.add.title" = "Add";
+/* The subtitle to show on the client awareness timeline item for book an appointment awareness reason */
+"client360.timeline.client-awareness.book-appointment.subtitle" = "Appointment confirmed";
+/* The subtitle to show on the client awareness timeline item for cancel an appointment awareness reason */
+"client360.timeline.client-awareness.cancel-appointment.subtitle" = "Appointment cancelled";
+/* The default title to show on the timeline item for a client awareness event */
+"client360.timeline.client-awareness.title" = "Client Awareness";
+/* The default title to show on the timeline item for a consultation invitation */
+"client360.timeline.consultation-invitation.title" = "Consultation invitation";
 /* The default title to show on the timeline item for a consultation */
 "client360.timeline.consultation.title" = "Consultation";
 /* The type of a consultation that is in-store */
@@ -552,6 +560,8 @@
 "dashboard.heading.button.title" = "Filter";
 /* The title for the dashboard heading */
 "dashboard.heading.title" = "Dashboard";
+/* The title to display above the KPIs widget */
+"dashboard.widget.title" = "Recent activity";
 /* The error description to present when the device authentication has failed */
 "device-authentication.error.description" = "We need to use the device authentication for performing this action.";
 /* The error title to present when the device authentication has failed */
@@ -696,6 +706,12 @@
 "home.navigation-bar.search.placeholder.title" = "Search clients";
 /* The title of the home screen */
 "home.navigationBar.title" = "Home";
+/* The error message to show when we want to load a URL but we are unable to */
+"home.widgets.news.error.unable-open-url.message" = "Unable to open this news item";
+/* The text to show above the news widget as a title. */
+"home.widgets.news.title" = "Latest News";
+/* Title for close button in the html screen */
+"html.navigationBar.leading.close.title" = "Done";
 /* this is the title the user will tap to trigger the selection or deselection of every elements in the list */
 "image-filter.select-all.title" = "Select All";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
@@ -787,7 +803,7 @@
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "Open Settings";
 /* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-assigned.subtitle" = "You have a new appointment on %@ at %@";
+"notifications.push-notification.appointment-assigned.subtitle" = "You have a new appointment on %1@ at %2@";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-assigned.title" = "An appointment has been assigned to you";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
@@ -795,7 +811,7 @@
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "You have been assigned a new appointment tomorrow at %@";
 /* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-cancelled.subtitle" = "Your appointment on %@ at %@ has been cancelled";
+"notifications.push-notification.appointment-cancelled.subtitle" = "Your appointment on %1@ at %2@ has been cancelled";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "Appointment cancelled";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
@@ -1202,6 +1218,8 @@
 "settings.logout.alert.message" = "Are you sure you want to log out?";
 /* Title for alert asking user to confirm they want to log out */
 "settings.logout.alert.title" = "Logout?";
+/* Title for close button in the settings screen */
+"settings.navigationBar.leading.close.title" = "Close";
 /* Title for 'Settings' screen */
 "settings.navigationBar.title" = "Settings";
 /* Title for 'My profile' screen in settings */
@@ -1228,6 +1246,30 @@
 "tab.dashboard.title" = "Dashboard";
 /* The tab icon title for Settings */
 "tab.settings.title" = "Settings";
+/* The tab icon title for Tasks */
+"tab.tasks.title" = "Tasks";
+/* TThe subtitle for the empty view in the tasks scene */
+"tasks.empty.subtitle" = "It seems there are no tasks";
+/* The title for the empty view in the tasks scene */
+"tasks.empty.title" = "No tasks found";
+/* The title to show in the navigation bar for the tasks management scene */
+"tasks.navigationBar.title" = "Tasks";
+/* The section title for overdue tasks in the tasks scene */
+"tasks.ongoing.section.overdue.title" = "Overdue";
+/* The section title for today tasks in the tasks scene */
+"tasks.ongoing.section.today.title" = "Today";
+/* The section title for tomorrow tasks in the tasks scene */
+"tasks.ongoing.section.tomorrow.title" = "Tomorrow";
+/* The section title for upcoming tasks in the tasks scene */
+"tasks.ongoing.section.upcoming.title" = "Upcoming";
+/* The archive tab title in the tasks scene */
+"tasks.tabs.archive.title" = "Archive";
+/* The ongoing tab title in the tasks scene */
+"tasks.tabs.ongoing.title" = "Ongoing";
+/* The client title for task row in the tasks scene */
+"tasks.task-row.client.title" = "Client:";
+/* The due date title for task row in the tasks scene */
+"tasks.task-row.due-date.title" = "Due:";
 /* Empty view subtitle when there are no templates */
 "template-selection.empty.subtitle" = "It seems there are no templates for this language.";
 /* Empty view title when there are no templates */
@@ -1262,6 +1304,18 @@
 "unassigned-appointments.toolbar.filter.button" = "Filters";
 /* A range of two items. The first placeholder is the lower bound and the second is the upper bound. Usually used for time ranges and price ranges. */
 "utilities.range" = "%1$@ - %2$@";
+/* The title of the cancel button in alert to allow user to continue the virtual consulatation */
+"virtual-consultation.leave-alert.button.cancel.title" = "Cancel";
+/* The title of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.button.leave.title" = "Leave Session";
+/* The message of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.message" = "You can rejoin the session from the client timeline or create and send a new Virtual Consultation invite.";
+/* The title of the confirmation alert to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.title" = "Leave Session?";
+/* Title for the navigation bar button that leave the consultation */
+"virtual-consultation.navigationBar.leading.leave-button.title" = "Leave";
+/* Title for the virtual consulation screen */
+"virtual-consultation.title" = "Virtual Consultation";
 /* The retry button text for appointment widget */
 "widgets.appointments.buttons.retry.text" = "Retry";
 /* The subtitle to show when there are no appointments in the appointments widget */

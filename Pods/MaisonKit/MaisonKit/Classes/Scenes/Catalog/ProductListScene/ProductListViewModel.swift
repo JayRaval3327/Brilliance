@@ -3,7 +3,6 @@
 import Combine
 import Biodag
 
-// swiftlint:disable file_length
 private enum Labels {
     static let totalItemsTitle = MKLocalizedString("product-list.filters.matched-products.title",
                                                    comment: "The text to show inside the product list filters screen with the number of matched products in the variable")
@@ -267,13 +266,6 @@ extension ProductListViewModel {
     }
 }
 
-extension SelectedFilters {
-    var filterButtonBadge: String? {
-        let filters = self.filter { !$1.isEmpty }
-        return filters.isEmpty ? nil : "\(filters.count)"
-    }
-}
-
 // MARK: - Responding to user events
 extension ProductListViewModel {
     func didTapFilter() {
@@ -404,4 +396,3 @@ extension RecentlySearchedView {
                   recentlySearchedHelpBodyText: Labels.recentlySearchedHelpBody)
     }
 }
-// swiftlint:enable file_length

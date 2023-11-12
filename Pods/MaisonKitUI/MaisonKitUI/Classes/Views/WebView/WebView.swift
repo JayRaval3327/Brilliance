@@ -1,24 +1,31 @@
 // Copyright © 2020 LVMH. All rights reserved.
 
 import SwiftUI
-import Combine
 import WebKit
 
 /// A container for using a WKWebView in SwiftUI
-struct WebView: UIViewRepresentable {
+public struct WebView: View {
 
     private let htmlSource: HTMLSource
-    private let didTapLink: (URL) -> Void
+    private let didTapLink: ((URL) -> Void)?
     /// The configuration for the webview
     private let configuration: WKWebViewConfiguration?
     private weak var navigationDelegate: WebViewNavigationDelegate?
     @Binding private var contentHeight: CGFloat
 
-    init(htmlSource: HTMLSource,
-         didTapLink: @escaping (URL) -> Void,
-         configuration: WKWebViewConfiguration? = nil,
-         navigationDelegate: WebViewNavigationDelegate? = nil,
-         contentHeight: Binding<CGFloat>? = nil) {
+    /// Web view that can present an HTML or a content of a page from a link
+    /// - Parameters:
+    ///   - htmlSource: The source of HTML.
+    ///   - didTapLink: Optional. A closure to perform on tapping a link inside the web view. 
+    ///   In case it's nil the navigation wil be applied inside the `WebView`.
+    ///   - configuration: A collection of properties that you use to initialize a web view.
+    ///   - navigationDelegate: A protocol to handle the `WebView` navigation.
+    ///   - contentHeight: A binding to report back the height of the content in the web view.
+    public init(htmlSource: HTMLSource,
+                didTapLink: ((URL) -> Void)? = nil,
+                configuration: WKWebViewConfiguration? = nil,
+                navigationDelegate: WebViewNavigationDelegate? = nil,
+                contentHeight: Binding<CGFloat>? = nil) {
         self.htmlSource = htmlSource
         self.didTapLink = didTapLink
         self.configuration = configuration
@@ -26,85 +33,40 @@ struct WebView: UIViewRepresentable {
         self._contentHeight = contentHeight ?? .constant(0)
     }
 
-    func makeUIView(context: Context) -> WKWebView {
-        let webView: WKWebView = {
-            if let conf = self.configuration {
-                return WKWebView(frame: .zero, configuration: conf)
-            }
-            return WKWebView(frame: .zero)
-        }()
-        webView.scrollView.isScrollEnabled = false
-        webView.navigationDelegate = context.coordinator
-        switch self.htmlSource {
-        case .url(let url):
-            webView.load(URLRequest(url: url))
-        case .string(let htmlContent):
-            webView.loadHTMLString(htmlContent, baseURL: nil)
-        }
-        return webView
-    }
-
-    func updateUIView(_ uiView: WKWebView, context: Context) { }
-
-    func makeCoordinator() -> Coordinator {
-        return Coordinator(delegate: self.navigationDelegate,
-                           didTapLink: self.didTapLink,
-                           contentHeight: self.$contentHeight)
+    public var body: some View {
+        WebViewRepresentable(htmlSource: self.htmlSource,
+                             didTapLink: self.didTapLink,
+                             configuration: self.configuration,
+                             navigationDelegate: self.navigationDelegate,
+                             contentHeight: self.$contentHeight)
     }
 }
 
-extension WebView {
+#if DEBUG
 
-    final class Coordinator: NSObject, WKNavigationDelegate {
+// swiftlint:disable line_length
+private let html = """
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html {
+  line-height: 1.25;
+  font-size: 1.25em;
+}
+a {
+  color: red;
+  font-style: italic;
+}
+</style>
+</head><body>Sed ut perspiciatis, unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam eaque ipsa, quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, explicabo. Nemo enim ipsam voluptatem, quia voluptas sit, aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos, qui ratione voluptatem sequi nesciunt, neque porro quisquam est, qui dolorem ipsum, quia dolor sit amet consectetur adipisci[ng] velit, sed quia non numquam [do] eius modi tempora inci[di]dunt, ut labore et dolore magnam aliquam quaerat voluptatem <a href="https://example.com">Privacy Policy</a></body></html>
+"""
+// swiftlint:enable line_length
 
-        private weak var delegate: WebViewNavigationDelegate?
-        private let didTapLink: (URL) -> Void
-
-        @Binding private var contentHeight: CGFloat
-
-        init(delegate: WebViewNavigationDelegate?,
-             didTapLink: @escaping (URL) -> Void,
-             contentHeight: Binding<CGFloat>) {
-            self.delegate = delegate
-            self.didTapLink = didTapLink
-            self._contentHeight = contentHeight
-            super.init()
-        }
-
-        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-            guard let url = webView.url else { return }
-
-            webView.determineContentHeight { [weak self] height in
-                self?.contentHeight = height ?? 0
-            }
-
-            self.delegate?.didFinishNavigating(to: url)
-        }
-
-        func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
-            guard let url = webView.url else { return }
-            self.delegate?.didStartNavigating(to: url)
-        }
-
-        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-            guard let url = webView.url else { return }
-            self.delegate?.didFailNavigation(to: url, with: error)
-        }
-
-        func webView(_ webView: WKWebView,
-                     decidePolicyFor navigationAction: WKNavigationAction,
-                     preferences: WKWebpagePreferences,
-                     decisionHandler: @escaping (WKNavigationActionPolicy, WKWebpagePreferences) -> Void) {
-            guard let url = webView.url else {
-                decisionHandler(.allow, preferences)
-                return
-            }
-            if let actionUrl = navigationAction.request.url, actionUrl != URL(string: "about:blank") {
-                decisionHandler(.cancel, preferences)
-                self.didTapLink(actionUrl)
-                return
-            }
-            decisionHandler(self.delegate?.shouldAllowNavigation(to: url) ?? .allow, preferences)
-        }
+struct WebView_Previews: PreviewProvider {
+    static var previews: some View {
+        VStack {
+            WebView(htmlSource: .string(html))
+        }.inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)
     }
 }
+#endif

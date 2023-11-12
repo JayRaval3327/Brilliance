@@ -43,8 +43,8 @@ extension AppointmentDetailsDisplayable {
                                           imageURL: nil),
                   store: SelectionListItem(id: appointmentEvent.store?.code ?? "",
                                            title: appointmentEvent.store?.name ?? ""),
-                  type: SelectionListItem(id: "", title: ""),
-                  service: SelectionListItem(id: "", title: appointmentEvent.subject),
+                  type: .empty,
+                  service: SelectionListItem(id: UUID().uuidString, title: appointmentEvent.subject),
                   date: DateAndSlot(date: appointmentEvent.startTime.value,
                                     slot: CalendarSlot(id: UUID().uuidString,
                                                        startTime: appointmentEvent.startTime.value,
@@ -65,6 +65,10 @@ extension AppointmentDetailsDisplayable {
             self.init(from: legacyAppointmentEventDetail)
         }
     }
+}
+
+private extension SelectionListItem {
+    static let empty = SelectionListItem(id: "", title: "")
 }
 
 extension BasicAppointmentEventDetail {
