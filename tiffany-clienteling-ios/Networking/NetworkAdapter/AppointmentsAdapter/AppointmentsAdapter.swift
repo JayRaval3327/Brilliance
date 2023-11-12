@@ -248,16 +248,14 @@ extension TopicGroup {
 
 extension TimeSlotV2 {
     var startTimeDate: Date? {
-        return DateFormatter.utcDateTimeOnly.date(from: self.startTime)
+        return Self.dateFormatter.date(from: self.startTime)
     }
     
     var endTimeDate: Date? {
-        return DateFormatter.utcDateTimeOnly.date(from: self.endTime)
+        return Self.dateFormatter.date(from: self.endTime)
     }
-}
 
-private extension DateFormatter {
-    static let utcDateTimeOnly: DateFormatter = {
+    static let dateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
         formatter.calendar = Calendar(identifier: .iso8601)
