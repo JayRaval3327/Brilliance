@@ -1,0 +1,87 @@
+# Xcode
+# Build, test, and archive an Xcode workspace on macOS.
+# Add steps that install certificates, test, sign, and distribute an app, save build artifacts, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/xcode
+
+trigger:
+  branches:
+    include:
+      - develop
+      - qa
+
+
+variables:
+  - group: ios-${{ variables['Build.SourceBranchName'] }}
+  - name: Name
+    value: initialValue2
+  - name: sdk
+    value: 'iphoneos'
+
+
+pool:
+  vmImage: 'macos-latest'
+
+steps:
+# name of the ipa
+- script: |
+      export Name="Brilliance \$RELEASE_TYPE_SCHEME Version \(version).ipa"
+      echo "Name= $Name"
+      echo "##vso[task.setvariable variable=Name]$Name"
+
+
+# !TODO Add a Variable group for ios per branch
+# !TODO Add a secret file with the appple certificate 
+  # https://damienaicheh.github.io/ios/azure/devops/2019/12/05/build-sign-your-ios-application-using-azure-devops-en.html
+
+- task: InstallAppleCertificate@2
+  inputs:
+   certSecureFile: '$(p12FileName)'
+   certPwd: '$(p12Password)'
+   keychain: 'temp'
+   deleteCert: true  
+
+- task: InstallAppleProvisioningProfile@1
+  inputs:
+   provisioningProfileLocation: 'secureFiles'
+   provProfileSecureFile: '$(provisioningProfile)'
+   removeProfile: true
+
+# build the app
+- task: Xcode@5
+  inputs:
+    actions: 'build'
+    scheme: '$RELEASE_TYPE_SCHEME'
+    sdk: '$(sdk)'
+    configuration: $RELEASE_TYPE_RELEASE_CONFIGURATION
+    xcWorkspacePath: $XC_WORKSPACE_NAME
+    xcodeVersion: 'default' # Options: 8, 9, 10, 11, 12, default, specifyPath
+    packageApp: true
+    signingOption: 'manual'
+    signingIdentity: '$(APPLE_CERTIFICATE_SIGNING_IDENTITY)'
+    provisioningProfileUuid: '$(APPLE_PROV_PROFILE_UUID)'
+
+# Generate the artifact
+- task: CopyFiles@2
+  displayName: Copy build output to artifacts staging
+  inputs:
+    contents: '**/*.ipa'
+    targetFolder: "$(build.buildDirectory)"
+    overWrite: true
+
+# Push to Firebase
+# Install Firebase tools
+- task: CmdLine@2
+  displayName: 'Install Firebase Tools'
+  inputs:
+    script: 'curl -sL firebase.tools | bash'
+    workingDirectory: '$(build.ToolsDirectory)'
+
+- task: CmdLine@2
+  displayName: 'Deploy IPA to Firebase'
+  inputs:
+    script: |
+      firebase appdistribution:distribute *.ipa \
+      --app "$(APP_ID)" \
+      --token "$(FIREBASE_TOKEN)" \
+      --release-notes "From Azure Devops"
+    workingDirectory: '$(build.buildDirectory)/output/$(sdk)/${{ parameters.configuration }}'
