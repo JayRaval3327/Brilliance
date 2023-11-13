@@ -33,6 +33,7 @@ extension NetworkAdapter: ClientListAdapter {
     
     func upsertClientList(listId: String?, createListInterface: CreateClientList) -> ClientListDisplayableResultPublisher {
         self.clientListStatusTask?.cancel()
+        let isDynamicList = createListInterface.criteria != nil
         if let listId = listId {
             return self.networking.clientListsControllerPut(listId: listId, body: createListInterface)
                 .flatMap { [networking] _ in
@@ -48,6 +49,7 @@ extension NetworkAdapter: ClientListAdapter {
                 }
                 .unwrapDefaultSuccessResponse()
                 .handleEvents(receiveOutput: { [weak self] _ in
+                    guard isDynamicList else { return }
                     self?.observeListStatus(listID: listId)
                 })
                 .mapToResultViewModel { list in
@@ -69,6 +71,7 @@ extension NetworkAdapter: ClientListAdapter {
                 .unwrapDefaultSuccessResponse()
             }
             .handleEvents(receiveOutput: { [weak self] response in
+                guard isDynamicList else { return }
                 let list = response.data.result.items
                 self?.observeListStatus(listID: list.id)
             })
