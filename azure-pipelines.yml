@@ -19,7 +19,7 @@ variables:
 
 
 pool:
-  vmImage: 'macos-latest'
+  vmImage: 'macos-14'
 
 steps:
 - checkout: self
