@@ -28,7 +28,9 @@ steps:
       echo "Name= $Name"
       echo "##vso[task.setvariable variable=Name]$Name"
 
-
+- task: CmdLine@2
+  inputs:
+    script: 'git config --global url."https://$(GitHub.Token)@github.com/".insteadOf "https://github.com/"'
 # !TODO Add a Variable group for ios per branch
 # !TODO Add a secret file with the appple certificate 
   # https://damienaicheh.github.io/ios/azure/devops/2019/12/05/build-sign-your-ios-application-using-azure-devops-en.html
@@ -78,6 +80,9 @@ steps:
     publishLocation: 'Container'
 
 # Push to Firebase
+- task: CmdLine@2
+  inputs:
+    script: 'git config --global --remove-section url."https://$(GitHub.Token)@github.com/"'
 # Install Firebase tools
 #- task: CmdLine@2
 #  displayName: 'Install Firebase Tools'
