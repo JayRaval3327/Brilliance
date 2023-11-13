@@ -86,10 +86,11 @@ final class NetworkAdapter {
     final class var defaultSession: Session {
         let configuration = URLSessionConfiguration.default
         configuration.headers = .default
+        let retryableHTTPMethods = RetryPolicy.defaultRetryableHTTPMethods.union([.post])
         return Session(configuration: configuration,
                        delegate: RedirectingSessionDelegate(statusCodes: [503]),
                        startRequestsImmediately: false,
-                       interceptor: .retryPolicy())
+                       interceptor: .retryPolicy(retryableHTTPMethods: retryableHTTPMethods))
     }
 
     init() {
