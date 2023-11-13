@@ -61,7 +61,6 @@ steps:
     sdk: '$(sdk)'
     configuration: '$(configuration)'
     xcWorkspacePath: '**/tiffany-clienteling-ios.xcworkspace'
-#    xcodeVersion: '15'
     packageApp: true
     signingOption: 'manual'
     signingIdentity: '$(APPLE_CERTIFICATE_SIGNING_IDENTITY)'
