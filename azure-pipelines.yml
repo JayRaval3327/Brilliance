@@ -46,15 +46,19 @@ steps:
    provProfileSecureFile: '$(provisioningProfile)'
    removeProfile: true
 
+- task: CocoaPods@0
+  inputs:
+    forceRepoUpdate: false
+
 # build the app
 - task: Xcode@5
   inputs:
     actions: 'build'
-    scheme: '$RELEASE_TYPE_SCHEME'
+    scheme: '$(scheme)'
     sdk: '$(sdk)'
-    configuration: $RELEASE_TYPE_RELEASE_CONFIGURATION
-    xcWorkspacePath: $XC_WORKSPACE_NAME
-    xcodeVersion: 'default' # Options: 8, 9, 10, 11, 12, default, specifyPath
+    configuration: '$(configuration)'
+    xcWorkspacePath: '**/tiffany-clienteling-ios.xcworkspace'
+    xcodeVersion: 'default'
     packageApp: true
     signingOption: 'manual'
     signingIdentity: '$(APPLE_CERTIFICATE_SIGNING_IDENTITY)'
