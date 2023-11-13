@@ -13,16 +13,6 @@ struct MessageData {
     let recipients: [String]
     let content: String
     let assets: [Data]
-    /// Creates an instance of `MessageData`
-    /// - Parameters:
-    ///   - recipients: The recipients of the message
-    ///   - content: The content of the message
-    ///   - assets: an array of `Data`'s that represents images or gif assets
-    init(recipients: [String], content: String, assets: [Data]) {
-        self.recipients = recipients
-        self.content = content
-        self.assets = assets
-    }
 }
 
 struct SMSComposerScene: Scene {
