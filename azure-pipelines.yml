@@ -65,18 +65,17 @@ steps:
     provisioningProfileUuid: '$(APPLE_PROV_PROFILE_UUID)'
 
 # Generate the artifact
-- task: PublishPipelineArtifact@1
-    displayName: 'Publish artifact: tmp'
-    inputs:
-        targetPath: '$(Build.artifactStagingDirectory)/AgentTempDirectory'
-        artifactName: 'Agent.TempDirectory'
-
 - task: CopyFiles@2
-  displayName: Copy build output to artifacts staging
   inputs:
     contents: '**/*.ipa'
-    targetFolder: "$(build.buildDirectory)"
+    targetFolder: '$(build.artifactStagingDirectory)'
     overWrite: true
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    pathtoPublish: '$(build.artifactStagingDirectory)/output/$(sdk)/$(configuration)'
+    artifactName: 'drop'
+    publishLocation: 'Container'
 
 # Push to Firebase
 # Install Firebase tools
