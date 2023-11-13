@@ -11,7 +11,7 @@ trigger:
 
 
 variables:
-  - group: ios-${{ variables['Build.SourceBranchName'] }}
+  - group: ios-develop#${{ variables['Build.SourceBranchName'] }}
   - name: Name
     value: initialValue2
   - name: sdk
