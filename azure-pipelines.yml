@@ -22,6 +22,7 @@ pool:
   vmImage: 'macos-latest'
 
 steps:
+- checkout: self
 # name of the ipa
 - script: |
       export Name="Brilliance \$RELEASE_TYPE_SCHEME Version \(version).ipa"
