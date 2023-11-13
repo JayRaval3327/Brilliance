@@ -147,7 +147,7 @@ struct JewelryBoxView: View {
                 case .list(let list):
                     self.buildListCard(list)
                 case .custom(let custom):
-                    AnyView(custom.content())
+                    custom.content()
                 }
             }
         }
