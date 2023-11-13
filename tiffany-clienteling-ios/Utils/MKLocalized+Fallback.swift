@@ -29,10 +29,10 @@ private func englishLocalized(_ key: String, defaultValue: String? = nil, commen
 
 private func appLocalization(for key: String, comment: String, defaultValue: String?) -> String {
     guard let bundle = Bundle.localEnglishLocalization else { return key }
-    return if let defaultValue {
-        NSLocalizedString(key, bundle: bundle, value: defaultValue, comment: comment)
+    if let defaultValue {
+        return NSLocalizedString(key, bundle: bundle, value: defaultValue, comment: comment)
     } else {
-        NSLocalizedString(key, bundle: bundle, comment: comment)
+        return NSLocalizedString(key, bundle: bundle, comment: comment)
     }
 }
 
@@ -42,16 +42,14 @@ extension Bundle {
         let paths = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)
         let documentsDirectory = paths[0]
         let url = documentsDirectory.appendingPathComponent("Localizations.bundle")
-        let path = Bundle(url: url)?.path(forResource: "en-US", ofType: "lproj")
-        return if let path {
-            Bundle(path: path)
-        } else { nil }
+        guard let path = Bundle(url: url)?.path(forResource: "en-US", ofType: "lproj") else {
+            return nil
+        }
+        return Bundle(path: path)
     }
     
     static var localEnglishLocalization: Bundle? {
-        let path = Bundle.main.path(forResource: "en", ofType: "lproj")
-        return if let path {
-            Bundle(path: path)
-        } else { nil }
+        guard let path = Bundle.main.path(forResource: "en", ofType: "lproj") else { return nil }
+        return Bundle(path: path)
     }
 }
