@@ -69,14 +69,14 @@ steps:
 # Generate the artifact
 - task: CopyFiles@2
   inputs:
-    contents: '**/*.ipa'
+    contents: '**/Brilliance $(configuration) Release.ipa'
     targetFolder: '$(build.artifactStagingDirectory)'
     overWrite: true
 
 - task: PublishBuildArtifacts@1
   inputs:
     pathtoPublish: '$(build.artifactStagingDirectory)/output/$(sdk)/$(configuration)'
-    artifactName: 'drop'
+    artifactName: 'ipa'
     publishLocation: 'Container'
 
 # Push to Firebase
