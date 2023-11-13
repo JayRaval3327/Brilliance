@@ -85,8 +85,10 @@ extension BasicAppointmentEventDetail {
 extension AppointmentEventDetail {
     var startTime: ISO8601DateTime {
         switch self {
-        case .basicAppointmentEventDetail(let appointment): appointment.startTime
-        case .legacyAppointmentEventDetail(let appointment): appointment.startTime
+        case .basicAppointmentEventDetail(let appointment): 
+            return appointment.startTime
+        case .legacyAppointmentEventDetail(let appointment): 
+            return appointment.startTime
         }
     }
 }
