@@ -22,9 +22,9 @@ final class FirebaseProvider: ProviderType {
     }
 
     public func valueForSegment(_ segment: AnalyticsSegment) -> String? {
-        return switch segment {
-        case .maison: "tiffany"
-        case .industry: "jewellery"
+        switch segment {
+        case .maison: return "tiffany"
+        case .industry: return "jewellery"
         }
     }
 

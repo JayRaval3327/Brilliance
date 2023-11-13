@@ -19,7 +19,7 @@ variables:
 
 
 pool:
-  vmImage: 'macos-14'
+  vmImage: 'macos-latest'
 
 steps:
 - checkout: self
@@ -61,7 +61,7 @@ steps:
     sdk: '$(sdk)'
     configuration: '$(configuration)'
     xcWorkspacePath: '**/tiffany-clienteling-ios.xcworkspace'
-    xcodeVersion: '15'
+#    xcodeVersion: '15'
     packageApp: true
     signingOption: 'manual'
     signingIdentity: '$(APPLE_CERTIFICATE_SIGNING_IDENTITY)'
