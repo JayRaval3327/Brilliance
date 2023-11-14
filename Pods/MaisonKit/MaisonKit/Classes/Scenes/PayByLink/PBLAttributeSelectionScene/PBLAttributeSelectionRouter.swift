@@ -19,7 +19,7 @@ public protocol PBLAttributeSelectionRouter {
                                   attribute: ProductAttributes.Attribute,
                                   otherSelectedAttributes: SelectedProductAttributes,
                                   initiallySelectedItemID: String?,
-                                  onUpdate: @escaping (ProductAttributeItem.ID?) -> Void,
+                                  onUpdate: @escaping (SelectionListItem.ID?) -> Void,
                                   onSelectedAttributeRemoved: @escaping ((ProductAttributes.Attribute.ID) -> Void))
     // swiftlint:enable function_parameter_count
 }
@@ -31,7 +31,7 @@ final class DefaultPBLAttributeSelectionRouter: Router<PBLAttributeSelectionView
                                   attribute: ProductAttributes.Attribute,
                                   otherSelectedAttributes: SelectedProductAttributes,
                                   initiallySelectedItemID: String?,
-                                  onUpdate: @escaping (ProductAttributeItem.ID?) -> Void,
+                                  onUpdate: @escaping (SelectionListItem.ID?) -> Void,
                                   onSelectedAttributeRemoved: @escaping ((ProductAttributes.Attribute.ID) -> Void)) {
         let scene = self.factory.retrieveScene(with: ProductAttributeSelectionRouteDescriptor(masterId: masterId,
                                                                                               attribute: attribute,

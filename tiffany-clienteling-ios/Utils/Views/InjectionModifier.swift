@@ -8,6 +8,7 @@
 import SwiftUI
 import Biodag
 import MaisonKit
+import Combine
 
 struct InjectableViewModifier: ViewModifier {
     
@@ -30,7 +31,13 @@ extension View {
     func injectForPreview<T>(adapter: Any, type: T.Type) -> some View {
         self.modifier(InjectableViewModifier(resolver: DependencyResolver({
             Module(scope: .singleton) { adapter as! T }
-            Module(scope: .singleton) { NetworkAdapter() as LocalizationAdapter }
+            Module(scope: .singleton) { MockLocalizationAdapter() as LocalizationAdapter }
         })))
+    }
+}
+
+struct MockLocalizationAdapter: LocalizationAdapter {
+    func fetchLocalization() -> AnyPublisher<[LocalizationFiles], ErrorDisplayable> {
+        return Fail(error: .emptyResult).eraseToAnyPublisher()
     }
 }

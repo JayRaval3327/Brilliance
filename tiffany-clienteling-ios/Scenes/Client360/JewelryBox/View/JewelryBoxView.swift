@@ -180,47 +180,49 @@ struct JewelryBoxView: View {
     }
 }
 
-//#if DEBUG
-//struct JewelryBoxView_Preview: PreviewProvider {
-//    static var previews: some View {
-//       Preview()
-//    }
-//
-//    struct Preview: View {
-//        var viewModel = JewelryBoxViewModel(clientID: "", router: PreviewRouter())
-//        var body: some View {
-//            JewelryBoxView(viewModel: viewModel)
-//                .environmentObject(Stylist.create())
-////                .inject {
-////                    Module { MockJewelryBoxAdapter() as JewelryBoxAdapter }
-////                }
-//                .task {
-//                    await viewModel.fetchData()
-//                }
-//        }
-//    }
-//
-//    struct PreviewRouter: JewelryBoxRouter {
-//        func presentOrderDetails(orderID: String) {}
-//        func presentPurchaseSort(sortItems: [SortItem], selectedSortValue: SelectedSortValue?, onDone: @escaping (String?) -> Void) {}
-//        func presentJewelryFilter() {}
-//    }
-//
-//    struct MockJewelryBoxAdapter: JewelryBoxAdapter {
-//        func getFilterForm() -> MaisonKit.GenericForm.Page<MaisonKit.AnyFormData> {
-//            <#code#>
-//        }
-//
-//        func getAllPurchasesForClient(filters: [JewelryBoxDisplayable.Filter],
-//                                      sort: MaisonKit.SortItem?,
-//                                      clientID: String) async throws -> JewelryBoxDisplayable {
-//            return JewelryBoxDisplayable.loadingStateOrders
-//        }
-//
-//        func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable { .loadingStateDisplayable }
-//    }
-//}
-//#endif
+#if DEBUG
+struct JewelryBoxView_Preview: PreviewProvider {
+    static var previews: some View {
+       Preview()
+    }
+
+    struct Preview: View {
+        var viewModel = JewelryBoxViewModel(clientID: "", router: PreviewRouter())
+        var body: some View {
+            JewelryBoxView(viewModel: self.viewModel)
+                .environmentObject(Stylist.create())
+                .injectForPreview(adapter: MockJewelryBoxAdapter(), type: JewelryBoxAdapter.self)
+                .task {
+                    await self.viewModel.fetchData()
+                }
+        }
+    }
+
+    struct PreviewRouter: JewelryBoxRouter {
+        func presentPurchaseSort(sortItems: [MaisonKit.SortItem], selectedSortValue: MaisonKit.SelectedSortValue?, onDone: @escaping (String?) -> Void) { }
+        func presentOrderDetails(orderID: String) {}
+        func presentJewelryFilter(filterData: JewelryBoxFilterData?, onDone: @escaping (JewelryBoxFilterData?) -> Void) {}
+    }
+
+    struct MockJewelryBoxAdapter: JewelryBoxAdapter {
+        func getAllPurchasesForClient(clientID: String) async throws -> [JewelryBoxOrderDisplayable] {
+            return .loadingStateOrders
+        }
+        func getStatsForClient(clientID: String) async throws -> SpendingBreakdownDisplayable {
+            return .init(cards: [
+                .graph(SpendingBreakdownDisplayable.GraphCard(id: UUID().uuidString, 
+                                                              title: "Spending breakdown",
+                                                              subtitle: nil,
+                                                              items: [
+                                                                .init(title: "short", subtitle: "2%", color: .blue, value: 5),
+                                                                .init(title: "short", subtitle: "2%", color: .red, value: 5),
+                                                                .init(title: "short", subtitle: "2%", color: .green, value: 5)
+                                                              ]))
+            ])
+        }
+    }
+}
+#endif
 
 extension AuxiliaryViewModel {
     /// A static function to create `AuxiliaryViewModel` that handle empty data

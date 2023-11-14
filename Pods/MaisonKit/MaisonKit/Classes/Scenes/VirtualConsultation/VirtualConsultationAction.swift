@@ -20,7 +20,7 @@ public extension MenuAction {
 
         return MenuAction(accessibilityIdentifier: "send_virtual_consultation_link_action",
                           localizedTitle: title,
-                          imageIdentifier: Self.buildIdentifier(withToken: "icon-info"),
+                          imageIdentifier: Self.buildIdentifier(withToken: "icon-video-chat"),
                           preferredPresentationStyle: .modal(embedInNavigationController: true, detents: [.medium(), .large()]),
                           routeDescriptorFactory: { actionTypeHandler in
             return OutreachSelectionRouteDescriptor(getOutreachActions: {

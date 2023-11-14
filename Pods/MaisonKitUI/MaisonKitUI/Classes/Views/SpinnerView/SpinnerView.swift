@@ -3,6 +3,9 @@
 import SwiftUI
 import StylableSwiftUI
 
+/// A typealias for "SpinnerView" to follow the convention of naming views the same as the documentation
+public typealias Spinner = SpinnerView
+
 /// A view showing rotating spinner 20x20
 public struct SpinnerView: View {
 

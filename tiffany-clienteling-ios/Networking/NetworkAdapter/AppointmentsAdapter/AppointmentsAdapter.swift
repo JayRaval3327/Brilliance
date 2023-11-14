@@ -190,9 +190,13 @@ extension NetworkAdapter: AppointmentsAdapter {
          let publisher = self.networking.getAppointmentsV2Appointments(clientId: nil, startDate: startDate, endDate: endDate, today: nil)
              .unwrapDefaultSuccessResponse()
              .map { $0.appointments }
+             .handleEvents(receiveOutput: { appointments in
+                 let todayAppointments = appointments.filter { Calendar.current.isDateInToday($0.startTime.value) }
+                 self.fillWidgets(from: .appointmentsWidget(appointments))
+             })
          self.allAppointmentsStore.update(from: publisher)
      }
-    
+            
     @discardableResult
     private func updateAppointmentDetails(for appointmentID: String) -> AnyPublisher<Result<AppointmentEventDetail, ErrorDisplayable>, Never> {
         let publisher = self.networking
@@ -293,10 +297,10 @@ extension TimeSlotV2 {
         return Self.dateFormatter.date(from: self.endTime)
     }
 
-    static let dateFormatter: DateFormatter = {
-        var formatter = DateFormatter()
-        formatter.calendar = Calendar(identifier: .iso8601)
+    static let dateFormatter = {
+        let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        formatter.calendar = Calendar(identifier: .iso8601)
         formatter.locale = Locale(identifier: "en_US_POSIX")
         return formatter
     }()

@@ -5,6 +5,7 @@ import Combine
 import MaisonKit
 import MaisonKitAuth
 import StylableSwiftUI
+import Alamofire
 
 /// A class like this must be implemented by every client of the library
 final class NetworkAdapter {
@@ -20,7 +21,6 @@ final class NetworkAdapter {
     let clientListFormschemeStore = IdentifiedAdapterStore<ClientListsFormsJSendSuccess, String>()
     let clientOpportunitiesStore = IdentifiedAdapterStore<ClientOpportunities, String>()
     let clientOpportunityProductsStore = IdentifiedAdapterStore<OpportunityProducts, String>()
-    let clientSpendingBreakdownStore = IdentifiedAdapterStore<JewelleryBoxSpendingBreakdown, String>()
     let clientListStore = IdentifiedAdapterStore<ClientListJSendSuccess, String>()
     let dashboardStore = IdentifiedAdapterStore<DashboardsV2, String>()
     var clientListStatusTask: Task<Void, Never>?
@@ -83,8 +83,19 @@ final class NetworkAdapter {
         return preferredLocalization
     }
 
+    final class var defaultSession: Session {
+        let configuration = URLSessionConfiguration.default
+        configuration.headers = .default
+        let retryableHTTPMethods = RetryPolicy.defaultRetryableHTTPMethods.union([.post])
+        return Session(configuration: configuration,
+                       delegate: RedirectingSessionDelegate(statusCodes: [503]),
+                       startRequestsImmediately: false,
+                       interceptor: .retryPolicy(retryableHTTPMethods: retryableHTTPMethods))
+    }
+
     init() {
-        self.networking = MaisonKitNetworking(tokenRefresher: AuthTokenRefresher(tokenRefreshAdapter: MaisonKitAuth.refreshToken))
+        self.networking = MaisonKitNetworking(tokenRefresher: AuthTokenRefresher(tokenRefreshAdapter: MaisonKitAuth.refreshToken),
+                                              session: NetworkAdapter.defaultSession)
     }
 }
 

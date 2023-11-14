@@ -81,6 +81,13 @@ public extension DateFormatter {
         return formatter
     }()
 
+    /// A formatter that formats the weekday, day and month in a localized format following the format "EEEE MMM d"
+    static let weekdayDayAndMonthUTC: DateFormatter = {
+        let formatter = DateFormatter.buildUTCDateFormatter(style: .none)
+        formatter.setLocalizedDateFormatFromTemplate("EEEE MMM d")
+        return formatter
+    }()
+
     /// Date and time formatter
     /// - Parameter dateFormatter: the date formatter
     /// - Returns: A formatted string that concats the date and the time formatters

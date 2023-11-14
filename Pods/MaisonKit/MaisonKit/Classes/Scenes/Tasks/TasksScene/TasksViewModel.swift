@@ -3,7 +3,11 @@
 import Combine
 import Biodag
 
-struct TasksSection: Identifiable {
+struct TasksSection: Identifiable, Equatable {
+    static func == (lhs: TasksSection, rhs: TasksSection) -> Bool {
+        return lhs.id == rhs.id
+    }
+
     let id: String
     let title: String?
     let tasks: [TaskRowDisplayable]
@@ -16,14 +20,6 @@ final class TasksViewModel: ObservableObject {
                                                        comment: "The ongoing tab title in the tasks scene")
         static let archiveTabTitle = MKLocalizedString("tasks.tabs.archive.title",
                                                        comment: "The archive tab title in the tasks scene")
-        static let overdueSectionTitle = MKLocalizedString("tasks.ongoing.section.overdue.title",
-                                                           comment: "The section title for overdue tasks in the tasks scene")
-        static let todaySectionTitle = MKLocalizedString("tasks.ongoing.section.today.title",
-                                                         comment: "The section title for today tasks in the tasks scene")
-        static let tomorrowSectionTitle = MKLocalizedString("tasks.ongoing.section.tomorrow.title",
-                                                            comment: "The section title for tomorrow tasks in the tasks scene")
-        static let upcomingSectionTitle = MKLocalizedString("tasks.ongoing.section.upcoming.title",
-                                                            comment: "The section title for upcoming tasks in the tasks scene")
     }
 
     let tabs: [Tab] = [
@@ -131,39 +127,25 @@ final class TasksViewModel: ObservableObject {
     }
 
     private func getOngoingTasks(tasks: [TaskRowDisplayable], loadMore: Bool = false) -> [TasksSection] {
-        let overdueID = "overdue"
-        let todayID = "today"
-        let tomorrowID = "tomorrow"
-        let upcomingID = "upcoming"
+        var overdueTasks: [TaskRowDisplayable] = loadMore ? (self.ongoingTasks.value?.first { $0.id == "overdue" }?.tasks ?? []) : []
+        var todayTasks: [TaskRowDisplayable] = loadMore ? (self.ongoingTasks.value?.first { $0.id == "today" }?.tasks ?? []) : []
+        var tomorrowTasks: [TaskRowDisplayable] = loadMore ? (self.ongoingTasks.value?.first { $0.id == "tomorrow" }?.tasks ?? []) : []
+        var upcomingTasks: [TaskRowDisplayable] = loadMore ? (self.ongoingTasks.value?.first { $0.id == "upcoming" }?.tasks ?? []) : []
 
-        var overdueTasks: [TaskRowDisplayable] = loadMore ? (self.ongoingTasks.value?.first { $0.id == overdueID }?.tasks ?? []) : []
-        var todayTasks: [TaskRowDisplayable] = loadMore ? (self.ongoingTasks.value?.first { $0.id == todayID }?.tasks ?? []) : []
-        var tomorrowTasks: [TaskRowDisplayable] = loadMore ? (self.ongoingTasks.value?.first { $0.id == tomorrowID }?.tasks ?? []) : []
-        var upcomingTasks: [TaskRowDisplayable] = loadMore ? (self.ongoingTasks.value?.first { $0.id == upcomingID }?.tasks ?? []) : []
-
-        tasks.forEach { task in
-            if Calendar.current.isDateInToday(task.date) {
-                todayTasks.append(task)
-            } else if Calendar.current.isDateInTomorrow(task.date) {
-                tomorrowTasks.append(task)
-            } else if task.date < Date() {
-                overdueTasks.append(task)
-            } else {
-                upcomingTasks.append(task)
-            }
-        }
-
-        return [
-            .init(id: overdueID, title: Labels.overdueSectionTitle, tasks: overdueTasks),
-            .init(id: todayID, title: Labels.todaySectionTitle, tasks: todayTasks),
-            .init(id: tomorrowID, title: Labels.tomorrowSectionTitle, tasks: tomorrowTasks),
-            .init(id: upcomingID, title: Labels.upcomingSectionTitle, tasks: upcomingTasks)
-        ].filter { !$0.tasks.isEmpty }
+        return OngoingTasks.getOngoingTasks(tasks: tasks,
+                                            overdueTasks: &overdueTasks,
+                                            todayTasks: &todayTasks,
+                                            tomorrowTasks: &tomorrowTasks,
+                                            upcomingTasks: &upcomingTasks,
+                                            loadMore: loadMore)
     }
 
     func getArchivedTasks(tasks: [TaskRowDisplayable], loadMore: Bool = false) -> [TasksSection] {
-        let previosTasks = loadMore ? (self.archivedTasks.value?.first?.tasks ?? []) : []
-        return [TasksSection(id: "", title: nil, tasks: previosTasks + tasks)].filter { !$0.tasks.isEmpty }
+        let previousTasks = loadMore ? (self.archivedTasks.value?.first?.tasks ?? []) : []
+        return [TasksSection(id: "", title: nil, tasks: previousTasks + tasks)].filter { !$0.tasks.isEmpty }
     }
 
+    func presentTaskDetails(taskID: String) {
+        self.router.presentTaskDetails(taskID: taskID)
+    }
 }

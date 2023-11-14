@@ -29,19 +29,13 @@ extension NetworkAdapter {
     }
 
     func createOutreach(interaction: OutreachInteractionCreation) -> VoidResultPublisher {
-        guard let standartInteraction = CreateStandardInteraction(interaction: interaction) else {
-            return Just(.failure(ErrorDisplayable(localizedDescription: MKLocalizedString("Unsupported interaction type",
-                                                                                          comment: "Error to return when the interaction type is not supported"))))
-            .setFailureType(to: Error.self)
-            .eraseToAnyPublisher()
-        }
-        
+        let standartInteraction = CreateStandardInteraction(interaction: interaction)
         return self.networking.interactionsControllerCreateV3(body: .createStandardInteraction(standartInteraction))
             .unwrapDefaultSuccessResponse()
-            .onFinished { [weak self] in
-                self?.updateClientTimeline(for: interaction.clientId)
-                self?.updateClientHeader(for: interaction.clientId)
-            }
+            .handleEvents(receiveOutput: { [weak self] _ in
+                self?.updateClientTimeline(for: standartInteraction.clientId)
+                self?.updateClientHeader(for: standartInteraction.clientId)
+            })
             .mapToResultViewModel { _ in }
     }
 }
@@ -85,14 +79,13 @@ enum MKInteractionContext {
 }
 
 extension CreateStandardInteraction {
-    init?(interaction: OutreachInteractionCreation) {
-        guard let channel = StandardInteractionChannel(interaction.channel) else {
-            return nil
-        }
+    init(interaction: OutreachInteractionCreation) {
+        let channel = StandardInteractionChannel(interaction.channel)
         self.init(channel: channel,
                   clientId: interaction.clientId.components(separatedBy: "#").first ?? interaction.clientId,
                   datetime: ISO8601DateTime(value: interaction.date),
-                  metadata: .interactionOutreachCreationMetadata(InteractionOutreachCreationMetadata(context: .outreachTemplate)),
+                  metadata: .interactionOutreachCreationMetadata(InteractionOutreachCreationMetadata(context: .outreachTemplate,
+                                                                                                     templateId: interaction.templateId?.components(separatedBy: "#").first)),
                   reason: Self.extractReason(from: interaction),
                   type: .standardInteraction)
     }
@@ -109,7 +102,7 @@ extension CreateStandardInteraction {
 }
 
 extension StandardInteractionChannel {
-    init?(_ from: OutreachType) {
+    init(_ from: OutreachType) {
         switch from {
         // TODO: Fix this when the server has support for facetime
         case .call, .facetime:

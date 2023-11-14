@@ -186,7 +186,7 @@ private struct DetailsView: View {
                             Info(label: String(format: Localization.Strings.labelFormat, attribute.title),
                                  value: attribute.value.toString())
                         } else {
-                            Info(value: attribute.value.toString())
+                            Info(infoValue: attribute.value.toString(), alignment: .trailing)
                         }
                     }
                     .lineLimit(2)

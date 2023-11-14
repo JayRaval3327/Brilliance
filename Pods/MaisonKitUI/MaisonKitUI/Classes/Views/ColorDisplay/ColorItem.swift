@@ -1,6 +1,7 @@
 // Copyright © 2022 LVMH. All rights reserved.
 
 import SwiftUI
+import StylableSwiftUI
 
 /// The representation of a view that will be displayed in a product list cell
 /// and shows the available colors a product is in. Usually, you will not need to
@@ -26,7 +27,11 @@ public struct ColorItem {
     /// so a small image or a color is the most appropriate representation.
     /// - Returns: a view to be used for display
     func makeBody() -> some View {
-        self.backingView.eraseToAnyView()
+        StylableGroup("color-item") {
+            self.backingView.eraseToAnyView()
+                .frame(width: 16, height: 16)
+                .style("background")
+        }
     }
 }
 

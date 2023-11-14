@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftUI
 
 extension Array where Element == JewelryBoxOrderDisplayable {
     static var loadingStateOrders: Self {
@@ -21,17 +22,17 @@ extension Array where Element == JewelryBoxOrderDisplayable {
 
 extension SpendingBreakdownDisplayable {
     static var loadingStateDisplayable: Self {
-        return SpendingBreakdownDisplayable(cards: (0..<2).map { _ in
-            let graphCard = GraphCard(id: UUID().uuidString,
-                                      title: "Loading Graph Card",
-                                      subtitle: "Loading Graph Card",
-                                      items: (0...3).map {  _ in
-                GraphItem(title: "Loading Item",
-                          subtitle: "Loading Item",
-                          color: .gray,
-                          value: 25)
-            })
-            return .graph(graphCard)
-        })
+        let colors: [Color] = [.red, .green, .blue, .orange, .yellow, .brown, .purple, .cyan, .orange]
+        return SpendingBreakdownDisplayable(cards: [
+            .graph(GraphCard(id: UUID().uuidString,
+                             title: "Loading Graph Card",
+                             subtitle: "Loading Graph Card",
+                             items: (0...3).map { index in
+                                 GraphItem(title: "Loading Item",
+                                           subtitle: "Loading Item",
+                                           color: colors[index],
+                                           value: 25)
+                             }))
+        ])
     }
 }

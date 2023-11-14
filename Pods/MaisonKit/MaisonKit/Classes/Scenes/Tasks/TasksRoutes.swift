@@ -7,8 +7,13 @@ import Foundation
     /// Registers all tasks routes.
     /// - Parameter registry: a `SceneRegistry` to register the routes onto.
     static func registerRoutes(onto registry: SceneRegistry) {
+
         registry.registerScene { (_: TasksRouteDescriptor) in
             return TasksScene()
+        }
+
+        registry.registerScene { (descriptor: TaskDetailsRouteDescriptor) in
+            return TaskDetailsScene(taskID: descriptor.taskID)
         }
     }
 }
