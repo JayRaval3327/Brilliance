@@ -42,20 +42,17 @@ extension NetworkAdapter: Client360Adapter {
 
     func getTimeline(clientId: String) -> AnyPublisher<Result<TimelineDisplayable, ErrorDisplayable>, Error> {
         let publisher = self.updateClientTimeline(for: clientId)
-        return publisher.mapToResultViewModel(responseMap: { response in
+        return publisher.mapToResultViewModel { response in
             switch response {
             case .success(let timeline):
-                return TimelineDisplayable(timeline, clientID: clientId)
+                return TimelineDisplayable(timeline)
             case .failure(let error): throw error
             }
-        })
+        }
     }
+
     func getNotes(clientId: String) -> AnyPublisher<Result<Client360Displayable.Notes, ErrorDisplayable>, Error> {
-        return self.networking.clientsControllerFindNotesOne(clientId: clientId)
-            .unwrapDefaultSuccessResponse()
-            .mapToResultViewModel { notes in
-                return Client360Displayable.Notes(notes.data.result)
-            }
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }
 
     func getPreferences(clientId: String) -> AnyPublisher<Result<Client360Displayable.Preferences, ErrorDisplayable>, Error> {
@@ -234,8 +231,8 @@ extension Client360Displayable.Details {
 }
 
 extension TimelineDisplayable {
-    init(_ timeline: ClientTimelineV3, clientID: String) {
-        let sections = Section.buildSections(from: timeline.timeline, clientID: clientID)
+    init(_ timeline: ClientTimelineV3) {
+        let sections = Section.buildSections(from: timeline.timeline)
         self = TimelineDisplayable(sections: sections,
                                    filters: Filter.buildFilters(from: sections))
     }
@@ -283,13 +280,13 @@ extension Sequence where Iterator.Element: Hashable {
 }
 
 extension TimelineDisplayable.Section {
-    static func buildSections(from json: [ClientTimelineV3.ClientTimelineV3Timeline], clientID: String) -> [Self] {
+    static func buildSections(from json: [ClientTimelineV3.ClientTimelineV3Timeline]) -> [Self] {
         // Go through all items in the json array of timeline items and
         // for each item decide what section it belongs to, then insert it
         // into that section.
         let sections = json.reduce([Self]()) { acc, next in
             // First make sure the item is parseable, if it's not, skip it
-            guard let item = TimelineItemDisplayable(item: next, clientID: clientID) else {
+            guard let item = TimelineItemDisplayable(item: next) else {
                 return acc
             }
             // make the current accumulator mutable
