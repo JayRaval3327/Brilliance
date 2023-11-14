@@ -95,12 +95,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error> {
         return updateOpportunityProducts(for: opportunityID)
             .mapToResultViewModel { result in
-                switch result {
-                case .success(let opportunity):
-                    return opportunity.products?.map(ProductOpportunityDisplayable.init) ?? []
-                case .failure(let failure):
-                    throw failure
-                }
+                return try result.get().products?.map(ProductOpportunityDisplayable.init) ?? []
             }
     }
     
@@ -111,8 +106,8 @@ extension NetworkAdapter: OpportunitiesAdapter {
                                                                        pageId: nil,
                                                                        acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                        patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
-            .mapToFutureViewModel {[weak self] _ in
-                self?.updateclientOpportunities(for: clientID)
+            .mapToFutureViewModel { [weak self] _ in
+                self?.updateOpportunities(clientID: clientID)
                 return opportunityId
             }
         }
@@ -124,8 +119,11 @@ extension NetworkAdapter: OpportunitiesAdapter {
                                                                  validationOnly: nil,
                                                                  pageId: nil,
                                                                  acceptLanguage: self.currentAcceptLanguageHeaderValue,
-                                                                 patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
+                                                                 patchOrPostClient: .createChanges(from: data.data))
         .unwrapDefaultSuccessResponse()
+        .handleEvents(receiveOutput: { [weak self] _ in
+            self?.updateOpportunities(clientID: upsertedClientID)
+        })
         .mapToFutureViewModel { $0 }
     }
     

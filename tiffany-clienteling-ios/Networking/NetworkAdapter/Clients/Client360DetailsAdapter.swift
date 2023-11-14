@@ -76,15 +76,7 @@ extension NetworkAdapter: Client360DetailsAdapter {
     
     func fetchNotesAndPreferences(clientID: String) -> AnyPublisher<Result<NotesAndPreferencesDisplayable, ErrorDisplayable>, Error> {
         let publisher = self.updateClientNotesAndPreferences(for: clientID)
-        return publisher
-            .mapToResultViewModel { result in
-                switch result {
-                case .success(let preferences):
-                    return NotesAndPreferencesDisplayable(from: preferences)
-                case .failure(let failure):
-                    throw failure
-                }
-            }
+        return publisher.mapToResultViewModel { try NotesAndPreferencesDisplayable(from: $0.get()) }
     }
     
     func fetchDynamicForm(recordTypeID: String, preferenceID: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {

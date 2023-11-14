@@ -207,14 +207,14 @@ final class OutreachMessageViewModel: ObservableObject {
         self.router.presentAssetSelection { [weak self] assets in
             guard let self else { return }
             self.assetURLs = self.initialAssetURLs + assets.compactMap(\.assetURL)
-            ImageCache.shared.saveCaches(self.assetURLs)
+            ImageCache.shared.retrieveFromCacheAndSave(self.assetURLs)
             self.goToNextScreen()
         }
     }
     
     private func getMessage() -> String {
         guard self.outreachType == .outlook else {
-            return message
+            return self.message
         }
         let assetToInsert = self.assetURLs.isEmpty ? "" : self.assetURLs.first?.absoluteString ?? ""
         let tag = assetToInsert.isEmpty ? "" : "<img width= \"500\" src=\(assetToInsert)/>"

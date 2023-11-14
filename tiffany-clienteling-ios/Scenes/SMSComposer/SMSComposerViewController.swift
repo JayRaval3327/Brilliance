@@ -8,6 +8,8 @@
 import UIKit
 import MaisonKit
 import MessageUI
+import Kingfisher
+import UniformTypeIdentifiers
 
 final class SMSComposerViewController: MFMessageComposeViewController, MFMessageComposeViewControllerDelegate, UINavigationControllerDelegate {
 
@@ -30,13 +32,13 @@ final class SMSComposerViewController: MFMessageComposeViewController, MFMessage
     }
     
     func attachAssetsIfPossible(assets: [Data]) {
-        guard Self.canSendText() else { return }
+        guard Self.canSendAttachments() else { return }
         for (index, data) in assets.enumerated() {
-            switch data.format() {
-            case .gif:
-                self.addAttachmentData(data, typeIdentifier: "image/gif", filename: "\(index).gif")
-            case .other:
-                self.addAttachmentData(data, typeIdentifier: "image/png", filename: "\(index).png")
+            switch data.kf.imageFormat {
+            case .GIF:
+                self.addAttachmentData(data, typeIdentifier: UTType.gif.identifier, filename: "\(index).gif")
+            default:
+                self.addAttachmentData(data, typeIdentifier: UTType.png.identifier, filename: "\(index).png")
             }
         }
     }

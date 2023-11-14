@@ -77,14 +77,16 @@ extension TimelineDisplayable.Entry {
 
 private extension TimelineDisplayable.Entry {
     static func legacyAppointmentTimelineEntry(appointment: LegacyAppointmentEventDetail) -> Self {
-        return .init(id: appointment.id,
-                     filterId: .consultation,
-                     cellProvider: .legacyAppointmentTimelineEntry(appointment: appointment),
-                     action: .routeDescriptorProvider(routeDescriptorFactory: { _ in
-            return AppointmentDetailsRouteDescriptor(appointmentID: appointment.id)
-        }))
+        return .inStoreAppointmentTimelineEntry(appointmentID: appointment.id,
+                                                startTime: appointment.startTime.value,
+                                                endTime: appointment.endTime.value,
+                                                clientName: appointment.client?.name ?? "",
+                                                appointmentCategory: appointment.subject,
+                                                advisorName: appointment.advisor.name,
+                                                appointmentLocation: appointment.store?.name ?? "")
     }
 }
+/*
 private extension TimelineEntryCellProvider {
     private enum Labels {
         static let title = MKLocalizedString("appointments.timeline.in-store-appointments.title",
@@ -124,3 +126,5 @@ enum TimelineLabels {
                                                                       comment: "The format to use for the footer in an a timeline item. The first placeholder is the client advisor's name and the second is the store name.")
     // swiftlint:enable line_length
 }
+*/
+

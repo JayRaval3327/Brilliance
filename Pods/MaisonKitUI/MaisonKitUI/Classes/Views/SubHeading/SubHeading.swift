@@ -23,11 +23,24 @@ public struct SubHeading: View {
     public var body: some View {
         StylableGroup(StylistIdentifier.buildFullIdentifier(for: "subheading", variant: self.variant)) {
             Text.title(self.title)
-                .padding()
+                .padding(.top, 13)
+                .padding(.bottom, 10)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .style("background")
         }
-        .accessibilityLabel("SubHeading")
-        .accessibilityValue("SubHeading \(self.title)")
+        .padding(.horizontal)
     }
 }
+
+#if DEBUG
+struct SubHeading_Previews: PreviewProvider {
+    static var previews: some View {
+        VStack {
+            SubHeading(title: "Title")
+            SubHeading(title: "Title", variant: .error)
+        }
+        .padding()
+        .inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)
+    }
+}
+#endif

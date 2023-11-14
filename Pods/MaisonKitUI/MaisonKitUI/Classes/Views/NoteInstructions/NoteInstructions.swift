@@ -51,6 +51,7 @@ public struct NoteInstructions: View {
             VStack(spacing: 0) {
                 if let title {
                     Text.title(title)
+                        .padding(.bottom, 15)
                 }
                 HStack(alignment: .top, spacing: 0) {
                     ForEach(0 ..< self.instructions.count, id: \.self) { index in
@@ -58,20 +59,22 @@ public struct NoteInstructions: View {
                         if index < self.instructions.endIndex-1 {
                             MaisonKitImage(source: .styledImage(identifier: "icon-add"))
                                 .aspectRatio(contentMode: .fit)
-                                .frame(width: Constants.signDimension, height: Constants.iconDimension)
+                                .frame(width: Constants.signDimension,
+                                       height: Constants.iconDimension)
                         }
                     }
                 }
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 25)
-            .padding(.horizontal, 4)
+            .padding(.top, 25)
+            .padding(.bottom, 10)
+            .padding(.horizontal, 8)
             .style("background")
         }
     }
 
     private func buildInstruction(for instruction: Instruction) -> some View {
-        VStack(spacing: 3) {
+        VStack(spacing: 0) {
 
             MaisonKitImage(source: instruction.icon)
                 .frame(width: Constants.iconDimension, height: Constants.iconDimension)

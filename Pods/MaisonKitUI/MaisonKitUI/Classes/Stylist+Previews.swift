@@ -1920,6 +1920,18 @@ extension Stylist {
             $0
                 .background(Color(red: 0.07, green: 0.07, blue: 0.07, opacity: 1))
         }
+        stylist.addStyle(identifier: "@dark/filters/modal/background") {
+            $0
+                .background(Color(red: 0.22, green: 0.22, blue: 0.22, opacity: 1))
+        }
+        stylist.addStyle(identifier: "@dark/filters/modal/fab/background") {
+            $0
+                .background(Color(red: 0.22, green: 0.22, blue: 0.22, opacity: 1))
+        }
+        stylist.addStyle(identifier: "@dark/filters/modal/heading-feature/background") {
+            $0
+                .background(Color(red: 0, green: 0, blue: 0, opacity: 0))
+        }
         stylist.addStyle(identifier: "@dark/fold/overlay") {
             $0
                 .background(Color(red: 0, green: 0, blue: 0, opacity: 0.5))
@@ -4751,6 +4763,32 @@ extension Stylist {
             $0
                 .background(Color(red: 0.18, green: 0.18, blue: 0.18, opacity: 1))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
+        }
+        stylist.addStyle(identifier: "@dark/timeline-row/info-label/subtitle") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 13))
+                .foregroundColor(Color(red: 0.65, green: 0.65, blue: 0.65, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.trailing)
+                .frame(alignment: .trailing)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "@dark/timeline-row/info-label/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 13))
+                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
         }
         stylist.addStyle(identifier: "@dark/timeline-row/info/subtitle") {
             $0
@@ -7915,6 +7953,18 @@ extension Stylist {
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
                 .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "filters/heading-feature/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 0))
+        }
+        stylist.addStyle(identifier: "filters/heading-feature/divider/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 0))
+        }
+        stylist.addStyle(identifier: "filters/modal/background") {
+            $0
+                .background(Color(red: 0.96, green: 0.95, blue: 0.95, opacity: 1))
         }
         stylist.addStyle(identifier: "fold/overlay") {
             $0
@@ -11176,6 +11226,24 @@ extension Stylist {
                 .frame(alignment: .center)
                 .withTextCase(.uppercase)
         }
+        stylist.addStyle(identifier: "tag-secondary[fail]/background") {
+            $0
+                .background(Color(red: 0.82, green: 0.04, blue: 0.04, opacity: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 4))
+        }
+        stylist.addStyle(identifier: "tag-secondary[fail]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Medium", size: 11))
+                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .lineSpacing(-1)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.uppercase)
+        }
         stylist.addStyle(identifier: "tag-secondary[important]/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
@@ -11228,6 +11296,24 @@ extension Stylist {
                 }
                 .font(Font.custom("SFProDisplay-Medium", size: 11))
                 .foregroundColor(Color(red: 0.16, green: 0.37, blue: 0.89, opacity: 1))
+                .lineSpacing(-1)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.uppercase)
+        }
+        stylist.addStyle(identifier: "tag-secondary[success]/background") {
+            $0
+                .background(Color(red: 0.27, green: 0.69, blue: 0.04, opacity: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 4))
+        }
+        stylist.addStyle(identifier: "tag-secondary[success]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Medium", size: 11))
+                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
                 .lineSpacing(-1)
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
@@ -13490,6 +13576,21 @@ extension UIKitStyleContainer {
                             .backgroundColor(UIColor(red: 0.07058823529411765, green: 0.07058823529411765, blue: 0.07058823529411765, alpha: 1))
                     ]
                 }
+                container.addProperty(identifier: "@dark/filters/modal/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.2196078431372549, green: 0.2196078431372549, blue: 0.2196078431372549, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "@dark/filters/modal/fab/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.2196078431372549, green: 0.2196078431372549, blue: 0.2196078431372549, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "@dark/filters/modal/heading-feature/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 0))
+                    ]
+                }
                 container.addProperty(identifier: "@dark/fold/overlay") {
                     return [
                             .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 0.5))
@@ -15557,6 +15658,22 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "@dark/timeline-row/background") {
                     return [
                             .backgroundColor(UIColor(red: 0.1759227807971014, green: 0.1759227807971014, blue: 0.1759227807971014, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "@dark/timeline-row/info-label/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0.6470588235294118, green: 0.6470588235294118, blue: 0.6470588235294118, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 13)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "@dark/timeline-row/info-label/title") {
+                    return [
+                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 13)!),
+                            .textCase(.none),
+                            .kerning(0.2)
                     ]
                 }
                 container.addProperty(identifier: "@dark/timeline-row/info/subtitle") {
@@ -17937,6 +18054,21 @@ extension UIKitStyleContainer {
                             .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
                             .font(UIFont(name: "AvenirNext-Medium", size: 12)!),
                             .textCase(.none)
+                    ]
+                }
+                container.addProperty(identifier: "filters/heading-feature/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 0))
+                    ]
+                }
+                container.addProperty(identifier: "filters/heading-feature/divider/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 0))
+                    ]
+                }
+                container.addProperty(identifier: "filters/modal/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.9568627450980391, green: 0.9529411764705882, blue: 0.9529411764705882, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "fold/overlay") {
@@ -20334,6 +20466,19 @@ extension UIKitStyleContainer {
                             .kerning(0.2)
                     ]
                 }
+                container.addProperty(identifier: "tag-secondary[fail]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.8156862745098039, green: 0.03529411764705882, blue: 0.03529411764705882, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "tag-secondary[fail]/title") {
+                    return [
+                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Medium", size: 11)!),
+                            .textCase(.uppercase),
+                            .kerning(0.2)
+                    ]
+                }
                 container.addProperty(identifier: "tag-secondary[important]/background") {
                     return [
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
@@ -20368,6 +20513,19 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "tag-secondary[outreaches]/title") {
                     return [
                             .textColor(UIColor(red: 0.1586224422993804, green: 0.371509796754635, blue: 0.8871716485507246, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Medium", size: 11)!),
+                            .textCase(.uppercase),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "tag-secondary[success]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.2745098039215687, green: 0.6941176470588235, blue: 0.03529411764705882, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "tag-secondary[success]/title") {
+                    return [
+                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
                             .font(UIFont(name: "SFProDisplay-Medium", size: 11)!),
                             .textCase(.uppercase),
                             .kerning(0.2)

@@ -8,7 +8,7 @@ import MaisonKit
 // - Interaction
 // - Newsletter
 extension TimelineItemDisplayable {
-    init?(item: ClientTimelineV3.ClientTimelineV3Timeline, clientID: String) {
+    init?(item: ClientTimelineV3.ClientTimelineV3Timeline) {
         switch item {
         case .standardInteraction(let interaction):
             self = .buildInteractionItem(interaction: interaction)
@@ -34,7 +34,7 @@ extension TimelineItemDisplayable {
                                       date: birthday.date.value,
                                       eventName: MKLocalizedString(birthday.subject, comment: ""))
         case .timelineOpportunityEntry(let opportunity):
-            self = .opportunityItem(opportunity: opportunity, clientID: clientID)
+            self = .opportunityItem(opportunity: opportunity)
         default:
             return nil
         }
@@ -190,18 +190,13 @@ extension TimelineItemDisplayable {
                                subject: item.subject)
     }
     
-    private static func opportunityItem(opportunity: TimelineOpportunityEntry, clientID: String) -> TimelineItemDisplayable {
+    private static func opportunityItem(opportunity: TimelineOpportunityEntry) -> TimelineItemDisplayable {
         let opportunityAction = ActionType.sceneProvider(sceneFactory: { handler in
-            let scene = OpportunityDetailsScene(clientId: clientID, opportunityId: opportunity.id) { _, controller in
+            let scene = OpportunityDetailsScene(clientId: opportunity.client?.id, opportunityId: opportunity.id) { _, controller in
                 handler.onDone?(controller)
             }
             return AnyScene(scene: scene)
         }, preferredPresentationStyle: .push)
-        
-        let amount = CurrencyConvertable(fractionalUnitAmount: opportunity.amount?.value ?? 0,
-                                        numberOfFractionalUnitsInMonetaryUnit: opportunity.amount?.divisor ?? 0,
-                                        currencyCode: opportunity.amount?.currency ?? "USD")
-        
         let products: [MediaType] = (opportunity.skuImages ?? []).compactMap { imageUrlString in
             return URL(string: imageUrlString).map { .image(source: .url($0)) }
         }
@@ -216,8 +211,8 @@ extension TimelineItemDisplayable {
                                        mediaItems: products,
                                        detail: Detail(attributes: [
                                         TypedField(value: .text(lines: [opportunity.opportunityType ?? ""])),
-                                        TypedField(value: .currency(amount))
-                                       ]),
+                                        opportunity.amount.map { TypedField(value: .currency(CurrencyConvertable(from: $0))) }
+                                       ].compactMap { $0 }),
                                        action: opportunityAction)
     }
     

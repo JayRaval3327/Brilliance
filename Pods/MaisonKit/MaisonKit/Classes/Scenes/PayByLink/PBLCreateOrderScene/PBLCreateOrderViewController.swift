@@ -3,7 +3,7 @@
 import UIKit
 import StylableSwiftUI
 
-public final class PBLCreateOrderViewController: StylableViewController<PBLCreateOrderView> {
+final class PBLCreateOrderViewController: StylableViewController<PBLCreateOrderView> {
 
     private enum Labels {
         static let navigationBarCancelButtonTitle = MKLocalizedString("pay-by-link.create-order.navigation-bar.leading.cancel",
@@ -16,11 +16,11 @@ public final class PBLCreateOrderViewController: StylableViewController<PBLCreat
         }
     }
 
-    override public var stylistSection: String? {
+    override var stylistSection: String? {
         return StylistIdentifier.buildFullIdentifier(for: "products", variant: "pay-by-link")
     }
 
-    public override func viewDidLoad() {
+    override func viewDidLoad() {
         super.viewDidLoad()
 
         self.title = self.viewModel.title

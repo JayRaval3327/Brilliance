@@ -9,19 +9,10 @@ import Foundation
 import MessageUI
 
 /// Holds the informations related to a message
-public struct MessageData {
+struct MessageData {
     let recipients: [String]
     let content: String
     let assets: [Data]
-    /// Creates an instance of `MessageData`
-    /// - Parameters:
-    ///   - recipients: The recipients of the message
-    ///   - content: The content of the message
-    public init(recipients: [String], content: String, assets: [Data]) {
-        self.recipients = recipients
-        self.content = content
-        self.assets = assets
-    }
 }
 
 struct SMSComposerScene: Scene {
@@ -40,7 +31,6 @@ struct SMSComposerScene: Scene {
 
     func configure(controller: SMSComposerViewController,
                    using factory: SceneFactory) {
-
         controller.recipients = self.messageData.recipients
         controller.body = self.messageData.content
         controller.attachAssetsIfPossible(assets: self.messageData.assets)

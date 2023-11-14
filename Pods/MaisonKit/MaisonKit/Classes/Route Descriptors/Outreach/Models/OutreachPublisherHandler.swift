@@ -22,6 +22,8 @@ final class OutreachPublisherHandler {
     private var isBackgrounded = false
     private let notificationCenter: NotificationCenter
 
+    static let shared = OutreachPublisherHandler()
+
     init(notificationCenter: NotificationCenter = .default) {
         self.notificationCenter = notificationCenter
         notificationCenter.publisher(for: UIApplication.didEnterBackgroundNotification)

@@ -55,6 +55,10 @@ final class JewelryBoxViewModel: ObservableObject {
         }
     }
     
+    func logViewAnalytics() {
+        Analytics.log(JewelryBoxViewedEvent())
+    }
+
     @MainActor
     func fetchStats() async throws {
         do {
@@ -111,9 +115,7 @@ final class JewelryBoxViewModel: ObservableObject {
         self.router.presentOrderDetails(orderID: order.id)
     }
     
-    var selectedFiltersBadge: String? { return self.filterData?.filterBadge }
-    
-    deinit {
-        print("VM DEINIT")
+    var selectedFiltersBadge: String? {
+        return self.filterData?.filterBadge
     }
 }

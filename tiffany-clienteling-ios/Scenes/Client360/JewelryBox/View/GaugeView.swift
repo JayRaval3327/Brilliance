@@ -61,7 +61,7 @@ struct GaugeView: View {
             BodyStatView(text: data.value ?? "")
               
             TitleStatView(text: data.subtitle)
-            HStack(alignment: .center, spacing: 46) {
+            HStack(alignment: .center) {
                 CategoriesStatView(items: self.data.categories.map(\.category))
                 CircularProgressView(style: .multiValue(self.data.categories.map(\.circularProgressValue)), data: .init(lineWidth: self.lineWidth))
                     .frame(width: 129, height: 129)
@@ -97,9 +97,9 @@ struct GaugeView_Previews: PreviewProvider {
     static var previews: some View {
         Group {
             GaugeView(data: .init(title: "Colors", value: "Total Colors", subtitle: "sadsa", categories: [
-                .init(value: 133, color: .blue, title: "Blue", subtitle: "133"),
-                .init(value: 435, color: .red, title: "Red", subtitle: "435"),
-                .init(value: 240, color: .yellow, title: "Yellow", subtitle: "240")
+                .init(value: 133, color: .blue, title: "dfgdsffhdfghfgh", subtitle: "133"),
+                .init(value: 435, color: .red, title: "fghgfdhdfghdfghdf", subtitle: "435"),
+                .init(value: 240, color: .yellow, title: "fghdfghdfghdfghdfgh", subtitle: "240")
             ]))
         }
         .environmentObject(Stylist.create())

@@ -101,7 +101,7 @@ extension SpendingBreakdownDisplayable.ListCard {
                   title: MKLocalizedString(stat.title, comment: ""),
                   subtitle: nil,
                   items: stat.items.map { item in
-            SelectionListItem(id: item.title, title: item.title, content: URL(string: item.icon).map { .image(.url($0)) })
+            SelectionListItem(id: UUID().uuidString, title: item.title, image: URL(string: item.icon).map { .url($0) })
         })
     }
 }
@@ -115,7 +115,7 @@ extension SpendingBreakdownDisplayable.GraphCard {
             let title = $0.title.isEmpty ? Localization.Strings.notAvailable : MKLocalizedString($0.title,
                                                                                                  comment: "title of the stat")
             return SpendingBreakdownDisplayable.GraphItem(title: title,
-                                                          subtitle: MKLocalizedStringOptional($0.subtitle, comment: ""),
+                                                          subtitle: NumberFormatter.percentFormatter.string(from: $0.value as NSNumber),
                                                           color: Color(hex: $0.color),
                                                           value: $0.value)
         })

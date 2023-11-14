@@ -1,12 +1,18 @@
 //
-//  AnalyticsEvent+BrillianceCustomClasses.swift
+//  AnalyticsEvent.swift
 //  tiffany-clienteling-ios
 //
-//  Created by Jay Raval on 2023-11-13.
+//  Created by Yona Harel on 13/11/2023.
 //
 
 import Foundation
 import MaisonKit
+
+struct JewelryBoxViewedEvent: EventType {
+    func name(for provider: MaisonKit.ProviderType) -> String? {
+        return "clientJewelryBoxViewed"
+    }
+}
 
 struct AddProductOpportunityViewedEvent: EventType {
     func name(for provider: ProviderType) -> String? {
@@ -71,12 +77,6 @@ struct LanguageSelectionViewedEvent: EventType {
 struct SMSComposerViewedEvent: EventType {
     func name(for provider: ProviderType) -> String? {
         return "smsComposerViewed"
-    }
-}
-
-struct JewelryBoxViewedEvent: EventType {
-    func name(for provider: ProviderType) -> String? {
-        return "jewelryBoxViewed"
     }
 }
 

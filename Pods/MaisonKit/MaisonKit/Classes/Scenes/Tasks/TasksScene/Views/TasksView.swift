@@ -53,11 +53,16 @@ struct TasksView: View {
                         VStack(spacing: 16) {
                             if let sectionTitle = section.title {
                                 Heading(title: sectionTitle)
+                                    .accessibilityIdentifier(sectionTitle)
                             } else {
                                 Spacer(minLength: 1)
                             }
                             ForEach(section.tasks) { task in
-                                task.cellCreation().eraseToAnyView()
+                                Button {
+                                    self.viewModel.presentTaskDetails(taskID: task.id)
+                                } label: {
+                                    task.cellCreation().eraseToAnyView()
+                                }
                             }
                         }
                     }
@@ -65,6 +70,7 @@ struct TasksView: View {
                 }
                 .padding(.horizontal)
                 .padding(.bottom)
+                .accessibilityIdentifier("tasks_list_\(self.viewModel.selectedTabID)")
                 .onChange(of: self.viewModel.selectedTabID) { _ in
                     scrollProxy.scrollTo(self.topScrollPoint)
                 }
@@ -80,9 +86,11 @@ private extension TaskRowDisplayable {
     static var loadingItems: [TaskRowDisplayable] {
         (0...20).map {
             TaskRowDisplayable(id: "\($0)",
-                               dueDate: Date(),
-                               title: "Tast title",
-                               icon: "icon-birthday")
+                               date: Date(),
+                               categoryIcon: .styledImage(identifier: "icon-birthday"),
+                               categoryTitle: "Task title",
+                               taskStatus: .ongoing(status: nil),
+                               client: "client clientName")
         }
     }
 }

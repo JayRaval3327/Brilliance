@@ -7,13 +7,10 @@ public struct ConfirmOrderDisplayable {
 
     /// The ID of the client who the order is for
     public let clientId: String
-
     /// The data of the products in the order
     public let productsData: [PayByLinkData.ProductDetails]
-
     /// Any extra fields of order information
     public let sectionFields: [OrderSectionField]
-
     /// All data about the pricing of the order
     public let pricingData: [PricingItem]
 

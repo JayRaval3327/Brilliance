@@ -16,7 +16,7 @@ extension NetworkAdapter: UserAdapter {
                 NetworkAdapter.currentStoreCode = userResponse.data.result.store.code
                 NetworkAdapter.userSignature = userResponse.data.result.signature
                 Crashlytics.setMaisonKitKeysAndValues()
-                FirebaseAnalytics.Analytics.setUserID(userResponse.data.result.user.email)
+                FirebaseAnalytics.Analytics.setUserProperty(userResponse.data.result.user.email, forName: "email")
             }, receiveCompletion: { completion in
                 if case .failure(let error) = completion,
                    let error = error as? MoyaError,
@@ -72,7 +72,8 @@ extension Crashlytics {
     static func setMaisonKitKeysAndValues() {
         let crashlyticsKeysAndValues: [String: Any] = [
             "Client advisor ID": MaisonKitUser.currentLoggedInUser?.id ?? "",
-            "Store code": MaisonKitUser.currentLoggedInUser?.store?.code ?? ""
+            "Store code": MaisonKitUser.currentLoggedInUser?.store?.code ?? "",
+            "Client advisor email": MaisonKitUser.currentLoggedInUser?.email ?? ""
         ]
         Crashlytics.crashlytics().setCustomKeysAndValues(crashlyticsKeysAndValues)
     }

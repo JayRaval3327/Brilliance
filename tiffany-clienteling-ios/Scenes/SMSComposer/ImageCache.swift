@@ -8,6 +8,7 @@
 import Foundation
 import UIKit
 import Kingfisher
+import Combine
 
 struct CacheItem {
     enum AssetType {
@@ -25,12 +26,31 @@ final class ImageCache {
 
     private var images: [Data] = []
     
-    func saveCaches(_ urls: [URL]) {
+    func retrieveFromCacheAndSave(_ urls: [URL]) {
         self.images = urls.compactMap {
             self.getCacheAsData(cacheKey: $0.cacheKey)
         }
     }
     
+    func downloadAndSave(urls: [URL], completionHandler: @escaping () -> Void) {
+        Task {
+            do {
+                defer { completionHandler() }
+                let images = try await withThrowingTaskGroup(of: Data.self) { group in
+                    for url in urls {
+                        group.addTask {
+                            try await URLSession.shared.data(from: url).0
+                        }
+                    }
+                    return try await group.reduce(into: []) { $0.append($1) }
+                }
+                self.images = images
+            } catch {
+                self.retrieveFromCacheAndSave(urls)
+            }
+        }
+    }
+
     func saveCaches(items: [CacheItem]) {
         self.images = items.map(\.url).compactMap {
             self.getCacheAsData(cacheKey: $0.cacheKey)
@@ -45,7 +65,7 @@ final class ImageCache {
             }
         }
     }
-    
+
     func getCurrentImageDatas() -> [Data] {
         return self.images
     }

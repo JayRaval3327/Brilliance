@@ -5,7 +5,7 @@ import Combine
 import Biodag
 
 /// A view model to manage PBLCreateOrderScene
-public class PBLCreateOrderViewModel: ObservableObject {
+class PBLCreateOrderViewModel: ObservableObject {
 
     private enum Labels {
         static let selectedClientMissingError = MKLocalizedString("pay-by-link.create-order.error.selected-client.title",
@@ -29,7 +29,7 @@ public class PBLCreateOrderViewModel: ObservableObject {
     @Published var orderCreating: Bool = false
     @Published var payByLinkData: PayByLinkData
 
-    public init(payByLinkData: PayByLinkData, title: String, onClose: (() -> Void)?, router: PBLCreateOrderRouter) {
+    init(payByLinkData: PayByLinkData, title: String, onClose: (() -> Void)?, router: PBLCreateOrderRouter) {
         self.payByLinkData = payByLinkData
         self.title = title
         self.onClose = onClose

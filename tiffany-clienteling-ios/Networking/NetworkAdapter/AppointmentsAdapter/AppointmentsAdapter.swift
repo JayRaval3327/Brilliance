@@ -190,9 +190,13 @@ extension NetworkAdapter: AppointmentsAdapter {
          let publisher = self.networking.getAppointmentsV2Appointments(clientId: nil, startDate: startDate, endDate: endDate, today: nil)
              .unwrapDefaultSuccessResponse()
              .map { $0.appointments }
+             .handleEvents(receiveOutput: { appointments in
+                 let todayAppointments = appointments.filter { Calendar.current.isDateInToday($0.startTime.value) }
+                 self.fillWidgets(from: .appointmentsWidget(todayAppointments))
+             })
          self.allAppointmentsStore.update(from: publisher)
      }
-    
+            
     @discardableResult
     private func updateAppointmentDetails(for appointmentID: String) -> AnyPublisher<Result<AppointmentEventDetail, ErrorDisplayable>, Never> {
         let publisher = self.networking
@@ -260,7 +264,7 @@ private extension AppointmentsCalendarDisplayable {
         let appointmentsByDate = Dictionary(grouping: response.appointments) { appointment in
             return Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: appointment.startTime.value)
         }
-        var appointments: [DateComponents: TimelineDisplayable.Section] = appointmentsByDate.mapValues { items in
+        let appointments: [DateComponents: TimelineDisplayable.Section] = appointmentsByDate.mapValues { items in
             let entries = items.sorted { $0.startTime.value < $1.startTime.value }.map(TimelineDisplayable.Entry.init)
             let sectionTitle = DateFormatter.medium.string(from: items.first!.startTime.value)
             return TimelineDisplayable.Section(title: sectionTitle,
@@ -293,10 +297,10 @@ extension TimeSlotV2 {
         return Self.dateFormatter.date(from: self.endTime)
     }
 
-    static let dateFormatter: DateFormatter = {
-        var formatter = DateFormatter()
-        formatter.calendar = Calendar(identifier: .iso8601)
+    static let dateFormatter = {
+        let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        formatter.calendar = Calendar(identifier: .iso8601)
         formatter.locale = Locale(identifier: "en_US_POSIX")
         return formatter
     }()
