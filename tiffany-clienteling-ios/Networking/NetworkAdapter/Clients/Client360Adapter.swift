@@ -9,14 +9,14 @@ import SwiftUI
 
 extension NetworkAdapter: Client360Adapter {
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
-        return self.updateClientHeader(for: clientId)
-            .mapToResultViewModel(responseMap: { response in
-                switch response {
-                case .success(let header):
-                    return Client360Displayable.Header(header)
-                case .failure(let error): throw error
-                }
-            })
+        let publisher = self.updateClientHeader(for: clientId)
+        return publisher.mapToResultViewModel { response in
+            switch response {
+            case .success(let header):
+                return Client360Displayable.Header(header)
+            case .failure(let error): throw error
+            }
+        }
     }
 
     func getClientDetails(clientId: String) -> AnyPublisher<Result<Client360Displayable.Details, ErrorDisplayable>, Error> {
@@ -46,12 +46,10 @@ extension NetworkAdapter: Client360Adapter {
             switch response {
             case .success(let timeline):
                 return TimelineDisplayable(timeline, clientID: clientId)
-            case .failure(let error):
-                throw error
+            case .failure(let error): throw error
             }
         })
     }
-
     func getNotes(clientId: String) -> AnyPublisher<Result<Client360Displayable.Notes, ErrorDisplayable>, Error> {
         return self.networking.clientsControllerFindNotesOne(clientId: clientId)
             .unwrapDefaultSuccessResponse()
@@ -79,24 +77,18 @@ extension NetworkAdapter: Client360Adapter {
     }
 
     func createDynamicView(clientID: String) -> AnyPublisher<DynamicViewDisplayable, Error> {
-        return self.updateSpendingBreakdown(for: clientID)
-            .map { result in
+        return self.networking.transactionsControllerJewelleryBoxSpendingBreakdown(clientId: clientID)
+            .unwrapDefaultSuccessResponse()
+            .map { response in
                 let pushJewelryBoxScene = ActionType.sceneProvider(sceneFactory: { _ in
                     JewelryBoxScene(clientID: clientID).eraseToAnyScene()
                 }, preferredPresentationStyle: .push)
                 let items: [Client360Displayable.JewelryBoxItem] = {
-                    switch result {
-                    case .failure:
-                        return []
-                    case .success(let breakdown):
-                        let breakdownPricingItem = breakdown.spendingBreakdown?.compactMap { entry -> BreakdownMultiValueCircular? in
-                            guard case .breakdownMultiValueCircular(let item) = entry else {
-                                return nil
-                            }
-                            return item
-                        }.first
-                        return breakdownPricingItem?.items.map(Client360Displayable.JewelryBoxItem.init) ?? []
-                    }
+                    let breakdownPricingItem: BreakdownMultiValueCircular? = response.spendingBreakdown?.compactMap { entry in
+                        guard case .breakdownMultiValueCircular(let item) = entry else { return nil }
+                        return item
+                    }.first
+                    return breakdownPricingItem?.items.map(Client360Displayable.JewelryBoxItem.init) ?? []
                 }()
                 return DynamicViewDisplayable { performAction in
                     if !items.isEmpty {
@@ -106,7 +98,7 @@ extension NetworkAdapter: Client360Adapter {
                     }
                 }
             }
-            .setFailureType(to: Error.self)
+            .mapError { $0 }
             .eraseToAnyPublisher()
     }
 
