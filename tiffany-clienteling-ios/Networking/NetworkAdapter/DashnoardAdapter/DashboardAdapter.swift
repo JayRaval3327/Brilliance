@@ -13,15 +13,10 @@ protocol DashboardRefreshing {
 
 extension NetworkAdapter: DashboardAdapter, DashboardRefreshing {
     func getDashboardItems(filters: MaisonKit.SelectedFilters?) -> AnyPublisher<Result<DashboardDisplayable, ErrorDisplayable>, Error> {
-        return self.updateDashboards(filters: filters)
-            .mapToResultViewModel { result in
-                switch result {
-                case .success(let dashboard):
-                    return DashboardDisplayable(dashboard)
-                case .failure(let failure):
-                    throw failure
-                }
-            }
+        let publisher = self.updateDashboards(filters: filters)
+        return publisher.mapToResultViewModel { result in
+            return try DashboardDisplayable(result.get())
+        }
     }
 
     func updateDashboard() async throws {

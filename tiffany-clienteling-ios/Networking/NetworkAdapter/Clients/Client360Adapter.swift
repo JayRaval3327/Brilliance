@@ -10,25 +10,12 @@ import SwiftUI
 extension NetworkAdapter: Client360Adapter {
     func getClientHeader(clientId: String) -> AnyPublisher<Result<Client360Displayable.Header, ErrorDisplayable>, Error> {
         let publisher = self.updateClientHeader(for: clientId)
-        return publisher.mapToResultViewModel { response in
-            switch response {
-            case .success(let header):
-                return Client360Displayable.Header(header)
-            case .failure(let error): throw error
-            }
-        }
+        return publisher.mapToResultViewModel { try Client360Displayable.Header($0.get()) }
     }
 
     func getClientDetails(clientId: String) -> AnyPublisher<Result<Client360Displayable.Details, ErrorDisplayable>, Error> {
         let publisher = self.updateClientDetails(for: clientId)
-        
-        return publisher.mapToResultViewModel { response in
-            switch response {
-            case .success(let details):
-                return Client360Displayable.Details(details)
-            case .failure(let error): throw error
-            }
-        }
+        return publisher.mapToResultViewModel { try Client360Displayable.Details($0.get()) }
     }
 
     func getKpi(clientId: String) -> AnyPublisher<Result<Client360Displayable.KPI, ErrorDisplayable>, Error> {
@@ -42,13 +29,7 @@ extension NetworkAdapter: Client360Adapter {
 
     func getTimeline(clientId: String) -> AnyPublisher<Result<TimelineDisplayable, ErrorDisplayable>, Error> {
         let publisher = self.updateClientTimeline(for: clientId)
-        return publisher.mapToResultViewModel { response in
-            switch response {
-            case .success(let timeline):
-                return TimelineDisplayable(timeline)
-            case .failure(let error): throw error
-            }
-        }
+        return publisher.mapToResultViewModel { try TimelineDisplayable($0.get()) }
     }
 
     func getNotes(clientId: String) -> AnyPublisher<Result<Client360Displayable.Notes, ErrorDisplayable>, Error> {
