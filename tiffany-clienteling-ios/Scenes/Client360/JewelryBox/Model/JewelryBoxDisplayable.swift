@@ -50,7 +50,7 @@ struct SpendingBreakdownDisplayable {
     
     struct CustomCard {
         let id: String
-        let content: () -> any View
+        let content: () -> AnyView
     }
 }
 

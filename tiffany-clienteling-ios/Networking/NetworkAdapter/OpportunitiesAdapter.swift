@@ -95,12 +95,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error> {
         return updateOpportunityProducts(for: opportunityID)
             .mapToResultViewModel { result in
-                switch result {
-                case .success(let opportunity):
-                    return opportunity.products?.map(ProductOpportunityDisplayable.init) ?? []
-                case .failure(let failure):
-                    throw failure
-                }
+                return try result.get().products?.map(ProductOpportunityDisplayable.init) ?? []
             }
     }
     

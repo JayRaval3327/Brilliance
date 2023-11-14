@@ -8,7 +8,7 @@ import MaisonKit
 // - Interaction
 // - Newsletter
 extension TimelineItemDisplayable {
-    init?(item: ClientTimelineV3.ClientTimelineV3Timeline, clientID: String) {
+    init?(item: ClientTimelineV3.ClientTimelineV3Timeline) {
         switch item {
         case .standardInteraction(let interaction):
             self = .buildInteractionItem(interaction: interaction)
@@ -34,7 +34,7 @@ extension TimelineItemDisplayable {
                                       date: birthday.date.value,
                                       eventName: MKLocalizedString(birthday.subject, comment: ""))
         case .timelineOpportunityEntry(let opportunity):
-            self = .opportunityItem(opportunity: opportunity, clientID: clientID)
+            self = .opportunityItem(opportunity: opportunity)
         default:
             return nil
         }
@@ -190,9 +190,9 @@ extension TimelineItemDisplayable {
                                subject: item.subject)
     }
     
-    private static func opportunityItem(opportunity: TimelineOpportunityEntry, clientID: String) -> TimelineItemDisplayable {
+    private static func opportunityItem(opportunity: TimelineOpportunityEntry) -> TimelineItemDisplayable {
         let opportunityAction = ActionType.sceneProvider(sceneFactory: { handler in
-            let scene = OpportunityDetailsScene(clientId: clientID, opportunityId: opportunity.id) { _, controller in
+            let scene = OpportunityDetailsScene(clientId: opportunity.client?.id, opportunityId: opportunity.id) { _, controller in
                 handler.onDone?(controller)
             }
             return AnyScene(scene: scene)

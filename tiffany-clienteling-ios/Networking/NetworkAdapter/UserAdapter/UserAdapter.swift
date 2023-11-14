@@ -72,7 +72,8 @@ extension Crashlytics {
     static func setMaisonKitKeysAndValues() {
         let crashlyticsKeysAndValues: [String: Any] = [
             "Client advisor ID": MaisonKitUser.currentLoggedInUser?.id ?? "",
-            "Store code": MaisonKitUser.currentLoggedInUser?.store?.code ?? ""
+            "Store code": MaisonKitUser.currentLoggedInUser?.store?.code ?? "",
+            "Client advisor email": MaisonKitUser.currentLoggedInUser?.email ?? ""
         ]
         Crashlytics.crashlytics().setCustomKeysAndValues(crashlyticsKeysAndValues)
     }

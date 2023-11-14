@@ -55,6 +55,10 @@ final class JewelryBoxViewModel: ObservableObject {
         }
     }
     
+    func logViewAnalytics() {
+        Analytics.log(JewelryBoxViewedEvent())
+    }
+
     @MainActor
     func fetchStats() async throws {
         do {

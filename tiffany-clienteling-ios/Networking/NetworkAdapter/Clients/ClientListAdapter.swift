@@ -89,14 +89,7 @@ extension NetworkAdapter: ClientListAdapter {
                                                      filters: apiFilters,
                                                      apiSort: apiSort,
                                                      cursor: cursor)
-        .tryMap { result in
-            switch result {
-            case .success(let success):
-                return success
-            case .failure(let failure):
-                throw failure
-            }
-        }
+            .tryMap { try $0.get() }
         return publisher
             .handleEvents(receiveOutput: { [weak self] response in
                 let list = response.data.result.items
