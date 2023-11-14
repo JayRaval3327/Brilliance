@@ -16,6 +16,10 @@ struct SMSComposerViewModel {
         HapticGenerator.resultOccurred(cancellableResult)
         self.onDone(controller, cancellableResult)
     }
+    
+    func logViewAnalytics() {
+        Analytics.log(SMSComposerViewedEvent())
+    }
 }
 
 extension MessageComposeResult {

@@ -32,6 +32,7 @@ final class OpportunitiyProductsViewController: StylableViewController<Opportuni
         configureLeadingBarButtons()
         configureTrailingBarButtons()
         self.configureSwipeToDismiss()
+        self.viewModel.logViewAnalytics()
     }
 	
     private func configureSwipeToDismiss() {

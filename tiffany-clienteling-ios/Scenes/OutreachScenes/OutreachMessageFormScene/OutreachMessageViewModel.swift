@@ -148,6 +148,10 @@ final class OutreachMessageViewModel: ObservableObject {
         .assign(to: &self.$isValidForm)
     }
     
+    func logViewAnalytics() {
+        Analytics.log(OutreachMessageViewedEvent())
+    }
+    
     func didTapSendMessage() {
         self.actionPerformer = OutreachActionPerformer(outreachType: self.outreachType,
                                                        template: self.template,

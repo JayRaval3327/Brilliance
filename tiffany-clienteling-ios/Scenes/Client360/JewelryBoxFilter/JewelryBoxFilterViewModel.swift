@@ -48,6 +48,10 @@ final class JewelryBoxFilterViewModel: GenericForm.ViewModel<JewelryBoxFilterDat
         .store(in: &self.cancellables)
     }
     
+    func logViewAnalytics() {
+        Analytics.log(JewelryFilterViewedEvent())
+    }
+    
     func prepareForm() {
         self.page = .found(self.data.value.getFilterPage())
     }
@@ -59,6 +63,7 @@ final class JewelryBoxFilterViewModel: GenericForm.ViewModel<JewelryBoxFilterDat
     func saveFilter() {
         self.page = .loading(self.page.value)
         let data = self.data.value
+        Analytics.log(JewelryFilteredEvent(filterStartDate: self.data.value.startDate?.date, filterEndDate: self.data.value.endDate?.date))
         self.onDone(data)
     }
 }

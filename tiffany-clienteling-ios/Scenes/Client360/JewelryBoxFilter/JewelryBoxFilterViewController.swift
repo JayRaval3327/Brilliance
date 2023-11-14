@@ -35,7 +35,8 @@ final class JewelryBoxFilterViewController: StylableViewController<GenericForm.F
             self?.viewModel.didTapCancel()
         }))
         self.setDoneButton()
-        viewModel.prepareForm()
+        self.viewModel.prepareForm()
+        self.viewModel.logViewAnalytics()
     }
     
     func setDoneButton() {

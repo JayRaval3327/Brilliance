@@ -466,6 +466,7 @@
 		93289B4E2AFA9BE000FC1DC7 /* URLQueryEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 932898442AFA9BDD00FC1DC7 /* URLQueryEncoder.swift */; };
 		93289B4F2AFA9BE000FC1DC7 /* URLEncoding+MKDefault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 932898452AFA9BDD00FC1DC7 /* URLEncoding+MKDefault.swift */; };
 		935852352AA8FAD400F73AD1 /* asset+format.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935852342AA8FAD400F73AD1 /* asset+format.swift */; };
+		935955BB2B02BACA00CD1D25 /* AnalyticsEvent+BrillianceCustomClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935955BA2B02BACA00CD1D25 /* AnalyticsEvent+BrillianceCustomClasses.swift */; };
 		936098632A7D44CC00C01060 /* BoldMultilineTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 936098622A7D44CC00C01060 /* BoldMultilineTextField.swift */; };
 		937035872AC37906001A0F96 /* JewelryBoxFilterData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937035862AC37906001A0F96 /* JewelryBoxFilterData.swift */; };
 		937B5A205EB7DA7E097FD1BF /* CreateConnectLinkBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13A089E735384A16FD08820 /* CreateConnectLinkBody.swift */; };
@@ -1586,6 +1587,7 @@
 		93394DADAE89933FC1B5C828 /* DashboardsControllerRefreshDashboards.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DashboardsControllerRefreshDashboards.swift; sourceTree = "<group>"; };
 		934B205093A4A102EC2EBF2E /* DependentPicklistDataSource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DependentPicklistDataSource.swift; sourceTree = "<group>"; };
 		935852342AA8FAD400F73AD1 /* asset+format.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "asset+format.swift"; sourceTree = "<group>"; };
+		935955BA2B02BACA00CD1D25 /* AnalyticsEvent+BrillianceCustomClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnalyticsEvent+BrillianceCustomClasses.swift"; sourceTree = "<group>"; };
 		936098622A7D44CC00C01060 /* BoldMultilineTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoldMultilineTextField.swift; sourceTree = "<group>"; };
 		937035862AC37906001A0F96 /* JewelryBoxFilterData.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JewelryBoxFilterData.swift; sourceTree = "<group>"; };
 		937681BA418D1D3B3ABA14A9 /* RefreshStatus.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RefreshStatus.swift; sourceTree = "<group>"; };
@@ -3462,6 +3464,7 @@
 				F21CECEA2A546EEA00C9B13B /* AlertPresenter.swift */,
 				F21CF29C2A54846000C9B13B /* UIApplication+TopViewController.swift */,
 				F29E7BB22A5C76AB00F0656A /* LocalizationOverride.swift */,
+				935955BA2B02BACA00CD1D25 /* AnalyticsEvent+BrillianceCustomClasses.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -4652,6 +4655,7 @@
 				099775C1C808B5230A7D260A /* ClientsControllerFindNotesOneOperationResponse.swift in Sources */,
 				AFCA58AFE9688C7231B69773 /* InteractionsControllerDeleteV3OperationResponse.swift in Sources */,
 				88FCF1BBE528350BE8CDECEC /* UnregisterToNotificationsOperationResponse.swift in Sources */,
+				935955BB2B02BACA00CD1D25 /* AnalyticsEvent+BrillianceCustomClasses.swift in Sources */,
 				2D8FFD5CD93019D17F710CEA /* InteractionsControllerFindAllV3OperationResponse.swift in Sources */,
 				81001A3307BF9238D6C0612C /* TransactionsControllerFindAllOperationResponse.swift in Sources */,
 				C9BB659E7CFF0BFE2C7607CC /* PreferencesControllerCreatePreferenceOperationResponse.swift in Sources */,

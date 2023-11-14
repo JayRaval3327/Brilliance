@@ -67,6 +67,10 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         }
     }
     
+    func logViewAnalytics() {
+        Analytics.log(OpportunitiyDetailsViewedEvent())
+    }
+    
     func fetchForm() {
         self.fetchDynamicForm()
     }

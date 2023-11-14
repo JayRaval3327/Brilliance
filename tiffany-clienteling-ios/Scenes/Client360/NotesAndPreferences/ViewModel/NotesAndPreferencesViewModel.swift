@@ -54,6 +54,10 @@ final class NotesAndPreferencesViewModel: ObservableObject {
         self.selectedTabId = tabId
     }
     
+    func logViewAnalytics() {
+        Analytics.log(NotesAndPreferencesViewedEvent())
+    }
+    
     func didTapCreateNew(recordTypeId: String) {
         self.router.presentCreateNewEntry(recordTypeId: recordTypeId, clientID: self.clientId) { didSave in
             if didSave {

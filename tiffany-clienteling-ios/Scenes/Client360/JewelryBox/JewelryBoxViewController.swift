@@ -25,5 +25,6 @@ final class JewelryBoxViewController: StylableViewController<JewelryBoxView> {
         super.viewDidLoad()
         self.title = Labels.title
         self.viewModel.fetchAllData()
+        self.viewModel.logViewAnalytics()
     }
 }
