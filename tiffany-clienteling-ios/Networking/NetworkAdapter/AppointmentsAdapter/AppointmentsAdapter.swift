@@ -264,7 +264,7 @@ private extension AppointmentsCalendarDisplayable {
         let appointmentsByDate = Dictionary(grouping: response.appointments) { appointment in
             return Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: appointment.startTime.value)
         }
-        var appointments: [DateComponents: TimelineDisplayable.Section] = appointmentsByDate.mapValues { items in
+        let appointments: [DateComponents: TimelineDisplayable.Section] = appointmentsByDate.mapValues { items in
             let entries = items.sorted { $0.startTime.value < $1.startTime.value }.map(TimelineDisplayable.Entry.init)
             let sectionTitle = DateFormatter.medium.string(from: items.first!.startTime.value)
             return TimelineDisplayable.Section(title: sectionTitle,
