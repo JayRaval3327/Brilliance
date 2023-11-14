@@ -73,11 +73,11 @@ steps:
     targetFolder: '$(build.artifactStagingDirectory)'
     overWrite: true
 
-- task: PublishBuildArtifacts@1
+- task: PublishPipelineArtifact@0
+  displayName: 'Publish pipeline artifact'
   inputs:
-    pathtoPublish: '$(build.artifactStagingDirectory)/output/$(sdk)/$(configuration)'
-    artifactName: 'ipa'
-    publishLocation: 'Container'
+    artifactName: 'drop'
+    targetPath: '$(Build.ArtifactStagingDirectory)'
 
 # Push to Firebase
 - task: CmdLine@2
