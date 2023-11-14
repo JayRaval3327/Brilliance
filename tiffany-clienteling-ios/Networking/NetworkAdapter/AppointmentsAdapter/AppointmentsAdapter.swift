@@ -192,7 +192,7 @@ extension NetworkAdapter: AppointmentsAdapter {
              .map { $0.appointments }
              .handleEvents(receiveOutput: { appointments in
                  let todayAppointments = appointments.filter { Calendar.current.isDateInToday($0.startTime.value) }
-                 self.fillWidgets(from: .appointmentsWidget(appointments))
+                 self.fillWidgets(from: .appointmentsWidget(todayAppointments))
              })
          self.allAppointmentsStore.update(from: publisher)
      }
