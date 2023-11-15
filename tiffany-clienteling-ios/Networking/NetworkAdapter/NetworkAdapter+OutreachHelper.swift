@@ -151,6 +151,6 @@ extension OutreachInteractionCreation {
 
     /// ID of the client associated to the outreach
     var realClientID: String {
-        return self.clientId.components(separatedBy: "#").first ?? self.clientId
+        return self.clientId.components(separatedBy: "#").first!
     }
 }

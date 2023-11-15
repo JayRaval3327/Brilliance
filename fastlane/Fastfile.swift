@@ -268,6 +268,7 @@ class Fastfile: LaneFile {
     func updateVersion(version: String?, for releaseType: ReleaseType) -> String {
         let releaseNotes = prompt(text: "Please enter release notes", ciInput: "firebase release")
         if let version {
+            if version == "current" { return releaseNotes }
             echo(message: "you have put version \(version)")
             incrementVersionNumberInXcodeproj(versionNumber: .userDefined(version),
                                               buildConfigurationName: .userDefined(releaseType.releaseConfiguration))
