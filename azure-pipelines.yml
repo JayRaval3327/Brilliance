@@ -69,7 +69,7 @@ steps:
 # Generate the artifact
 - task: CopyFiles@2
   inputs:
-    contents: '**/Brilliance $(configuration) Release.ipa'
+    contents: '**/*.ipa'
     targetFolder: '$(build.artifactStagingDirectory)'
     overWrite: true
 
