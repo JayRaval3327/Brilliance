@@ -13,6 +13,7 @@ final class NetworkAdapter {
     var cancellables = Set<AnyCancellable>()
 
     let appointmentStore = AdapterStore<[AppointmentEventDetail]>()
+    let widgetsStore = AdapterStore<Widgets>()
     let appointmentDetailsStore = IdentifiedAdapterStore<AppointmentEventDetail, String>()
     let clientDetailsStore = IdentifiedAdapterStore<ClientDetails, String>()
     let clientHeaderStore = IdentifiedAdapterStore<ClientHeader, String>()

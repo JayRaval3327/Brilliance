@@ -107,11 +107,8 @@ extension NetworkAdapter: AppointmentsAdapter {
 
         return self.appointmentStore.storedValue
             .mapToResultViewModel { response in
-                switch response {
-                case .success(let appointments):
-                    return self.parseAppointments(appointments)
-                case .failure(let error): throw error
-                }
+                let appointments = try response.get()
+                return self.parseAppointments(appointments)
             }
     }
     
@@ -120,6 +117,7 @@ extension NetworkAdapter: AppointmentsAdapter {
             .unwrapDefaultSuccessResponse()
             .handleEvents(receiveOutput: { [weak self] _ in
                 self?.updateAppointments()
+                self?.updateWidgets()
                 self?.updateAppointmentDetails(for: appointmentID)
             })
             .mapToFutureViewModel { }
@@ -146,8 +144,9 @@ extension NetworkAdapter: AppointmentsAdapter {
 
          return self.networking.postAppointmentsV1Appointments(body: appointmentEvent)
              .handleEvents(receiveOutput: { [weak self] _ in
-                  self?.updateAppointments()
-                  self?.updateClientTimeline(for: data.clientID)
+                 self?.updateAppointments()
+                 self?.updateWidgets()
+                 self?.updateClientTimeline(for: data.clientID)
              })
              .unwrapDefaultSuccessResponse()
              .mapToFutureViewModel { res in
@@ -184,11 +183,6 @@ extension NetworkAdapter: AppointmentsAdapter {
          let publisher = self.networking.getAppointmentsV2Appointments(clientId: nil, startDate: startDate, endDate: endDate, today: nil)
              .unwrapDefaultSuccessResponse()
              .map { $0.appointments }
-             .handleEvents(receiveOutput: { [weak self] appointments in
-                 guard let self else { return }
-                 let todayAppointments = appointments.filter { Calendar.current.isDateInToday($0.startTime.value) }
-                 self.appointmentsWidgetSubject.send(.found(self.getAppointmentsWidgetData(from: todayAppointments)))
-             })
          self.appointmentStore.update(from: publisher)
      }
 
