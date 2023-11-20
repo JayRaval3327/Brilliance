@@ -100,4 +100,4 @@ steps:
       --token "$(FIREBASE_TOKEN)" \
       --release-notes "$BUILD_SOURCEVERSIONMESSAGE"
     workingDirectory: '$(Build.ArtifactStagingDirectory)/drop/output/iphoneos/Dev Release
-    # workingDirectory: '$(Build.ArtifactStagingDirectory)/drop/$(sdk)/$(configuration)'
+
