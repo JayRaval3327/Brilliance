@@ -22,4 +22,8 @@ final class LanguageSelectionViewModel: ObservableObject {
         self.selectedLanguageId = selectedLanguageId
         self.onSelectLanguage = onSelectLanguage
     }
+    
+    func logViewAnalytics() {
+        Analytics.log(LanguageSelectionViewedEvent())
+    }
 }

@@ -55,6 +55,10 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
             .assign(to: &self.$totalPriceWithCurrency)
     }
 
+    func logViewAnalytics() {
+        Analytics.log(OpportunitiyProductDetailsViewedEvent())
+    }
+    
     @MainActor
     func addProductToOpprtunity() async {
         let product = ProductOpportunityDisplayable(id: self.product.id,

@@ -15,9 +15,10 @@ extension NetworkAdapter: HomeAdapter {
     func getWidgets(actionPerformer: @escaping (ActionType) -> Void, 
                     cancellableProvider: @escaping (AnyCancellable) -> Void) -> AnyPublisher<Result<HomeDisplayable, ErrorDisplayable>, Error> {
         /// Initial call to get all widget ID's
-        return self.networking.usersControllerGetAllWidgets(acceptLanguage: self.currentAcceptLanguageHeaderValue)
-            .unwrapDefaultSuccessResponse()
-            .mapToResultViewModel { [weak self] widgets in
+        self.updateWidgets()
+        return self.widgetsStore.storedValue
+            .mapToResultViewModel { [weak self] result in
+                let widgets = try result.get()
                 guard let self else { throw ErrorDisplayable.emptyResult }
                 guard let name = MaisonKitUser.currentLoggedInUser?.name else {
                     throw ErrorDisplayable.dataError
@@ -27,6 +28,12 @@ extension NetworkAdapter: HomeAdapter {
                                                                   actionPerformer: actionPerformer,
                                                                   storeCancellable: cancellableProvider))
             }
+    }
+    
+    func updateWidgets() {
+        let publisher = self.networking.usersControllerGetAllWidgets(acceptLanguage: self.currentAcceptLanguageHeaderValue)
+            .unwrapDefaultSuccessResponse()
+        self.widgetsStore.update(from: publisher)
     }
     
     func getAppointmentsWidgetData(from appointments: AppointmentsWidget) -> MaisonKit.AppointmentsWidget {

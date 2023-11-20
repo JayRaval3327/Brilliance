@@ -141,6 +141,10 @@ final class TemplateSelectionViewModel: ObservableObject {
                                      selectedReason: selectedReason ?? originalData.availableReasons[0])
     }
     
+    func logViewAnalytics() {
+        Analytics.log(TemplateSelectionViewedEvent())
+    }
+    
     /// Fetches all templates and languages available, and updates the published variables to the fetched values
     func fetchReasonTemplatesAndLanguages() {
         guard case .waiting = self.templateData else {
