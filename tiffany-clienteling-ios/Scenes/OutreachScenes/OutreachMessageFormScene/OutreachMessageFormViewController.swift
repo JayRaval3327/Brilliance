@@ -30,6 +30,7 @@ final class OutreachMessageFormViewController: StylableViewController<OutreachMe
         super.viewDidLoad()
         self.title = Labels.navigationBarTitle
         self.addNavigationItems()
+        self.viewModel.logViewAnalytics()
     }
 
     private func addNavigationItems() {

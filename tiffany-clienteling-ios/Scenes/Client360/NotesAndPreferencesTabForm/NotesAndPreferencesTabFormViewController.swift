@@ -39,6 +39,7 @@ final class NotesAndPreferencesTabFormViewController: StylableViewController<Not
         self.configureLeadingBarButton()
         self.configureTrailingBarButtons()
         self.configureSwipeToDismiss()
+        self.viewModel.logViewAnalytics()
     }
 
     private func configureSwipeToDismiss() {

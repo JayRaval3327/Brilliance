@@ -31,6 +31,7 @@ final class NotesAndPreferencesViewController: StylableViewController<NotesAndPr
             await viewModel.fetchItems()
             task = nil
         }
+        self.viewModel.logViewAnalytics()
     }
     
     override func viewWillDisappear(_ animated: Bool) {

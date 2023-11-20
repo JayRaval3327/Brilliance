@@ -36,6 +36,7 @@ final class OpportunityDetailsViewController: StylableViewController<Opportunity
         self.title = Labels.title
         viewModel.fetchForm()
         viewModel.fetchProducts()
+        self.viewModel.logViewAnalytics()
     }
     
     private func buildStylistIdentifier(identifier: String) -> StylistIdentifier {

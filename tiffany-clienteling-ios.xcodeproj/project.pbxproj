@@ -1415,10 +1415,10 @@
 		F25E80712A559A6800451414 /* SelectionTextFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25E80702A559A6800451414 /* SelectionTextFilterView.swift */; };
 		F25E80732A55B12500451414 /* SelectionFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25E80722A55B12500451414 /* SelectionFilter.swift */; };
 		F25FB6292A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25FB6282A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift */; };
-		F26378892B021BE200DC548D /* azure-pipelines.yml in Resources */ = {isa = PBXBuildFile; fileRef = F26378882B021BE200DC548D /* azure-pipelines.yml */; };
 		F26378812B01460700DC548D /* AppointmentEventDetail+AppointmentWidgetItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F263787F2B01460700DC548D /* AppointmentEventDetail+AppointmentWidgetItem.swift */; };
 		F26378822B01460700DC548D /* HomeAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F26378802B01460700DC548D /* HomeAdapter.swift */; };
 		F26378872B0146D400DC548D /* MockCreateClientAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F26378862B0146D400DC548D /* MockCreateClientAdapter.swift */; };
+		F26378892B021BE200DC548D /* azure-pipelines.yml in Resources */ = {isa = PBXBuildFile; fileRef = F26378882B021BE200DC548D /* azure-pipelines.yml */; };
 		F263788B2B02A74B00DC548D /* AnalyticsEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F263788A2B02A74B00DC548D /* AnalyticsEvent.swift */; };
 		F2648B732A41CDE80090B41D /* TagFactory+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B722A41CDE80090B41D /* TagFactory+Extensions.swift */; };
 		F2648B752A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */; };
@@ -3094,11 +3094,11 @@
 		F25E80702A559A6800451414 /* SelectionTextFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionTextFilterView.swift; sourceTree = "<group>"; };
 		F25E80722A55B12500451414 /* SelectionFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionFilter.swift; sourceTree = "<group>"; };
 		F25FB6282A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360JewerlyBoxItem.swift; sourceTree = "<group>"; };
-		F26378882B021BE200DC548D /* azure-pipelines.yml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.yaml; path = "azure-pipelines.yml"; sourceTree = "<group>"; };
-		F263788A2B02A74B00DC548D /* AnalyticsEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsEvent.swift; sourceTree = "<group>"; };
 		F263787F2B01460700DC548D /* AppointmentEventDetail+AppointmentWidgetItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "AppointmentEventDetail+AppointmentWidgetItem.swift"; sourceTree = "<group>"; };
 		F26378802B01460700DC548D /* HomeAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HomeAdapter.swift; sourceTree = "<group>"; };
 		F26378862B0146D400DC548D /* MockCreateClientAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockCreateClientAdapter.swift; sourceTree = "<group>"; };
+		F26378882B021BE200DC548D /* azure-pipelines.yml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.yaml; path = "azure-pipelines.yml"; sourceTree = "<group>"; };
+		F263788A2B02A74B00DC548D /* AnalyticsEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsEvent.swift; sourceTree = "<group>"; };
 		F2648B722A41CDE80090B41D /* TagFactory+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TagFactory+Extensions.swift"; sourceTree = "<group>"; };
 		F2648B742A41CE3B0090B41D /* ResourceFieldChange+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResourceFieldChange+Extensions.swift"; sourceTree = "<group>"; };
 		F2648B762A41CE9F0090B41D /* DynamicClientListForm+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DynamicClientListForm+Extensions.swift"; sourceTree = "<group>"; };

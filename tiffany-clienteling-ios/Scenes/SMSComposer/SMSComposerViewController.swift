@@ -22,6 +22,11 @@ final class SMSComposerViewController: MFMessageComposeViewController, MFMessage
         self.messageComposeDelegate = self
     }
 
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        self.viewModel.logViewAnalytics()
+    }
+    
     func messageComposeViewController(_ controller: MFMessageComposeViewController, didFinishWith result: MessageComposeResult) {
         self.viewModel.didFinish(with: result, for: controller)
     }

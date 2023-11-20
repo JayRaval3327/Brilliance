@@ -63,6 +63,10 @@ final class OutreachAssetSelectionViewModel: ObservableObject {
             
     }
     
+    func logViewAnalytics() {
+        Analytics.log(OutreachAssetSelectionViewedEvent())
+    }
+    
     func didSelect(item: AssetsItem) {
         self.selectedAssetId = item.id
     }
