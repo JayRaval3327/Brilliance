@@ -40,6 +40,10 @@ final class AddProductViewModel: ObservableObject {
         self.onDone = onDone
     }
     
+    func logViewAnalytics() {
+        Analytics.log(AddProductOpportunityViewedEvent())
+    }
+    
     func didTapScanProduct() {
         self.router.presentScanBarcode { [weak self] reference in
             self?.fetchProduct(sku: reference)

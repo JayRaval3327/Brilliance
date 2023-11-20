@@ -45,6 +45,7 @@ final class OutreachAssetSelectionViewController: StylableViewController<Outreac
         }
         
         self.viewModel.fetchAssets()
+        self.viewModel.logViewAnalytics()
     }
                                                     
 }

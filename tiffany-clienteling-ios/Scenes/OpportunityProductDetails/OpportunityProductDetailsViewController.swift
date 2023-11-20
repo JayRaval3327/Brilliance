@@ -36,6 +36,7 @@ final class OpportunityProductDetailsViewController: StylableViewController<Oppo
         self.title = Labels.title
         self.configureTrailingBarButtons()
         self.configureBackButton()
+        self.viewModel.logViewAnalytics()
     }
     
     private func configureBackButton() {

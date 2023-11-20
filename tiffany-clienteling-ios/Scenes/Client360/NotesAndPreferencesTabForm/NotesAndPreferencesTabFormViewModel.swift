@@ -82,6 +82,10 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
         }
     }
     
+    func logViewAnalytics() {
+        Analytics.log(NotesAndPreferencesTabViewedEvent())
+    }
+    
     func didTapCancel() {
         self.onDone(.save(success: false))
     }

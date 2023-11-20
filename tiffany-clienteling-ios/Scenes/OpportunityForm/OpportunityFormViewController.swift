@@ -48,6 +48,7 @@ final class OpportunityFormViewController: StylableViewController<OpportunityFor
 //        if presentingViewController != nil {
             self.configureLeadingBarButton()
 //        }
+        self.viewModel.logViewAnalytics()
     }
     
     private func configureLeadingBarButton() {

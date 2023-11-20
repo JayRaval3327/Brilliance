@@ -49,6 +49,7 @@ final class AddProductViewController: StylableViewController<AddProductView> {
         }))
         
         self.isModalInPresentation = true
+        self.viewModel.logViewAnalytics()
     }
 }
 
