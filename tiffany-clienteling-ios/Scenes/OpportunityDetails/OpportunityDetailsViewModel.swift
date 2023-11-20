@@ -140,7 +140,7 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
         }
     }
     
-    deinit {
+    func viewWillDisappear() {
         self.productTask?.cancel()
         self.task?.cancel()
         self.productDeleteTask?.cancel()
