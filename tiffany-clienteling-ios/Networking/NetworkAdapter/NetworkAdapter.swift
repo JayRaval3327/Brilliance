@@ -69,10 +69,13 @@ final class NetworkAdapter {
     var currentAcceptLanguageHeaderValue: String {
         // The LVMH API only accepts these languages,
         // so we map the preferred localization to the first one that we find
-        let acceptedLanguages = ["en", "fr", "es", "de", "it", "ja", "ko", "zh-CN"]
+        let acceptedLanguages = ["en", "fr", "es", "de", "it", "ja", "ko", "zh-CN", "zttw", "zht"]
         let preferredLocalization = Bundle.main.preferredLocalizations.compactMap { localization -> String? in
             if localization.lowercased() == "zh-hans" {
                 return "zttw"
+            }
+            if localization.lowercased() == "zh-cn" || localization.lowercased() == "zh-hant" {
+                return "zht"
             }
             let language = localization.contains("-") ? String(localization.split(separator: "-")[0]) : localization
             if acceptedLanguages.contains(language) {
