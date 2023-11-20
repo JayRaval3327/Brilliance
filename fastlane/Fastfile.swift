@@ -179,7 +179,7 @@ class Fastfile: LaneFile {
         desc("Push a new dev version")
         executeLane(options: options, releaseType: .staff)
     }
-    
+
     func buildApp(for releaseType: ReleaseType, version: String) {
         let name = "Brilliance \(releaseType.scheme) Version \(version).ipa"
         gym(workspace: .userDefined(Constants.XCWorkspaceName),
@@ -206,7 +206,7 @@ class Fastfile: LaneFile {
         buildApp(for: releaseType, version: appVersion)
         notification(title: "Finished Building Brilliance \(releaseType.scheme)",
                      message: "uploading to Fireabse")
-        if (options?["firebase"] as? Bool) ?? true {
+        if options?["firebase"]?.trimmingCharacters(in: .whitespacesAndNewlines) != "false" {
             firebaseAppDistribution(app: releaseType.appId,
                                     groups: .userDefined(["testers"].joined(separator: ", ")),
                                     releaseNotes: .userDefined(releaseNotes))
@@ -245,8 +245,6 @@ class Fastfile: LaneFile {
     func pushGit(type: ReleaseType, version: String, build: String) {
         self.pushGit(title: type.rawValue, commitMessage: type.commitMessage, version: version, build: build)
     }
-    
-    
     /// pushing git tag into the current branch
     /// - Parameters:
     ///   - title: tag title
