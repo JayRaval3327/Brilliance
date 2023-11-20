@@ -17,7 +17,6 @@ variables:
   - name: sdk
     value: 'iphoneos'
 
-
 pool:
   vmImage: 'macos-latest'
 
