@@ -30,9 +30,9 @@ extension AppointmentDetailsDisplayable {
                   isEditable: appointmentEvent.isEditable,
                   isCancellable: appointmentEvent.isEditable,
                   isCancelled: appointmentEvent.isCancelled,
-                  attendance: AppointmentAttendance(from: appointmentEvent.appointmentAttendanceStatus,
+                  attendance: appointmentEvent.isEditable ? AppointmentAttendance(from: appointmentEvent.appointmentAttendanceStatus,
                                                     startTime: appointmentEvent.startTime.value,
-                                                    endTime: appointmentEvent.endTime.value))
+                                                                                  endTime: appointmentEvent.endTime.value) : .expired)
     }
     private init(from appointmentEvent: LegacyAppointmentEventDetail) {
         self.init(id: appointmentEvent.id,
@@ -53,9 +53,9 @@ extension AppointmentDetailsDisplayable {
                   isEditable: appointmentEvent.isEditable,
                   isCancellable: appointmentEvent.isEditable,
                   isCancelled: appointmentEvent.isCancelled,
-                  attendance: AppointmentAttendance(from: appointmentEvent.appointmentAttendanceStatus,
+                  attendance: appointmentEvent.isEditable ? AppointmentAttendance(from: appointmentEvent.appointmentAttendanceStatus,
                                                     startTime: appointmentEvent.startTime.value,
-                                                    endTime: appointmentEvent.endTime.value))
+                                                                                  endTime: appointmentEvent.endTime.value) : .expired)
     }
     init(from appointment: AppointmentEventDetail) {
         switch appointment {
