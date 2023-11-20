@@ -182,7 +182,7 @@ extension NetworkAdapter: AppointmentsAdapter {
 
          let publisher = self.networking.getAppointmentsV2Appointments(clientId: nil, startDate: startDate, endDate: endDate, today: nil)
              .unwrapDefaultSuccessResponse()
-             .map { $0.appointments }
+             .map { $0.appointments.filter { !$0.isEditable } }
          self.appointmentStore.update(from: publisher)
      }
 
@@ -221,6 +221,16 @@ extension NetworkAdapter: AppointmentsAdapter {
     }
  }
 
+extension AppointmentEventDetail {
+    var isEditable: Bool {
+        switch self {
+        case .basicAppointmentEventDetail(let appointment):
+            return appointment.isEditable
+        case .legacyAppointmentEventDetail(let appointment):
+            return appointment.isEditable
+        }
+    }
+}
 extension AppointmentAttendance {
     init(from status: AppointmentAttendanceStatus, startTime: Date, endTime: Date) {
         switch status {
