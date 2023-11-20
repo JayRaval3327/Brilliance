@@ -72,7 +72,7 @@ final class NetworkAdapter {
         let acceptedLanguages = ["en", "fr", "es", "de", "it", "ja", "ko", "zh-CN"]
         let preferredLocalization = Bundle.main.preferredLocalizations.compactMap { localization -> String? in
             if localization.lowercased() == "zh-hans" {
-                return "zh-CN"
+                return "zttw"
             }
             let language = localization.contains("-") ? String(localization.split(separator: "-")[0]) : localization
             if acceptedLanguages.contains(language) {
