@@ -21,9 +21,12 @@ final class OpportunityProductDetailsViewController: StylableViewController<Oppo
     private var cancellables = Set<AnyCancellable>()
     
     enum Labels {
-        static let title = MKLocalizedString("product-details.title", comment: "")
-        static let addTitle = MKLocalizedString("product-details.navigationBar.trailing.add.title", comment: "")
-        static let saveTitle = MKLocalizedString("opportunity.product.navigationBar.trailing.save.title", comment: "")
+        static let title = MKLocalizedStringEnglishFallBack("product-details.title",
+                                                            comment: "The title of the product details page when viewing a product of an opportunity")
+        static let addTitle = MKLocalizedStringEnglishFallBack("product-details.navigationBar.trailing.add.title",
+                                                               comment: "The add button title of the product details page when viewing a product of an opportunity")
+        static let saveTitle = MKLocalizedStringEnglishFallBack("opportunity.product.navigationBar.trailing.save.title",
+                                                                comment: "The save button title of the product details page when viewing a product of an opportunity")
     }
     
     private var task: Task<Void, Never>?
@@ -33,6 +36,7 @@ final class OpportunityProductDetailsViewController: StylableViewController<Oppo
         self.title = Labels.title
         self.configureTrailingBarButtons()
         self.configureBackButton()
+        self.viewModel.logViewAnalytics()
     }
     
     private func configureBackButton() {

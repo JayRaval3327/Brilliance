@@ -20,6 +20,8 @@ public struct Indicator: View {
     }
 
     public var body: some View {
+        // Use "no-stock" for loading as a placeholder since
+        // if we are loaing we will show a shimmer anyway.
         StylableGroup(StylistIdentifier.buildFullIdentifier(
             for: "indicator",
             variant: self.isLoading ? "no-stock" : self.contentType?.variant)) {

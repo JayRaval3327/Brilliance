@@ -9,6 +9,9 @@ public extension OutreachSelectionEntry {
                                                           comment: "The title for the pay by link confirmation screen")
     }
 
+    /// The outreach selection entry for copying a pay by link action
+    /// - Parameter orderID: The ID of the order that was recently created
+    /// - Returns: An outreach selection entry action that will present the `PBLCopyLinkRouteDescriptor`
     static func copyPayByLinkAction(orderID: String) -> OutreachSelectionEntry {
         return .customAction(item: OutreachSelectionItemDisplayable(icon: .styledImage(identifier: "icon-copy"),
                                                                     title: Labels.copyPayByLinkTitle,

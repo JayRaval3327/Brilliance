@@ -5,77 +5,92 @@ import StylableSwiftUI
 
 public struct TransactionDetails: View {
 
-    /// The transaction date. This will be styled with a `body` style.
+    /// A string representing the date of the transaction.
+    /// The date should be formatted correctly for dates in the user's locale.
     private let date: String
-
-    /// The transaction amount. This will be styled with a `title` style.
+    /// A string representing the amount of the transaction. This will be styled with a `title` style.
+    /// This should be a price with a currency, formatted correctly.
     private let amount: String
-
-    /// The transaction quantity. This is an info component. to be replaced later.
-    private let quantity: Info
-
-    /// The transaction Tag. This is a Tag component. to be replaced later.
+    /// The transaction quantity; this represents the number of items in the transaction.
+    private let quantity: InfoData
+    /// Optional. A view to show next to the quantity of items. Usually this will be a transaction status like "complete" or "returned".
     private let tag: (any View)?
-
-    /// The TransctionId button. This will contains the id of the transation and it can be any ty
-    private let transactionIdButton: (any View)
-
-    /// The  accessory used to hold any type of views
+    /// The button that contains the transaction ID. This will contains the ID of the transation and it can be any view. Internally, this will be styled as a `tertiary` button.
+    private let transactionIDButton: (any View)
+    /// A view to be displayed as an accessory on the bottom edge of the transaction details
     private var accessory: (any View)?
 
-    /// Creates a new `TransactionDetails` view with the given
+    /// Creates a new `TransactionDetails` view with the given properties.
     /// - Parameters:
-    ///   - date: : A string representing the date of the transaction.
-    ///   - amount: : A string representing the amount of the transaction.
-    ///   - quantity: : An info component to dsiplat the quantity..
-    ///   - tag: Optional. Used for tag but also it can be any view
-    ///   - transactionIdButton: : A generic type representing the transaction id which should be button.
-    ///   - location: : A string representing the location of the transaction.
-    ///   - salesAssociate:A string representing the name of the sales associate who handled the transaction.
-    public init<T: View>(date: String, amount: String, quantity: Info, tag: (any View)? = nil, transactionIdButton: T, location: String, salesAssociate: String) {
+    ///   - date: A string representing the date of the transaction. The date should be formatted correctly before being passed into this initialiser.
+    ///   - amount: A string representing the amount of the transaction. This should be a price with a currency, formatted correctly.
+    ///   - quantity: The transaction quantity; this represents the number of items in the transaction.
+    ///   - tag: Optional. A view to show next to the quantity of items. Usually this will be a transaction status like "complete" or "returned".
+    ///   - transactionIDButton: The button that contains the transaction ID.
+    ///   This will contains the ID of the transation and it can be any view. Internally, this will be styled as a `tertiary` button.
+    ///   - location: A string representing the location of the transaction. Usually the store name.
+    ///   - salesAssociate: A string representing the name of the sales associate who handled the transaction.
+    public init<T: View>(date: String,
+                         amount: String,
+                         quantity: InfoData,
+                         tag: (any View)? = nil,
+                         transactionIDButton: T,
+                         location: String,
+                         salesAssociate: String) {
         self.date = date
         self.amount = amount
         self.quantity = quantity
         self.tag = tag
-        self.transactionIdButton = transactionIdButton
+        self.transactionIDButton = transactionIDButton
         self.accessory = {
             HStack(spacing: 20) {
                 Info(icon: .styledImage(identifier: "icon-location"), value: location)
-                Info(icon: .styledImage(identifier: "button-tabbar[disabled]_icon-clients"), value: salesAssociate)
+                Info(icon: .styledImage(identifier: "icon-clients"), value: salesAssociate)
             }
         }()
     }
 
-    /// Creates a new `TransactionDetails` view with the given
+    /// Creates a new `TransactionDetails` view with the given properties.
     /// - Parameters:
-    ///   - date: : A string representing the date of the transaction.
-    ///   - amount: : A string representing the amount of the transaction.
-    ///   - quantity: : An info component to dsiplat the quantity..
-    ///   - tag: Optional. Used for tag but also it can be any view
-    ///   - transactionIdButton: : A generic type representing the transaction id which should be button.
+    ///   - date: A string representing the date of the transaction. The date should be formatted correctly before being passed into this initialiser.
+    ///   - amount: A string representing the amount of the transaction. This should be a price with a currency, formatted correctly.
+    ///   - quantity: The transaction quantity; this represents the number of items in the transaction.
+    ///   - tag: Optional. A view to show next to the quantity of items. Usually this will be a transaction status like "complete" or "returned".
+    ///   - transactionIDButton: The button that contains the transaction ID.
+    ///   This will contains the ID of the transation and it can be any view. Internally, this will be styled as a `tertiary` button.
     ///   - accessory: Accessory to display any type of views it's mainly added for information
-    public init<T: View>(date: String, amount: String, quantity: Info, tag: (any View)? = nil, transactionIdButton: (any View), accessory: () -> T ) {
+    public init<T: View, TransactionButton: View>(date: String,
+                                                  amount: String,
+                                                  quantity: InfoData,
+                                                  tag: (any View)? = nil,
+                                                  transactionIDButton: TransactionButton,
+                                                  accessory: () -> T ) {
         self.date = date
         self.amount = amount
         self.quantity = quantity
         self.tag = tag
-        self.transactionIdButton = transactionIdButton
+        self.transactionIDButton = transactionIDButton
         self.accessory = accessory()
     }
 
     /// Creates a new `TransactionDetails` view with the given
     /// - Parameters:
-    ///   - date: : A string representing the date of the transaction.
-    ///   - amount: : A string representing the amount of the transaction.
-    ///   - quantity: : An info component to dsiplat the quantity..
-    ///   - tag: Optional. Used for tag but also it can be any view
-    ///   - transactionIdButton: : A generic type representing the transaction id which should be button.
-    public init(date: String, amount: String, quantity: Info, tag: (any View)? = nil, transactionIdButton: (any View)) {
+    ///   - date: A string representing the date of the transaction. The date should be formatted correctly before being passed into this initialiser.
+    ///   - amount: A string representing the amount of the transaction. This should be a price with a currency, formatted correctly.
+    ///   - quantity: The transaction quantity; this represents the number of items in the transaction.
+    ///   - tag: Optional. A view to show next to the quantity of items. Usually this will be a transaction status like "complete" or "returned".
+    ///   - transactionIDButton: The button that contains the transaction ID.
+    ///   This will contains the ID of the transation and it can be any view. Internally, this will be styled as a `tertiary` button.
+    public init<TransactionButton: View>(date: String,
+                                         amount: String,
+                                         quantity: InfoData,
+                                         tag: (any View)? = nil,
+                                         transactionIDButton: TransactionButton) {
         self.date = date
         self.amount = amount
         self.quantity = quantity
         self.tag = tag
-        self.transactionIdButton = transactionIdButton
+        self.transactionIDButton = transactionIDButton
         self.accessory = nil
     }
 
@@ -89,18 +104,23 @@ public struct TransactionDetails: View {
                     .padding(.bottom, 4)
 
                 HStack(spacing: 10) {
-                    self.quantity
-                    if let tag {
-                        tag.eraseToAnyView()
+                    switch self.quantity.style {
+                    case .label(let label):
+                        Info(label: label,
+                             value: self.quantity.value,
+                             variant: self.quantity.variant)
+                    case .icon(let icon):
+                        Info(icon: icon,
+                             value: self.quantity.value,
+                             variant: self.quantity.variant)
                     }
+                    self.tag?.eraseToAnyView()
                 }
                 .padding(.bottom, 9)
 
-                self.transactionIdButton.eraseToAnyView()
+                self.transactionIDButton.eraseToAnyView()
                     .buttonStyle(.tertiary)
-                if let accessory {
-                    accessory.eraseToAnyView()
-                }
+                self.accessory?.eraseToAnyView()
             }
         }
     }
@@ -112,23 +132,24 @@ struct TransactionDetails_Previews: PreviewProvider {
         VStack {
             TransactionDetails(date: "Date",
                                amount: "Amount",
-                               quantity: Info(icon: .styledImage(identifier: "button-tabbar[disabled]_icon-products"), value: "12"),
+                               quantity: InfoData(icon: .system(name: "star"), value: "12"),
                                tag: Tag(title: "Available", variant: "available").tagStyle(.status()),
-                               transactionIdButton: Button(title: "transactionId", icon: .styledImage(identifier: "icon-search"), action: { }),
+                               transactionIDButton: Button(title: "transactionId", icon: .system(name: "star"), action: { }),
                                location: "location",
                                salesAssociate: "sales associate")
             TransactionDetails(date: "Date",
                                amount: "Amount",
-                               quantity: Info(icon: .styledImage(identifier: "button-tabbar[disabled]_icon-products"), value: "12"),
-                               transactionIdButton: Button(title: "transactionId", icon: .styledImage(identifier: "icon-search"), action: { }),
+                               quantity: InfoData(icon: .system(name: "star"), value: "12"),
+                               transactionIDButton: Button(title: "transactionId", icon: .system(name: "star"), action: { }),
                                location: "location",
                                salesAssociate: "sales associate")
             TransactionDetails(date: "Date",
                                amount: "Amount",
-                               quantity: Info(icon: .styledImage(identifier: "button-tabbar[disabled]_icon-products"), value: "12"),
-                               transactionIdButton: Button(title: "transactionId", icon: .styledImage(identifier: "icon-search"), action: { }))
-        } .fixedSize()
-            .inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)
+                               quantity: InfoData(icon: .system(name: "star"), value: "12"),
+                               transactionIDButton: Button(title: "transactionId", icon: .system(name: "star"), action: { }))
+        }
+        .fixedSize()
+        .inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)
     }
 }
 #endif

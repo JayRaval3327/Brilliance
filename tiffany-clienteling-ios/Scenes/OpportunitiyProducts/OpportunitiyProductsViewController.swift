@@ -21,9 +21,12 @@ final class OpportunitiyProductsViewController: StylableViewController<Opportuni
     private var cancellables = Set<AnyCancellable>()
     
     private enum Labels {
-        static let saveTitle = MKLocalizedString("opportunity.product.navigationBar.trailing.save.title", comment: "")
-        static let cancelTitle = MKLocalizedString("opportunity.product.navigationBar.trailing.cancel.title", comment: "")
-        static let title = MKLocalizedString("opportunity.product.navigationBar.title", comment: "")
+        static let saveTitle = MKLocalizedStringEnglishFallBack("opportunity.product.navigationBar.trailing.save.title",
+                                                                comment: "The save button title of the opportunity products page")
+        static let cancelTitle = MKLocalizedStringEnglishFallBack("opportunity.product.navigationBar.trailing.cancel.title",
+                                                                  comment: "The cancel button title of the opportunity products page")
+        static let title = MKLocalizedStringEnglishFallBack("opportunity.product.navigationBar.title",
+                                                            comment: "The title of the opportunity products  page")
     }
 
     override func viewDidLoad() {
@@ -32,6 +35,7 @@ final class OpportunitiyProductsViewController: StylableViewController<Opportuni
         configureLeadingBarButtons()
         configureTrailingBarButtons()
         self.configureSwipeToDismiss()
+        self.viewModel.logViewAnalytics()
     }
 	
     private func configureSwipeToDismiss() {

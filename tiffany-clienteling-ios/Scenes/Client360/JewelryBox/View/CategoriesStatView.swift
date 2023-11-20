@@ -7,6 +7,7 @@
 
 import SwiftUI
 import StylableSwiftUI
+import MaisonKitUI
 
 /// A view to show an array of categories
 struct CategoriesStatView: View {
@@ -78,7 +79,7 @@ struct CategoryDetailStatView: View {
 
 struct CategoriesStatView_Previews: PreviewProvider {
     static var previews: some View {
-        CategoriesStatView(items: [.init(color: .red, title: "sad", subtitle: "asda", style: .leading)])
+        CategoriesStatView(items: [.init(color: .red, title: "Title", subtitle: "Subtitle", style: .leading)])
             .environmentObject(Stylist.create())
     }
 }

@@ -9,6 +9,12 @@ import Foundation
 import MaisonKit
 import MaisonKitUI
 
+extension Array where Element == ResourceFieldChange {
+    static func createChanges(from data: [String: Any?], removeIfEmpty: Bool = false) -> [ResourceFieldChange] {
+        return ResourceFieldChange.createChanges(from: data, removeIfEmpty: removeIfEmpty)
+    }
+}
+
 extension ResourceFieldChange {
 
     static let defaultBirthdayYear = 1901

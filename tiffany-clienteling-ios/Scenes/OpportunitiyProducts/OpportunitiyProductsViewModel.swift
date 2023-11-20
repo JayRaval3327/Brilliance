@@ -51,6 +51,10 @@ final class OpportunitiyProductsViewModel: ObservableObject {
         self.onCancel()
     }
     
+    func logViewAnalytics() {
+        Analytics.log(OpportunitiyProductViewedEvent())
+    }
+    
     func presentAddProductScreen() {
         self.router.presentAddProductScreen(opportunityId: self.opportunityID) { [weak self] product in
             if let product {

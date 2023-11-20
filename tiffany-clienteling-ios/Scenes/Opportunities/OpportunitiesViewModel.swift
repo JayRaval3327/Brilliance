@@ -31,6 +31,10 @@ final class OpportunitiesViewModel: ObservableObject {
         self.clientId = clientId
     }
     
+    func logViewAnalytics() {
+        Analytics.log(OpportunitiesViewedEvent())
+    }
+    
     func presentNewOpportunityForm() {
         self.router.presentCreateNewOpportunityScreen(clientId: clientId) {[weak self] opportunityID in
             guard let self = self else { return }

@@ -18,7 +18,7 @@ final class OpportunityDetailsViewController: StylableViewController<Opportunity
     }
     
     private enum Labels {
-        static let title = MKLocalizedString("opportunities.details.title", comment: "")
+        static let title = MKLocalizedString("opportunities.details.title", comment: "The navigation bar title for the opportunity details page")
     }
     
     private var task: Task<Void, Never>?
@@ -36,6 +36,7 @@ final class OpportunityDetailsViewController: StylableViewController<Opportunity
         self.title = Labels.title
         viewModel.fetchForm()
         viewModel.fetchProducts()
+        self.viewModel.logViewAnalytics()
     }
     
     private func buildStylistIdentifier(identifier: String) -> StylistIdentifier {

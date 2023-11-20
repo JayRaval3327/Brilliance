@@ -32,18 +32,11 @@ public struct ColorRange: View {
         StylableGroup("color") {
             HStack(spacing: 5) {
                 ForEach(0..<self.availableColors.prefix(self.numberOfItemsToDisplay).count, id: \.self) { index in
-                    StylableGroup("color-item") {
-                        self.availableColors[index].makeBody()
-                            .frame(width: 16, height: 16)
-                            .style("background")
-                            .eraseToAnyView()
-                    }
+                    self.availableColors[index].makeBody()
                 }
                 if self.availableColors.count > self.numberOfItemsToDisplay {
-                    StylableGroup("info") {
-                        Text.title(String(format: self.additionalItemsFormat,
-                                          "\(self.availableColors.count - self.numberOfItemsToDisplay)"))
-                    }
+                    Info(infoValue: String(format: self.additionalItemsFormat,
+                                       "\(self.availableColors.count - self.numberOfItemsToDisplay)"))
                 }
             }
         }

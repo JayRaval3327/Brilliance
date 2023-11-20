@@ -30,5 +30,6 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
             self?.viewModel.presentNewOpportunityForm()
         }))
         viewModel.getOpportunities()
+        self.viewModel.logViewAnalytics()
     }
 }

@@ -46,9 +46,10 @@ public struct Progress: View {
 #if DEBUG
 struct Progress_Previews: PreviewProvider {
     static var previews: some View {
-        Group {
+        VStack {
             Progress(maximumScore: 10, score: 5)
             Progress(maximumScore: 5, score: 5)
+            Progress(maximumScore: 10, score: 5, variant: "5")
         }
         .fixedSize()
         .inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)

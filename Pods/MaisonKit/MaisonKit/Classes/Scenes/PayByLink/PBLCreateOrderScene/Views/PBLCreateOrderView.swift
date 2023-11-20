@@ -3,7 +3,7 @@
 import SwiftUI
 import StylableSwiftUI
 
-public struct PBLCreateOrderView: View {
+struct PBLCreateOrderView: View {
 
     private enum Labels {
         static let orderOptionsSectionTitle = MKLocalizedString("pay-by-link.create-order.order-options.title",
@@ -25,11 +25,11 @@ public struct PBLCreateOrderView: View {
     @Environment(\.isModalPresentationStyle) private var isPresentedModally
     @ObservedObject private var viewModel: PBLCreateOrderViewModel
 
-    public init(viewModel: PBLCreateOrderViewModel) {
+    init(viewModel: PBLCreateOrderViewModel) {
         self.viewModel = viewModel
     }
 
-    public var body: some View {
+    var body: some View {
         ScrollView {
             VStack(spacing: 0) {
                 EditableOrderProductsView(productData: self.$viewModel.payByLinkData.products,

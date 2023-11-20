@@ -1248,6 +1248,36 @@
 "tab.settings.title" = "Settings";
 /* The tab icon title for Tasks */
 "tab.tasks.title" = "Tasks";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.close.title" = "Close";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.complete.title" = "Complete";
+/* The advisor name when it's the connected advisor for putting inside bottom message in the task details scene. */
+"task-details.client-advisor.you.title" = "you";
+/* The message to show for a closed task in the bottom of the task details scene. The first placeholder is the closed date. The second placeholder is the client advisor. */
+"task-details.closed-date.message" = "Closed on %1$@ by %2$@.";
+/* The status title for closed task in the task details scene */
+"task-details.closed-status.title" = "Closed";
+/* The message to show for a completed task in the bottom of the task details scene. The first placeholder is the completed date. The second placeholder is the client advisor. */
+"task-details.completed-date.message" = "Completed on %1$@ by %2$@.";
+/* The status title for completed task in the task details scene */
+"task-details.completed-status.title" = "Completed";
+/* The message to show for an open task. The placeholder is the due date. */
+"task-details.due-date.message" = "Due on %1$@";
+/* The due date value to show for an open task. The placeholder is the due date coming days (today/tomorrow/in X days) */
+"task-details.due-date.value" = "(%@)";
+/* The title of the details field in the task details scene */
+"task-details.field.details.title" = "Details";
+/* The placeholder of the notes field in the task details scene */
+"task-details.field.notes.placeholder" = "Tap to add notes";
+/* The title of the notes field in the task details scene */
+"task-details.field.notes.title" = "Notes";
+/* The title to show in the navigation bar for the task details scene */
+"task-details.navigationBar.title" = "Task Detail";
+/* The message to show for an open task. The placeholder is the client advisor. */
+"task-details.open-task.message" = "This task is assigned to %1$@.";
+/* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
+"task-details.task-due-date.value.in-coming-days.title" = "in %d days";
 /* TThe subtitle for the empty view in the tasks scene */
 "tasks.empty.subtitle" = "It seems there are no tasks";
 /* The title for the empty view in the tasks scene */
@@ -1266,10 +1296,24 @@
 "tasks.tabs.archive.title" = "Archive";
 /* The ongoing tab title in the tasks scene */
 "tasks.tabs.ongoing.title" = "Ongoing";
+/* The due date value for an overdue open task in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.overdue.title" = "Overdue";
+/* The due date value of an open task for today in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.today.title" = "Today";
+/* The due date value of an open task for tomorrow in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.tomorrow.title" = "Tomorrow";
+/* The label in a upper right corner of a Task when it's archived and closed */
+"tasks.task-row.archived.closed" = "Closed";
+/* The label in a upper right corner of a Task when it's archived and completed */
+"tasks.task-row.archived.completed" = "Completed";
 /* The client title for task row in the tasks scene */
 "tasks.task-row.client.title" = "Client:";
-/* The due date title for task row in the tasks scene */
-"tasks.task-row.due-date.title" = "Due:";
+/* The due date title for ongoing tasks row in the tasks scene */
+"tasks.task-row.info-label.due.title" = "Due:";
+/* The closed date title for archived closed tasks row in the tasks scene */
+"tasks.task-row.tag.close.title" = "Closed:";
+/* The completed date title for archived completed tasks row in the tasks scene */
+"tasks.task-row.tag.completed.title" = "Completed:";
 /* Empty view subtitle when there are no templates */
 "template-selection.empty.subtitle" = "It seems there are no templates for this language.";
 /* Empty view title when there are no templates */

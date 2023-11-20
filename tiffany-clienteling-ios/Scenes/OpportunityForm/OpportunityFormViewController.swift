@@ -12,11 +12,15 @@ import Combine
 final class OpportunityFormViewController: StylableViewController<OpportunityFormView> {
     
     private enum Labels {
-        static let title = MKLocalizedString("opportunity.form.title", comment: "")
-        static let editTitle = MKLocalizedString("opportunity.form.edit.title", comment: "")
-        static let saveButtonTitle = MKLocalizedString("opportunity.form.navigationBar.trailing.save.title", comment: "")
-        static let canceButtonlTitle = MKLocalizedString("opportunity.form.navigationBar.leading.title", comment: "")
-        static let nextTitle = MKLocalizedString("opportunity.form.navigationBar.trailing.next.title", comment: "")
+        static let title = MKLocalizedString("opportunity.form.title", comment: "The title of the navigation bar in the opportunity form page")
+        static let editTitle = MKLocalizedString("opportunity.form.edit.title",
+                                                 comment: "The edit button title of the navigation bar in the opportunity form page")
+        static let saveButtonTitle = MKLocalizedString("opportunity.form.navigationBar.trailing.save.title",
+                                                       comment: "The save button title of the navigation bar in the opportunity form page")
+        static let canceButtonlTitle = MKLocalizedString("opportunity.form.navigationBar.leading.title", 
+                                                         comment: "The cancel button title of the navigation bar in the opportunity form page")
+        static let nextTitle = MKLocalizedString("opportunity.form.navigationBar.trailing.next.title",
+                                                 comment: "The next button title of the navigation bar in the opportunity form page")
     }
     
     var viewModel: OpportunityFormViewModel! {
@@ -44,6 +48,7 @@ final class OpportunityFormViewController: StylableViewController<OpportunityFor
 //        if presentingViewController != nil {
             self.configureLeadingBarButton()
 //        }
+        self.viewModel.logViewAnalytics()
     }
     
     private func configureLeadingBarButton() {

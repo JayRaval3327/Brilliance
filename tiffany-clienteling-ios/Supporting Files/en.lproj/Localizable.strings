@@ -44,8 +44,8 @@
 "jewelry.filter.button.cancel.title" = "Cancel";
 /* Cancel button shown in the navigation bar of the notes and preferences form screen */
 "notes-and-preferences.form.navigation-bar.cancel.title" = "Cancel";
+/* The cancel button title of the navigation bar in the opportunity form page */
 "opportunity.form.navigationBar.leading.title" = "Cancel";
-
 /* Title for the navigation bar button that cancel the asset selection */
 "outreach.asset-selection.navigationBar.leading.title" = "Cancel";
 /* Title for the navigation bar button that cancel the template selection */
@@ -98,8 +98,8 @@
 "add-product.scan.product.sku.title" = "Don't know the SKU?";
 /* Title of the edit product button */
 "opprtunity-details.edit.product.button.title" = "Edit";
+/* The edit button title of the navigation bar in the opportunity form page */
 "opportunity.form.edit.title" = "Edit Opportunity";
-
 /* Title shown in the navigation bar of the notes and preferences form screen */
 "notes-and-preferences.form.navigation-bar.title" = "Edit Preference";
 /* Placeholder for appointment form store field */
@@ -148,14 +148,14 @@
 "list.form-field.selected-clients.title" = "list.form-field.selected-clients.title";
 /* The title for the personal client lists section */
 "client-lists.sections.personal.title" = "My Lists";
+/* The title of the navigation bar in the opportunity form page */
 "opportunity.form.title" = "New Opportunity";
-
 /* The newsletter subtitle */
 "client-list.subtitle.newsletter" = "Newsletter";
 /* The title for the next button of the add product screen */
 "add-product.navigationBar.trailing.next.title" = "Next";
+/* The next button title of the navigation bar in the opportunity form page */
 "opportunity.form.navigationBar.trailing.next.title" = "Next";
-
 /* Title for the navigation bar button that moves from asset selection to instructions page */
 "outreach.asset-selection.navigationBar.trailing.title" = "Next";
 /* Button for navigation bar in outreach 'Next' */
@@ -188,18 +188,18 @@
 "client360.actions.opportunities.title" = "Add Opportunity";
 /* The title of the opportunities navigation title */
 "opportunities.title" = "Opportunities";
+/* The title of the opportunities tab */
 "tab.opportunities.title" = "Opportunities";
-
+/* The navigation bar title for the opportunity details page */
 "opportunities.details.title" = "Opportunities Details";
-
 /* The subtitle to show for empty attribute items in opportunity screen */
 "opportunity.empty.subtitle" = "Opportunities will appear here when you add them to this client";
 /* Title for the opportunity filter type */
 "client360.timeline.filters.opportunity.title" = "Opportunity";
 /* Prefix for the opportunity item's title in timeline */
 "client360.timeline.opportunity-item" = "Opportunity";
+/* The title of the opportunity products  page */
 "opportunity.product.navigationBar.title" = "Opportunity Products";
-
 /* Text to show when the product failed to add in the opportunity */
 "opprtunity.product.fail" = "opprtunity.product.fail";
 /* The outreach template subtitle */
@@ -268,8 +268,8 @@
 "add-product.navigationBar.trailing.save.title" = "Save";
 /* The title of the save button when creating/editing a preferences */
 "notes-and-preferences.form.navigation-bar.trailing.save" = "Save";
+/* The save button title of the navigation bar in the opportunity form page */
 "opportunity.form.navigationBar.trailing.save.title" = "Save";
-
 "opportunity.product.navigationBar.trailing.save.title" = "Save";
 
 /* The title for the scan button */
@@ -378,13 +378,13 @@
 "jewelry-box.empty-stats.title" = "Jewelry Box Data is currently empty";
 /* The text to show on the sort button in jewelry box */
 "jewelry-box.toolbar.filter.title" = "Filter";
+/* The cancel button title of the opportunity products page */
 "opportunity.product.navigationBar.trailing.cancel.title" = "Cancel";
-
 /* The place holder of the select reason instruction text */
 "outreach.reasons.placeholder" = "Select Reason";
+/* The add button title of the product details page when viewing a product of an opportunity */
 "product-details.navigationBar.trailing.add.title" = "Add";
-
+/* The title of the product details page when viewing a product of an opportunity */
 "product-details.title" = "Product Details";
-
 /* Text to show when the sku search fails */
 "product.sku.search.fail" = "Product Not Found";

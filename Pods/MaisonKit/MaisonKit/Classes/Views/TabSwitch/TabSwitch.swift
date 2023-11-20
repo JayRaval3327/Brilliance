@@ -30,6 +30,8 @@ struct TabSwitch: View {
                               onTap: {
                         self.selectedTabID = tab.id
                     })
+                    .accessibilityIdentifier("tasks_tab_\(tab.id)")
+
                 }.padding(1)
             }.style("background")
         }

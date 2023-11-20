@@ -83,29 +83,20 @@ extension ReleaseType {
     
     var scheme: String {
         switch self {
-        case .dev, .staff:
-            return "Dev"
-        case .qa:
-            return "Staging"
-        case .preprod:
-            return "PreProd"
-        case .prod:
-            return "Prod"
+        case .dev, .staff: "Dev"
+        case .qa: "Staging"
+        case .preprod: "PreProd"
+        case .prod: "Prod"
         }
     }
     
     var releaseConfiguration: String {
         switch self {
-        case .dev:
-            return "Dev Release"
-        case .staff:
-            return "Dev Staff Release"
-        case .qa:
-            return "Staging Release"
-        case .prod:
-            return "Release"
-        default:
-            return ""
+        case .dev: "Dev Release"
+        case .staff: "Dev Staff Release"
+        case .qa: "Staging Release"
+        case .prod: "Release"
+        default: ""
         }
     }
     
@@ -137,13 +128,12 @@ class Fastfile: LaneFile {
             "FIREBASE_TOKEN": Constants.firebaseCLIToken
         ]))
     }
-    var releaseToFB: Bool = true
+
     func createReleaseLane(withOptions options: [String: String]?) {
         let selection = prompt(text: "Choose options:\n1.Dev\n2.Staff\n3.QA\n4.Prod")
         let index = Int(selection)!
         let types: [ReleaseType] = [.dev, .staff, .qa, .prod]
-        self.releaseToFB = prompt(text: "Release to Firebase?", boolean: true) == "y"
-        executeLane(options: options, releaseType: types[index - 1])
+        self.executeLane(options: options, releaseType: types[index - 1])
     }
     
     func releaseLane(withOptions options: [String: String]?) {
@@ -174,10 +164,15 @@ class Fastfile: LaneFile {
     }
     // MARK: - QA Release Lane
     func qaLane(withOptions options: [String: String]?) {
-        desc("Push a new dev version")
+        desc("Push a new qa version")
         executeLane(options: options, releaseType: .qa)
     }
 
+    // MARK: - QA Release Lane
+    func prodLane(withOptions options: [String: String]?) {
+        desc("Push a new prod version")
+        executeLane(options: options, releaseType: .prod)
+    }
 
     // MARK: - Staff Release Lane
     func staffLane(withOptions options: [String: String]?) {
@@ -211,7 +206,7 @@ class Fastfile: LaneFile {
         buildApp(for: releaseType, version: appVersion)
         notification(title: "Finished Building Brilliance \(releaseType.scheme)",
                      message: "uploading to Fireabse")
-        if self.releaseToFB {
+        if (options?["firebase"] as? Bool) ?? true {
             firebaseAppDistribution(app: releaseType.appId,
                                     groups: .userDefined(["testers"].joined(separator: ", ")),
                                     releaseNotes: .userDefined(releaseNotes))

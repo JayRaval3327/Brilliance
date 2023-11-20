@@ -98,6 +98,10 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         }
     }
     
+    func logViewAnalytics() {
+        Analytics.log(OpportunitiyFormViewedEvent())
+    }
+    
     func save(opportunityID: String) {
         self.adapter.updateOpportunities(for: self.clientId)
         self.onDone(.save(opportunityID: opportunityID))

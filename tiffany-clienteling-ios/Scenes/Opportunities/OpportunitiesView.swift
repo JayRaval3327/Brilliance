@@ -20,6 +20,8 @@ struct OpportunitiesView: View {
                                                                    comment: "The subtitle to show for empty attribute items in opportunity screen")
         static let opportunityEmptyButtonTitle = MKLocalizedString("opportunity.empty.button.title",
                                                                    comment: "The title of the button when the empty view is shown in a list")
+        static let retryButtonTitle = MKLocalizedString("general.error.button.retry.title",
+                                                        comment: "The default retry button title")
     }
     
     init(viewModel: OpportunitiesViewModel) {
@@ -38,6 +40,7 @@ struct OpportunitiesView: View {
             .setLoadingView { displayable in
                 self.buildOpportunityList(opportunities: displayable ?? .loading)
             }
+            .setErroredAction(ButtonData(label: Labels.retryButtonTitle, action: self.viewModel.getOpportunities))
             .buildContent(self.buildOpportunityList)
             .padding(.top)
     }

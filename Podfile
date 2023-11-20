@@ -14,6 +14,7 @@ def default_pods
   pod 'Firebase/Crashlytics' # We track the app crashes on firebase crashlytics
   pod 'Moya/Combine', :git => 'https://github.com/lvmh-clienteling/moya.git', :branch => 'master' # Auto-generating networking uses Moya
   pod 'LVMHMoyaPlugins'
+#  pod 'StylableSwiftUI/Animated' # For styling the app using sketch files
 end
 
 target 'tiffany-clienteling-ios' do
@@ -73,7 +74,11 @@ post_install do |installer_representation|
       end
     end
   end
-
+  
+  project.build_configurations.each do |config|
+      config.build_settings['CODE_SIGNING_REQUIRED'] = "NO"
+      config.build_settings['CODE_SIGNING_ALLOWED'] = "NO"
+  end
   #Xcode beta 8 has this issue: Error 'DT_TOOLCHAIN_DIR cannot be used to evaluate LIBRARY_SEARCH_PATHS, use TOOLCHAIN_DIR instead' in Xcode 15 beta 5, so that's what is being done here.
   project.targets.each do |target|
       target.build_configurations.each do |config|
