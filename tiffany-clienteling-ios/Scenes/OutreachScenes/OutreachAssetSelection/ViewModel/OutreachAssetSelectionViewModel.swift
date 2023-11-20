@@ -69,6 +69,10 @@ final class OutreachAssetSelectionViewModel: ObservableObject {
         self.selectedAssetId = item.id
     }
     
+    func logViewAnalytics() {
+        Analytics.log(OutreachAssetSelectionViewedEvent())
+    }
+    
     func didTapNext() {
         guard let displayable = self.assets.value,
               let selectedAsset = displayable.assets.first(where: self.isItemSelected) else {

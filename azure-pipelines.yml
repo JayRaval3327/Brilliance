@@ -12,6 +12,7 @@ trigger:
 
 variables:
   - group: ios-${{ variables['Build.SourceBranchName'] }}
+  - group: Firebase
   - name: Name
     value: initialValue2
   - name: sdk
@@ -83,19 +84,20 @@ steps:
 - task: CmdLine@2
   inputs:
     script: 'git config --global --remove-section url."https://$(GitHubToken)@github.com/"'
+
 # Install Firebase tools
-#- task: CmdLine@2
-#  displayName: 'Install Firebase Tools'
-#  inputs:
-#    script: 'curl -sL firebase.tools | bash'
-#    workingDirectory: '$(build.ToolsDirectory)'
-#
-#- task: CmdLine@2
-#  displayName: 'Deploy IPA to Firebase'
-#  inputs:
-#    script: |
-#      firebase appdistribution:distribute *.ipa \
-#      --app "$(APP_ID)" \
-#      --token "$(FIREBASE_TOKEN)" \
-#      --release-notes "From Azure Devops"
-#    workingDirectory: '$(build.buildDirectory)/output/$(sdk)/${{ parameters.configuration }}'
+- task: CmdLine@2
+  displayName: 'Install Firebase Tools'
+  inputs:
+    script: 'curl -sL firebase.tools | bash'
+    workingDirectory: '$(Agent.ToolsDirectory)'
+
+- task: CmdLine@2
+  displayName: 'Deploy IPA to Firebase'
+  inputs:
+    script: |
+      firebase appdistribution:distribute *.ipa \
+      --app "$(appId)" \
+      --token "$(FIREBASE_TOKEN)" \
+      --release-notes "$BUILD_SOURCEVERSIONMESSAGE"
+    workingDirectory: '$(agent.buildDirectory)/output/$(sdk)/${{ parameters.configuration }}'

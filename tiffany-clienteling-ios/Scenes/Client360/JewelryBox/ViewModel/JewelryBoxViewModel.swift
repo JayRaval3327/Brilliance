@@ -68,11 +68,7 @@ final class JewelryBoxViewModel: ObservableObject {
             self.stats = .failed(ErrorDisplayable(error))
         }
     }
-    
-    func logViewAnalytics() {
-        Analytics.log(JewelryBoxViewedEvent())
-    }
-    
+
     func fetchAllData() {
         self.fetchTask = Task {
             await self.fetchData()
