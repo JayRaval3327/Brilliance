@@ -12,6 +12,7 @@ trigger:
 
 variables:
   - group: ios-${{ variables['Build.SourceBranchName'] }}
+  - group: Firebase
   - name: Name
     value: initialValue2
   - name: sdk
@@ -98,4 +99,4 @@ steps:
       --app "$(appId)" \
       --token "$(FIREBASE_TOKEN)" \
       --release-notes "$BUILD_SOURCEVERSIONMESSAGE"
-    workingDirectory: '$(Build.ArtifactStagingDirectory)'
+    workingDirectory: '$(agent.buildDirectory)/drop/$(sdk)/$(configuration)'
