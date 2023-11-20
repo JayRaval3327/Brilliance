@@ -98,4 +98,4 @@ steps:
       --app "$(appId)" \
       --token "$(FIREBASE_TOKEN)" \
       --release-notes "$BUILD_SOURCEVERSIONMESSAGE"
-    workingDirectory: '$(agent.buildDirectory)/output/$(sdk)/${{ parameters.configuration }}'
+    workingDirectory: '$(Build.ArtifactStagingDirectory)'
