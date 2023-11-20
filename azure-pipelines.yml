@@ -12,7 +12,6 @@ trigger:
 
 variables:
   - group: ios-${{ variables['Build.SourceBranchName'] }}
-  - group: Firebase
   - name: Name
     value: initialValue2
   - name: sdk
