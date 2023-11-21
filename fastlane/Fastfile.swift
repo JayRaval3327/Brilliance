@@ -119,6 +119,9 @@ extension ReleaseType {
         return [dev, prod, staff, qa].map(\.rawValue).joined(separator: ", ")
     }
 }
+extension ReleaseType: Selectionable {
+    var optionDescription: String { self.releaseConfiguration }
+}
 
 class Fastfile: LaneFile {
     
@@ -130,11 +133,22 @@ class Fastfile: LaneFile {
     }
 
     func createReleaseLane(withOptions options: [String: String]?) {
-        let selection = prompt(text: "Choose options:\n1.Dev\n2.Staff\n3.QA\n4.Prod")
-        let index = Int(selection)!
-        let types: [ReleaseType] = [.dev, .staff, .qa, .prod]
-        self.executeLane(options: options, releaseType: types[index - 1])
+        let type: ReleaseType = self.selectOption(options: [.dev, .staff, .qa, .prod], title: "Choose configuration")
+        self.executeLane(options: options, releaseType: type)
     }
+    
+    func selectOption<Option: Selectionable>(options: [Option], title: String = "Choose Options:") -> Option {
+        var index = 1
+        let breakLine = "\n"
+        let promptText = title + breakLine + options.reduce(into: "") { text, option in
+            text += "\(index). \(option.optionDescription)" + breakLine
+            index += 1
+        }
+        let selection = prompt(text: promptText)
+        let selectedIndex = Int(selection)!
+        return options[selectedIndex - 1]
+    }
+
     
     func releaseLane(withOptions options: [String: String]?) {
         desc("Release Lane")
@@ -278,4 +292,8 @@ class Fastfile: LaneFile {
         }
         return releaseNotes
     }
+}
+
+protocol Selectionable {
+    var optionDescription: String { get }
 }
