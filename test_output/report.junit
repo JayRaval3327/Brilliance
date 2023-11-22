@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="4" failures="0">
+    <testsuite name="tiffany-clienteling-iosTests" tests="4" failures="0" skipped="0" time="0.00784909725189209">
+        <properties>
+          <property name="Configuration" value="Configuration 1"/>
+        </properties>
+        <testcase classname="OutreachAssetSelectionViewModelTests" name="testOnDoneReturnsTheRightSelectedAsset()" time="0.006625056266784668">
+        </testcase>
+        <testcase classname="OutreachAssetSelectionViewModelTests" name="testWhenNoneSelectedReturnsEmptyArray()" time="0.00046896934509277344">
+        </testcase>
+        <testcase classname="OutreachAssetSelectionViewModelTests" name="testWhenSelectedCheckboxReturnsEmptyArray()" time="0.0004570484161376953">
+        </testcase>
+        <testcase classname="SMSOutreachComposerTests" name="testExample()" time="0.0002980232238769531">
+        </testcase>
+    </testsuite>
+</testsuites>

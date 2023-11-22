@@ -6,11 +6,10 @@
 //
 
 import XCTest
-//import tiffany_clienteling_ios
-@testable import tiffany_clienteling_ios
 import MaisonKit
 import Combine
 import Biodag
+@testable import tiffany_clienteling_ios
 
 final class StubAssetSelectionAdapter: AssetSelectionAdapter {
     var _getAssetLibrary: () -> AnyPublisher<Result<tiffany_clienteling_ios.AssetsDisplayable, MaisonKit.ErrorDisplayable>, Error> = {
@@ -22,10 +21,10 @@ final class StubAssetSelectionAdapter: AssetSelectionAdapter {
     }
 }
 
-
 final class OutreachAssetSelectionViewModelTests: XCTestCase {
-
+    
     var adapter: StubAssetSelectionAdapter!
+    
     override func setUpWithError() throws {
         self.adapter = StubAssetSelectionAdapter()
         let dependencies = DependencyResolver {
@@ -35,29 +34,52 @@ final class OutreachAssetSelectionViewModelTests: XCTestCase {
     }
     
     override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
         self.adapter = nil
     }
-
-    func testDidSelectAsset() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // Any test you write for XCTest can be annotated as throws and async.
-        // Mark your test throws to produce an unexpected failure when your test encounters an uncaught error.
-        // Mark your test async to allow awaiting for asynchronous code to complete. Check the results with assertions afterwards.
-//        let assetURL = URL(string: "https://example.com")
-//        self.adapter._getAssetLibrary = { return Just(.success(.init(assets: [], selectedAssetsIds: []))).setFailureType(to: Error.self).eraseToAnyPublisher() }
-//        let viewModel = OutreachAssetSelectionViewModel { url in
-//            XCTAssertEqual(url, <#T##expression2: Equatable##Equatable#>, <#T##message: String##String#>)
-//        }
-//        viewModel.didSelect(item: .init(id: UUID().uuidString, asset: .image(source: .url(assetURL))))
-    }
-
-    func testPerformanceExample() throws {
-        // This is an example of a performance test case.
-        self.measure {
-            // Put the code you want to measure the time of here.
+    
+    func testOnDoneReturnsTheRightSelectedAsset() throws {
+        let assetURL = URL(string: "https://example.com")!
+        let asset = AssetsItem(id: UUID().uuidString, asset: .image(source: .url(assetURL)))
+        self.adapter._getAssetLibrary = {
+            return TestsUtils.createPublisher(resolved: AssetsDisplayable(assets: [asset], selectedAssetsIds: []))
         }
+        let viewModel = OutreachAssetSelectionViewModel(onDone: { selectedAssets in
+            guard let selectedAssetURL = selectedAssets.first?.assetURL else {
+                XCTFail("Asset should not be `nil`")
+                return
+            }
+            XCTAssertEqual(selectedAssetURL, assetURL)
+        })
+        viewModel.fetchAssets()
+        viewModel.didSelect(item: asset)
+        viewModel.didTapNext()
     }
-
+    
+    func testWhenNoneSelectedReturnsEmptyArray() throws {
+        let assetURL = URL(string: "https://example.com")!
+        let asset = AssetsItem(id: UUID().uuidString, asset: .image(source: .url(assetURL)))
+        self.adapter._getAssetLibrary = {
+            return TestsUtils.createPublisher(resolved: AssetsDisplayable(assets: [asset], selectedAssetsIds: []))
+        }
+        let viewModel = OutreachAssetSelectionViewModel(onDone: { selectedAssets in
+            XCTAssertTrue(selectedAssets.isEmpty)
+        })
+        viewModel.fetchAssets()
+        viewModel.didTapNext()
+    }
+    
+    func testWhenSelectedCheckboxReturnsEmptyArray() throws {
+        let assetURL = URL(string: "https://example.com")!
+        let asset = AssetsItem(id: UUID().uuidString, asset: .image(source: .url(assetURL)))
+        self.adapter._getAssetLibrary = {
+            return TestsUtils.createPublisher(resolved: AssetsDisplayable(assets: [asset], selectedAssetsIds: []))
+        }
+        let viewModel = OutreachAssetSelectionViewModel(onDone: { selectedAssets in
+            XCTAssertTrue(selectedAssets.isEmpty)
+        })
+        viewModel.fetchAssets()
+        viewModel.didSelect(item: asset)
+        viewModel.assetsToggledOff = true
+        viewModel.didTapNext()
+    }
 }

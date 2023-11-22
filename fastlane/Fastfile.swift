@@ -200,7 +200,6 @@ class Fastfile: LaneFile {
             for: releaseType
         )
         let appVersion = getVersionNumber()
-        let build = getBuildNumber()
         echo(message: "version number: \(appVersion)")
         notification(title: appVersion,message: "Version number updated, starting building")
         buildApp(for: releaseType, version: appVersion)
@@ -212,15 +211,14 @@ class Fastfile: LaneFile {
                                     releaseNotes: .userDefined(releaseNotes))
             notification(message: "uploaded IPA to Firebase")
         }
-        pushGit(type: releaseType, version: appVersion, build: build)
+        pushGit(type: releaseType, version: appVersion)
     }
     
     func addVersionTagLane(withOptions options: [String: String]?) {
         let title = prompt(text: "provide tag title")
         let commitMessage = prompt(text: "Provide commite message")
         let appVersion = getVersionNumber()
-        let build = getBuildNumber()
-        pushGit(title: title, commitMessage: commitMessage, version: appVersion, build: build)
+        pushGit(title: title, commitMessage: commitMessage, version: appVersion)
     }
     
     func lintLane(withOptions options: [String: String]?) {
@@ -242,8 +240,8 @@ class Fastfile: LaneFile {
     /// - Parameters:
     ///   - type: the type of release (target)
     ///   - version: the new release version
-    func pushGit(type: ReleaseType, version: String, build: String) {
-        self.pushGit(title: type.rawValue, commitMessage: type.commitMessage, version: version, build: build)
+    func pushGit(type: ReleaseType, version: String) {
+        self.pushGit(title: type.rawValue, commitMessage: type.commitMessage, version: version)
     }
     
     
@@ -253,10 +251,10 @@ class Fastfile: LaneFile {
     ///   - commitMessage: the message of the commit
     ///   - version: version
     ///   - build: build
-    func pushGit(title: String, commitMessage: String? = nil, version: String, build: String) {
+    func pushGit(title: String, commitMessage: String? = nil, version: String) {
         gitCommit(path: ["."], message: commitMessage ?? "")
         pushToGitRemote()
-        addGitTag(tag: .userDefined(String(format: "release_%@_%@_build_%@", title, version, build)))
+        addGitTag(tag: .userDefined(String(format: "release_%@_%@", title, version)))
         pushGitTags()
     }
     
@@ -278,5 +276,19 @@ class Fastfile: LaneFile {
                                               buildConfigurationName: .userDefined(releaseType.releaseConfiguration))
         }
         return releaseNotes
+    }
+    
+    func testsLane(withOptions options: [String: String]?) {
+        runTests(workspace: .userDefined(Constants.XCWorkspaceName),
+                 scheme: "Dev",
+                 devices: .userDefined(["iPhone 14"]),
+                 prelaunchSimulator: .userDefined(true),
+                 testplan: "Brilliance Dev",
+                 clean: true
+        )
+    }
+
+    func runSwiftlintLane(withOptions options: [String: String]?) {
+        
     }
 }
