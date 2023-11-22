@@ -44,8 +44,8 @@ extension NetworkAdapter: AppointmentsAdapter {
     func getAvailableSlots(storeID: String,
                            serviceID: String,
                            advisorID: String?) -> AnyPublisher<Result<[Date: CalendarSlotsDisplayable], ErrorDisplayable>, Error> {
-        return self.networking.getAppointmentsV2AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .now),
-                                                                      endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .month, value: 3, to: Date())!))
+        return self.networking.getAppointmentsV2AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .yesterday),
+                                                                      endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .month, value: 3, to: .now)!))
         .unwrapDefaultSuccessResponse()
         .mapToResultViewModel { timeslots in
             let slotsArray = timeslots.timeslots
