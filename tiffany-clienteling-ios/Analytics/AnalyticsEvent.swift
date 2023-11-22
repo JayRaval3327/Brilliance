@@ -7,6 +7,7 @@
 
 import Foundation
 import MaisonKit
+import MessageUI
 
 struct JewelryBoxViewedEvent: EventType {
     func name(for provider: MaisonKit.ProviderType) -> String? {
@@ -75,8 +76,12 @@ struct LanguageSelectionViewedEvent: EventType {
 }
 
 struct SMSComposerViewedEvent: EventType {
+    let finishResult: MessageComposeResult
     func name(for provider: ProviderType) -> String? {
-        return "smsComposerViewed"
+        return "smsSentEvent"
+    }
+    func parameters(for provider: ProviderType) -> [String : Any]? {
+        ["result": self.finishResult]
     }
 }
 

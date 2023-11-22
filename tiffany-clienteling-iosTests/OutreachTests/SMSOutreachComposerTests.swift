@@ -1,14 +1,13 @@
 //
-//  tiffany_clienteling_iosTests.swift
+//  SMSOutreachComposerTests.swift
 //  tiffany-clienteling-iosTests
 //
-//  Created by Yona Harel on 27/04/2023.
+//  Created by Yona Harel on 22/11/2023.
 //
 
 import XCTest
-@testable import tiffany_clienteling_ios
 
-final class tiffany_clienteling_iosTests: XCTestCase {
+final class SMSOutreachComposerTests: XCTestCase {
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.

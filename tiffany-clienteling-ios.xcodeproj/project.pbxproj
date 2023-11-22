@@ -1434,7 +1434,6 @@
 		F286E9EE2A08E8280027F965 /* Publisher+Async.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9EA2A08E8280027F965 /* Publisher+Async.swift */; };
 		F286E9EF2A08E8280027F965 /* Collection+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F286E9EB2A08E8280027F965 /* Collection+Extensions.swift */; };
 		F28C3A5D270988FEB04F7EB3 /* ProductSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBF767D06703DEDC75AA8290 /* ProductSummary.swift */; };
-		F28F375929FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F375829FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift */; };
 		F28F376329FACE4E00CF9D78 /* tiffany_clienteling_iosUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F376229FACE4E00CF9D78 /* tiffany_clienteling_iosUITests.swift */; };
 		F28F376529FACE4E00CF9D78 /* tiffany_clienteling_iosUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28F376429FACE4E00CF9D78 /* tiffany_clienteling_iosUITestsLaunchTests.swift */; };
 		F28F404529FAD61C00CF9D78 /* is-css.css in Resources */ = {isa = PBXBuildFile; fileRef = F28F3D6229FAD61B00CF9D78 /* is-css.css */; };
@@ -1544,6 +1543,8 @@
 		F2CC81D32A2F51AE0030DC17 /* NotesAndPreferencesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CC81CF2A2F51AE0030DC17 /* NotesAndPreferencesViewModel.swift */; };
 		F2CF5E59FDB824EB257A1780 /* JSONDecoder+Date.swift in Sources */ = {isa = PBXBuildFile; fileRef = B14AA62DA833BA791B47A168 /* JSONDecoder+Date.swift */; };
 		F2D8AD3E2A57108C006683E7 /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D8AD3D2A57108C006683E7 /* ImageCache.swift */; };
+		F2D9FB1F2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D9FB1E2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift */; };
+		F2D9FB212B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D9FB202B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift */; };
 		F2E570DD2A8E053C0074FA8A /* MemberRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E570DC2A8E053C0074FA8A /* MemberRowView.swift */; };
 		F2E5D1742A309F7F0000604D /* GenericFormFieldRule+FormFieldRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1662A309F7F0000604D /* GenericFormFieldRule+FormFieldRule.swift */; };
 		F2E5D1752A309F7F0000604D /* FormSchemaField+Title.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1672A309F7F0000604D /* FormSchemaField+Title.swift */; };
@@ -3116,7 +3117,6 @@
 		F286E9EB2A08E8280027F965 /* Collection+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Collection+Extensions.swift"; sourceTree = "<group>"; };
 		F28F373E29FACE4C00CF9D78 /* tiffany-clienteling-ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "tiffany-clienteling-ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F28F375429FACE4E00CF9D78 /* tiffany-clienteling-iosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "tiffany-clienteling-iosTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		F28F375829FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tiffany_clienteling_iosTests.swift; sourceTree = "<group>"; };
 		F28F375E29FACE4E00CF9D78 /* tiffany-clienteling-iosUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "tiffany-clienteling-iosUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F28F376229FACE4E00CF9D78 /* tiffany_clienteling_iosUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tiffany_clienteling_iosUITests.swift; sourceTree = "<group>"; };
 		F28F376429FACE4E00CF9D78 /* tiffany_clienteling_iosUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tiffany_clienteling_iosUITestsLaunchTests.swift; sourceTree = "<group>"; };
@@ -3254,6 +3254,8 @@
 		F2CC81CF2A2F51AE0030DC17 /* NotesAndPreferencesViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesViewModel.swift; sourceTree = "<group>"; };
 		F2D79F6F078D8A55EE31A75A /* URLQueryEncoder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = URLQueryEncoder.swift; sourceTree = "<group>"; };
 		F2D8AD3D2A57108C006683E7 /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
+		F2D9FB1E2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSOutreachComposerTests.swift; sourceTree = "<group>"; };
+		F2D9FB202B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachAssetSelectionViewModelTests.swift; sourceTree = "<group>"; };
 		F2DC37D93493D5F8C392A373 /* PathFormatter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PathFormatter.swift; sourceTree = "<group>"; };
 		F2E570DC2A8E053C0074FA8A /* MemberRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberRowView.swift; sourceTree = "<group>"; };
 		F2E5D1662A309F7F0000604D /* GenericFormFieldRule+FormFieldRule.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GenericFormFieldRule+FormFieldRule.swift"; sourceTree = "<group>"; };
@@ -5201,7 +5203,7 @@
 		F28F375729FACE4E00CF9D78 /* tiffany-clienteling-iosTests */ = {
 			isa = PBXGroup;
 			children = (
-				F28F375829FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift */,
+				F2D9FB1B2B0E126200E65BE7 /* OutreachTests */,
 			);
 			path = "tiffany-clienteling-iosTests";
 			sourceTree = "<group>";
@@ -5655,6 +5657,15 @@
 			path = ViewModel;
 			sourceTree = "<group>";
 		};
+		F2D9FB1B2B0E126200E65BE7 /* OutreachTests */ = {
+			isa = PBXGroup;
+			children = (
+				F2D9FB1E2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift */,
+				F2D9FB202B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift */,
+			);
+			path = OutreachTests;
+			sourceTree = "<group>";
+		};
 		F2E5D1652A309F7F0000604D /* GenericForm */ = {
 			isa = PBXGroup;
 			children = (
@@ -5756,6 +5767,7 @@
 					};
 					F28F375329FACE4E00CF9D78 = {
 						CreatedOnToolsVersion = 14.2;
+						LastSwiftMigration = 1500;
 						TestTargetID = F28F373D29FACE4C00CF9D78;
 					};
 					F28F375D29FACE4E00CF9D78 = {
@@ -7611,7 +7623,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F28F375929FACE4E00CF9D78 /* tiffany_clienteling_iosTests.swift in Sources */,
+				F2D9FB212B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift in Sources */,
+				F2D9FB1F2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -7813,6 +7826,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
@@ -7822,6 +7836,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tiffany-clienteling-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tiffany-clienteling-ios";
@@ -7958,6 +7973,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
@@ -7967,6 +7983,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tiffany-clienteling-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tiffany-clienteling-ios";
@@ -8208,6 +8225,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
@@ -8217,6 +8235,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tiffany-clienteling-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tiffany-clienteling-ios";
@@ -8229,6 +8248,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
@@ -8391,6 +8411,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
@@ -8543,6 +8564,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
@@ -8552,6 +8574,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tiffany-clienteling-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tiffany-clienteling-ios";
@@ -8695,6 +8718,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = W8ZYKW4UT7;
@@ -8704,6 +8728,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tiffany-clienteling-ios.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tiffany-clienteling-ios";
