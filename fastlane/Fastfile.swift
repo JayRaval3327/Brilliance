@@ -222,7 +222,7 @@ class Fastfile: LaneFile {
                      message: "uploading to Fireabse")
         if options?["firebase"]?.trimmingCharacters(in: .whitespacesAndNewlines) != "false" {
             firebaseAppDistribution(app: releaseType.appId,
-//                                    groups: .userDefined(["testers"].joined(separator: ", ")),
+                                    groups: .userDefined(["testers"].joined(separator: ", ")),
                                     releaseNotes: .userDefined(releaseNotes))
             notification(message: "uploaded IPA to Firebase")
         }
