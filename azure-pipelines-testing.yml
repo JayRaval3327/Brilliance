@@ -29,5 +29,5 @@ jobs:
   - checkout: self
   - script: |
       bundle install
-      bundle exec fastlane ci configuration:dev, notes:'fastlane from pipeline'
+      bundle exec fastlane ci configuration:dev notes:'fastlane from pipeline'
     displayName: 'Run a fastlane build'
