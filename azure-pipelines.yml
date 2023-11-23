@@ -66,6 +66,15 @@ jobs:
     inputs:
       forceRepoUpdate: false
 
+  - script: |
+      echo "CHANGES= $CHANGES"
+      echo "Agent ToolsDirectory: $(Agent.ToolsDirectory)"
+      echo "artifactStagingDirectory: $(build.artifactStagingDirectory)"
+      echo "CHECK PATHS"
+      pwd
+      ls
+    displayName: CHECK PATHS
+
   # Build the App
   - task: Xcode@5
     displayName: 'Build The IPA from Xcode'
@@ -82,6 +91,8 @@ jobs:
 
 
   # According to The Xcode step the Export Path is:  /Users/runner/work/1/s/output/iphoneos/Dev Release
+
+
 
   # Generate the artifact
   - task: CopyFiles@2
