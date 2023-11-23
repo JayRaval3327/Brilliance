@@ -29,5 +29,5 @@ jobs:
   - checkout: self
   - script: |
       bundle install
-      bundle exec fastlane run_pipeline configuration:dev, notes:'fastlane from pipeline'
-    displayName: 'Run a fastlane linter'
+      bundle exec fastlane azurePipeline configuration:dev, notes:'fastlane from pipeline'
+    displayName: 'Run a fastlane build'
