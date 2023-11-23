@@ -304,14 +304,18 @@ class Fastfile: LaneFile {
         )
     }
     
-    func azurePipelineLane(withOptions options: [String: String]?) {
-        guard let pipeline = PipelineOptions(options: options ?? [:]) else { return }
+    func ciLane(withOptions options: [String: String]?) {
+        echo(message: "Running Azure Pipeline")
+        guard let pipeline = PipelineOptions(options: options ?? [:]) else { 
+            fatalError("Not enough parameters")
+        }
         self.testsLane(withOptions: nil)
         self.runSwiftlintLane(withOptions: nil)
         self.executeLane(options: options,
                          releaseType: pipeline.type,
                          releaseNotes: pipeline.releaseNotes)
     }
+
 }
 
 
