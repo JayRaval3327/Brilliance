@@ -23,17 +23,20 @@ pool:
 
 steps:
 - checkout: self
-# name of the ipa
+
+
+# Name of the IPA
 - script: |
-      export Name="Brilliance \$RELEASE_TYPE_SCHEME Version \(version).ipa"
-      echo "Name= $Name"
-      echo "##vso[task.setvariable variable=Name]$Name"
+      export IPA_NAME_AND_PATH="Brilliance \$(SCHEME) Version \(IPA_NAME).ipa"
+      echo "IPA_NAME_AND_PATH= $IPA_NAME_AND_PATH"
+      echo "##vso[task.setvariable variable=IPA_NAME_AND_PATH]$IPA_NAME_AND_PATH"
+  displayName: Tag Creation
 
 - task: CmdLine@2
   inputs:
-    script: 'git config --global url."https://$(GitHubToken)@github.com/".insteadOf "https://github.com/"'
-# !TODO Add a Variable group for ios per branch
-# !TODO Add a secret file with the appple certificate 
+    script: 'git config --global url."https://$(GITHUB_TOKEN)@github.com/".insteadOf "https://github.com/"'
+
+
   # https://damienaicheh.github.io/ios/azure/devops/2019/12/05/build-sign-your-ios-application-using-azure-devops-en.html
 
 - task: InstallAppleCertificate@2
@@ -44,6 +47,7 @@ steps:
    deleteCert: true  
 
 - task: InstallAppleProvisioningProfile@1
+  displayName: 'Install Apple Provision Profile'
   inputs:
    provisioningProfileLocation: 'secureFiles'
    provProfileSecureFile: '$(provisioningProfile)'
@@ -53,13 +57,14 @@ steps:
   inputs:
     forceRepoUpdate: false
 
-# build the app
+# Build the App
 - task: Xcode@5
+  displayName: 'Build The IPA from Xcode'
   inputs:
     actions: 'build'
-    scheme: '$(scheme)'
+    scheme: '$(SCHEME)'
     sdk: '$(sdk)'
-    configuration: '$(configuration)'
+    configuration: '$(CONFIGURATION)'
     xcWorkspacePath: '**/tiffany-clienteling-ios.xcworkspace'
     packageApp: true
     signingOption: 'manual'
@@ -68,21 +73,22 @@ steps:
 
 # Generate the artifact
 - task: CopyFiles@2
+  displayName: 'Copy Built IPA to ???'
   inputs:
-    contents: '**/*.ipa'
+    contents: '**/$(IPA_NAME).ipa'
     targetFolder: '$(build.artifactStagingDirectory)'
     overWrite: true
 
-- task: PublishPipelineArtifact@0
-  displayName: 'Publish pipeline artifact'
-  inputs:
-    artifactName: 'drop'
-    targetPath: '$(Build.ArtifactStagingDirectory)'
+# - task: PublishPipelineArtifact@0
+#   displayName: 'Publish pipeline artifact'
+#   inputs:
+#     artifactName: 'IoS-${{ variables['Build.SourceBranchName'] }}'
+#     targetPath: '$(Build.ArtifactStagingDirectory)'
 
 # Push to Firebase
 - task: CmdLine@2
   inputs:
-    script: 'git config --global --remove-section url."https://$(GitHubToken)@github.com/"'
+    script: 'git config --global --remove-section url."https://$(GITHUB_TOKEN)@github.com/"'
 
 # Install Firebase tools
 - task: CmdLine@2
@@ -95,10 +101,10 @@ steps:
   displayName: 'Deploy IPA to Firebase'
   inputs:
     script: |
-      firebase appdistribution:distribute tiffany-clienteling-ios.ipa \
-      --app "$(appId)" \
+      firebase appdistribution:distribute $(IPA_NAME).ipa \
+      --app "$(APP_ID)" \
       --token "$(FIREBASE_TOKEN)" \
-      --release-notes "$BUILD_SOURCEVERSIONMESSAGE"
+      --release-notes "$BUILD_SOURCE_VERSION_MESSAGE"
     workingDirectory: '/Users/runner/work/1/a/output/iphoneos/Dev Release/'
 
 
