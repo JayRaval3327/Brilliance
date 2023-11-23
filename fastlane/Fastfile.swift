@@ -304,7 +304,7 @@ class Fastfile: LaneFile {
         )
     }
     
-    func run_pipelineLane(withOptions options: [String: String]?) {
+    func azurePipelineLane(withOptions options: [String: String]?) {
         guard let pipeline = PipelineOptions(options: options ?? [:]) else { return }
         self.testsLane(withOptions: nil)
         self.runSwiftlintLane(withOptions: nil)
