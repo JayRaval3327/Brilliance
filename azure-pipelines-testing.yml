@@ -30,4 +30,5 @@ jobs:
   - script: |
       bundle install
       bundle exec fastlane runSwiftlint
+      bundle exec fastlane run_pipeline configuration:dev, notes:'fastlane from pipeline'
     displayName: 'Run a fastlane linter'
