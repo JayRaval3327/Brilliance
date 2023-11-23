@@ -14,13 +14,12 @@ jobs:
     vmImage: 'macos-latest'
   steps:
   - checkout: self
-  - script: echo Hello, world!
-    displayName: 'Run a one-line script'
 
   - script: |
       bundle install
+      brew install xcbeautify
       bundle exec fastlane tests
-    displayName: 'Run a multi-line script'
+    displayName: 'Install fastlane and run tests'
 
 - job: 'Run_Linter'
   displayName: 'lint'
@@ -28,10 +27,7 @@ jobs:
     vmImage: 'macos-latest'
   steps:
   - checkout: self
-  - script: echo Hello, world!
-    displayName: 'Run a one-line script'
-
   - script: |
       bundle install
       bundle exec fastlane runSwiftlint
-    displayName: 'Run a multi-line script'
+    displayName: 'Run a fastlane linter'
