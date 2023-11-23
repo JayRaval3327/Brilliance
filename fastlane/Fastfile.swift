@@ -309,7 +309,9 @@ class Fastfile: LaneFile {
         guard let pipeline = PipelineOptions(options: options ?? [:]) else { 
             fatalError("Not enough parameters")
         }
-        self.testsLane(withOptions: nil)
+        if options?["run_test"] != "false" {
+            self.testsLane(withOptions: nil)
+        }
         self.runSwiftlintLane(withOptions: nil)
         self.executeLane(options: options,
                          releaseType: pipeline.type,
