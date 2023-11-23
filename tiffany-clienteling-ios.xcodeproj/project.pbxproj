@@ -920,6 +920,8 @@
 		A144B508EF891CB85C11DE42 /* FileUpload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E09B104A12368D127C796A3 /* FileUpload.swift */; };
 		A14A03928396B4528A649337 /* ImagePicklistValueHexCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 230CB17004529C647371C9A8 /* ImagePicklistValueHexCode.swift */; };
 		A161ACD22AA0B27D007511E8 /* DisabledNotificationAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A161ACD12AA0B27D007511E8 /* DisabledNotificationAdapter.swift */; };
+		A1E101F52B0F8443003ED373 /* TemplateSelectionViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1E101F42B0F8443003ED373 /* TemplateSelectionViewModelTests.swift */; };
+		A1E101FB2B0F9237003ED373 /* TestTemplateSelectionRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1E101F82B0F8F97003ED373 /* TestTemplateSelectionRouter.swift */; };
 		A20FCFE70B3D7D24F054800D /* UsersControllerGetOneWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1CEE4F000ACE46B1F2E8E6A /* UsersControllerGetOneWidget.swift */; };
 		A2387D674206D3B619320B07 /* Option.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C755C819B413BEA97C64EB /* Option.swift */; };
 		A24482C75E92050F340D3EB8 /* Server.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4179A7CB747F2A27F11677C /* Server.swift */; };
@@ -2599,6 +2601,8 @@
 		A161ACCF2A9FCBF6007511E8 /* AppointmentControllerDeleteOperationResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppointmentControllerDeleteOperationResponse.swift; sourceTree = "<group>"; };
 		A161ACD12AA0B27D007511E8 /* DisabledNotificationAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisabledNotificationAdapter.swift; sourceTree = "<group>"; };
 		A1D88FF08A52446C9AA4E4D5 /* InteractionsJSendSuccess.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InteractionsJSendSuccess.swift; sourceTree = "<group>"; };
+		A1E101F42B0F8443003ED373 /* TemplateSelectionViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateSelectionViewModelTests.swift; sourceTree = "<group>"; };
+		A1E101F82B0F8F97003ED373 /* TestTemplateSelectionRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestTemplateSelectionRouter.swift; sourceTree = "<group>"; };
 		A212D11138F2251230A8E614 /* ClientTimelineV1.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClientTimelineV1.swift; sourceTree = "<group>"; };
 		A22514FB1400EA55617EC820 /* DashboardType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DashboardType.swift; sourceTree = "<group>"; };
 		A2956AA87A2E1C2597DEEC7A /* FormFieldConditionTestEmpty.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FormFieldConditionTestEmpty.swift; sourceTree = "<group>"; };
@@ -5670,6 +5674,8 @@
 			children = (
 				F2D9FB1E2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift */,
 				F2D9FB202B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift */,
+				A1E101F42B0F8443003ED373 /* TemplateSelectionViewModelTests.swift */,
+				A1E101F82B0F8F97003ED373 /* TestTemplateSelectionRouter.swift */,
 			);
 			path = OutreachTests;
 			sourceTree = "<group>";
@@ -7402,6 +7408,7 @@
 				6D35BDE03A74A3E04DC273A3 /* PicklistImageOptions.swift in Sources */,
 				E6C2CE560333886679D4CF11 /* ClientOpportunitiesJSendSuccessClientOpportunitiesJSendSuccessPluginResponse.swift in Sources */,
 				4C0159BD9F0B66A026E59BCE /* BasicAppointmentEventDetail.swift in Sources */,
+				A1E101FB2B0F9237003ED373 /* TestTemplateSelectionRouter.swift in Sources */,
 				D01C2493227E7EEC7D84E23D /* InteractionMetadataPblContext.swift in Sources */,
 				BFD8A2185A07FCB58AA3FDDA /* TransactionsV2.swift in Sources */,
 				97E46937EB2BE02B8205D2AD /* CreateClientList.swift in Sources */,
@@ -7634,6 +7641,7 @@
 			files = (
 				F2D9FB212B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift in Sources */,
 				F2D9FB2A2B0E662600E65BE7 /* TestsUtils.swift in Sources */,
+				A1E101F52B0F8443003ED373 /* TemplateSelectionViewModelTests.swift in Sources */,
 				F2D9FB1F2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
