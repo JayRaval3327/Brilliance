@@ -1546,6 +1546,7 @@
 		F2D9FB1F2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D9FB1E2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift */; };
 		F2D9FB212B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D9FB202B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift */; };
 		F2D9FB2A2B0E662600E65BE7 /* TestsUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D9FB292B0E662600E65BE7 /* TestsUtils.swift */; };
+		F2D9FB2C2B0F801700E65BE7 /* azure-pipelines-testing.yml in Resources */ = {isa = PBXBuildFile; fileRef = F2D9FB2B2B0F801700E65BE7 /* azure-pipelines-testing.yml */; };
 		F2E570DD2A8E053C0074FA8A /* MemberRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E570DC2A8E053C0074FA8A /* MemberRowView.swift */; };
 		F2E5D1742A309F7F0000604D /* GenericFormFieldRule+FormFieldRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1662A309F7F0000604D /* GenericFormFieldRule+FormFieldRule.swift */; };
 		F2E5D1752A309F7F0000604D /* FormSchemaField+Title.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1672A309F7F0000604D /* FormSchemaField+Title.swift */; };
@@ -3257,8 +3258,9 @@
 		F2D8AD3D2A57108C006683E7 /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
 		F2D9FB1E2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSOutreachComposerTests.swift; sourceTree = "<group>"; };
 		F2D9FB202B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachAssetSelectionViewModelTests.swift; sourceTree = "<group>"; };
-		F2D9FB242B0E5C8900E65BE7 /* Brilliance Dev.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Brilliance Dev.xctestplan"; sourceTree = SOURCE_ROOT; };
+		F2D9FB242B0E5C8900E65BE7 /* Brilliance Dev.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Brilliance Dev.xctestplan"; sourceTree = SOURCE_ROOT; };
 		F2D9FB292B0E662600E65BE7 /* TestsUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestsUtils.swift; sourceTree = "<group>"; };
+		F2D9FB2B2B0F801700E65BE7 /* azure-pipelines-testing.yml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.yaml; path = "azure-pipelines-testing.yml"; sourceTree = "<group>"; };
 		F2DC37D93493D5F8C392A373 /* PathFormatter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PathFormatter.swift; sourceTree = "<group>"; };
 		F2E570DC2A8E053C0074FA8A /* MemberRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberRowView.swift; sourceTree = "<group>"; };
 		F2E5D1662A309F7F0000604D /* GenericFormFieldRule+FormFieldRule.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GenericFormFieldRule+FormFieldRule.swift"; sourceTree = "<group>"; };
@@ -5163,6 +5165,7 @@
 		F28F373529FACE4C00CF9D78 = {
 			isa = PBXGroup;
 			children = (
+				F2D9FB2B2B0F801700E65BE7 /* azure-pipelines-testing.yml */,
 				F26378882B021BE200DC548D /* azure-pipelines.yml */,
 				F28F374029FACE4C00CF9D78 /* tiffany-clienteling-ios */,
 				F28F375729FACE4E00CF9D78 /* tiffany-clienteling-iosTests */,
@@ -5821,6 +5824,7 @@
 				F2A6869F2A97B2F800AB06F1 /* Avenir Next Regular.ttf in Resources */,
 				F28F404529FAD61C00CF9D78 /* is-css.css in Resources */,
 				F2A686A52A97B2F800AB06F1 /* Taner Ardali - Santral SemiBold.ttf in Resources */,
+				F2D9FB2C2B0F801700E65BE7 /* azure-pipelines-testing.yml in Resources */,
 				F2A686A02A97B2F800AB06F1 /* Santral-Regular.ttf in Resources */,
 				F278BFEB2AD5D2FB00C27878 /* api.json in Resources */,
 				F28F42C729FAD61E00CF9D78 /* Localizable.strings in Resources */,

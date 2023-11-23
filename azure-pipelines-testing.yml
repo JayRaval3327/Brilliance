@@ -3,11 +3,12 @@
 # Add steps that build, run tests, deploy, and more:
 # https://aka.ms/yaml
 
-pr:
-- develop
+trigger:
+    pr:
+    - develop
 
 pool:
-  vmImage: macos-latest
+  vmImage: 'macos-latest'
 
 steps:
 - script: echo Hello, world!
@@ -16,4 +17,6 @@ steps:
 - script: |
     echo Add other tasks to build, test, and deploy your project.
     echo See https://aka.ms/yaml
+    faslane init
+    fastlane tests
   displayName: 'Run a multi-line script'
