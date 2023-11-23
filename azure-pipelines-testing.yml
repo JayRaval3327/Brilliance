@@ -18,6 +18,7 @@ jobs:
     displayName: 'Run a one-line script'
 
   - script: |
+      bundle install
       bundle exec fastlane tests
     displayName: 'Run a multi-line script'
 
@@ -31,5 +32,6 @@ jobs:
     displayName: 'Run a one-line script'
 
   - script: |
+      bundle install
       bundle exec fastlane runSwiftlint
     displayName: 'Run a multi-line script'
