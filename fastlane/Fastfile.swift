@@ -37,6 +37,7 @@ struct Constants {
     static let XCWorkspaceName = "tiffany-clienteling-ios.xcworkspace"
     static let XCProjectName = "tiffany-clienteling-ios.xcodeproj"
     static let provisioningProfilesKey = "provisioningProfiles"
+    static let testPlan = "Brilliance Dev"
     static let exportOptions: [String: Any] = [
         Constants.provisioningProfilesKey: [
             DEV.bundleID: DEV.profile,
@@ -194,10 +195,11 @@ class Fastfile: LaneFile {
             exportOptions: .userDefined(Constants.exportOptions))
     }
     
-    func executeLane(options: [String: String]?, releaseType: ReleaseType) {
+    func executeLane(options: [String: String]?, releaseType: ReleaseType, releaseNotes: String? = nil) {
         let releaseNotes = updateVersion(
             version: options?["version"],
-            for: releaseType
+            for: releaseType,
+            releaseNotes: releaseNotes
         )
         let appVersion = getVersionNumber()
         echo(message: "version number: \(appVersion)")
@@ -263,8 +265,8 @@ class Fastfile: LaneFile {
     ///   - version: optional, if doesn't exists, the patch will be incremented
     ///   - releaseType: the type of release (target)
     /// - Returns: the release notes input by user
-    func updateVersion(version: String?, for releaseType: ReleaseType) -> String {
-        let releaseNotes = prompt(text: "Please enter release notes", ciInput: "firebase release")
+    func updateVersion(version: String?, for releaseType: ReleaseType, releaseNotes: String? = nil) -> String {
+        let releaseNotes = releaseNotes ?? prompt(text: "Please enter release notes", ciInput: "firebase release")
         if let version {
             echo(message: "you have put version \(version)")
             incrementVersionNumberInXcodeproj(versionNumber: .userDefined(version),
@@ -279,7 +281,7 @@ class Fastfile: LaneFile {
     }
     
     func testsLane(withOptions options: [String: String]?) {
-        runTests(workspace: .userDefined(Constants.XCWorkspaceName),
+        runTests(workspace: "\(Constants.XCWorkspaceName)",
                  scheme: "Dev",
                  devices: .userDefined(["iPhone 14"]),
                  prelaunchSimulator: .userDefined(true),
@@ -289,6 +291,40 @@ class Fastfile: LaneFile {
     }
 
     func runSwiftlintLane(withOptions options: [String: String]?) {
-        
+        swiftlint(
+            mode: ":analyze",
+            path: "tiffany-clienteling-ios",
+            outputFile: "swiftlint.result.json",
+            configFile: ".swiftlint.yml",
+            strict: false,
+            ignoreExitStatus: false,
+            raiseIfSwiftlintError: true,
+            reporter: "xcode",
+            quiet: true
+        )
+    }
+    
+    func run_pipelineLane(withOptions options: [String: String]?) {
+        guard let pipeline = PipelineOptions(options: options ?? [:]) else { return }
+        self.testsLane(withOptions: nil)
+        self.runSwiftlintLane(withOptions: nil)
+        self.executeLane(options: options,
+                         releaseType: pipeline.type,
+                         releaseNotes: pipeline.releaseNotes)
+    }
+}
+
+
+struct PipelineOptions {
+    let type: ReleaseType
+    let releaseNotes: String
+    init?(options: [String: String]) {
+        guard let configuration = options["configuration"],
+              let releaseNotes = options["notes"],
+              let type = ReleaseType(rawValue: configuration) else {
+            return nil
+        }
+        self.type = type
+        self.releaseNotes = releaseNotes
     }
 }

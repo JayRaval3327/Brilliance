@@ -80,7 +80,8 @@ struct SMSComposerViewedEvent: EventType {
     func name(for provider: ProviderType) -> String? {
         return "smsSentEvent"
     }
-    func parameters(for provider: ProviderType) -> [String : Any]? {
+
+    func parameters(for provider: ProviderType) -> [String: Any]? {
         ["result": self.finishResult]
     }
 }

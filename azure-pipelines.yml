@@ -3,102 +3,105 @@
 # Add steps that install certificates, test, sign, and distribute an app, save build artifacts, and more:
 # https://docs.microsoft.com/azure/devops/pipelines/languages/xcode
 
-trigger:
-  branches:
-    include:
-      - develop
-      - qa
 
+jobs:
+    - job: buildAndReleaseToFirebase
+        trigger:
+          branches:
+            include:
+              - develop
+              - qa
 
-variables:
-  - group: ios-${{ variables['Build.SourceBranchName'] }}
-  - group: Firebase
-  - name: Name
-    value: initialValue2
-  - name: sdk
-    value: 'iphoneos'
+        variables:
+          - group: ios-${{ variables['Build.SourceBranchName'] }}
+          - group: Firebase
+          - name: Name
+            value: initialValue2
+          - name: sdk
+            value: 'iphoneos'
 
-pool:
-  vmImage: 'macos-latest'
+        pool:
+          vmImage: 'macos-latest'
 
-steps:
-- checkout: self
-# name of the ipa
-- script: |
-      export Name="Brilliance \$RELEASE_TYPE_SCHEME Version \(version).ipa"
-      echo "Name= $Name"
-      echo "##vso[task.setvariable variable=Name]$Name"
+        steps:
+        - checkout: self
+        # name of the ipa
+        - script: |
+              export Name="Brilliance \$RELEASE_TYPE_SCHEME Version \(version).ipa"
+              echo "Name= $Name"
+              echo "##vso[task.setvariable variable=Name]$Name"
 
-- task: CmdLine@2
-  inputs:
-    script: 'git config --global url."https://$(GitHubToken)@github.com/".insteadOf "https://github.com/"'
-# !TODO Add a Variable group for ios per branch
-# !TODO Add a secret file with the appple certificate 
-  # https://damienaicheh.github.io/ios/azure/devops/2019/12/05/build-sign-your-ios-application-using-azure-devops-en.html
+        - task: CmdLine@2
+          inputs:
+            script: 'git config --global url."https://$(GitHubToken)@github.com/".insteadOf "https://github.com/"'
+        # !TODO Add a Variable group for ios per branch
+        # !TODO Add a secret file with the appple certificate
+          # https://damienaicheh.github.io/ios/azure/devops/2019/12/05/build-sign-your-ios-application-using-azure-devops-en.html
 
-- task: InstallAppleCertificate@2
-  inputs:
-   certSecureFile: '$(p12FileName)'
-   certPwd: '$(p12Password)'
-   keychain: 'temp'
-   deleteCert: true  
+        - task: InstallAppleCertificate@2
+          inputs:
+           certSecureFile: '$(p12FileName)'
+           certPwd: '$(p12Password)'
+           keychain: 'temp'
+           deleteCert: true
 
-- task: InstallAppleProvisioningProfile@1
-  inputs:
-   provisioningProfileLocation: 'secureFiles'
-   provProfileSecureFile: '$(provisioningProfile)'
-   removeProfile: true
+        - task: InstallAppleProvisioningProfile@1
+          inputs:
+           provisioningProfileLocation: 'secureFiles'
+           provProfileSecureFile: '$(provisioningProfile)'
+           removeProfile: true
 
-- task: CocoaPods@0
-  inputs:
-    forceRepoUpdate: false
+        - task: CocoaPods@0
+          inputs:
+            forceRepoUpdate: false
 
-# build the app
-- task: Xcode@5
-  inputs:
-    actions: 'build'
-    scheme: '$(scheme)'
-    sdk: '$(sdk)'
-    configuration: '$(configuration)'
-    xcWorkspacePath: '**/tiffany-clienteling-ios.xcworkspace'
-    packageApp: true
-    signingOption: 'manual'
-    signingIdentity: '$(APPLE_CERTIFICATE_SIGNING_IDENTITY)'
-    provisioningProfileUuid: '$(APPLE_PROV_PROFILE_UUID)'
+        # build the app
+        - task: Xcode@5
+          inputs:
+            actions: 'build'
+            scheme: '$(scheme)'
+            sdk: '$(sdk)'
+            configuration: '$(configuration)'
+            xcWorkspacePath: '**/tiffany-clienteling-ios.xcworkspace'
+            packageApp: true
+            signingOption: 'manual'
+            signingIdentity: '$(APPLE_CERTIFICATE_SIGNING_IDENTITY)'
+            provisioningProfileUuid: '$(APPLE_PROV_PROFILE_UUID)'
 
-# Generate the artifact
-- task: CopyFiles@2
-  inputs:
-    contents: '**/*.ipa'
-    targetFolder: '$(build.artifactStagingDirectory)'
-    overWrite: true
+        # Generate the artifact
+        - task: CopyFiles@2
+          inputs:
+            contents: '**/*.ipa'
+            targetFolder: '$(build.artifactStagingDirectory)'
+            overWrite: true
 
-- task: PublishPipelineArtifact@0
-  displayName: 'Publish pipeline artifact'
-  inputs:
-    artifactName: 'drop'
-    targetPath: '$(Build.ArtifactStagingDirectory)'
+        - task: PublishPipelineArtifact@0
+          displayName: 'Publish pipeline artifact'
+          inputs:
+            artifactName: 'drop'
+            targetPath: '$(Build.ArtifactStagingDirectory)'
 
-# Push to Firebase
-- task: CmdLine@2
-  inputs:
-    script: 'git config --global --remove-section url."https://$(GitHubToken)@github.com/"'
+        # Push to Firebase
+        - task: CmdLine@2
+          inputs:
+            script: 'git config --global --remove-section url."https://$(GitHubToken)@github.com/"'
 
-# Install Firebase tools
-- task: CmdLine@2
-  displayName: 'Install Firebase Tools'
-  inputs:
-    script: 'curl -sL firebase.tools | bash'
-    workingDirectory: '$(Agent.ToolsDirectory)'
+        # Install Firebase tools
+        - task: CmdLine@2
+          displayName: 'Install Firebase Tools'
+          inputs:
+            script: 'curl -sL firebase.tools | bash'
+            workingDirectory: '$(Agent.ToolsDirectory)'
 
-- task: CmdLine@2
-  displayName: 'Deploy IPA to Firebase'
-  inputs:
-    script: |
-      firebase appdistribution:distribute tiffany-clienteling-ios.ipa \
-      --app "$(appId)" \
-      --token "$(FIREBASE_TOKEN)" \
-      --release-notes "$BUILD_SOURCEVERSIONMESSAGE"
-    workingDirectory: '/Users/runner/work/1/a/output/iphoneos/Dev Release/'
-
-
+        - task: CmdLine@2
+          displayName: 'Deploy IPA to Firebase'
+          inputs:
+            script: |
+              firebase appdistribution:distribute tiffany-clienteling-ios.ipa \
+              --app "$(appId)" \
+              --token "$(FIREBASE_TOKEN)" \
+              --release-notes "$BUILD_SOURCEVERSIONMESSAGE"
+            workingDirectory: '/Users/runner/work/1/a/output/iphoneos/Dev Release/'
+    - job: testAndLint
+        pr:
+          -develop
