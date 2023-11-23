@@ -6,16 +6,28 @@
 pr:
     - develop
 
-pool:
-  vmImage: 'macos-latest'
+jobs:
+- job: 'Run_tests'
 
-steps:
-- script: echo Hello, world!
-  displayName: 'Run a one-line script'
+  displayName: 'Build_and_run_tests'
+  pool:
+    vmImage: 'macos-latest'
+  steps:
+  - checkout: self
 
-- script: |
-    echo Add other tasks to build, test, and deploy your project.
-    echo See https://aka.ms/yaml
-    faslane init
-    fastlane tests
-  displayName: 'Run a multi-line script'
+  - script: |
+      bundle install
+      brew install xcbeautify
+      bundle exec fastlane tests
+    displayName: 'Install fastlane and run tests'
+
+- job: 'Run_Linter'
+  displayName: 'lint'
+  pool:
+    vmImage: 'macos-latest'
+  steps:
+  - checkout: self
+  - script: |
+      bundle install
+      bundle exec fastlane run_pipeline configuration:dev, notes:'fastlane from pipeline'
+    displayName: 'Run a fastlane linter'
