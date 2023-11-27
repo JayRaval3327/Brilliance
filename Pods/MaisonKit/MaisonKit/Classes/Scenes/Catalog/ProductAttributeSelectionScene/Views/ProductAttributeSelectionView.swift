@@ -90,7 +90,7 @@ private extension Array where Element == SelectedAttributePair {
     }
 }
 
-private extension Array where Element == ProductAttributeItem {
+private extension Array where Element == SelectionListItem {
     static var loadingItems: [SelectionListItem] {
         (0..<20).map { _ in return .init(id: UUID().uuidString, title: "Selection Item") }
     }

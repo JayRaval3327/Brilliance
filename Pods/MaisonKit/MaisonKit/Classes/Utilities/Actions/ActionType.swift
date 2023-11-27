@@ -3,8 +3,11 @@
 import Foundation
 
 /// A closure that takes a UIViewController and returns nothing
-@available(*, deprecated, message: "Deprecated on version 0.28.0. Use `ActionTypeHandler.onDone` instead.")
+@available(*, unavailable, message: "Deprecated on version 0.28.0. Use `ActionTypeHandler.onDone` instead.")
 public typealias OnDoneClosure = ((UIViewController) -> Void)?
+
+/// A closure to pass for performimg `ActionType`
+public typealias ActionTypeClosure = (ActionType) -> Void
 
 public struct ActionTypeHandler {
     /// A closure that takes a UIViewController as a parameter and returns nothing.

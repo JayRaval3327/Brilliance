@@ -83,7 +83,6 @@ extension DashboardViewModel {
             return
         }
         let publisher = self.dashboardAdapter.getDashboardItems(filters: self.selectedFilters)
-            .patchUnimplemented(to: self.dashboardAdapter.getDashboardItems(userId: userId, filters: self.selectedFilters))
         let task = Task {
             return try await publisher.getResultAsync()
         }
@@ -98,8 +97,7 @@ extension DashboardViewModel {
         }
 
         self.dashboardRows = .loading(nil)
-        let stream = self.dashboardAdapter.getDashboardItems(filters: self.selectedFilters)
-            .patchUnimplemented(to: self.dashboardAdapter.getDashboardItems(userId: userId, filters: self.selectedFilters)).values
+        let stream = self.dashboardAdapter.getDashboardItems(filters: self.selectedFilters).values
         let task = Task { [weak self] in
             do {
                 for try await result in stream {

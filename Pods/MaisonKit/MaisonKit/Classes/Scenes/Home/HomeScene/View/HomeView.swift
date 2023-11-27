@@ -13,6 +13,9 @@ struct HomeView: View {
 
     public var body: some View {
         ResultStateViewBuilder(result: self.viewModel.result)
+            .setErroredAction(ButtonData(label: GeneralErrorLabel.retryButtonTitle,
+                                         icon: "icon-retry",
+                                         action: self.viewModel.fetchHomeItems))
             .setLoadingView {
                 StylableAnimatedView("loading")
             }

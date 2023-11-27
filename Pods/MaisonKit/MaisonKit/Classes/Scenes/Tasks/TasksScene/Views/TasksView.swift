@@ -50,10 +50,9 @@ struct TasksView: View {
                     .id(self.topScrollPoint)
                 LazyVStack(spacing: 8) {
                     ForEach(sections) { section in
-                        VStack(spacing: 16) {
+                        LazyVStack(spacing: 16) {
                             if let sectionTitle = section.title {
                                 Heading(title: sectionTitle)
-                                    .accessibilityIdentifier(sectionTitle)
                             } else {
                                 Spacer(minLength: 1)
                             }
@@ -65,6 +64,7 @@ struct TasksView: View {
                                 }
                             }
                         }
+                        .accessibilityIdentifier(section.title.map { "\($0)_section" } ?? "no_section")
                     }
                     .onEndReached(self.viewModel.didReachEndOfList)
                 }

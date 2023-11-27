@@ -5,7 +5,7 @@ import Foundation
 /// An amalgamation of sections to be shown on the client lists screen.
 /// `ClientListSection` was the previouse name of `ClientListSections` but has the same meaning.
 /// This typealias defined to avoid a breaking change.
-@available(*, deprecated, message: "Deprecated on version 0.26.0. `ClientListSection` has been deprecated in favor of `ClientListSections`.")
+@available(*, unavailable, message: "Deprecated on version 0.26.0. `ClientListSection` has been deprecated in favor of `ClientListSections`.")
 public typealias ClientListSection = ClientListSections
 
 /// An amalgamation of sections to be shown on the client lists screen.

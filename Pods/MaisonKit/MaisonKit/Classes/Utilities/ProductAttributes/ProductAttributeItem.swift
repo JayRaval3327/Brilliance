@@ -7,5 +7,5 @@ public typealias ProductAttributeItems = [ProductAttributeID: [SelectionListItem
 
 /// The product attribute possible value item.
 /// To be in use in product details select attribute screen.
-@available(*, deprecated, message: "Deprecated in MaisonKit 0.27.0 in favor of SelectionListItem")
+@available(*, unavailable, message: "Deprecated in MaisonKit 0.27.0 in favor of SelectionListItem")
 public typealias ProductAttributeItem = SelectionListItem

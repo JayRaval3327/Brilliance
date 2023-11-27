@@ -103,9 +103,6 @@ public struct ClientListDisplayable: Identifiable {
         public let subtitle: String?
         /// The list's variant for styling
         public let variant: String?
-        /// The list's tag
-        @available(*, deprecated, message: "Deprecated in MaisonKit 0.27.0")
-        public let tag: String?
         /// Whether the list is editable or not
         public let isEditable: Bool
         /// A context to determine if the client list is dynamic or static
@@ -120,7 +117,7 @@ public struct ClientListDisplayable: Identifiable {
         /// - Parameter context: the context of the client list (Dynamic or Static)
         /// - Parameter tag: optional. The tag to display on this list.
         /// - Parameter isEditable: whether the list is editable or not. Defaults to `false`.
-        @available(*, deprecated, message: "Deprecated in MaisonKit 0.27.0 in favor of init(title:subtitle:backgroundImage:variant:isEditable)")
+        @available(*, unavailable, message: "Deprecated in MaisonKit 0.27.0 in favor of init(title:subtitle:backgroundImage:variant:isEditable)")
         public init(title: String,
                     subtitle: String?,
                     backgroundImage: ImageSource?,
@@ -131,7 +128,6 @@ public struct ClientListDisplayable: Identifiable {
             self.subtitle = subtitle
             self.isEditable = isEditable
             self.variant = isEditable ? "mylist" : "featured"
-            self.tag = tag
             self.context = context
             self.backgroundImage = backgroundImage
         }
@@ -145,16 +141,15 @@ public struct ClientListDisplayable: Identifiable {
         /// - Parameter variant: optional. The variant of this list, used to determine the style of the members navigation view.
         /// - Parameter isEditable: whether the list is editable or not. Defaults to `false`.
         public init(title: String,
-                    subtitle: String?,
-                    backgroundImage: ImageSource?,
+                    subtitle: String? = nil,
+                    backgroundImage: ImageSource? = nil,
                     context: ClientListFormContext = .static,
-                    variant: String?,
+                    variant: String? = nil,
                     isEditable: Bool = false) {
             self.title = title
             self.subtitle = subtitle
             self.isEditable = isEditable
             self.variant = variant
-            self.tag = nil
             self.context = context
             self.backgroundImage = backgroundImage
         }

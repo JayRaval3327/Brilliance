@@ -14,7 +14,8 @@ struct TaskDetailsScene: Scene {
 
     func configure(controller: TaskDetailsViewController,
                    using factory: SceneFactory) {
-        let viewModel = TaskDetailsViewModel(taskID: self.taskID)
+        let router = DefaultTaskDetailsRouter(controller: controller, factory: factory)
+        let viewModel = TaskDetailsViewModel(taskID: self.taskID, router: router)
         controller.viewModel = viewModel
     }
 }

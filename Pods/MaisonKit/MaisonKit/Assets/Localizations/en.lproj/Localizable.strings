@@ -100,6 +100,8 @@
 "appointments.timeline.appointments-entry.category.title" = "Category";
 /* Title for the timeline entry detail for client */
 "appointments.timeline.appointments-entry.client.title" = "Client";
+/* The text to show in the tag if the client hasn't attended the appointment */
+"appointments.timeline.appointments-entry.did-not-attend.title" = "No show";
 /* Title for the timeline entry for in-store appointments */
 "appointments.timeline.in-store-appointments.title" = "In-Store";
 /* The location for a virtual appointment. This will usually be the string 'Online' */
@@ -374,7 +376,7 @@
 "client360.timeline.client-awareness.book-appointment.subtitle" = "Appointment confirmed";
 /* The subtitle to show on the client awareness timeline item for cancel an appointment awareness reason */
 "client360.timeline.client-awareness.cancel-appointment.subtitle" = "Appointment cancelled";
-/* The default title to show on the timeline item for a client awareness event */
+/* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
 "client360.timeline.client-awareness.title" = "Client Awareness";
 /* The default title to show on the timeline item for a consultation invitation */
 "client360.timeline.consultation-invitation.title" = "Consultation invitation";
@@ -680,7 +682,7 @@
 "generic-form.select-client.validation.error.message" = "Invalid value";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "No clients selected";
-/* The default error message to show on a selected clients form field when validation fails */
+/* The default error message to show on selected clients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "Invalid value";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "Invalid value";
@@ -802,7 +804,7 @@
 "notifications.permission-modal.not-permitted.title" = "Enable notifications";
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "Open Settings";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
 "notifications.push-notification.appointment-assigned.subtitle" = "You have a new appointment on %1@ at %2@";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-assigned.title" = "An appointment has been assigned to you";
@@ -810,7 +812,7 @@
 "notifications.push-notification.appointment-assigned.today.subtitle" = "You have been assigned a new appointment today at %@";
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "You have been assigned a new appointment tomorrow at %@";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
 "notifications.push-notification.appointment-cancelled.subtitle" = "Your appointment on %1@ at %2@ has been cancelled";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "Appointment cancelled";
@@ -1250,8 +1252,12 @@
 "tab.tasks.title" = "Tasks";
 /* The placeholder of the notes field in the task details scene */
 "task-details.button.close.title" = "Close";
+/* The title of the disabled button informing that the task is closed */
+"task-details.button.closed.title" = "Closed";
 /* The placeholder of the notes field in the task details scene */
 "task-details.button.complete.title" = "Complete";
+/* The title of the disabled button informing that the task is completed */
+"task-details.button.completed.title" = "Completed";
 /* The advisor name when it's the connected advisor for putting inside bottom message in the task details scene. */
 "task-details.client-advisor.you.title" = "you";
 /* The message to show for a closed task in the bottom of the task details scene. The first placeholder is the closed date. The second placeholder is the client advisor. */
@@ -1266,18 +1272,22 @@
 "task-details.due-date.message" = "Due on %1$@";
 /* The due date value to show for an open task. The placeholder is the due date coming days (today/tomorrow/in X days) */
 "task-details.due-date.value" = "(%@)";
+/* The title of the client field in the task details scene */
+"task-details.field.client.title" = "Client";
 /* The title of the details field in the task details scene */
 "task-details.field.details.title" = "Details";
 /* The placeholder of the notes field in the task details scene */
 "task-details.field.notes.placeholder" = "Tap to add notes";
 /* The title of the notes field in the task details scene */
 "task-details.field.notes.title" = "Notes";
+/* The navigation bar button title to reopen the task in the task details scene */
+"task-details.navigationBar.navigationButton.reopen" = "Reopen";
 /* The title to show in the navigation bar for the task details scene */
 "task-details.navigationBar.title" = "Task Detail";
 /* The message to show for an open task. The placeholder is the client advisor. */
 "task-details.open-task.message" = "This task is assigned to %1$@.";
 /* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
-"task-details.task-due-date.value.in-coming-days.title" = "in %d days";
+"task-details.task-due-date.value.in-coming-days.title" = "in %li days";
 /* TThe subtitle for the empty view in the tasks scene */
 "tasks.empty.subtitle" = "It seems there are no tasks";
 /* The title for the empty view in the tasks scene */
@@ -1366,7 +1376,7 @@
 "widgets.appointments.empty.subtitle" = "Start creating appointments";
 /* The title to show when there are no appointments in the appointments widget */
 "widgets.appointments.empty.title" = "There are no appointments to show";
-/* Localized time slot description for an appointment item */
+/* Localized time slot description for an appointment item. The first placeholder is the start time and the second one is the end time. */
 "widgets.appointments.item.time-slot-description" = "%1@ - %2@";
 /* The text for the see all button title in appointments widget */
 "widgets.appointments.see-all.title" = "See all";

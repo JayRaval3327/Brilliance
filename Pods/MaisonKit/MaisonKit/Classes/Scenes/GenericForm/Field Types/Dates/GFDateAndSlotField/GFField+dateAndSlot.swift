@@ -14,7 +14,7 @@ public extension GFField {
     ///   - dateFormatter: A date formatter to format the date for display when it is selected. Defaults to an instance of `DateAndSlotFormatter`.
     ///   - keyPath: The data object key path the field value should be taken from
     /// - Returns: A `GFField` configured to show a date and time-slot user interface. Useful for selecting appointments.
-    @available(*, deprecated, message: "Deprecated on version 0.28.0. `GFField.dateAndSlot` has been deprecated in favor of `GenericForm.Field.dateAndSlot`.")
+    @available(*, unavailable, message: "Deprecated on version 0.28.0. `GFField.dateAndSlot` has been deprecated in favor of `GenericForm.Field.dateAndSlot`.")
     static func dateAndSlot(title: String,
                             placeHolder: String = "",
                             availableSlotsStatus: AvailableSlotsStatus,
@@ -43,36 +43,6 @@ public extension GFField {
                     }
                 })
         }
-    }
-
-    /// Creates generic form date and slot selection field
-    /// - Parameters:
-    ///   - title: The field title
-    ///   - placeHolder: The placeholder to show. Defaults to an empty string (`""`).
-    ///   - availableSlotsClosure: A closure to define the available slots by the selected date
-    ///   - shouldDisableDate: An optional closure to define the dates to disable. Defaults to `nil`.
-    ///   - validator: An optional validation to know whether the filed is valid. Defaults to `nil`.
-    ///   - editMode: The field edit mode. Defaults to `.editable`.
-    ///   - dateFormatter: A date formatter to format the date for display when it is selected. Defaults to an instance of `DateAndSlotFormatter`.
-    ///   - keyPath: The data object key path the field value should be taken from
-    /// - Returns: A `GFField` configured to show a date and time-slot user interface. Useful for selecting appointments.
-    @available(*, deprecated, message: "Deprecated on version 0.28.0. `GFField.dateAndSlot` has been deprecated in favor of `GenericForm.Field.dateAndSlot`.")
-    static func dateAndSlot(title: String,
-                            placeHolder: String = "",
-                            availableSlotsClosure: @escaping (Date) -> CalendarSlotsDisplayable,
-                            shouldDisableDate: ((Date) -> Bool)? = nil,
-                            validator: Validation<DateAndSlot?>? = nil,
-                            editMode: GFFieldEditMode = .editable,
-                            dateFormatter: Formatter = DateAndSlotFormatter(),
-                            keyPath: WritableKeyPath<Object, DateAndSlot?>) -> GFField {
-        return Self.dateAndSlot(title: title,
-                                placeHolder: placeHolder,
-                                availableSlotsStatus: .found(AvailableSlotsData(availableSlotsClosure: availableSlotsClosure,
-                                                                                shouldDisableDate: shouldDisableDate)),
-                                validator: validator,
-                                editMode: editMode,
-                                dateFormatter: dateFormatter,
-                                keyPath: keyPath)
     }
 
     private static func getCalendarAndSlotsScene(title: String,

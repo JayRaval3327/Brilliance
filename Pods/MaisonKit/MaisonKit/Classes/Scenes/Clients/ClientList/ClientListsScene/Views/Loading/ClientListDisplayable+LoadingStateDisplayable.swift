@@ -7,8 +7,7 @@ extension ClientListDisplayable {
         return ClientListDisplayable(id: UUID().uuidString,
                                      listInfo: ClientListDisplayable.ListInfo(title: "Some list title",
                                                                               subtitle: nil,
-                                                                              backgroundImage: .url(URL(string: "https://www.example.com")!),
-                                                                              tag: nil),
+                                                                              backgroundImage: .url(URL(string: "https://www.example.com")!)),
                                      members: nil,
                                      selectedFilters: [:],
                                      totalNumberOfClients: 300)
@@ -16,10 +15,7 @@ extension ClientListDisplayable {
 
     static var personalListLoadingStateDisplayable: ClientListDisplayable {
         return ClientListDisplayable(id: UUID().uuidString,
-                                     listInfo: ClientListDisplayable.ListInfo(title: "Some list title",
-                                                                              subtitle: nil,
-                                                                              backgroundImage: nil,
-                                                                              tag: nil),
+                                     listInfo: ClientListDisplayable.ListInfo(title: "Some list title"),
                                      members: nil,
                                      selectedFilters: [:],
                                      totalNumberOfClients: 300)

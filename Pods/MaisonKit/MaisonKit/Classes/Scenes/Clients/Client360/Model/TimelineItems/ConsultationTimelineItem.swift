@@ -1,6 +1,7 @@
 // Copyright © 2021 LVMH. All rights reserved.
 
 import Foundation
+import MaisonKitUI
 
 /// A consultation event type, usually `inStore` or `virtual` but open to extension.
 public typealias ConsultationTypeTitle = String
@@ -27,7 +28,7 @@ public extension TimelineItemDisplayable {
     /// - Parameters:
     ///   - consultationId: the ID of the consultation. This is so we can get the details if the item is tapped
     ///   - filterId: a filter ID for this item. This will control when the filter is shown or hidden.
-    ///   - date: the date at which the consultation happened.
+    ///   - date: the date at which the consultation happened. This is so we can get the details if the item is tapped
     ///   - timeRange: the range of time the consultation happened on.
     ///   - advisorName: the name of the advisor that carried or will carry out the consultation.
     ///   - storeName: the name of the store iin which the client advisor that carries out the consultation is attributed to.
@@ -46,6 +47,7 @@ public extension TimelineItemDisplayable {
             }
             return DateFormatter.shortTimeRangeFormatter.string(from: range.startTime, to: endTime)
         }
+
         return TimelineItemDisplayable(id: consultationId,
                                        filterId: filterId,
                                        date: date,

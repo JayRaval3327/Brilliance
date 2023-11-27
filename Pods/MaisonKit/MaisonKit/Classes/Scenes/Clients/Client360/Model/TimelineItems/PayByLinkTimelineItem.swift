@@ -32,16 +32,16 @@ public extension TransactionStatus {
 
     /// The pending status for a pay by link
     static let pending = TransactionStatus(text: Labels.pendingTransactionStatus,
-                                           variant: "pending")
+                                           variant: "5")
     /// The expired status for a pay by link
     static let expired = TransactionStatus(text: Labels.expiredTransactionStatus,
-                                           variant: "expired")
+                                           variant: "1")
     /// The paid status for a pay by link
     static let paid = TransactionStatus(text: Labels.paidTransactionStatus,
-                                        variant: "paid")
+                                        variant: "10")
     /// The unknown status for a pay by link
     static let unknown = TransactionStatus(text: Labels.unknownTransactionStatus,
-                                           variant: "unknown")
+                                           variant: nil)
 }
 
 public extension TimelineItemDisplayable {
@@ -82,7 +82,8 @@ public extension TimelineItemDisplayable {
                                        title: Labels.payByLinkTimelineItemTitle,
                                        subtitle: DateFormatter.timeOnlyFormatter.string(for: date),
                                        footer: storeName.map { String(format: TimelineLabels.advisorAndStoreFooterFormat, advisorName, $0) } ?? advisorName,
-                                       tag: status.text, // TODO: Fix to send also variant when designs are updated
+                                       tag: status.text,
+                                       tagVariant: status.variant,
                                        mediaItems: productImages.map { .image(source: $0) },
                                        detail: Detail(attributes: [
                                         TypedField(value: .text(lines: [String(format: Labels.payByLinkItemsFormat, numberOfItems)]), icon: "icon-cart"),

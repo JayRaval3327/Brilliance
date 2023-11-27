@@ -1,6 +1,7 @@
 // Copyright © 2020 LVMH. All rights reserved.
 
 import Foundation
+import MaisonKitUI
 
 /// The model object for a product list cell.
 /// Product lists can show either simple products or product families, each with different data.
@@ -115,7 +116,7 @@ public enum ProductListCellDisplayable {
         }
     }
 
-    var availableColors: [ProductColorDisplay] {
+    var availableColors: [ColorItem] {
         switch self {
         case .product(let summary):
             return summary.availableColors
@@ -169,7 +170,7 @@ public struct ProductSummaryDisplayable {
     public let availability: ProductAvailability?
 
     /// An array of available colors for a given product. Defaults to an empty array.
-    public let availableColors: [ProductColorDisplay]
+    public let availableColors: [ColorItem]
 
     /// Creates a new `ProductSummaryDisplayable`
     /// - Parameters:
@@ -196,7 +197,7 @@ public struct ProductSummaryDisplayable {
                 body: String? = nil,
                 title: String,
                 availability: ProductAvailability? = nil,
-                availableColors: [ProductColorDisplay] = []) {
+                availableColors: [ColorItem] = []) {
         self.productId = productId
         self.masterId = masterId
         self.sku = sku
@@ -246,7 +247,7 @@ public struct ProductMasterSummaryDisplayable {
     public let availability: ProductAvailability?
 
     /// An array of available colors for a given product. Defaults to an empty array.
-    public let availableColors: [ProductColorDisplay]
+    public let availableColors: [ColorItem]
 
     /// Creates a new `ProductMasterSummaryDisplayable`
     /// - Parameters:
@@ -269,7 +270,7 @@ public struct ProductMasterSummaryDisplayable {
                 body: String? = nil,
                 title: String,
                 availability: ProductAvailability? = nil,
-                availableColors: [ProductColorDisplay] = []) {
+                availableColors: [ColorItem] = []) {
         self.id = id
         self.image = image
         self.properties = properties

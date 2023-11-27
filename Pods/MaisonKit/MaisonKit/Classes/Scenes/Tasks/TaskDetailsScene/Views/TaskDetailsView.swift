@@ -13,9 +13,13 @@ struct TaskDetailsView: View {
         static let notesFieldPlaceholder = MKLocalizedString("task-details.field.notes.placeholder",
                                                              comment: "The placeholder of the notes field in the task details scene")
         static let close = MKLocalizedString("task-details.button.close.title",
-                                             comment: "The placeholder of the notes field in the task details scene")
+                                             comment: "The title of close task button in the task details scene")
         static let complete = MKLocalizedString("task-details.button.complete.title",
-                                                comment: "The placeholder of the notes field in the task details scene")
+                                                comment: "The title of complete task button in the task details scene")
+        static let closed = MKLocalizedString("task-details.button.closed.title",
+                                              comment: "The title of the disabled button informing that the task is closed")
+        static let completed = MKLocalizedString("task-details.button.completed.title",
+                                                 comment: "The title of the disabled button informing that the task is completed")
     }
 
     @ObservedObject private var viewModel: TaskDetailsViewModel
@@ -32,6 +36,7 @@ struct TaskDetailsView: View {
                                           icon: "icon-retry",
                                           action: self.viewModel.fetchTask))
             .buildContent(self.buildMain)
+            .accessibilityIdentifier("task_details_screen")
     }
 
     private func buildMain(task: TaskDetailsDisplayable) -> some View {
@@ -42,41 +47,63 @@ struct TaskDetailsView: View {
                                subtitle: task.headingSubtitle,
                                info: task.headingInfo)
                 FormGroup {
-                    FormField(title: Labels.detailsFieldTitle) {
-                        FormTypeValue(title: task.details)
-                            .padding(.horizontal, 8)
+                    VStack(spacing: 0) {
+                        FormField(title: Labels.detailsFieldTitle, showDivider: task.customField != nil) {
+                            FormTypeValue(title: task.details)
+                                .padding(.horizontal, 8)
+                        }
+                        if let customField = task.customField {
+                            customField.fieldCreation(self.viewModel.handleActionType)
+                                .eraseToAnyView()
+                        }
                     }
                 }
                 FormGroup {
-                    FormField(title: Labels.notesFieldTitle) {
-                        FormTypeText(value: .constant(""),
+                    FormField(title: Labels.notesFieldTitle, showDivider: false) {
+                        FormTypeText(value: self.$viewModel.note,
                                      multiline: true,
                                      placeholder: Labels.notesFieldPlaceholder,
                                      icon: nil)
                         .padding(.horizontal, 8)
+                        .accessibilityIdentifier("task_details_note")
                     }
                 }
             }
             .padding()
         }
+        .resignKeyboardOnTapGesture()
         .withFloatingActionView {
-            // TODO: Use `MaisonKitUI.Fab` component after creating it
-            VStack(alignment: .center, spacing: 8) {
-                if task.taskStatus.isOngoing {
-                    HStack(spacing: 10) {
-                        Button(title: Labels.close,
-                               expandHorizontally: true,
-                               action: self.viewModel.closeTask)
-                        .buttonStyle(.secondary)
-                        Button(title: Labels.complete,
-                               expandHorizontally: true,
-                               action: self.viewModel.completeTask)
-                        .buttonStyle(.primary)
-                    }
-                }
-                Text(task.bottomMessage)
-            }.padding()
+            VStack {
+                self.buildActions(taskStatus: task.taskStatus)
+                Info(infoValue: task.bottomMessage)
+            }
         }
+    }
+
+    @ViewBuilder
+    private func buildActions(taskStatus: TaskStatus) -> some View {
+        VStack(alignment: .center, spacing: 10) {
+            if taskStatus.isOngoing {
+                HStack(spacing: 10) {
+                    Button(title: Labels.close,
+                           isLoading: self.viewModel.loading == .close,
+                           expandHorizontally: true,
+                           action: self.viewModel.closeTask)
+                    .buttonStyle(.secondary)
+                    Button(title: Labels.complete,
+                           isLoading: self.viewModel.loading == .complete,
+                           expandHorizontally: true,
+                           action: self.viewModel.completeTask)
+                    .buttonStyle(.primary)
+                }
+            } else if taskStatus.isArchived {
+                Button(title: taskStatus.isCompleted ? Labels.completed : Labels.closed,
+                       expandHorizontally: true,
+                       action: {})
+                .buttonStyle(.primary)
+                .disabled(true)
+            }
+        }.padding()
     }
 }
 
@@ -87,6 +114,7 @@ private extension TaskDetailsDisplayable {
                                categoryIcon: .styledImage(identifier: "icon-cart"),
                                categoryTitle: "Inventory",
                                taskStatus: .ongoing(status: nil),
-                               details: "Very long text bVery long text bVery long text bVery long text b")
+                               details: "Very long text bVery long text bVery long text bVery long text b",
+                               note: "the note of the Task")
     }
 }

@@ -1,7 +1,3 @@
-# Xcode
-# Build, test, and archive an Xcode workspace on macOS.
-# Add steps that install certificates, test, sign, and distribute an app, save build artifacts, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/languages/xcode
 
 trigger:
   branches:
@@ -13,98 +9,171 @@ trigger:
 variables:
   - group: ios-${{ variables['Build.SourceBranchName'] }}
   - group: Firebase
-  - name: Name
+  - name: IPA_NAME_AND_PATH
     value: initialValue2
-  - name: sdk
-    value: 'iphoneos'
 
-pool:
-  vmImage: 'macos-latest'
+jobs:
+- job: 'Build_and_Push_IPA_to_FireBase'
+  displayName: 'Push last contract to the common contract repository'
+  pool:
+    vmImage: 'macos-latest'
 
-steps:
-- checkout: self
-
-
-# Name of the IPA
-- script: |
-      export IPA_NAME_AND_PATH="Brilliance \$(SCHEME) Version \(IPA_NAME).ipa"
-      echo "IPA_NAME_AND_PATH= $IPA_NAME_AND_PATH"
-      echo "##vso[task.setvariable variable=IPA_NAME_AND_PATH]$IPA_NAME_AND_PATH"
-  displayName: Tag Creation
-
-- task: CmdLine@2
-  inputs:
-    script: 'git config --global url."https://$(GITHUB_TOKEN)@github.com/".insteadOf "https://github.com/"'
+  steps:
+  - checkout: self
 
 
-  # https://damienaicheh.github.io/ios/azure/devops/2019/12/05/build-sign-your-ios-application-using-azure-devops-en.html
+  # Name of the IPA
+  # - script: |
+  #       export IPA_NAME_AND_PATH="Brilliance \$(SCHEME) Version \$(IPA_NAME).ipa"
+  #       echo "IPA_NAME_AND_PATH= $IPA_NAME_AND_PATH"
+  #       echo "##vso[task.setvariable variable=IPA_NAME_AND_PATH]$IPA_NAME_AND_PATH"
+  #   displayName: Tag Creation
 
-- task: InstallAppleCertificate@2
-  inputs:
-   certSecureFile: '$(p12FileName)'
-   certPwd: '$(p12Password)'
-   keychain: 'temp'
-   deleteCert: true  
-
-- task: InstallAppleProvisioningProfile@1
-  displayName: 'Install Apple Provision Profile'
-  inputs:
-   provisioningProfileLocation: 'secureFiles'
-   provProfileSecureFile: '$(provisioningProfile)'
-   removeProfile: true
-
-- task: CocoaPods@0
-  inputs:
-    forceRepoUpdate: false
-
-# Build the App
-- task: Xcode@5
-  displayName: 'Build The IPA from Xcode'
-  inputs:
-    actions: 'build'
-    scheme: '$(SCHEME)'
-    sdk: '$(sdk)'
-    configuration: '$(CONFIGURATION)'
-    xcWorkspacePath: '**/tiffany-clienteling-ios.xcworkspace'
-    packageApp: true
-    signingOption: 'manual'
-    signingIdentity: '$(APPLE_CERTIFICATE_SIGNING_IDENTITY)'
-    provisioningProfileUuid: '$(APPLE_PROV_PROFILE_UUID)'
-
-# Generate the artifact
-- task: CopyFiles@2
-  displayName: 'Copy Built IPA to ???'
-  inputs:
-    contents: '**/$(IPA_NAME).ipa'
-    targetFolder: '$(build.artifactStagingDirectory)'
-    overWrite: true
-
-# - task: PublishPipelineArtifact@0
-#   displayName: 'Publish pipeline artifact'
-#   inputs:
-#     artifactName: 'IoS-${{ variables['Build.SourceBranchName'] }}'
-#     targetPath: '$(Build.ArtifactStagingDirectory)'
-
-# Push to Firebase
-- task: CmdLine@2
-  inputs:
-    script: 'git config --global --remove-section url."https://$(GITHUB_TOKEN)@github.com/"'
-
-# Install Firebase tools
-- task: CmdLine@2
-  displayName: 'Install Firebase Tools'
-  inputs:
-    script: 'curl -sL firebase.tools | bash'
-    workingDirectory: '$(Agent.ToolsDirectory)'
-
-- task: CmdLine@2
-  displayName: 'Deploy IPA to Firebase'
-  inputs:
-    script: |
-      firebase appdistribution:distribute $(IPA_NAME).ipa \
-      --app "$(APP_ID)" \
-      --token "$(FIREBASE_TOKEN)" \
-      --release-notes "$BUILD_SOURCE_VERSION_MESSAGE"
-    workingDirectory: '/Users/runner/work/1/a/output/iphoneos/Dev Release/'
+  # Adding GitHub Token
+  - task: CmdLine@2
+    displayName: 'Adding GitHub Token'
+    inputs:
+      script: 'git config --global url."https://$(GITHUB_TOKEN)@github.com/".insteadOf "https://github.com/"'
 
 
+  # Install Apple Certificate
+  - task: InstallAppleCertificate@2
+    displayName: 'Install Apple Provision Profile'
+    inputs:
+      certSecureFile: '$(p12FileName)'
+      certPwd: '$(p12Password)'
+      keychain: 'temp'
+      deleteCert: true  
+
+  # Install Apple Provision Profile
+  - task: InstallAppleProvisioningProfile@1
+    displayName: 'Install Apple Provision Profile'
+    inputs:
+      provisioningProfileLocation: 'secureFiles'
+      provProfileSecureFile: '$(PROVISIONING_PROFILE)'
+      removeProfile: true
+
+  # Install Firebase tools
+  - task: CmdLine@2
+    displayName: 'Install Firebase Tools'
+    inputs:
+      script: 'curl -sL firebase.tools | bash'
+      workingDirectory: '$(Agent.ToolsDirectory)'
+
+
+  - task: CocoaPods@0
+    displayName: 'Disable IOS Pods Dependencies AutoUpdate'
+    inputs:
+      forceRepoUpdate: false
+
+  - script: |
+      echo "CHANGES= $CHANGES"
+      echo "Agent ToolsDirectory: $(Agent.ToolsDirectory)"
+      echo "artifactStagingDirectory: $(build.artifactStagingDirectory)"
+      echo "CHECK PATHS"
+      pwd
+      ls
+    displayName: CHECK PATHS
+
+  # Build the App
+  - task: Xcode@5
+    displayName: 'Build The IPA from Xcode'
+    inputs:
+      actions: 'build'
+      scheme: '$(SCHEME)'
+      sdk: '$(SDK)'
+      configuration: '$(CONFIGURATION)'
+      xcWorkspacePath: '**/tiffany-clienteling-ios.xcworkspace'
+      packageApp: true
+      signingOption: 'manual'
+      signingIdentity: '$(APPLE_CERTIFICATE_SIGNING_IDENTITY)'
+      provisioningProfileUuid: '$(APPLE_PROV_PROFILE_UUID)'
+
+
+  # According to The Xcode step the Export Path is:  /Users/runner/work/1/s/output/iphoneos/Dev Release
+
+
+
+  # Generate the artifact
+  - task: CopyFiles@2
+    displayName: 'Copy Built IPA to ???'
+    inputs:
+      contents: '**/$(IPA_NAME).ipa'
+      targetFolder: '$(build.artifactStagingDirectory)'
+      overWrite: true
+
+  # - task: PublishPipelineArtifact@0
+  #   displayName: 'Publish pipeline artifact'
+  #   inputs:
+  #     artifactName: 'IoS-${{ variables['Build.SourceBranchName'] }}'
+  #     targetPath: '$(Build.ArtifactStagingDirectory)'
+
+
+  # - task: CmdLine@2
+  #   displayName: 'Removing GitHub Token'
+  #   inputs:
+  #     script: 'git config --global --remove-section url."https://$(GITHUB_TOKEN)@github.com/"'
+
+
+  - task: CmdLine@2
+    displayName: 'Deploy IPA to Firebase'
+    inputs:
+      script: |
+        firebase appdistribution:distribute $(IPA_NAME).ipa \
+        --app "$(APP_ID)" \
+        --token "$(FIREBASE_TOKEN)" \
+        --release-notes "$(BUILD_SOURCE_VERSION_MESSAGE)"
+      workingDirectory: '/Users/runner/work/1/a/output/$(SDK)/$(CONFIGURATION)/'
+
+
+
+# --------------------------------------------------------------------------------------------------
+- job: 'Run_Fastline'
+  displayName: 'Run_Fastline'
+  pool:
+    vmImage: 'macos-latest'
+  steps:
+    - checkout: self
+
+    - script: |
+        git status --porcelain
+        echo "CHANGES= $CHANGES"
+        if (($CHANGES > 0)); then
+            echo "Changes detected"
+            echo "Please Wait I want to perform Linter Test"
+            echo "Oh ok Be my guest"
+        else
+            echo "No Changes detected"
+        fi
+      displayName: Run_Fastline
+
+
+
+# -------------- Pipeline Documentation ------------------------
+
+# Ressources
+  # - https://damienaicheh.github.io/ios/azure/devops/2019/12/05/build-sign-your-ios-application-using-azure-devops-en.html
+
+# -------------- Pipeline VarIables ------------------------
+
+# Azure Devops Vars
+  # $(Build.SourceBranchName)
+  # $(Agent.ToolsDirectory)
+  # $(build.artifactStagingDirectory)
+  
+# Used Vars
+  # $(SCHEME)
+  # $(IPA_NAME)
+  # $(GITHUB_TOKEN)
+  # $(p12FileName)
+  # $(p12Password)
+  # $(SDK)
+  # $(CONFIGURATION)
+  # $(APP_ID)
+  # $(FIREBASE_TOKEN)
+
+# Does THose vars are Uses
+  # $(IPA_NAME_AND_PATH)
+  # $(APPLE_CERTIFICATE_SIGNING_IDENTITY)   => Line 77
+  # $(APPLE_PROV_PROFILE_UUID)              => Line 78
+  # $(BUILD_SOURCE_VERSION_MESSAGE)         => Line 108

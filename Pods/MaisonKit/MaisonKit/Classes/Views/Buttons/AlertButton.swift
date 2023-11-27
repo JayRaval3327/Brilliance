@@ -5,7 +5,7 @@ import SwiftUI
 import StylableSwiftUI
 
 /// A styled alert button
-@available(*, deprecated, message: "Deprecated on version 0.28.0. `AlertButton` has been deprecated in favor of `MaisonKitUI.Button` initialiser with `buttonStyle` `.alert`.")
+@available(*, unavailable, message: "Deprecated on version 0.28.0. `AlertButton` has been deprecated in favor of `MaisonKitUI.Button` initialiser with `buttonStyle` `.alert`.")
 public struct AlertButton: View {
 
     private let buttonData: ButtonData

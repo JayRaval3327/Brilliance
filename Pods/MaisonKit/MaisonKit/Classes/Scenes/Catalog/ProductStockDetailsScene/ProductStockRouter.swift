@@ -15,7 +15,7 @@ public protocol ProductStockRouter {
                                   attribute: ProductAttributes.Attribute,
                                   otherSelectedAttributes: SelectedProductAttributes,
                                   initiallySelectedItemID: String?,
-                                  onDone: @escaping (ProductAttributeItem.ID?) -> Void)
+                                  onDone: @escaping (SelectionListItem.ID?) -> Void)
 }
 
 final class DefaultProductStockRouter: Router<ProductStockViewController>, ProductStockRouter {
@@ -24,7 +24,7 @@ final class DefaultProductStockRouter: Router<ProductStockViewController>, Produ
                                   attribute: ProductAttributes.Attribute,
                                   otherSelectedAttributes: SelectedProductAttributes,
                                   initiallySelectedItemID: String?,
-                                  onDone: @escaping (ProductAttributeItem.ID?) -> Void) {
+                                  onDone: @escaping (SelectionListItem.ID?) -> Void) {
         let descriptor = ProductAttributeSelectionRouteDescriptor(masterId: masterId,
                                                                   attribute: attribute,
                                                                   otherSelectedAttributes: otherSelectedAttributes,

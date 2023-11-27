@@ -24,7 +24,7 @@ public protocol ProductDetailsRouter: CuratorPresenterRouter, ActionScenePresent
                                   attribute: ProductAttributes.Attribute,
                                   otherSelectedAttributes: SelectedProductAttributes,
                                   initiallySelectedItemID: String?,
-                                  onDone: @escaping (ProductAttributeItem.ID?) -> Void,
+                                  onDone: @escaping (SelectionListItem.ID?) -> Void,
                                   onSelectedAttributeRemoved: @escaping ((ProductAttributes.Attribute.ID) -> Void))
     // swiftlint:enable function_parameter_count
 
@@ -52,7 +52,7 @@ final class DefaultProductDetailsRouter: Router<ProductDetailsViewController>, P
                                   attribute: ProductAttributes.Attribute,
                                   otherSelectedAttributes: SelectedProductAttributes,
                                   initiallySelectedItemID: String?,
-                                  onDone: @escaping (ProductAttributeItem.ID?) -> Void,
+                                  onDone: @escaping (SelectionListItem.ID?) -> Void,
                                   onSelectedAttributeRemoved: @escaping ((ProductAttributes.Attribute.ID) -> Void)) {
         let descriptor = ProductAttributeSelectionRouteDescriptor(masterId: masterId,
                                                                   attribute: attribute,

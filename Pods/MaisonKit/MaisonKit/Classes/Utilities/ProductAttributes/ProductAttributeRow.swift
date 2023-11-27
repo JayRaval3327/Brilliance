@@ -10,7 +10,7 @@ public typealias ProductAttributeRows = [ProductAttributeID: ProductAttributeRow
 public protocol ProductAttributeRow {
 
     /// The attribute items
-    var items: [ProductAttributeItem] { get }
+    var items: [SelectionListItem] { get }
 
     /// Whether this row is shown in collapsed mode or not. This mode is used in the product stock scene where we want to
     /// be able to allow the user to quickly check the stock information of different attributes. Some attributes are considered "primary"

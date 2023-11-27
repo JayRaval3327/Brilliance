@@ -3,8 +3,8 @@
 import Foundation
 import MaisonKitUI
 
-public extension ProductAttributeItem {
-    /// Creates a new ProductAttributeItem to be used to in product details select attribute screen.
+public extension SelectionListItem {
+    /// Creates a new SelectionListItem to be used to in product details select attribute screen.
     /// - Parameters:
     ///   - id: the id for the product attribute item to identify the item selection.
     ///   - title: the title for the product attribute item.

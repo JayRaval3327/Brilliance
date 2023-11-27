@@ -4,6 +4,11 @@ import SwiftUI
 import StylableSwiftUI
 
 struct MemberRowView: View {
+
+    private enum Constants {
+        static let tagsHeight: CGFloat = 16
+    }
+
     private let title: String
     private let tags: [TagFactory]
     private let subtitle: AnyView?
@@ -30,7 +35,7 @@ struct MemberRowView: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 5) {
                     Text(verbatim: self.title).style("title")
-                        .frame(minHeight: BadgeView.Constants.badgeHeight)
+                        .frame(minHeight: Constants.tagsHeight)
                     self.buildTags()
                     Spacer()
                 }.stackWithAccessory(if: !self.isInEditMode)
