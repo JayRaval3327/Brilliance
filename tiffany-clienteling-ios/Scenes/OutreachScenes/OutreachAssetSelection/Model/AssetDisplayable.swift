@@ -25,4 +25,10 @@ struct AssetsDisplayable {
      let heroAsset: AssetsItem?
     /// The selected assets IDs.  If these are set, the assets that match the IDs in this array will be pre-selected when the scene appears.
      let selectedAssetsIds: [String]
+
+    init(assets: [AssetsItem], heroAsset: AssetsItem? = nil, selectedAssetsIds: [String] = []) {
+        self.assets = assets
+        self.heroAsset = heroAsset
+        self.selectedAssetsIds = selectedAssetsIds
+    }
 }

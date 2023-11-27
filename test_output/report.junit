@@ -1,16 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites tests="4" failures="0">
-    <testsuite name="tiffany-clienteling-iosTests" tests="4" failures="0" skipped="0" time="0.00784909725189209">
+<testsuites tests="7" failures="0">
+    <testsuite name="tiffany-clienteling-iosTests" tests="7" failures="0" skipped="0" time="0.008762001991271973">
         <properties>
           <property name="Configuration" value="Configuration 1"/>
         </properties>
-        <testcase classname="OutreachAssetSelectionViewModelTests" name="testOnDoneReturnsTheRightSelectedAsset()" time="0.006625056266784668">
+        <testcase classname="OutreachAssetSelectionViewModelTests" name="testOnDoneReturnsTheRightSelectedAsset()" time="0.002667069435119629">
         </testcase>
-        <testcase classname="OutreachAssetSelectionViewModelTests" name="testWhenNoneSelectedReturnsEmptyArray()" time="0.00046896934509277344">
+        <testcase classname="OutreachAssetSelectionViewModelTests" name="testWhenNoneSelectedReturnsEmptyArray()" time="0.0004140138626098633">
         </testcase>
-        <testcase classname="OutreachAssetSelectionViewModelTests" name="testWhenSelectedCheckboxReturnsEmptyArray()" time="0.0004570484161376953">
+        <testcase classname="OutreachAssetSelectionViewModelTests" name="testWhenSelectedCheckboxReturnsEmptyArray()" time="0.000370025634765625">
         </testcase>
-        <testcase classname="SMSOutreachComposerTests" name="testExample()" time="0.0002980232238769531">
+        <testcase classname="SMSOutreachComposerTests" name="testExample()" time="0.0002669095993041992">
+        </testcase>
+        <testcase classname="TemplateSelectionViewModelTests" name="testTemplateSelection_filtersAvailableTemplatesByOutreachEmailType()" time="0.003001093864440918">
+        </testcase>
+        <testcase classname="TemplateSelectionViewModelTests" name="testTemplateSelection_filtersAvailableTemplatesByOutreachSmsType()" time="0.0004099607467651367">
+        </testcase>
+        <testcase classname="TemplateSelectionViewModelTests" name="testTemplateSelection_whenUpdatingSelectedLanguage_filtersAvailableTemplates()" time="0.0016329288482666016">
         </testcase>
     </testsuite>
 </testsuites>

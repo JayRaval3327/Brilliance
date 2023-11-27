@@ -281,12 +281,13 @@ class Fastfile: LaneFile {
     }
     
     func testsLane(withOptions options: [String: String]?) {
-        runTests(workspace: "\(Constants.XCWorkspaceName)",
-                 scheme: "Dev",
-                 devices: .userDefined(["iPhone 14"]),
-                 prelaunchSimulator: .userDefined(true),
-                 testplan: "Brilliance Dev",
-                 clean: true
+        scan(
+            workspace: "\(Constants.XCWorkspaceName)",
+            scheme: "Dev",
+            devices: .userDefined(["iPhone 14", "iPhone 15"]),
+            prelaunchSimulator: .userDefined(true),
+            testplan: "Brilliance Dev",
+            clean: true
         )
     }
 
