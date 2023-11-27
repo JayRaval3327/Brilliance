@@ -10,6 +10,7 @@ struct PlayerViewRepresentable: UIViewRepresentable {
     private let autoPlay: Bool
     private let loop: Bool
     private let isMuted: Bool
+    @Environment(\.videoAspectRatio) private var aspectRatio
 
     init(source: VideoSource, autoPlay: Bool = false, loop: Bool = false, isMuted: Bool = false) {
         self.source = source
@@ -25,7 +26,7 @@ struct PlayerViewRepresentable: UIViewRepresentable {
     }
 
     func makeUIView(context: Context) -> VideoPlayerView {
-        return VideoPlayerView(source: self.source, autoPlay: self.autoPlay, loop: self.loop, isMuted: self.isMuted)
+        return VideoPlayerView(source: self.source, autoPlay: self.autoPlay, loop: self.loop, isMuted: self.isMuted, aspectRatio: self.aspectRatio)
     }
 }
 
@@ -42,16 +43,18 @@ final class VideoPlayerView: UIView {
     private var backgroundToken: NSObjectProtocol?
     private var foregroundToken: NSObjectProtocol?
     private var playerObservationToken: NSKeyValueObservation?
+    private let aspectRatio: AVLayerVideoGravity
 
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
 
-    init(source: VideoSource, autoPlay: Bool = false, loop: Bool = false, isMuted: Bool = false) {
+    init(source: VideoSource, autoPlay: Bool = false, loop: Bool = false, isMuted: Bool = false, aspectRatio: AVLayerVideoGravity) {
 
         self.autoPlay = autoPlay
         self.loop = loop
         self.isMuted = isMuted
+        self.aspectRatio = aspectRatio
 
         super.init(frame: .zero)
 
@@ -71,7 +74,7 @@ final class VideoPlayerView: UIView {
         let player = AVQueuePlayer(items: [item])
         player.isMuted = self.isMuted
         self.playerLayer.player = player
-        self.playerLayer.videoGravity = .resizeAspectFill
+        self.playerLayer.videoGravity = self.aspectRatio
         self.layer.addSublayer(self.playerLayer)
 
         // Create a new player looper with the queue player and template item

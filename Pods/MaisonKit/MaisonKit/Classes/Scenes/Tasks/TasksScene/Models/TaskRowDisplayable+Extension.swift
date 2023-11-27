@@ -40,7 +40,7 @@ extension TaskStatus {
         case .ongoing:
             return Labels.dueDateTitle
         case .archived(let status):
-            switch status {
+            switch status.reason {
             case .completed:
                 return Labels.completedDateTitle
             case .closed:
@@ -50,6 +50,8 @@ extension TaskStatus {
     }
 
     /// Return the label that indicate the due status of a TaskRowDisplayable depending on the task status
+    /// - Parameter date: the date the task is due
+    /// - Returns: a string to show in the info component
     func getInfoValue(date: Date) -> String {
         switch self {
         case .ongoing:

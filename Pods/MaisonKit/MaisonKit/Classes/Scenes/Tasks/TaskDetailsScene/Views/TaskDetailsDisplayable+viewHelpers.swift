@@ -36,7 +36,7 @@ extension TaskDetailsDisplayable {
             return Info(infoValue: String(format: Labels.openTaskDateValue, self.date.toDueDate(showComingDays: true)),
                         variant: status)
         case .archived(let status):
-            switch status {
+            switch status.reason {
             case .completed:
                 return Info.completedTask
             case .closed:
@@ -58,7 +58,7 @@ extension TaskDetailsDisplayable {
             return String(format: Labels.openTaskMessage, advisorName)
         case .archived(let status):
             let dateString = self.date.toString(with: .weekdayDayAndMonthUTC)
-            switch status {
+            switch status.reason {
             case .completed:
                 return String(format: Labels.completedTaskDate, dateString, advisorName)
             case .closed:

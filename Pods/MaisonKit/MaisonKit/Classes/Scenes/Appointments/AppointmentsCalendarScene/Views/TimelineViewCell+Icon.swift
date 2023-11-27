@@ -10,6 +10,7 @@ extension TimelineViewCell {
          subtitle: String? = nil,
          footer: String? = nil,
          tag: String? = nil,
+         tagVariant: String? = nil,
          mediaItems: [MediaType] = [],
          detail: TimelineDisplayable.Entry.Detail = .empty,
          showDisclosureIndicator: Bool = false) {
@@ -27,6 +28,7 @@ extension TimelineViewCell {
         },
                   footer: footer,
                   tag: tag,
+                  tagVariant: tagVariant,
                   mediaItems: mediaItems,
                   detail: detail,
                   showDisclosureIndicator: showDisclosureIndicator)

@@ -100,6 +100,8 @@
 "appointments.timeline.appointments-entry.category.title" = "カテゴリー";
 /* Title for the timeline entry detail for client */
 "appointments.timeline.appointments-entry.client.title" = "クライアント";
+/* The text to show in the tag if the client hasn't attended the appointment */
+"appointments.timeline.appointments-entry.did-not-attend.title" = "キャンセル";
 /* Title for the timeline entry for in-store appointments */
 "appointments.timeline.in-store-appointments.title" = "ストア内";
 /* The location for a virtual appointment. This will usually be the string 'Online' */
@@ -810,7 +812,7 @@
 "notifications.push-notification.appointment-assigned.today.subtitle" = "今日%@時に新しい予約が割り当てられました";
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "明日%@時に新しい予約が割り当てられました";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
 "notifications.push-notification.appointment-cancelled.subtitle" = "%s日%s時の予約はキャンセルされました";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "予約がキャンセルされました";
@@ -1246,6 +1248,82 @@
 "tab.dashboard.title" = "ダッシュボード";
 /* The tab icon title for Settings */
 "tab.settings.title" = "設定";
+/* The tab icon title for Tasks */
+"tab.tasks.title" = "タスク";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.close.title" = "近い";
+/* The title of the disabled button informing that the task is closed */
+"task-details.button.closed.title" = "クローズ";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.complete.title" = "完了";
+/* The title of the disabled button informing that the task is completed */
+"task-details.button.completed.title" = "完了";
+/* The advisor name when it's the connected advisor for putting inside bottom message in the task details scene. */
+"task-details.client-advisor.you.title" = "あなた";
+/* The message to show for a closed task in the bottom of the task details scene. The first placeholder is the closed date. The second placeholder is the client advisor. */
+"task-details.closed-date.message" = "%1$@ は %2$@ によってクローズされました。";
+/* The status title for closed task in the task details scene */
+"task-details.closed-status.title" = "クローズ";
+/* The message to show for a completed task in the bottom of the task details scene. The first placeholder is the completed date. The second placeholder is the client advisor. */
+"task-details.completed-date.message" = "%1$@ は %2$@ によって完了されました。";
+/* The status title for completed task in the task details scene */
+"task-details.completed-status.title" = "完了";
+/* The message to show for an open task. The placeholder is the due date. */
+"task-details.due-date.message" = "期限は %1$@ です";
+/* The due date value to show for an open task. The placeholder is the due date coming days (today/tomorrow/in X days) */
+"task-details.due-date.value" = "(%@)";
+/* The title of the client field in the task details scene */
+"task-details.field.client.title" = "クライアント";
+/* The title of the details field in the task details scene */
+"task-details.field.details.title" = "詳細";
+/* The placeholder of the notes field in the task details scene */
+"task-details.field.notes.placeholder" = "タップしてメモを追加";
+/* The title of the notes field in the task details scene */
+"task-details.field.notes.title" = "ノート";
+/* The navigation bar button title to reopen the task in the task details scene */
+"task-details.navigationBar.navigationButton.reopen" = "再開";
+/* The title to show in the navigation bar for the task details scene */
+"task-details.navigationBar.title" = "タスクの詳細";
+/* The message to show for an open task. The placeholder is the client advisor. */
+"task-details.open-task.message" = "このタスクは %1$@ に割り当てられています。";
+/* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
+"task-details.task-due-date.value.in-coming-days.title" = "%li 日以内";
+/* TThe subtitle for the empty view in the tasks scene */
+"tasks.empty.subtitle" = "タスクがないようです";
+/* The title for the empty view in the tasks scene */
+"tasks.empty.title" = "タスクが見つかりません";
+/* The title to show in the navigation bar for the tasks management scene */
+"tasks.navigationBar.title" = "タスク";
+/* The section title for overdue tasks in the tasks scene */
+"tasks.ongoing.section.overdue.title" = "期限切れ";
+/* The section title for today tasks in the tasks scene */
+"tasks.ongoing.section.today.title" = "今日";
+/* The section title for tomorrow tasks in the tasks scene */
+"tasks.ongoing.section.tomorrow.title" = "明日";
+/* The section title for upcoming tasks in the tasks scene */
+"tasks.ongoing.section.upcoming.title" = "今後の";
+/* The archive tab title in the tasks scene */
+"tasks.tabs.archive.title" = "アーカイブ";
+/* The ongoing tab title in the tasks scene */
+"tasks.tabs.ongoing.title" = "進行中";
+/* The due date value for an overdue open task in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.overdue.title" = "期限を過ぎた";
+/* The due date value of an open task for today in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.today.title" = "今日";
+/* The due date value of an open task for tomorrow in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.tomorrow.title" = "明日";
+/* The label in a upper right corner of a Task when it's archived and closed */
+"tasks.task-row.archived.closed" = "クローズ";
+/* The label in a upper right corner of a Task when it's archived and completed */
+"tasks.task-row.archived.completed" = "完了";
+/* The client title for task row in the tasks scene */
+"tasks.task-row.client.title" = "クライアント:";
+/* The due date title for ongoing tasks row in the tasks scene */
+"tasks.task-row.info-label.due.title" = "期限:";
+/* The closed date title for archived closed tasks row in the tasks scene */
+"tasks.task-row.tag.close.title" = "クローズ:";
+/* The completed date title for archived completed tasks row in the tasks scene */
+"tasks.task-row.tag.completed.title" = "完了:";
 /* Empty view subtitle when there are no templates */
 "template-selection.empty.subtitle" = "この言語向けのテンプレートがないようです。";
 /* Empty view title when there are no templates */

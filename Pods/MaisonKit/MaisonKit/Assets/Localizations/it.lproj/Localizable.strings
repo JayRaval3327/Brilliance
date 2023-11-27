@@ -100,6 +100,8 @@
 "appointments.timeline.appointments-entry.category.title" = "Categoria";
 /* Title for the timeline entry detail for client */
 "appointments.timeline.appointments-entry.client.title" = "Cliente";
+/* The text to show in the tag if the client hasn't attended the appointment */
+"appointments.timeline.appointments-entry.did-not-attend.title" = "Mancata presentazione";
 /* Title for the timeline entry for in-store appointments */
 "appointments.timeline.in-store-appointments.title" = "In negozio";
 /* The location for a virtual appointment. This will usually be the string 'Online' */
@@ -810,7 +812,7 @@
 "notifications.push-notification.appointment-assigned.today.subtitle" = "Ti è stato assegnato un nuovo appuntamento oggi alle ore %@";
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "Ti è stato assegnato un nuovo appuntamento domani alle ore %@";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
 "notifications.push-notification.appointment-cancelled.subtitle" = "Il tuo appuntamento del %@ delle ore %@ è stato annullato";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "Appuntamento annullato";
@@ -1246,6 +1248,82 @@
 "tab.dashboard.title" = "Dashboard";
 /* The tab icon title for Settings */
 "tab.settings.title" = "Impostazioni";
+/* The tab icon title for Tasks */
+"tab.tasks.title" = "Compiti";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.close.title" = "Chiudere";
+/* The title of the disabled button informing that the task is closed */
+"task-details.button.closed.title" = "Chiuso";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.complete.title" = "Completa";
+/* The title of the disabled button informing that the task is completed */
+"task-details.button.completed.title" = "Completato";
+/* The advisor name when it's the connected advisor for putting inside bottom message in the task details scene. */
+"task-details.client-advisor.you.title" = "tu";
+/* The message to show for a closed task in the bottom of the task details scene. The first placeholder is the closed date. The second placeholder is the client advisor. */
+"task-details.closed-date.message" = "Chiuso il %1$@ da %2$@.";
+/* The status title for closed task in the task details scene */
+"task-details.closed-status.title" = "Chiuso";
+/* The message to show for a completed task in the bottom of the task details scene. The first placeholder is the completed date. The second placeholder is the client advisor. */
+"task-details.completed-date.message" = "Completato il %1$@ da %2$@.";
+/* The status title for completed task in the task details scene */
+"task-details.completed-status.title" = "Completato";
+/* The message to show for an open task. The placeholder is the due date. */
+"task-details.due-date.message" = "Scade il %1$@";
+/* The due date value to show for an open task. The placeholder is the due date coming days (today/tomorrow/in X days) */
+"task-details.due-date.value" = "(%@)";
+/* The title of the client field in the task details scene */
+"task-details.field.client.title" = "Cliente";
+/* The title of the details field in the task details scene */
+"task-details.field.details.title" = "Dettagli";
+/* The placeholder of the notes field in the task details scene */
+"task-details.field.notes.placeholder" = "Tocca per aggiungere note";
+/* The title of the notes field in the task details scene */
+"task-details.field.notes.title" = "Appunti";
+/* The navigation bar button title to reopen the task in the task details scene */
+"task-details.navigationBar.navigationButton.reopen" = "Riapri";
+/* The title to show in the navigation bar for the task details scene */
+"task-details.navigationBar.title" = "Dettagli del compito";
+/* The message to show for an open task. The placeholder is the client advisor. */
+"task-details.open-task.message" = "Questo compito è assegnato a %1$@.";
+/* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
+"task-details.task-due-date.value.in-coming-days.title" = "tra %li giorni";
+/* TThe subtitle for the empty view in the tasks scene */
+"tasks.empty.subtitle" = "Sembra che non ci siano compiti";
+/* The title for the empty view in the tasks scene */
+"tasks.empty.title" = "Nessun compito trovato ";
+/* The title to show in the navigation bar for the tasks management scene */
+"tasks.navigationBar.title" = "Compiti";
+/* The section title for overdue tasks in the tasks scene */
+"tasks.ongoing.section.overdue.title" = "Scaduti";
+/* The section title for today tasks in the tasks scene */
+"tasks.ongoing.section.today.title" = "Oggi";
+/* The section title for tomorrow tasks in the tasks scene */
+"tasks.ongoing.section.tomorrow.title" = "Domani";
+/* The section title for upcoming tasks in the tasks scene */
+"tasks.ongoing.section.upcoming.title" = "Prossimo";
+/* The archive tab title in the tasks scene */
+"tasks.tabs.archive.title" = "Archivio";
+/* The ongoing tab title in the tasks scene */
+"tasks.tabs.ongoing.title" = "In corso";
+/* The due date value for an overdue open task in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.overdue.title" = "Scaduto";
+/* The due date value of an open task for today in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.today.title" = "Oggi";
+/* The due date value of an open task for tomorrow in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.tomorrow.title" = "Domani";
+/* The label in a upper right corner of a Task when it's archived and closed */
+"tasks.task-row.archived.closed" = "Chiuso";
+/* The label in a upper right corner of a Task when it's archived and completed */
+"tasks.task-row.archived.completed" = "Completato ";
+/* The client title for task row in the tasks scene */
+"tasks.task-row.client.title" = "Cliente:";
+/* The due date title for ongoing tasks row in the tasks scene */
+"tasks.task-row.info-label.due.title" = "Scadenza:";
+/* The closed date title for archived closed tasks row in the tasks scene */
+"tasks.task-row.tag.close.title" = "Chiusi:";
+/* The completed date title for archived completed tasks row in the tasks scene */
+"tasks.task-row.tag.completed.title" = "Completati:";
 /* Empty view subtitle when there are no templates */
 "template-selection.empty.subtitle" = "Sembra che non ci siano modelli per questa lingua.";
 /* Empty view title when there are no templates */

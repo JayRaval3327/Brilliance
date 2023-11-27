@@ -72,10 +72,10 @@ final class PBLAttributeSelectionViewModel: ObservableObject {
         })
     }
 
-    private func handleUpdatedAttribute(attribute: ProductAttributes.Attribute, newValueID: ProductAttributeItem.ID?) {
-        if let newId = newValueID {
-            guard let att = attribute.row.items.first(where: { $0.id == newId }) else { return }
-            self.selectedAttributes[attribute.id] = ProductAttributes.AttributeValue(id: newId, title: att.title)
+    private func handleUpdatedAttribute(attribute: ProductAttributes.Attribute, newValueID: SelectionListItem.ID?) {
+        if let newValueID {
+            guard let att = attribute.row.items.first(where: { $0.id == newValueID }) else { return }
+            self.selectedAttributes[attribute.id] = ProductAttributes.AttributeValue(id: newValueID, title: att.title)
         } else {
             self.selectedAttributes.removeValue(forKey: attribute.id)
         }

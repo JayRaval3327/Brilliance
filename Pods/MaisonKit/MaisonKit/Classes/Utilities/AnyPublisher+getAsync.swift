@@ -26,7 +26,6 @@ public extension Publisher {
     }
 
     /// Parse a publisher with a `Result` output type to an async function
-    /// - Returns: The publisher output result data
     func getResultAsync<T>() async throws -> T where Output == Result<T, ErrorDisplayable> {
         try await withCheckedThrowingContinuation { continuation in
             var cancellable: AnyCancellable?

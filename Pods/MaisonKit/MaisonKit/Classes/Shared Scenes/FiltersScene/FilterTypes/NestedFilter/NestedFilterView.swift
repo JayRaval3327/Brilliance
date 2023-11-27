@@ -3,7 +3,7 @@
 import SwiftUI
 import StylableSwiftUI
 
-@available(*, deprecated, message: "Deprecated on version 0.27.0")
+@available(*, unavailable, message: "Deprecated on version 0.27.0")
 public struct NestedFilterView: View {
 
     private enum Labels {

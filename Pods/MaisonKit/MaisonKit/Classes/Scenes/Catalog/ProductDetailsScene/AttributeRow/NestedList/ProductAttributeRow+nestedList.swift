@@ -9,7 +9,7 @@ public extension ProductAttributeRow where Self == NestedProductAttributeRow {
     /// - Parameter items: The attribute items
     /// - Parameter isShownInCollapsedMode: A boolean value to decide if this view should be shown in "collapsed" mode or not.
     /// - Returns: An instance of `ProductAttributeRow`
-    static func nestedList(items: [ProductAttributeItem], isShownInCollapsedMode: Bool) -> ProductAttributeRow {
+    static func nestedList(items: [SelectionListItem], isShownInCollapsedMode: Bool) -> ProductAttributeRow {
         return NestedProductAttributeRow(items: items, isShownInCollapsedMode: isShownInCollapsedMode)
     }
 }
@@ -23,7 +23,7 @@ public struct NestedProductAttributeRow: ProductAttributeRow {
                                                                      comment: "The text to show for attribute value when attribute items is empty in product details")
     }
 
-    public var items: [ProductAttributeItem]
+    public var items: [SelectionListItem]
     public var isShownInCollapsedMode: Bool
 
     public func makeBody(attribute: ProductAttributes.Attribute,

@@ -62,20 +62,20 @@ public struct TaskRow: View {
             if let leadingView {
                 leadingView
                     .eraseToAnyView()
-                    .alignmentGuide(.firstTextBaseline) { $0.height / 1.5 }
+                    .alignmentGuide(.firstTextBaseline) { $0.height / 1.3 }
             }
             Spacer()
             if let trailingViews {
                 ForEach(0..<trailingViews.count, id: \.self) { index in
                     trailingViews[index]
                         .eraseToAnyView()
-                        .alignmentGuide(.firstTextBaseline) { $0.height / 1.5 }
+                        .alignmentGuide(.firstTextBaseline) { $0.height / 1.3 }
                 }
             }
             if let trailingIcon {
                 MaisonKitImage(source: trailingIcon)
                     .frame(width: 20, height: 20)
-                    .alignmentGuide(.firstTextBaseline) { $0.height / 1.5 }
+                    .alignmentGuide(.firstTextBaseline) { $0.height / 1.3 }
 
             }
         }

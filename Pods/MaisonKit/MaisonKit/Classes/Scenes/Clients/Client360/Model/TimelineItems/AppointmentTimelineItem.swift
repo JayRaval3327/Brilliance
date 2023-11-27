@@ -38,6 +38,7 @@ public extension TimelineItemDisplayable {
     ///   - appointmentId: the ID of the consultation. This is so we can get the details if the item is tapped
     ///   - filterId: a filter ID for this item. This will control when the filter is shown or hidden.
     ///   - date: the date at which the consultation happened. This is so we can get the details if the item is tapped
+    ///   - didClientAttend: Whether or not the client has attended, pass `nil` if that information is not available.Z
     ///   - consultationType: the type of consultation; usually `.inStore` or `.virtual` but can be any other (localized) string.
     ///   - timeRange: the range of time the consultation happened on.
     ///   - advisorName: the name of the advisor that carried or will carry out the consultation.
@@ -46,6 +47,7 @@ public extension TimelineItemDisplayable {
     static func appointmentItem(id appointmentId: String,
                                 filterId: TimelineFilterID = .consultation,
                                 date: Date,
+                                didClientAttend: Bool? = nil,
                                 consultationType: ConsultationTypeTitle,
                                 timeRange: TimeRange?,
                                 advisorName: String,
@@ -59,12 +61,15 @@ public extension TimelineItemDisplayable {
         let action = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
             AppointmentDetailsRouteDescriptor(appointmentID: appointmentId, allowClient360Navigation: false)
         })
+        let attendance = AppointmentAttendanceTag(didAttend: didClientAttend)
         return TimelineItemDisplayable(id: appointmentId,
                                        filterId: filterId,
                                        date: date,
                                        title: ConsultationLabels.consultationTimelineItemTitle,
                                        subtitle: range,
                                        footer: storeName.map { String(format: TimelineLabels.advisorAndStoreFooterFormat, advisorName, $0) } ?? advisorName,
+                                       tag: attendance.tag,
+                                       tagVariant: attendance.tagVariant,
                                        detail: Detail(attributes: [
                                         TypedField(value: .text(lines: [consultationType]))
                                        ]),

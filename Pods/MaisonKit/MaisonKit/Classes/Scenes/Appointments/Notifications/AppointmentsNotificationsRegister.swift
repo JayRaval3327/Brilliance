@@ -6,5 +6,7 @@ import Foundation
     static func registerNotificationsHandler() {
         InboundItemHandler.default.register(AppointmentAssignedInboundItemRegistration())
         InboundItemHandler.default.register(AppointmentCancelledInboundItemRegistration())
+        InboundItemHandler.default.register(AppointmentShowNoShowInboundItemRegistration())
+        InboundItemHandler.default.register(AppointmentStartingSoonInboundItemRegistration())
     }
 }

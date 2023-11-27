@@ -2402,6 +2402,68 @@ extension Stylist {
                 .frame(alignment: .leading)
                 .withTextCase(.uppercase)
         }
+        stylist.addStyle(identifier: "@dark/form-type-client-inline[disabled]/info-label/subtitle") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(-0.2)
+                }
+                .font(Font.custom("AvenirNext-Medium", size: 14))
+                .foregroundColor(Color(red: 0.65, green: 0.66, blue: 0.69, opacity: 1))
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "@dark/form-type-client-inline[disabled]/info-label/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(-0.2)
+                }
+                .font(Font.custom("AvenirNext-Medium", size: 14))
+                .foregroundColor(Color(red: 0.65, green: 0.66, blue: 0.69, opacity: 1))
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "@dark/form-type-client-inline[disabled]/info/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(-0.2)
+                }
+                .font(Font.custom("AvenirNext-Medium", size: 14))
+                .foregroundColor(Color(red: 0.65, green: 0.66, blue: 0.69, opacity: 1))
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "@dark/form-type-client-inline[disabled]/subtitle") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 15))
+                .foregroundColor(Color(red: 0.82, green: 0.84, blue: 0.87, opacity: 1))
+                .lineSpacing(2)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "@dark/form-type-client-inline[disabled]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 17))
+                .foregroundColor(Color(red: 0.82, green: 0.84, blue: 0.87, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "@dark/form-type-client[disabled]/info/subtitle") {
             $0
                 .styleText { text in
@@ -2624,6 +2686,19 @@ extension Stylist {
                 .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0, green: 0.64, blue: 1, opacity: 1), style: StrokeStyle(lineWidth: 2, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
                 .clipShape(RoundedRectangle(cornerRadius: 25))
         }
+        stylist.addStyle(identifier: "@dark/form-type-link/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2266666666666667)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 17))
+                .foregroundColor(Color(red: 0, green: 0.64, blue: 1, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "@dark/form-type-profile-photo/image/background") {
             $0
                 .background(Color(red: 0.07, green: 0.07, blue: 0.07, opacity: 1).overlay(Image("5c953cc19e315c165d7ba22a7547d815284a5ccb", bundle: nil).resizable().aspectRatio(contentMode: .fill)))
@@ -2755,6 +2830,19 @@ extension Stylist {
         stylist.addStyle(identifier: "@dark/heading-feature/background") {
             $0
                 .background(Color(red: 0.16, green: 0.16, blue: 0.16, opacity: 0))
+        }
+        stylist.addStyle(identifier: "@dark/heading-feature/info/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 14))
+                .foregroundColor(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .lineSpacing(2)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
         }
         stylist.addStyle(identifier: "@dark/heading-feature/title") {
             $0
@@ -8442,6 +8530,68 @@ extension Stylist {
                 .frame(alignment: .leading)
                 .withTextCase(.uppercase)
         }
+        stylist.addStyle(identifier: "form-type-client-inline[disabled]/info-label/subtitle") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(-0.2)
+                }
+                .font(Font.custom("AvenirNext-Medium", size: 14))
+                .foregroundColor(Color(red: 0.65, green: 0.66, blue: 0.69, opacity: 1))
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "form-type-client-inline[disabled]/info-label/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(-0.2)
+                }
+                .font(Font.custom("AvenirNext-Medium", size: 14))
+                .foregroundColor(Color(red: 0.65, green: 0.66, blue: 0.69, opacity: 1))
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "form-type-client-inline[disabled]/info/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(-0.2)
+                }
+                .font(Font.custom("AvenirNext-Medium", size: 14))
+                .foregroundColor(Color(red: 0.65, green: 0.66, blue: 0.69, opacity: 1))
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "form-type-client-inline[disabled]/subtitle") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 15))
+                .foregroundColor(Color(red: 0.82, green: 0.84, blue: 0.87, opacity: 1))
+                .lineSpacing(2)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "form-type-client-inline[disabled]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 17))
+                .foregroundColor(Color(red: 0.82, green: 0.84, blue: 0.87, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "form-type-client[disabled]/info-label/subtitle") {
             $0
                 .styleText { text in
@@ -8688,6 +8838,19 @@ extension Stylist {
                 .overlay(RoundedRectangle(cornerRadius: 25).strokeBorder(Color(red: 0.24, green: 0.4, blue: 0.81, opacity: 1), style: StrokeStyle(lineWidth: 2, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
                 .clipShape(RoundedRectangle(cornerRadius: 25))
         }
+        stylist.addStyle(identifier: "form-type-link/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2266666666666667)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 17))
+                .foregroundColor(Color(red: 0.24, green: 0.4, blue: 0.81, opacity: 1))
+                .lineSpacing(3)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "form-type-profile-photo/image/background") {
             $0
                 .background(Color(red: 0.91, green: 0.93, blue: 0.95, opacity: 1).overlay(Image("5c953cc19e315c165d7ba22a7547d815284a5ccb", bundle: nil).resizable().aspectRatio(contentMode: .fill)))
@@ -8887,6 +9050,58 @@ extension Stylist {
         stylist.addStyle(identifier: "heading-feature/background") {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+        }
+        stylist.addStyle(identifier: "heading-feature/info/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Regular", size: 14))
+                .foregroundColor(Color(red: 0.12, green: 0.14, blue: 0.23, opacity: 1))
+                .lineSpacing(2)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "heading-feature/info[error]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Medium", size: 14))
+                .foregroundColor(Color(red: 0.73, green: 0.05, blue: 0.05, opacity: 1))
+                .lineSpacing(2)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "heading-feature/info[success]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Medium", size: 14))
+                .foregroundColor(Color(red: 0.42, green: 0.6, blue: 0.04, opacity: 1))
+                .lineSpacing(2)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "heading-feature/info[warning]/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(0.2)
+                }
+                .font(Font.custom("SFProDisplay-Medium", size: 14))
+                .foregroundColor(Color(red: 0.88, green: 0.57, blue: 0, opacity: 1))
+                .lineSpacing(2)
+                .multilineTextAlignment(.leading)
+                .frame(alignment: .leading)
+                .withTextCase(.none)
         }
         stylist.addStyle(identifier: "heading-feature/subtitle") {
             $0
@@ -13927,6 +14142,46 @@ extension UIKitStyleContainer {
                             .kerning(0.2)
                     ]
                 }
+                container.addProperty(identifier: "@dark/form-type-client-inline[disabled]/info-label/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0.6509803921568628, green: 0.6588235294117647, blue: 0.6941176470588235, alpha: 1)),
+                            .font(UIFont(name: "AvenirNext-Medium", size: 14)!),
+                            .textCase(.none),
+                            .kerning(-0.2)
+                    ]
+                }
+                container.addProperty(identifier: "@dark/form-type-client-inline[disabled]/info-label/title") {
+                    return [
+                            .textColor(UIColor(red: 0.6509803921568628, green: 0.6588235294117647, blue: 0.6941176470588235, alpha: 1)),
+                            .font(UIFont(name: "AvenirNext-Medium", size: 14)!),
+                            .textCase(.none),
+                            .kerning(-0.2)
+                    ]
+                }
+                container.addProperty(identifier: "@dark/form-type-client-inline[disabled]/info/title") {
+                    return [
+                            .textColor(UIColor(red: 0.6509803921568628, green: 0.6588235294117647, blue: 0.6941176470588235, alpha: 1)),
+                            .font(UIFont(name: "AvenirNext-Medium", size: 14)!),
+                            .textCase(.none),
+                            .kerning(-0.2)
+                    ]
+                }
+                container.addProperty(identifier: "@dark/form-type-client-inline[disabled]/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0.8196078431372549, green: 0.8352941176470589, blue: 0.8705882352941177, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 15)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "@dark/form-type-client-inline[disabled]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.8196078431372549, green: 0.8352941176470589, blue: 0.8705882352941177, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 17)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
                 container.addProperty(identifier: "@dark/form-type-client[disabled]/info/subtitle") {
                     return [
                             .textColor(UIColor(red: 0.6509803921568628, green: 0.6588235294117647, blue: 0.6941176470588235, alpha: 1)),
@@ -14090,6 +14345,14 @@ extension UIKitStyleContainer {
                             .backgroundColor(UIColor(red: 0.07058823529411765, green: 0.07058823529411765, blue: 0.07058823529411765, alpha: 0))
                     ]
                 }
+                container.addProperty(identifier: "@dark/form-type-link/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0.6431372549019607, blue: 1, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 17)!),
+                            .textCase(.none),
+                            .kerning(0.2266666666666667)
+                    ]
+                }
                 container.addProperty(identifier: "@dark/form-type-profile-photo/image/background") {
                     return [
                             .backgroundColor(UIColor(red: 0.07058823529411765, green: 0.07058823529411765, blue: 0.07058823529411765, alpha: 1))
@@ -14177,6 +14440,14 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "@dark/heading-feature/background") {
                     return [
                             .backgroundColor(UIColor(red: 0.1568627450980392, green: 0.1568627450980392, blue: 0.1568627450980392, alpha: 0))
+                    ]
+                }
+                container.addProperty(identifier: "@dark/heading-feature/info/title") {
+                    return [
+                            .textColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 14)!),
+                            .textCase(.none),
+                            .kerning(0.2)
                     ]
                 }
                 container.addProperty(identifier: "@dark/heading-feature/title") {
@@ -18408,6 +18679,46 @@ extension UIKitStyleContainer {
                             .kerning(0.2)
                     ]
                 }
+                container.addProperty(identifier: "form-type-client-inline[disabled]/info-label/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0.6509803921568628, green: 0.6588235294117647, blue: 0.6941176470588235, alpha: 1)),
+                            .font(UIFont(name: "AvenirNext-Medium", size: 14)!),
+                            .textCase(.none),
+                            .kerning(-0.2)
+                    ]
+                }
+                container.addProperty(identifier: "form-type-client-inline[disabled]/info-label/title") {
+                    return [
+                            .textColor(UIColor(red: 0.6509803921568628, green: 0.6588235294117647, blue: 0.6941176470588235, alpha: 1)),
+                            .font(UIFont(name: "AvenirNext-Medium", size: 14)!),
+                            .textCase(.none),
+                            .kerning(-0.2)
+                    ]
+                }
+                container.addProperty(identifier: "form-type-client-inline[disabled]/info/title") {
+                    return [
+                            .textColor(UIColor(red: 0.6509803921568628, green: 0.6588235294117647, blue: 0.6941176470588235, alpha: 1)),
+                            .font(UIFont(name: "AvenirNext-Medium", size: 14)!),
+                            .textCase(.none),
+                            .kerning(-0.2)
+                    ]
+                }
+                container.addProperty(identifier: "form-type-client-inline[disabled]/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0.8196078431372549, green: 0.8352941176470589, blue: 0.8705882352941177, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 15)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "form-type-client-inline[disabled]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.8196078431372549, green: 0.8352941176470589, blue: 0.8705882352941177, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 17)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
                 container.addProperty(identifier: "form-type-client[disabled]/info-label/subtitle") {
                     return [
                             .textColor(UIColor(red: 0.6509803921568628, green: 0.6588235294117647, blue: 0.6941176470588235, alpha: 1)),
@@ -18587,6 +18898,14 @@ extension UIKitStyleContainer {
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 0))
                     ]
                 }
+                container.addProperty(identifier: "form-type-link/title") {
+                    return [
+                            .textColor(UIColor(red: 0.2416911423206329, green: 0.3955334424972533, blue: 0.8134821057319641, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 17)!),
+                            .textCase(.none),
+                            .kerning(0.2266666666666667)
+                    ]
+                }
                 container.addProperty(identifier: "form-type-profile-photo/image/background") {
                     return [
                             .backgroundColor(UIColor(red: 0.9058823529411765, green: 0.9254901960784314, blue: 0.9490196078431372, alpha: 1))
@@ -18741,6 +19060,38 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "heading-feature/background") {
                     return [
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "heading-feature/info/title") {
+                    return [
+                            .textColor(UIColor(red: 0.1235505566000938, green: 0.1434680819511414, blue: 0.2327242195606232, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Regular", size: 14)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "heading-feature/info[error]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.7333333333333333, green: 0.04705882352941176, blue: 0.04705882352941176, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Medium", size: 14)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "heading-feature/info[success]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.4156862745098039, green: 0.6039215686274509, blue: 0.04313725490196076, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Medium", size: 14)!),
+                            .textCase(.none),
+                            .kerning(0.2)
+                    ]
+                }
+                container.addProperty(identifier: "heading-feature/info[warning]/title") {
+                    return [
+                            .textColor(UIColor(red: 0.8784313725490196, green: 0.5686274509803921, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SFProDisplay-Medium", size: 14)!),
+                            .textCase(.none),
+                            .kerning(0.2)
                     ]
                 }
                 container.addProperty(identifier: "heading-feature/subtitle") {

@@ -3,16 +3,8 @@
 import Foundation
 import MaisonKitUI
 
-/// Possible archived status of a task
-public enum ArchivedTaskStatus {
-    /// A completed task is a task that is archived after being completed.
-    case completed
-    /// A closed thask is a task archived without being completed.
-    case closed
-}
-
 /// Possible status of a task and their corresponding UI information used to create the `TaskRow`
-public enum TaskStatus: Equatable {
+public enum TaskStatus {
     /// Ongoing tasks are tasks that are still waiting for completion.
     case ongoing(status: InfoVariant?)
     /// Archived tasks are tasks that are not active anymore.
@@ -32,5 +24,27 @@ extension TaskStatus {
             return true
         }
         return false
+    }
+
+    var isCompleted: Bool {
+        switch self {
+        case .archived(let status):
+            switch status.reason {
+            case .closed: return false
+            case .completed: return true
+            }
+        case .ongoing: return false
+        }
+    }
+
+    var isClosed: Bool {
+        switch self {
+        case .archived(let status):
+            switch status.reason {
+            case .closed: return true
+            case .completed: return false
+            }
+        case .ongoing: return false
+        }
     }
 }

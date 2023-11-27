@@ -5,7 +5,9 @@ import StylableSwiftUI
 
 extension View {
     func asImageBackground(variant: String? = nil) -> some View {
-        self.style(StylistIdentifier(StylistIdentifier.buildFullIdentifier(for: "image", variant: variant).appending("/background")))
-            .unredacted()
+        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "image", variant: variant)) {
+            self.style("background")
+                .unredacted()
+        }
     }
 }

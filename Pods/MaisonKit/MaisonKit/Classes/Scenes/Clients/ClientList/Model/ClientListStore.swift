@@ -134,7 +134,6 @@ extension ClientListStore: ClientListStoring {
                                        sortBy: SelectedSortValue?,
                                        cursor: String?) -> ClientListDisplayableResultPublisher {
         let publisher = self.clientListAdapter.getClientListMembers(listID: clientListId, tabID: tabID, filters: selectedFilters, sortBy: sortBy, cursor: cursor)
-            .patchUnimplemented(to: self.clientListAdapter.getClientListMembers(listID: clientListId, tabID: tabID, sortBy: sortBy, cursor: cursor))
             .share().eraseToAnyPublisher()
         publisher
             .catch { return Just(.failure(ErrorDisplayable($0))) }
