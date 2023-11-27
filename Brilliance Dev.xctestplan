@@ -10,6 +10,13 @@
   ],
   "defaultOptions" : {
     "codeCoverage" : false,
+    "environmentVariableEntries" : [
+      {
+        "key" : "isRunningTests",
+        "value" : "YES"
+      }
+    ],
+    "language" : "en",
     "targetForVariableExpansion" : {
       "containerPath" : "container:tiffany-clienteling-ios.xcodeproj",
       "identifier" : "F28F373D29FACE4C00CF9D78",

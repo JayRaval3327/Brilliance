@@ -39,9 +39,9 @@ final class JewelryBoxViewModelTests: XCTestCase {
         dependencies.build()
     }
 
-//    override func tearDownWithError() throws {
-//        self.adapter = nil
-//    }
+    override func tearDownWithError() throws {
+        self.adapter = nil
+    }
     
     let createDate: (Int, Int, Int) -> Date? = { day, month, year in
         let components = DateComponents(calendar: .current, year: year, month: month, day: day)
@@ -49,23 +49,27 @@ final class JewelryBoxViewModelTests: XCTestCase {
     }
 
     func testWhenSelectedFiltersAreNilThePurchasesAreEqualToOriginalData() {
-        self.adapter._getAllPurchasesForClient = { _ in return self.getMockPurchases() }
+        let originalPurchases = self.getMockPurchases()
+        self.adapter._getAllPurchasesForClient = { _ in return originalPurchases }
         self.adapter._getStatsForClient = { _ in return SpendingBreakdownDisplayable(cards: []) }
         let returnedFilters = JewelryBoxFilterData(startDate: nil, endDate: nil)
         let router = TestJewelryBoxRouter()
         router.returnedFilterData = returnedFilters
         let viewModel = JewelryBoxViewModel(clientID: UUID().uuidString, router: router)
-        let originalIds = getMockPurchases().map(\.id)
+        let originalIds = originalPurchases.map { $0.id }
+        let expectation = self.expectation(description: "listen to purchases")
         viewModel.$purchases
             .compactMap(\.value)
             .dropFirst()
             .sink { purchases in
                 let filteredIds = purchases.map(\.id)
                 XCTAssertEqual(filteredIds, originalIds)
+                expectation.fulfill()
             }
             .store(in: &self.cancellables)
         viewModel.fetchAllData()
         viewModel.openFilterScreen()
+        self.wait(for: [expectation], timeout: 1)
     }
     
     func testWhenSelectedFiltersThePurchasesAreFilteredCorrectly() {
@@ -75,16 +79,19 @@ final class JewelryBoxViewModelTests: XCTestCase {
         let router = TestJewelryBoxRouter()
         router.returnedFilterData = returnedFilters
         let viewModel = JewelryBoxViewModel(clientID: UUID().uuidString, router: router)
+        let expectation = self.expectation(description: "listen to purchases")
         viewModel.$purchases
             .compactMap(\.value)
             .dropFirst()
             .sink { purchases in
                 let count = purchases.count
                 XCTAssertEqual(count, 2)
+                expectation.fulfill()
             }
             .store(in: &self.cancellables)
         viewModel.fetchAllData()
         viewModel.openFilterScreen()
+        self.wait(for: [expectation], timeout: 1)
     }
     
     func testWhenSelectedFiltersHaveDateOutsideOfRangeThePurchasesAreEmpty() {
@@ -95,15 +102,18 @@ final class JewelryBoxViewModelTests: XCTestCase {
         let router = TestJewelryBoxRouter()
         router.returnedFilterData = returnedFilters
         let viewModel = JewelryBoxViewModel(clientID: UUID().uuidString, router: router)
+        let expectation = self.expectation(description: "listen to purchases")
         viewModel.$purchases
             .compactMap(\.value)
             .dropFirst()
             .sink { purchases in
                 XCTAssertTrue(purchases.isEmpty, "Purchases should be empty when dates are not in filters range")
+                expectation.fulfill()
             }
             .store(in: &self.cancellables)
         viewModel.fetchAllData()
         viewModel.openFilterScreen()
+        self.wait(for: [expectation], timeout: 1)
     }
 
     private func getMockPurchases() -> [JewelryBoxOrderDisplayable] {
