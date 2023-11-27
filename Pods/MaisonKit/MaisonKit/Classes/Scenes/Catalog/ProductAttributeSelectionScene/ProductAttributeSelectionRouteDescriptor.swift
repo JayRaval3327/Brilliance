@@ -16,13 +16,13 @@ public struct ProductAttributeSelectionRouteDescriptor: RouteDescriptor {
     /// Optional. An initially-selected value (the ID) for the attribute
     public let initiallySelectedItemID: String?
     /// Optional. A closure to invoke every time the value selected changes.
-    public let onUpdate: ((ProductAttributeItem.ID?) -> Void)?
+    public let onUpdate: ((SelectionListItem.ID?) -> Void)?
     /// Optional. A closure to invoke if the user dismisses a previously-selected attribute.
     /// If you do not provide a value for this closure, the other attributes cloud view will not be shown in the default `Scene`.
     public let onSelectedAttributeRemoved: ((ProductAttributes.Attribute.ID) -> Void)?
     /// Optional. A closure to invoke when the user taps the done button. You should provide a value for this closure if you are intending to
     /// present this scene modally. If a value is provided, a `Done` button will appear on the trailing edge of the navigation bar.
-    public let onDone: ((ProductAttributeItem.ID?, UIViewController) -> Void)?
+    public let onDone: ((SelectionListItem.ID?, UIViewController) -> Void)?
     /// Optional. A closure to invoke when the user taps the cancel button. You should provide a value for this closure if you are intending to
     /// present this scene modally. If a value is provided, a `Cancel` button will appear on the leading edge of the navigation bar.
     public let onCancel: ((UIViewController) -> Void)?
@@ -51,9 +51,9 @@ public struct ProductAttributeSelectionRouteDescriptor: RouteDescriptor {
                 initiallySelectedItemID: String? = nil,
                 shouldShowToolbar: Bool = true,
                 onCancel: ((UIViewController) -> Void)? = nil,
-                onDone: ((ProductAttributeItem.ID?, UIViewController) -> Void)? = nil,
+                onDone: ((SelectionListItem.ID?, UIViewController) -> Void)? = nil,
                 onSelectedAttributeRemoved: ((ProductAttributes.Attribute.ID) -> Void)?,
-                onUpdate: ((ProductAttributeItem.ID?) -> Void)? = nil) {
+                onUpdate: ((SelectionListItem.ID?) -> Void)? = nil) {
         self.masterId = masterId
         self.attribute = attribute
         self.otherSelectedAttributes = otherSelectedAttributes

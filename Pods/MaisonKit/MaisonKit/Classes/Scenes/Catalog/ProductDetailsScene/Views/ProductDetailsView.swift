@@ -48,8 +48,8 @@ struct ProductDetailsView: View {
                 ProductImageCarousel(imageDisplayable: displayable.context.mediaItems,
                                      availability: displayable.context.availability,
                                      menuActions: self.viewModel.isSaveImageOnPDPEnabled ? { selectedImage in
-                                         return self.viewModel.generateMenuActionsWith(for: selectedImage, with: displayable)
-                                     } : nil,
+                    return self.viewModel.generateMenuActionsWith(for: selectedImage, with: displayable)
+                } : nil,
                                      handleActionType: self.viewModel.isSaveImageOnPDPEnabled ? self.viewModel.handleActionType : nil)
                 ProductInfo(productName: displayable.context.title,
                             category: displayable.context.subtitle,

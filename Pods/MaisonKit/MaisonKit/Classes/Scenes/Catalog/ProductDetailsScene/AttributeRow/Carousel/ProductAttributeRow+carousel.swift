@@ -22,10 +22,10 @@ public struct CarouselAttributeRow: ProductAttributeRow {
     init(carouselItems: [ProductAttributeCarouselItem], isShownInCollapsedMode: Bool = true) {
         self.carouselItems = carouselItems
         self.isShownInCollapsedMode = isShownInCollapsedMode
-        self.items = carouselItems.map { ProductAttributeItem(id: $0.id, title: $0.title) }
+        self.items = carouselItems.map { SelectionListItem(id: $0.id, title: $0.title) }
     }
 
-    public var items: [ProductAttributeItem]
+    public var items: [SelectionListItem]
     public var isShownInCollapsedMode: Bool
 
     public func makeBody(attribute: ProductAttributes.Attribute,

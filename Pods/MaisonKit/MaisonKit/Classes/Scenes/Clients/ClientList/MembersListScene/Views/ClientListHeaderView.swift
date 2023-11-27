@@ -27,38 +27,3 @@ struct ClientListHeaderView: View {
         }.allowsHitTesting(false)
     }
 }
-
-#if DEBUG
-struct ClientListHeaderView_Previews: PreviewProvider {
-
-    static var previews: some View {
-        Group {
-            GeometryReader { proxy in
-                ClientListHeaderView(listInfo:
-                                        ClientListDisplayable.ListInfo(title: "List title",
-                                                                       subtitle: "List subtitle",
-                                                                       backgroundImage: nil,
-                                                                       tag: "Some tag"),
-                                     proxy: proxy)
-            }
-            GeometryReader { proxy in
-                ClientListHeaderView(listInfo:
-                                        ClientListDisplayable.ListInfo(title: "List title",
-                                                                       subtitle: nil,
-                                                                       backgroundImage: nil,
-                                                                       tag: "Some tag"),
-                                     proxy: proxy)
-            }
-            GeometryReader { proxy in
-                ClientListHeaderView(listInfo:
-                                        ClientListDisplayable.ListInfo(title: "List title",
-                                                                       subtitle: "List subtitle",
-                                                                       backgroundImage: nil,
-                                                                       tag: nil),
-                                     proxy: proxy)
-            }
-        }.previewLayout(.sizeThatFits)
-        .environmentObject(Stylist.unstyled)
-    }
-}
-#endif

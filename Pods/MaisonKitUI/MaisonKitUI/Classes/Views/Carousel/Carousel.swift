@@ -51,22 +51,24 @@ struct Carousel_Previews: PreviewProvider {
     static var previews: some View {
         ScrollView {
             VStack {
-                MaisonKitUI.Divider(title: "No title")
+                Divider(title: "No title")
                 Carousel(content: self.tiles)
-                MaisonKitUI.Divider(title: "Large tiles")
+                Divider(title: "Large tiles")
                 Carousel(content: self.tiles)
                     .carouselTileSize(.largeTileSize)
                     .carouselModifier(.large)
-                MaisonKitUI.Divider(title: "Custom size")
+                Divider(title: "Custom size")
                 Carousel(content: self.tiles)
                     .carouselTileSize(CGSize(width: 50, height: 180))
-                MaisonKitUI.Divider(title: "Compact with title")
+                Divider(title: "Compact with title")
                 Carousel(title: "Title", content: self.images)
                     .carouselModifier(.compact)
-                MaisonKitUI.Divider(title: "Compact")
+                Divider(title: "Compact")
                 Carousel(content: self.images)
                     .carouselModifier(.compact)
-                MaisonKitUI.Divider(title: "Custom view")
+            }
+            VStack {
+                Divider(title: "Custom view")
                 Carousel(content: {
                     HStack {
                         Group {
@@ -78,7 +80,7 @@ struct Carousel_Previews: PreviewProvider {
                         }.frame(width: 50, height: 50)
                     }
                 })
-                MaisonKitUI.Divider(title: "Custom header & view")
+                Divider(title: "Custom header & view")
                 Carousel(header: {
                     HStack {
                         Text.title("HELLO")

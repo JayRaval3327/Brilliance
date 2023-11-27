@@ -77,10 +77,11 @@ class PBLCreateOrderViewModel: ObservableObject {
             return
         }
         self.orderCreating = true
-        let products = self.payByLinkData.products.map { OrderCreationItem(productId: $0.id,
+        let products = self.payByLinkData.products.map { OrderCreationItem(productID: $0.id,
                                                                            quantity: $0.quantity) }
         self.payByLinkAdapter.createOrder(products: products,
-                                          clientId: clientId, deliveryMethodId: deliveryMethodId)
+                                          clientID: clientId,
+                                          deliveryMethodID: deliveryMethodId)
             .catch { error in
                 return Just(.failure(ErrorDisplayable(error)))
             }

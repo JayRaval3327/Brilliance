@@ -100,6 +100,8 @@
 "appointments.timeline.appointments-entry.category.title" = "Catégorie";
 /* Title for the timeline entry detail for client */
 "appointments.timeline.appointments-entry.client.title" = "Client";
+/* The text to show in the tag if the client hasn't attended the appointment */
+"appointments.timeline.appointments-entry.did-not-attend.title" = "Pas de présentation";
 /* Title for the timeline entry for in-store appointments */
 "appointments.timeline.in-store-appointments.title" = "En magasin";
 /* The location for a virtual appointment. This will usually be the string 'Online' */
@@ -810,7 +812,7 @@
 "notifications.push-notification.appointment-assigned.today.subtitle" = "Un nouveau rendez-vous vous a été attribué aujourd'hui à %@";
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "Un nouveau rendez-vous vous a été attribué demain à %@";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
 "notifications.push-notification.appointment-cancelled.subtitle" = "Votre rendez-vous de %@ à %@ a été annulé";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "Rendez-vous annulé";
@@ -1246,6 +1248,82 @@
 "tab.dashboard.title" = "Tableau de bord";
 /* The tab icon title for Settings */
 "tab.settings.title" = "Réglages";
+/* The tab icon title for Tasks */
+"tab.tasks.title" = "Tâches";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.close.title" = "Fermer";
+/* The title of the disabled button informing that the task is closed */
+"task-details.button.closed.title" = "Fermé";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.complete.title" = "Terminer";
+/* The title of the disabled button informing that the task is completed */
+"task-details.button.completed.title" = "Terminé";
+/* The advisor name when it's the connected advisor for putting inside bottom message in the task details scene. */
+"task-details.client-advisor.you.title" = "vous";
+/* The message to show for a closed task in the bottom of the task details scene. The first placeholder is the closed date. The second placeholder is the client advisor. */
+"task-details.closed-date.message" = "Fermé le %1$@ par %2$@.";
+/* The status title for closed task in the task details scene */
+"task-details.closed-status.title" = "Fermé";
+/* The message to show for a completed task in the bottom of the task details scene. The first placeholder is the completed date. The second placeholder is the client advisor. */
+"task-details.completed-date.message" = "Terminé le %1$@ par %2$@.";
+/* The status title for completed task in the task details scene */
+"task-details.completed-status.title" = "Terminé";
+/* The message to show for an open task. The placeholder is the due date. */
+"task-details.due-date.message" = "Échéance le %1$@";
+/* The due date value to show for an open task. The placeholder is the due date coming days (today/tomorrow/in X days) */
+"task-details.due-date.value" = "(%@)";
+/* The title of the client field in the task details scene */
+"task-details.field.client.title" = "Client";
+/* The title of the details field in the task details scene */
+"task-details.field.details.title" = "Détails";
+/* The placeholder of the notes field in the task details scene */
+"task-details.field.notes.placeholder" = "Touchez pour ajouter des notes";
+/* The title of the notes field in the task details scene */
+"task-details.field.notes.title" = "Remarques";
+/* The navigation bar button title to reopen the task in the task details scene */
+"task-details.navigationBar.navigationButton.reopen" = "Rouvrir";
+/* The title to show in the navigation bar for the task details scene */
+"task-details.navigationBar.title" = "Détail de la tâche";
+/* The message to show for an open task. The placeholder is the client advisor. */
+"task-details.open-task.message" = "Cette tâche est assignée à %1$@.";
+/* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
+"task-details.task-due-date.value.in-coming-days.title" = "dans %li jours";
+/* TThe subtitle for the empty view in the tasks scene */
+"tasks.empty.subtitle" = "Il semble qu'il n'y ait aucune tâche";
+/* The title for the empty view in the tasks scene */
+"tasks.empty.title" = "Aucune tâche trouvée";
+/* The title to show in the navigation bar for the tasks management scene */
+"tasks.navigationBar.title" = "Tâches";
+/* The section title for overdue tasks in the tasks scene */
+"tasks.ongoing.section.overdue.title" = "En retard";
+/* The section title for today tasks in the tasks scene */
+"tasks.ongoing.section.today.title" = "Aujourd'hui";
+/* The section title for tomorrow tasks in the tasks scene */
+"tasks.ongoing.section.tomorrow.title" = "Demain";
+/* The section title for upcoming tasks in the tasks scene */
+"tasks.ongoing.section.upcoming.title" = "A venir";
+/* The archive tab title in the tasks scene */
+"tasks.tabs.archive.title" = "Archives";
+/* The ongoing tab title in the tasks scene */
+"tasks.tabs.ongoing.title" = "En cours";
+/* The due date value for an overdue open task in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.overdue.title" = "En retard";
+/* The due date value of an open task for today in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.today.title" = "Aujourd'hui";
+/* The due date value of an open task for tomorrow in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.tomorrow.title" = "Demain";
+/* The label in a upper right corner of a Task when it's archived and closed */
+"tasks.task-row.archived.closed" = "Fermé";
+/* The label in a upper right corner of a Task when it's archived and completed */
+"tasks.task-row.archived.completed" = "Terminé";
+/* The client title for task row in the tasks scene */
+"tasks.task-row.client.title" = "Client :";
+/* The due date title for ongoing tasks row in the tasks scene */
+"tasks.task-row.info-label.due.title" = "Échéance :";
+/* The closed date title for archived closed tasks row in the tasks scene */
+"tasks.task-row.tag.close.title" = "Fermé :";
+/* The completed date title for archived completed tasks row in the tasks scene */
+"tasks.task-row.tag.completed.title" = "Terminé :";
 /* Empty view subtitle when there are no templates */
 "template-selection.empty.subtitle" = "Aucun modèle n'existe apparemment pour cette langue.";
 /* Empty view title when there are no templates */

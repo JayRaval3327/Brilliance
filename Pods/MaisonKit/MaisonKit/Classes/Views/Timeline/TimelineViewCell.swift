@@ -130,8 +130,8 @@ struct TimelineViewCell: View {
                     .fixedSize(horizontal: false, vertical: true)
                 if let tag = self.tag {
                     Tag(title: tag,
-                        variant: self.tagVariant?.toAvailabilityVariant().stylistVariant.map { .init(rawValue: $0) } ?? nil)
-                    .tagStyle(.status(indicatorColor: self.tagVariant?.toAvailabilityVariant().color))
+                        variant: self.tagVariant.map { TagVariant(rawValue: $0) } ?? nil)
+                    .tagStyle(.status())
                 }
             }
             Spacer()

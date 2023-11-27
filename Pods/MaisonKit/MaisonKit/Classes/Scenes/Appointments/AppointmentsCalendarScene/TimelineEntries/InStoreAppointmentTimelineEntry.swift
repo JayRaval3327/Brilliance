@@ -12,14 +12,16 @@ public extension TimelineDisplayable.Entry {
     ///   - startTime: the date-time at which the appointment starts.
     ///   - endTime: the date-time at which the appointment ends.
     ///   - clientName: the name of the client for which the appointment is booked
+    ///   - didAttend: Whether or not the client has attended, pass `nil` if that information is not available
     ///   - appointmentCategory: the category of the appointment, also known as the theme e.g. "Customer Care"
-    ///   - advisorName: the name of the client advisor that will host the appointment. If there is no advisor selected for the appointment, then the `advisorName`should bi `nil`.
+    ///   - advisorName: the name of the client advisor that will host the appointment. If there is no advisor selected for the appointment, then the `advisorName`should be `nil`.
     ///   - appointmentLocation: the location of the appointment. This is usually the address/name of the store.
     /// - Returns: a new `TimelineDisplayable.Entry` configured for in-store appointments
     static func inStoreAppointmentTimelineEntry(appointmentID: String,
                                                 startTime: Date,
                                                 endTime: Date,
                                                 clientName: String,
+                                                didAttend: Bool? = nil,
                                                 appointmentCategory: String,
                                                 advisorName: String?,
                                                 appointmentLocation: String) -> Self {
@@ -30,6 +32,7 @@ public extension TimelineDisplayable.Entry {
                                                                                         clientName: clientName,
                                                                                         appointmentCategory: appointmentCategory,
                                                                                         advisorName: advisorName,
+                                                                                        didAttend: didAttend,
                                                                                         appointmentLocation: appointmentLocation),
                                          action: .routeDescriptorProvider(routeDescriptorFactory: { _ in
             return AppointmentDetailsRouteDescriptor(appointmentID: appointmentID)
@@ -48,6 +51,7 @@ private extension TimelineEntryCellProvider {
     ///   - clientName: the name of the client for which the appointment is booked
     ///   - appointmentCategory: the category of the appointment, also known as the theme e.g. "Customer Care"
     ///   - advisorName: the name of the customer advisor that will host the appointment
+    ///   - didAttend: Whether or not the client has attended, pass `nil` if that information is not available.
     ///   - appointmentLocation: the location of the appointment. This is usually the address/name of the store.
     /// - Returns: a newly-created and fully configured `TimelineEntryCellProvider`
     static func inStoreAppointmentTimelineEntry(startTime: Date,
@@ -55,6 +59,7 @@ private extension TimelineEntryCellProvider {
                                                 clientName: String,
                                                 appointmentCategory: String,
                                                 advisorName: String?,
+                                                didAttend: Bool? = nil,
                                                 appointmentLocation: String) -> Self {
         return TimelineEntryCellProvider {
             InStoreAppointmentTimelineEntry(startTime: startTime,
@@ -62,7 +67,8 @@ private extension TimelineEntryCellProvider {
                                             clientName: clientName,
                                             advisorName: advisorName,
                                             appointmentCategory: appointmentCategory,
-                                            appointmentLocation: appointmentLocation)
+                                            appointmentLocation: appointmentLocation,
+                                            didAttend: didAttend)
         }
     }
     // swiftlint:enable function_parameter_count
@@ -81,14 +87,17 @@ private struct InStoreAppointmentTimelineEntry: View {
     let advisorName: String?
     let appointmentCategory: String
     let appointmentLocation: String
+    let didAttend: Bool?
 
     var body: some View {
         let advisor = advisorName ?? AppointmentTimelineEntryLabels.unassigned
+        let attendance = AppointmentAttendanceTag(didAttend: self.didAttend)
         return TimelineViewCell(icon: .styledImage(identifier: "icon-store"),
                                 title: Labels.title,
                                 subtitle: DateFormatter.shortTimeRangeFormatter.string(from: startTime, to: endTime),
                                 footer: String(format: TimelineLabels.advisorAndStoreFooterFormat, advisor, appointmentLocation),
-                                tag: nil,
+                                tag: attendance.tag,
+                                tagVariant: attendance.tagVariant,
                                 mediaItems: [],
                                 detail: TimelineDisplayable.Entry.Detail(attributes: [
                                     TypedField(title: AppointmentTimelineEntryLabels.clientNameTitle, value: .text(lines: [clientName])),

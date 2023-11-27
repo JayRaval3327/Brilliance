@@ -12,7 +12,7 @@ extension Tag {
     }
 
     init?(status: ArchivedTaskStatus?) {
-        switch status {
+        switch status?.reason {
         case .completed:
             self = Tag(title: Labels.archivedTaskCompleted, variant: .success)
         case .closed:

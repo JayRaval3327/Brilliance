@@ -18,7 +18,8 @@ struct ProductImageCarousel: View {
     let availability: ProductAvailability?
     let menuActions: ((Binding<Int>) -> [MenuAction])?
     let handleActionType: ((ActionType) -> Void)?
-    @State private var selectedImageIndex: Int
+
+    @State private var selectedImageIndex: Int = 0
 
     init(imageDisplayable: HeroCarouselItems,
          availability: ProductAvailability?,
@@ -28,35 +29,21 @@ struct ProductImageCarousel: View {
         self.availability = availability
         self.menuActions = menuActions
         self.handleActionType = handleActionType
-        self._selectedImageIndex = State(wrappedValue: imageDisplayable.heroImageIndex)
     }
 
     var body: some View {
-        self.heroMediaView
-            .padding()
-        if self.imageDisplayable.carouselItems.count > 1 {
-            CarouselView(carouselItems: self.imageDisplayable.carouselItems,
-                         onItemSelected: { self.selectedImageIndex = $0 })
-        }
-    }
-
-    @ViewBuilder
-    private var heroMediaView: some View {
-        let heroMediaView = self.heroMedia(source: self.imageDisplayable.carouselItems[safe: self.selectedImageIndex])
-            .setProductAvailability(self.availability)
-        if let menuActions, let handleActionType {
-            heroMediaView.contextMenu(actions: menuActions(self.$selectedImageIndex), performActionType: handleActionType)
-        } else {
-            heroMediaView
-        }
-    }
-
-    @ViewBuilder
-    private func heroMedia(source: MediaType?) -> some View {
-        if let source {
-            MediaTypeView(source: source, enableImageZoom: true)
-                .aspectRatio(contentMode: .fit)
-                .asImageBackground()
+        VStack {
+            ProductCarouselHeroScrollable(imageDisplayable: self.imageDisplayable,
+                                          availability: self.availability,
+                                          menuActions: self.menuActions,
+                                          handleActionType: self.handleActionType,
+                                          selectedImageIndex: self.$selectedImageIndex)
+            .padding(.vertical)
+            if self.imageDisplayable.carouselItems.count > 1 {
+                CarouselView(carouselItems: self.imageDisplayable.carouselItems,
+                             onItemSelected: { self.selectedImageIndex = $0 },
+                             selectedIndex: self.$selectedImageIndex)
+            }
         }
     }
 }

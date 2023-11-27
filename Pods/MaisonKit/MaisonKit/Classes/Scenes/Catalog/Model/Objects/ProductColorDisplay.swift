@@ -3,5 +3,5 @@
 import SwiftUI
 import MaisonKitUI
 
-@available(*, deprecated, message: "Deprecated on version 0.26.0. `ProductColorDisplay` has been deprecated in favor of `MaisonKitUI.ColorItem`.")
+@available(*, unavailable, message: "Deprecated on version 0.26.0. `ProductColorDisplay` has been deprecated in favor of `MaisonKitUI.ColorItem`.")
 public typealias ProductColorDisplay = ColorItem

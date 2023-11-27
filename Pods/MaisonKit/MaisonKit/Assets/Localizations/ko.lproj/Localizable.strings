@@ -100,6 +100,8 @@
 "appointments.timeline.appointments-entry.category.title" = "카테고리";
 /* Title for the timeline entry detail for client */
 "appointments.timeline.appointments-entry.client.title" = "고객";
+/* The text to show in the tag if the client hasn't attended the appointment */
+"appointments.timeline.appointments-entry.did-not-attend.title" = "노 쇼";
 /* Title for the timeline entry for in-store appointments */
 "appointments.timeline.in-store-appointments.title" = "매장에서";
 /* The location for a virtual appointment. This will usually be the string 'Online' */
@@ -810,7 +812,7 @@
 "notifications.push-notification.appointment-assigned.today.subtitle" = "오늘 %@에 예정된 새 방문 예약을 배정받았습니다";
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "내일 %@에 예정된 새 방문 예약을 배정받았습니다";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
 "notifications.push-notification.appointment-cancelled.subtitle" = "%@ %@에 예정된 방문 예약이 취소되었습니다";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "방문 예약 취소됨";
@@ -1246,6 +1248,82 @@
 "tab.dashboard.title" = "대시보드";
 /* The tab icon title for Settings */
 "tab.settings.title" = "설정";
+/* The tab icon title for Tasks */
+"tab.tasks.title" = "업무";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.close.title" = "닫다";
+/* The title of the disabled button informing that the task is closed */
+"task-details.button.closed.title" = "닫힘";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.complete.title" = "완전한";
+/* The title of the disabled button informing that the task is completed */
+"task-details.button.completed.title" = "완료됨";
+/* The advisor name when it's the connected advisor for putting inside bottom message in the task details scene. */
+"task-details.client-advisor.you.title" = "귀하";
+/* The message to show for a closed task in the bottom of the task details scene. The first placeholder is the closed date. The second placeholder is the client advisor. */
+"task-details.closed-date.message" = "%2$@이(가) %1$@에 닫음.";
+/* The status title for closed task in the task details scene */
+"task-details.closed-status.title" = "닫힘";
+/* The message to show for a completed task in the bottom of the task details scene. The first placeholder is the completed date. The second placeholder is the client advisor. */
+"task-details.completed-date.message" = "%2$s이(가) %1$s에 마침.";
+/* The status title for completed task in the task details scene */
+"task-details.completed-status.title" = "완료됨";
+/* The message to show for an open task. The placeholder is the due date. */
+"task-details.due-date.message" = "마감일: %1$@";
+/* The due date value to show for an open task. The placeholder is the due date coming days (today/tomorrow/in X days) */
+"task-details.due-date.value" = "%s";
+/* The title of the client field in the task details scene */
+"task-details.field.client.title" = "고객";
+/* The title of the details field in the task details scene */
+"task-details.field.details.title" = "상세내용";
+/* The placeholder of the notes field in the task details scene */
+"task-details.field.notes.placeholder" = "탭하여 메모 추가";
+/* The title of the notes field in the task details scene */
+"task-details.field.notes.title" = "노트";
+/* The navigation bar button title to reopen the task in the task details scene */
+"task-details.navigationBar.navigationButton.reopen" = "재오픈";
+/* The title to show in the navigation bar for the task details scene */
+"task-details.navigationBar.title" = "업무 상세내용";
+/* The message to show for an open task. The placeholder is the client advisor. */
+"task-details.open-task.message" = "이 업무는 %1$@에 할당되었습니다.";
+/* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
+"task-details.task-due-date.value.in-coming-days.title" = "%i일 내에";
+/* TThe subtitle for the empty view in the tasks scene */
+"tasks.empty.subtitle" = "업무가 없는 것 같습니다";
+/* The title for the empty view in the tasks scene */
+"tasks.empty.title" = "업무를 찾을 수 없음";
+/* The title to show in the navigation bar for the tasks management scene */
+"tasks.navigationBar.title" = "업무";
+/* The section title for overdue tasks in the tasks scene */
+"tasks.ongoing.section.overdue.title" = "기한이 지난";
+/* The section title for today tasks in the tasks scene */
+"tasks.ongoing.section.today.title" = "오늘";
+/* The section title for tomorrow tasks in the tasks scene */
+"tasks.ongoing.section.tomorrow.title" = "내일";
+/* The section title for upcoming tasks in the tasks scene */
+"tasks.ongoing.section.upcoming.title" = "다가오는";
+/* The archive tab title in the tasks scene */
+"tasks.tabs.archive.title" = "아카이브";
+/* The ongoing tab title in the tasks scene */
+"tasks.tabs.ongoing.title" = "진행 중인";
+/* The due date value for an overdue open task in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.overdue.title" = "기한이 지난";
+/* The due date value of an open task for today in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.today.title" = "오늘";
+/* The due date value of an open task for tomorrow in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.tomorrow.title" = "내일";
+/* The label in a upper right corner of a Task when it's archived and closed */
+"tasks.task-row.archived.closed" = "닫힘";
+/* The label in a upper right corner of a Task when it's archived and completed */
+"tasks.task-row.archived.completed" = "완료됨";
+/* The client title for task row in the tasks scene */
+"tasks.task-row.client.title" = "클라이언트:";
+/* The due date title for ongoing tasks row in the tasks scene */
+"tasks.task-row.info-label.due.title" = "마감일:";
+/* The closed date title for archived closed tasks row in the tasks scene */
+"tasks.task-row.tag.close.title" = "닫힘:";
+/* The completed date title for archived completed tasks row in the tasks scene */
+"tasks.task-row.tag.completed.title" = "완료됨:";
 /* Empty view subtitle when there are no templates */
 "template-selection.empty.subtitle" = "이 언어에 대한 템플릿이 없는 것 같습니다.";
 /* Empty view title when there are no templates */
