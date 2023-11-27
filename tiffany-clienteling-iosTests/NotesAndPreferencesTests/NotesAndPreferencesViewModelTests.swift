@@ -51,7 +51,7 @@ final class NotesAndPreferencesViewModelTests: XCTestCase {
     }
     
     @MainActor
-    func testWhenChangingAPreferenceViewModelUpdates() async throws {
+    func testWhenChangingAPreferenceViewModelUpdates() throws {
         let router = TestNotesAndPreferencesRouter()
         let testRecord = NotesAndPreferencesDisplayable.Record(id: UUID().uuidString, title: "test", isEditable: true, values: ["1"])
         self.subject = .init(.success(self.buildMockData(records: [testRecord])))
@@ -67,13 +67,13 @@ final class NotesAndPreferencesViewModelTests: XCTestCase {
         let expectation = self.expectation(description: "listen to notes and preferences")
         let viewModel = NotesAndPreferencesViewModel(router: router, clientId: UUID().uuidString)
         var calls = 0
-        let stream = viewModel.$notesAndPreferences.dropFirst(2).values
         Task { @MainActor in
             await viewModel.fetchItems()
         }
-        Task {
-            for try await displayale in stream {
-                guard let notesAndPrefs = displayale.value else {
+        viewModel.$notesAndPreferences
+            .dropFirst(2)
+            .sink { result in
+                guard let notesAndPrefs = result.value else {
                     return XCTFail("Should not be `nil`")
                 }
                 let value = notesAndPrefs.tabs[0].sections[0].records[0].values[0]
@@ -87,10 +87,11 @@ final class NotesAndPreferencesViewModelTests: XCTestCase {
                 }
                 calls += 1
             }
+            .store(in: &self.cancellables)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            viewModel.didTapEditPreference(recordTypeId: testRecord.id, preferenceId: UUID().uuidString)
         }
-        try await Task.sleep(for: .seconds(1))
-        viewModel.didTapEditPreference(recordTypeId: testRecord.id, preferenceId: UUID().uuidString)
-        await fulfillment(of: [expectation], timeout: 3)
+        self.wait(for: [expectation], timeout: 3)
     }
 
     func buildMockData(records: [NotesAndPreferencesDisplayable.Record]) -> NotesAndPreferencesDisplayable {

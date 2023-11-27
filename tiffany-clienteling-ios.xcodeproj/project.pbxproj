@@ -4586,9 +4586,9 @@
 		F28F375729FACE4E00CF9D78 /* tiffany-clienteling-iosTests */ = {
 			isa = PBXGroup;
 			children = (
+				F2D9FB242B0E5C8900E65BE7 /* Brilliance Dev.xctestplan */,
 				F27E7DAA2B15010F00DC3BC4 /* Opportunities */,
 				F2ECE28E2B14E06400169C58 /* NotesAndPreferencesTests */,
-				F2D9FB242B0E5C8900E65BE7 /* Brilliance Dev.xctestplan */,
 				F2ECE2892B14BBA500169C58 /* JewelryBoxTests */,
 				F2D9FB1B2B0E126200E65BE7 /* OutreachTests */,
 				F2D9FB292B0E662600E65BE7 /* TestsUtils.swift */,
