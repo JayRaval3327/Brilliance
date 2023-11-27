@@ -977,6 +977,8 @@
 		F2E5D17F2A309F7F0000604D /* GenericFormPage+FormSchemaPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1712A309F7F0000604D /* GenericFormPage+FormSchemaPage.swift */; };
 		F2E5D1802A309F7F0000604D /* GenericFormSection+FormSchemaSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1722A309F7F0000604D /* GenericFormSection+FormSchemaSection.swift */; };
 		F2E5D1812A309F7F0000604D /* FormSchemaPage+toDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5D1732A309F7F0000604D /* FormSchemaPage+toDictionary.swift */; };
+		F2ECE28B2B14BBCC00169C58 /* JewelryBoxViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2ECE28A2B14BBCC00169C58 /* JewelryBoxViewModelTests.swift */; };
+		F2ECE28D2B14BDAD00169C58 /* TestJewelryBoxRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2ECE28C2B14BDAD00169C58 /* TestJewelryBoxRouter.swift */; };
 		F2F2DCCF2A8297FA00614B24 /* TemplateSelectionAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F2DCCD2A8297F900614B24 /* TemplateSelectionAdapter.swift */; };
 		F2F46CF82A95FEF4001718A7 /* DashboardRefresher.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F46CF72A95FEF4001718A7 /* DashboardRefresher.swift */; };
 		F2FED5ED2A5ABC8600ED5147 /* HapticGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2FED5EC2A5ABC8600ED5147 /* HapticGenerator.swift */; };
@@ -2644,6 +2646,8 @@
 		F2E5D1712A309F7F0000604D /* GenericFormPage+FormSchemaPage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GenericFormPage+FormSchemaPage.swift"; sourceTree = "<group>"; };
 		F2E5D1722A309F7F0000604D /* GenericFormSection+FormSchemaSection.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GenericFormSection+FormSchemaSection.swift"; sourceTree = "<group>"; };
 		F2E5D1732A309F7F0000604D /* FormSchemaPage+toDictionary.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "FormSchemaPage+toDictionary.swift"; sourceTree = "<group>"; };
+		F2ECE28A2B14BBCC00169C58 /* JewelryBoxViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxViewModelTests.swift; sourceTree = "<group>"; };
+		F2ECE28C2B14BDAD00169C58 /* TestJewelryBoxRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestJewelryBoxRouter.swift; sourceTree = "<group>"; };
 		F2F1DD58C0D70653760F3AC0 /* ClientelingAPIsAPI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClientelingAPIsAPI.swift; sourceTree = "<group>"; };
 		F2F2DCCD2A8297F900614B24 /* TemplateSelectionAdapter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TemplateSelectionAdapter.swift; path = Outreach/TemplateSelectionAdapter.swift; sourceTree = "<group>"; };
 		F2F46CF72A95FEF4001718A7 /* DashboardRefresher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardRefresher.swift; sourceTree = "<group>"; };
@@ -4565,6 +4569,7 @@
 		F28F375729FACE4E00CF9D78 /* tiffany-clienteling-iosTests */ = {
 			isa = PBXGroup;
 			children = (
+				F2ECE2892B14BBA500169C58 /* JewelryBoxTests */,
 				F2D9FB242B0E5C8900E65BE7 /* Brilliance Dev.xctestplan */,
 				F2D9FB1B2B0E126200E65BE7 /* OutreachTests */,
 				F2D9FB292B0E662600E65BE7 /* TestsUtils.swift */,
@@ -5051,6 +5056,15 @@
 				F2E5D1732A309F7F0000604D /* FormSchemaPage+toDictionary.swift */,
 			);
 			path = GenericForm;
+			sourceTree = "<group>";
+		};
+		F2ECE2892B14BBA500169C58 /* JewelryBoxTests */ = {
+			isa = PBXGroup;
+			children = (
+				F2ECE28A2B14BBCC00169C58 /* JewelryBoxViewModelTests.swift */,
+				F2ECE28C2B14BDAD00169C58 /* TestJewelryBoxRouter.swift */,
+			);
+			path = JewelryBoxTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -6380,7 +6394,9 @@
 				F2D9FB212B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift in Sources */,
 				F2D9FB2A2B0E662600E65BE7 /* TestsUtils.swift in Sources */,
 				A1E101F52B0F8443003ED373 /* TemplateSelectionViewModelTests.swift in Sources */,
+				F2ECE28D2B14BDAD00169C58 /* TestJewelryBoxRouter.swift in Sources */,
 				F2D9FB1F2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift in Sources */,
+				F2ECE28B2B14BBCC00169C58 /* JewelryBoxViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

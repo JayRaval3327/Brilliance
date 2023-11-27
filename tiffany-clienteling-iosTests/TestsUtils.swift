@@ -15,7 +15,7 @@ struct TestsUtils {
     }
     
     static func createPublisher<T>(resolved data: T) -> AnyPublisher<Result<T, ErrorDisplayable>, Error> {
-        return Just(.success(data)).setFailureType(to: Error.self).eraseToAnyPublisher()
+        return self.createPublisher(data: .success(data))
     }
     
     static func createFailedResultPublisher<T>(error: ErrorDisplayable) -> AnyPublisher<Result<T, ErrorDisplayable>, Error> {
