@@ -48,7 +48,8 @@ struct OpportunitiesView: View {
     private func buildOpportunityList(opportunities: [OpportunityDisplayable]) -> some View {
         MKList {
             ForEach(opportunities, content: self.buildOpportunityItem)
-        }.refreshable {
+        }
+        .refreshable {
             self.viewModel.getOpportunities()
         }
     }
