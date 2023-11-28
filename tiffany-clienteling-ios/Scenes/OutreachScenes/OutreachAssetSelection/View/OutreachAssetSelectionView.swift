@@ -147,6 +147,7 @@ struct OutreachAssetSelectionView_Previews: PreviewProvider {
         }
     }
 }
+// swiftlint:enable redundant_discardable_let
 final class MockData {
     static func getMockImages() -> [URL] {
         return [

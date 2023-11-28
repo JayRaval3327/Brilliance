@@ -4,16 +4,31 @@
 # https://aka.ms/yaml
 
 pr:
-- develop
+    - develop
 
-pool:
-  vmImage: macos-latest
+jobs:
+#- job: 'Run_tests'
+#
+#  displayName: 'Build_and_run_tests'
+#  pool:
+#    vmImage: 'macos-latest'
+#  steps:
+#  - checkout: self
+#
+#  - script: |
+#      bundle install
+#      brew install xcbeautify
+#      bundle exec fastlane tests
+#    displayName: 'Install fastlane and run tests'
 
-steps:
-- script: echo Hello, world!
-  displayName: 'Run a one-line script'
-
-- script: |
-    echo Add other tasks to build, test, and deploy your project.
-    echo See https://aka.ms/yaml
-  displayName: 'Run a multi-line script'
+- job: 'Build_and_run_tests'
+  displayName: 'UnitTests'
+  pool:
+    vmImage: 'macos-latest'
+  steps:
+  - checkout: self
+  - script: |
+      bundle install
+      brew install xcbeautify
+      bundle exec fastlane tests
+    displayName: 'Run a fastlane build'

@@ -37,6 +37,7 @@ struct Constants {
     static let XCWorkspaceName = "tiffany-clienteling-ios.xcworkspace"
     static let XCProjectName = "tiffany-clienteling-ios.xcodeproj"
     static let provisioningProfilesKey = "provisioningProfiles"
+    static let testPlan = "Brilliance Dev"
     static let exportOptions: [String: Any] = [
         Constants.provisioningProfilesKey: [
             DEV.bundleID: DEV.profile,
@@ -194,13 +195,13 @@ class Fastfile: LaneFile {
             exportOptions: .userDefined(Constants.exportOptions))
     }
     
-    func executeLane(options: [String: String]?, releaseType: ReleaseType) {
+    func executeLane(options: [String: String]?, releaseType: ReleaseType, releaseNotes: String? = nil) {
         let releaseNotes = updateVersion(
             version: options?["version"],
-            for: releaseType
+            for: releaseType,
+            releaseNotes: releaseNotes
         )
         let appVersion = getVersionNumber()
-        let build = getBuildNumber()
         echo(message: "version number: \(appVersion)")
         notification(title: appVersion,message: "Version number updated, starting building")
         buildApp(for: releaseType, version: appVersion)
@@ -212,15 +213,14 @@ class Fastfile: LaneFile {
                                     releaseNotes: .userDefined(releaseNotes))
             notification(message: "uploaded IPA to Firebase")
         }
-        pushGit(type: releaseType, version: appVersion, build: build)
+        pushGit(type: releaseType, version: appVersion)
     }
     
     func addVersionTagLane(withOptions options: [String: String]?) {
         let title = prompt(text: "provide tag title")
         let commitMessage = prompt(text: "Provide commite message")
         let appVersion = getVersionNumber()
-        let build = getBuildNumber()
-        pushGit(title: title, commitMessage: commitMessage, version: appVersion, build: build)
+        pushGit(title: title, commitMessage: commitMessage, version: appVersion)
     }
     
     func lintLane(withOptions options: [String: String]?) {
@@ -242,8 +242,8 @@ class Fastfile: LaneFile {
     /// - Parameters:
     ///   - type: the type of release (target)
     ///   - version: the new release version
-    func pushGit(type: ReleaseType, version: String, build: String) {
-        self.pushGit(title: type.rawValue, commitMessage: type.commitMessage, version: version, build: build)
+    func pushGit(type: ReleaseType, version: String) {
+        self.pushGit(title: type.rawValue, commitMessage: type.commitMessage, version: version)
     }
     
     
@@ -253,10 +253,10 @@ class Fastfile: LaneFile {
     ///   - commitMessage: the message of the commit
     ///   - version: version
     ///   - build: build
-    func pushGit(title: String, commitMessage: String? = nil, version: String, build: String) {
+    func pushGit(title: String, commitMessage: String? = nil, version: String) {
         gitCommit(path: ["."], message: commitMessage ?? "")
         pushToGitRemote()
-        addGitTag(tag: .userDefined(String(format: "release_%@_%@_build_%@", title, version, build)))
+        addGitTag(tag: .userDefined(String(format: "release_%@_%@", title, version)))
         pushGitTags()
     }
     
@@ -265,8 +265,8 @@ class Fastfile: LaneFile {
     ///   - version: optional, if doesn't exists, the patch will be incremented
     ///   - releaseType: the type of release (target)
     /// - Returns: the release notes input by user
-    func updateVersion(version: String?, for releaseType: ReleaseType) -> String {
-        let releaseNotes = prompt(text: "Please enter release notes", ciInput: "firebase release")
+    func updateVersion(version: String?, for releaseType: ReleaseType, releaseNotes: String? = nil) -> String {
+        let releaseNotes = releaseNotes ?? prompt(text: "Please enter release notes", ciInput: "firebase release")
         if let version {
             echo(message: "you have put version \(version)")
             incrementVersionNumberInXcodeproj(versionNumber: .userDefined(version),
@@ -278,5 +278,60 @@ class Fastfile: LaneFile {
                                               buildConfigurationName: .userDefined(releaseType.releaseConfiguration))
         }
         return releaseNotes
+    }
+    
+    func testsLane(withOptions options: [String: String]?) {
+        scan(
+            workspace: "\(Constants.XCWorkspaceName)",
+            scheme: "Dev",
+            devices: .userDefined(["iPhone 14", "iPhone 15"]),
+            prelaunchSimulator: .userDefined(true),
+            testplan: "Brilliance Dev",
+            clean: true
+        )
+    }
+
+    func runSwiftlintLane(withOptions options: [String: String]?) {
+        swiftlint(
+            mode: ":analyze",
+            path: "tiffany-clienteling-ios",
+            outputFile: "swiftlint.result.json",
+            configFile: ".swiftlint.yml",
+            strict: false,
+            ignoreExitStatus: false,
+            raiseIfSwiftlintError: true,
+            reporter: "xcode",
+            quiet: true
+        )
+    }
+    
+    func ciLane(withOptions options: [String: String]?) {
+        echo(message: "Running Azure Pipeline")
+        guard let pipeline = PipelineOptions(options: options ?? [:]) else { 
+            fatalError("Not enough parameters")
+        }
+        if options?["run_test"] != "false" {
+            self.testsLane(withOptions: nil)
+        }
+        self.runSwiftlintLane(withOptions: nil)
+        self.executeLane(options: options,
+                         releaseType: pipeline.type,
+                         releaseNotes: pipeline.releaseNotes)
+    }
+
+}
+
+
+struct PipelineOptions {
+    let type: ReleaseType
+    let releaseNotes: String
+    init?(options: [String: String]) {
+        guard let configuration = options["configuration"],
+              let releaseNotes = options["notes"],
+              let type = ReleaseType(rawValue: configuration) else {
+            return nil
+        }
+        self.type = type
+        self.releaseNotes = releaseNotes
     }
 }
