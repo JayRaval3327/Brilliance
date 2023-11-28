@@ -29,7 +29,7 @@ final class OpportunitySearchViewModel: ObservableObject {
             .handleEvents(receiveOutput: { [weak self] _ in // Start loading
                 self?.opportunities = .loading(self?.opportunities.value)
             })
-            .map { [weak self] searchText -> AnyPublisher<ResultState<[OpportunityDisplayable], ErrorDisplayable>, Never> in
+            .map { [weak self] searchText -> PipelinePublisher in
                 guard let self else {
                     return Just(.waiting).eraseToAnyPublisher()
                 }
