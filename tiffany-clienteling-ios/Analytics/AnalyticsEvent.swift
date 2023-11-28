@@ -76,13 +76,8 @@ struct LanguageSelectionViewedEvent: EventType {
 }
 
 struct SMSComposerViewedEvent: EventType {
-    let finishResult: MessageComposeResult
     func name(for provider: ProviderType) -> String? {
-        return "smsSentEvent"
-    }
-
-    func parameters(for provider: ProviderType) -> [String: Any]? {
-        ["result": self.finishResult]
+        return "smsComposerScreenViewed"
     }
 }
 

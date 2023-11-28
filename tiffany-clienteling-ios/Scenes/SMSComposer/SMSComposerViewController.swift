@@ -13,22 +13,18 @@ import UniformTypeIdentifiers
 
 final class SMSComposerViewController: MFMessageComposeViewController, MFMessageComposeViewControllerDelegate, UINavigationControllerDelegate {
 
-    var viewModel: SMSComposerViewModel!
+    var viewModel: SMSComposerViewModel?
 
     // For some reason, setting the delegate in `viewDidLoad` gets reset at some point.
     // Set it here and the delegate methods work.
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         self.messageComposeDelegate = self
-    }
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        self.viewModel.logViewAnalytics()
+        self.viewModel?.logViewAnalytics()
     }
     
     func messageComposeViewController(_ controller: MFMessageComposeViewController, didFinishWith result: MessageComposeResult) {
-        self.viewModel.didFinish(with: result, for: controller)
+        self.viewModel?.didFinish(with: result, for: controller)
     }
     
     func attachAssetsIfPossible(assets: [Data]) {

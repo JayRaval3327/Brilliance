@@ -43,16 +43,19 @@ final class OutreachAssetSelectionViewModelTests: XCTestCase {
         self.adapter._getAssetLibrary = {
             return TestsUtils.createPublisher(resolved: AssetsDisplayable(assets: [asset], selectedAssetsIds: []))
         }
+        let expectation = self.expectation(description: "Outreach Asset Selection Closure")
         let viewModel = OutreachAssetSelectionViewModel(onDone: { selectedAssets in
             guard let selectedAssetURL = selectedAssets.first?.assetURL else {
                 XCTFail("Asset should not be `nil`")
                 return
             }
             XCTAssertEqual(selectedAssetURL, assetURL)
+            expectation.fulfill()
         })
         viewModel.fetchAssets()
         viewModel.didSelect(item: asset)
         viewModel.didTapNext()
+        self.wait(for: [expectation], timeout: 1)
     }
     
     func testWhenNoneSelectedReturnsEmptyArray() throws {
@@ -61,11 +64,14 @@ final class OutreachAssetSelectionViewModelTests: XCTestCase {
         self.adapter._getAssetLibrary = {
             return TestsUtils.createPublisher(resolved: AssetsDisplayable(assets: [asset], selectedAssetsIds: []))
         }
+        let expectation = self.expectation(description: "Outreach Asset Selection Closure")
         let viewModel = OutreachAssetSelectionViewModel(onDone: { selectedAssets in
             XCTAssertTrue(selectedAssets.isEmpty)
+            expectation.fulfill()
         })
         viewModel.fetchAssets()
         viewModel.didTapNext()
+        self.wait(for: [expectation], timeout: 1)
     }
     
     func testWhenSelectedCheckboxReturnsEmptyArray() throws {
@@ -74,12 +80,15 @@ final class OutreachAssetSelectionViewModelTests: XCTestCase {
         self.adapter._getAssetLibrary = {
             return TestsUtils.createPublisher(resolved: AssetsDisplayable(assets: [asset], selectedAssetsIds: []))
         }
+        let expectation = self.expectation(description: "Outreach Asset Selection Closure")
         let viewModel = OutreachAssetSelectionViewModel(onDone: { selectedAssets in
             XCTAssertTrue(selectedAssets.isEmpty)
+            expectation.fulfill()
         })
         viewModel.fetchAssets()
         viewModel.didSelect(item: asset)
         viewModel.assetsToggledOff = true
         viewModel.didTapNext()
+        self.wait(for: [expectation], timeout: 1)
     }
 }
