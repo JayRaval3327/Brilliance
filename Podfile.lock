@@ -7,6 +7,7 @@ PODS:
   - AppAuth/ExternalUserAgent (1.6.2):
     - AppAuth/Core
   - Biodag (0.3.0)
+  - CombineExpectations (0.9.0)
   - Firebase/Analytics (10.18.0):
     - Firebase/Core
   - Firebase/Core (10.18.0):
@@ -435,6 +436,7 @@ PODS:
   - StylableSwiftUI/Core (4.0.0)
 
 DEPENDENCIES:
+  - CombineExpectations
   - Firebase/Analytics
   - Firebase/Crashlytics
   - Firebase/Messaging
@@ -454,6 +456,7 @@ SPEC REPOS:
     - Alamofire
     - AppAuth
     - Biodag
+    - CombineExpectations
     - Firebase
     - FirebaseABTesting
     - FirebaseAnalytics
@@ -498,6 +501,7 @@ SPEC CHECKSUMS:
   Alamofire: 3ca42e259043ee0dc5c0cdd76c4bc568b8e42af7
   AppAuth: 3bb1d1cd9340bd09f5ed189fb00b1cc28e1e8570
   Biodag: c91a0a6cb048b8e91a8b909948c6916cf0fc9156
+  CombineExpectations: e3c7509df00fc63cc0e510216c2b88de05d412be
   Firebase: 414ad272f8d02dfbf12662a9d43f4bba9bec2a06
   FirebaseABTesting: d8b10ff4c6d1a9d6b11f02a08463ad5fd9fc6b1b
   FirebaseAnalytics: 4d310b35c48eaa4a058ddc04bdca6bdb5dc0fe80
@@ -528,6 +532,6 @@ SPEC CHECKSUMS:
   PromisesSwift: 28dca69a9c40779916ac2d6985a0192a5cb4a265
   StylableSwiftUI: 82c4a8a7f10a9314bd404ad689b92ff049e94dc0
 
-PODFILE CHECKSUM: a224255e93a80b1182d8efb55defc6476bc59530
+PODFILE CHECKSUM: 97330e398b8d01ab7316d662f231c7399246c488
 
 COCOAPODS: 1.14.2

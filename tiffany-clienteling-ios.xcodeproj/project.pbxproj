@@ -836,6 +836,10 @@
 		F23C7DB42A1A3CA900EF22C5 /* SMSComposerScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */; };
 		F23C7DB62A1A3CA900EF22C5 /* SMSComposerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */; };
 		F240A4991C2FA617593A1C0F /* ClientsControllerFindDetailsOne.swift in Sources */ = {isa = PBXBuildFile; fileRef = 141F0BA7C56164E436946961 /* ClientsControllerFindDetailsOne.swift */; };
+		F246B8F82B16477A000C3EEB /* TestOpportunitySearchRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F246B8F72B16477A000C3EEB /* TestOpportunitySearchRouter.swift */; };
+		F246B8FA2B16494E000C3EEB /* StubOpportunitiesAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F246B8F92B16494E000C3EEB /* StubOpportunitiesAdapter.swift */; };
+		F246B8FC2B1660A6000C3EEB /* ResultState+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F246B8FB2B1660A6000C3EEB /* ResultState+Extensions.swift */; };
+		F246B8FE2B166689000C3EEB /* XCTestCase+Wait.swift in Sources */ = {isa = PBXBuildFile; fileRef = F246B8FD2B166689000C3EEB /* XCTestCase+Wait.swift */; };
 		F25732122A4880D100FC590E /* MKTypedValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25732112A4880D100FC590E /* MKTypedValue.swift */; };
 		F25732142A48823800FC590E /* Client360JewerlyBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25732132A48823800FC590E /* Client360JewerlyBoxView.swift */; };
 		F25E80712A559A6800451414 /* SelectionTextFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25E80702A559A6800451414 /* SelectionTextFilterView.swift */; };
@@ -2477,6 +2481,10 @@
 		F23C7DAE2A1A3CA900EF22C5 /* SMSComposerScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerScene.swift; sourceTree = "<group>"; };
 		F23C7DB02A1A3CA900EF22C5 /* SMSComposerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSComposerViewModel.swift; sourceTree = "<group>"; };
 		F2457498725858BA85ECC7EF /* RegisterToNotifications.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RegisterToNotifications.swift; sourceTree = "<group>"; };
+		F246B8F72B16477A000C3EEB /* TestOpportunitySearchRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestOpportunitySearchRouter.swift; sourceTree = "<group>"; };
+		F246B8F92B16494E000C3EEB /* StubOpportunitiesAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StubOpportunitiesAdapter.swift; sourceTree = "<group>"; };
+		F246B8FB2B1660A6000C3EEB /* ResultState+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResultState+Extensions.swift"; sourceTree = "<group>"; };
+		F246B8FD2B166689000C3EEB /* XCTestCase+Wait.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XCTestCase+Wait.swift"; sourceTree = "<group>"; };
 		F25732112A4880D100FC590E /* MKTypedValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MKTypedValue.swift; sourceTree = "<group>"; };
 		F25732132A48823800FC590E /* Client360JewerlyBoxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360JewerlyBoxView.swift; sourceTree = "<group>"; };
 		F25E80702A559A6800451414 /* SelectionTextFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionTextFilterView.swift; sourceTree = "<group>"; };
@@ -4533,6 +4541,7 @@
 			isa = PBXGroup;
 			children = (
 				F2308AC12B1631B000C02D74 /* OpportunitySearchViewModelTests.swift */,
+				F246B8F72B16477A000C3EEB /* TestOpportunitySearchRouter.swift */,
 			);
 			path = OpportunitySearch;
 			sourceTree = "<group>";
@@ -4573,6 +4582,7 @@
 				F2308AC02B16319000C02D74 /* OpportunitySearch */,
 				F27E7DAB2B15012F00DC3BC4 /* OpportunityProductsViewModelTests.swift */,
 				F27E7DAD2B15013E00DC3BC4 /* TestOpportunityProductsRouter.swift */,
+				F246B8F92B16494E000C3EEB /* StubOpportunitiesAdapter.swift */,
 			);
 			path = Opportunities;
 			sourceTree = "<group>";
@@ -4644,6 +4654,7 @@
 				F2ECE2892B14BBA500169C58 /* JewelryBoxTests */,
 				F2D9FB1B2B0E126200E65BE7 /* OutreachTests */,
 				F2D9FB292B0E662600E65BE7 /* TestsUtils.swift */,
+				F246B8FD2B166689000C3EEB /* XCTestCase+Wait.swift */,
 			);
 			path = "tiffany-clienteling-iosTests";
 			sourceTree = "<group>";
@@ -4919,6 +4930,7 @@
 				F28F403929FAD61C00CF9D78 /* Result+Extensions.swift */,
 				F28F403A29FAD61C00CF9D78 /* InboundItemIdentifier+Init.swift */,
 				F28F403B29FAD61C00CF9D78 /* AppGroup.swift */,
+				F246B8FB2B1660A6000C3EEB /* ResultState+Extensions.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -5181,6 +5193,7 @@
 				F28F375029FACE4E00CF9D78 /* Sources */,
 				F28F375129FACE4E00CF9D78 /* Frameworks */,
 				F28F375229FACE4E00CF9D78 /* Resources */,
+				C3AFDE6073D5B7B9ED9CE22A /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -5423,6 +5436,23 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		C3AFDE6073D5B7B9ED9CE22A /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-tiffany-clienteling-iosTests/Pods-tiffany-clienteling-iosTests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		F221EBAD2A02883C005355F6 /* Crashlytics */ = {
@@ -6438,6 +6468,7 @@
 				BF7CE3551D6933D5BB286601 /* ClientsControllerFindNotesOne.swift in Sources */,
 				49CFDB33CE4B83B3016A7347 /* PutConsultationV2ConsultationConnectLinksExternalId.swift in Sources */,
 				09C4EF7B46945A66F740352F /* OpportunitiesControllerUpdateProducts.swift in Sources */,
+				F246B8FC2B1660A6000C3EEB /* ResultState+Extensions.swift in Sources */,
 				19628F6826F290CB0137F025 /* OpportunityControllerFindOpportunities.swift in Sources */,
 				B67AA6EA4CBA1B9CDFAD5A1B /* ClientsControllerFindKpiOne.swift in Sources */,
 				E64D5F2437568F5879C3EA7A /* SubscriptionControllerDeleteUserSubscriptions.swift in Sources */,
@@ -6478,15 +6509,18 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F246B8F82B16477A000C3EEB /* TestOpportunitySearchRouter.swift in Sources */,
 				F27E7DAE2B15013E00DC3BC4 /* TestOpportunityProductsRouter.swift in Sources */,
 				F2D9FB212B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift in Sources */,
 				F2ECE2902B14E08B00169C58 /* NotesAndPreferencesViewModelTests.swift in Sources */,
 				F2D9FB2A2B0E662600E65BE7 /* TestsUtils.swift in Sources */,
 				A1E101F52B0F8443003ED373 /* TemplateSelectionViewModelTests.swift in Sources */,
+				F246B8FA2B16494E000C3EEB /* StubOpportunitiesAdapter.swift in Sources */,
 				F2308AC22B1631B000C02D74 /* OpportunitySearchViewModelTests.swift in Sources */,
 				F2ECE28D2B14BDAD00169C58 /* TestJewelryBoxRouter.swift in Sources */,
 				F2ECE2922B14E2DA00169C58 /* TestNotesAndPreferencesRouter.swift in Sources */,
 				F2D9FB1F2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift in Sources */,
+				F246B8FE2B166689000C3EEB /* XCTestCase+Wait.swift in Sources */,
 				F2ECE28B2B14BBCC00169C58 /* JewelryBoxViewModelTests.swift in Sources */,
 				F27E7DAC2B15012F00DC3BC4 /* OpportunityProductsViewModelTests.swift in Sources */,
 			);

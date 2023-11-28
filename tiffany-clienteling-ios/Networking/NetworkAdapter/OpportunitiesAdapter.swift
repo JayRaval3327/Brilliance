@@ -10,8 +10,10 @@ import MaisonKit
 import Combine
 import MaisonKitUI
 
+typealias OpportunitiesResultPublisher = AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error>
+
 protocol OpportunitiesAdapter {
-    func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error>
+    func fetchClientOpportunities(for clientID: String?) -> OpportunitiesResultPublisher
     func getOpprtunityForm(clientID: String?, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
     func upsertOpportunity(clientID: String?, opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
     func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, ErrorDisplayable>, Error>
@@ -19,9 +21,13 @@ protocol OpportunitiesAdapter {
     func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error>
     func deleteOpportunity(opportunityID: String, clientID: String?) -> Future<Void, ErrorDisplayable>
     func updateOpportunities(clientID: String?)
+    func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher
 }
 
 extension NetworkAdapter: OpportunitiesAdapter {
+    func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher {
+        Fail(error: NotImplementedError()).eraseToAnyPublisher()
+    }
     
     private enum Constant {
         static let selectedClientKey = "selectedClient"

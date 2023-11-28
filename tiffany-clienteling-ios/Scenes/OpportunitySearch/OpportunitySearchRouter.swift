@@ -7,10 +7,16 @@
 
 import MaisonKit
 
-public protocol OpportunitySearchRouter {
-
+protocol OpportunitySearchRouter {
+    func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID)
 }
 
 final class DefaultOpportunitySearchRouter: Router<OpportunitySearchViewController>, OpportunitySearchRouter {
-
+    func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID) {
+        let scene = OpportunityDetailsScene(clientId: nil, opportunityId: opportunityID) { _, controller in
+            controller.navigationController?.popViewController(animated: true)
+        }
+        let controller = self.factory.createViewController(scene)
+        self.push(controller)
+    }
 }

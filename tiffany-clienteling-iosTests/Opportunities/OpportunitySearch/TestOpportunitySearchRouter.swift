@@ -1,0 +1,16 @@
+//
+//  TestOpportunitySearchRouter.swift
+//  tiffany-clienteling-iosTests
+//
+//  Created by Yona Harel on 28/11/2023.
+//
+
+import Foundation
+@testable import tiffany_clienteling_ios
+
+final class TestOpportunitySearchRouter: OpportunitySearchRouter { 
+    func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID) {
+        return self._pushOpportunityDetails(opportunityID)
+    }
+    var _pushOpportunityDetails: (OpportunityDisplayable.ID) -> Void = { _ in fatalError() }
+}

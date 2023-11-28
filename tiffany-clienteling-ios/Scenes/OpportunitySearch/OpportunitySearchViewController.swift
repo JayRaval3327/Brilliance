@@ -19,11 +19,12 @@ final class OpportunitySearchViewController: StylableViewController<OpportunityS
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        self.viewModel.listenToSearchText()
     }
 }
 
 extension OpportunitySearchViewController: UISearchResultsUpdating {
     func updateSearchResults(for searchController: UISearchController) {
-        self.viewModel.searchText = searchController.searchBar.text
+        self.viewModel.searchText = searchController.searchBar.text ?? ""
     }
 }
