@@ -266,7 +266,7 @@ extension OpportunityDisplayable {
                   tag: opportunity.stageName.map { TagFactory(title: MKLocalizedString($0, comment: ""), style: .secondary) },
                   amount: opportunity.amount.toString(),
                   name: opportunity.name,
-                  clientName: opportunity.client?.name,
+                  client: opportunity.client,
                   type: MKLocalizedStringOptional(opportunity.type, comment: ""))
     }
 }

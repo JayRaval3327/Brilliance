@@ -14,27 +14,27 @@ struct OpportunityDisplayable: Identifiable {
     let tag: TagFactory?
     let amount: String
     let name: String
-    let clientName: String?
+    let client: Client?
     let type: String?
-    
+
     init(id: String,
          tag: TagFactory? = nil,
          amount: String,
          name: String,
-         clientName: String? = nil,
+         client: Client? = nil,
          type: String? = nil) {
         self.id = id
         self.tag = tag
         self.amount = amount
         self.name = name
-        self.clientName = clientName
+        self.client = client
         self.type = type
     }
 }
 
 extension Array where Element == OpportunityDisplayable {
     static var loading: Self {
-        return (1...6).map { _ in
+        return (1...12).map { _ in
             OpportunityDisplayable(id: UUID().uuidString,
                                    tag: TagFactory(title: "Loading", style: .secondary),
                                    amount: "123",

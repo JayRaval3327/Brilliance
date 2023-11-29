@@ -59,7 +59,9 @@ struct OpportunitiesView: View {
             self.viewModel.didTapOpportunity(opportunityID: opportunity.id)
         },
                label: {
-            OpportunityItemView(clientOpportunity: opportunity)
+            OpportunityItemView(clientOpportunity: opportunity) { clientID in
+                self.viewModel.pushtoClient360(clientID: clientID)
+            }
                 .contentShape(Rectangle())
                 .frame(maxWidth: .infinity, alignment: .leading)
         })

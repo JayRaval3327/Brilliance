@@ -53,6 +53,10 @@ final class OpportunitiesViewModel: ObservableObject {
         }
     }
     
+    func pushtoClient360(clientID: String) {
+        self.router.pushToClient360(clientID: clientID)
+    }
+    
     func getOpportunities() {
         self.fetchClientOpprtunities()
     }
