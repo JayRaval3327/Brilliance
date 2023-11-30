@@ -11,35 +11,35 @@ import MaisonKit
 import Combine
 
 final class StubOpportunitiesAdapter: OpportunitiesAdapter {
-    func searchOpportunities(searchText: String) -> tiffany_clienteling_ios.OpportunitiesResultPublisher {
+    func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher {
         return self._searchOpportunities(searchText)
     }
     
-    func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[tiffany_clienteling_ios.OpportunityDisplayable], MaisonKit.ErrorDisplayable>, Error> {
+    func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error> {
         fatalError()
     }
     
-    func getOpprtunityForm(clientID: String?, opportunityId: String?) -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+    func getOpprtunityForm(clientID: String?, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
         fatalError()
     }
     
-    func upsertOpportunity(clientID: String?, opportunityId: String?, data: MaisonKit.AnyFormData) -> Future<String, MaisonKit.ErrorDisplayable> {
+    func upsertOpportunity(clientID: String?, opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable> {
         fatalError()
     }
     
-    func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<tiffany_clienteling_ios.ProductOpportunityDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+    func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, ErrorDisplayable>, Error> {
         fatalError()
     }
     
-    func upsertProductsToOpportunity(opportunityID: String, products: [tiffany_clienteling_ios.ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable> {
+    func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> {
         self._upsertProductsToOpportunity(opportunityID, products)
     }
     
-    func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[tiffany_clienteling_ios.ProductOpportunityDisplayable], MaisonKit.ErrorDisplayable>, Error> {
+    func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error> {
         self._fetchOpportunityProducts(opportunityID)
     }
     
-    func deleteOpportunity(opportunityID: String, clientID: String?) -> Future<Void, MaisonKit.ErrorDisplayable> {
+    func deleteOpportunity(opportunityID: String, clientID: String?) -> Future<Void, ErrorDisplayable> {
         fatalError()
     }
     

@@ -61,14 +61,70 @@ struct OpportunitySearchView: View {
         }
     }
 }
-
+import Combine
+import Biodag
 struct OpportunitySearchView_Previews: PreviewProvider {
     static var previews: some View {
-        let viewModel = OpportunitySearchViewModel(router: PreviewRouter())
-        OpportunitySearchView(viewModel: viewModel)
-            .environmentObject(Stylist.create())
+        Preview()
     }
+    
+    struct Preview: View {
+        @StateObject var viewModel = OpportunitySearchViewModel(router: PreviewRouter())
+        var body: some View {
+            NavigationStack {
+                OpportunitySearchView(viewModel: self.viewModel)
+                    .environmentObject(Stylist.create())
+                    .onAppear { self.viewModel.listenToSearchText() }
+                    .searchable(text: self.$viewModel.searchText)
+                    .inject {
+                        Module { PreviewAdapter() as OpportunitiesAdapter }
+                    }
+            }
+        }
+    }
+    
     struct PreviewRouter: OpportunitySearchRouter {
         func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID) {}
     }
+    class PreviewAdapter: OpportunitiesAdapter {
+        func fetchClientOpportunities(for clientID: String?) -> OpportunitiesResultPublisher {
+            fatalError()
+        }
+        
+        func getOpprtunityForm(clientID: String?, opportunityId: String?) -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+            fatalError()
+        }
+        
+        func upsertOpportunity(clientID: String?, opportunityId: String?, data: MaisonKit.AnyFormData) -> Future<String, MaisonKit.ErrorDisplayable> {
+            fatalError()
+        }
+        
+        func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+            fatalError()
+        }
+        
+        func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable> {
+            fatalError()
+        }
+        
+        func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], MaisonKit.ErrorDisplayable>, Error> {
+            fatalError()
+        }
+        
+        func deleteOpportunity(opportunityID: String, clientID: String?) -> Future<Void, MaisonKit.ErrorDisplayable> {
+            fatalError()
+        }
+        
+        func updateOpportunities(clientID: String?) {
+            fatalError()
+        }
+        
+        func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher {
+            return Just(.success(.loading))
+                .delay(for: .seconds(1), scheduler: DispatchQueue.main)
+                .setFailureType(to: Error.self)
+                .eraseToAnyPublisher()
+        }
+    }
 }
+    
