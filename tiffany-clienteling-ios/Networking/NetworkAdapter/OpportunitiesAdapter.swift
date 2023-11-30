@@ -63,16 +63,12 @@ extension NetworkAdapter: OpportunitiesAdapter {
                     
                     if clientID == nil, opportunityId == nil {
                             genericPage.insertField(
-                                withField: .selectClient(
-                                    id: Constant.selectedClientKey,
-                                    title: Labels.clientNameFieldTitle,
-                                    placeholder: Labels.clientNameFieldTitle,
-                                    validator: .required,
-                                    keyPath: \AnyFormData.clientName
-                                ),
-                                at: 0
-                            )
-                        }
+                                withField: self.getClientSelectionField(),
+                                at: 0)
+                        } else {
+//                            let client: Client = .init(id: "21840014", name: "Menachem")
+//                            genericPage.insertField(withField: self.getClient360Field(client: client), at: 1)
+                    }
                     return [genericPage]
                 }()
                 return AnyFormWizardDisplayable(
@@ -189,6 +185,27 @@ extension NetworkAdapter: OpportunitiesAdapter {
 
     private enum FieldID {
         static let accountNameId = "accountNameId"
+    }
+    
+    private func getClient360Field(client: Client) -> GenericForm.Field<AnyFormData> {
+        let action = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
+            Client360RouteDescriptor(clientID: client.id, clientName: client.name)
+        },
+                                                        preferredPresentationStyle: .push)
+        return .actionText(id: "clientName",
+                           title: Labels.clientNameFieldTitle,
+                           actionType: action,
+                           keyPath: \.clientName)
+    }
+    
+    private func getClientSelectionField() -> GenericForm.Field<AnyFormData> {
+        return .selectClient(
+            id: Constant.selectedClientKey,
+            title: Labels.clientNameFieldTitle,
+            placeholder: Labels.clientNameFieldTitle,
+            validator: .required,
+            keyPath: \AnyFormData.clientName
+        )
     }
 }
 

@@ -1,4 +1,4 @@
-// 
+//
 //  OpportunitiesView.swift
 //  tiffany-clienteling-ios
 //
@@ -59,11 +59,13 @@ struct OpportunitiesView: View {
             self.viewModel.didTapOpportunity(opportunityID: opportunity.id)
         },
                label: {
-            OpportunityItemView(clientOpportunity: opportunity) { clientID in
-                self.viewModel.pushtoClient360(clientID: clientID)
+            OpportunityItemView(clientOpportunity: opportunity) {
+                if let clientID = opportunity.client?.id {
+                    self.viewModel.didTapClient(clientID: clientID)
+                }
             }
-                .contentShape(Rectangle())
-                .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            .frame(maxWidth: .infinity, alignment: .leading)
         })
     }
     

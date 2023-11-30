@@ -11,11 +11,11 @@ import MaisonKit
 
 struct OpportunityItemView: View {
     private let clientOpportunity: OpportunityDisplayable
-    private let action: (String) -> Void
+    private let didTapClientButton: () -> Void
     
-    init(clientOpportunity: OpportunityDisplayable, action: @escaping (String) -> Void) {
+    init(clientOpportunity: OpportunityDisplayable, didTapClientButton: @escaping () -> Void) {
         self.clientOpportunity = clientOpportunity
-        self.action = action
+        self.didTapClientButton = didTapClientButton
     }
     
     private enum Constants {
@@ -68,8 +68,9 @@ struct OpportunityItemView: View {
     @ViewBuilder
     private func buildClientNameView() -> some View {
         if let client = clientOpportunity.client {
-            
-            Button(action: { self.action(client.id) }) {
+            Button {
+                self.didTapClientButton()
+            } label: {
                 LabeledValueView(values: [LabeledValue(label: Labels.clientNameLabel, value: client.name)])
                     .style("info-label")
             }
@@ -81,7 +82,7 @@ struct OpportunityItemView_Preview: PreviewProvider {
     static var previews: some View {
         OpportunityItemView(clientOpportunity: .init(id: "123",
                                                     amount: "123",
-                                                     name: "Opportunity")){ _ in }
+                                                     name: "Opportunity")) { }
             .environmentObject(Stylist.create())
     }
 }

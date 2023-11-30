@@ -53,7 +53,7 @@ final class OpportunitiesViewModel: ObservableObject {
         }
     }
     
-    func pushtoClient360(clientID: String) {
+    func didTapClient(clientID: String) {
         self.router.pushToClient360(clientID: clientID)
     }
     
