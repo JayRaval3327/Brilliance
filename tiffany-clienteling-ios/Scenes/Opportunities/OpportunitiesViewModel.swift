@@ -61,6 +61,10 @@ final class OpportunitiesViewModel: ObservableObject {
         presentOpportunityDetailsScreen(opportunityID: opportunityID)
     }
     
+    func filterOpportunities(filterData: OpportunitiesFilterData) {
+        
+    }
+    
     func presentOpportunityDetailsScreen(opportunityID: String) {
         self.router.presentOpportunityDetailsScreen(clientId: clientId, opportunityId: opportunityID) {[weak self] didDelete in
             if didDelete {

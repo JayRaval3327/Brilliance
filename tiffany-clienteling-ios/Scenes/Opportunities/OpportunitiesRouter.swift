@@ -11,6 +11,7 @@ protocol OpportunitiesRouter {
     func presentCreateNewOpportunityScreen(clientId: String?, onDone: @escaping (String?) -> Void)
     func presentOpportunityDetailsScreen(clientId: String?, opportunityId: String, onDelete: @escaping (Bool) -> Void)
     func presentOpportunityProducts(opportunityID: String, products: [ProductOpportunityDisplayable], onDone: @escaping () -> Void)
+    func presentOpportunitiesFilterScreen(filterData: OpportunitiesFilterData?, onDone: @escaping (OpportunitiesFilterData?) -> Void)
 }
 
 final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
@@ -49,5 +50,9 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
         })
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
+    }
+    
+    func presentOpportunitiesFilterScreen(filterData: OpportunitiesFilterData?, onDone: @escaping (OpportunitiesFilterData?) -> Void) {
+        
     }
 }
