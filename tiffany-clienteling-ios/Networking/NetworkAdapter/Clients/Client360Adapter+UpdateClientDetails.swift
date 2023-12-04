@@ -78,8 +78,16 @@ extension NetworkAdapter {
             .clientsControllerFindHeaderOne(clientId: clientID)
             .unwrapDefaultSuccessResponse()
             .map { $0.data.result }
-
+            .handleEvents(receiveOutput: { [weak self] header in
+                self?.updateClientUnassigned(for: clientID, unassigned: header.unassigned)
+            })
         return self.clientHeaderStore.update(objectID: clientID, from: publisher)
+    }
+    
+    @discardableResult
+    func updateClientUnassigned(for clientID: String, unassigned: Bool?) -> AnyPublisher<Result<Bool, ErrorDisplayable>, Never> {
+        let publisher = Just(unassigned ?? false).setFailureType(to: Error.self)
+        return self.clientIsUnassignedStore.update(objectID: clientID, from: publisher)
     }
     
     @discardableResult
