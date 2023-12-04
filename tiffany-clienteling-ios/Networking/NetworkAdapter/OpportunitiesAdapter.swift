@@ -66,8 +66,9 @@ extension NetworkAdapter: OpportunitiesAdapter {
                                 withField: self.getClientSelectionField(),
                                 at: 0)
                         } else {
-//                            let client: Client = .init(id: "21840014", name: "Menachem")
-//                            genericPage.insertField(withField: self.getClient360Field(client: client), at: 1)
+                            if let clientID = self.getClientIDFromForm(page: page) {
+                                genericPage.replaceField(withID: FieldID.accountNameId, with: self.getClient360Field(clientID: clientID))
+                            }
                     }
                     return [genericPage]
                 }()
@@ -184,18 +185,19 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
 
     private enum FieldID {
+        static let accountId = "accountId"
         static let accountNameId = "accountNameId"
     }
     
-    private func getClient360Field(client: Client) -> GenericForm.Field<AnyFormData> {
+    private func getClient360Field(clientID: String) -> GenericForm.Field<AnyFormData> {
         let action = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
-            Client360RouteDescriptor(clientID: client.id, clientName: client.name)
-        },
-                                                        preferredPresentationStyle: .push)
-        return .actionText(id: "clientName",
+            Client360RouteDescriptor(clientID: clientID)
+        }, preferredPresentationStyle: .push)
+        
+        return .actionText(id: "client",
                            title: Labels.clientNameFieldTitle,
                            actionType: action,
-                           keyPath: \.clientName)
+                           keyPath: \AnyFormData.clientName)
     }
     
     private func getClientSelectionField() -> GenericForm.Field<AnyFormData> {
@@ -206,6 +208,15 @@ extension NetworkAdapter: OpportunitiesAdapter {
             validator: .required,
             keyPath: \AnyFormData.clientName
         )
+    }
+    
+    private func getClientIDFromForm(page: FormSchemaPage) -> String? {
+        if let section = page.sections.first,
+           let index = section.fields.firstIndex(where: { $0.fieldId == FieldID.accountId }),
+           case let .formFieldTextValue(formFieldTextValue) = section.fields[index].value {
+            return formFieldTextValue.value
+        }
+        return nil
     }
 }
 
@@ -289,7 +300,7 @@ extension OpportunityDisplayable {
 }
 
 extension Optional where Wrapped == Price {
-    func toString(with formatter: NumberFormatter? = nil) ->  String {
+    func toString(with formatter: NumberFormatter? = nil) -> String {
        return self.map { CurrencyConvertable(from: $0).toString(with: formatter) } ?? Localization.Strings.notAvailable
     }
 }

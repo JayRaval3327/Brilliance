@@ -72,7 +72,6 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
         if !self.performAdd {
             self.onDone(product)
             return
-            
         }
         self.isSaving = true
         do {
