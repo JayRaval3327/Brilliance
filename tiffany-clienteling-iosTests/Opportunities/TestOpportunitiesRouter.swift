@@ -23,10 +23,8 @@ final class TestOpportunitiesRouter: OpportunitiesRouter {
     }
     
     func presentOpportunitiesFilterScreen(filterData: OpportunitiesFilterData?, onDone: @escaping (OpportunitiesFilterData?) -> Void) {
-        self._presentOpportunitiesFilterScreen(filterData, onDone)
+        onDone(self.returnedFilterData)
     }
     
-    var _presentOpportunitiesFilterScreen: (OpportunitiesFilterData?, (OpportunitiesFilterData?) -> Void) -> Void = { _, _ in
-        fatalError()
-    }
+    var returnedFilterData: OpportunitiesFilterData?
 }
