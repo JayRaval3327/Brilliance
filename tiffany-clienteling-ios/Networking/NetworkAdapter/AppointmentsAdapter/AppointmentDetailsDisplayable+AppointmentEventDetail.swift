@@ -30,9 +30,7 @@ extension AppointmentDetailsDisplayable {
                   isEditable: appointmentEvent.isEditable,
                   isCancellable: appointmentEvent.isEditable,
                   isCancelled: appointmentEvent.isCancelled,
-                  attendance: appointmentEvent.isEditable ? AppointmentAttendance(from: appointmentEvent.appointmentAttendanceStatus,
-                                                    startTime: appointmentEvent.startTime.value,
-                                                                                  endTime: appointmentEvent.endTime.value) : .expired)
+                  attendance: appointmentEvent.attendance)
     }
     private init(from appointmentEvent: LegacyAppointmentEventDetail) {
         self.init(id: appointmentEvent.id,
@@ -53,9 +51,7 @@ extension AppointmentDetailsDisplayable {
                   isEditable: appointmentEvent.isEditable,
                   isCancellable: appointmentEvent.isEditable,
                   isCancelled: appointmentEvent.isCancelled,
-                  attendance: appointmentEvent.isEditable ? AppointmentAttendance(from: appointmentEvent.appointmentAttendanceStatus,
-                                                    startTime: appointmentEvent.startTime.value,
-                                                                                  endTime: appointmentEvent.endTime.value) : .expired)
+                  attendance: appointmentEvent.attendance)
     }
     init(from appointment: AppointmentEventDetail) {
         switch appointment {
@@ -94,5 +90,27 @@ extension AppointmentEventDetail {
         case .legacyAppointmentEventDetail(let appointment): 
             return appointment.startTime
         }
+    }
+}
+
+extension BasicAppointmentEventDetail {
+    var attendance: AppointmentAttendance {
+        guard self.isEditable else {
+            return .expired
+        }
+        return AppointmentAttendance(from: self.appointmentAttendanceStatus,
+                                     startTime: self.startTime.value,
+                                     endTime: self.endTime.value)
+    }
+}
+
+extension LegacyAppointmentEventDetail {
+    var attendance: AppointmentAttendance {
+        guard self.isEditable else {
+            return .expired
+        }
+        return AppointmentAttendance(from: self.appointmentAttendanceStatus,
+                                     startTime: self.startTime.value,
+                                     endTime: self.endTime.value)
     }
 }
