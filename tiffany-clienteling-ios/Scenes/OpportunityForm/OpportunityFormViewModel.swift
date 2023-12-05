@@ -84,7 +84,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
             }
             let opprtunityID = try await self.adapter.upsertOpportunity(for: self.clientId,
                                                                         withOpportunityID: self.opportunityID,
-                                                                        self.data.value).value
+                                                                        data: self.data.value).value
             if self.isCreating {
                 self.router.presentAddProductScreen(opportunityId: opprtunityID) { [weak self] _ in
                     guard let self else { return }

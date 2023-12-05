@@ -13,7 +13,7 @@ import MaisonKitUI
 protocol OpportunitiesAdapter {
     func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error>
     func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
-    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?,_ data: AnyFormData) -> Future<String, ErrorDisplayable>
+    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
     func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, ErrorDisplayable>, Error>
     func upsertProductsToOpportunity(for opportunityID: String, withProducts products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
     func fetchOpportunityProducts(for opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error>
@@ -104,7 +104,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
             }
     }
     
-    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, _ data: AnyFormData) -> Future<String, ErrorDisplayable> {
+    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable> {
         if let opportunityId {
             return self.networking.opportunitiesControllerUpdateClient(opportunityId: opportunityId,
                                                                        validationOnly: nil,
