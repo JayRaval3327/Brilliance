@@ -14,13 +14,13 @@ typealias OpportunitiesResultPublisher = AnyPublisher<Result<[OpportunityDisplay
 
 protocol OpportunitiesAdapter {
     func fetchClientOpportunities(for clientID: String?) -> OpportunitiesResultPublisher
-    func getOpprtunityForm(clientID: String?, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
-    func upsertOpportunity(clientID: String?, opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
+    func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
+    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
     func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, ErrorDisplayable>, Error>
-    func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
-    func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error>
-    func deleteOpportunity(opportunityID: String, clientID: String?) -> Future<Void, ErrorDisplayable>
-    func updateOpportunities(clientID: String?)
+    func upsertProductsToOpportunity(for opportunityID: String, withProducts products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
+    func fetchOpportunityProducts(for opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error>
+    func deleteOpportunity(for opportunityID: String, withClientID clientID: String?) -> Future<Void, ErrorDisplayable>
+    func updateOpportunities(for clientID: String?)
     func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher
 }
 
@@ -37,7 +37,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
         static let clientNameFieldTitle = MKLocalizedString("opportunity.form-field.client-name.title", comment: "Title for the client name field in the form")
     }
     
-    func updateOpportunities(clientID: String?) {
+    func updateOpportunities(for clientID: String?) {
         if let clientID {
             self.updateClientTimeline(for: clientID)
         }
@@ -56,8 +56,8 @@ extension NetworkAdapter: OpportunitiesAdapter {
             }
     }
     
-    func getOpprtunityForm(clientID: String?, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
-        self.buildSchemaPublisher(opportunityId: opportunityId)
+    func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
+        self.buildSchemaPublisher(for: opportunityId)
             .mapToResultViewModel { schema in
                 
                 let pages: [GenericForm.Page<AnyFormData>] = {
@@ -82,14 +82,14 @@ extension NetworkAdapter: OpportunitiesAdapter {
                     return [genericPage]
                 }()
                 return AnyFormWizardDisplayable(
-                    structure: GenericForm.Structure(pages: pages, 
+                    structure: GenericForm.Structure(pages: pages,
                                                      rules: .create(schema: schema)),
                     data: AnyFormData(data: schema.formFieldsAsDynamicData)
                 )
             }
     }
     
-    func deleteOpportunity(opportunityID: String, clientID: String?) -> Future<Void, MaisonKit.ErrorDisplayable> {
+    func deleteOpportunity(for opportunityID: String, withClientID clientID: String?) -> Future<Void, MaisonKit.ErrorDisplayable> {
         let publisher = self.networking.opportunitiesControllerDeleteOpportunity(opportunityId: opportunityID)
         return publisher
             .unwrapDefaultSuccessResponse()
@@ -98,14 +98,19 @@ extension NetworkAdapter: OpportunitiesAdapter {
             }
     }
     
-    func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error> {
+    func fetchOpportunityProducts(for opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error> {
         return updateOpportunityProducts(for: opportunityID)
             .mapToResultViewModel { result in
-                return try result.get().products?.map(ProductOpportunityDisplayable.init) ?? []
+                switch result {
+                case .success(let opportunity):
+                    return opportunity.products?.map(ProductOpportunityDisplayable.init) ?? []
+                case .failure(let failure):
+                    throw failure
+                }
             }
     }
     
-    func upsertOpportunity(clientID: String?, opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable> {
+    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable> {
         if let opportunityId {
             return self.networking.opportunitiesControllerUpdateClient(opportunityId: opportunityId,
                                                                        validationOnly: nil,
@@ -113,7 +118,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
                                                                        acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                        patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
             .mapToFutureViewModel { [weak self] _ in
-                self?.updateOpportunities(clientID: clientID)
+                self?.updateOpportunities(for: clientID)
                 return opportunityId
             }
         }
@@ -125,10 +130,10 @@ extension NetworkAdapter: OpportunitiesAdapter {
                                                                  validationOnly: nil,
                                                                  pageId: nil,
                                                                  acceptLanguage: self.currentAcceptLanguageHeaderValue,
-                                                                 patchOrPostClient: .createChanges(from: data.data))
+                                                                 patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
         .unwrapDefaultSuccessResponse()
         .handleEvents(receiveOutput: { [weak self] _ in
-            self?.updateOpportunities(clientID: upsertedClientID)
+            self?.updateOpportunities(for: upsertedClientID)
         })
         .mapToFutureViewModel { $0 }
     }
@@ -141,7 +146,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
             }
     }
     
-    func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> {
+    func upsertProductsToOpportunity(for opportunityID: String, withProducts products: [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> {
         return self.networking.opportunitiesControllerUpdateProducts(opportunityId: opportunityID,
                                                                      acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                      body: products.map { UpdateProduct(id: nil, quantity: $0.quantity, sku: $0.sku) })
@@ -152,7 +157,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
         }
     }
     
-    private func buildSchemaPublisher(opportunityId: String?) -> AnyPublisher<FormSchema, Error> {
+    private func buildSchemaPublisher(for opportunityId: String?) -> AnyPublisher<FormSchema, Error> {
         if let opportunityId {
             return self.networking.opportunitiesControllerGetFormSchemaByResourceId(opportunityId: opportunityId,
                                                                                     acceptLanguage: self.currentAcceptLanguageHeaderValue)
@@ -278,7 +283,7 @@ extension OpportunityDisplayable {
 }
 
 extension Optional where Wrapped == Price {
-    func toString(with formatter: NumberFormatter? = nil) ->  String {
+    func toString(with formatter: NumberFormatter? = nil) -> String {
        return self.map { CurrencyConvertable(from: $0).toString(with: formatter) } ?? Localization.Strings.notAvailable
     }
 }

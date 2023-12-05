@@ -24,13 +24,12 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
     }
     
     override var stylistSection: String? {
-        "opportunities"
+        return "opportunities/search"
     }
     
     var searchController: MKSearchController? {
         didSet {
             self.searchController?.searchBarPlaceholder = Labels.searchBarPlaceholder
-//            self.overrideSearchResultsControllerBackground()
             self.navigationItem.searchController = self.searchController
         }
     }
@@ -47,15 +46,8 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
         self.styleSearchController()
     }
 
-    private func overrideSearchResultsControllerBackground() {
-        // We don't want this controller to override the navigation color of the backgrond image, so we disable its
-        // background color. We want the color to be transparent in this case so we can see the background image in featured lists.
-        self.searchController?.searchResultsController?.view.backgroundColor = .clear
-    }
-    
     private func styleSearchController() {
         self.searchController?.navBarVariant = nil
-//        self.searchController?.stylistSection = self.stylistSection
         self.searchController?.isPresentedInModalContext = self.isModal
         self.searchController?.styleSearchBar()
     }
