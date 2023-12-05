@@ -60,7 +60,7 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
                 ToastView.show(text: Labels.opportunityUpdateSuccessText, style: .success)
                 self.opportunityId = opportunityID
                 self.fetchForm()
-                self.adapter.updateOpportunities(clientID: self.clientId)
+                self.adapter.updateOpportunities(for: self.clientId)
             }
         } onDelete: { [weak self] in
             self?.onDelete(true)
@@ -102,12 +102,12 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     private func reloadAllData() {
         self.fetchProducts()
         self.fetchForm()
-        self.adapter.updateOpportunities(clientID: self.clientId)
+        self.adapter.updateOpportunities(for: self.clientId)
     }
     
     private func fetchDynamicForm() {
         self.task = Task { @MainActor in
-            let stream = self.adapter.getOpprtunityForm(clientID: self.clientId, opportunityId: self.opportunityId)
+            let stream = self.adapter.getOpportunityForm(for: self.clientId, withOpportunityID: self.opportunityId)
                 .mapErrorToResult { .failure(ErrorDisplayable($0)) }
                 .values
             self.page = .loading(nil)
@@ -130,7 +130,7 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     private func fetchOpprtunityProducts() {
         self.opportunityProducts = .loading(self.opportunityProducts.value)
         self.productTask = Task { @MainActor in
-            let stream = self.adapter.fetchOpportunityProducts(opportunityID: self.opportunityId)
+            let stream = self.adapter.fetchOpportunityProducts(for: self.opportunityId)
                 .mapErrorToResult { .failure(ErrorDisplayable($0)) }
                 .values
             for await result in stream {
