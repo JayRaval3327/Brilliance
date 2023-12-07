@@ -11,6 +11,8 @@ import Combine
 import Biodag
 import CombineExpectations
 
+// TODO: add core data tests
+
 final class OpportunitySearchViewModelTests: XCTestCase {
 
     private var cancellables = Set<AnyCancellable>()

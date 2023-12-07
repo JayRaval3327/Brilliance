@@ -9,16 +9,22 @@ import Foundation
 import CoreData
 import os
 
-protocol CachedItem: NSManagedObject {
+protocol CachedObject: NSManagedObject {
+    static var entityName: String { get }
     static func itemExists(at id: String, context: NSManagedObjectContext) -> Self?
-    static func fetchRequest() -> NSFetchRequest<Self>
-    static func resetCache(context: NSManagedObjectContext) throws
     static func deleteItem(id: String, in context: NSManagedObjectContext) throws
-    var id: String { get }
+    static func resetCache(in context: NSManagedObjectContext) throws
     func updateLastTapped()
 }
 
-final class RecentSearchesPerformer<Item: CachedItem>: ObservableObject {
+extension CachedObject {
+    static func resetCache(in context: NSManagedObjectContext) throws {
+        let batchDeleteRequest = NSBatchDeleteRequest(fetchRequest: NSFetchRequest(entityName: self.entityName))
+        try context.executeAndMergeChanges(using: batchDeleteRequest)
+    }
+}
+
+final class RecentSearchesPerformer<CacheObject: CachedObject>: ObservableObject {
     private let provider: CacheProvider
     private let logger: Logger
 
@@ -28,16 +34,14 @@ final class RecentSearchesPerformer<Item: CachedItem>: ObservableObject {
     }
 
     func resetRecentSearches() throws {
-        let context = self.provider.viewContext
-        try Item.resetCache(context: context)
-        try self.provider.persist()
+        try CacheObject.resetCache(in: self.provider.viewContext)
     }
 
     func addToRecentSearches(id: String, makeItem: @escaping (NSManagedObjectContext) -> Void) {
         let context = self.provider.viewContext
         do {
-            if let item = Item.itemExists(at: id, context: context) {
-                item.updateLastTapped()
+            if let object = CacheObject.itemExists(at: id, context: context) {
+                object.updateLastTapped()
             } else {
                 makeItem(context)
             }
@@ -47,6 +51,6 @@ final class RecentSearchesPerformer<Item: CachedItem>: ObservableObject {
         }
     }
     func deleteItem(id: String) throws {
-        try Item.deleteItem(id: id, in: self.provider.viewContext)
+        try CacheObject.deleteItem(id: id, in: self.provider.viewContext)
     }
 }

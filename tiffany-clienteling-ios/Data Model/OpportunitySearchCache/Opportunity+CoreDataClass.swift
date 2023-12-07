@@ -63,7 +63,7 @@ extension Opportunity {
     
 }
 
-extension Opportunity: CachedItem {
+extension Opportunity: CachedObject {
     func updateLastTapped() {
         self.dateAdded = .now
     }
