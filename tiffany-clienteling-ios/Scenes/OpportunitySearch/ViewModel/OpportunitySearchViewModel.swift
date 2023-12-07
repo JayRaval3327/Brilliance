@@ -11,6 +11,15 @@ import Biodag
 import os
 import SwiftUI
 
+private enum Labels {
+    static let alertConfirmationClearButtonTitle = MKLocalizedString("catalog.search.recently-searched.alert.clear-confirmation.button.title",
+                                                                     comment: "Title for button when clearing recent products searches")
+    static let alertConfirmationClearTitle = MKLocalizedString("catalog.search.recently-searched.alert.clear-confirmation.title",
+                                                               comment: "The title for the alert when clearing recent products searches")
+    static let alertConfirmationClearMessage = MKLocalizedString("catalog.search.recently-searched.alert.clear-confirmation.message",
+                                                                 comment: "Message for the alert when clearing recent products searches")
+}
+
 final class OpportunitySearchViewModel: ObservableObject {
     private typealias PipelinePublisher = AnyPublisher<ResultState<[OpportunityDisplayable], ErrorDisplayable>, Never>
     private typealias PipelineResult = (result: ResultState<[OpportunityDisplayable], ErrorDisplayable>, text: String)
@@ -22,7 +31,9 @@ final class OpportunitySearchViewModel: ObservableObject {
     
     @Published var searchText: String = ""
     @Published private(set) var opportunities: ResultState<[OpportunityDisplayable], ErrorDisplayable> = .waiting
+    @Published var alertContext: AlertContext?
     @Inject private var adapter: OpportunitiesAdapter
+    
     private let router: OpportunitySearchRouter
     private let recentSearchPerformer: RecentSearchesPerformer<Opportunity>
     
@@ -76,7 +87,7 @@ final class OpportunitySearchViewModel: ObservableObject {
         }
     }
     
-    func clearRecentSearches() {
+    private func clearRecentSearches() {
         do {
             try self.recentSearchPerformer.resetRecentSearches()
         } catch {
@@ -105,5 +116,13 @@ final class OpportunitySearchViewModel: ObservableObject {
     
     private func handleSearchEvent(withText query: String) {
         Analytics.log(SearchPerformedEvent(source: .opportunities, query: query))
+    }
+
+    func resetRecentSearchesAlert() {
+        let secondaryButton = AlertContext.Button(title: Labels.alertConfirmationClearButtonTitle,
+                                                  style: .destructive(action: self.clearRecentSearches))
+        self.alertContext = AlertContext(title: Labels.alertConfirmationClearTitle,
+                                         message: Labels.alertConfirmationClearMessage,
+                                         secondaryButton: secondaryButton)
     }
 }

@@ -185,6 +185,7 @@ private extension SceneDelegate {
             MaisonKitUser.currentLoggedInUser = nil
             Crashlytics.setMaisonKitKeysAndValues()
             FirebaseAnalytics.Analytics.setUserProperty(nil, forName: "email")
+            try? CacheProvider.shared.deleteAllData()
         }.store(in: &self.cancellables)
     }
 }

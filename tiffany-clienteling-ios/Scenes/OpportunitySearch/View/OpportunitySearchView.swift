@@ -54,6 +54,7 @@ struct OpportunitySearchView: View {
                 self.buildOpportunityList(opportunities: opportunities)
             }
             .frame(maxHeight: .infinity, alignment: .top)
+            .alert(alertContext: self.$viewModel.alertContext)
     }
     
     private func buildOpportunityList(opportunities: [OpportunityDisplayable]) -> some View {
@@ -64,8 +65,8 @@ struct OpportunitySearchView: View {
     
     private func buildWaitingView() -> some View {
         OpportunityRecentlySearchedView(onRecentlySearchTapped: self.viewModel.didTapOpportunity,
-                                        onClearTapped: self.viewModel.clearRecentSearches,
-                                        recentSearches: Array(self.recentSearches).sorted(by: \.dateAdded),
+                                        onClearTapped: self.viewModel.resetRecentSearchesAlert,
+                                        recentSearches: Array(self.recentSearches),
                                         recentlySearchedHelpBodyText: Labels.recentlySearchedHelpBody)
     }
     

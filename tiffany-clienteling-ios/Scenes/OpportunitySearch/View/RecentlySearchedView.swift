@@ -100,7 +100,7 @@ private struct OpportunitySearchItemView: View {
         self.opportunity = opportunity
     }
     var body: some View {
-        OpportunityItemView(clientOpportunity: OpportunityDisplayable(from: opportunity))
+        OpportunityItemView(clientOpportunity: OpportunityDisplayable(from: self.opportunity))
             .contentShape(Rectangle())
             .frame(maxWidth: .infinity, alignment: .leading)
     }
