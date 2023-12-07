@@ -842,6 +842,12 @@
 		F246B8FE2B166689000C3EEB /* XCTestCase+Wait.swift in Sources */ = {isa = PBXBuildFile; fileRef = F246B8FD2B166689000C3EEB /* XCTestCase+Wait.swift */; };
 		F25732122A4880D100FC590E /* MKTypedValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25732112A4880D100FC590E /* MKTypedValue.swift */; };
 		F25732142A48823800FC590E /* Client360JewerlyBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25732132A48823800FC590E /* Client360JewerlyBoxView.swift */; };
+		F25B29F62B1F84BD00B8854F /* BrillianceDataModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = F25B29F42B1F84BD00B8854F /* BrillianceDataModel.xcdatamodeld */; };
+		F25B29FC2B1F87EE00B8854F /* Opportunity+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25B29FB2B1F87EE00B8854F /* Opportunity+CoreDataClass.swift */; };
+		F25B29FD2B1F87EE00B8854F /* Opportunity+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25B29FA2B1F87EE00B8854F /* Opportunity+CoreDataProperties.swift */; };
+		F25B29FF2B1F8DF800B8854F /* CacheProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25B29FE2B1F8DF800B8854F /* CacheProvider.swift */; };
+		F25B2A012B1FA5BC00B8854F /* RecentlySearchedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25B2A002B1FA5BC00B8854F /* RecentlySearchedView.swift */; };
+		F25B2A032B21E31800B8854F /* RecentSearchesPerformer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25B2A022B21E31800B8854F /* RecentSearchesPerformer.swift */; };
 		F25E80712A559A6800451414 /* SelectionTextFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25E80702A559A6800451414 /* SelectionTextFilterView.swift */; };
 		F25E80732A55B12500451414 /* SelectionFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25E80722A55B12500451414 /* SelectionFilter.swift */; };
 		F25FB6292A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25FB6282A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift */; };
@@ -2487,6 +2493,12 @@
 		F246B8FD2B166689000C3EEB /* XCTestCase+Wait.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XCTestCase+Wait.swift"; sourceTree = "<group>"; };
 		F25732112A4880D100FC590E /* MKTypedValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MKTypedValue.swift; sourceTree = "<group>"; };
 		F25732132A48823800FC590E /* Client360JewerlyBoxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360JewerlyBoxView.swift; sourceTree = "<group>"; };
+		F25B29F52B1F84BD00B8854F /* BrillianceDataModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = BrillianceDataModel.xcdatamodel; sourceTree = "<group>"; };
+		F25B29FA2B1F87EE00B8854F /* Opportunity+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Opportunity+CoreDataProperties.swift"; path = "/Users/yonaharel/Downloads/Development/brillance-ios/tiffany-clienteling-ios/Data Model/Opportunity+CoreDataProperties.swift"; sourceTree = "<absolute>"; };
+		F25B29FB2B1F87EE00B8854F /* Opportunity+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Opportunity+CoreDataClass.swift"; path = "/Users/yonaharel/Downloads/Development/brillance-ios/tiffany-clienteling-ios/Data Model/Opportunity+CoreDataClass.swift"; sourceTree = "<absolute>"; };
+		F25B29FE2B1F8DF800B8854F /* CacheProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CacheProvider.swift; sourceTree = "<group>"; };
+		F25B2A002B1FA5BC00B8854F /* RecentlySearchedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentlySearchedView.swift; sourceTree = "<group>"; };
+		F25B2A022B21E31800B8854F /* RecentSearchesPerformer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentSearchesPerformer.swift; sourceTree = "<group>"; };
 		F25E80702A559A6800451414 /* SelectionTextFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionTextFilterView.swift; sourceTree = "<group>"; };
 		F25E80722A55B12500451414 /* SelectionFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionFilter.swift; sourceTree = "<group>"; };
 		F25FB6282A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360JewerlyBoxItem.swift; sourceTree = "<group>"; };
@@ -4531,8 +4543,9 @@
 				F2308AB42B16268A00C02D74 /* OpportunitySearchRouter.swift */,
 				F2308AB52B16268A00C02D74 /* OpportunitySearchViewController.swift */,
 				F2308AB62B16268A00C02D74 /* OpportunitySearchScene.swift */,
-				F2308AB72B16268A00C02D74 /* OpportunitySearchView.swift */,
-				F2308AB82B16268A00C02D74 /* OpportunitySearchViewModel.swift */,
+				F25B2A042B21E37B00B8854F /* View */,
+				F25B2A052B21E38E00B8854F /* ViewModel */,
+				F25B2A022B21E31800B8854F /* RecentSearchesPerformer.swift */,
 			);
 			path = OpportunitySearch;
 			sourceTree = "<group>";
@@ -4556,6 +4569,34 @@
 				F2FED5EC2A5ABC8600ED5147 /* HapticGenerator.swift */,
 			);
 			path = SMSComposer;
+			sourceTree = "<group>";
+		};
+		F25B29F72B1F84F700B8854F /* Data Model */ = {
+			isa = PBXGroup;
+			children = (
+				F25B29FB2B1F87EE00B8854F /* Opportunity+CoreDataClass.swift */,
+				F25B29FA2B1F87EE00B8854F /* Opportunity+CoreDataProperties.swift */,
+				F25B29F42B1F84BD00B8854F /* BrillianceDataModel.xcdatamodeld */,
+				F25B29FE2B1F8DF800B8854F /* CacheProvider.swift */,
+			);
+			path = "Data Model";
+			sourceTree = "<group>";
+		};
+		F25B2A042B21E37B00B8854F /* View */ = {
+			isa = PBXGroup;
+			children = (
+				F2308AB72B16268A00C02D74 /* OpportunitySearchView.swift */,
+				F25B2A002B1FA5BC00B8854F /* RecentlySearchedView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		F25B2A052B21E38E00B8854F /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				F2308AB82B16268A00C02D74 /* OpportunitySearchViewModel.swift */,
+			);
+			path = ViewModel;
 			sourceTree = "<group>";
 		};
 		F263787E2B01460700DC548D /* Home */ = {
@@ -4629,6 +4670,7 @@
 		F28F374029FACE4C00CF9D78 /* tiffany-clienteling-ios */ = {
 			isa = PBXGroup;
 			children = (
+				F25B29F72B1F84F700B8854F /* Data Model */,
 				F28F403429FAD61C00CF9D78 /* AppDelegate.swift */,
 				F286E9E72A08E8280027F965 /* Helpers */,
 				F28F3D6629FAD61B00CF9D78 /* Base.lproj */,
@@ -5580,6 +5622,7 @@
 				93B212FC2A6EBCFD00FADC18 /* OpportunityFormScene.swift in Sources */,
 				9385A53A2A9B15A300F96F46 /* Server.swift in Sources */,
 				F23C7DB32A1A3CA900EF22C5 /* SMSComposerViewController.swift in Sources */,
+				F25B29FC2B1F87EE00B8854F /* Opportunity+CoreDataClass.swift in Sources */,
 				F29F85642A24DA8F007F8938 /* NotesAndPreferencesTabFormRouteDescriptor.swift in Sources */,
 				F28F42CA29FAD61E00CF9D78 /* SceneDelegate+Features.swift in Sources */,
 				F29E7BB32A5C76AB00F0656A /* LocalizationOverride.swift in Sources */,
@@ -5799,6 +5842,7 @@
 				7782DC50099C33DA2AE6E1A5 /* OutreachChannels.swift in Sources */,
 				AABF6C5987689B87F58DEAFC /* SearchScope.swift in Sources */,
 				9C2C4D3613A0D179FF519565 /* ListStatus.swift in Sources */,
+				F25B2A012B1FA5BC00B8854F /* RecentlySearchedView.swift in Sources */,
 				507F55CA20A547EDCFB2D8E9 /* NpsEventSource.swift in Sources */,
 				9AE455D5BCCBC18E120A8E18 /* TypedValue.swift in Sources */,
 				1871833F2A01EA123E2E5926 /* InteractionV2Metadata.swift in Sources */,
@@ -5880,6 +5924,7 @@
 				3483404823EB3D300E70DA4B /* ClientListsControllerRefreshClientlistOperationResponse.swift in Sources */,
 				099C2844195D0477AC9D1FA1 /* TemplatesControllerFindReasonsOperationResponse.swift in Sources */,
 				A71D6C93E2F7FE8E0B8EF3E0 /* ClientsControllerFindKpiOneOperationResponse.swift in Sources */,
+				F25B29FF2B1F8DF800B8854F /* CacheProvider.swift in Sources */,
 				51236924217C33A3B13EEF09 /* InteractionsControllerFindAllV2OperationResponse.swift in Sources */,
 				4BEDF77891C1CD356D7027A8 /* InteractionsControllerCreateV1OperationResponse.swift in Sources */,
 				F6640F95852F98331989AA25 /* GetOrdersV2OrdersOrderIdOperationResponse.swift in Sources */,
@@ -6105,6 +6150,7 @@
 				84294DC4A5E60C8F2B73439E /* ClientTimelineV3.swift in Sources */,
 				E5F40C9B7F462C849456197E /* FilterItemDefault.swift in Sources */,
 				BD9F6BB98B05F99BA296A5E8 /* RefreshStatus.swift in Sources */,
+				F25B29FD2B1F87EE00B8854F /* Opportunity+CoreDataProperties.swift in Sources */,
 				7EE4BCD417D964306D566605 /* RecordUpdateOrCreationInternalServerError.swift in Sources */,
 				0FD0B6918E116EFE39591A73 /* CreateNotificationBody.swift in Sources */,
 				64666E85A1DADB3F62F3B62E /* NewslettersJSendSuccess.swift in Sources */,
@@ -6233,6 +6279,7 @@
 				2CDC5EAAE03EA2FE73DDD795 /* PicklistOption.swift in Sources */,
 				C508FDE3F031F0D7D6CED061 /* FormFieldHideAction.swift in Sources */,
 				5B73076115EDAE863585FF1B /* SelectedSort.swift in Sources */,
+				F25B2A032B21E31800B8854F /* RecentSearchesPerformer.swift in Sources */,
 				D03AD881DAC75932A140D7CD /* ManualDateInteraction.swift in Sources */,
 				A231A2DF6D7926E0073F26ED /* ClientOutreachJSendSuccessClientOutreachJSendSuccessPluginResponse.swift in Sources */,
 				564B12CECEBD2261130C4949 /* Category.swift in Sources */,
@@ -6427,6 +6474,7 @@
 				9C9CC12E0D68C4C6C8EF1513 /* GetOrdersV1OrdersOrderId.swift in Sources */,
 				BE6ED922DF35B10B8724CA6B /* PostOrdersV1Orders.swift in Sources */,
 				7D991191CC49EFDCB8AE6CA9 /* EventsControllerFindAll.swift in Sources */,
+				F25B29F62B1F84BD00B8854F /* BrillianceDataModel.xcdatamodeld in Sources */,
 				425B8EDE99F84A89601B9152 /* TransactionsControllerFindOneV2.swift in Sources */,
 				7DC389A9ABCBFD6F0D1DF42F /* FiltersControllerFindAll.swift in Sources */,
 				D3294FA253E6A08F45164C59 /* InteractionsControllerFindAllV2.swift in Sources */,
@@ -7728,6 +7776,19 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		F25B29F42B1F84BD00B8854F /* BrillianceDataModel.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				F25B29F52B1F84BD00B8854F /* BrillianceDataModel.xcdatamodel */,
+			);
+			currentVersion = F25B29F52B1F84BD00B8854F /* BrillianceDataModel.xcdatamodel */;
+			path = BrillianceDataModel.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
 	};
 	rootObject = F28F373629FACE4C00CF9D78 /* Project object */;
 }

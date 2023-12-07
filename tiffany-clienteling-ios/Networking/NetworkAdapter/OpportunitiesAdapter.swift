@@ -26,7 +26,8 @@ protocol OpportunitiesAdapter {
 
 extension NetworkAdapter: OpportunitiesAdapter {
     func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher {
-        Fail(error: NotImplementedError()).eraseToAnyPublisher()
+//        Fail(error: NotImplementedError()).eraseToAnyPublisher()
+        return self.fetchClientOpportunities(for: nil)
     }
     
     private enum Constant {

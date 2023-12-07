@@ -8,19 +8,29 @@
 import Combine
 import MaisonKit
 import Biodag
+import os
+import SwiftUI
 
 final class OpportunitySearchViewModel: ObservableObject {
     private typealias PipelinePublisher = AnyPublisher<ResultState<[OpportunityDisplayable], ErrorDisplayable>, Never>
     private typealias PipelineResult = (result: ResultState<[OpportunityDisplayable], ErrorDisplayable>, text: String)
+
+    private static let logger = Logger(
+        subsystem: Bundle.main.bundleIdentifier!,
+        category: String(describing: OpportunitySearchViewModel.self)
+    )
+    
     @Published var searchText: String = ""
     @Published private(set) var opportunities: ResultState<[OpportunityDisplayable], ErrorDisplayable> = .waiting
     @Inject private var adapter: OpportunitiesAdapter
     private let router: OpportunitySearchRouter
-
+    private let recentSearchPerformer: RecentSearchesPerformer<Opportunity>
+    
     init(router: OpportunitySearchRouter) {
         self.router = router
+        self.recentSearchPerformer = RecentSearchesPerformer(provider: .shared, logger: Self.logger)
     }
-    
+
     func listenToSearchText() {
         self.$searchText
             .dropFirst() // We don't care about the initial value
@@ -37,10 +47,42 @@ final class OpportunitySearchViewModel: ObservableObject {
             }
             .switchToLatest()
             .assign(to: &self.$opportunities)
+
     }
     
     func didTapOpportunity(_ id: OpportunityDisplayable.ID) {
-        self.router.presentOpportunityDetails(opportunityID: id)
+        self.router.presentOpportunityDetails(opportunityID: id, didDeleteOpportunity: { [weak self] in
+            self?.removeFromRecentSearches(id: id)
+        })
+        self.saveToRecentSearches(id: id)
+    }
+    
+    private func removeFromRecentSearches(id: String) {
+        do {
+            try self.recentSearchPerformer.deleteItem(id: id)
+        } catch {
+            Self.logger.error("Could not delete item \(error.localizedDescription)")
+        }
+    }
+
+    private func saveToRecentSearches(id: String) {
+        guard let opportunities = self.opportunities.value,
+              let opportunity = opportunities.first(where: { $0.id == id }) else {
+            return
+        }
+        self.recentSearchPerformer.addToRecentSearches(id: id) { context in
+            let cacheItem = Opportunity(context: context)
+            cacheItem.populate(from: opportunity)
+        }
+    }
+    
+    func clearRecentSearches() {
+        do {
+            try self.recentSearchPerformer.resetRecentSearches()
+        } catch {
+            Self.logger.error("Could not clear recent searches \(error.localizedDescription)")
+            ToastView.show(text: "Could not clear recent searches", style: .error)
+        }
     }
     
     private func buildNetworkRequestIfNecessary(text: String) -> PipelinePublisher {
@@ -49,11 +91,10 @@ final class OpportunitySearchViewModel: ObservableObject {
             return Just(.waiting).eraseToAnyPublisher()
         } else {
             return self.adapter.searchOpportunities(searchText: text)
-                .map { [weak self] result -> PipelineResult in
-                    guard let self else { return (.waiting, text) }
+                .mapErrorToResult { .failure(ErrorDisplayable($0)) }
+                .map { result -> PipelineResult in
                     return (.fromResult(result: result), text)
                 }
-                .mapErrorToResult { (.failed(ErrorDisplayable($0)), text) }
                 .handleEvents(receiveOutput: { [weak self] _, text in
                     self?.handleSearchEvent(withText: text)
                 })

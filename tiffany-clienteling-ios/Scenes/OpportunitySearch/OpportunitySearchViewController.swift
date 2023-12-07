@@ -9,11 +9,11 @@ import UIKit
 import StylableSwiftUI
 import MaisonKit
 
-final class OpportunitySearchViewController: StylableViewController<OpportunitySearchView> {
+final class OpportunitySearchViewController: StylableViewController<OpportunitySearchViewWrapper> {
 
     var viewModel: OpportunitySearchViewModel! {
         didSet {
-            self.childView = OpportunitySearchView(viewModel: viewModel)
+            self.childView = OpportunitySearchViewWrapper(viewModel: self.viewModel)
         }
     }
 

@@ -9,14 +9,33 @@ import SwiftUI
 import MaisonKitUI
 import StylableSwiftUI
 import MaisonKit
+import CoreData
+
+struct OpportunitySearchViewWrapper: View {
+    @ObservedObject private var viewModel: OpportunitySearchViewModel
+    private let context: NSManagedObjectContext
+    
+    init(viewModel: OpportunitySearchViewModel, context: NSManagedObjectContext = CacheProvider.shared.viewContext) {
+        self.viewModel = viewModel
+        self.context = context
+    }
+
+    var body: some View {
+        OpportunitySearchView(viewModel: self.viewModel)
+            .environment(\.managedObjectContext, self.context)
+    }
+}
 
 struct OpportunitySearchView: View {
 
     @ObservedObject private var viewModel: OpportunitySearchViewModel
+    @FetchRequest(fetchRequest: Opportunity.fetchRequest(), animation: .interpolatingSpring) private var recentSearches
 
     private enum Labels {
         static let recentlySearchedTitle = MKLocalizedString("search.recently-searched.title", comment: "The title in the recently searched view")
         static let recentlySearchedHelpBody = MKLocalizedString("clients.search.recently-searched.help.body", comment: "The help text body in the recently searched clients view")
+        static let clearButtonTitle = MKLocalizedString("search.recently-searched.clearButton.title",
+                                                        comment: "The title of the clear button in the recently searched view")
     }
     
     init(viewModel: OpportunitySearchViewModel) {
@@ -35,7 +54,6 @@ struct OpportunitySearchView: View {
                 self.buildOpportunityList(opportunities: opportunities)
             }
             .frame(maxHeight: .infinity, alignment: .top)
-        
     }
     
     private func buildOpportunityList(opportunities: [OpportunityDisplayable]) -> some View {
@@ -45,9 +63,10 @@ struct OpportunitySearchView: View {
     }
     
     private func buildWaitingView() -> some View {
-        Note(title: Labels.recentlySearchedTitle,
-             subtitle: Labels.recentlySearchedHelpBody)
-        .padding(.horizontal)
+        OpportunityRecentlySearchedView(onRecentlySearchTapped: self.viewModel.didTapOpportunity,
+                                        onClearTapped: self.viewModel.clearRecentSearches,
+                                        recentSearches: Array(self.recentSearches).sorted(by: \.dateAdded),
+                                        recentlySearchedHelpBodyText: Labels.recentlySearchedHelpBody)
     }
     
     @ViewBuilder
@@ -61,6 +80,7 @@ struct OpportunitySearchView: View {
         }
     }
 }
+
 import Combine
 import Biodag
 struct OpportunitySearchView_Previews: PreviewProvider {
@@ -72,19 +92,22 @@ struct OpportunitySearchView_Previews: PreviewProvider {
         @StateObject var viewModel = OpportunitySearchViewModel(router: PreviewRouter())
         var body: some View {
             NavigationStack {
-                OpportunitySearchView(viewModel: self.viewModel)
+                OpportunitySearchViewWrapper(viewModel: self.viewModel)
                     .environmentObject(Stylist.create())
                     .onAppear { self.viewModel.listenToSearchText() }
                     .searchable(text: self.$viewModel.searchText)
                     .inject {
                         Module { PreviewAdapter() as OpportunitiesAdapter }
                     }
+                    .onAppear {
+                        Opportunity.makePreview(count: 6, in: CacheProvider.shared.viewContext)
+                    }
             }
         }
     }
     
     struct PreviewRouter: OpportunitySearchRouter {
-        func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID) {}
+        func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID, didDeleteOpportunity: @escaping () -> Void) {}
     }
     class PreviewAdapter: OpportunitiesAdapter {
         func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {

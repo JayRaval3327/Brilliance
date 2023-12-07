@@ -9,8 +9,8 @@ import Foundation
 @testable import tiffany_clienteling_ios
 
 final class TestOpportunitySearchRouter: OpportunitySearchRouter { 
-    func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID) {
-        return self._pushOpportunityDetails(opportunityID)
+    func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID, didDeleteOpportunity: @escaping () -> Void) {
+        self._pushOpportunityDetails(opportunityID, didDeleteOpportunity)
     }
-    var _pushOpportunityDetails: (OpportunityDisplayable.ID) -> Void = { _ in fatalError() }
+    var _pushOpportunityDetails: (OpportunityDisplayable.ID, @escaping () -> Void) -> Void = { _, _ in fatalError() }
 }

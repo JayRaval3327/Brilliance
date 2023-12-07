@@ -42,3 +42,13 @@ extension Array where Element == OpportunityDisplayable {
         }
     }
 }
+
+extension OpportunityDisplayable {
+    init(from model: Opportunity) {
+        self.init(id: model.id,
+                  amount: model.priceString ?? "",
+                  name: model.name ?? "",
+                  clientName: model.clientName,
+                  type: model.type)
+    }
+}
