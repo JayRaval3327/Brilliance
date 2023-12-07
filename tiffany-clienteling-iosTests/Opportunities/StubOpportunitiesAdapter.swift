@@ -11,6 +11,11 @@ import MaisonKit
 import Combine
 
 final class StubOpportunitiesAdapter: OpportunitiesAdapter {
+
+    func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        fatalError()
+    }
+    
     func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher {
         return self._searchOpportunities(searchText)
     }
@@ -18,12 +23,8 @@ final class StubOpportunitiesAdapter: OpportunitiesAdapter {
     func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error> {
         fatalError()
     }
-    
-    func getOpprtunityForm(clientID: String?, opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
-        fatalError()
-    }
-    
-    func upsertOpportunity(clientID: String?, opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable> {
+
+    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable> {
         fatalError()
     }
     
@@ -31,19 +32,19 @@ final class StubOpportunitiesAdapter: OpportunitiesAdapter {
         fatalError()
     }
     
-    func upsertProductsToOpportunity(opportunityID: String, products: [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> {
+    func upsertProductsToOpportunity(for opportunityID: String, withProducts products: [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> {
         self._upsertProductsToOpportunity(opportunityID, products)
     }
     
-    func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error> {
+    func fetchOpportunityProducts(for opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error> {
         self._fetchOpportunityProducts(opportunityID)
     }
     
-    func deleteOpportunity(opportunityID: String, clientID: String?) -> Future<Void, ErrorDisplayable> {
+    func deleteOpportunity(for opportunityID: String, withClientID clientID: String?) -> Future<Void, ErrorDisplayable> {
         fatalError()
     }
     
-    func updateOpportunities(clientID: String?) {
+    func updateOpportunities(for clientID: String?) {
         fatalError()
     }
     
