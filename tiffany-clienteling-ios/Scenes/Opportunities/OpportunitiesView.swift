@@ -25,13 +25,13 @@ struct OpportunitiesView: View {
                                                         comment: "The default retry button title")
         
         static let sortTitle = MKLocalizedString("opportunities.toolbar.sort.title",
-                                                 comment: "The text to show for the sort button in client lists")
+                                                 comment: "The text to show for the sort button in opportunity list")
         
         static let filterTitle = MKLocalizedString("opportunities.toolbar.filter.title",
-                                                    comment: "The text to show for the filter button in client lists")
+                                                    comment: "The text to show for the filter button in opportunity list")
         
         static let clientCount = MKLocalizedString("opportunities.toolbar.matched-opportunities.title",
-                                                   comment: "The text to show in the client list with the number of clients matching the criteria")
+                                                   comment: "The text to show in the opportunity list with the number of opportunities matching the criteria")
     }
     
     init(viewModel: OpportunitiesViewModel) {
