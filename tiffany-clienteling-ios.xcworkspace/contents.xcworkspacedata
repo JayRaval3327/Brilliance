@@ -2,12 +2,6 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "group:/Users/yonaharel/Downloads/Development/brillance-ios/tiffany-clienteling-ios/Data Model/Opportunity+CoreDataClass.swift">
-   </FileRef>
-   <FileRef
-      location = "group:/Users/yonaharel/Downloads/Development/brillance-ios/tiffany-clienteling-ios/Data Model/Opportunity+CoreDataProperties.swift">
-   </FileRef>
-   <FileRef
       location = "group:fastlane/swift/FastlaneSwiftRunner/FastlaneSwiftRunner.xcodeproj">
    </FileRef>
    <FileRef
