@@ -98,6 +98,7 @@ struct OpportunitiesFilterData {
                       keyPath: \.startDate),
                 .date(id: FieldID.endDate,
                       title: Labels.endDateFieldTitle,
+                      validator: self.endDateValidor,
                       keyPath: \.endDate),
                 .inlineSingleSelection(id: FieldID.status,
                                        title: Labels.statusFieldTitle,
@@ -110,6 +111,13 @@ struct OpportunitiesFilterData {
             ])
         ]
         return GenericForm.Page(id: UUID().uuidString, sections: section)
+    }
+    
+    private var endDateValidor: Validation<Date?> {
+        return Validation(closure: { date in
+            if let date { return date <= .now  }
+            return true
+        }, showIndicator: false)
     }
     
     private let typePicklistOptions: [SelectionListItem] = [

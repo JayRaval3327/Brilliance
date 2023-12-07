@@ -40,7 +40,7 @@ struct OpportunityItemView: View {
                     .style("title")
                 
                 if let tag = clientOpportunity.tag {
-                    TagFactory(title: MKLocalizedString(tag, comment: ""), style: .secondary).makeView().eraseToAnyView()
+                    tag.makeView().eraseToAnyView()
                 }
                 Spacer()
                 MaisonKitImage(source: .styledImage(identifier: "icon-right"))
@@ -76,8 +76,7 @@ struct OpportunityItemView_Preview: PreviewProvider {
     static var previews: some View {
         OpportunityItemView(clientOpportunity: .init(id: "123",
                                                     amount: "123",
-                                                     name: "Opportunity",
-                                                     hasProducts: true))
+                                                     name: "Opportunity"))
             .environmentObject(Stylist.create())
     }
 }

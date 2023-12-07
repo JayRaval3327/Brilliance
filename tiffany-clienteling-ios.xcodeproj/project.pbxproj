@@ -509,8 +509,6 @@
 		93B213112A6EC0A200FADC18 /* MKSearchController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B2130E2A6EC0A200FADC18 /* MKSearchController.swift */; };
 		93B213122A6EC0A200FADC18 /* StylableStatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B2130F2A6EC0A200FADC18 /* StylableStatusBarController.swift */; };
 		93B213132A6EC0A200FADC18 /* SceneFactory+CreateSearchController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B213102A6EC0A200FADC18 /* SceneFactory+CreateSearchController.swift */; };
-		93C3ED762B1A44D10042BA6A /* OpportunitiesViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93C3ED752B1A44D10042BA6A /* OpportunitiesViewModelTests.swift */; };
-		93C3ED782B1A49EB0042BA6A /* TestOpportunitiesRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93C3ED772B1A49EB0042BA6A /* TestOpportunitiesRouter.swift */; };
 		93C3ED7B2B1D96590042BA6A /* OpportunitiesFilterData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93C3ED7A2B1D96590042BA6A /* OpportunitiesFilterData.swift */; };
 		93C3ED832B20EB880042BA6A /* OpportunitiesFilterRouteDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93C3ED7D2B20EB880042BA6A /* OpportunitiesFilterRouteDescriptor.swift */; };
 		93C3ED842B20EB880042BA6A /* OpportunitiesFilterRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93C3ED7E2B20EB880042BA6A /* OpportunitiesFilterRouter.swift */; };
@@ -1908,8 +1906,6 @@
 		93B2130E2A6EC0A200FADC18 /* MKSearchController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MKSearchController.swift; sourceTree = "<group>"; };
 		93B2130F2A6EC0A200FADC18 /* StylableStatusBarController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StylableStatusBarController.swift; sourceTree = "<group>"; };
 		93B213102A6EC0A200FADC18 /* SceneFactory+CreateSearchController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "SceneFactory+CreateSearchController.swift"; sourceTree = "<group>"; };
-		93C3ED752B1A44D10042BA6A /* OpportunitiesViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpportunitiesViewModelTests.swift; sourceTree = "<group>"; };
-		93C3ED772B1A49EB0042BA6A /* TestOpportunitiesRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestOpportunitiesRouter.swift; sourceTree = "<group>"; };
 		93C3ED7A2B1D96590042BA6A /* OpportunitiesFilterData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpportunitiesFilterData.swift; sourceTree = "<group>"; };
 		93C3ED7D2B20EB880042BA6A /* OpportunitiesFilterRouteDescriptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpportunitiesFilterRouteDescriptor.swift; sourceTree = "<group>"; };
 		93C3ED7E2B20EB880042BA6A /* OpportunitiesFilterRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpportunitiesFilterRouter.swift; sourceTree = "<group>"; };
@@ -4563,8 +4559,6 @@
 			children = (
 				F27E7DAB2B15012F00DC3BC4 /* OpportunityProductsViewModelTests.swift */,
 				F27E7DAD2B15013E00DC3BC4 /* TestOpportunityProductsRouter.swift */,
-				93C3ED752B1A44D10042BA6A /* OpportunitiesViewModelTests.swift */,
-				93C3ED772B1A49EB0042BA6A /* TestOpportunitiesRouter.swift */,
 			);
 			path = Opportunities;
 			sourceTree = "<group>";
@@ -6482,8 +6476,6 @@
 				F2ECE2922B14E2DA00169C58 /* TestNotesAndPreferencesRouter.swift in Sources */,
 				F2D9FB1F2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift in Sources */,
 				F2ECE28B2B14BBCC00169C58 /* JewelryBoxViewModelTests.swift in Sources */,
-				93C3ED762B1A44D10042BA6A /* OpportunitiesViewModelTests.swift in Sources */,
-				93C3ED782B1A49EB0042BA6A /* TestOpportunitiesRouter.swift in Sources */,
 				F27E7DAC2B15012F00DC3BC4 /* OpportunityProductsViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

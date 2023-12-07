@@ -69,57 +69,7 @@ final class OpportunitiesViewModel: ObservableObject {
     
     func filterOpportunities() {
         guard let opportunities else { return }
-
-        let filteredOpportunities = opportunities.filter { opportunity in
-            guard let closeDate = opportunity.closeDate else { return true }
-            
-            if let hasProducts = self.filterData?.hasProducts?.title {
-                if hasProducts == "All" {
-                    return opportunity.hasProducts || !opportunity.hasProducts
-                } else if hasProducts == "Yes" {
-                    return opportunity.hasProducts
-                } else{
-                    return !opportunity.hasProducts
-                }
-            }
-            
-//            if let type = self.filterData?.type?.title,
-//                let startDate = self.filterData?.startDate?.date,
-//                let endDate = self.filterData?.endDate?.date,
-//                let status = self.filterData?.status?.title,
-//                let hasProducts = self.filterData?.hasProducts {
-//
-//                return (startDate...endDate).contains(closeDate) &&
-//                    opportunity.type == type &&
-//                    opportunity.tag == status &&
-//                    opportunity.hasProducts == hasProducts
-//
-//            } else if let type = self.filterData?.type?.title,
-//                      let startDate = self.filterData?.startDate?.date,
-//                      let endDate = self.filterData?.endDate?.date {
-//
-//                return (startDate...endDate).contains(closeDate) &&
-//                    opportunity.type == type
-//
-//            } else if let type = self.filterData?.type?.title,
-//                      let status = self.filterData?.status?.title,
-//                      let hasProducts = self.filterData?.hasProducts {
-//
-//                return opportunity.type == type &&
-//                    opportunity.tag == status &&
-//                    opportunity.hasProducts == hasProducts
-//
-//            } else if let type = self.filterData?.type?.title {
-//                return opportunity.type == type
-//            } else if let startDate = self.filterData?.startDate?.date {
-//                return startDate <= closeDate
-//            } else if let endDate = self.filterData?.endDate?.date {
-//                return closeDate <= endDate
-//            }
-            return true
-        }
-
-        self.clientOpportunities = .found(filteredOpportunities)
+        self.clientOpportunities = .found(opportunities)
     }
 
     func didTapOpportunity(opportunityID: String) {
