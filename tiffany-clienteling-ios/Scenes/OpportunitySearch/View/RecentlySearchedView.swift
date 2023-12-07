@@ -20,10 +20,14 @@ struct RecentlySearchedOpportunitiesData {
 struct OpportunityRecentlySearchedView: View {
 
     private enum Labels {
-        static let clearButtonTitle = MKLocalizedString("search.recently-searched.clearButton.title",
+        static let clearButtonTitleRaw = "search.recently-searched.clearButton.title"
+        static let clearButtonTitle = MKLocalizedString(clearButtonTitleRaw,
                                                         comment: "The title of the clear button in the recently searched view")
-        static let recentlySearchedTitle = MKLocalizedString("search.recently-searched.title", comment: "The title in the recently searched view")
-        static let recentlySearchedHelpTitle = MKLocalizedString("search.recently-searched.help.title", comment: "The help text title in the recently searched view")
+        static let recentlySearchedTitle = MKLocalizedString("opportunities.search.recently-searched.title",
+                                                             comment: "The title in the recently searched view")
+        static let recentlySearchedHelpTitleRaw = "search.recently-searched.help.title"
+        static let recentlySearchedHelpTitle = MKLocalizedString(recentlySearchedHelpTitleRaw,
+                                                                 comment: "The help text title in the recently searched view")
     }
 
     private let data: RecentlySearchedOpportunitiesData

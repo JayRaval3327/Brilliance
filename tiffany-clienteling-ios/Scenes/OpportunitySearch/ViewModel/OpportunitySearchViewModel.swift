@@ -12,12 +12,12 @@ import os
 import SwiftUI
 
 private enum Labels {
-    static let alertConfirmationClearButtonTitle = MKLocalizedString("catalog.search.recently-searched.alert.clear-confirmation.button.title",
-                                                                     comment: "Title for button when clearing recent products searches")
-    static let alertConfirmationClearTitle = MKLocalizedString("catalog.search.recently-searched.alert.clear-confirmation.title",
-                                                               comment: "The title for the alert when clearing recent products searches")
-    static let alertConfirmationClearMessage = MKLocalizedString("catalog.search.recently-searched.alert.clear-confirmation.message",
-                                                                 comment: "Message for the alert when clearing recent products searches")
+    static let alertConfirmationClearButtonTitle = MKLocalizedString("opportunities.search.recently-searched.alert.clear-confirmation.button.title",
+                                                                     comment: "Title for button when clearing recent opportunity searches")
+    static let alertConfirmationClearTitle = MKLocalizedString("opportunities.search.recently-searched.alert.clear-confirmation.title",
+                                                               comment: "The title for the alert when clearing recent opportunity searches")
+    static let alertConfirmationClearMessage = MKLocalizedString("opportunities.search.recently-searched.alert.clear-confirmation.message",
+                                                                 comment: "Message for the alert when clearing recent opportunity searches")
 }
 
 final class OpportunitySearchViewModel: ObservableObject {
@@ -92,7 +92,6 @@ final class OpportunitySearchViewModel: ObservableObject {
             try self.recentSearchPerformer.resetRecentSearches()
         } catch {
             Self.logger.error("Could not clear recent searches \(error.localizedDescription)")
-            ToastView.show(text: "Could not clear recent searches", style: .error)
         }
     }
     

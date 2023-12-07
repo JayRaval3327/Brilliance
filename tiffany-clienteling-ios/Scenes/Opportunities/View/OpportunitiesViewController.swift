@@ -14,7 +14,8 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
     private enum Labels {
         static let title = MKLocalizedString("opportunities.title",
                                              comment: "The title of the opportunities navigation title")
-        static let searchBarPlaceholder = MKLocalizedStringEnglishFallBack("Search Opportunities", comment: "")
+        static let searchBarPlaceholder = MKLocalizedString("opportunities.search.navigationBar.search.placeholder",
+                                                            comment: "Placeholder for the search bar while searching for clients")
     }
     
     var viewModel: OpportunitiesViewModel! {
@@ -24,7 +25,7 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
     }
     
     override var stylistSection: String? {
-        return "opportunities/search"
+        return "opportunities"
     }
     
     var searchController: MKSearchController? {
@@ -41,7 +42,7 @@ final class OpportunitiesViewController: StylableViewController<OpportunitiesVie
         self.setRightBarButtonItem(NavigationButton(title: .image(.disk(name: "icon-add")), action: { [weak self] in
             self?.viewModel.presentNewOpportunityForm()
         }))
-        viewModel.getOpportunities()
+        self.viewModel.getOpportunities()
         self.viewModel.logViewAnalytics()
         self.styleSearchController()
     }
