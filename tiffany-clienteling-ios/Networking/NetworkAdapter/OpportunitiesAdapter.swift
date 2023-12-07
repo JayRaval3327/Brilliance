@@ -263,11 +263,13 @@ extension ProductOpportunityDisplayable {
 extension OpportunityDisplayable {
     init(from opportunity: ClientOpportunity) {
         self.init(id: opportunity.id,
-                  tag: opportunity.stageName.map { TagFactory(title: MKLocalizedString($0, comment: ""), style: .secondary) },
+                  tag: opportunity.stageName,
                   amount: opportunity.amount.toString(),
                   name: opportunity.name,
                   clientName: opportunity.client?.name,
-                  type: MKLocalizedStringOptional(opportunity.type, comment: ""))
+                  type: MKLocalizedStringOptional(opportunity.type, comment: ""),
+                  closeDate: opportunity.closeDate.value, 
+                  hasProducts: opportunity.amount?.value == 0 ? false : true)
     }
 }
 

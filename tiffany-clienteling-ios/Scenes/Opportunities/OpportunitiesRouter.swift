@@ -53,6 +53,14 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
     }
     
     func presentOpportunitiesFilterScreen(filterData: OpportunitiesFilterData?, onDone: @escaping (OpportunitiesFilterData?) -> Void) {
+        let scene = OpportunitiesFilterScene(filterData: filterData) { filterData, controller in
+            onDone(filterData)
+            controller.dismiss(animated: true)
+        } cancel: { controller in
+            controller.dismiss(animated: true)
+        }
         
+        let controller = self.factory.createViewController(scene)
+        self.presentModally(controller, animated: true, completion: nil)
     }
 }

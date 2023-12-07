@@ -99,6 +99,12 @@ struct NotesAndPreferencesTabViewedEvent: EventType {
     }
 }
 
+struct OpportunitiesFilterViewedEvent: EventType {
+    func name(for provider: MaisonKit.ProviderType) -> String? {
+        return "opportunitiesFilterViewed"
+    }
+}
+
 struct JewelryFilteredEvent: EventType {
 
     var filterStartDate: Date?

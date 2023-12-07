@@ -388,3 +388,43 @@
 "product-details.title" = "Product Details";
 /* Text to show when the sku search fails */
 "product.sku.search.fail" = "Product Not Found";
+
+"opportunities-filter-form.field.type.title" = "Opportunity Type";
+
+"opportunities-type.general.title" = "General";
+
+"opportunities-type.high-jewelery.title" = "High Jewelry";
+
+"opportunities-type.l&e.title" = "L&E";
+
+"opportunities-filter-form.field.startdate.title" = "From";
+
+"opportunities-filter-form.field.enddate.title" = "To";
+
+"opportunities-filter-form.field.status.title" = "Status";
+
+"opportunities-filter.form.title" = "Filters";
+
+"opportunities-filter.form.navigationBar.trailing.title" = "Done";
+
+"opportunities-filter.form.navigationBar.leading.title" = "Cancel";
+
+"opportunities-status.closed-lost.title" = "Closed Lost";
+
+"opportunities-status.closed-won.title" = "Closed Won";
+
+"opportunities-status.intent-to-purchase.title" = "Intent to Purchase";
+
+"opportunities-filter-form.field.has-products.title" = "Has Products";
+
+"opportunities-has-products.all.title" = "All";
+
+"opportunities-has-products.yes.title" = "Yes";
+
+"opportunities-has-products.no.title" = "No";
+
+"opportunities.toolbar.sort.title" = "Sort";
+
+"opportunities.toolbar.filter.title" = "Filter";
+
+"opportunities.toolbar.matched-opportunities.title" = "%d Matched";
