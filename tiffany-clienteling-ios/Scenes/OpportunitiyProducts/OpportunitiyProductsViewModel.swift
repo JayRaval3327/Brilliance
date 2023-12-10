@@ -95,8 +95,8 @@ final class OpportunitiyProductsViewModel: ObservableObject {
             defer {
                 self.isSaving = false
             }
-            _ = try await self.adapter.upsertProductsToOpportunity(opportunityID: self.opportunityID,
-                                                                   products: self.products.map {
+            _ = try await self.adapter.upsertProductsToOpportunity(for: self.opportunityID,
+                                                                   withProducts: self.products.map {
                 ProductAddDisplayable(sku: $0.sku,
                                       quantity: $0.getQuantity())
                 
