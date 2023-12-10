@@ -97,9 +97,7 @@ struct OpportunitySearchView_Previews: PreviewProvider {
                     .environmentObject(Stylist.create())
                     .onAppear { self.viewModel.listenToSearchText() }
                     .searchable(text: self.$viewModel.searchText)
-                    .inject {
-                        Module { PreviewAdapter() as OpportunitiesAdapter }
-                    }
+                    .injectForPreview(adapter: PreviewAdapter(), type: OpportunitiesAdapter.self)
                     .onAppear {
                         Opportunity.makePreview(count: 6, in: CacheProvider.shared.viewContext)
                     }
