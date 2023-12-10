@@ -47,7 +47,7 @@ struct OpportunityRecentlySearchedView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
+        MKList {
             if !self.data.recentSearches.isEmpty {
                 self.buildRecentSearches()
             }
