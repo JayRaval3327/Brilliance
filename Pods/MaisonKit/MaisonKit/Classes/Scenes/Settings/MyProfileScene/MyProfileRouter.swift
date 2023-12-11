@@ -1,10 +1,9 @@
-// Copyright © 2021 LVMH. All rights reserved.
+// Copyright © 2023 LVMH. All rights reserved.
 
 import Foundation
-import MessageUI
 
 /// Routing protocol for the MyProfile scene
-public protocol MyProfileRouter {
+public protocol MyProfileRouter: GenericFormRouter {
 
     /// Present a mail composer scene with the passed data
     /// - Parameters:
@@ -14,15 +13,15 @@ public protocol MyProfileRouter {
 }
 
 /// Default routing implementation for the MyProfile scene
-final class DefaultMyProfileRouter: Router<MyProfileViewController>, MyProfileRouter {
+final class DefaultMyProfileRouter: Router<MyProfileViewController>, MyProfileRouter, DefaultGenericFormPresenterRouter {
 
     func presentMailComposer(emailData: EmailData, onDone: @escaping (CancellableResult) -> Void) {
         let descriptor = MailComposerRouteDescriptor(emailData: emailData,
                                                      onDone: { controller, result in
-                                                        controller.dismiss(animated: true) {
-                                                            onDone(result)
-                                                        }
-                                                     })
+            controller.dismiss(animated: true) {
+                onDone(result)
+            }
+        })
         let scene = self.factory.retrieveScene(with: descriptor)
         let controller = self.factory.createViewController(scene)
         self.controller?.present(controller, animated: true, completion: nil)

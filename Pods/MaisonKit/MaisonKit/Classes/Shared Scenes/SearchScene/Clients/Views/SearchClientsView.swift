@@ -102,7 +102,7 @@ struct SearchClientsView: View {
                                   rowStylistIdentifier: "client-row",
                                   rowContent: self.buildClientRow)
             }
-        }.resignKeyboardOnDragGesture()
+        }.scrollDismissesKeyboard(.immediately)
     }
 
     @ViewBuilder

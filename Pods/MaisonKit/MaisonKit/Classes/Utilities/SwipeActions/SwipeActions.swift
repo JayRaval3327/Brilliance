@@ -122,11 +122,7 @@ private extension View {
         // I have no idea why this happens, but when we use a LazyVStack (like we do in iOS 16)
         // the view does not update itself when the read/unread status is toggled.
         // Careful!
-        if #available(iOS 16, *) {
-            self.style("background")
-        } else {
-            self
-        }
+        self.style("background")
     }
 }
 

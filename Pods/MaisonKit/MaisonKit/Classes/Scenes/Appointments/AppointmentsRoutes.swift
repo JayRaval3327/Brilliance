@@ -28,7 +28,8 @@ import Foundation
         registry.registerScene { (descriptor: EditAppointmentRouteDescriptor) in
             return EditAppointmentScene(appointmentID: descriptor.appointmentID,
                                         onDismiss: descriptor.onDismiss,
-                                        didCancel: descriptor.didCancel)
+                                        onEditAppointment: descriptor.onEditAppointment,
+                                        onFinishCancelAppointment: descriptor.onFinishCancelAppointment)
         }
         registry.registerScene { (descriptor: AppointmentsFiltersRouteDescriptor) in
             return FiltersScene(selectedFilters: descriptor.selectedFilters,

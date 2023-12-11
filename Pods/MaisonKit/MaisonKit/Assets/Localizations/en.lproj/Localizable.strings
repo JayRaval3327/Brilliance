@@ -56,6 +56,8 @@
 "appointment-form.field.date.placeholder" = "-";
 /* Title for appointment form date field */
 "appointment-form.field.date.title" = "Date & Time";
+/* Placeholder to inform the user to select an advisor */
+"appointment-form.field.edit.advisor.placeholder" = "Select Client Advisor ";
 /* Placeholder for appointment form notes field */
 "appointment-form.field.notes.placeholder" = "-";
 /* Title for appointment form notes field */
@@ -224,6 +226,8 @@
 "client-awareness.book-appointment.navigation.title" = "Book an Appointment";
 /* The navigation bar title of the client awareness screen for notifing the client after canceling an appointment */
 "client-awareness.cancel-appointment.navigation.title" = "Cancel Appointment";
+/* The navigation bar title of the client awareness screen for notifing the client after editing an appointment */
+"client-awareness.edit-appointment.navigation.title" = "Edit Appointment";
 /* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "Your client has not provided a contact channel, you will need to contact them manually.";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
@@ -376,7 +380,9 @@
 "client360.timeline.client-awareness.book-appointment.subtitle" = "Appointment confirmed";
 /* The subtitle to show on the client awareness timeline item for cancel an appointment awareness reason */
 "client360.timeline.client-awareness.cancel-appointment.subtitle" = "Appointment cancelled";
-/* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
+/* The subtitle to show on the client awareness timeline item for edit an appointment awareness reason */
+"client360.timeline.client-awareness.edit-appointment.subtitle" = "Appointment edited";
+/* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. 'informing the client' of something. */
 "client360.timeline.client-awareness.title" = "Client Awareness";
 /* The default title to show on the timeline item for a consultation invitation */
 "client360.timeline.consultation-invitation.title" = "Consultation invitation";
@@ -744,6 +750,8 @@
 "notification-center.empty.subtitle" = "Looks like you do not have any notifications yet.";
 /* Title for notification center empty data title */
 "notification-center.empty.title" = "No Notifications";
+/* The title for the notification that tells the user to record the attendance of a client to an appointment. The first placeholder is the name of the client, the second one is the time of the appointment and the third one is the date of the appointment */
+"notification-center.items.appointment-attendance.title" = "Did %1$@ attend their appointment at %2$@ on %3$@?";
 /* The title for the notification that tells the user an appointment was created by another user */
 "notification-center.items.appointment-created-other-user.title" = "A new appointment has been assigned to you.";
 /* The title for the notification that tells the user an appointment IN THE FUTURE was cancelled by another user. The first placeholder is the week day and the second is time of the appointment. */
@@ -820,6 +828,14 @@
 "notifications.push-notification.appointment-cancelled.today.subtitle" = "Your appointment today at %@ has been cancelled";
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-cancelled.tomorrow.subtitle" = "Your appointment tomorrow at %@ has been cancelled";
+/* The body of the notification to use for the appointment to assign notification. The first parameter is the date of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-to-assign.body.format" = "%1$@ at %2$@";
+/* The subtitle of the notification that is sent to the user when they have a new appointment they should assign to a client advisor and the appointment is in store. */
+"notifications.push-notification.appointment-to-assign.instore.subtitle" = "In-Store Appointment";
+/* The title for a notification that is sent to the user when they have a new appointment they should assign to a client advisor. */
+"notifications.push-notification.appointment-to-assign.title" = "New appointment to assign";
+/* The subtitle of the notification that is sent to the user when they have a new appointment they should assign to a client advisor and the appointment is virtual. */
+"notifications.push-notification.appointment-to-assign.virtual.subtitle" = "Virtual appointment";
 /* The format for the payment made notification. This is displayed when a notification is received. The parameter is the amount of the transaction, in the currency given in the notification payload and formatted according to the information on the user's device. */
 "notifications.push-notification.payment-made.subtitle" = "%1$@! Your client checked out using Pay-by-Link 🎉";
 /* The title for the payment made notification. */
@@ -1190,6 +1206,10 @@
 "product.attributes.expand-cta.title" = "Show more";
 /* The price is not available it is 'Price On Demand' */
 "product.price.on-demand" = "P.O.D.";
+/* The subtitle of the view to show when the user's profile has no data */
+"profile.empty.subtitle" = "You have no data available in your profile";
+/* The title of the view to show when the user's profile has no data */
+"profile.empty.title" = "No data available";
 /* The format to display the score over the maximum score available. The first parameter is the score and the second one is the maximum score. */
 "progress.score.format" = "%1$@/%2$@";
 /* The title of the clear button in the recently searched view */
@@ -1250,11 +1270,11 @@
 "tab.settings.title" = "Settings";
 /* The tab icon title for Tasks */
 "tab.tasks.title" = "Tasks";
-/* The placeholder of the notes field in the task details scene */
+/* The title of close task button in the task details scene */
 "task-details.button.close.title" = "Close";
 /* The title of the disabled button informing that the task is closed */
 "task-details.button.closed.title" = "Closed";
-/* The placeholder of the notes field in the task details scene */
+/* The title of complete task button in the task details scene */
 "task-details.button.complete.title" = "Complete";
 /* The title of the disabled button informing that the task is completed */
 "task-details.button.completed.title" = "Completed";
@@ -1286,9 +1306,7 @@
 "task-details.navigationBar.title" = "Task Detail";
 /* The message to show for an open task. The placeholder is the client advisor. */
 "task-details.open-task.message" = "This task is assigned to %1$@.";
-/* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
-"task-details.task-due-date.value.in-coming-days.title" = "in %li days";
-/* TThe subtitle for the empty view in the tasks scene */
+/* The subtitle for the empty view in the tasks scene */
 "tasks.empty.subtitle" = "It seems there are no tasks";
 /* The title for the empty view in the tasks scene */
 "tasks.empty.title" = "No tasks found";

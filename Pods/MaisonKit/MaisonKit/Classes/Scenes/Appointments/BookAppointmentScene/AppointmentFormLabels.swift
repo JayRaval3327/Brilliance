@@ -37,4 +37,6 @@ enum AppointmentFormLabels {
                                                              comment: "This text will gives information the fact that the list shows available advisors for that date & time")
     static let unassignedAdvisorValue = MKLocalizedString("appointment-form.field.advisor.value.unassigned",
                                                           comment: "The value for advisor field in appointment form in case of unassigned appointment")
+    static let editAdvisorFieldPlaceholder = MKLocalizedString("appointment-form.field.edit.advisor.placeholder",
+                                                               comment: "Placeholder to inform the user to select an advisor")
 }

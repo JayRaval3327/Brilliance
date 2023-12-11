@@ -242,6 +242,26 @@
         <string>штук</string>
       </dict>
     </dict>
+    <key>task-details.task-due-date.value.in-coming-days.title</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@days@</string>
+      <key>days</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string> через %li день</string>
+        <key>few</key>
+        <string> через %li дня</string>
+        <key>many</key>
+        <string> через %li дней</string>
+        <key>other</key>
+        <string> через %li дней</string>
+      </dict>
+    </dict>
     <key>unassigned-appointments.toolbar.appointments-count.title</key>
     <dict>
       <key>NSStringLocalizedFormatKey</key>

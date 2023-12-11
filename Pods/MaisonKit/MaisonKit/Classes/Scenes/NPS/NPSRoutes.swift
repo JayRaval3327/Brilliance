@@ -16,7 +16,7 @@ import Foundation
 private extension NPSRoutes {
     static func registerNPSDetails(onto registry: SceneRegistry) {
         registry.registerScene { (descriptor: NPSDetailsRouteDescriptor) in
-            return NPSDetailsScene(id: descriptor.id)
+            return NPSDetailsScene(id: descriptor.id, shouldShowClient360: descriptor.shouldShowClient360)
         }
     }
 

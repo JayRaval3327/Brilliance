@@ -27,3 +27,9 @@ public struct ArchivedTaskStatus {
         self.remainingTimeToReopen = remainingTimeToReopen
     }
 }
+
+extension ArchivedTaskStatus: Equatable {
+    public static func == (lhs: ArchivedTaskStatus, rhs: ArchivedTaskStatus) -> Bool {
+        return lhs.reason == rhs.reason && lhs.remainingTimeToReopen == rhs.remainingTimeToReopen
+    }
+}

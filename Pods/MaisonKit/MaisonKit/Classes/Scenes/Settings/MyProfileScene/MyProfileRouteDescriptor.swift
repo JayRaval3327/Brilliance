@@ -6,5 +6,6 @@ import Foundation
 public struct MyProfileRouteDescriptor: RouteDescriptor {
     public static let identifier: Identifier = "MyProfileRouteDescriptor"
 
+    /// Creates a new `MyProfileRouteDescriptor`
     public init() { }
 }

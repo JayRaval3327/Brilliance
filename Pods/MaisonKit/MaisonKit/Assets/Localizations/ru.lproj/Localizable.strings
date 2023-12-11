@@ -744,6 +744,8 @@
 "notification-center.empty.subtitle" = "Похоже, у вас еще нет уведомлений.";
 /* Title for notification center empty data title */
 "notification-center.empty.title" = "Нет уведомлений";
+/* The title for the notification that tells the user to record the attendance of a user to an appointment. The first placeholder is the name of the client. The second placeholder is the time of the appointment. The third placeholder is the date of the appointment. */
+"notification-center.items.appointment-attendance.title" = "Состоялась ли встреча с: %1$@ (%3$@ в %2$@)?";
 /* The title for the notification that tells the user an appointment was created by another user */
 "notification-center.items.appointment-created-other-user.title" = "Вам назначен новый визит.";
 /* The title for the notification that tells the user an appointment IN THE FUTURE was cancelled by another user. The first placeholder is the week day and the second is time of the appointment. */
@@ -813,7 +815,7 @@
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "Вам назначена новая запись на завтра в %@";
 /* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-cancelled.subtitle" = "Ваша запись на %@ в %@ отменена";
+"notifications.push-notification.appointment-cancelled.subtitle" = "Ваша встреча %1@ в %2@ отменена";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "Запись отменена";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
@@ -1286,8 +1288,6 @@
 "task-details.navigationBar.title" = "Подробности задачи";
 /* The message to show for an open task. The placeholder is the client advisor. */
 "task-details.open-task.message" = "Эта задача закреплена за %1$@.";
-/* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
-"task-details.task-due-date.value.in-coming-days.title" = "через %li дней";
 /* TThe subtitle for the empty view in the tasks scene */
 "tasks.empty.subtitle" = "Кажется, задачи отсутствуют";
 /* The title for the empty view in the tasks scene */

@@ -2,6 +2,6 @@
 
 import Foundation
 
-public protocol TaskDetailsRouter: ActionScenePresenterRouter { }
+public protocol TaskDetailsRouter: GenericFormRouter { }
 
-final class DefaultTaskDetailsRouter: Router<TaskDetailsViewController>, TaskDetailsRouter, DefaultActionScenePresenterRouter { }
+final class DefaultTaskDetailsRouter: Router<TaskDetailsViewController>, TaskDetailsRouter, DefaultGenericFormPresenterRouter { }

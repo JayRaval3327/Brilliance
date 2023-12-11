@@ -7,26 +7,26 @@ PODS:
   - AppAuth/ExternalUserAgent (1.6.2):
     - AppAuth/Core
   - Biodag (0.3.0)
-  - Firebase/Analytics (10.18.0):
+  - Firebase/Analytics (10.19.0):
     - Firebase/Core
-  - Firebase/Core (10.18.0):
+  - Firebase/Core (10.19.0):
     - Firebase/CoreOnly
-    - FirebaseAnalytics (~> 10.18.0)
-  - Firebase/CoreOnly (10.18.0):
-    - FirebaseCore (= 10.18.0)
-  - Firebase/Crashlytics (10.18.0):
+    - FirebaseAnalytics (~> 10.19.0)
+  - Firebase/CoreOnly (10.19.0):
+    - FirebaseCore (= 10.19.0)
+  - Firebase/Crashlytics (10.19.0):
     - Firebase/CoreOnly
-    - FirebaseCrashlytics (~> 10.18.0)
-  - Firebase/Messaging (10.18.0):
+    - FirebaseCrashlytics (~> 10.19.0)
+  - Firebase/Messaging (10.19.0):
     - Firebase/CoreOnly
-    - FirebaseMessaging (~> 10.18.0)
-  - Firebase/RemoteConfig (10.18.0):
+    - FirebaseMessaging (~> 10.19.0)
+  - Firebase/RemoteConfig (10.19.0):
     - Firebase/CoreOnly
-    - FirebaseRemoteConfig (~> 10.18.0)
-  - FirebaseABTesting (10.18.0):
+    - FirebaseRemoteConfig (~> 10.19.0)
+  - FirebaseABTesting (10.19.0):
     - FirebaseCore (~> 10.0)
-  - FirebaseAnalytics (10.18.0):
-    - FirebaseAnalytics/AdIdSupport (= 10.18.0)
+  - FirebaseAnalytics (10.19.0):
+    - FirebaseAnalytics/AdIdSupport (= 10.19.0)
     - FirebaseCore (~> 10.0)
     - FirebaseInstallations (~> 10.0)
     - GoogleUtilities/AppDelegateSwizzler (~> 7.11)
@@ -34,24 +34,24 @@ PODS:
     - GoogleUtilities/Network (~> 7.11)
     - "GoogleUtilities/NSData+zlib (~> 7.11)"
     - nanopb (< 2.30910.0, >= 2.30908.0)
-  - FirebaseAnalytics/AdIdSupport (10.18.0):
+  - FirebaseAnalytics/AdIdSupport (10.19.0):
     - FirebaseCore (~> 10.0)
     - FirebaseInstallations (~> 10.0)
-    - GoogleAppMeasurement (= 10.18.0)
+    - GoogleAppMeasurement (= 10.19.0)
     - GoogleUtilities/AppDelegateSwizzler (~> 7.11)
     - GoogleUtilities/MethodSwizzler (~> 7.11)
     - GoogleUtilities/Network (~> 7.11)
     - "GoogleUtilities/NSData+zlib (~> 7.11)"
     - nanopb (< 2.30910.0, >= 2.30908.0)
-  - FirebaseCore (10.18.0):
+  - FirebaseCore (10.19.0):
     - FirebaseCoreInternal (~> 10.0)
     - GoogleUtilities/Environment (~> 7.12)
     - GoogleUtilities/Logger (~> 7.12)
-  - FirebaseCoreExtension (10.18.0):
+  - FirebaseCoreExtension (10.19.0):
     - FirebaseCore (~> 10.0)
-  - FirebaseCoreInternal (10.18.0):
+  - FirebaseCoreInternal (10.19.0):
     - "GoogleUtilities/NSData+zlib (~> 7.8)"
-  - FirebaseCrashlytics (10.18.0):
+  - FirebaseCrashlytics (10.19.0):
     - FirebaseCore (~> 10.5)
     - FirebaseInstallations (~> 10.0)
     - FirebaseSessions (~> 10.5)
@@ -59,28 +59,28 @@ PODS:
     - GoogleUtilities/Environment (~> 7.8)
     - nanopb (< 2.30910.0, >= 2.30908.0)
     - PromisesObjC (~> 2.1)
-  - FirebaseInstallations (10.18.0):
+  - FirebaseInstallations (10.19.0):
     - FirebaseCore (~> 10.0)
     - GoogleUtilities/Environment (~> 7.8)
     - GoogleUtilities/UserDefaults (~> 7.8)
     - PromisesObjC (~> 2.1)
-  - FirebaseMessaging (10.18.0):
+  - FirebaseMessaging (10.19.0):
     - FirebaseCore (~> 10.0)
     - FirebaseInstallations (~> 10.0)
-    - GoogleDataTransport (~> 9.2)
+    - GoogleDataTransport (~> 9.3)
     - GoogleUtilities/AppDelegateSwizzler (~> 7.8)
     - GoogleUtilities/Environment (~> 7.8)
     - GoogleUtilities/Reachability (~> 7.8)
     - GoogleUtilities/UserDefaults (~> 7.8)
     - nanopb (< 2.30910.0, >= 2.30908.0)
-  - FirebaseRemoteConfig (10.18.0):
+  - FirebaseRemoteConfig (10.19.0):
     - FirebaseABTesting (~> 10.0)
     - FirebaseCore (~> 10.0)
     - FirebaseInstallations (~> 10.0)
     - FirebaseSharedSwift (~> 10.0)
     - GoogleUtilities/Environment (~> 7.8)
     - "GoogleUtilities/NSData+zlib (~> 7.8)"
-  - FirebaseSessions (10.18.0):
+  - FirebaseSessions (10.19.0):
     - FirebaseCore (~> 10.5)
     - FirebaseCoreExtension (~> 10.0)
     - FirebaseInstallations (~> 10.0)
@@ -88,29 +88,29 @@ PODS:
     - GoogleUtilities/Environment (~> 7.10)
     - nanopb (< 2.30910.0, >= 2.30908.0)
     - PromisesSwift (~> 2.1)
-  - FirebaseSharedSwift (10.18.0)
+  - FirebaseSharedSwift (10.19.0)
   - FSCalendar (2.8.5)
-  - GoogleAppMeasurement (10.18.0):
-    - GoogleAppMeasurement/AdIdSupport (= 10.18.0)
+  - GoogleAppMeasurement (10.19.0):
+    - GoogleAppMeasurement/AdIdSupport (= 10.19.0)
     - GoogleUtilities/AppDelegateSwizzler (~> 7.11)
     - GoogleUtilities/MethodSwizzler (~> 7.11)
     - GoogleUtilities/Network (~> 7.11)
     - "GoogleUtilities/NSData+zlib (~> 7.11)"
     - nanopb (< 2.30910.0, >= 2.30908.0)
-  - GoogleAppMeasurement/AdIdSupport (10.18.0):
-    - GoogleAppMeasurement/WithoutAdIdSupport (= 10.18.0)
+  - GoogleAppMeasurement/AdIdSupport (10.19.0):
+    - GoogleAppMeasurement/WithoutAdIdSupport (= 10.19.0)
     - GoogleUtilities/AppDelegateSwizzler (~> 7.11)
     - GoogleUtilities/MethodSwizzler (~> 7.11)
     - GoogleUtilities/Network (~> 7.11)
     - "GoogleUtilities/NSData+zlib (~> 7.11)"
     - nanopb (< 2.30910.0, >= 2.30908.0)
-  - GoogleAppMeasurement/WithoutAdIdSupport (10.18.0):
+  - GoogleAppMeasurement/WithoutAdIdSupport (10.19.0):
     - GoogleUtilities/AppDelegateSwizzler (~> 7.11)
     - GoogleUtilities/MethodSwizzler (~> 7.11)
     - GoogleUtilities/Network (~> 7.11)
     - "GoogleUtilities/NSData+zlib (~> 7.11)"
     - nanopb (< 2.30910.0, >= 2.30908.0)
-  - GoogleDataTransport (9.2.5):
+  - GoogleDataTransport (9.3.0):
     - GoogleUtilities/Environment (~> 7.7)
     - nanopb (< 2.30910.0, >= 2.30908.0)
     - PromisesObjC (< 3.0, >= 1.2)
@@ -134,19 +134,19 @@ PODS:
   - GoogleUtilities/UserDefaults (7.12.0):
     - GoogleUtilities/Logger
   - KeychainAccess (4.2.2)
-  - Kingfisher (7.10.0)
-  - lottie-ios (4.3.3)
+  - Kingfisher (7.10.1)
+  - lottie-ios (4.3.4)
   - LVMHMoyaPlugins (0.2.0):
     - Moya
-  - MaisonKit (0.29.1):
+  - MaisonKit (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
-    - MaisonKit/Full (= 0.29.1)
+    - MaisonKit/Full (= 0.30.0)
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/Appointments (0.29.1):
+  - MaisonKit/Appointments (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -158,7 +158,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/AppointmentsRouteDescriptors (0.29.1):
+  - MaisonKit/AppointmentsRouteDescriptors (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -166,7 +166,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/Authentication (0.29.1):
+  - MaisonKit/Authentication (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -174,7 +174,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/Catalog (0.29.1):
+  - MaisonKit/Catalog (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -183,7 +183,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/Clients (0.29.1):
+  - MaisonKit/Clients (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -196,7 +196,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/ClientsRouteDescriptors (0.29.1):
+  - MaisonKit/ClientsRouteDescriptors (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -204,7 +204,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/Core (0.29.1):
+  - MaisonKit/Core (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -212,7 +212,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/Curator (0.29.1):
+  - MaisonKit/Curator (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -221,7 +221,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/Dashboard (0.29.1):
+  - MaisonKit/Dashboard (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -230,7 +230,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/DashboardRouteDescriptors (0.29.1):
+  - MaisonKit/DashboardRouteDescriptors (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -238,7 +238,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/Full (0.29.1):
+  - MaisonKit/Full (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -262,7 +262,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/GenericForm (0.29.1):
+  - MaisonKit/GenericForm (0.30.0):
     - Biodag
     - FSCalendar
     - KeychainAccess
@@ -271,7 +271,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/Home (0.29.1):
+  - MaisonKit/Home (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -279,14 +279,14 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/Localization (0.29.1):
+  - MaisonKit/Localization (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/MKSettings (0.29.1):
+  - MaisonKit/MKSettings (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -294,7 +294,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/NotificationCenter (0.29.1):
+  - MaisonKit/NotificationCenter (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -307,7 +307,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/NotificationCenterRouteDescriptors (0.29.1):
+  - MaisonKit/NotificationCenterRouteDescriptors (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -315,7 +315,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/NPS (0.29.1):
+  - MaisonKit/NPS (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -325,7 +325,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/NPSRouteDescriptors (0.29.1):
+  - MaisonKit/NPSRouteDescriptors (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -333,7 +333,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/Outreach (0.29.1):
+  - MaisonKit/Outreach (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -342,7 +342,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/OutreachRouteDescriptors (0.29.1):
+  - MaisonKit/OutreachRouteDescriptors (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -350,19 +350,20 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/PayByLink (0.29.1):
+  - MaisonKit/PayByLink (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
     - MaisonKit/Catalog
     - MaisonKit/ClientsRouteDescriptors
     - MaisonKit/Core
+    - MaisonKit/GenericForm
     - MaisonKit/OutreachRouteDescriptors
     - MaisonKit/PayByLinkRouteDescriptors
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/PayByLinkRouteDescriptors (0.29.1):
+  - MaisonKit/PayByLinkRouteDescriptors (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -370,7 +371,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/ProductShare (0.29.1):
+  - MaisonKit/ProductShare (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -379,16 +380,17 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/Tasks (0.29.1):
+  - MaisonKit/Tasks (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
     - MaisonKit/ClientsRouteDescriptors
     - MaisonKit/Core
+    - MaisonKit/GenericForm
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/VirtualConsultation (0.29.1):
+  - MaisonKit/VirtualConsultation (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -398,7 +400,7 @@ PODS:
     - MaisonKitUI (= 0.0.47)
     - nmbr-icu
     - StylableSwiftUI/Animated
-  - MaisonKit/VirtualConsultationRouteDescriptors (0.29.1):
+  - MaisonKit/VirtualConsultationRouteDescriptors (0.30.0):
     - Biodag
     - KeychainAccess
     - Kingfisher
@@ -488,7 +490,7 @@ EXTERNAL SOURCES:
 
 CHECKOUT OPTIONS:
   MaisonKit:
-    :commit: 1a96b901a0385e5c4dbd31ddc8e3c43d44bac7ba
+    :commit: d05448447af1c2dc110dc412d54bdbcb8b7908ce
     :git: https://github.com/lvmh-clienteling/maisonkit
   Moya:
     :commit: 8afb23f670a197e113c10d37fbc1d7bead4678da
@@ -498,27 +500,27 @@ SPEC CHECKSUMS:
   Alamofire: 3ca42e259043ee0dc5c0cdd76c4bc568b8e42af7
   AppAuth: 3bb1d1cd9340bd09f5ed189fb00b1cc28e1e8570
   Biodag: c91a0a6cb048b8e91a8b909948c6916cf0fc9156
-  Firebase: 414ad272f8d02dfbf12662a9d43f4bba9bec2a06
-  FirebaseABTesting: d8b10ff4c6d1a9d6b11f02a08463ad5fd9fc6b1b
-  FirebaseAnalytics: 4d310b35c48eaa4a058ddc04bdca6bdb5dc0fe80
-  FirebaseCore: 2322423314d92f946219c8791674d2f3345b598f
-  FirebaseCoreExtension: 62b201498aa10535801cdf3448c7f4db5e24ed80
-  FirebaseCoreInternal: 8eb002e564b533bdcf1ba011f33f2b5c10e2ed4a
-  FirebaseCrashlytics: 86d5bce01f42fa1db265f87ff1d591f04db610ec
-  FirebaseInstallations: e842042ec6ac1fd2e37d7706363ebe7f662afea4
-  FirebaseMessaging: 9bc34a98d2e0237e1b121915120d4d48ddcf301e
-  FirebaseRemoteConfig: bbd42790a4e84fde6aab7eae810b608e7b5c0bf6
-  FirebaseSessions: f90fe9212ee2818641eda051c0835c9c4e30d9ae
-  FirebaseSharedSwift: 62e248642c0582324d0390706cadd314687c116b
+  Firebase: 63ce8ece0d43743dc28eacac0c6867a2d7fd5a9d
+  FirebaseABTesting: bfa3b384b68cee10a89183649c64cd7998a37a12
+  FirebaseAnalytics: 87513010b13b7c8610164d3602ea10571f76afc1
+  FirebaseCore: dc5c7badf99d47613c52b2e3a57a64cd187f8554
+  FirebaseCoreExtension: c08d14c7b22e07994e876d837e6f58642f340087
+  FirebaseCoreInternal: b444828ea7cfd594fca83046b95db98a2be4f290
+  FirebaseCrashlytics: a4d2ad12f5c07ec8ee0ebc89133a45498a293ba6
+  FirebaseInstallations: 033d199474164db20c8350736842a94fe717b960
+  FirebaseMessaging: d322bd030a0e97398bf134746e087b88e6ba0074
+  FirebaseRemoteConfig: a7fcc7a5941faa7e09248e91c8797340aa4c85f6
+  FirebaseSessions: e5f4caa188dc8bc6142abc974355be75b042215e
+  FirebaseSharedSwift: f34eeb7d3ea87a34497629b6ca41657beadef76a
   FSCalendar: d75d584740dd0fddfb1313aeb4cf8ef71df09dd3
-  GoogleAppMeasurement: 70ce9aa438cff1cfb31ea3e660bcc67734cb716e
-  GoogleDataTransport: 54dee9d48d14580407f8f5fbf2f496e92437a2f2
+  GoogleAppMeasurement: 68afe759316673c6554dac35a0c7ae8f5d6cb4ed
+  GoogleDataTransport: 57c22343ab29bc686febbf7cbb13bad167c2d8fe
   GoogleUtilities: 0759d1a57ebb953965c2dfe0ba4c82e95ccc2e34
   KeychainAccess: c0c4f7f38f6fc7bbe58f5702e25f7bd2f65abf51
-  Kingfisher: a18f05d3b6d37d8650ee4a3e61d57a28fc6207f6
-  lottie-ios: 25e7b2675dad5c3ddad369ac9baab03560c5bfdd
+  Kingfisher: bc5abe80a8e0144537ef1dd5a0b2621b04f7f439
+  lottie-ios: 3d98679b41fa6fd6aff2352b3953dbd3df8a397e
   LVMHMoyaPlugins: 54eb9c3eec4cc69ea4f377b7aacfa5e88b6fada8
-  MaisonKit: af4ef888424da4d40be9aaaf7dde9d839442828b
+  MaisonKit: 267eaf77f038ddc28e0d1b65bbf6ba08c202e0ff
   MaisonKitAuth: c984895eed0f0d4fbd11d5b9d1c055a21acd3367
   MaisonKitUI: dfda98b92f4aba85004cb9fc8f725c59787b969f
   Moya: d3845c0e01c21ae58c1ca96c5344768a115d77cd
@@ -528,6 +530,6 @@ SPEC CHECKSUMS:
   PromisesSwift: 28dca69a9c40779916ac2d6985a0192a5cb4a265
   StylableSwiftUI: 82c4a8a7f10a9314bd404ad689b92ff049e94dc0
 
-PODFILE CHECKSUM: a224255e93a80b1182d8efb55defc6476bc59530
+PODFILE CHECKSUM: d258b00654fc6b01139977a42c52b671ef9c7019
 
 COCOAPODS: 1.14.2
