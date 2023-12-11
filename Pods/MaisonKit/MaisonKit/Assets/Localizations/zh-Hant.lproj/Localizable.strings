@@ -744,6 +744,8 @@
 "notification-center.empty.subtitle" = "看來您還沒收到任何通知。";
 /* Title for notification center empty data title */
 "notification-center.empty.title" = "無通知";
+/* The title for the notification that tells the user to record the attendance of a user to an appointment. The first placeholder is the name of the client. The second placeholder is the time of the appointment. The third placeholder is the date of the appointment. */
+"notification-center.items.appointment-attendance.title" = "%1$@ 是否出席了於 %3$@ 在 %2$@ 的會議？";
 /* The title for the notification that tells the user an appointment was created by another user */
 "notification-center.items.appointment-created-other-user.title" = "已分配一個新預約給您。";
 /* The title for the notification that tells the user an appointment IN THE FUTURE was cancelled by another user. The first placeholder is the week day and the second is time of the appointment. */
@@ -813,7 +815,7 @@
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "您已受指派一筆新預約,時間為明日 %@";
 /* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-cancelled.subtitle" = "您定於 %@,時間為 %@ 的預約已取消";
+"notifications.push-notification.appointment-cancelled.subtitle" = "您於 %1@ 在 %2@ 的會議已取消";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "預約已取消";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
@@ -1286,8 +1288,6 @@
 "task-details.navigationBar.title" = "任務詳情";
 /* The message to show for an open task. The placeholder is the client advisor. */
 "task-details.open-task.message" = "此任務已指派給 %1$@。";
-/* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
-"task-details.task-due-date.value.in-coming-days.title" = "%li 天後";
 /* TThe subtitle for the empty view in the tasks scene */
 "tasks.empty.subtitle" = "看起來沒有任務";
 /* The title for the empty view in the tasks scene */

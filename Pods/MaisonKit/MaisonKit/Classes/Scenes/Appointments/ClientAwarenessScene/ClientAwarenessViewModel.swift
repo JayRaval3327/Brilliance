@@ -197,6 +197,8 @@ private extension AppointmentActionOutreachContext {
                                                                 comment: "The navigation bar title of the client awareness screen for notifing the client after booking a new appointment for him")
         static let cancelAppointmentPageTitle = MKLocalizedString("client-awareness.cancel-appointment.navigation.title",
                                                                   comment: "The navigation bar title of the client awareness screen for notifing the client after canceling an appointment")
+        static let editAppointmentPageTitle = MKLocalizedString("client-awareness.edit-appointment.navigation.title",
+                                                                comment: "The navigation bar title of the client awareness screen for notifing the client after editing an appointment")
     }
     // swiftlint:enable line_length
 
@@ -206,6 +208,8 @@ private extension AppointmentActionOutreachContext {
             return Labels.bookAppointmentPageTitle
         case .cancel:
             return Labels.cancelAppointmentPageTitle
+        case .edit:
+            return Labels.editAppointmentPageTitle
         }
     }
 }

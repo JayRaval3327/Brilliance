@@ -18,11 +18,9 @@ final class OutreachPublisherHandler {
     private var interactions: [Interaction] = []
 
     private var cancellables = Set<AnyCancellable>()
-
+    static let shared = OutreachPublisherHandler()
     private var isBackgrounded = false
     private let notificationCenter: NotificationCenter
-
-    static let shared = OutreachPublisherHandler()
 
     init(notificationCenter: NotificationCenter = .default) {
         self.notificationCenter = notificationCenter

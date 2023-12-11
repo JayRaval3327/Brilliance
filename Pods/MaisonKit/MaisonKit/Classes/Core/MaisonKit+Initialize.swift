@@ -22,19 +22,6 @@ public func initialize(sceneRegistry: SceneRegistry, appGroup: String? = nil) {
         .compactMap { $0 as? NotificationsRegistering.Type }
         .forEach { $0.registerNotificationsHandler() }
 
-    // WARNING! This is not an ideal situation, but it appears that in SwiftUI
-    // setting the background color of a TextEditor doesn't work well. When you
-    // set the background of a `TextEditor` via `.background(...)` modifier it is
-    // obscured by the underlying `UITextView`'s `backgroundColor`.
-    // So what we do here is set the background color of all `UITextView`s to `.clear`
-    // in an effort to allow styling via the Stylist.
-    // If you require to set this background color in UIKit, you should do it in your
-    // own instance of UITextView via the instance property `.backgroundColor`.
-    // This workaround is not required in iOS 16 and above
-    if #unavailable(iOS 16) {
-        UITextView.appearance().backgroundColor = .clear
-    }
-
     if let appGroup {
         let manager = LocalizationBundleManager(appGroup: appGroup)
         manager.copyBundle()

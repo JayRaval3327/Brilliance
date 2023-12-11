@@ -16,15 +16,15 @@ struct AppointmentDetailsScene: Scene {
         self.onClose = onClose
     }
 
-    func createViewController() -> AppointmentDetailsFormViewController {
-        return AppointmentDetailsFormViewController()
+    func createViewController() -> AppointmentDetailsViewController {
+        return AppointmentDetailsViewController()
     }
 
-    func configure(controller: AppointmentDetailsFormViewController, using factory: SceneFactory) {
+    func configure(controller: AppointmentDetailsViewController, using factory: SceneFactory) {
         let router = DefaultAppointmentDetailsRouter(controller: controller, factory: factory)
-        let viewModel = AppointmentDetailsFormViewModel(appointmentID: self.appointmentID,
-                                                        mode: .read(allowClient360Navigation: self.allowClient360Navigation),
-                                                        router: router)
+        let viewModel = AppointmentDetailsViewModel(appointmentID: self.appointmentID,
+                                                    allowClient360Navigation: self.allowClient360Navigation,
+                                                    router: router)
         controller.viewModel = viewModel
         controller.onClose = onClose
     }

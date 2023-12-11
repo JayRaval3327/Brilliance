@@ -36,8 +36,10 @@ public struct AppointmentWidgetItem: Identifiable {
 
 extension AppointmentWidgetItem {
     private enum Labels {
+        // swiftlint:disable line_length
         static let timeSlotDescriptionText = MKLocalizedString("widgets.appointments.item.time-slot-description",
-                                                               comment: "Localized time slot description for an appointment item")
+                                                               comment: "Localized time slot description for an appointment item. The first placeholder is the start time and the second one is the end time.")
+        // swiftlint:enable line_length
     }
     var timeSlotDescription: String {
         let startTime = self.startTime.formatted(date: .omitted, time: .shortened)

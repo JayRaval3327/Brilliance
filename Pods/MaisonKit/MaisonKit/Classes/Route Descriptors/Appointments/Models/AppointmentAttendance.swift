@@ -12,6 +12,4 @@ public enum AppointmentAttendance {
     case unspecified
     /// The time frame of setting the attendance has passed
     case expired
-    /// Appointment has not started yet.
-    case notStarted
 }

@@ -9,7 +9,7 @@ struct ClientSelectionFormField<Object>: View {
 
     private enum Labels {
         static var validationErrorMessage: String { MKLocalizedString("generic-form.select-clients.validation.error.message",
-                                                                      comment: "The default error message to show on a selected clients form field when validation fails") }
+                                                                      comment: "The default error message to show on selected clients form field when validation fails") }
         static var emptyClientsValue: String { MKLocalizedString("generic-form.select-clients.no-clients-selected",
                                                                  comment: "The placeholder to show in select clients field when there are no clients selected") }
     }

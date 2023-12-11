@@ -26,20 +26,16 @@ public struct MKList<Content: View>: View {
 
     public var body: some View {
         ScrollViewReader { proxy in
-            if #available(iOS 16.0, *) {
-                // iOS 16 changed the backing view of `List` from `UITableView` to `UICollectionView` but
-                // there is no way to remove the section header top padding as of iOS 16.0 so we have
-                // to revert back to the original implementation of a scroll view + lazy v stack.
-                self.buildScrollView(proxy: proxy)
-            } else {
-                // There is a problem to wrap `List` with a `ScrollView`.
-                // This problem appears currently in client search, when adding the floating buttons to the existing clients list.
-                // We can try to fix it and not have the both together but
-                // anyway we don't use the standard `List` in the newest iOS version.
-                // We decided to keep on the same behavior for iOS 15 and iOS 16.
-                // If in iOS 17 we would like to use the standard `List` we will need to test this case again.
-                self.buildScrollView(proxy: proxy)
-            }
+            // iOS 16 changed the backing view of `List` from `UITableView` to `UICollectionView` but
+            // there is no way to remove the section header top padding as of iOS 16.0 so we have
+            // to revert back to the original implementation of a scroll view + lazy v stack.
+            // There is a problem to wrap `List` with a `ScrollView`.
+            // This problem appears currently in client search, when adding the floating buttons to the existing clients list.
+            // We can try to fix it and not have the both together but
+            // anyway we don't use the standard `List` in the newest iOS version.
+            // We decided to keep on the same behavior for iOS 15 and iOS 16.
+            // If in iOS 17 we would like to use the standard `List` we will need to test this case again.
+            self.buildScrollView(proxy: proxy)
         }
     }
 
