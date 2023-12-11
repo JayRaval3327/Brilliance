@@ -20,10 +20,10 @@ final class StubOpportunityProductsAdapter: OpportunitiesAdapter {
         fatalError()
     }
     
-    
-    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, _ data: AnyFormData) -> Future<String, ErrorDisplayable> {
+    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable> {
         fatalError()
     }
+
     func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<tiffany_clienteling_ios.ProductOpportunityDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         fatalError()
     }
