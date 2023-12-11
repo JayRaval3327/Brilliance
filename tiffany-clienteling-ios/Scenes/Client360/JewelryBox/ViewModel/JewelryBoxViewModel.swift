@@ -28,7 +28,7 @@ final class JewelryBoxViewModel: ObservableObject {
     }
     
     func fetchData() async {
-        self.fetchTask = Task {
+        self.fetchTask = Task { @MainActor in
             await withThrowingTaskGroup(of: Void.self) { group in
                 group.addTask {
                     try Task.checkCancellation()
