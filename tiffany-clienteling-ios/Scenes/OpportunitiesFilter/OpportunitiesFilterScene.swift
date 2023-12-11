@@ -8,17 +8,17 @@
 import MaisonKit
 
 struct OpportunitiesFilterScene: Scene {
+    private let filterData: DynamicFormDisplayable
+    private let onDone: (AnyFormData?, UIViewController) -> Void
+    private let cancel: ((UIViewController) -> Void)?
     
-    let filterData: OpportunitiesFilterData?
-    let onDone: (OpportunitiesFilterData?, UIViewController) -> Void
-    let cancel: ((UIViewController) -> Void)?
-    
-    init(filterData: OpportunitiesFilterData?, onDone: @escaping (OpportunitiesFilterData?, UIViewController) -> Void, cancel: ((UIViewController) -> Void)?) {
+    init(filterData: DynamicFormDisplayable,
+         onDone: @escaping (AnyFormData?, UIViewController) -> Void,
+         cancel: ((UIViewController) -> Void)?) {
         self.filterData = filterData
         self.onDone = onDone
         self.cancel = cancel
     }
-
     func createViewController() -> OpportunitiesFilterViewController {
         return OpportunitiesFilterViewController()
     }
@@ -37,7 +37,10 @@ struct OpportunitiesFilterScene: Scene {
         }
         
         let router = DefaultOpportunitiesFilterRouter(controller: controller, factory: factory)
-        let viewModel = OpportunitiesFilterViewModel(router: router, filterData: filterData, onDone: onDoneAction, onCancel: onCancelAction)
+        let viewModel = OpportunitiesFilterViewModel(router: router,
+                                                     filterForm: filterData,
+                                                     onDone: onDoneAction,
+                                                     onCancel: onCancelAction)
         controller.viewModel = viewModel
     }
 }

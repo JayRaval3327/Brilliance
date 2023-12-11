@@ -34,8 +34,6 @@ final class OpportunitiesFilterViewController: StylableViewController<Opportunit
         self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveButtonTitle), action: { [weak self] in
             self?.viewModel.didTapDone()
         }))
-        
-        self.viewModel.prepareForm()
         self.viewModel.logViewAnalytics()
     }
     

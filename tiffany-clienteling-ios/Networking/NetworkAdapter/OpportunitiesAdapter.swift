@@ -12,6 +12,7 @@ import MaisonKitUI
 
 protocol OpportunitiesAdapter {
     func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error>
+    func getOpportunities(selectedFilters: AnyFormData?, selectedSort: SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, ErrorDisplayable>, Error>
     func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
     func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
     func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, ErrorDisplayable>, Error>
@@ -22,6 +23,20 @@ protocol OpportunitiesAdapter {
 }
 
 extension NetworkAdapter: OpportunitiesAdapter {
+    func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        self.fetchClientOpportunities(for: nil)
+            .map { result in
+                return result.map { opportunities in
+                    let filterData = OpportunitiesFilterData()
+                    let page = filterData.getFilterPageAnyFormData()
+                    let data = selectedFilters ?? AnyFormData(data: [:])
+                    return OpportunitiesDisplayable(opportunities: opportunities,
+                                                    selectedSortValue: selectedSort,
+                                                    filterForm: DynamicFormDisplayable(page: page, data: data))
+                }
+            }
+            .eraseToAnyPublisher()
+    }
     
     private enum Constant {
         static let selectedClientKey = "selectedClient"

@@ -11,11 +11,12 @@ protocol OpportunitiesRouter {
     func presentCreateNewOpportunityScreen(clientId: String?, onDone: @escaping (String?) -> Void)
     func presentOpportunityDetailsScreen(clientId: String?, opportunityId: String, onDelete: @escaping (Bool) -> Void)
     func presentOpportunityProducts(opportunityID: String, products: [ProductOpportunityDisplayable], onDone: @escaping () -> Void)
-    func presentOpportunitiesFilterScreen(filterData: OpportunitiesFilterData?, onDone: @escaping (OpportunitiesFilterData?) -> Void)
+//    func presentOpportunitiesFilterScreen(filterData: OpportunitiesFilterData?, onDone: @escaping (OpportunitiesFilterData?) -> Void)
+    func presentFiltersForm(form: DynamicFormDisplayable, onDone: @escaping (AnyFormData?) -> Void)
 }
 
 final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
-    
+
     func presentCreateNewOpportunityScreen(clientId: String?,
                                            onDone: @escaping (String?) -> Void) {
         let scene = OpportunityFormScene(clientId: clientId) { opportunityID, controller in
@@ -52,14 +53,13 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
         self.presentModally(controller, animated: true, completion: nil)
     }
     
-    func presentOpportunitiesFilterScreen(filterData: OpportunitiesFilterData?, onDone: @escaping (OpportunitiesFilterData?) -> Void) {
-        let scene = OpportunitiesFilterScene(filterData: filterData) { filterData, controller in
+    func presentFiltersForm(form: DynamicFormDisplayable, onDone: @escaping (AnyFormData?) -> Void) {
+        let scene = OpportunitiesFilterScene(filterData: form) { filterData, controller in
             onDone(filterData)
             controller.dismiss(animated: true)
         } cancel: { controller in
             controller.dismiss(animated: true)
         }
-        
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }

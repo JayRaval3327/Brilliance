@@ -30,7 +30,7 @@ struct OpportunitiesView: View {
         static let filterTitle = MKLocalizedString("opportunities.toolbar.filter.title",
                                                     comment: "The text to show for the filter button in opportunity list")
         
-        static let clientCount = MKLocalizedString("opportunities.toolbar.matched-opportunities.title",
+        static let opportunitiesCount = MKLocalizedString("opportunities.toolbar.matched-opportunities.title",
                                                    comment: "The text to show in the opportunity list with the number of opportunities matching the criteria")
     }
     
@@ -43,7 +43,7 @@ struct OpportunitiesView: View {
     }
     
     var mainView: some View {
-        ResultStateViewBuilder(result: self.viewModel.clientOpportunities)
+        ResultStateViewBuilder(result: self.viewModel.opportunities)
             .setEmptyView {
                 VStack {
                     self.buildHeader(opportunityCount: 0)
@@ -85,7 +85,7 @@ struct OpportunitiesView: View {
     
     @ViewBuilder
     private func buildHeader(opportunityCount: Int) -> some View {
-        SearchToolbar(title: String(format: Labels.clientCount, opportunityCount),
+        SearchToolbar(title: String(format: Labels.opportunitiesCount, opportunityCount),
                       content: {
             ToolbarButton(title: Labels.sortTitle,
                           icon: .styledImage(identifier: "icon-sort"), onTap: {
@@ -93,7 +93,8 @@ struct OpportunitiesView: View {
             })
             
             ToolbarButton(title: Labels.filterTitle,
-                          icon: .styledImage(identifier: "icon-filters"), badge: nil, 
+                          icon: .styledImage(identifier: "icon-filters"),
+                          badge: self.viewModel.selectedFiltersBadge,
                           onTap: {
                 self.viewModel.didTapFilter()
             })

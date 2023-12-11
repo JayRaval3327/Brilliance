@@ -9,6 +9,27 @@ import Foundation
 import MaisonKit
 import MaisonKitUI
 
+struct OpportunitiesDisplayable {
+    /// The opportunities
+    let opportunities: [OpportunityDisplayable]
+    /// A list of sorting items used to sort the list members.
+    let sortItems: [SortItem]?
+    /// The selected sorting value
+    let selectedSortValue: SelectedSortValue?
+    /// The selected filters for these members rows data.
+    let filterForm: DynamicFormDisplayable
+       
+    init(opportunities: [OpportunityDisplayable],
+         sortItems: [SortItem]? = nil,
+         selectedSortValue: SelectedSortValue? = nil,
+         filterForm: DynamicFormDisplayable) {
+        self.sortItems = sortItems
+        self.selectedSortValue = selectedSortValue
+        self.filterForm = filterForm
+        self.opportunities = opportunities
+    }
+}
+
 struct OpportunityDisplayable: Identifiable {
     let id: String
     let tag: TagFactory?
@@ -17,7 +38,7 @@ struct OpportunityDisplayable: Identifiable {
     let clientName: String?
     let type: String?
     
-    init(id: String, 
+    init(id: String,
          tag: TagFactory? = nil,
          amount: String,
          name: String,

@@ -8,25 +8,22 @@
 import Combine
 import MaisonKit
 
-final class OpportunitiesFilterViewModel: GenericForm.ViewModel<OpportunitiesFilterData> {
+final class OpportunitiesFilterViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private let router: OpportunitiesFilterRouter
-    let filterData: OpportunitiesFilterData?
-    private let onDone: (OpportunitiesFilterData) -> Void
+    private let onDone: (AnyFormData) -> Void
     private let onCancel: () -> Void
     
-    init(router: OpportunitiesFilterRouter, filterData: OpportunitiesFilterData?, onDone: @escaping (OpportunitiesFilterData) -> Void, onCancel: @escaping () -> Void) {
+    init(router: OpportunitiesFilterRouter, 
+         filterForm: DynamicFormDisplayable,
+         onDone: @escaping (AnyFormData?) -> Void, onCancel: @escaping () -> Void) {
         self.router = router
-        self.filterData = filterData
         self.onDone = onDone
         self.onCancel = onCancel
-        
-        super.init(page: GenericForm.Page(id: "", sections: []),
-                   data: CurrentValueSubject(OpportunitiesFilterData(type: filterData?.type,
-                                                                     startDate: filterData?.startDate?.date,
-                                                                     endDate: filterData?.endDate?.date,
-                                                                     status: filterData?.status,
-                                                                     hasProducts: filterData?.hasProducts)),
+        super.init(page: filterForm.page,
+                   data: CurrentValueSubject(filterForm.data),
+                   rules: filterForm.rules,
+                   isReadOnly: false, 
                    router: router)
     }
     
@@ -40,9 +37,5 @@ final class OpportunitiesFilterViewModel: GenericForm.ViewModel<OpportunitiesFil
     
     func didTapDone() {
         self.onDone(self.data.value)
-    }
-    
-    func prepareForm() {
-        self.page = .found(self.data.value.getFilterPage())
     }
 }
