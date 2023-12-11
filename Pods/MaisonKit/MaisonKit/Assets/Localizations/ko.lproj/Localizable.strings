@@ -744,6 +744,8 @@
 "notification-center.empty.subtitle" = "아직 알림이 없는 것 같습니다.";
 /* Title for notification center empty data title */
 "notification-center.empty.title" = "알림 없음";
+/* The title for the notification that tells the user to record the attendance of a user to an appointment. The first placeholder is the name of the client. The second placeholder is the time of the appointment. The third placeholder is the date of the appointment. */
+"notification-center.items.appointment-attendance.title" = "%1$@님이 %3$@ %2$@ 약속에 참석했나요?";
 /* The title for the notification that tells the user an appointment was created by another user */
 "notification-center.items.appointment-created-other-user.title" = "새 예약이 할당되었습니다.";
 /* The title for the notification that tells the user an appointment IN THE FUTURE was cancelled by another user. The first placeholder is the week day and the second is time of the appointment. */
@@ -813,7 +815,7 @@
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "내일 %@에 예정된 새 방문 예약을 배정받았습니다";
 /* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-cancelled.subtitle" = "%@ %@에 예정된 방문 예약이 취소되었습니다";
+"notifications.push-notification.appointment-cancelled.subtitle" = " %1@의 %2@ 예약이 취소되었습니다.";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "방문 예약 취소됨";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
@@ -1265,13 +1267,13 @@
 /* The status title for closed task in the task details scene */
 "task-details.closed-status.title" = "닫힘";
 /* The message to show for a completed task in the bottom of the task details scene. The first placeholder is the completed date. The second placeholder is the client advisor. */
-"task-details.completed-date.message" = "%2$s이(가) %1$s에 마침.";
+"task-details.completed-date.message" = "%2$@이(가) %1$@에 마침.";
 /* The status title for completed task in the task details scene */
 "task-details.completed-status.title" = "완료됨";
 /* The message to show for an open task. The placeholder is the due date. */
 "task-details.due-date.message" = "마감일: %1$@";
 /* The due date value to show for an open task. The placeholder is the due date coming days (today/tomorrow/in X days) */
-"task-details.due-date.value" = "%s";
+"task-details.due-date.value" = "(%@)";
 /* The title of the client field in the task details scene */
 "task-details.field.client.title" = "고객";
 /* The title of the details field in the task details scene */
@@ -1286,8 +1288,6 @@
 "task-details.navigationBar.title" = "업무 상세내용";
 /* The message to show for an open task. The placeholder is the client advisor. */
 "task-details.open-task.message" = "이 업무는 %1$@에 할당되었습니다.";
-/* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
-"task-details.task-due-date.value.in-coming-days.title" = "%i일 내에";
 /* TThe subtitle for the empty view in the tasks scene */
 "tasks.empty.subtitle" = "업무가 없는 것 같습니다";
 /* The title for the empty view in the tasks scene */

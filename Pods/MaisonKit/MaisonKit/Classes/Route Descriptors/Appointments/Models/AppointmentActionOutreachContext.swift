@@ -10,4 +10,6 @@ public enum AppointmentActionOutreachContext {
     case book
     /// Cancel an appointment
     case cancel
+    /// Edit an appointment. The associated value is the original appointment data we had before editing.
+    case edit(previousData: AppointmentDetailsDisplayable)
 }

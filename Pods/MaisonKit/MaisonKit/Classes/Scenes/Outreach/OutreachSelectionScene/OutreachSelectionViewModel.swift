@@ -24,7 +24,7 @@ final class OutreachSelectionViewModel: ObservableObject {
     private let phoneLine: PhoneLine
 
     private var cancellables = Set<AnyCancellable>()
-    private let outreachHandler = OutreachPublisherHandler.shared
+    private let outreachHandler = OutreachPublisherHandler()
 
     @Published private(set) var outreachChannels: ResultState<OutreachSelectionDisplayable, ErrorDisplayable> = .waiting
 

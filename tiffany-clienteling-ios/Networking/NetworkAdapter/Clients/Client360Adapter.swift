@@ -92,7 +92,7 @@ extension NetworkAdapter: Client360Adapter {
                 if let header = result.value, header.unassigned == true {
                     actions.append(.addToAddressBook(clientID: clientId))
                 }
-                if Features.manager.isEnabled(.bookAnAppointment) {
+                if Features.manager.isEnabled(.appointments) {
                     actions.append(.bookAppointmentAction(clientID: clientId))
                 }
                 return actions

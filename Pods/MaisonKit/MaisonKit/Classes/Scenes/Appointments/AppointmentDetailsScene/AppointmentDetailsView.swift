@@ -1,16 +1,14 @@
-// Copyright © 2022 LVMH. All rights reserved.
+//  Copyright © 2023 LVMH. All rights reserved.
 
 import SwiftUI
 import StylableSwiftUI
 import MaisonKitUI
 
-struct AppointmentDetailsFormView: View {
+struct AppointmentDetailsView: View {
 
     private enum Labels {
         static let appointmentCancelled = MKLocalizedString("appointment-details.appointment-cancelled.description",
                                                             comment: "The banner description showing after the appointment has been cancelled")
-        static let cancelAppointmentButtonLabel = MKLocalizedString("appointment-details.appointment-cancelled.button.label",
-                                                                    comment: "The title of a red button in the detail of an appointment that cancel the appointment when tapped")
         static let didAttendAppointmentButtonLabel = MKLocalizedString("appointment-details.appointment-attended.button.label",
                                                                        comment: "The title of a button in the detail of an appointment that set the appointment as attended")
         static let didNotAttendAppointmentButtonLabel = MKLocalizedString("appointment-details.appointment-not-attended.button.label",
@@ -19,13 +17,9 @@ struct AppointmentDetailsFormView: View {
                                                                comment: "Text to show under the attendance button in appointment details")
     }
 
-    private enum AccessibilityIdentifiers {
-        static let cancelButton = "cancel_appointment"
-    }
+    @ObservedObject private var viewModel: AppointmentDetailsViewModel
 
-    @ObservedObject private var viewModel: AppointmentDetailsFormViewModel
-
-    init(viewModel: AppointmentDetailsFormViewModel) {
+    init(viewModel: AppointmentDetailsViewModel) {
         self.viewModel = viewModel
     }
 
@@ -34,8 +28,8 @@ struct AppointmentDetailsFormView: View {
             .accessibilityIdentifier("details_container")
             .withNoticeText(text: self.viewModel.isCancelled ? Labels.appointmentCancelled : nil,
                             variant: "alert")
-            .withNoticeText(text: self.viewModel.attendanceText,
-                            variant: self.viewModel.attendanceAlertVariant)
+            .withNoticeText(text: self.viewModel.showAttendanceBanner ? self.viewModel.displayable.value?.attendanceText : nil,
+                            variant: self.viewModel.displayable.value?.attendanceAlertVariant)
             .alert(alertContext: self.$viewModel.alertContext)
             .withFloatingActionView(fabContent: self.buildBottomButton)
     }
@@ -44,7 +38,7 @@ struct AppointmentDetailsFormView: View {
     private func buildBottomButton() -> some View {
         if self.viewModel.displayable.isSuccess && self.viewModel.isCancellable {
             self.buildCancelButton()
-        } else if self.viewModel.shouldShowAttendanceSelection {
+        } else if self.viewModel.showAttendanceSelection {
             self.buildAttendanceView()
         }
     }
@@ -61,47 +55,59 @@ struct AppointmentDetailsFormView: View {
     private func buildAttendanceButtons() -> some View {
         HStack {
             Button(title: Labels.didNotAttendAppointmentButtonLabel,
-                   isLoading: self.viewModel.isLoading,
+                   isLoading: self.viewModel.attendanceLoading == .didNotAttend,
                    expandHorizontally: true,
                    action: self.viewModel.presentAppointmentAttendanceAlert)
             .buttonStyle(.secondary)
+            .disabled(self.viewModel.attendanceLoading == .didAttend || self.viewModel.attendanceLoading == .done)
+
             Button(title: Labels.didAttendAppointmentButtonLabel,
-                   isLoading: self.viewModel.isLoading,
-                   expandHorizontally: true) {
+                   isLoading: self.viewModel.attendanceLoading == .didAttend,
+                   expandHorizontally: true,
+                   action: {
                 self.viewModel.setAppointmentAttendance(true)
-            }
+            })
             .buttonStyle(.primary)
+            .disabled(self.viewModel.attendanceLoading == .didNotAttend || self.viewModel.attendanceLoading == .done)
         }
         .padding(.horizontal)
     }
 
     @ViewBuilder
     private func buildCancelButton() -> some View {
-        Button(title: Labels.cancelAppointmentButtonLabel,
-               isLoading: self.viewModel.isCancelling,
-               expandHorizontally: true,
-               action: self.viewModel.didTapCancelButton)
-        .buttonStyle(.alert)
-        .accessibilityIdentifier(AccessibilityIdentifiers.cancelButton)
-        .padding()
+        AppointmentCancelButton(isCancelling: self.viewModel.isCancelling,
+                                didTap: self.viewModel.didTapCancelButton)
     }
 }
 
 private extension AppointmentDetailsDisplayable {
-    static var loadingDisplayable: AppointmentDetailsDisplayable {
-        AppointmentDetailsDisplayable(
-            id: UUID().uuidString,
-            clientID: UUID().uuidString,
-            clientName: "Sarah Materazzo",
-            advisor: SelectedAvatar(id: UUID().uuidString, name: "Steven Smith", imageURL: nil),
-            store: SelectionListItem(id: UUID().uuidString, title: "The appointment store"),
-            type: SelectionListItem(id: UUID().uuidString, title: "The appointment type"),
-            service: SelectionListItem(id: UUID().uuidString, title: "The service"),
-            date: DateAndSlot(date: Date(), slot: CalendarSlot(id: UUID().uuidString, startTime: Date(), endTime: Date())),
-            notes: "The client is interested into the newesst collection, wants to buy a present for a relative.",
-            isEditable: true,
-            isCancellable: false,
-            isCancelled: false,
-            attendance: .notStarted)
+
+    enum Labels {
+        static let didNotAttendBannerText = MKLocalizedString("appointment-details.appointment-not-attended.description",
+                                                              comment: "The description in the banner if the client has not attended the appointment")
+        static let didAttendBannerText = MKLocalizedString("appointment-details.appointment.attended.description",
+                                                           comment: "The description in the banner if the client has attended the appointment")
+    }
+
+    var attendanceText: String? {
+        switch self.attendance {
+        case .didAttend:
+            return Labels.didAttendBannerText
+        case .didNotAttend:
+            return Labels.didNotAttendBannerText
+        default:
+            return nil
+        }
+    }
+
+    var attendanceAlertVariant: String? {
+        switch self.attendance {
+        case .didAttend:
+            return "success"
+        case .didNotAttend:
+            return "alert"
+        default:
+            return nil
+        }
     }
 }

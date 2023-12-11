@@ -27,15 +27,22 @@ final class TaskDetailsViewController: StylableViewController<TaskDetailsView> {
         super.viewDidLoad()
         self.title = Labels.title
         self.viewModel.fetchTask()
-        self.viewModel.$canReopen
-            .sink { [weak self] canReopen in
+        self.viewModel.$loading.combineLatest(self.viewModel.$canReopen)
+            .sink { [weak self] loadingStatus, canReopen in
                 guard let self else { return }
-                if canReopen {
-                    self.setRightBarButtonItem(self.viewModel.loading == .open ? .loading : NavigationButton(title: .text(Labels.reopenButtonTitle),
-                                                                                                             accessibilityIdentifier: "reopen_task",
-                                                                                                             action: self.viewModel.reopenTask))
-                } else {
+
+                guard canReopen else {
                     self.setRightBarButtonItems([NavigationButton]())
+                    return
+                }
+
+                switch loadingStatus {
+                case .open:
+                    self.setRightBarButtonItem(.loading)
+                case .close, .complete, .none:
+                    self.setRightBarButtonItem(NavigationButton(title: .text(Labels.reopenButtonTitle),
+                                                                accessibilityIdentifier: "reopen_task",
+                                                                action: self.viewModel.reopenTask))
                 }
             }.store(in: &self.cancellables)
     }

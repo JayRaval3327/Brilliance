@@ -32,6 +32,8 @@ public extension NotificationCenterItem {
                                                                     comment: "The title for the notification that tells the user an appointment THIS WEEK was cancelled by another user. The first placeholder is the week day and the second is time of the appointment.")
         static let futureAppointmentCancelled = MKLocalizedString("notification-center.items.appointment-future-cancelled-other-user.title",
                                                                   comment: "The title for the notification that tells the user an appointment IN THE FUTURE was cancelled by another user. The first placeholder is the week day and the second is time of the appointment.")
+        static let appointmentAttendanceTitleFormat = MKLocalizedString("notification-center.items.appointment-attendance.title",
+                                                                        comment: "The title for the notification that tells the user to record the attendance of a client to an appointment. The first placeholder is the name of the client, the second one is the time of the appointment and the third one is the date of the appointment")
     }
     // swiftlint:enable line_length
 
@@ -154,10 +156,10 @@ public extension NotificationCenterItem {
     ///   - id: the notification ID. This is a stable, unique identifier for this notification.
     ///   This should not be the ID of a model like a transaction ID or a client ID since it will be used to uniquely identify this
     ///   notification in a list of notifications.
-    ///   - clientName: The name of the client that has been assigned to this user.
-    ///   - appointmentID: The ID of the appointment..
-    ///   - appointmentDate: The date of the appointment.
-    ///   - date: The date of the notification.
+    ///   - clientName: The name of the client that should attend the appointment
+    ///   - appointmentID: The ID of the appointment.
+    ///   - appointmentDate: The date the appointment is meant to start at.
+    ///   - date: The date the notification was created.
     ///   - isRead: Whether the notification has been read or not.
     /// - Returns: A new `NotificationCenterItem` fully configured and translated.
     static func oneToManyAppointmentStartingSoon(id: String,
@@ -194,6 +196,34 @@ public extension NotificationCenterItem {
                                       action: .routeDescriptorProvider(routeDescriptorFactory: { _ in
             return AppointmentDetailsRouteDescriptor(appointmentID: appointmentID)
         }, preferredPresentationStyle: .push))
+    }
+
+    /// Creates a new `NotificationCenterItem` that  represents a notification to ask the user to confirm whether a user attended an appointment.
+    /// - Parameters:
+    ///   - id: the notification ID. This is a stable, unique identifier for this notification.
+    ///   This should not be the ID of a model like a transaction ID or a client ID since it will be used to uniquely identify this
+    ///   notification in a list of notifications.
+    ///   - clientName: The name of the client that should attend the appointment
+    ///   - appointmentID: The ID of the appointment.
+    ///   - appointmentDate: The date the appointment is meant to start at
+    ///   - date: The date the notification was created at
+    ///   - isRead: Whether the notification has been read
+    /// - Returns: A new `NotificationCenterItem` fully configured and translated.
+    static func appointmentAttendance(id: String,
+                                      clientName: String,
+                                      appointmentID: String,
+                                      appointmentDate: Date,
+                                      date: Date,
+                                      isRead: Bool) -> NotificationCenterItem {
+        let time = DateFormatter.timeOnlyFormatter.string(from: appointmentDate)
+        let dateString = DateFormatter.medium.string(from: appointmentDate)
+        let title = String(format: Labels.appointmentAttendanceTitleFormat, clientName, time, dateString)
+        return Self.createAppointmentNotificationCenterItem(id: id,
+                                                            title: title,
+                                                            clientName: clientName,
+                                                            appointmentID: appointmentID,
+                                                            date: date,
+                                                            isRead: isRead)
     }
     // swiftlint:enable function_parameter_count
 }

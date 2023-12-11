@@ -36,24 +36,11 @@ struct LocalizationBundleManager {
     }
 
     private func buildDestinationURL(container: URL) -> URL? {
-        if #available(iOS 16.0, *) {
-            return container.appending(path: Constants.bundleName)
-        } else {
-            var components = URLComponents(url: container, resolvingAgainstBaseURL: false)
-            var path = components?.path
-            path = (path ?? "") + Constants.bundleName
-            components?.path = path ?? ""
-            return components?.url
-        }
+        return container.appending(path: Constants.bundleName)
     }
 
     private func copyBundle(from source: URL, to destination: URL) throws {
-        let path: String
-        if #available(iOS 16, *) {
-            path = destination.path()
-        } else {
-            path = destination.path
-        }
+        let path = destination.path()
         if self.fileManager.fileExists(atPath: path) {
             try self.fileManager.removeItem(at: destination)
         }

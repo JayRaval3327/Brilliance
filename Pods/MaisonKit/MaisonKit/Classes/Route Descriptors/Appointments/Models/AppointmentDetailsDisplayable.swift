@@ -11,7 +11,7 @@ public struct AppointmentDetailsDisplayable {
     public let clientID: String
     /// The client name this appointment is booked for
     public let clientName: String
-    /// The associated advisor informations
+    /// The associated advisor informations. If the advisor is `nil`,  The value displayed in the the advisor filed will be `Unassigned`.
     public let advisor: SelectedAvatar?
     /// The store this appointment is associated for
     public let store: SelectionListItem

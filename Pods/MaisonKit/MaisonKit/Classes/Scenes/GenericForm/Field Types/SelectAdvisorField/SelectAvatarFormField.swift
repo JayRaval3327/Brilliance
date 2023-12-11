@@ -15,6 +15,7 @@ struct SelectAvatarFormField<Object>: View {
     private let pickerNoteSubtitle: String
     private let stylistSection: StylistIdentifier?
     private let options: [SelectedAvatar]
+    private let selectFirstAvatar: Bool
     private let validator: Validation<SelectedAvatar?>?
     private let keyPath: WritableKeyPath<Object, SelectedAvatar?>
     private let onTap: (ActionType) -> Void
@@ -31,6 +32,7 @@ struct SelectAvatarFormField<Object>: View {
          pickerNoteSubtitle: String,
          stylistSection: StylistIdentifier?,
          options: [SelectedAvatar],
+         selectFirstAvatar: Bool,
          validator: Validation<SelectedAvatar?>?,
          error: Binding<GenericForm.FieldError?>,
          onTap: @escaping (ActionType) -> Void,
@@ -43,6 +45,7 @@ struct SelectAvatarFormField<Object>: View {
         self.pickerNoteSubtitle = pickerNoteSubtitle
         self.stylistSection = stylistSection
         self.options = options
+        self.selectFirstAvatar = selectFirstAvatar
         self.validator = validator
         self._error = error
         self.onTap = onTap
@@ -98,7 +101,7 @@ struct SelectAvatarFormField<Object>: View {
                                         noteSubtitle: self.pickerNoteSubtitle,
                                         stylistSection: self.stylistSection,
                                         data: self.options,
-                                        selectedAvatar: self.selectedAvatar,
+                                        selectedAvatar: self.selectedAvatar ?? (self.selectFirstAvatar ? self.options.first : nil),
                                         onDismiss: { controller in
                                             onApply.onDone?(controller)
                                         },
