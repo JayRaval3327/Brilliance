@@ -428,3 +428,11 @@
 "opportunities.toolbar.filter.title" = "Filter";
 
 "opportunities.toolbar.matched-opportunities.title" = "%d Matched";
+
+"opportunities-filter.toolbar.matched-opportunities.title" = "%d Matches Found";
+
+"opprtunity-filter.alert.reset-confirmation.button.title" = "Reset";
+
+"opprtunity-filter.alert.reset-confirmation.title" = "Reset Filters";
+
+"opprtunity-filter.alert.reset-confirmation.message" = "Are you sure you want to reset filters?";

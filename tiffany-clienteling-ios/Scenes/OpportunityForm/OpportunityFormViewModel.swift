@@ -43,11 +43,11 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private enum Labels {
         static let alertConfirmationDeleteButtonTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.button.title",
-                                                                          comment: "Title for button when deleting a preference")
+                                                                          comment: "Title for button when deleting a opportunity")
         static let alertConfirmationDeleteTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.title",
-                                                                    comment: "Title for the alert when deleting a preference")
+                                                                    comment: "Title for the alert when deleting a opportunity")
         static let alertConfirmationDeleteMessage = MKLocalizedString("opprtunity-details.alert.delete-confirmation.message",
-                                                                      comment: "Message for the alert when deleting a preference")
+                                                                      comment: "Message for the alert when deleting a opportunity")
         static let opportunityDeleteFailText = MKLocalizedString("opprtunity.delete.fail", comment: "Text to show when the product deletion fails")
         static let opportunityCreateFailText = MKLocalizedString("opprtunity.create.fail", comment: "Text to show when the opportunity creation fails")
     }

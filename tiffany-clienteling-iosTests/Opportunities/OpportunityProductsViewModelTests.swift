@@ -12,6 +12,10 @@ import MaisonKit
 @testable import tiffany_clienteling_ios
 
 final class StubOpportunityProductsAdapter: OpportunitiesAdapter {
+    func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<tiffany_clienteling_ios.OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        fatalError()
+    }
+    
     func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         fatalError()
     }

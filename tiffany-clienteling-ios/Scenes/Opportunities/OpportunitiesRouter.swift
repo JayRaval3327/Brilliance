@@ -57,7 +57,7 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
         let scene = OpportunitiesFilterScene(filterData: form) { filterData, controller in
             onDone(filterData)
             controller.dismiss(animated: true)
-        } cancel: { controller in
+        } onCancel: { controller in
             controller.dismiss(animated: true)
         }
         let controller = self.factory.createViewController(scene)

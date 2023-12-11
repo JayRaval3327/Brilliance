@@ -12,11 +12,23 @@ final class OpportunitiesFilterViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private let router: OpportunitiesFilterRouter
     private let onDone: (AnyFormData) -> Void
-    private let onCancel: () -> Void
+    private let onCancel: () -> Void?
+    
+    @Published var alertContext: AlertContext?
+    
+    private enum Labels {
+        static let alertConfirmationResetButtonTitle = MKLocalizedString("opprtunity-filter.alert.reset-confirmation.button.title",
+                                                                          comment: "Title for button when reseting filters")
+        static let alertConfirmationResetTitle = MKLocalizedString("opprtunity-filter.alert.reset-confirmation.title",
+                                                                    comment: "Title for the alert when reseting filters")
+        static let alertConfirmationResetMessage = MKLocalizedString("opprtunity-filter.alert.reset-confirmation.message",
+                                                                      comment: "Message for the alert when reseting filters")
+    }
     
     init(router: OpportunitiesFilterRouter, 
          filterForm: DynamicFormDisplayable,
-         onDone: @escaping (AnyFormData?) -> Void, onCancel: @escaping () -> Void) {
+         onDone: @escaping (AnyFormData?) -> Void,
+         onCancel: @escaping () -> Void?) {
         self.router = router
         self.onDone = onDone
         self.onCancel = onCancel
@@ -29,6 +41,18 @@ final class OpportunitiesFilterViewModel: GenericForm.ViewModel<AnyFormData> {
     
     func logViewAnalytics() {
         Analytics.log(OpportunitiesFilterViewedEvent())
+    }
+    
+    func didTapResetFilters() {
+        let secondaryButton = AlertContext.Button(
+            title: Labels.alertConfirmationResetButtonTitle,
+            style: .destructive { [weak self] in self?.onDone(.init(data: [:])) }
+        )
+        self.alertContext = AlertContext(
+            title: Labels.alertConfirmationResetTitle,
+            message: Labels.alertConfirmationResetMessage,
+            secondaryButton: secondaryButton
+        )
     }
     
     func didTapCancel() {

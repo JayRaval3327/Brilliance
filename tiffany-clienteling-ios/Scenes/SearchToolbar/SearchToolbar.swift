@@ -35,4 +35,3 @@ struct SearchToolbar<Content: View>: View {
         }, variant: .search)
     }
 }
-
