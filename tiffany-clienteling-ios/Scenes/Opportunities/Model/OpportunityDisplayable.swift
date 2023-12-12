@@ -32,32 +32,35 @@ struct OpportunitiesDisplayable {
 
 struct OpportunityDisplayable: Identifiable {
     let id: String
-    let tag: TagFactory?
+    let tag: String?
     let amount: String
     let name: String
-    let clientName: String?
+    let client: Client?
     let type: String?
-    
+    let quickActions: [MenuAction]
+
     init(id: String,
-         tag: TagFactory? = nil,
+         tag: String? = nil,
          amount: String,
          name: String,
-         clientName: String? = nil,
-         type: String? = nil) {
+         client: Client? = nil,
+         type: String? = nil,
+         quickActions: [MenuAction] = []) {
         self.id = id
         self.tag = tag
         self.amount = amount
         self.name = name
-        self.clientName = clientName
+        self.client = client
         self.type = type
+        self.quickActions = quickActions
     }
 }
 
 extension Array where Element == OpportunityDisplayable {
     static var loading: Self {
-        return (1...6).map { _ in
+        return (1...12).map { _ in
             OpportunityDisplayable(id: UUID().uuidString,
-                                   tag: TagFactory(title: "Loading", style: .secondary),
+                                   tag: "Loading",
                                    amount: "123",
                                    name: "Opportunity")
         }
@@ -67,9 +70,10 @@ extension Array where Element == OpportunityDisplayable {
 extension OpportunityDisplayable {
     init(from model: Opportunity) {
         self.init(id: model.id,
+                  tag: model.tag,
                   amount: model.priceString ?? "",
                   name: model.name ?? "",
-                  clientName: model.clientName,
+                  client: model.clientName.map { .init(id: UUID().uuidString, name: $0) },
                   type: model.type)
     }
 }

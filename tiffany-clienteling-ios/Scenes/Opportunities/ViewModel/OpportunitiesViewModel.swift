@@ -86,6 +86,10 @@ final class OpportunitiesViewModel: ObservableObject {
         }
     }
     
+    func didSelectContextMenuItem(action: ActionType) {
+        self.handleActionType(action: action)
+    }
+    
     private func fetchClientOpprtunities() {
         let stream = self.adapter.getOpportunities(selectedFilters: self.filterData?.data,
                                                    selectedSort: self.selectedSort)
@@ -121,4 +125,8 @@ private extension DynamicFormDisplayable {
             .filter { !$1.isEmpty }
         return filters.isEmpty ? nil : "\(filters.count)"
     }
+}
+
+extension OpportunitiesViewModel: ActionHandlerViewModel {
+    var actionHandlingRouter: ActionScenePresenterRouter { return self.router }
 }

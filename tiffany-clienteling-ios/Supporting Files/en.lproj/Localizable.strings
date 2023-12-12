@@ -366,6 +366,30 @@
 "template-selection.empty.subtitle" = "template-selection.empty.subtitle";
 /* Empty view title when there are no templates */
 "template-selection.empty.title" = "template-selection.empty.title";
+/* The title to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.title" = "There are no appointments to show";
+/* subtitle to show when preferences and notes are empty */
+"client360.notes-and-preferences.empty.subtitle" = "There are no preferences in this section. If you want, you may add some.";
+/* The title of time field in timeline client event */
+"timeline-client-event.fields.time.title" = "Time";
+/* The timespan subtitle */
+"client-list.subtitle.timespan" = "Timespan";
+/* Title For Total Price */
+"opportunity.product.details.total.price.title" = "Total Price";
+/* Title for the transactions screen */
+"client360.transactions.title" = "Transaction Details";
+/* Error to return when the interaction type is not supported */
+"Unsupported interaction type" = "Unsupported interaction type";
+/* The title for the appointments widget */
+"home.widgets.appointments.title" = "Upcoming";
+/* Text to show when the opportunity was updated successfully */
+"opprtunity.update.success" = "Updated opportunity successfully";
+/* Text to show when the preference was updated successfully */
+"client360.notes-and-preferences.update.success" = "Updated preference successfully";
+/* The heading subtitle to show above the page */
+"outreach.template-selection.heading.subtitle" = "Using a template is optional";
+/* The title for the news widget */
+"home.widgets.news.title" = "What's New in Brilliance?";
 /* Dark mode title */
 "theme.appearance.dark" = "Dark";
 /* Light mode title */
@@ -374,6 +398,10 @@
 "theme.appearance.system" = "System default";
 /* The placeholder of comment field in timeline client event */
 "timeline-client-event.fields.comment.placeholder" = "Write your comment here";
+/* The heading title to show above the message form view */
+"outreach.message.heading.title" = "Write your message";
+/* the alert yes button to show when presenting an alert */
+"alert-presenter.yes-button.title" = "Yes";
 /* The title of comment field in timeline client event */
 "timeline-client-event.fields.comment.title" = "Comment";
 /* The title of date field in timeline client event */
@@ -396,6 +424,52 @@
 "widgets.kpi.buttons.retry.label" = "Retry";
 /* The subtitle to show when there is no data in the kpi widget */
 "widgets.kpis.empty.subtitle" = "You have no stats currently";
+/* The title for the KPI widget */
+"home.widgets.kpis.title" = "Your last %@ days activity";
+/* The title for the timeline items that are upcoming */
+"Upcoming" = "Upcoming";
+/* Title for appointment form service field */
+"appointment-form.field.service.title" = "appointment-form.field.service.title";
+/* The toolbar title for showing the upcoming appointments count in the main appointments screen */
+"appointments-screen.timeline.toolbar.title" = "appointments-screen.timeline.toolbar.title";
+/* Title of the create dynamic list button */
+"client-list.create-dynamic-list.button.title" = "client-list.create-dynamic-list.button.title";
+/* Title of the create list button */
+"client-list.create-list.button.title" = "client-list.create-list.button.title";
+/* Title of the create static list button */
+"client-list.create-static-list.button.title" = "client-list.create-static-list.button.title";
+/* The message to show when the list is still being generated */
+"client-list.header.description.being-generated" = "This client list is still being generated";
+/* The title of the client 360 action for additional information */
+"client360.actions.additional-information.title" = "Client Details";
+/* The title of the notes and preferences button in the client 360 menu */
+"client360.actions.notes-and-preferences.title" = "client360.actions.notes-and-preferences.title";
+/* Title for the toast shown when deleting a preference fails */
+"client360.notes-and-preferences.form.delete.toast.error.title" = "Failed to delete preference";
+/* Title for the toast shown when saving a preference fails */
+"client360.notes-and-preferences.form.save.toast.error.title" = "Failed to update or save preference";
+/* Title for the client 360 notes and preferences subview navigation bar */
+"client360.notes-and-preferences.navigationBar.title" = "client360.notes-and-preferences.navigationBar.title";
+/* Title for the important date filter type */
+"client360.timeline.filters.important-date.title" = "Special Date";
+/* The title to show when the purchases are empty */
+"jewelry-box.empty-purchases.title" = "No purchases to show";
+/* The title to show when the stats are empty */
+"jewelry-box.empty-stats.title" = "Jewelry Box Data is currently empty";
+/* The text to show on the sort button in jewelry box */
+"jewelry-box.toolbar.filter.title" = "Filter";
+/* The cancel button title of the opportunity products page */
+"opportunity.product.navigationBar.trailing.cancel.title" = "Cancel";
+/* The place holder of the select reason instruction text */
+"outreach.reasons.placeholder" = "Select Reason";
+/* The add button title of the product details page when viewing a product of an opportunity */
+"product-details.navigationBar.trailing.add.title" = "Add";
+/* The title of the product details page when viewing a product of an opportunity */
+"product-details.title" = "Product Details";
+/* Text to show when the sku search fails */
+"product.sku.search.fail" = "Product Not Found";
+
+"opportunity.menu.client360.title" = "View Client Profile";
 /* The title to show when there is no data in the kpi widget */
 "widgets.kpis.empty.title" = "No KPIs to show";
 /* Retry button label of the news widget */

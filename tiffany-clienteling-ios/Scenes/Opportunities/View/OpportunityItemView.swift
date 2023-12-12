@@ -8,6 +8,7 @@
 import SwiftUI
 import StylableSwiftUI
 import MaisonKit
+import MaisonKitUI
 
 struct OpportunityItemView: View {
     private let clientOpportunity: OpportunityDisplayable
@@ -20,6 +21,7 @@ struct OpportunityItemView: View {
         static let iconWidth: CGFloat = 20
         static let iconHeight: CGFloat = 20
         static let padding: CGFloat = 5
+        static let indicatorSize: CGFloat = 7
     }
     
     private enum Labels {
@@ -40,7 +42,7 @@ struct OpportunityItemView: View {
                     .style("title")
                 
                 if let tag = clientOpportunity.tag {
-                    tag.makeView().eraseToAnyView()
+                    Tag(title: tag).tagStyle(.secondary)
                 }
                 Spacer()
                 MaisonKitImage(source: .styledImage(identifier: "icon-right"))
@@ -65,10 +67,26 @@ struct OpportunityItemView: View {
 
     @ViewBuilder
     private func buildClientNameView() -> some View {
-        if let client = clientOpportunity.clientName {
-            LabeledValueView(values: [LabeledValue(label: Labels.clientNameLabel, value: client)])
-                .style("info-label")
+        if let client = clientOpportunity.client {
+            HStack(spacing: 5) {
+                self.buildIndicator()
+                
+                LabeledValueView(values: [LabeledValue(label: Labels.clientNameLabel, value: client.name)])
+                    .style("info-label")
+            }
         }
+    }
+    
+    @ViewBuilder
+    private func buildIndicator() -> some View {
+        StylableGroup(StylistIdentifier.buildFullIdentifier(
+            for: "contactable",
+            variant: nil)) {
+                Rectangle()
+                    .fill(.clear)
+                    .frame(width: Constants.indicatorSize, height: Constants.indicatorSize)
+                    .style("background")
+            }
     }
 }
 

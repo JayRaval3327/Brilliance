@@ -123,16 +123,18 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     @MainActor
     func fetchDynamicForm() async {
-        let stream = self.adapter.getOpportunityForm(for: self.clientId, withOpportunityID: self.opportunityID)
+        let stream = self.adapter.getOpportunityEditForm(withOpportunityID: self.opportunityID)
+            .handleEvents(receiveSubscription: { [weak self] _ in
+                self?.page = .loading(nil)
+            })
             .mapErrorToResult { .failure(ErrorDisplayable($0)) }
             .values
-        self.page = .loading(nil)
-        if let genericFormData {
-            self.page = .found(genericFormData.page)
-            self.data.value = genericFormData.data
-            self.rules = genericFormData.rules
-            return
-        }
+//        if let genericFormData {
+//            self.page = .found(genericFormData.page)
+//            self.data.value = genericFormData.data
+//            self.rules = genericFormData.rules
+//            return
+//        }
         for await result in stream {
             switch result {
             case .success(let displayable):
