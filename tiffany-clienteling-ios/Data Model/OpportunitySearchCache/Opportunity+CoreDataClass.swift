@@ -20,6 +20,7 @@ public final class Opportunity: NSManagedObject, Identifiable {
         self.priceString = ""
         self.type = ""
         self.name = ""
+        self.tag = ""
         self.dateAdded = .now
     }
 
@@ -27,6 +28,7 @@ public final class Opportunity: NSManagedObject, Identifiable {
         self.name = opportunity.name
         self.id = opportunity.id
         self.type = opportunity.type
+        self.tag = opportunity.tag
         self.priceString = opportunity.amount
         self.clientName = opportunity.clientName
         self.dateAdded = .now
