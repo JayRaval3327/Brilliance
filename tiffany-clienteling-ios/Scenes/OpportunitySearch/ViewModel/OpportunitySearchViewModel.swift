@@ -53,12 +53,8 @@ final class OpportunitySearchViewModel: ObservableObject {
         self.$searchText
             .dropFirst() // We don't care about the initial value
             .removeDuplicates()  // We don't want to search duplicate values
-            .handleEvents(receiveOutput: { [weak self] text in
-                guard text.isEmpty || text.count >= Constants.minimumNumberOfCharacters else {
-                    self?.noticeText = String(format: Labels.minimumNumberOfCharactersText, Constants.minimumNumberOfCharacters)
-                    return
-                }
-                self?.noticeText = nil
+            .handleEvents(receiveOutput: { [weak self] in
+                self?.setNoticeMessageIfNecessary(text: $0)
             })
             .debounce(for: .milliseconds(500), scheduler: DispatchQueue.main) // If user is still typing don't search yet
             .handleEvents(receiveOutput: { [weak self] _ in // Start loading
@@ -74,7 +70,15 @@ final class OpportunitySearchViewModel: ObservableObject {
             .assign(to: &self.$opportunities)
 
     }
-    
+
+    private func setNoticeMessageIfNecessary(text: String) {
+        guard text.isEmpty || text.count >= Constants.minimumNumberOfCharacters else {
+            self.noticeText = String(format: Labels.minimumNumberOfCharactersText, Constants.minimumNumberOfCharacters)
+            return
+        }
+        self.noticeText = nil
+    }
+
     func didTapOpportunity(_ id: OpportunityDisplayable.ID) {
         self.router.presentOpportunityDetails(opportunityID: id, didDeleteOpportunity: { [weak self] in
             self?.removeFromRecentSearches(id: id)
