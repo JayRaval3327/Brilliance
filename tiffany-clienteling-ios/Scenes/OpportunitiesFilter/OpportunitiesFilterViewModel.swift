@@ -11,6 +11,7 @@ import MaisonKit
 final class OpportunitiesFilterViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private let router: OpportunitiesFilterRouter
+    @Published private(set) var resultCount = 0
     private let onDone: (AnyFormData) -> Void
     private let onCancel: () -> Void?
     
@@ -27,9 +28,11 @@ final class OpportunitiesFilterViewModel: GenericForm.ViewModel<AnyFormData> {
     
     init(router: OpportunitiesFilterRouter, 
          filterForm: DynamicFormDisplayable,
+         resultCount: Int = 0,
          onDone: @escaping (AnyFormData?) -> Void,
          onCancel: @escaping () -> Void?) {
         self.router = router
+        self.resultCount = resultCount
         self.onDone = onDone
         self.onCancel = onCancel
         super.init(page: filterForm.page,

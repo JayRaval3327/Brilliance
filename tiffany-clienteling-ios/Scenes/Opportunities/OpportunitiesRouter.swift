@@ -12,7 +12,7 @@ protocol OpportunitiesRouter {
     func presentOpportunityDetailsScreen(clientId: String?, opportunityId: String, onDelete: @escaping (Bool) -> Void)
     func presentOpportunityProducts(opportunityID: String, products: [ProductOpportunityDisplayable], onDone: @escaping () -> Void)
 //    func presentOpportunitiesFilterScreen(filterData: OpportunitiesFilterData?, onDone: @escaping (OpportunitiesFilterData?) -> Void)
-    func presentFiltersForm(form: DynamicFormDisplayable, onDone: @escaping (AnyFormData?) -> Void)
+    func presentFiltersForm(form: DynamicFormDisplayable, resultCount: Int?, onDone: @escaping (AnyFormData?) -> Void)
 }
 
 final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
@@ -53,8 +53,8 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
         self.presentModally(controller, animated: true, completion: nil)
     }
     
-    func presentFiltersForm(form: DynamicFormDisplayable, onDone: @escaping (AnyFormData?) -> Void) {
-        let scene = OpportunitiesFilterScene(filterData: form) { filterData, controller in
+    func presentFiltersForm(form: DynamicFormDisplayable, resultCount: Int?, onDone: @escaping (AnyFormData?) -> Void) {
+        let scene = OpportunitiesFilterScene(filterData: form, resultCount: resultCount) { filterData, controller in
             onDone(filterData)
             controller.dismiss(animated: true)
         } onCancel: { controller in

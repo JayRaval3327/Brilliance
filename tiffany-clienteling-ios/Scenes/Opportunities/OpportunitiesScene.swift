@@ -7,7 +7,7 @@
 import MaisonKit
 
 struct OpportunitiesScene: Scene {
-
+    
     private let clientId: String?
     
     init(clientId: String? = nil) {
@@ -17,12 +17,15 @@ struct OpportunitiesScene: Scene {
     func createViewController() -> OpportunitiesViewController {
         return OpportunitiesViewController()
     }
-
+    
     @MainActor
     func configure(controller: OpportunitiesViewController,
                    using factory: SceneFactory) {
         let router = DefaultOpportunitiesRouter(controller: controller, factory: factory)
-        let viewModel = OpportunitiesViewModel(router: router, clientId: self.clientId)
-        controller.viewModel = viewModel
+        controller.viewModel = OpportunitiesViewModel(router: router, clientId: self.clientId)
+        let opportunitiesSearchController = factory.createViewController(OpportunitySearchScene())
+        let searchController = factory.createSearchController(searchResultsController: opportunitiesSearchController)
+        searchController.searchResultsUpdater = opportunitiesSearchController
+        controller.searchController = searchController
     }
 }

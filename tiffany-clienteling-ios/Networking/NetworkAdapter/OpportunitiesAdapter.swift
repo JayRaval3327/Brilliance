@@ -10,8 +10,9 @@ import MaisonKit
 import Combine
 import MaisonKitUI
 
+typealias OpportunitiesResultPublisher = AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error>
+
 protocol OpportunitiesAdapter {
-    func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error>
     func getOpportunities(selectedFilters: AnyFormData?, selectedSort: SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, ErrorDisplayable>, Error>
     func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
     func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
@@ -20,23 +21,10 @@ protocol OpportunitiesAdapter {
     func fetchOpportunityProducts(for opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error>
     func deleteOpportunity(for opportunityID: String, withClientID clientID: String?) -> Future<Void, ErrorDisplayable>
     func updateOpportunities(for clientID: String?)
+    func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher
 }
 
 extension NetworkAdapter: OpportunitiesAdapter {
-    func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        self.fetchClientOpportunities(for: nil)
-            .map { result in
-                return result.map { opportunities in
-                    let filterData = OpportunitiesFilterData()
-                    let page = filterData.getFilterPageAnyFormData()
-                    let data = selectedFilters ?? AnyFormData(data: [:])
-                    return OpportunitiesDisplayable(opportunities: opportunities,
-                                                    selectedSortValue: selectedSort,
-                                                    filterForm: DynamicFormDisplayable(page: page, data: data))
-                }
-            }
-            .eraseToAnyPublisher()
-    }
     
     private enum Constant {
         static let selectedClientKey = "selectedClient"
@@ -46,23 +34,44 @@ extension NetworkAdapter: OpportunitiesAdapter {
         static let clientNameFieldTitle = MKLocalizedString("opportunity.form-field.client-name.title", comment: "Title for the client name field in the form")
     }
     
+    func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        self.updateclientOpportunities(for: nil, selectedFilters: selectedFilters)
+            .mapToResultViewModel { result in
+                switch result {
+                case .success(let opportunity):
+                    let filterData = OpportunitiesFilterData()
+                    let data = selectedFilters ?? AnyFormData(data: [:])
+                    
+                    if let sections = opportunity.filters {
+                        let filterPage = GenericForm.Page(id: UUID().uuidString, sections: sections.map(GenericForm.Section.init))
+                        return OpportunitiesDisplayable(opportunities: opportunity.opportunities.map(OpportunityDisplayable.init),
+                                                        selectedSortValue: selectedSort,
+                                                        filterForm: DynamicFormDisplayable(page: filterPage, data: data))
+                    }
+                    
+                    return OpportunitiesDisplayable(opportunities: opportunity.opportunities.map(OpportunityDisplayable.init),
+                                                    selectedSortValue: selectedSort,
+                                                    filterForm: DynamicFormDisplayable(page: filterData.getFilterPageAnyFormData(), data: data))
+                case .failure(let failure):
+                    throw failure
+                }
+            }
+            .eraseToAnyPublisher()
+    }
+    
+    func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher {
+        return self.networking.opportunityControllerFindOpportunities(text: searchText, sort: nil, filters: nil)
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { response in
+                return response.data.result.opportunities.map { OpportunityDisplayable(from: $0) }
+            }
+    }
+    
     func updateOpportunities(for clientID: String?) {
         if let clientID {
             self.updateClientTimeline(for: clientID)
         }
         self.updateclientOpportunities(for: nil)
-    }
-    
-    func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error> {
-        return self.updateclientOpportunities(for: clientID)
-            .mapToResultViewModel { result in
-                switch result {
-                case .success(let opportunity):
-                    return opportunity.opportunities.map(OpportunityDisplayable.init)
-                case .failure(let failure):
-                    throw failure
-                }
-            }
     }
     
     func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
@@ -77,17 +86,17 @@ extension NetworkAdapter: OpportunitiesAdapter {
                     var genericPage = GenericForm.Page(page: page)
                     
                     if clientID == nil, opportunityId == nil {
-                            genericPage.insertField(
-                                withField: .selectClient(
-                                    id: Constant.selectedClientKey,
-                                    title: Labels.clientNameFieldTitle,
-                                    placeholder: Labels.clientNameFieldTitle,
-                                    validator: .required,
-                                    keyPath: \AnyFormData.clientName
-                                ),
-                                at: 0
-                            )
-                        }
+                        genericPage.insertField(
+                            withField: .selectClient(
+                                id: Constant.selectedClientKey,
+                                title: Labels.clientNameFieldTitle,
+                                placeholder: Labels.clientNameFieldTitle,
+                                validator: .required,
+                                keyPath: \AnyFormData.clientName
+                            ),
+                            at: 0
+                        )
+                    }
                     return [genericPage]
                 }()
                 return AnyFormWizardDisplayable(
@@ -179,18 +188,33 @@ extension NetworkAdapter: OpportunitiesAdapter {
         .unwrapDefaultSuccessResponse()
         .eraseToAnyPublisher()
     }
-    
+
     @discardableResult
-    private func updateclientOpportunities(for clientID: String?) -> AnyPublisher<Result<ClientOpportunities, ErrorDisplayable>, Never> {
-        if let clientID {
-            let publisher = self.networking
-                .clientControllerFindOpportunitiesOne(clientId: clientID)
-                .unwrapDefaultSuccessResponse()
-                .map { $0.data.result }
-            return self.clientOpportunitiesStore.update(objectID: clientID, from: publisher)
-        }
+    private func updateclientOpportunities(for clientID: String?, 
+                                           selectedFilters: MaisonKit.AnyFormData? = nil,
+                                           selectedSort: MaisonKit.SelectedSortValue? = nil) -> AnyPublisher<Result<ClientOpportunities, ErrorDisplayable>, Never> {
+        
+        let jsonFilters: JSON? = {
+            guard let selectedFilters else { return nil }
+            let changes = ResourceFieldChange.createChanges(from: selectedFilters.data, removeIfEmpty: true)
+            let dictionary = changes.reduce(into: [String: Any]()) { dict, fieldChange in
+                guard let fieldValue = fieldChange.value else { return }
+                switch fieldValue {
+                case .bool(let wrapped):
+                    dict[fieldChange.fieldId] = wrapped
+                case .double(let wrapped):
+                    dict[fieldChange.fieldId] = wrapped
+                case .string(let wrapped):
+                    dict[fieldChange.fieldId] = wrapped
+                case .stringArray(let wrapped):
+                    dict[fieldChange.fieldId] = wrapped
+                }
+            }
+            return JSON(dictionary)
+        }()
+        
         let publisher = self.networking
-            .opportunityControllerFindOpportunities()
+            .opportunityControllerFindOpportunities(text: nil, sort: nil, filters: jsonFilters)
             .unwrapDefaultSuccessResponse()
             .map { $0.data.result }
         return self.clientOpportunitiesStore.update(objectID: "", from: publisher)
@@ -206,7 +230,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
         
         return self.clientOpportunityProductsStore.update(objectID: opportunityID, from: publisher)
     }
-
+    
     private enum FieldID {
         static let accountNameId = "accountNameId"
     }
@@ -293,7 +317,7 @@ extension OpportunityDisplayable {
 
 extension Optional where Wrapped == Price {
     func toString(with formatter: NumberFormatter? = nil) -> String {
-       return self.map { CurrencyConvertable(from: $0).toString(with: formatter) } ?? Localization.Strings.notAvailable
+        return self.map { CurrencyConvertable(from: $0).toString(with: formatter) } ?? Localization.Strings.notAvailable
     }
 }
 

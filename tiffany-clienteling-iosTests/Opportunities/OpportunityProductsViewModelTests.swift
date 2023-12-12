@@ -12,6 +12,10 @@ import MaisonKit
 @testable import tiffany_clienteling_ios
 
 final class StubOpportunityProductsAdapter: OpportunitiesAdapter {
+    func searchOpportunities(searchText: String) -> tiffany_clienteling_ios.OpportunitiesResultPublisher {
+        fatalError()
+    }
+    
     func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<tiffany_clienteling_ios.OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         fatalError()
     }
@@ -59,10 +63,10 @@ final class StubOpportunityProductsAdapter: OpportunitiesAdapter {
 
 final class OpportunityProductsViewModelTests: XCTestCase {
 
-    var adapter: StubOpportunityProductsAdapter!
+    var adapter: StubOpportunitiesAdapter!
     var cancellables = Set<AnyCancellable>()
     override func setUpWithError() throws {
-        self.adapter = StubOpportunityProductsAdapter()
+        self.adapter = StubOpportunitiesAdapter()
         let dependencies = DependencyResolver {
             Module { self.adapter as OpportunitiesAdapter }
         }

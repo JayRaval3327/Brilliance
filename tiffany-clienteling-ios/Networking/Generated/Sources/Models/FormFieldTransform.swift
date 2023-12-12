@@ -11,6 +11,7 @@ struct FormFieldTransform: Codable, Equatable {
     /// The type of transform action
     enum FormFieldTransformType: String, Codable, Equatable, CaseIterable {
         case katakanaToRomanji = "KatakanaToRomanji"
+        case hangulToLatin = "HangulToLatin"
     }
 
     /// The Id of the field which triggers the transform action

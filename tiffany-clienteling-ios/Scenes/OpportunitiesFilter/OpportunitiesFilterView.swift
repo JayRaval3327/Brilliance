@@ -8,6 +8,7 @@
 import SwiftUI
 import MaisonKit
 import MaisonKitUI
+import StylableSwiftUI
 
 struct OpportunitiesFilterView: View {
 
@@ -16,6 +17,8 @@ struct OpportunitiesFilterView: View {
     enum Labels {
         static let resultCount = MKLocalizedString("opportunities-filter.toolbar.matched-opportunities.title",
                                                    comment: "The text to show in the opportunity list with the number of opportunities matching the criteria")
+        static let clearFilterTitle = MKLocalizedString("opportunities-filter.toolbar.clear-filters.title",
+                                                        comment: "")
     }
 
     init(viewModel: OpportunitiesFilterViewModel) {
@@ -25,24 +28,30 @@ struct OpportunitiesFilterView: View {
     var body: some View {
         VStack {
             GenericForm.FormView(viewModel: viewModel)
-            buidToolbar(resultCount: 1284)
+                .addStyledRowDivider()
+            buidToolbar(resultCount: self.viewModel.resultCount)
         }.alert(alertContext: self.$viewModel.alertContext)
     }
     
     @ViewBuilder
-    func buidToolbar(resultCount: Int?) -> some View {
+    func buidToolbar(resultCount: Int) -> some View {
         Toolbar(content: {
             HStack {
-                Button(action: {
-                    self.viewModel.didTapResetFilters()
-                }, label: {
-                    Text("Clear Filters")
-                })
+                StylableGroup("button-icon-left") {
+                    Button(action: {
+                        self.viewModel.didTapResetFilters()
+                    }, label: {
+                        Text(verbatim: Labels.clearFilterTitle)
+                            .style("title")
+                    })
+                }
                 
                 Spacer()
-                
-                if let count = resultCount {
-                    Text(String(format: Labels.resultCount, count))
+                StylableGroup("button-icon-right") {
+                    if resultCount != 0 {
+                        Text(String(format: Labels.resultCount, resultCount))
+                            .style("title")
+                    }
                 }
             }
             .padding(.horizontal)

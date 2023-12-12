@@ -38,7 +38,7 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     func presentNewOpportunityForm() {
-        self.router.presentCreateNewOpportunityScreen(clientId: clientId) {[weak self] opportunityID in
+        self.router.presentCreateNewOpportunityScreen(clientId: clientId) { [weak self] opportunityID in
             guard let self = self else { return }
             if let opportunityID {
                 self.fetchClientOpprtunities()
@@ -61,7 +61,7 @@ final class OpportunitiesViewModel: ObservableObject {
     
     func didTapFilter() {
         guard let filterData else { return }
-        self.router.presentFiltersForm(form: filterData) { [weak self] selectedFilters in
+        self.router.presentFiltersForm(form: filterData, resultCount: opportunities.value?.count ?? 0 ) { [weak self] selectedFilters in
             self?.filterData = .init(page: filterData.page,
                                      rules: filterData.rules,
                                      data: selectedFilters ?? filterData.data)
