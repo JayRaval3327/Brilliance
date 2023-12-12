@@ -2303,7 +2303,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FormSchema2"
+                  "$ref": "#/components/schemas/FormSchema"
                 }
               }
             }
@@ -2348,7 +2348,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FormSchema2"
+                  "$ref": "#/components/schemas/FormSchema"
                 }
               }
             }
@@ -2789,7 +2789,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FormSchema2"
+                  "$ref": "#/components/schemas/FormSchema"
                 }
               }
             }
@@ -2843,7 +2843,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FormSchema2"
+                  "$ref": "#/components/schemas/FormSchema"
                 }
               }
             }
@@ -10730,7 +10730,7 @@
             }
           },
           "transform": {
-            "$ref": "#/components/schemas/FormFieldTransform2"
+            "$ref": "#/components/schemas/FormFieldTransform"
           }
         },
         "required": [
@@ -12564,92 +12564,6 @@
           "members"
         ]
       },
-      "FormSchema1": {
-        "type": "object",
-        "properties": {
-          "pages": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FormSchemaPage1"
-            }
-          }
-        },
-        "required": [
-          "pages"
-        ]
-      },
-      "FormSchemaPage1": {
-        "type": "object",
-        "properties": {
-          "pageId": {
-            "type": "integer",
-            "description": "Integer representing the page ID, can be useful for navigation"
-          },
-          "pageTitle": {
-            "type": "string",
-            "description": "Translation key representing the form page title"
-          },
-          "pageSubtitle": {
-            "type": "string",
-            "description": "Translation key representing the form page subtitle"
-          },
-          "pageDisclaimer": {
-            "type": "object",
-            "$ref": "#/components/schemas/FormSchemaDisclaimer1",
-            "description": "Disclaimer message like info or alert referring to the page content"
-          },
-          "skippable": {
-            "type": "boolean",
-            "description": "Inform if a page is skippable, meaning that all the fields on this page are optional or already pre-populated."
-          },
-          "sections": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FormSchemaSection"
-            }
-          }
-        },
-        "required": [
-          "pageId",
-          "sections"
-        ]
-      },
-      "FormSchemaDisclaimer1": {
-        "type": "object",
-        "properties": {
-          "titleTranslationKey": {
-            "type": "string",
-            "description": "Title of the disclaimer"
-          },
-          "subtitleTranslationKey": {
-            "type": "string",
-            "description": "Subtitle of the disclaimer"
-          }
-        },
-        "required": [
-          "subtitleTranslationKey"
-        ]
-      },
-      "FormFieldTransform1": {
-        "type": "object",
-        "properties": {
-          "sourceFieldId": {
-            "type": "string",
-            "description": "The Id of the field which triggers the transform action"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "KatakanaToRomanji"
-            ],
-            "description": "The type of transform action"
-          }
-        },
-        "required": [
-          "sourceFieldId",
-          "type"
-        ]
-      },
       "AvailableSort": {
         "type": "object",
         "properties": {
@@ -13537,92 +13451,6 @@
       },
       "FiltersQueryParam": {
         "type": "string"
-      },
-      "FormSchema2": {
-        "type": "object",
-        "properties": {
-          "pages": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FormSchemaPage2"
-            }
-          }
-        },
-        "required": [
-          "pages"
-        ]
-      },
-      "FormSchemaPage2": {
-        "type": "object",
-        "properties": {
-          "pageId": {
-            "type": "integer",
-            "description": "Integer representing the page ID, can be useful for navigation"
-          },
-          "pageTitle": {
-            "type": "string",
-            "description": "Translation key representing the form page title"
-          },
-          "pageSubtitle": {
-            "type": "string",
-            "description": "Translation key representing the form page subtitle"
-          },
-          "pageDisclaimer": {
-            "type": "object",
-            "$ref": "#/components/schemas/FormSchemaDisclaimer2",
-            "description": "Disclaimer message like info or alert referring to the page content"
-          },
-          "skippable": {
-            "type": "boolean",
-            "description": "Inform if a page is skippable, meaning that all the fields on this page are optional or already pre-populated."
-          },
-          "sections": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FormSchemaSection"
-            }
-          }
-        },
-        "required": [
-          "pageId",
-          "sections"
-        ]
-      },
-      "FormSchemaDisclaimer2": {
-        "type": "object",
-        "properties": {
-          "titleTranslationKey": {
-            "type": "string",
-            "description": "Title of the disclaimer"
-          },
-          "subtitleTranslationKey": {
-            "type": "string",
-            "description": "Subtitle of the disclaimer"
-          }
-        },
-        "required": [
-          "subtitleTranslationKey"
-        ]
-      },
-      "FormFieldTransform2": {
-        "type": "object",
-        "properties": {
-          "sourceFieldId": {
-            "type": "string",
-            "description": "The Id of the field which triggers the transform action"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "KatakanaToRomanji"
-            ],
-            "description": "The type of transform action"
-          }
-        },
-        "required": [
-          "sourceFieldId",
-          "type"
-        ]
       },
       "RegistrationTokenResponse": {
         "title": "RegistrationTokenResponse",
