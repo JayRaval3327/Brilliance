@@ -13,31 +13,40 @@ import MaisonKit
 struct OpportunityCard: View {
     let opportunity: OpportunityDisplayable
     var body: some View {
-        StylableGroup("opportunity-card") {
+        StylableGroup("opportunities") {
             VStack(alignment: .leading) {
                 Text.title(verbatim: self.opportunity.name)
                     .stackWithAccessory(if: true)
-                self.createTagView()
                 HStack {
-                    Text.body(verbatim: self.opportunity.clientName ?? "")
-                    
+                    self.createTagView()
+                    Info(icon: .styledImage(identifier: "icon-expired"), value: "01/12/2023")
+                }
+                self.buildClientNameView()
+                HStack {
+                    AssetsGroupView(assets: opportunity.images.map { .image(source: .url($0)) }, blockSize: 25)
+                    Text.body(verbatim: "\(opportunity.images.count) products")
                 }
             }
-          
-            .style("background")
             .padding()
-            .background {
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(Color.clear)
-                    .shadow(radius: 10)
-            }
+            .style("background")
         }
     }
     @ViewBuilder
-    func createTagView() -> some View {
+    private func createTagView() -> some View {
         if let tag = self.opportunity.tag {
             let view = tag.makeView()
             AnyView(erasing: view)
+        }
+    }
+    @ViewBuilder
+    private func buildClientNameView() -> some View {
+        HStack {
+            Indicator(contentType: .color(.init(hex: "#6A9A0B")), size: 7)
+            Text.body(verbatim: self.opportunity.clientName ?? "")
+            Indicator(contentType: .color(.black),
+                      size: 4)
+                .padding(.top, 3)
+            Text.body(verbatim: self.opportunity.type ?? "")
         }
     }
 }
@@ -46,10 +55,16 @@ struct OpportunityCard_Previews: PreviewProvider {
     static var previews: some View {
         let opportunity = OpportunityDisplayable(
             id: "",
-            tag: TagFactory(title: "High Jewelry"),
-            amount: "",
+            tag: TagFactory(title: "Intent to purchase"),
+            amount: "100.00$",
             name: "Birthday Gifts",
-            clientName: "Jane Adams"
+            clientName: "Jane Adams",
+            type: "High Jewelry",
+            images: [
+                URL(string: "https://picsum.photos/200/300")!,
+                URL(string: "https://picsum.photos/200/300")!, 
+                URL(string: "https://picsum.photos/200/300")!
+            ]
         )
         OpportunityCard(opportunity: opportunity)
             .environmentObject(Stylist.create())

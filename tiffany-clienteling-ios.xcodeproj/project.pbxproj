@@ -951,6 +951,7 @@
 		F2B010422AFBE2ED001523DA /* Appointments+TimelineEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B010412AFBE2ED001523DA /* Appointments+TimelineEntry.swift */; };
 		F2B010442AFBE4BF001523DA /* AppointmentDetailsDisplayable+AppointmentEventDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B010432AFBE4BF001523DA /* AppointmentDetailsDisplayable+AppointmentEventDetail.swift */; };
 		F2B56AF52AF7FE07006A751C /* homepage_loading.json in Resources */ = {isa = PBXBuildFile; fileRef = F2B56AF42AF7FE07006A751C /* homepage_loading.json */; };
+		F2B5BFEB2B2899DD002FB836 /* AssetGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B5BFEA2B2899DD002FB836 /* AssetGroup.swift */; };
 		F2BC3CF3910206F9CC68ECBA /* GetAppointmentsV2AppointmentsTimeslotsOperationResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E9F37FBA2F9E42265F45CC /* GetAppointmentsV2AppointmentsTimeslotsOperationResponse.swift */; };
 		F2C0DB022A444D2300C89661 /* JewelryBoxDisplayable+LoadingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C0DB012A444D2300C89661 /* JewelryBoxDisplayable+LoadingState.swift */; };
 		F2C626792A40B0A3000215D0 /* LoadableClientListStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C626782A40B0A3000215D0 /* LoadableClientListStore.swift */; };
@@ -2624,6 +2625,7 @@
 		F2B010412AFBE2ED001523DA /* Appointments+TimelineEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Appointments+TimelineEntry.swift"; sourceTree = "<group>"; };
 		F2B010432AFBE4BF001523DA /* AppointmentDetailsDisplayable+AppointmentEventDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppointmentDetailsDisplayable+AppointmentEventDetail.swift"; sourceTree = "<group>"; };
 		F2B56AF42AF7FE07006A751C /* homepage_loading.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = homepage_loading.json; sourceTree = "<group>"; };
+		F2B5BFEA2B2899DD002FB836 /* AssetGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetGroup.swift; sourceTree = "<group>"; };
 		F2C0DB012A444D2300C89661 /* JewelryBoxDisplayable+LoadingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JewelryBoxDisplayable+LoadingState.swift"; sourceTree = "<group>"; };
 		F2C626782A40B0A3000215D0 /* LoadableClientListStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadableClientListStore.swift; sourceTree = "<group>"; };
 		F2C6267A2A40B12C000215D0 /* ClientListSections+LoadingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClientListSections+LoadingState.swift"; sourceTree = "<group>"; };
@@ -4261,6 +4263,7 @@
 			children = (
 				93B212C22A6EBCFC00FADC18 /* OpportunityItemView.swift */,
 				F25B2A0B2B28756A00B8854F /* OpportunityCard.swift */,
+				F2B5BFEA2B2899DD002FB836 /* AssetGroup.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -6349,6 +6352,7 @@
 				80A6861253D3E3741F19966C /* TransactionsControllerFindOne.swift in Sources */,
 				422CDC6407CAF396A0DA77F6 /* GetAppointmentsV2AppointmentsTimeslots.swift in Sources */,
 				C0F7326A33381353991B0710 /* ClientsControllerCreateClient.swift in Sources */,
+				F2B5BFEB2B2899DD002FB836 /* AssetGroup.swift in Sources */,
 				86C93C364E891A9E696C9A8C /* GetAppointmentsV1AppointmentsTopics.swift in Sources */,
 				7E95A08166A1D83498D33086 /* PreferencesControllerGetFormSchemaByResourceId.swift in Sources */,
 				9CEE6569B67151AED3D7BD6A /* SubscriptionControllerFind.swift in Sources */,
