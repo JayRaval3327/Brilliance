@@ -55,6 +55,7 @@ struct OpportunitySearchView: View {
             }
             .frame(maxHeight: .infinity, alignment: .top)
             .alert(alertContext: self.$viewModel.alertContext)
+            .withNoticeText(text: self.viewModel.noticeText)
     }
     
     private func buildOpportunityList(opportunities: [OpportunityDisplayable]) -> some View {

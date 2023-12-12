@@ -26,8 +26,11 @@ protocol OpportunitiesAdapter {
 
 extension NetworkAdapter: OpportunitiesAdapter {
     func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher {
-//        Fail(error: NotImplementedError()).eraseToAnyPublisher()
-        return self.fetchClientOpportunities(for: nil)
+        return self.networking.opportunityControllerFindOpportunities(text: searchText, sort: nil, filters: nil)
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { response in
+                return response.data.result.opportunities.map { OpportunityDisplayable(from: $0) }
+            }
     }
     
     private enum Constant {
@@ -182,7 +185,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
             return self.clientOpportunitiesStore.update(objectID: clientID, from: publisher)
         }
         let publisher = self.networking
-            .opportunityControllerFindOpportunities()
+            .opportunityControllerFindOpportunities(text: nil, sort: nil, filters: nil)
             .unwrapDefaultSuccessResponse()
             .map { $0.data.result }
         return self.clientOpportunitiesStore.update(objectID: "", from: publisher)

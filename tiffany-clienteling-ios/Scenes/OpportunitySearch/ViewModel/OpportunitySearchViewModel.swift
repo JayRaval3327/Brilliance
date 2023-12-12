@@ -18,6 +18,8 @@ private enum Labels {
                                                                comment: "The title for the alert when clearing recent opportunity searches")
     static let alertConfirmationClearMessage = MKLocalizedString("opportunities.search.recently-searched.alert.clear-confirmation.message",
                                                                  comment: "Message for the alert when clearing recent opportunity searches")
+    static let minimumNumberOfCharactersText = MKLocalizedString("client-search.required-query-length.error.title",
+                                                                 comment: "Error message when text searched doesn't have required length")
 }
 
 final class OpportunitySearchViewModel: ObservableObject {
@@ -29,13 +31,18 @@ final class OpportunitySearchViewModel: ObservableObject {
         category: String(describing: OpportunitySearchViewModel.self)
     )
     
-    @Published var searchText: String = ""
     @Published private(set) var opportunities: ResultState<[OpportunityDisplayable], ErrorDisplayable> = .waiting
+    @Published private(set) var noticeText: String?
+    @Published var searchText: String = ""
     @Published var alertContext: AlertContext?
     @Inject private var adapter: OpportunitiesAdapter
     
     private let router: OpportunitySearchRouter
     private let recentSearchPerformer: RecentSearchesPerformer<Opportunity>
+    
+    private enum Constants {
+        static let minimumNumberOfCharacters = 2
+    }
     
     init(router: OpportunitySearchRouter) {
         self.router = router
@@ -46,7 +53,14 @@ final class OpportunitySearchViewModel: ObservableObject {
         self.$searchText
             .dropFirst() // We don't care about the initial value
             .removeDuplicates()  // We don't want to search duplicate values
-            .debounce(for: .milliseconds(250), scheduler: DispatchQueue.main) // If user is still typing don't search yet
+            .handleEvents(receiveOutput: { [weak self] text in
+                guard text.isEmpty || text.count >= Constants.minimumNumberOfCharacters else {
+                    self?.noticeText = String(format: Labels.minimumNumberOfCharactersText, Constants.minimumNumberOfCharacters)
+                    return
+                }
+                self?.noticeText = nil
+            })
+            .debounce(for: .milliseconds(500), scheduler: DispatchQueue.main) // If user is still typing don't search yet
             .handleEvents(receiveOutput: { [weak self] _ in // Start loading
                 self?.opportunities = .loading(self?.opportunities.value)
             })
@@ -97,7 +111,7 @@ final class OpportunitySearchViewModel: ObservableObject {
     
     private func buildNetworkRequestIfNecessary(text: String) -> PipelinePublisher {
         // Decide if we want to make a request or not
-        if text.isEmpty {
+        if text.count < Constants.minimumNumberOfCharacters {
             return Just(.waiting).eraseToAnyPublisher()
         } else {
             return self.adapter.searchOpportunities(searchText: text)

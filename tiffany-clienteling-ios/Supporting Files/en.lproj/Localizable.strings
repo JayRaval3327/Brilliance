@@ -191,7 +191,7 @@
 /* product details sku title */
 "opportunities.product.sku" = "SKU";
 /* Placeholder for the search bar while searching for clients */
-"opportunities.search.navigationBar.search.placeholder" = "Search by Title, Name, ECM or SKU";
+"opportunities.search.navigationBar.search.placeholder" = "Search by Name, Client, ECM or SKU";
 /* Title for button when clearing recent opportunity searches */
 "opportunities.search.recently-searched.alert.clear-confirmation.button.title" = "Clear";
 /* Message for the alert when clearing recent opportunity searches */
@@ -247,7 +247,7 @@
 /* the quantity of products title */
 "opportunity.products.title.quantity" = "Products (%d)";
 /* The title to show when there are no opportunities in the search result */
-"opportunity.search.empty.title" = "opportunity.search.empty.title";
+"opportunity.search.empty.title" = "Search has yielded no results";
 /* Title of the add product button */
 "opprtunity-details.add.product.button.title" = "Add";
 /* Title for button when deleting an opportunity */
