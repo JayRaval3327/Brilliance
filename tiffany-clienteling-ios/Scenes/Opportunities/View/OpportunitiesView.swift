@@ -1,4 +1,4 @@
-// 
+//
 //  OpportunitiesView.swift
 //  tiffany-clienteling-ios
 //
@@ -61,9 +61,12 @@ struct OpportunitiesView: View {
         },
                label: {
             OpportunityItemView(clientOpportunity: opportunity)
-                .contentShape(Rectangle())
-                .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            .frame(maxWidth: .infinity, alignment: .leading)
         })
+        .contextMenu(actions: opportunity.quickActions) { actionType in
+            self.viewModel.didSelectContextMenuItem(action: actionType)
+        }
     }
     
     private func getEmptyAttributeItemsViewModel() -> AuxiliaryViewModel {

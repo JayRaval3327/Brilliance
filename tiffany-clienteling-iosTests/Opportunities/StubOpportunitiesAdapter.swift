@@ -11,8 +11,12 @@ import MaisonKit
 import Combine
 
 final class StubOpportunitiesAdapter: OpportunitiesAdapter {
+    
+    func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
+        fatalError()
+    }
 
-    func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+    func getOpportunityEditForm(withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
         fatalError()
     }
     

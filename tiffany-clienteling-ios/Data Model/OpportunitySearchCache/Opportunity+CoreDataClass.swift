@@ -30,7 +30,7 @@ public final class Opportunity: NSManagedObject, Identifiable {
         self.type = opportunity.type
         self.tag = opportunity.tag
         self.priceString = opportunity.amount
-        self.clientName = opportunity.clientName
+        self.clientName = opportunity.client?.name
         self.dateAdded = .now
     }
 }

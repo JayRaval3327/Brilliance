@@ -107,7 +107,7 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private func fetchDynamicForm() {
         self.task = Task { @MainActor in
-            let stream = self.adapter.getOpportunityForm(for: self.clientId, withOpportunityID: self.opportunityId)
+            let stream = self.adapter.getOpportunityDetailsForm(opportunityID: self.opportunityId)
                 .mapErrorToResult { .failure(ErrorDisplayable($0)) }
                 .values
             self.page = .loading(nil)

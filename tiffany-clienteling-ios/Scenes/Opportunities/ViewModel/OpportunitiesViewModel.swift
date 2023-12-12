@@ -14,7 +14,7 @@ final class OpportunitiesViewModel: ObservableObject {
     
     @Published private(set) var clientOpportunities: ResultState<[OpportunityDisplayable], ErrorDisplayable> = .waiting
     
-    private let router: OpportunitiesRouter
+    let router: OpportunitiesRouter
     private let clientId: String?
     @Inject private var adapter: OpportunitiesAdapter
     
@@ -53,6 +53,10 @@ final class OpportunitiesViewModel: ObservableObject {
         }
     }
     
+    func didTapClient(clientID: String) {
+        self.router.pushToClient360(clientID: clientID)
+    }
+    
     func getOpportunities() {
         self.fetchClientOpprtunities()
     }
@@ -68,6 +72,10 @@ final class OpportunitiesViewModel: ObservableObject {
                 ToastView.show(text: Labels.deleteSuccessText, style: .success)
             }
         }
+    }
+    
+    func didSelectContextMenuItem(action: ActionType) {
+        self.handleActionType(action: action)
     }
     
     private func fetchClientOpprtunities() {
@@ -86,4 +94,8 @@ final class OpportunitiesViewModel: ObservableObject {
     deinit {
         self.task?.cancel()
     }
+}
+
+extension OpportunitiesViewModel: ActionHandlerViewModel {
+    var actionHandlingRouter: ActionScenePresenterRouter { return self.router }
 }

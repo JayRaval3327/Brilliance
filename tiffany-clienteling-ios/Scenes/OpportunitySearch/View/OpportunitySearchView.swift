@@ -108,10 +108,13 @@ struct OpportunitySearchView_Previews: PreviewProvider {
         func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID, didDeleteOpportunity: @escaping () -> Void) {}
     }
     class PreviewAdapter: OpportunitiesAdapter {
-        func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
             fatalError()
         }
         
+        func getOpportunityEditForm(withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
+            fatalError()
+        }
         func fetchClientOpportunities(for clientID: String?) -> OpportunitiesResultPublisher {
             fatalError()
         }

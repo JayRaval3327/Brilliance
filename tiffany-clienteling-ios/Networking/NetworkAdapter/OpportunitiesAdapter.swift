@@ -14,7 +14,8 @@ typealias OpportunitiesResultPublisher = AnyPublisher<Result<[OpportunityDisplay
 
 protocol OpportunitiesAdapter {
     func fetchClientOpportunities(for clientID: String?) -> OpportunitiesResultPublisher
-    func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
+    func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
+    func getOpportunityEditForm(withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
     func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
     func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, ErrorDisplayable>, Error>
     func upsertProductsToOpportunity(for opportunityID: String, withProducts products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
@@ -59,30 +60,41 @@ extension NetworkAdapter: OpportunitiesAdapter {
                 }
             }
     }
-    
-    func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
-        self.buildSchemaPublisher(for: opportunityId)
+
+    func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
+        self.buildSchemaPublisher(for: opportunityID)
             .mapToResultViewModel { schema in
-                
+                let pages: [GenericForm.Page<AnyFormData>] = {
+                    guard let page = schema.pages.first else { return [] }
+                    var genericPage = GenericForm.Page(page: page)
+                    if let clientID = self.extractClientID(from: page) {
+                        genericPage.replaceField(withID: FieldID.accountNameId,
+                                                 with: self.getClient360Field(clientID: clientID))
+                    }
+                    return [genericPage]
+                }()
+                return AnyFormWizardDisplayable(
+                    structure: GenericForm.Structure(pages: pages,
+                                                     rules: .create(schema: schema)),
+                    data: AnyFormData(data: schema.formFieldsAsDynamicData)
+                )
+            }
+    }
+    
+    func getOpportunityEditForm(withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
+        self.buildSchemaPublisher(for: opportunityId)
+            .mapToResultViewModel { [weak self] schema in
+                guard let self else { throw ErrorDisplayable.emptyResult }
                 let pages: [GenericForm.Page<AnyFormData>] = {
                     guard let page = schema.pages.first else {
                         return []
                     }
-                    
                     var genericPage = GenericForm.Page(page: page)
-                    
-                    if clientID == nil, opportunityId == nil {
-                            genericPage.insertField(
-                                withField: .selectClient(
-                                    id: Constant.selectedClientKey,
-                                    title: Labels.clientNameFieldTitle,
-                                    placeholder: Labels.clientNameFieldTitle,
-                                    validator: .required,
-                                    keyPath: \AnyFormData.clientName
-                                ),
-                                at: 0
-                            )
-                        }
+                    if opportunityId == nil {
+                        /// means we are creating a new opportunity and we need to select a client
+                        /// if it is an existing opportunity we can't change the client.
+                        genericPage.insertField(withField: self.getClientSelectionField(), at: 0)
+                    }
                     return [genericPage]
                 }()
                 return AnyFormWizardDisplayable(
@@ -203,7 +215,38 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
 
     private enum FieldID {
+        static let accountId = "accountId"
         static let accountNameId = "accountNameId"
+    }
+    
+    private func getClient360Field(clientID: String) -> GenericForm.Field<AnyFormData> {
+        let action = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
+            Client360RouteDescriptor(clientID: clientID)
+        }, preferredPresentationStyle: .push)
+        
+        return .actionText(id: "client",
+                           title: Labels.clientNameFieldTitle,
+                           actionType: action,
+                           keyPath: \AnyFormData.accountNameId)
+    }
+    
+    private func getClientSelectionField() -> GenericForm.Field<AnyFormData> {
+        return .selectClient(
+            id: Constant.selectedClientKey,
+            title: Labels.clientNameFieldTitle,
+            placeholder: Labels.clientNameFieldTitle,
+            validator: .required,
+            keyPath: \AnyFormData.clientName
+        )
+    }
+    
+    private func extractClientID(from page: FormSchemaPage) -> String? {
+        if let section = page.sections.first,
+           let index = section.fields.firstIndex(where: { $0.fieldId == FieldID.accountId }),
+           case let .formFieldTextValue(formFieldTextValue) = section.fields[index].value {
+            return formFieldTextValue.value
+        }
+        return nil
     }
 }
 
@@ -277,12 +320,31 @@ extension ProductOpportunityDisplayable {
 
 extension OpportunityDisplayable {
     init(from opportunity: ClientOpportunity) {
+        var menuActions: [MenuAction] = []
+        if let client = opportunity.client {
+            menuActions.append(.outreachMenuAction(clientId: client.id))
+            menuActions.append(.client360Action(clientID: client.id))
+        }
+        
         self.init(id: opportunity.id,
                   tag: MKLocalizedStringOptional(opportunity.stageName, comment: ""),
                   amount: opportunity.amount.toString(),
                   name: opportunity.name,
-                  clientName: opportunity.client?.name,
-                  type: MKLocalizedStringOptional(opportunity.type, comment: ""))
+                  client: opportunity.client,
+                  type: MKLocalizedStringOptional(opportunity.type, comment: ""),
+                  quickActions: menuActions)
+    }
+}
+
+extension MenuAction {
+    static func client360Action(clientID: String) -> MenuAction {
+        let title = MKLocalizedString("opportunity.menu.client360.title",
+                                      comment: "The title of the opportunities button in the client 360 menu")
+        return MenuAction(localizedTitle: title,
+                          imageIdentifier: "icon-eye-open",
+                          preferredPresentationStyle: .push) { _ in
+            Client360RouteDescriptor(clientID: clientID)
+        }
     }
 }
 
@@ -294,4 +356,16 @@ extension Optional where Wrapped == Price {
 
 extension GenericForm.Field.Rule where Object == AnyFormData {
     static let alwaysDisable: Self = .disable(if: { _, _ in true })
+}
+
+extension MenuAction {
+    static func notesAndPreferencesAction_(clientId: String) -> MenuAction {
+        let title = MKLocalizedString("client360.actions.notes-and-preferences.title",
+                                      comment: "The title of the notes and preferences button in the client 360 menu")
+        
+        return MenuAction(localizedTitle: title,
+                          imageIdentifier: "pulldown_icon-notes") { _ in
+            NotesAndPreferencesScene(clientId: clientId)
+        }
+    }
 }
