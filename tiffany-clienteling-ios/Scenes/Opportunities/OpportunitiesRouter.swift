@@ -7,14 +7,14 @@
 
 import MaisonKit
 
-protocol OpportunitiesRouter {
+protocol OpportunitiesRouter: ActionScenePresenterRouter {
     func presentCreateNewOpportunityScreen(clientId: String?, onDone: @escaping (String?) -> Void)
     func presentOpportunityDetailsScreen(clientId: String?, opportunityId: String, onDelete: @escaping (Bool) -> Void)
     func presentOpportunityProducts(opportunityID: String, products: [ProductOpportunityDisplayable], onDone: @escaping () -> Void)
     func pushToClient360(clientID: String)
 }
 
-final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
+final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter, DefaultActionScenePresenterRouter {
     
     func presentCreateNewOpportunityScreen(clientId: String?,
                                            onDone: @escaping (String?) -> Void) {

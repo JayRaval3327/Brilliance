@@ -14,7 +14,7 @@ final class OpportunitiesViewModel: ObservableObject {
     
     @Published private(set) var clientOpportunities: ResultState<[OpportunityDisplayable], ErrorDisplayable> = .waiting
     
-    private let router: OpportunitiesRouter
+    let router: OpportunitiesRouter
     private let clientId: String?
     @Inject private var adapter: OpportunitiesAdapter
     
@@ -74,6 +74,10 @@ final class OpportunitiesViewModel: ObservableObject {
         }
     }
     
+    func didSelectContextMenuItem(action: ActionType) {
+        self.handleActionType(action: action)
+    }
+    
     private func fetchClientOpprtunities() {
         self.clientOpportunities = .loading(self.clientOpportunities.value)
         self.task = Task { @MainActor in
@@ -90,4 +94,8 @@ final class OpportunitiesViewModel: ObservableObject {
     deinit {
         self.task?.cancel()
     }
+}
+
+extension OpportunitiesViewModel: ActionHandlerViewModel {
+    var actionHandlingRouter: ActionScenePresenterRouter { return self.router }
 }

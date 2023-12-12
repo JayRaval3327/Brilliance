@@ -388,3 +388,5 @@
 "product-details.title" = "Product Details";
 /* Text to show when the sku search fails */
 "product.sku.search.fail" = "Product Not Found";
+
+"opportunity.menu.client360.title" = "View Client Profile";

@@ -16,19 +16,22 @@ struct OpportunityDisplayable: Identifiable {
     let name: String
     let client: Client?
     let type: String?
+    let quickActions: [MenuAction]
 
     init(id: String,
          tag: TagFactory? = nil,
          amount: String,
          name: String,
          client: Client? = nil,
-         type: String? = nil) {
+         type: String? = nil,
+         quickActions: [MenuAction] = []) {
         self.id = id
         self.tag = tag
         self.amount = amount
         self.name = name
         self.client = client
         self.type = type
+        self.quickActions = quickActions
     }
 }
 

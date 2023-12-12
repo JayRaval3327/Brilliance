@@ -295,12 +295,31 @@ extension ProductOpportunityDisplayable {
 
 extension OpportunityDisplayable {
     init(from opportunity: ClientOpportunity) {
+        var menuActions: [MenuAction] = []
+        if let client = opportunity.client {
+            menuActions.append(.outreachMenuAction(clientId: client.id))
+            menuActions.append(.client360Action(clientID: client.id))
+        }
+        
         self.init(id: opportunity.id,
                   tag: opportunity.stageName.map { TagFactory(title: MKLocalizedString($0, comment: ""), style: .secondary) },
                   amount: opportunity.amount.toString(),
                   name: opportunity.name,
                   client: opportunity.client,
-                  type: MKLocalizedStringOptional(opportunity.type, comment: ""))
+                  type: MKLocalizedStringOptional(opportunity.type, comment: ""),
+                  quickActions: menuActions)
+    }
+}
+
+extension MenuAction {
+    static func client360Action(clientID: String) -> MenuAction {
+        let title = MKLocalizedString("opportunity.menu.client360.title",
+                                      comment: "The title of the opportunities button in the client 360 menu")
+        return MenuAction(localizedTitle: title,
+                          imageIdentifier: "icon-eye-open",
+                          preferredPresentationStyle: .push) { _ in
+            Client360RouteDescriptor(clientID: clientID)
+        }
     }
 }
 
@@ -312,4 +331,16 @@ extension Optional where Wrapped == Price {
 
 extension GenericForm.Field.Rule where Object == AnyFormData {
     static let alwaysDisable: Self = .disable(if: { _, _ in true })
+}
+
+extension MenuAction {
+    static func notesAndPreferencesAction_(clientId: String) -> MenuAction {
+        let title = MKLocalizedString("client360.actions.notes-and-preferences.title",
+                                      comment: "The title of the notes and preferences button in the client 360 menu")
+        
+        return MenuAction(localizedTitle: title,
+                          imageIdentifier: "pulldown_icon-notes") { _ in
+            NotesAndPreferencesScene(clientId: clientId)
+        }
+    }
 }
