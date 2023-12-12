@@ -31,7 +31,7 @@ extension SceneDelegate {
 
             Features.manager.addFeatureFlag(Flag(name: .payByLink, isEnabled: isPayByLinkEnabled.boolValue))
             Features.manager.addFeatureFlag(Flag(name: .productCurator, isEnabled: isCuratorEnabled.boolValue))
-            Features.manager.addFeatureFlag(Flag(name: .bookAnAppointment, isEnabled: isBookAnAppointmentEnabled.boolValue))
+            Features.manager.addFeatureFlag(Flag(name: .appointments, isEnabled: isBookAnAppointmentEnabled.boolValue))
             Features.manager.addFeatureFlag(Flag(name: .scanBarcode, isEnabled: isScanBarcodeEnabled.boolValue))
             Features.manager.addFeatureFlag(Flag(name: .displayAllProductsButton, isEnabled: isDisplayAllProductsButtonEnabled.boolValue))
             Features.manager.addFeatureFlag(Flag(name: .notificationCenter, isEnabled: isNotificationCenterEnabled.boolValue))

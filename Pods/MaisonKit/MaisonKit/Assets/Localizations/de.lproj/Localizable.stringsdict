@@ -194,6 +194,22 @@
         <string>Einheiten</string>
       </dict>
     </dict>
+    <key>task-details.task-due-date.value.in-coming-days.title</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@days@</string>
+      <key>days</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>in %li Tag</string>
+        <key>other</key>
+        <string>in %li Tagen</string>
+      </dict>
+    </dict>
     <key>unassigned-appointments.toolbar.appointments-count.title</key>
     <dict>
       <key>NSStringLocalizedFormatKey</key>

@@ -116,6 +116,11 @@ private struct DateAndSlotFormField<Object>: View {
                     SpinnerView().unredacted()
                 } else if let error {
                     MaisonKitImage(source: error.icon ?? .styledImage(identifier: "icon-right"))
+                } else if self.selection != nil {
+                    Button(icon: .styledImage(identifier: "icon-clear"),
+                           action: {
+                        self.selection = nil
+                    })
                 } else {
                     MaisonKitImage(source: .styledImage(identifier: "icon-right"))
                 }

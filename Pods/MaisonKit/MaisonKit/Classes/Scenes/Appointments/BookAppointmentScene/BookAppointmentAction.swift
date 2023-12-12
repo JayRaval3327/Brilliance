@@ -18,8 +18,8 @@ public extension MenuAction {
             return BookAppointmentRouteDescriptor(clientID: clientID, onDone: { doneData, viewController in
                 actionTypeHandler.onDone?(viewController)
                 guard let doneData else { return }
-                if Features.manager.isEnabled(.showClientAwarness) {
-                    actionTypeHandler.handleActionType?(self.getClientAwarnessAction(data: doneData))
+                if Features.manager.isEnabled(.showClientAwareness) {
+                    actionTypeHandler.handleActionType?(self.getClientAwarenessAction(data: doneData))
                 } else {
                     actionTypeHandler.handleActionType?(self.getAppointmentDetailsAction(appointmentID: doneData.appointmentID))
                 }
@@ -29,7 +29,7 @@ public extension MenuAction {
         return action
     }
 
-    private static func getClientAwarnessAction(data: BookAppointmentDoneData) -> ActionType {
+    private static func getClientAwarenessAction(data: BookAppointmentDoneData) -> ActionType {
         return ActionType.routeDescriptorProvider(routeDescriptorFactory: { actionTypeHandler in
             let descriptor = ClientAwarenessRouteDescriptor(appointmentID: data.appointmentID,
                                                             clientID: data.clientID,

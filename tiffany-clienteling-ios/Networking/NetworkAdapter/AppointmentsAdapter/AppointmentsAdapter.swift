@@ -6,6 +6,16 @@
  import Moya
 
 extension NetworkAdapter: AppointmentsAdapter {
+    func getAvailableAdvisors(storeID: String, 
+                              topicID: String?,
+                              slot: DateAndSlot?) -> AnyPublisher<Result<FieldOptions<SelectedAvatar>, ErrorDisplayable>, Error> {
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
+    }
+    
+    func editAppointment(newData: MaisonKit.AppointmentUpdateData, for clientID: String) -> Future<Void, MaisonKit.ErrorDisplayable> {
+        return Future { $0(.failure(.dataError)) }
+    }
+    
     func getAppointmentsCalendar(selectedFilters: MaisonKit.SelectedFilters) -> AnyPublisher<Result<AppointmentsCalendarDisplayable, ErrorDisplayable>, Error> {
         self.updateAppointments()
         return self.allAppointmentsStore.storedValue
@@ -217,7 +227,7 @@ extension AppointmentAttendance {
         case .didNotAttend:
             self = .didNotAttend
         case .notStarted:
-            self = .now >= startTime ? .unspecified : .notStarted
+            self = .unspecified
         }
     }
 }

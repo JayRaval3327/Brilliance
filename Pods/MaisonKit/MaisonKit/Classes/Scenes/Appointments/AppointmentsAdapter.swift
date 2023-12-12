@@ -36,9 +36,12 @@ public protocol AppointmentsAdapter {
     func getAvailableSlots(storeID: String, serviceID: String, advisorID: String?) -> AnyPublisher<Result<[Date: CalendarSlotsDisplayable], ErrorDisplayable>, Error>
 
     /// Requests the available advisors for a given store
-    /// - Parameter storeID: the ID of the store for which to fetch advisors
+    /// - Parameters:
+    ///   - storeID: the ID of the store for which to fetch advisors
+    ///   - topicID: the ID of the service.
+    ///   - slot: the date/time slot for the appointment.
     /// - Returns: A publisher with the avaialble advisors to book an appointment with
-    func getAvailableAdvisors(storeID: String) -> AnyPublisher<Result<FieldOptions<SelectedAvatar>, ErrorDisplayable>, Error>
+    func getAvailableAdvisors(storeID: String, topicID: String?, slot: DateAndSlot?) -> AnyPublisher<Result<FieldOptions<SelectedAvatar>, ErrorDisplayable>, Error>
 
     /// Requests the appointment details
     /// - Parameter appointmentID: the appointment id
@@ -55,12 +58,6 @@ public protocol AppointmentsAdapter {
     /// - Returns: a `Future` which will complete with no result if successful, or an error
     func cancelAppointment(appointmentID: String) -> Future<Void, ErrorDisplayable>
 
-    /// Asks the implementer to edit the appointment notes.
-    /// - Parameter appointmentID: the appointment id
-    /// - Parameter notes: the appointment notes to update
-    /// - Returns: a `Future` which will complete with no result if successful, or an error
-    func editAppointment(appointmentID: String, notes: String) -> Future<Void, ErrorDisplayable>
-
     /// Requests the preview of unassigned and future appointments
     /// - Returns: a publisher with the appointments
     func getAppointmentsData() -> AnyPublisher<Result<AppointmentsDisplayable, ErrorDisplayable>, Error>
@@ -69,6 +66,20 @@ public protocol AppointmentsAdapter {
     /// - Parameter selectedFilters: The list of filters that the user has selected to filter the appointments list by.
     /// - Returns: a publisher with the appointments
     func getUnassignedAppointments(selectedFilters: SelectedFilters) -> AnyPublisher<Result<UnassignedAppointmentsDisplayable, ErrorDisplayable>, Error>
+
+    /// Asks the implementer to edit the appointment.
+    /// - Parameter newData: This will hold the data to be updated.
+    /// - Parameter clientID: The client ID this appointment is related to.
+    /// - Returns: a `Future` which will complete with no result if successful, or an error
+    func editAppointment(newData: AppointmentUpdateData, for clientID: String) -> Future<Void, ErrorDisplayable>
+
+    /// Tells the adapter whether the the user set the appointment as attended by the client or not.
+    /// - Parameters:
+    ///   - appointmentID: The ID of the appointment.
+    ///   - didAttend: Did the client attend the appointment
+    ///   - clientID: The client ID this appointment is related to.
+    /// - Returns: A future with a void output.
+    func setAppointmentAttendance(appointmentID: String, didAttend: Bool, clientID: String) -> Future<Void, ErrorDisplayable>
 
     // MARK: - Outreach from appointments
 
@@ -99,10 +110,12 @@ public protocol AppointmentsAdapter {
     func createAppointmentInteraction(interaction: OutreachInteractionCreation,
                                       appointmentID: String,
                                       context: AppointmentActionOutreachContext) -> VoidResultPublisher
-    /// Tells the adapter whether the the user set the appointment as attended by the client or not.
-    /// - Parameters:
-    ///   - appointmentID: The ID of the appointment.
-    ///   - didAttend: Did the client attend the appointment
-    /// - Returns: A future with a void output.
-    func setAppointmentAttendance(appointmentID: String, didAttend: Bool) -> Future<Void, ErrorDisplayable>
+}
+
+public extension AppointmentsAdapter {
+    func setAppointmentAttendance(appointmentID: String, didAttend: Bool, clientID: String) -> Future<Void, ErrorDisplayable> {
+        return Future { promise in
+            promise(.failure(ErrorDisplayable(NotImplementedError())))
+        }
+    }
 }
