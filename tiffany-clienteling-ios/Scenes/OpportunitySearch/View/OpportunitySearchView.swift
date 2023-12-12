@@ -34,8 +34,6 @@ struct OpportunitySearchView: View {
     private enum Labels {
         static let recentlySearchedHelpBody = MKLocalizedString("opportunities.search.recently-searched.help.body", 
                                                                 comment: "The help text body in the recently searched clients view")
-        static let emptyResultsTitle = MKLocalizedStringEnglishFallBack("opportunity.search.empty.title",
-                                                                        comment: "The title to show when there are no opportunities in the search result")
     }
     
     init(viewModel: OpportunitySearchViewModel) {
@@ -49,7 +47,7 @@ struct OpportunitySearchView: View {
             }.setWaitingView {
                 self.buildWaitingView()
             }.setEmptyView {
-                AuxiliaryView(viewModel: .emptyDataModel(title: Labels.emptyResultsTitle))
+                AuxiliaryView(viewModel: self.viewModel.getEmptyDataViewModel())
             }.buildContent { opportunities in
                 self.buildOpportunityList(opportunities: opportunities)
             }

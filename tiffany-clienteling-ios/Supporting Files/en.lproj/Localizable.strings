@@ -202,6 +202,10 @@
 "opportunities.search.recently-searched.help.body" = "You can search an opportunity using its name or its related SKU.";
 /* The title in the recently searched view */
 "opportunities.search.recently-searched.title" = "Recently Viewed";
+/* Empty view subtitle when there are no clients */
+"opportunities.search.empty.subtitle" = "Unfortunately we could not find any opportunities matching the criteria.";
+/* Empty view title when there are no clients */
+"opportunities.search.empty.title" = "No results found";
 /* The title of the opportunities navigation title */
 "opportunities.title" = "Opportunities";
 /* The label for the client name in the opportunity item */

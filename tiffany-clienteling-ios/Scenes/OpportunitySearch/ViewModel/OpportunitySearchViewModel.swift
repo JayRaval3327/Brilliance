@@ -20,6 +20,11 @@ private enum Labels {
                                                                  comment: "Message for the alert when clearing recent opportunity searches")
     static let minimumNumberOfCharactersText = MKLocalizedString("client-search.required-query-length.error.title",
                                                                  comment: "Error message when text searched doesn't have required length")
+    static let emptyTitle = MKLocalizedString("opportunities.search.empty.title",
+                                              comment: "Empty view title when there are no opportunities")
+    static let emptySubtitle = MKLocalizedString("opportunities.search.empty.subtitle",
+                                                 comment: "Empty view subtitle when there are no opportunities")
+
 }
 
 final class OpportunitySearchViewModel: ObservableObject {
@@ -141,5 +146,12 @@ final class OpportunitySearchViewModel: ObservableObject {
         self.alertContext = AlertContext(title: Labels.alertConfirmationClearTitle,
                                          message: Labels.alertConfirmationClearMessage,
                                          secondaryButton: secondaryButton)
+    }
+
+    func getEmptyDataViewModel() -> AuxiliaryViewModel {
+        return AuxiliaryViewModel.emptyDataModel(
+            title: Labels.emptyTitle,
+            subtitle: Labels.emptySubtitle
+        )
     }
 }
