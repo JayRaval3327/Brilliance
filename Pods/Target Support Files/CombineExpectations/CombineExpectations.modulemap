@@ -1,0 +1,6 @@
+framework module CombineExpectations {
+  umbrella header "CombineExpectations-umbrella.h"
+
+  export *
+  module * { export * }
+}

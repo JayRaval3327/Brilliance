@@ -26,11 +26,12 @@ extension View {
     /// - Parameter modules: the module builder to use
     /// - Returns: view
     func inject(@DependencyResolver.ModuleBuilder _ modules: () -> [Module]) -> some View {
-        self.modifier(InjectableViewModifier(resolver: DependencyResolver(modules)))
+        let modules = modules() + [Module(scope: .singleton) { MockLocalizationAdapter() as LocalizationAdapter }]
+        return self.modifier(InjectableViewModifier(resolver: DependencyResolver { return modules }))
     }
-    func injectForPreview<T>(adapter: Any, type: T.Type) -> some View {
+    func injectForPreview<AdapterType>(adapter: AdapterType, type: AdapterType.Type = AdapterType.self) -> some View {
         self.modifier(InjectableViewModifier(resolver: DependencyResolver({
-            Module(scope: .singleton) { adapter as! T }
+            Module(scope: .singleton) { adapter as AdapterType }
             Module(scope: .singleton) { MockLocalizationAdapter() as LocalizationAdapter }
         })))
     }

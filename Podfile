@@ -24,7 +24,7 @@ target 'tiffany-clienteling-ios' do
   default_pods
   target 'tiffany-clienteling-iosTests' do
     inherit! :search_paths
-    # Pods for testing
+    pod 'CombineExpectations' # Better support for testing Combine sequences
   end
 
   target 'tiffany-clienteling-iosUITests' do
