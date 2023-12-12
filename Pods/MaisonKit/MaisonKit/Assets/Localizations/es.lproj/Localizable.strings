@@ -744,6 +744,8 @@
 "notification-center.empty.subtitle" = "Parece que no tiene ninguna notificación todavía.";
 /* Title for notification center empty data title */
 "notification-center.empty.title" = "Sin notificaciones";
+/* The title for the notification that tells the user to record the attendance of a user to an appointment. The first placeholder is the name of the client. The second placeholder is the time of the appointment. The third placeholder is the date of the appointment. */
+"notification-center.items.appointment-attendance.title" = "¿%1$@ asistió a su cita a las %2$@ el %3$@?";
 /* The title for the notification that tells the user an appointment was created by another user */
 "notification-center.items.appointment-created-other-user.title" = "Se le ha asignado una nueva cita.";
 /* The title for the notification that tells the user an appointment IN THE FUTURE was cancelled by another user. The first placeholder is the week day and the second is time of the appointment. */
@@ -1286,8 +1288,6 @@
 "task-details.navigationBar.title" = "Detalle de la tarea";
 /* The message to show for an open task. The placeholder is the client advisor. */
 "task-details.open-task.message" = "Esta tarea se le ha asignado a %1$@.";
-/* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
-"task-details.task-due-date.value.in-coming-days.title" = "en %li días";
 /* TThe subtitle for the empty view in the tasks scene */
 "tasks.empty.subtitle" = "Parece que no hay tareas";
 /* The title for the empty view in the tasks scene */

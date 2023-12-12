@@ -24,7 +24,7 @@ public extension TimelineItemDisplayable {
                         score: NPSScore,
                         source: NPSEventSource) -> Self {
         let action = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
-            return NPSDetailsRouteDescriptor(id: npsId)
+            return NPSDetailsRouteDescriptor(id: npsId, shouldShowClient360: false)
         })
         return TimelineItemDisplayable(id: npsId,
                                        filterId: filterId,

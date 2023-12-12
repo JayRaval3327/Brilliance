@@ -12,18 +12,18 @@ public extension TimelineDisplayable.Entry {
     ///   - startTime: the date-time at which the appointment starts.
     ///   - endTime: the date-time at which the appointment ends.
     ///   - clientName: the name of the client for which the appointment is booked
-    ///   - didAttend: Whether or not the client has attended, pass `nil` if that information is not available
     ///   - appointmentCategory: the category of the appointment, also known as the theme e.g. "Customer Care"
     ///   - advisorName: the name of the client advisor that will host the appointment. If there is no advisor selected for the appointment, then the `advisorName`should be `nil`.
+    ///   - didAttend: Whether or not the client has attended, pass `nil` if that information is not available
     ///   - appointmentLocation: the location of the appointment. This is usually the address/name of the store.
     /// - Returns: a new `TimelineDisplayable.Entry` configured for in-store appointments
     static func inStoreAppointmentTimelineEntry(appointmentID: String,
                                                 startTime: Date,
                                                 endTime: Date,
                                                 clientName: String,
-                                                didAttend: Bool? = nil,
                                                 appointmentCategory: String,
                                                 advisorName: String?,
+                                                didAttend: Bool? = nil,
                                                 appointmentLocation: String) -> Self {
         return TimelineDisplayable.Entry(id: appointmentID,
                                          filterId: .consultation,

@@ -744,6 +744,8 @@
 "notification-center.empty.subtitle" = "まだ通知が1つも届いていないようです。";
 /* Title for notification center empty data title */
 "notification-center.empty.title" = "通知なし";
+/* The title for the notification that tells the user to record the attendance of a user to an appointment. The first placeholder is the name of the client. The second placeholder is the time of the appointment. The third placeholder is the date of the appointment. */
+"notification-center.items.appointment-attendance.title" = "%1$@ は,%3$@,%2$@ の約束に現れましたか？";
 /* The title for the notification that tells the user an appointment was created by another user */
 "notification-center.items.appointment-created-other-user.title" = "新しい予定があなたに割り当てられました。";
 /* The title for the notification that tells the user an appointment IN THE FUTURE was cancelled by another user. The first placeholder is the week day and the second is time of the appointment. */
@@ -813,7 +815,7 @@
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "明日%@時に新しい予約が割り当てられました";
 /* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-cancelled.subtitle" = "%s日%s時の予約はキャンセルされました";
+"notifications.push-notification.appointment-cancelled.subtitle" = "%1@,%2@ の約束はキャンセルされました";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "予約がキャンセルされました";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
@@ -1286,8 +1288,6 @@
 "task-details.navigationBar.title" = "タスクの詳細";
 /* The message to show for an open task. The placeholder is the client advisor. */
 "task-details.open-task.message" = "このタスクは %1$@ に割り当てられています。";
-/* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
-"task-details.task-due-date.value.in-coming-days.title" = "%li 日以内";
 /* TThe subtitle for the empty view in the tasks scene */
 "tasks.empty.subtitle" = "タスクがないようです";
 /* The title for the empty view in the tasks scene */

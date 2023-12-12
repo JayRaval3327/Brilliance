@@ -1548,6 +1548,22 @@
         "operationId": "OpportunityController_findOpportunities",
         "summary": "Get my opportunities.",
         "description": "Get my opportunities.",
+        "parameters": [
+          {
+            "name": "text",
+            "description": "Search Opportunity",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/SortQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/OpportunityFiltersQueryParam"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful request",
@@ -1773,7 +1789,7 @@
             "$ref": "#/components/parameters/CursorQueryParam"
           },
           {
-            "$ref": "#/components/parameters/SortQueryParam"
+            "$ref": "#/components/parameters/SortQueryParam1"
           },
           {
             "$ref": "#/components/parameters/ClientListViewTypeParam"
@@ -7179,6 +7195,25 @@
           "timeslots"
         ]
       },
+      "SortKeyValue": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "name"
+          },
+          "order": {
+            "$ref": "#/components/schemas/SortDirection"
+          }
+        }
+      },
+      "SortDirection": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
       "PicklistOptionsItem": {
         "type": "object",
         "properties": {
@@ -10537,9 +10572,7 @@
             "description": "Translation key representing the form page subtitle"
           },
           "pageDisclaimer": {
-            "type": "object",
-            "$ref": "#/components/schemas/FormSchemaDisclaimer",
-            "description": "Disclaimer message like info or alert referring to the page content"
+            "$ref": "#/components/schemas/FormSchemaDisclaimer"
           },
           "skippable": {
             "type": "boolean",
@@ -10559,6 +10592,7 @@
       },
       "FormSchemaDisclaimer": {
         "type": "object",
+        "description": "Disclaimer message like info or alert referring to the page content",
         "properties": {
           "titleTranslationKey": {
             "type": "string",
@@ -10716,7 +10750,8 @@
           "type": {
             "type": "string",
             "enum": [
-              "KatakanaToRomanji"
+              "KatakanaToRomanji",
+              "HangulToLatin"
             ],
             "description": "The type of transform action"
           }
@@ -11945,10 +11980,81 @@
             "items": {
               "$ref": "#/components/schemas/ClientOpportunity"
             }
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FormSchemaSection"
+            }
+          },
+          "sort": {
+            "$ref": "#/components/schemas/SortOpportunity"
           }
         },
         "required": [
           "opportunities"
+        ]
+      },
+      "AvailableSortOpportunity": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "id"
+          },
+          "display": {
+            "type": "string",
+            "example": "Id"
+          },
+          "order": {
+            "$ref": "#/components/schemas/OrderTypeOpportunity"
+          }
+        },
+        "required": [
+          "key",
+          "display",
+          "order"
+        ]
+      },
+      "OrderTypeOpportunity": {
+        "type": "string",
+        "enum": [
+          "number",
+          "date",
+          "alphabetical"
+        ]
+      },
+      "SelectedSortOpportunity": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "name"
+          },
+          "order": {
+            "$ref": "#/components/schemas/SortDirection"
+          }
+        },
+        "required": [
+          "key",
+          "order"
+        ]
+      },
+      "SortOpportunity": {
+        "type": "object",
+        "properties": {
+          "availableSorts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableSortOpportunity"
+            }
+          },
+          "selectedSort": {
+            "$ref": "#/components/schemas/SelectedSortOpportunity"
+          }
+        },
+        "required": [
+          "availableSorts"
         ]
       },
       "ClientOpportunity": {
@@ -12458,18 +12564,6 @@
           "members"
         ]
       },
-      "SortKeyValue": {
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string",
-            "example": "name"
-          },
-          "order": {
-            "$ref": "#/components/schemas/SortDirection"
-          }
-        }
-      },
       "AvailableSort": {
         "type": "object",
         "properties": {
@@ -12519,13 +12613,6 @@
         "required": [
           "availableSorts",
           "selectedSort"
-        ]
-      },
-      "SortDirection": {
-        "type": "string",
-        "enum": [
-          "asc",
-          "desc"
         ]
       },
       "CreateClientList": {
@@ -18304,6 +18391,28 @@
           "type": "string"
         }
       },
+      "SortQueryParam": {
+        "name": "sort",
+        "description": "Clientlist members sorting preferences. The following example will be translated to `sort[key]=name&sort[order]=asc`",
+        "required": false,
+        "style": "deepObject",
+        "explode": false,
+        "in": "query",
+        "schema": {
+          "$ref": "#/components/schemas/SortKeyValue"
+        }
+      },
+      "OpportunityFiltersQueryParam": {
+        "name": "filters",
+        "description": "Filtering preferences. The following example will be translated to `filters[key]=value,value2...`\n\n```\n{\n  \"key\": [\"value1\", \"value2\", ...]\n}\n```\n",
+        "required": false,
+        "in": "query",
+        "style": "deepObject",
+        "explode": true,
+        "schema": {
+          "type": "object"
+        }
+      },
       "AcceptLanguage": {
         "name": "Accept-Language",
         "in": "header",
@@ -18379,7 +18488,7 @@
           "example": "contacted"
         }
       },
-      "SortQueryParam": {
+      "SortQueryParam1": {
         "name": "sort",
         "description": "Clientlist members sorting preferences. The following example will be translated to `sort[key]=name&sort[order]=asc`",
         "required": false,

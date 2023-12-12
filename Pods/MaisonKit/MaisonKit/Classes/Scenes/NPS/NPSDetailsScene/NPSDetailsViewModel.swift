@@ -12,6 +12,7 @@ final class NPSDetailsViewModel: ObservableObject {
 
     private let router: NPSDetailsRouter
     private let npsID: String
+    let shouldShowClient360: Bool
 
     @Inject private var adapter: NPSAdapter
 
@@ -19,9 +20,10 @@ final class NPSDetailsViewModel: ObservableObject {
 
     private var cancellables = Set<AnyCancellable>()
 
-    init(npsID: String, router: NPSDetailsRouter) {
+    init(npsID: String, router: NPSDetailsRouter, shouldShowClient360: Bool = true) {
         self.router = router
         self.npsID = npsID
+        self.shouldShowClient360 = shouldShowClient360
     }
 
     func fetchNPSDetails() {

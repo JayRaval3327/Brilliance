@@ -16,15 +16,21 @@ public extension TimelineItemDisplayable {
         public static let bookAppoinment = ClientAwarenessType(stringLiteral: Labels.bookAppoinmentTitle)
         /// Cancel an appointment contact reason
         public static let cancelAppoinment = ClientAwarenessType(stringLiteral: Labels.cancelAppoinmentTitle)
+        /// Edit an appointment contact reason
+        public static let editAppoinment = ClientAwarenessType(stringLiteral: Labels.editAppoinmentTitle)
     }
 
     private enum Labels {
+        // swiftlint:disable line_length
         static let timelineItemTitle = MKLocalizedString("client360.timeline.client-awareness.title",
-                                                         comment: "The default title to show on the timeline item for a client awareness event")
+                                                         comment: "The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. 'informing the client' of something.")
+        // swiftlint:enable line_length
         static let bookAppoinmentTitle = MKLocalizedString("client360.timeline.client-awareness.book-appointment.subtitle",
                                                            comment: "The subtitle to show on the client awareness timeline item for book an appointment awareness reason")
         static let cancelAppoinmentTitle = MKLocalizedString("client360.timeline.client-awareness.cancel-appointment.subtitle",
                                                              comment: "The subtitle to show on the client awareness timeline item for cancel an appointment awareness reason")
+        static let editAppoinmentTitle = MKLocalizedString("client360.timeline.client-awareness.edit-appointment.subtitle",
+                                                           comment: "The subtitle to show on the client awareness timeline item for edit an appointment awareness reason")
     }
 
     // swiftlint:disable function_parameter_count

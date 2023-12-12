@@ -36,9 +36,15 @@ final class AppointmentsViewController: TabBarRootViewController<AppointmentsVie
     private func createNavigationButtons() {
         self.viewModel.$isRefreshing.combineLatest(self.viewModel.$displayable).sink { [weak self] isRefreshing, displayable in
             guard let self else { return }
-            let bookAppointmentButton = NavigationButton(title: .image(.styledImage(identifier: "icon-add")),
-                                                         accessibilityIdentifier: "add_appointment",
-                                                         action: self.viewModel.presentBookAppointment)
+            let bookAppointmentButton: NavigationButton? = {
+                if Grants.manager.contains(.bookAnAppointment) {
+                    return NavigationButton(title: .image(.styledImage(identifier: "icon-add")),
+                                            accessibilityIdentifier: "add_appointment",
+                                            action: self.viewModel.presentBookAppointment)
+                } else {
+                    return nil
+                }
+            }()
             let refreshButton = NavigationButton.getRefreshButton(isRefreshing: isRefreshing,
                                                                   hasData: displayable.value != nil,
                                                                   onRefresh: self.viewModel.refreshAppointments)

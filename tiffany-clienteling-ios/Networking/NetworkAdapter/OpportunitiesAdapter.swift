@@ -10,8 +10,10 @@ import MaisonKit
 import Combine
 import MaisonKitUI
 
+typealias OpportunitiesResultPublisher = AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error>
+
 protocol OpportunitiesAdapter {
-    func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error>
+    func fetchClientOpportunities(for clientID: String?) -> OpportunitiesResultPublisher
     func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
     func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
     func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, ErrorDisplayable>, Error>
@@ -19,9 +21,17 @@ protocol OpportunitiesAdapter {
     func fetchOpportunityProducts(for opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error>
     func deleteOpportunity(for opportunityID: String, withClientID clientID: String?) -> Future<Void, ErrorDisplayable>
     func updateOpportunities(for clientID: String?)
+    func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher
 }
 
 extension NetworkAdapter: OpportunitiesAdapter {
+    func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher {
+        return self.networking.opportunityControllerFindOpportunities(text: searchText, sort: nil, filters: nil)
+            .unwrapDefaultSuccessResponse()
+            .mapToResultViewModel { response in
+                return response.data.result.opportunities.map { OpportunityDisplayable(from: $0) }
+            }
+    }
     
     private enum Constant {
         static let selectedClientKey = "selectedClient"
@@ -172,7 +182,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
             return self.clientOpportunitiesStore.update(objectID: clientID, from: publisher)
         }
         let publisher = self.networking
-            .opportunityControllerFindOpportunities()
+            .opportunityControllerFindOpportunities(text: nil, sort: nil, filters: nil)
             .unwrapDefaultSuccessResponse()
             .map { $0.data.result }
         return self.clientOpportunitiesStore.update(objectID: "", from: publisher)
@@ -302,7 +312,7 @@ extension OpportunityDisplayable {
         }
         
         self.init(id: opportunity.id,
-                  tag: opportunity.stageName.map { TagFactory(title: MKLocalizedString($0, comment: ""), style: .secondary) },
+                  tag: MKLocalizedStringOptional(opportunity.stageName, comment: ""),
                   amount: opportunity.amount.toString(),
                   name: opportunity.name,
                   client: opportunity.client,

@@ -6,3 +6,7 @@ import Foundation
 func isRunningTests() -> Bool {
     return ProcessInfo.processInfo.environment["isRunningTests"] == "YES"
 }
+
+func isRunningPreviews() -> Bool {
+    return ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
+}

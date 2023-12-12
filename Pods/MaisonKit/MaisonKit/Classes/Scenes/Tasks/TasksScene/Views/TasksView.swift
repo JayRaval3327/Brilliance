@@ -9,7 +9,7 @@ struct TasksView: View {
         static let emptyTitle = MKLocalizedString("tasks.empty.title",
                                                   comment: "The title for the empty view in the tasks scene")
         static let emptySubtitle = MKLocalizedString("tasks.empty.subtitle",
-                                                     comment: "TThe subtitle for the empty view in the tasks scene")
+                                                     comment: "The subtitle for the empty view in the tasks scene")
     }
 
     @ObservedObject private var viewModel: TasksViewModel

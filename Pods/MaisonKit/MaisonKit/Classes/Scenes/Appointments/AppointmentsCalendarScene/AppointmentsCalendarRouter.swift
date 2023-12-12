@@ -25,7 +25,7 @@ final class DefaultAppointmentsCalendarRouter: Router<AppointmentsCalendarViewCo
         let descriptor = BookAppointmentRouteDescriptor(onDone: {[weak self] doneData, controller in
             controller.dismiss(animated: true) {
                 if let doneData {
-                    if Features.manager.isEnabled(.showClientAwarness) {
+                    if Features.manager.isEnabled(.showClientAwareness) {
                         self?.presentClientAwarenessScene(doneData: doneData)
                     } else {
                         self?.pushAppointmentDetails(appointmentID: doneData.appointmentID)

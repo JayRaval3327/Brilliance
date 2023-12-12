@@ -2,6 +2,7 @@
 
 import Foundation
 import MessageUI
+import Combine
 
 /// View model for the `MyProfileView`
 /// Is responsible of the data displayed and the contact action handling
@@ -16,29 +17,40 @@ final class MyProfileViewModel: ObservableObject {
                                                       comment: "The text to show on a toast message in Settings when mail failed to send")
     }
 
-    @Published var items: [TypedField]
-    @Published var crmEmail: String?
-    @Published var crmTextDetails: String?
-
+    let fields: [GenericForm.Field<AnyFormData>]
+    let data: CurrentValueSubject<AnyFormData, Never>
+    let contactInformation: UserContact?
     private let router: MyProfileRouter
 
-    /// Creates a new `MyProfileViewModel` given a router
-    /// - Parameters:
-    ///   - router: `MyProfileRouter` instance used for the routing handling of the scene
     init(router: MyProfileRouter) {
         self.router = router
-        let user = MaisonKitUser.currentLoggedInUser!
+        let displayFields = MaisonKitUser.currentLoggedInUser?.displayFields
 
-        self.items = user.displayFields ?? []
-        if let email = user.contact?.email, let information = user.contact?.information {
-            self.crmEmail = email
-            self.crmTextDetails = information
-        }
+        self.fields = displayFields?.map {
+            if $0.isCopyable {
+                return GenericForm.Field<AnyFormData>.copyValue(id: $0.id,
+                                                                title: $0.title,
+                                                                keyPath: \.[dynamicMember: $0.id])
+            } else {
+                return GenericForm.Field<AnyFormData>.text(id: $0.id,
+                                                           title: $0.title,
+                                                           keyPath: \.[dynamicMember: $0.id])
+            }
+        } ?? []
+
+        self.data = CurrentValueSubject(AnyFormData(data: displayFields?.reduce([String: Any](), { acc, next in
+            var acc = acc
+            acc[next.id] = next.value.toString()
+            return acc
+        }) ?? [:]))
+
+        self.contactInformation = MaisonKitUser.currentLoggedInUser?.contact
     }
 
-    func didTapCRMContactButton() {
+    func didTapContact() {
+        guard let email = MaisonKitUser.currentLoggedInUser?.email else { return }
         if Mail.canSendMail {
-            let emailData = EmailData(emails: self.crmEmail.map { [$0] } ?? [])
+            let emailData = EmailData(emails: [email])
             self.router.presentMailComposer(emailData: emailData) { result in
                 switch result {
                 case .success:
@@ -55,5 +67,11 @@ final class MyProfileViewModel: ObservableObject {
             ToastView.show(text: Labels.mailUnavailableTitle,
                            style: .error)
         }
+    }
+}
+
+extension MyProfileViewModel: ActionHandlerViewModel {
+    var actionHandlingRouter: ActionScenePresenterRouter {
+        return self.router
     }
 }

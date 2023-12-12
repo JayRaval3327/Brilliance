@@ -26,7 +26,7 @@ public struct GenericFormView<Object>: View {
             .buildContent { self.buildContent(self.buildSections($0)) }
             .alert(alertContext: self.$viewModel.alertContext)
             .style("background")
-            .resignKeyboardOnDragGesture()
+            .scrollDismissesKeyboard(.immediately)
             .onAppear(perform: self.viewModel.onAppear)
     }
 

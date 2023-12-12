@@ -11,6 +11,19 @@ public enum TaskStatus {
     case archived(status: ArchivedTaskStatus)
 }
 
+extension TaskStatus: Equatable {
+    public static func == (lhs: TaskStatus, rhs: TaskStatus) -> Bool {
+        switch (lhs, rhs) {
+        case (.ongoing(let lhsStatus), .ongoing(let rhsStatus)):
+            return lhsStatus == rhsStatus
+        case (.archived(let lhsStatus), .archived(let rhsStatus)):
+            return lhsStatus == rhsStatus
+        default:
+            return false
+        }
+    }
+}
+
 extension TaskStatus {
     var isOngoing: Bool {
         if case .ongoing = self {

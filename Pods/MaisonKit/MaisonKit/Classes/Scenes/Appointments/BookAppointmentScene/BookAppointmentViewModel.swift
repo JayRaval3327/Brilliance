@@ -198,7 +198,9 @@ private extension BookAppointmentViewModel {
     func observeAdvisorsPublisher() {
         self.$advisorOptions.sink { [weak self] options in
             guard let self else { return }
-            self.data.value[keyPath: \.advisor] = options.value?.defaultSelection
+            if let defaultSelection = options.value?.defaultSelection {
+                self.data.value[keyPath: \.advisor] = defaultSelection
+            }
             self.setFieldStatus(for: BookAppointmentFormData.FieldID.advisor,
                                 by: options.map { $0.options },
                                 replaceField: self.data.value.getAdvisorField)
@@ -272,7 +274,7 @@ private extension BookAppointmentViewModel {
                                        serviceID: serviceID,
                                        advisorID: self.data.value.advisor?.id)
             .tryMap { items in
-                if items.value?.values.flatMap({ $0 }).isEmpty == true {
+                if items.value?.values.compactMap({ $0 }).isEmpty == true {
                     throw EmptyDataError()
                 }
                 return items
@@ -290,7 +292,9 @@ private extension BookAppointmentViewModel {
             return
         }
         self.advisorOptions = .loading(nil)
-        self.adapter.getAvailableAdvisors(storeID: storeID)
+        self.adapter.getAvailableAdvisors(storeID: storeID,
+                                          topicID: self.data.value.service?.id,
+                                          slot: self.data.value.date)
             .tryMap { items in
                 if items.value?.options.isEmpty == true {
                     throw EmptyDataError()

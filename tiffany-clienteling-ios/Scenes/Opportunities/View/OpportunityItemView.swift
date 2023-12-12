@@ -8,6 +8,7 @@
 import SwiftUI
 import StylableSwiftUI
 import MaisonKit
+import MaisonKitUI
 
 struct OpportunityItemView: View {
     private let clientOpportunity: OpportunityDisplayable
@@ -41,7 +42,7 @@ struct OpportunityItemView: View {
                     .style("title")
                 
                 if let tag = clientOpportunity.tag {
-                    tag.makeView().eraseToAnyView()
+                    Tag(title: tag).tagStyle(.secondary)
                 }
                 Spacer()
                 MaisonKitImage(source: .styledImage(identifier: "icon-right"))

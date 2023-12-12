@@ -30,7 +30,7 @@ extension GenericForm {
                 }
                 .buildContent { self.buildContent(self.buildSections($0)) }
                 .style("background")
-                .resignKeyboardOnDragGesture()
+                .scrollDismissesKeyboard(.immediately)
                 .disabled(self.viewModel.isLoading)
                 .onPreferenceChange(ReloadPreferenceKey.self, perform: { loadingFields in
                     if loadingFields.isEmpty { return }
@@ -53,13 +53,8 @@ extension GenericForm {
 
         @ViewBuilder
         private func buildHeading(for page: GenericForm.Page<Object>) -> some View {
-            // TODO: Move this into MaisonKitUI after Constantinos has fixed the design (it should not have a variant)
-            if let title = page.title {
-                StylableGroup(StylistIdentifier.buildFullIdentifier(for: "heading", variant: "feature")) {
-                    Text(title)
-                        .frame(maxWidth: .infinity)
-                        .style("title")
-                }
+            if let heading = page.heading {
+                heading.eraseToAnyView()
             }
         }
 
@@ -81,7 +76,11 @@ extension GenericForm {
                         } else {
                             self.buildFields(page.sections[index].fields, sectionIndex: index)
                         }
-                    }.style("background")
+                    }
+                    .style("background")
+                    // Use a mask to remove the last row of pixels of the form group.
+                    // We use this to remove the last divider from a form group
+                    .maskLastRowOfPixels()
                 }.padding(.bottom, self.shouldShowSection(at: index) ? nil : 0)
             }.padding(.horizontal)
         }

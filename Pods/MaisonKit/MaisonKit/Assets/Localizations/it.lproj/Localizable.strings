@@ -744,6 +744,8 @@
 "notification-center.empty.subtitle" = "Sembra che tu non abbia ancora nessuna notifica.";
 /* Title for notification center empty data title */
 "notification-center.empty.title" = "Nessuna notifica";
+/* The title for the notification that tells the user to record the attendance of a user to an appointment. The first placeholder is the name of the client. The second placeholder is the time of the appointment. The third placeholder is the date of the appointment. */
+"notification-center.items.appointment-attendance.title" = "%1$@ ha preso parte all'appuntamento il %3$@ alle %2$@?";
 /* The title for the notification that tells the user an appointment was created by another user */
 "notification-center.items.appointment-created-other-user.title" = "Ti è stato assegnato un nuovo appuntamento.";
 /* The title for the notification that tells the user an appointment IN THE FUTURE was cancelled by another user. The first placeholder is the week day and the second is time of the appointment. */
@@ -813,7 +815,7 @@
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "Ti è stato assegnato un nuovo appuntamento domani alle ore %@";
 /* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-cancelled.subtitle" = "Il tuo appuntamento del %@ delle ore %@ è stato annullato";
+"notifications.push-notification.appointment-cancelled.subtitle" = "Il tuo appuntamento il %1@ alle %2@ è stato annullato";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "Appuntamento annullato";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
@@ -1286,8 +1288,6 @@
 "task-details.navigationBar.title" = "Dettagli del compito";
 /* The message to show for an open task. The placeholder is the client advisor. */
 "task-details.open-task.message" = "Questo compito è assegnato a %1$@.";
-/* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
-"task-details.task-due-date.value.in-coming-days.title" = "tra %li giorni";
 /* TThe subtitle for the empty view in the tasks scene */
 "tasks.empty.subtitle" = "Sembra che non ci siano compiti";
 /* The title for the empty view in the tasks scene */

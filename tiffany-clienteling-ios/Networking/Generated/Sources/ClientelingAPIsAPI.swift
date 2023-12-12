@@ -2660,8 +2660,8 @@ extension ClientelingAPIsAPI {
 
     /// @summary Get my opportunities.
     /// @description Get my opportunities.
-    func opportunityControllerFindOpportunities() -> AnyPublisher<OpportunityControllerFindOpportunitiesResponses, MoyaError> {
-        let target = OpportunityControllerFindOpportunities()
+    func opportunityControllerFindOpportunities(text: String?, sort: SortKeyValue?, filters: JSON?) -> AnyPublisher<OpportunityControllerFindOpportunitiesResponses, MoyaError> {
+        let target = OpportunityControllerFindOpportunities(text: text, sort: sort, filters: filters)
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {

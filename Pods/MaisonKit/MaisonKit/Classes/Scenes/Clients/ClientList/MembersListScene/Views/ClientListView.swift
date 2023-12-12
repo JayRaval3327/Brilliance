@@ -13,6 +13,8 @@ public struct ClientListView: View {
                                                     comment: "The text to show for the filter button in client lists")
         static let clientCount = MKLocalizedString("client-list.toolbar.matched-clients.title",
                                                    comment: "The text to show in the client list with the number of clients matching the criteria")
+        static let moreButtonTitle = MKLocalizedString("client-lists.info.more-button.title",
+                                                       comment: "Title of the 'More' button in client list info section")
     }
 
     private var members: ResultState<[ClientMemberDisplayable], Error>
@@ -84,7 +86,8 @@ public struct ClientListView: View {
             .setEmptyView {
                 VStack {
                     if let headerText {
-                        ExpandableView(text: headerText)
+                        Expandable(text: headerText, expandButtonTitle: Labels.moreButtonTitle)
+                            .padding(.horizontal)
                     }
                     if let headerView {
                         headerView.eraseToAnyView()
@@ -103,7 +106,8 @@ public struct ClientListView: View {
         MKList {
             if let headerText {
                 Section {
-                    ExpandableView(text: headerText)
+                    Expandable(text: headerText, expandButtonTitle: Labels.moreButtonTitle)
+                        .padding(.horizontal)
                 }
             }
             Section {

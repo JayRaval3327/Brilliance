@@ -1,0 +1,58 @@
+//
+//  OpportunityDisplayable.swift
+//  tiffany-clienteling-ios
+//
+//  Created by Yona Harel on 01/06/2023.
+//
+
+import Foundation
+import MaisonKit
+import MaisonKitUI
+
+struct OpportunityDisplayable: Identifiable {
+    let id: String
+    let tag: String?
+    let amount: String
+    let name: String
+    let client: Client?
+    let type: String?
+    let quickActions: [MenuAction]
+
+    init(id: String,
+         tag: String? = nil,
+         amount: String,
+         name: String,
+         client: Client? = nil,
+         type: String? = nil,
+         quickActions: [MenuAction] = []) {
+        self.id = id
+        self.tag = tag
+        self.amount = amount
+        self.name = name
+        self.client = client
+        self.type = type
+        self.quickActions = quickActions
+    }
+}
+
+extension Array where Element == OpportunityDisplayable {
+    static var loading: Self {
+        return (1...12).map { _ in
+            OpportunityDisplayable(id: UUID().uuidString,
+                                   tag: "Loading",
+                                   amount: "123",
+                                   name: "Opportunity")
+        }
+    }
+}
+
+extension OpportunityDisplayable {
+    init(from model: Opportunity) {
+        self.init(id: model.id,
+                  tag: model.tag,
+                  amount: model.priceString ?? "",
+                  name: model.name ?? "",
+                  client: model.clientName.map { .init(id: UUID().uuidString, name: $0) },
+                  type: model.type)
+    }
+}
