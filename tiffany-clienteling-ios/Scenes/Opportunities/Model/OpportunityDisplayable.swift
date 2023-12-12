@@ -11,14 +11,14 @@ import MaisonKitUI
 
 struct OpportunityDisplayable: Identifiable {
     let id: String
-    let tag: TagFactory?
+    let tag: String?
     let amount: String
     let name: String
     let clientName: String?
     let type: String?
     
     init(id: String,
-         tag: TagFactory? = nil,
+         tag: String? = nil,
          amount: String,
          name: String,
          clientName: String? = nil,
@@ -36,7 +36,7 @@ extension Array where Element == OpportunityDisplayable {
     static var loading: Self {
         return (1...6).map { _ in
             OpportunityDisplayable(id: UUID().uuidString,
-                                   tag: TagFactory(title: "Loading", style: .secondary),
+                                   tag: "Loading",
                                    amount: "123",
                                    name: "Opportunity")
         }
@@ -46,6 +46,7 @@ extension Array where Element == OpportunityDisplayable {
 extension OpportunityDisplayable {
     init(from model: Opportunity) {
         self.init(id: model.id,
+                  tag: model.tag,
                   amount: model.priceString ?? "",
                   name: model.name ?? "",
                   clientName: model.clientName,

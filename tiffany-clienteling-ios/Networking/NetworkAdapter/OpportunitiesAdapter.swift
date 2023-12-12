@@ -278,7 +278,7 @@ extension ProductOpportunityDisplayable {
 extension OpportunityDisplayable {
     init(from opportunity: ClientOpportunity) {
         self.init(id: opportunity.id,
-                  tag: opportunity.stageName.map { TagFactory(title: MKLocalizedString($0, comment: ""), style: .secondary) },
+                  tag: MKLocalizedStringOptional(opportunity.stageName, comment: ""),
                   amount: opportunity.amount.toString(),
                   name: opportunity.name,
                   clientName: opportunity.client?.name,

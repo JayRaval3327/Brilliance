@@ -23,6 +23,7 @@ extension Opportunity {
     @NSManaged public var priceString: String?
     @NSManaged public var name: String?
     @NSManaged public var type: String?
+    @NSManaged public var tag: String?
     @NSManaged public var clientName: String?
     @NSManaged public var clientID: String?
     @NSManaged public var dateAdded: Date
