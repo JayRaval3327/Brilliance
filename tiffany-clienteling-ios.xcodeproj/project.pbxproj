@@ -831,6 +831,7 @@
 		F240A4991C2FA617593A1C0F /* ClientsControllerFindDetailsOne.swift in Sources */ = {isa = PBXBuildFile; fileRef = 141F0BA7C56164E436946961 /* ClientsControllerFindDetailsOne.swift */; };
 		F25732122A4880D100FC590E /* MKTypedValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25732112A4880D100FC590E /* MKTypedValue.swift */; };
 		F25732142A48823800FC590E /* Client360JewerlyBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25732132A48823800FC590E /* Client360JewerlyBoxView.swift */; };
+		F25B2A0C2B28756A00B8854F /* OpportunityCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25B2A0B2B28756A00B8854F /* OpportunityCard.swift */; };
 		F25E80712A559A6800451414 /* SelectionTextFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25E80702A559A6800451414 /* SelectionTextFilterView.swift */; };
 		F25E80732A55B12500451414 /* SelectionFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25E80722A55B12500451414 /* SelectionFilter.swift */; };
 		F25FB6292A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25FB6282A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift */; };
@@ -2465,6 +2466,7 @@
 		F2457498725858BA85ECC7EF /* RegisterToNotifications.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RegisterToNotifications.swift; sourceTree = "<group>"; };
 		F25732112A4880D100FC590E /* MKTypedValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MKTypedValue.swift; sourceTree = "<group>"; };
 		F25732132A48823800FC590E /* Client360JewerlyBoxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360JewerlyBoxView.swift; sourceTree = "<group>"; };
+		F25B2A0B2B28756A00B8854F /* OpportunityCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpportunityCard.swift; sourceTree = "<group>"; };
 		F25E80702A559A6800451414 /* SelectionTextFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionTextFilterView.swift; sourceTree = "<group>"; };
 		F25E80722A55B12500451414 /* SelectionFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionFilter.swift; sourceTree = "<group>"; };
 		F25FB6282A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360JewerlyBoxItem.swift; sourceTree = "<group>"; };
@@ -4258,6 +4260,7 @@
 			isa = PBXGroup;
 			children = (
 				93B212C22A6EBCFC00FADC18 /* OpportunityItemView.swift */,
+				F25B2A0B2B28756A00B8854F /* OpportunityCard.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -5787,6 +5790,7 @@
 				E499C3098E07F665F83DA9DE /* SubscriptionControllerDeleteUserSubscriptionsOperationResponse.swift in Sources */,
 				389F0425D96F144CA89A5B0E /* ClientsControllerFindTimelineActionsOneOperationResponse.swift in Sources */,
 				84F09C0BCA23DDA0A6B500A2 /* GetAppointmentsV1AppointmentsTerritoriesTimeslotsOperationResponse.swift in Sources */,
+				F25B2A0C2B28756A00B8854F /* OpportunityCard.swift in Sources */,
 				4C40D42E937818175D482D40 /* ClientsControllerFindOutreachOneOperationResponse.swift in Sources */,
 				F6299DD982B472E9F94295DB /* PatchAppointmentsV1AppointmentsAppointmentIdOperationResponse.swift in Sources */,
 				1946067557E308D42B69B8A4 /* RegisterToNotificationsOperationResponse.swift in Sources */,
