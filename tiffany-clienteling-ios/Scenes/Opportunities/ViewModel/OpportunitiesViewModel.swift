@@ -18,6 +18,7 @@ final class OpportunitiesViewModel: ObservableObject {
     private let router: OpportunitiesRouter
     private let clientId: String?
     private var selectedSort: String?
+    private var sortItems: [SortItem] = []
     @Inject private var adapter: OpportunitiesAdapter
     
     private enum Labels {
@@ -69,12 +70,19 @@ final class OpportunitiesViewModel: ObservableObject {
         }
     }
     
+    func didTapSort() {
+        self.router.presentOpportunitiesSort(sortItems: self.sortItems, initialSortValue: self.selectedSort) { [weak self] criteria in
+            self?.selectedSort = criteria
+            self?.fetchClientOpprtunities()
+        }
+    }
+    
     var selectedFiltersBadge: String? {
         return self.filterData?.filterButtonBadge
     }
     
     func didTapOpportunity(opportunityID: String) {
-        presentOpportunityDetailsScreen(opportunityID: opportunityID)
+        self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
     }
     
     func presentOpportunityDetailsScreen(opportunityID: String) {
@@ -111,8 +119,10 @@ final class OpportunitiesViewModel: ObservableObject {
     private func updateOpportunities(from result: Result<OpportunitiesDisplayable, ErrorDisplayable>) {
         self.opportunities = .fromResult(result: result.map(\.opportunities))
         self.filterData = result.value?.filterForm
+        self.sortItems = result.value?.sortItems ?? []
+        self.selectedSort = result.value?.selectedSortValue
     }
-
+    
     deinit {
         self.task?.cancel()
     }

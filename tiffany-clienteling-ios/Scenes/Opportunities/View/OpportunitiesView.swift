@@ -85,17 +85,16 @@ struct OpportunitiesView: View {
     private func buildHeader(opportunityCount: Int) -> some View {
         SearchToolbar(title: String(format: Labels.opportunitiesCount, opportunityCount),
                       content: {
-//            ToolbarButton(title: Labels.sortTitle,
-//                          icon: .styledImage(identifier: "icon-sort"), onTap: {
-//                
-//            })
+            ToolbarButton(title: Labels.sortTitle,
+                          icon: .styledImage(identifier: "icon-sort")) {
+                self.viewModel.didTapSort()
+            }
             
             ToolbarButton(title: Labels.filterTitle,
                           icon: .styledImage(identifier: "icon-filters"),
-                          badge: self.viewModel.selectedFiltersBadge,
-                          onTap: {
+                          badge: self.viewModel.selectedFiltersBadge) {
                 self.viewModel.didTapFilter()
-            })
+            }
         }).clipped()
     }
     

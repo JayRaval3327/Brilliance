@@ -52,7 +52,7 @@ struct OpportunityControllerFindOpportunities: TargetType {
                             isDeepObject: false)
         queryEncoder.encode(self.sort,
                             forKey: "sort",
-                            explode: false,
+                            explode: true,
                             isDeepObject: true)
         queryEncoder.encode(self.filters,
                             forKey: "filters",

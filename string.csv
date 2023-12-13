@@ -76,15 +76,40 @@ notes-and-preferences.form.navigation-bar.cancel.title + Cancel + Cancel button 
 notes-and-preferences.form.navigation-bar.title + Edit Preference + Title shown in the navigation bar of the notes and preferences form screen
 notes-and-preferences.form.navigation-bar.trailing.save + Save + The title of the save button when creating/editing a preferences
 notes-and-preferences.sections.buttons.add-preference.title + Add New + The text of the button to add a new preferences
+opportunities-filter-form.field.enddate.title + To + Placeholder for opportunities filter form end date field
+opportunities-filter-form.field.has-products.title + Has Products + Title for opportunities filter form status field
+opportunities-filter-form.field.startdate.title + From + Title for opportunities filter form start date field
+opportunities-filter-form.field.status.title + Status + Title for opportunities filter form status field
+opportunities-filter-form.field.type.title + Opportunity Type + Title for opportunities filter form type field
+opportunities-filter.form.navigationBar.leading.title + Cancel + The cancel button title of the navigation bar in the opportunity filter form page
+opportunities-filter.form.navigationBar.trailing.title + Done + The save button title of the navigation bar in the opportunity filter form page
+opportunities-filter.form.title + Filters + The title of the navigation bar in the opportunity form page
+opportunities-filter.toolbar.clear-filters.title + Clear Filters
+opportunities-filter.toolbar.matched-opportunities.title + %d Matches Found + The text to show in the opportunity list with the number of opportunities matching the criteria
+opportunities-has-products.all.title + All + Title for opportunities products all option
+opportunities-has-products.no.title + No + Title for opportunities products no option
+opportunities-has-products.yes.title + Yes + Title for opportunities products yes option
+opportunities-status.closed-lost.title + Closed Lost + Title for opportunities status closed lost option
+opportunities-status.closed-won.title + Closed Won + Title for opportunities status closed won option
+opportunities-status.intent-to-purchase.title + Intent to Purchase + Title for opportunities status intent to purchase option
+opportunities-type.general.title + General + Title for opportunities type general option
+opportunities-type.high-jewelery.title + High Jewelry + Title for opportunities type high jewelry option
+opportunities-type.l&e.title + L&E + Title for opportunities type l&e option
 opportunities.details.title + Opportunities Details + The navigation bar title for the opportunity details page
 opportunities.product.quantity + Quantity
 opportunities.product.sku + SKU + product details sku title
-opportunities.search.navigationBar.search.placeholder + Search by Title, Name, ECM or SKU + Placeholder for the search bar while searching for clients
+opportunities.search.empty.subtitle + Unfortunately we could not find any opportunities matching the criteria. + Empty view subtitle when there are no opportunities
+opportunities.search.empty.title + No results found + Empty view title when there are no opportunities
+opportunities.search.navigationBar.search.placeholder + Search by Name, Client, ECM or SKU + Placeholder for the search bar while searching for clients
 opportunities.search.recently-searched.alert.clear-confirmation.button.title + Clear + Title for button when clearing recent opportunity searches
 opportunities.search.recently-searched.alert.clear-confirmation.message + Are you sure you want to clear your search history? + Message for the alert when clearing recent opportunity searches
 opportunities.search.recently-searched.alert.clear-confirmation.title + Clear search history? + The title for the alert when clearing recent opportunity searches
 opportunities.search.recently-searched.help.body + You can search an opportunity using its name or its related SKU. + The help text body in the recently searched clients view
+opportunities.search.recently-searched.title + Recently Viewed + The title in the recently searched view
 opportunities.title + Opportunities + The title of the opportunities navigation title
+opportunities.toolbar.filter.title + Filter + The text to show for the filter button in opportunity list
+opportunities.toolbar.matched-opportunities.title + %d Matched + The text to show in the opportunity list with the number of opportunities matching the criteria
+opportunities.toolbar.sort.title + Sort
 opportunity.client.label + Client + The label for the client name in the opportunity item
 opportunity.empty.button.title + Add opportunity + The title of the button when the empty view is shown in a list
 opportunity.empty.subtitle + Opportunities will appear here when you add them to this client + The subtitle to show for empty attribute items in opportunity screen
@@ -95,6 +120,7 @@ opportunity.form.navigationBar.leading.title + Cancel + The cancel button title 
 opportunity.form.navigationBar.trailing.next.title + Next + The next button title of the navigation bar in the opportunity form page
 opportunity.form.navigationBar.trailing.save.title + Save + The save button title of the navigation bar in the opportunity form page
 opportunity.form.title + New Opportunity + The title of the navigation bar in the opportunity form page
+opportunity.menu.client360.title + View Client Profile + The title of the opportunities button in the client 360 menu
 opportunity.product.attributes.selection.empty.subtitle + Products will appear here when you add them to this opportunity + The subtitle to show for empty attribute items in product details screen
 opportunity.product.attributes.selection.empty.title + No products + The title to show for empty attribute items in product details screen
 opportunity.product.details.line.description.title + Line Description + Title For Line description
@@ -107,7 +133,7 @@ opportunity.product.navigationBar.trailing.save.title + Save
 opportunity.products.title.empty + No Products + the title to show for empty products
 opportunity.products.title.quantity + Products (%d) + the quantity of products title
 opprtunity-details.add.product.button.title + Add + Title of the add product button
-opprtunity-details.alert.delete-confirmation.button.title + Delete + Title for button when deleting an opportunity
+opprtunity-details.alert.delete-confirmation.button.title + Delete + Title for button when deleting a opportunity
 opprtunity-details.alert.delete-confirmation.message + Are you sure you want to delete this opportunity? + Message for the alert when deleting an opportunity
 opprtunity-details.alert.delete-confirmation.title + Delete Opportunity + Title for the alert when deleting an opportunity
 opprtunity-details.delete.success + Delete opportunity successfully + Text to show when the opportunity was deleted successfully
@@ -115,6 +141,9 @@ opprtunity-details.edit.product.button.title + Edit + Title of the edit product 
 opprtunity-details.product.alert.delete-confirmation.message + Are you sure you want to delete this product? + Message for the alert when deleting a preference
 opprtunity-details.product.alert.delete-confirmation.title + Delete Product
 opprtunity-details.product.title + Products
+opprtunity-filter.alert.reset-confirmation.button.title + Reset + Title for button when reseting filters
+opprtunity-filter.alert.reset-confirmation.message + Are you sure you want to reset filters? + Message for the alert when reseting filters
+opprtunity-filter.alert.reset-confirmation.title + Reset Filters + Title for the alert when reseting filters
 opprtunity.add.product.success + Product added to opportunity successfully + Text to show when the product was added successfully
 opprtunity.create.fail + Failed to create opportunity + Text to show when the opportunity creation fails
 opprtunity.delete.fail + Failed to delete opportunity + Text to show when the product deletion fails
