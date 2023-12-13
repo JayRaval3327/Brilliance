@@ -39,10 +39,6 @@ struct OpportunitiesView: View {
     }
     
     var body: some View {
-        mainView
-    }
-    
-    var mainView: some View {
         ResultStateViewBuilder(result: self.viewModel.opportunities)
             .setEmptyView {
                 VStack {
@@ -56,7 +52,6 @@ struct OpportunitiesView: View {
             }
             .setErroredAction(ButtonData(label: Labels.retryButtonTitle, action: self.viewModel.getOpportunities))
             .buildContent(self.buildOpportunityList)
-            .padding(.top)
     }
     
     private func buildOpportunityList(opportunities: [OpportunityDisplayable]) -> some View {

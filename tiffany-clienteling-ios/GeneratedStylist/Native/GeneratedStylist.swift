@@ -2046,6 +2046,17 @@ extension Stylist {
                 .frame(alignment: .leading)
                 .withTextCase(.uppercase)
         }
+        stylist.addStyle(identifier: "alert/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 4))
+                .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.2), radius: 20, x: 0, y: 10)
+        }
+        stylist.addStyle(identifier: "alert/list-row/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 4))
+        }
         stylist.addStyle(identifier: "alert/list-row/title") {
             $0
                 .styleText { text in
@@ -4019,10 +4030,10 @@ extension Stylist {
             $0
                 .styleText { text in
                     text
-                        .tracking(0.2)
+                        .tracking(-0.2)
                 }
-                .font(Font.custom("SFProDisplay-Regular", size: 12))
-                .foregroundColor(Color(red: 0.65, green: 0.66, blue: 0.69, opacity: 1))
+                .font(Font.custom("Santral-Book", size: 12))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 0.75))
                 .lineSpacing(2)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
@@ -4245,7 +4256,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "form-field[error]/background") {
             $0
-                .background(Color(red: 1, green: 0.94, blue: 0.95, opacity: 1))
+                .background(Color(red: 0.97, green: 0.95, blue: 0.95, opacity: 1))
         }
         stylist.addStyle(identifier: "form-field[error]/divider/background") {
             $0
@@ -4880,6 +4891,19 @@ extension Stylist {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 0))
         }
+        stylist.addStyle(identifier: "heading-feature/info/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(-0.2)
+                }
+                .font(Font.custom("Santral-Book", size: 12))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(5)
+                .multilineTextAlignment(.center)
+                .frame(alignment: .center)
+                .withTextCase(.none)
+        }
         stylist.addStyle(identifier: "heading-feature/title") {
             $0
                 .styleText { text in
@@ -5420,11 +5444,11 @@ extension Stylist {
             $0
                 .styleText { text in
                     text
-                        .tracking(0.2125)
+                        .tracking(-0.2)
                 }
-                .font(Font.custom("SantralW01-Regular", size: 17))
-                .foregroundColor(Color(red: 0.52, green: 0.52, blue: 0.52, opacity: 1))
-                .lineSpacing(5)
+                .font(Font.custom("Santral-Book", size: 12))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 0.6))
+                .lineSpacing(10)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
                 .withTextCase(.none)
@@ -6274,6 +6298,68 @@ extension Stylist {
             $0
                 .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
                 .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0, green: 0, blue: 0, opacity: 0.12), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+        }
+        stylist.addStyle(identifier: "opportunities/modal/background") {
+            $0
+                .background(Color(red: 0.98, green: 0.98, blue: 0.97, opacity: 1))
+        }
+        stylist.addStyle(identifier: "opportunity-card/background") {
+            $0
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(Color(red: 0, green: 0, blue: 0, opacity: 0.16), style: StrokeStyle(lineWidth: 0.3, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+                .clipShape(RoundedRectangle(cornerRadius: 4))
+        }
+        stylist.addStyle(identifier: "opportunity-card/divider") {
+            $0
+                .background(Color(red: 0, green: 0, blue: 0, opacity: 0.06))
+        }
+        stylist.addStyle(identifier: "opportunity-card/info/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(-0.2)
+                }
+                .font(Font.custom("Santral-Book", size: 12))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(5)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "opportunity-card/overlay") {
+            $0
+                .background(Color(red: 0.98, green: 0.98, blue: 0.97, opacity: 1))
+        }
+        stylist.addStyle(identifier: "opportunity-card/subtitle") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(-0.2)
+                }
+                .font(Font.custom("Santral-Book", size: 12))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(5)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "opportunity-card/tag-primary/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(-0.2)
+                }
+                .font(Font.custom("Santral-Regular", size: 13))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(5)
+                .withTextCase(.none)
+        }
+        stylist.addStyle(identifier: "opportunity-card/title") {
+            $0
+                .styleText { text in
+                    text
+                        .tracking(-0.2)
+                }
+                .font(Font.custom("SterlingSSm-Roman", size: 16))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
+                .lineSpacing(9)
+                .withTextCase(.none)
         }
         stylist.addStyle(identifier: "overlay") {
             $0
@@ -8897,6 +8983,16 @@ extension UIKitStyleContainer {
                             .kerning(-0.2)
                     ]
                 }
+                container.addProperty(identifier: "alert/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "alert/list-row/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ]
+                }
                 container.addProperty(identifier: "alert/list-row/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
@@ -10435,10 +10531,10 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "form-field-message/title") {
                     return [
-                            .textColor(UIColor(red: 0.6509803921568628, green: 0.6588235294117647, blue: 0.6941176470588235, alpha: 1)),
-                            .font(UIFont(name: "SFProDisplay-Regular", size: 12)!),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 0.75)),
+                            .font(UIFont(name: "Santral-Book", size: 12)!),
                             .textCase(.none),
-                            .kerning(0.2)
+                            .kerning(-0.2)
                     ]
                 }
                 container.addProperty(identifier: "form-field/background") {
@@ -10588,7 +10684,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "form-field[error]/background") {
                     return [
-                            .backgroundColor(UIColor(red: 1, green: 0.9372549019607843, blue: 0.9529411764705882, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.9684361815452576, green: 0.9456694722175598, blue: 0.9490963816642761, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "form-field[error]/divider/background") {
@@ -11060,6 +11156,14 @@ extension UIKitStyleContainer {
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 0))
                     ]
                 }
+                container.addProperty(identifier: "heading-feature/info/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "Santral-Book", size: 12)!),
+                            .textCase(.none),
+                            .kerning(-0.2)
+                    ]
+                }
                 container.addProperty(identifier: "heading-feature/title") {
                     return [
                             .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
@@ -11447,10 +11551,10 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "list-row[stacked]/body") {
                     return [
-                            .textColor(UIColor(red: 0.5176470588235293, green: 0.5176470588235293, blue: 0.5176470588235293, alpha: 1)),
-                            .font(UIFont(name: "SantralW01-Regular", size: 17)!),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 0.6)),
+                            .font(UIFont(name: "Santral-Book", size: 12)!),
                             .textCase(.none),
-                            .kerning(0.2125)
+                            .kerning(-0.2)
                     ]
                 }
                 container.addProperty(identifier: "list-row[task]/body") {
@@ -12088,6 +12192,58 @@ extension UIKitStyleContainer {
                 container.addProperty(identifier: "notification[read]/background") {
                     return [
                             .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "opportunities/modal/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.984313725490196, green: 0.9764705882352941, blue: 0.9686274509803922, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "opportunity-card/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "opportunity-card/divider") {
+                    return [
+                            .backgroundColor(UIColor(red: 0, green: 0, blue: 0, alpha: 0.06))
+                    ]
+                }
+                container.addProperty(identifier: "opportunity-card/info/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "Santral-Book", size: 12)!),
+                            .textCase(.none),
+                            .kerning(-0.2)
+                    ]
+                }
+                container.addProperty(identifier: "opportunity-card/overlay") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.984313725490196, green: 0.9764705882352941, blue: 0.9686274509803922, alpha: 1))
+                    ]
+                }
+                container.addProperty(identifier: "opportunity-card/subtitle") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "Santral-Book", size: 12)!),
+                            .textCase(.none),
+                            .kerning(-0.2)
+                    ]
+                }
+                container.addProperty(identifier: "opportunity-card/tag-primary/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "Santral-Regular", size: 13)!),
+                            .textCase(.none),
+                            .kerning(-0.2)
+                    ]
+                }
+                container.addProperty(identifier: "opportunity-card/title") {
+                    return [
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
+                            .font(UIFont(name: "SterlingSSm-Roman", size: 16)!),
+                            .textCase(.none),
+                            .kerning(-0.2)
                     ]
                 }
                 container.addProperty(identifier: "overlay") {

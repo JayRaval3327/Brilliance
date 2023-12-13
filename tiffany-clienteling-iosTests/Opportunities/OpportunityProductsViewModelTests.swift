@@ -11,56 +11,6 @@ import Combine
 import MaisonKit
 @testable import tiffany_clienteling_ios
 
-final class StubOpportunityProductsAdapter: OpportunitiesAdapter {
-    func searchOpportunities(searchText: String) -> tiffany_clienteling_ios.OpportunitiesResultPublisher {
-        fatalError()
-    }
-    
-    func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<tiffany_clienteling_ios.OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        fatalError()
-    }
-    
-    func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        fatalError()
-    }
-    
-    func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[tiffany_clienteling_ios.OpportunityDisplayable], MaisonKit.ErrorDisplayable>, Error> {
-        fatalError()
-    }
-    
-    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable> {
-        fatalError()
-    }
-
-    func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<tiffany_clienteling_ios.ProductOpportunityDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        fatalError()
-    }
-    
-    func upsertProductsToOpportunity(for opportunityID: String, withProducts products: [tiffany_clienteling_ios.ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable> {
-        self._upsertProductsToOpportunity(opportunityID, products)
-    }
-    
-    func fetchOpportunityProducts(for opportunityID: String) -> AnyPublisher<Result<[tiffany_clienteling_ios.ProductOpportunityDisplayable], MaisonKit.ErrorDisplayable>, Error> {
-        self._fetchOpportunityProducts(opportunityID)
-    }
-    
-    func deleteOpportunity(for opportunityID: String, withClientID clientID: String?) -> Future<Void, MaisonKit.ErrorDisplayable> {
-        fatalError()
-    }
-    
-    func updateOpportunities(for clientID: String?) {
-        fatalError()
-    }
-    
-    var _upsertProductsToOpportunity: (String, [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> = { _, _ in
-        fatalError()
-    }
-    
-    var _fetchOpportunityProducts: (String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error> = { _ in
-        fatalError()
-    }
-}
-
 final class OpportunityProductsViewModelTests: XCTestCase {
 
     var adapter: StubOpportunitiesAdapter!

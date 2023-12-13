@@ -123,9 +123,6 @@ struct OpportunitySearchView_Previews: PreviewProvider {
         func getOpportunityEditForm(withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
             fatalError()
         }
-        func fetchClientOpportunities(for clientID: String?) -> OpportunitiesResultPublisher {
-            fatalError()
-        }
 
         func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: MaisonKit.AnyFormData) -> Future<String, MaisonKit.ErrorDisplayable> {
             fatalError()

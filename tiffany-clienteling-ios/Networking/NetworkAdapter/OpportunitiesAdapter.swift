@@ -14,7 +14,6 @@ typealias OpportunitiesResultPublisher = AnyPublisher<Result<[OpportunityDisplay
 
 protocol OpportunitiesAdapter {
     func getOpportunities(selectedFilters: AnyFormData?, selectedSort: SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, ErrorDisplayable>, Error>
-    func fetchClientOpportunities(for clientID: String?) -> OpportunitiesResultPublisher
     func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
     func getOpportunityEditForm(withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
     func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
@@ -73,18 +72,6 @@ extension NetworkAdapter: OpportunitiesAdapter {
             self.updateClientTimeline(for: clientID)
         }
         self.updateclientOpportunities(for: nil)
-    }
-    
-    func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error> {
-        return self.updateclientOpportunities(for: clientID)
-            .mapToResultViewModel { result in
-                switch result {
-                case .success(let opportunity):
-                    return opportunity.opportunities.map(OpportunityDisplayable.init)
-                case .failure(let failure):
-                    throw failure
-                }
-            }
     }
 
     func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
