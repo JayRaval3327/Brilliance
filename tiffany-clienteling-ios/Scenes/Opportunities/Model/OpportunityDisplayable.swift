@@ -35,7 +35,7 @@ struct OpportunityDisplayable: Identifiable {
     let tag: String?
     let amount: String
     let name: String
-    let client: Client?
+    let client: ClientOpportunityInfo?
     let type: String?
     let quickActions: [MenuAction]
 
@@ -43,7 +43,7 @@ struct OpportunityDisplayable: Identifiable {
          tag: String? = nil,
          amount: String,
          name: String,
-         client: Client? = nil,
+         client: ClientOpportunityInfo? = nil,
          type: String? = nil,
          quickActions: [MenuAction] = []) {
         self.id = id
@@ -73,7 +73,7 @@ extension OpportunityDisplayable {
                   tag: model.tag,
                   amount: model.priceString ?? "",
                   name: model.name ?? "",
-                  client: model.clientName.map { .init(id: UUID().uuidString, name: $0) },
+                  client: model.clientName.map { .init(id: UUID().uuidString, isContactable: true, name: $0) },
                   type: model.type)
     }
 }
