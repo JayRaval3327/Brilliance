@@ -37,24 +37,13 @@ extension NetworkAdapter: OpportunitiesAdapter {
     func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
         self.updateclientOpportunities(for: nil, selectedFilters: selectedFilters)
             .mapToResultViewModel { result in
-                switch result {
-                case .success(let opportunity):
-                    let filterData = OpportunitiesFilterData()
-                    let data = selectedFilters ?? AnyFormData(data: [:])
-                    
-                    if let sections = opportunity.filters {
-                        let filterPage = GenericForm.Page(id: UUID().uuidString, sections: sections.map(GenericForm.Section.init))
-                        return OpportunitiesDisplayable(opportunities: opportunity.opportunities.map(OpportunityDisplayable.init),
-                                                        selectedSortValue: selectedSort,
-                                                        filterForm: DynamicFormDisplayable(page: filterPage, data: data))
-                    }
-                    
-                    return OpportunitiesDisplayable(opportunities: opportunity.opportunities.map(OpportunityDisplayable.init),
-                                                    selectedSortValue: selectedSort,
-                                                    filterForm: DynamicFormDisplayable(page: filterData.getFilterPageAnyFormData(), data: data))
-                case .failure(let failure):
-                    throw failure
-                }
+                let response = try result.get()
+                let opportunities = response.opportunities.map(OpportunityDisplayable.init)
+                let formSections = response.filters ?? []
+                let filterPage = GenericForm.Page(id: UUID().uuidString, sections: formSections.map(GenericForm.Section.init))
+                return OpportunitiesDisplayable(opportunities: opportunities,
+                                                selectedSortValue: selectedSort,
+                                                filterForm: DynamicFormDisplayable(page: filterPage, data: AnyFormData(data: formSections.formFieldAsDynamicData)))
             }
             .eraseToAnyPublisher()
     }
