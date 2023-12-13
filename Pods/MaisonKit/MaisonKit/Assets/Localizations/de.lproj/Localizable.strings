@@ -744,6 +744,8 @@
 "notification-center.empty.subtitle" = "Anscheinend haben Sie noch keine Benachrichtigungen erhalten.";
 /* Title for notification center empty data title */
 "notification-center.empty.title" = "Keine Benachrichtigungen";
+/* The title for the notification that tells the user to record the attendance of a user to an appointment. The first placeholder is the name of the client. The second placeholder is the time of the appointment. The third placeholder is the date of the appointment. */
+"notification-center.items.appointment-attendance.title" = "Hat %1$@ seinen Termin um %2$@ am %3$@ wahrgenommen?";
 /* The title for the notification that tells the user an appointment was created by another user */
 "notification-center.items.appointment-created-other-user.title" = "Es wurde Ihnen ein neuer Termin zugewiesen";
 /* The title for the notification that tells the user an appointment IN THE FUTURE was cancelled by another user. The first placeholder is the week day and the second is time of the appointment. */
@@ -813,7 +815,7 @@
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "Sie haben morgen um %@ einen neuen Termin";
 /* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-cancelled.subtitle" = "Ihr Termin am %@ um %@ wurde abgesagt";
+"notifications.push-notification.appointment-cancelled.subtitle" = "Ihr Termin am %1@ um %2@ wurde abgesagt.";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "Termin abgesagt";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
@@ -1286,8 +1288,6 @@
 "task-details.navigationBar.title" = "Aufgabendetail";
 /* The message to show for an open task. The placeholder is the client advisor. */
 "task-details.open-task.message" = "Diese Aufgabe ist %1$@ zugewiesen.";
-/* The due date coming days of an open task in the task details scene. The placeholder is the number of the coming due days. */
-"task-details.task-due-date.value.in-coming-days.title" = "in %li Tagen";
 /* TThe subtitle for the empty view in the tasks scene */
 "tasks.empty.subtitle" = "Es scheinen keine Aufgaben vorhanden zu sein";
 /* The title for the empty view in the tasks scene */

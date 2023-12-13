@@ -71,7 +71,7 @@ struct NPSDetailsView: View {
                 Tag(title: displayable.source.displayableValue, padded: true)
                     .tagStyle(.secondary)
                     .padding(.bottom, 10)
-                if let clientID = displayable.clientID {
+                if let clientID = displayable.clientID, self.viewModel.shouldShowClient360 {
                     TertiaryButton(buttonData: ButtonData(label: Labels.viewClientProfileLabel,
                                                           icon: "icon-right",
                                                           iconPosition: .trailing,

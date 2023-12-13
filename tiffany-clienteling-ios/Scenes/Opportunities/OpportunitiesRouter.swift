@@ -7,13 +7,14 @@
 
 import MaisonKit
 
-protocol OpportunitiesRouter {
+protocol OpportunitiesRouter: ActionScenePresenterRouter {
     func presentCreateNewOpportunityScreen(clientId: String?, onDone: @escaping (String?) -> Void)
     func presentOpportunityDetailsScreen(clientId: String?, opportunityId: String, onDelete: @escaping (Bool) -> Void)
     func presentOpportunityProducts(opportunityID: String, products: [ProductOpportunityDisplayable], onDone: @escaping () -> Void)
+    func pushToClient360(clientID: String)
 }
 
-final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
+final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter, DefaultActionScenePresenterRouter {
     
     func presentCreateNewOpportunityScreen(clientId: String?,
                                            onDone: @escaping (String?) -> Void) {
@@ -49,5 +50,11 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
         })
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
+    }
+    
+    func pushToClient360(clientID: String) {
+        let client360Scene = self.factory.retrieveScene(with: Client360RouteDescriptor(clientID: clientID))
+        let client360Controller = self.factory.createViewController(client360Scene)
+        self.push(client360Controller)
     }
 }

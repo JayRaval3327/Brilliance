@@ -16,6 +16,7 @@ final class NetworkAdapter {
     let appointmentDetailsStore = IdentifiedAdapterStore<AppointmentEventDetail, String>()
     let clientDetailsStore = IdentifiedAdapterStore<ClientDetails, String>()
     let clientHeaderStore = IdentifiedAdapterStore<ClientHeader, String>()
+    let clientIsUnassignedStore = IdentifiedAdapterStore<Bool, String>()
     let clientTimelineStore = IdentifiedAdapterStore<ClientTimelineV3, String>()
     let clientNotesAndPreferencesStore = IdentifiedAdapterStore<ClientPreferences, String>()
     let clientListFormschemeStore = IdentifiedAdapterStore<ClientListsFormsJSendSuccess, String>()

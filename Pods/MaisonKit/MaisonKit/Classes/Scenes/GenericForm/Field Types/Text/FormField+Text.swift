@@ -73,6 +73,7 @@ public extension GenericForm.Field {
         return GenericForm.Field(id: id, validationClosure: validationClosure) { subject, isReadOnly, error in
             if isReadOnly {
                 ReadTextFormField(fieldID: id, title: title, value: subject.value[keyPath: keyPath])
+                    .accessibilityIdentifier(id)
             } else {
                 TextFormField(fieldID: id,
                               subject: subject,
@@ -85,6 +86,7 @@ public extension GenericForm.Field {
                               keyPath: keyPath,
                               isMultiline: true,
                               error: error)
+                    .accessibilityIdentifier(id)
             }
         }
     }

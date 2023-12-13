@@ -1,211 +1,307 @@
-/* Sort ascending title */
-"sort.ascending.title" = "%@ (Low to High)";
-/* Sort descending title */
-"sort.descending.title" = "%@ (High to Low)";
-/* Title for the screen where the user selects templates */
-"outreach.template-selection.navigationBar.title" = "1 of 3";
-/* Title for the outreach message form scene */
-"outreach.message.form.navigationBar.title" = "2 of 3";
-/* Title for the screen where the user selects assets */
-"outreach.asset-selection.navigationBar.title" = "3 of 3";
-/* Title of the add product button */
-"opprtunity-details.add.product.button.title" = "Add";
-/* Header title for the asset selection view */
-"asset-selection.header.title" = "Add Asset";
-/* The text of the button to add a new preferences */
-"notes-and-preferences.sections.buttons.add-preference.title" = "Add New";
-/* text to show when preferences and notes are empty */
-"client360.notes-and-preferences.empty.button.title" = "Add new preference";
-/* The title of the button when the empty view is shown in a list */
-"opportunity.empty.button.title" = "Add opportunity";
-/* Title for the add producct page */
-"add-product.title" = "Add product";
-/* Title for the timeline entry detail for subject */
-"appointments.timeline.appointments-entry.subject.title" = "Subject";
-/* Header subtitle for the asset selection view */
-"asset-selection.header.subtitle" = "Add some optional imagery to your message";
-/* The title of adding to address book action */
-"clients.actions.addToAdressBook.title" = "Add to my client book";
-/* The advisor subtitle */
-"client-list.subtitle.advisor" = "Advisor";
-/* The default title to show on the timeline item for a consultation */
-"client360.timeline.consultation.title" = "Appointment";
-/* Message for the alert when deleting a preference */
-"opprtunity-details.alert.delete-confirmation.message" = "Are you sure you want to delete this opportunity?";
-/* Message for the alert when deleting a preference */
-"client360.notes-and-preferences.form.alert.delete-confirmation.message" = "Are you sure you want to delete this preference?";
-/* Message for the alert when deleting a preference */
-"opprtunity-details.product.alert.delete-confirmation.message" = "Are you sure you want to delete this product?";
-/* the alert title to show when adding to address book */
-"clients.actions.addToAdressBook.alert.title" = "Assign this client?";
+/* The string to display when there is not client name */
+"No name" = "No name";
+/* The title for filters */
+"Several filters" = "Several filters";
+/* The title for the timeline items that are upcoming */
+"Upcoming" = "Upcoming";
 /* The title for the cancel button of the add product screen */
 "add-product.navigationBar.leading.title" = "Cancel";
-/* The cancel button title for the jewelry box filters screen */
-"jewelry.filter.button.cancel.title" = "Cancel";
-/* Cancel button shown in the navigation bar of the notes and preferences form screen */
-"notes-and-preferences.form.navigation-bar.cancel.title" = "Cancel";
-/* The cancel button title of the navigation bar in the opportunity form page */
-"opportunity.form.navigationBar.leading.title" = "Cancel";
-/* Title for the navigation bar button that cancel the asset selection */
-"outreach.asset-selection.navigationBar.leading.title" = "Cancel";
-/* Title for the navigation bar button that cancel the template selection */
-"outreach.template-selection.navigationBar.leading.title" = "Cancel";
-/* The cart subtitle */
-"client-list.subtitle.cart" = "Cart";
-/* The label for the client name in the opportunity item */
-"opportunity.client.label" = "Client";
-/* a toast message to show when adding to address book is successfull */
-"clients.actions.addToAdressBook.success.title" = "Client added to your client book";
-/* Title for the client name field in the form */
-"opportunity.form-field.client-name.title" = "Client Name";
-/* The title of the jewelry box toolbar */
-"jewelry-box.toolbar.title" = "Client Purchases";
-/* The title of the client lists screen */
-"client-lists.navigationBar.title" = "Clients";
-/* The title of comment field in timeline client event */
-"timeline-client-event.fields.comment.title" = "Comment";
-/* Text to show when the preference was created successfully */
-"client360.notes-and-preferences.create.success" = "Created preference successfully";
-/* Dark mode title */
-"theme.appearance.dark" = "Dark";
-/* A toast message to tell the user the refresh has finished */
-"dashboards.toast.refresh-finished" = "Dashboards have been refreshed";
-/* The title of date field in timeline client event */
-"timeline-client-event.fields.date.title" = "Date";
-/* Title for button when deleting a preference */
-"client360.notes-and-preferences.form.alert.delete-confirmation.button.title" = "Delete";
-/* Title for button when deleting a preference */
-"opprtunity-details.alert.delete-confirmation.button.title" = "Delete";
-/* Title of the delete list button */
-"opprtunity.edit.button.delete" = "Delete Opportunity";
-/* Title for the alert when deleting a preference */
-"opprtunity-details.alert.delete-confirmation.title" = "Delete Opportunity";
-/* Text to show when the opportunity was deleted successfully */
-"opprtunity-details.delete.success" = "Delete opportunity successfully";
-/* Title for the alert when deleting a preference */
-"client360.notes-and-preferences.form.alert.delete-confirmation.title" = "Delete Preference";
-/* Title of the delete list button */
-"preference.edit.button.delete" = "Delete Preference";
-/* Text to show when the preference was deleted successfully */
-"client360.notes-and-preferences.delete.success" = "Delete preference successfully";
-"opprtunity-details.product.alert.delete-confirmation.title" = "Delete Product";
-
-/* the alert message to show when adding to address book */
-"clients.actions.addToAdressBook.alert.message" = "Do you have permission from your manager to assign this client to your client book?";
-/* The save button title for the jewelry box filters screen */
-"jewelry.filter.button.done.title" = "Done";
+/* The title for the next button of the add product screen */
+"add-product.navigationBar.trailing.next.title" = "Next";
+/* The title for the save button of the add product screen */
+"add-product.navigationBar.trailing.save.title" = "Save";
 /* The title for the text that displays the sku */
 "add-product.scan.product.sku.title" = "Don't know the SKU?";
-/* Title of the edit product button */
-"opprtunity-details.edit.product.button.title" = "Edit";
-/* The edit button title of the navigation bar in the opportunity form page */
-"opportunity.form.edit.title" = "Edit Opportunity";
-/* Title shown in the navigation bar of the notes and preferences form screen */
-"notes-and-preferences.form.navigation-bar.title" = "Edit Preference";
-/* Placeholder for appointment form store field */
-"filter-form.field.enddate.title" = "End Date";
-/* Title for the consultation filter type */
-"client360.timeline.filters.consultation.title" = "Events";
-/* an error toast message to show when adding to address book failed */
-"clients.actions.addToAdressBook.error.title" = "Failed to add client to your client book";
-/* Text to show when the opportunity creation fails */
-"opprtunity.create.fail" = "Failed to create opportunity";
-/* Text to show when the product deletion fails */
-"opprtunity.delete.fail" = "Failed to delete opportunity";
-/* Text to show when the product deletion fails */
-"opprtunity.delete.product.fail" = "Failed to delete opportunity product";
-/* The title for the jewelry box filters screen */
-"jewelry.filter.title" = "Filter";
-/* A default message to show in a toast view when a value is copied to the pasteboard */
-"general.value-copied.success.title" = "general.value-copied.success.title";
-/* General server error to show */
-"general-server-error" = "general-server-error";
-/* The subtitle to show when there are no articles in the news widget */
-"widgets.news.empty.subtitle" = "Here you will see the latest news";
-/* The title for the home page */
-"home.title" = "Hi, %@";
-/* The title of the home screen */
-"home.navigationBar.title" = "Home";
-/* The title of the jewelry box button in the client 360 menu */
-"client360.actions.jewelry-box.title" = "Jewelry Box";
-/* The title of the jewelry box screen */
-"jewelry-box.title" = "Jewelry Box";
-/* The last contact date subtitle */
-"client-list.subtitle.last-contact-date" = "Last contacted date";
+/* The title for the scan button */
+"add-product.scan.product.title" = "Scan product";
+/* The placeholder for searching in add product */
+"add-product.search.placeholder" = "Search SKU";
+/* Title for the add producct page */
+"add-product.title" = "Add product";
+/* the alert no button to show when presenting an alert */
+"alert-presenter.no-button.title" = "No";
+/* the alert yes button to show when presenting an alert */
+"alert-presenter.yes-button.title" = "Yes";
+/* Title for appointment form service field */
+"appointment-form.field.service.title" = "appointment-form.field.service.title";
+/* The toolbar title for showing the upcoming appointments count in the main appointments screen */
+"appointments-screen.timeline.toolbar.title" = "appointments-screen.timeline.toolbar.title";
+/* The subtitle for the checkbox in the asset selection view */
+"asset-selection.check-box.subtitle" = "Send your message without any imagery attached";
+/* The title for the checkbox in the asset selection view */
+"asset-selection.check-box.title" = "No Asset";
+/* Header subtitle for the asset selection view */
+"asset-selection.header.subtitle" = "Add some optional imagery to your message";
+/* Header title for the asset selection view */
+"asset-selection.header.title" = "Add Asset";
+/* Title of the create dynamic list button */
+"client-list.create-dynamic-list.button.title" = "client-list.create-dynamic-list.button.title";
+/* Title of the create list button */
+"client-list.create-list.button.title" = "client-list.create-list.button.title";
+/* Title of the create static list button */
+"client-list.create-static-list.button.title" = "client-list.create-static-list.button.title";
+/* The message to show when the list is still being generated */
+"client-list.header.description.being-generated" = "This client list is still being generated";
 /* The last modified date description for a client list header */
 "client-list.header.description.last-modified" = "Last modified on %@";
+/* The advisor subtitle */
+"client-list.subtitle.advisor" = "Advisor";
+/* The cart subtitle */
+"client-list.subtitle.cart" = "Cart";
+/* The last contact date subtitle */
+"client-list.subtitle.last-contact-date" = "Last contacted date";
 /* The last purchase date subtitle */
 "client-list.subtitle.last-purchase-date" = "Last purchase date";
-/* Light mode title */
-"theme.appearance.light" = "Light";
-/* Title For Line description */
-"opportunity.product.details.line.description.title" = "Line Description";
+/* The newsletter subtitle */
+"client-list.subtitle.newsletter" = "Newsletter";
+/* The outreach template subtitle */
+"client-list.subtitle.outreach-template" = "Outreach template";
+/* The product share subtitle */
+"client-list.subtitle.product-share" = "Product Share";
+/* The store subtitle */
+"client-list.subtitle.store" = "Store";
+/* The team subtitle */
+"client-list.subtitle.team" = "Team";
+/* The timespan subtitle */
+"client-list.subtitle.timespan" = "Timespan";
+/* The title of the client lists screen */
+"client-lists.navigationBar.title" = "Clients";
+/* The title for the personal client lists section */
+"client-lists.sections.personal.title" = "My Lists";
+/* The title of the client 360 action for additional information */
+"client360.actions.additional-information.title" = "Client Details";
+/* The title of the jewelry box button in the client 360 menu */
+"client360.actions.jewelry-box.title" = "Jewelry Box";
+/* The title of the notes and preferences button in the client 360 menu */
+"client360.actions.notes-and-preferences.title" = "client360.actions.notes-and-preferences.title";
+/* The title of the opportunities button in the client 360 menu */
+"client360.actions.opportunities.title" = "Add Opportunity";
+/* Text to show when the preference was created successfully */
+"client360.notes-and-preferences.create.success" = "Created preference successfully";
+/* Text to show when the preference was deleted successfully */
+"client360.notes-and-preferences.delete.success" = "Delete preference successfully";
+/* text to show when preferences and notes are empty */
+"client360.notes-and-preferences.empty.button.title" = "Add new preference";
+/* subtitle to show when preferences and notes are empty */
+"client360.notes-and-preferences.empty.subtitle" = "There are no preferences in this section. If you want, you may add some.";
+/* text to show when preferences and notes are empty */
+"client360.notes-and-preferences.empty.title" = "No preferences found";
+/* Title for button when deleting a preference */
+"client360.notes-and-preferences.form.alert.delete-confirmation.button.title" = "Delete";
+/* Message for the alert when deleting a preference */
+"client360.notes-and-preferences.form.alert.delete-confirmation.message" = "Are you sure you want to delete this preference?";
+/* Title for the alert when deleting a preference */
+"client360.notes-and-preferences.form.alert.delete-confirmation.title" = "Delete Preference";
+/* Title for the toast shown when deleting a preference fails */
+"client360.notes-and-preferences.form.delete.toast.error.title" = "Failed to delete preference";
+/* Title for the toast shown when saving a preference fails */
+"client360.notes-and-preferences.form.save.toast.error.title" = "Failed to update or save preference";
+/* Title for the client 360 notes and preferences subview navigation bar */
+"client360.notes-and-preferences.navigationBar.title" = "client360.notes-and-preferences.navigationBar.title";
+/* Text to show when the preference was updated successfully */
+"client360.notes-and-preferences.update.success" = "Updated preference successfully";
+/* The default title to show on the timeline item for a consultation */
+"client360.timeline.consultation.title" = "Appointment";
+/* Title for the consultation filter type */
+"client360.timeline.filters.consultation.title" = "Events";
+/* Title for the important date filter type */
+"client360.timeline.filters.important-date.title" = "Special Date";
+/* Title for the opportunity filter type */
+"client360.timeline.filters.opportunity.title" = "Opportunity";
+/* The default title to show on the timeline item for an important date */
+"client360.timeline.important-date.title" = "Special Date";
+/* Prefix for the opportunity item's title in timeline */
+"client360.timeline.opportunity-item" = "Opportunity";
+/* Title for the transactions screen */
+"client360.transactions.title" = "Transaction Details";
+/* the alert message to show when adding to address book */
+"clients.actions.addToAdressBook.alert.message" = "Do you have permission from your manager to assign this client to your client book?";
+/* the alert title to show when adding to address book */
+"clients.actions.addToAdressBook.alert.title" = "Assign this client?";
+/* an error toast message to show when adding to address book failed */
+"clients.actions.addToAdressBook.error.title" = "Failed to add client to your client book";
+/* a toast message to show when adding to address book is successfull */
+"clients.actions.addToAdressBook.success.title" = "Client added to your client book";
+/* The title of adding to address book action */
+"clients.actions.addToAdressBook.title" = "Add to my client book";
+/* A toast to show with a refresh fail message */
+"dashboards.toast.refresh-failed" = "Refreshing dashboards failed";
+/* A toast message to tell the user the refresh has finished */
+"dashboards.toast.refresh-finished" = "Dashboards have been refreshed";
+/* A toast to show when user starts refreshing */
+"dashboards.toast.refresh-started" = "Refresh may take a while, you will be notified once refreshing finishes";
+/* Placeholder for appointment form store field */
+"filter-form.field.enddate.title" = "End Date";
+/* Title for appointment form store field */
+"filter-form.field.startdate.title" = "Start Date";
+/* General server error to show */
+"general-server-error" = "general-server-error";
+/* The default retry button title */
+"general.error.button.retry.title" = "general.error.button.retry.title";
+/* A default message to show in a toast view when a value is copied to the pasteboard */
+"general.value-copied.success.title" = "general.value-copied.success.title";
+/* The title of the placeholder for searching clients globally */
+"home.navigation-bar.search.placeholder.title" = "Search Clients";
+/* The title of the home screen */
+"home.navigationBar.title" = "Home";
+/* The title for the home page */
+"home.title" = "Hi, %@";
+/* The title for the appointments widget */
+"home.widgets.appointments.title" = "Upcoming";
+/* The title for the KPI widget */
+"home.widgets.kpis.title" = "Your last %@ days activity";
+/* The title for the news widget */
+"home.widgets.news.title" = "What's New in Brilliance?";
+/* The title to show when the purchases are empty */
+"jewelry-box.empty-purchases.title" = "No purchases to show";
+/* The title to show when the stats are empty */
+"jewelry-box.empty-stats.title" = "Jewelry Box Data is currently empty";
+/* The title of the jewelry box screen */
+"jewelry-box.title" = "Jewelry Box";
+/* The text to show on the sort button in jewelry box */
+"jewelry-box.toolbar.filter.title" = "Filter";
+/* The title of the jewelry box toolbar */
+"jewelry-box.toolbar.title" = "Client Purchases";
+/* The cancel button title for the jewelry box filters screen */
+"jewelry.filter.button.cancel.title" = "Cancel";
+/* The save button title for the jewelry box filters screen */
+"jewelry.filter.button.done.title" = "Done";
+/* The title for the jewelry box filters screen */
+"jewelry.filter.title" = "Filter";
 /* Placeholder for title for creating a new list */
 "list.form-field.list-name.placeholder" = "list.form-field.list-name.placeholder";
 /* Title for the name field in the form */
 "list.form-field.list-name.title" = "list.form-field.list-name.title";
 /* Title for the selected clients field in the form */
 "list.form-field.selected-clients.title" = "list.form-field.selected-clients.title";
-/* The title for the personal client lists section */
-"client-lists.sections.personal.title" = "My Lists";
-/* The title of the navigation bar in the opportunity form page */
-"opportunity.form.title" = "New Opportunity";
-/* The newsletter subtitle */
-"client-list.subtitle.newsletter" = "Newsletter";
-/* The title for the next button of the add product screen */
-"add-product.navigationBar.trailing.next.title" = "Next";
-/* The next button title of the navigation bar in the opportunity form page */
-"opportunity.form.navigationBar.trailing.next.title" = "Next";
-/* Title for the navigation bar button that moves from asset selection to instructions page */
-"outreach.asset-selection.navigationBar.trailing.title" = "Next";
-/* Button for navigation bar in outreach 'Next' */
-"outreach.navigationBar.trailing.title" = "Next";
-/* Title for the navigation bar button that moves from template selection to template editing */
-"outreach.template-selection.navigationBar.trailing.title" = "Next";
-/* the alert no button to show when presenting an alert */
-"alert-presenter.no-button.title" = "No";
-/* The value to show to a no */
-"typed-value.bool.no" = "No";
-/* The title for the checkbox in the asset selection view */
-"asset-selection.check-box.title" = "No Asset";
-/* The title to show when there is no data in the kpi widget */
-"widgets.kpis.empty.title" = "No KPIs to show";
-/* The string to display when there is not client name */
-"No name" = "No name";
-/* The title to show when there are no articles in the news widget */
-"widgets.news.empty.title" = "No news to show";
-/* The title to show for empty attribute items in opportunity screen */
-"opportunity.empty.title" = "No opportunity";
-/* text to show when preferences and notes are empty */
-"client360.notes-and-preferences.empty.title" = "No preferences found";
-/* The title to show for empty attribute items in product details screen */
-"opportunity.product.attributes.selection.empty.title" = "No products";
-/* the title to show for empty products */
-"opportunity.products.title.empty" = "No Products";
 /* An error to return when we request localizations but we are not logged in */
 "localizations.not-logged-in.title" = "Not logged in";
-/* The title of the opportunities button in the client 360 menu */
-"client360.actions.opportunities.title" = "Add Opportunity";
-/* The title of the opportunities navigation title */
-"opportunities.title" = "Opportunities";
-/* The title of the opportunities tab */
-"tab.opportunities.title" = "Opportunities";
+/* Cancel button shown in the navigation bar of the notes and preferences form screen */
+"notes-and-preferences.form.navigation-bar.cancel.title" = "Cancel";
+/* Title shown in the navigation bar of the notes and preferences form screen */
+"notes-and-preferences.form.navigation-bar.title" = "Edit Preference";
+/* The title of the save button when creating/editing a preferences */
+"notes-and-preferences.form.navigation-bar.trailing.save" = "Save";
+/* The text of the button to add a new preferences */
+"notes-and-preferences.sections.buttons.add-preference.title" = "Add New";
 /* The navigation bar title for the opportunity details page */
 "opportunities.details.title" = "Opportunities Details";
+"opportunities.product.quantity" = "Quantity";
+
+/* product details sku title */
+"opportunities.product.sku" = "SKU";
+/* Placeholder for the search bar while searching for clients */
+"opportunities.search.navigationBar.search.placeholder" = "Search by Name, Client, ECM or SKU";
+/* Title for button when clearing recent opportunity searches */
+"opportunities.search.recently-searched.alert.clear-confirmation.button.title" = "Clear";
+/* Message for the alert when clearing recent opportunity searches */
+"opportunities.search.recently-searched.alert.clear-confirmation.message" = "Are you sure you want to clear your search history?";
+/* The title for the alert when clearing recent opportunity searches */
+"opportunities.search.recently-searched.alert.clear-confirmation.title" = "Clear search history?";
+/* The help text body in the recently searched clients view */
+"opportunities.search.recently-searched.help.body" = "You can search an opportunity using its name or its related SKU.";
+/* The title in the recently searched view */
+"opportunities.search.recently-searched.title" = "Recently Viewed";
+/* Empty view subtitle when there are no clients */
+"opportunities.search.empty.subtitle" = "Unfortunately we could not find any opportunities matching the criteria.";
+/* Empty view title when there are no clients */
+"opportunities.search.empty.title" = "No results found";
+/* The title of the opportunities navigation title */
+"opportunities.title" = "Opportunities";
+/* The label for the client name in the opportunity item */
+"opportunity.client.label" = "Client";
+/* The title of the button when the empty view is shown in a list */
+"opportunity.empty.button.title" = "Add opportunity";
 /* The subtitle to show for empty attribute items in opportunity screen */
 "opportunity.empty.subtitle" = "Opportunities will appear here when you add them to this client";
-/* Title for the opportunity filter type */
-"client360.timeline.filters.opportunity.title" = "Opportunity";
-/* Prefix for the opportunity item's title in timeline */
-"client360.timeline.opportunity-item" = "Opportunity";
+/* The title to show for empty attribute items in opportunity screen */
+"opportunity.empty.title" = "No opportunity";
+/* Title for the client name field in the form */
+"opportunity.form-field.client-name.title" = "Client Name";
+/* The edit button title of the navigation bar in the opportunity form page */
+"opportunity.form.edit.title" = "Edit Opportunity";
+/* The cancel button title of the navigation bar in the opportunity form page */
+"opportunity.form.navigationBar.leading.title" = "Cancel";
+/* The next button title of the navigation bar in the opportunity form page */
+"opportunity.form.navigationBar.trailing.next.title" = "Next";
+/* The save button title of the navigation bar in the opportunity form page */
+"opportunity.form.navigationBar.trailing.save.title" = "Save";
+/* The title of the navigation bar in the opportunity form page */
+"opportunity.form.title" = "New Opportunity";
+/* The subtitle to show for empty attribute items in product details screen */
+"opportunity.product.attributes.selection.empty.subtitle" = "Products will appear here when you add them to this opportunity";
+/* The title to show for empty attribute items in product details screen */
+"opportunity.product.attributes.selection.empty.title" = "No products";
+/* Title For Line description */
+"opportunity.product.details.line.description.title" = "Line Description";
+/* Title For Sales Price */
+"opportunity.product.details.sales.price.title" = "Sales Price";
+/* Title For SKU */
+"opportunity.product.details.sku.title" = "SKU";
+/* Title For Total Price */
+"opportunity.product.details.total.price.title" = "Total Price";
 /* The title of the opportunity products  page */
 "opportunity.product.navigationBar.title" = "Opportunity Products";
+/* The cancel button title of the opportunity products page */
+"opportunity.product.navigationBar.trailing.cancel.title" = "Cancel";
+"opportunity.product.navigationBar.trailing.save.title" = "Save";
+
+/* the title to show for empty products */
+"opportunity.products.title.empty" = "No Products";
+/* the quantity of products title */
+"opportunity.products.title.quantity" = "Products (%d)";
+/* The title to show when there are no opportunities in the search result */
+"opportunity.search.empty.title" = "Search has yielded no results";
+/* Title of the add product button */
+"opprtunity-details.add.product.button.title" = "Add";
+/* Title for button when deleting an opportunity */
+"opprtunity-details.alert.delete-confirmation.button.title" = "Delete";
+/* Message for the alert when deleting an opportunity */
+"opprtunity-details.alert.delete-confirmation.message" = "Are you sure you want to delete this opportunity?";
+/* Title for the alert when deleting an opportunity */
+"opprtunity-details.alert.delete-confirmation.title" = "Delete Opportunity";
+/* Text to show when the opportunity was deleted successfully */
+"opprtunity-details.delete.success" = "Delete opportunity successfully";
+/* Title of the edit product button */
+"opprtunity-details.edit.product.button.title" = "Edit";
+/* Message for the alert when deleting a preference */
+"opprtunity-details.product.alert.delete-confirmation.message" = "Are you sure you want to delete this product?";
+"opprtunity-details.product.alert.delete-confirmation.title" = "Delete Product";
+
+"opprtunity-details.product.title" = "Products";
+
+/* Text to show when the product was added successfully */
+"opprtunity.add.product.success" = "Product added to opportunity successfully";
+/* Text to show when the opportunity creation fails */
+"opprtunity.create.fail" = "Failed to create opportunity";
+/* Text to show when the product deletion fails */
+"opprtunity.delete.fail" = "Failed to delete opportunity";
+/* Text to show when the product deletion fails */
+"opprtunity.delete.product.fail" = "Failed to delete opportunity product";
+/* Title of the delete list button */
+"opprtunity.edit.button.delete" = "Delete Opportunity";
 /* Text to show when the product failed to add in the opportunity */
 "opprtunity.product.fail" = "opprtunity.product.fail";
-/* The outreach template subtitle */
-"client-list.subtitle.outreach-template" = "Outreach template";
+/* Text to show when the opportunity was updated successfully */
+"opprtunity.update.success" = "Updated opportunity successfully";
+/* Title shown in the navigation bar of the outreach selection screen */
+"outreach-selection.reason.navigation-bar.title" = "Select reason";
+/* Title for the navigation bar button that cancel the asset selection */
+"outreach.asset-selection.navigationBar.leading.title" = "Cancel";
+/* Title for the screen where the user selects assets */
+"outreach.asset-selection.navigationBar.title" = "3 of 3";
+/* Title for the navigation bar button that moves from asset selection to instructions page */
+"outreach.asset-selection.navigationBar.trailing.title" = "Next";
+/* Title for the navigation bar button that moves from asset selection to sending a message */
+"outreach.asset-selection.navigationBar.trailing.title.finish" = "Send";
 /* Title for the 'Select language' screen in outreach */
 "outreach.languages.navigationBar.title" = "outreach.languages.navigationBar.title";
+/* Title for the outreach message form scene */
+"outreach.message.form.navigationBar.title" = "2 of 3";
+/* The heading title to show above the message form view */
+"outreach.message.heading.subtitle" = "Please ensure your message is polite";
+/* The heading title to show above the message form view */
+"outreach.message.heading.title" = "Write your message";
 /* Placeholder for message line when editing a message in outreach */
 "outreach.message.input.message.placeholder" = "outreach.message.input.message.placeholder";
 /* Title for message input field in outreach */
@@ -214,10 +310,26 @@
 "outreach.message.input.subject.placeholder" = "outreach.message.input.subject.placeholder";
 /* Title for subject input field in outreach */
 "outreach.message.input.subject.title" = "outreach.message.input.subject.title";
+/* Button for navigation bar in outreach 'Next' */
+"outreach.navigationBar.trailing.title" = "Next";
+/* The place holder of the select reason instruction text */
+"outreach.reasons.placeholder" = "Select Reason";
 /* A title to show above the email to tell the user they can edit it on the next step */
 "outreach.template-preview.email-notice.title" = "outreach.template-preview.email-notice.title";
+/* The heading subtitle to show above the page */
+"outreach.template-selection.heading.subtitle" = "Using a template is optional";
+/* The heading title to show above the page */
+"outreach.template-selection.heading.title" = "Select Template";
 /* The title for the form field in language selection */
 "outreach.template-selection.languages.form.title" = "outreach.template-selection.languages.form.title";
+/* Title for the navigation bar button that cancel the template selection */
+"outreach.template-selection.navigationBar.leading.title" = "Cancel";
+/* Title for the screen where the user selects templates */
+"outreach.template-selection.navigationBar.title" = "1 of 3";
+/* Title for the navigation bar button that moves from template selection to template editing */
+"outreach.template-selection.navigationBar.trailing.title" = "Next";
+/* The title for the form field in Reason selection */
+"outreach.template-selection.reason.form.title" = "Reason";
 /* The heading to show above the template selection UI in singular */
 "outreach.template-selection.templates.heading.title" = "outreach.template-selection.templates.heading.title";
 /* Toast message to show when an outreach failed with an error. The error's description is passed in as a parameter. */
@@ -232,80 +344,24 @@
 "outreach.toast.success.title" = "outreach.toast.success.title";
 /* The title for pay by link */
 "payment-information.pay-by-link.title" = "Pay by link";
-/* The heading title to show above the message form view */
-"outreach.message.heading.subtitle" = "Please ensure your message is polite";
-/* Text to show when the product was added successfully */
-"opprtunity.add.product.success" = "Product added to opportunity successfully";
-/* The product share subtitle */
-"client-list.subtitle.product-share" = "Product Share";
+/* Title of the delete list button */
+"preference.edit.button.delete" = "Delete Preference";
+/* The add button title of the product details page when viewing a product of an opportunity */
+"product-details.navigationBar.trailing.add.title" = "Add";
+/* The title of the product details page when viewing a product of an opportunity */
+"product-details.title" = "Product Details";
 /* The text to show for the sort done button in product lists */
 "product-list.sort.done.title" = "product-list.sort.done.title";
 /* The text to show for the sort button in product lists */
 "product-list.toolbar.sort.title" = "product-list.toolbar.sort.title";
-"opprtunity-details.product.title" = "Products";
-
-/* the quantity of products title */
-"opportunity.products.title.quantity" = "Products (%d)";
-/* The subtitle to show for empty attribute items in product details screen */
-"opportunity.product.attributes.selection.empty.subtitle" = "Products will appear here when you add them to this opportunity";
-"opportunities.product.quantity" = "Quantity";
-
-/* The title for the form field in Reason selection */
-"outreach.template-selection.reason.form.title" = "Reason";
-/* A toast to show when user starts refreshing */
-"dashboards.toast.refresh-started" = "Refresh may take a while, you will be notified once refreshing finishes";
-/* A toast to show with a refresh fail message */
-"dashboards.toast.refresh-failed" = "Refreshing dashboards failed";
-/* The retry button text for appointment widget */
-"widgets.appointments.buttons.retry.text" = "Retry";
-/* Retry button label of the KPI widget */
-"widgets.kpi.buttons.retry.label" = "Retry";
-/* Retry button label of the news widget */
-"widgets.news.buttons.retry.label" = "Retry";
-/* Title For Sales Price */
-"opportunity.product.details.sales.price.title" = "Sales Price";
-/* The title for the save button of the add product screen */
-"add-product.navigationBar.trailing.save.title" = "Save";
-/* The title of the save button when creating/editing a preferences */
-"notes-and-preferences.form.navigation-bar.trailing.save" = "Save";
-/* The save button title of the navigation bar in the opportunity form page */
-"opportunity.form.navigationBar.trailing.save.title" = "Save";
-"opportunity.product.navigationBar.trailing.save.title" = "Save";
-
-/* The title for the scan button */
-"add-product.scan.product.title" = "Scan product";
-/* The title of the placeholder for searching clients globally */
-"home.navigation-bar.search.placeholder.title" = "Search Clients";
-/* The placeholder for searching in add product */
-"add-product.search.placeholder" = "Search SKU";
-/* The text for the see all button title in appointments widget */
-"widgets.appointments.see-all.title" = "See All";
-/* Title shown in the navigation bar of the outreach selection screen */
-"outreach-selection.reason.navigation-bar.title" = "Select reason";
-/* The heading title to show above the page */
-"outreach.template-selection.heading.title" = "Select Template";
-/* Title for the navigation bar button that moves from asset selection to sending a message */
-"outreach.asset-selection.navigationBar.trailing.title.finish" = "Send";
-/* The subtitle for the checkbox in the asset selection view */
-"asset-selection.check-box.subtitle" = "Send your message without any imagery attached";
-/* The title for filters */
-"Several filters" = "Several filters";
-/* product details sku title */
-"opportunities.product.sku" = "SKU";
-/* Title For SKU */
-"opportunity.product.details.sku.title" = "SKU";
-/* The default title to show on the timeline item for an important date */
-"client360.timeline.important-date.title" = "Special Date";
-/* The subtitle to show when there are no appointments in the appointments widget */
-"widgets.appointments.empty.subtitle" = "Start creating appointments";
-/* Title for appointment form store field */
-"filter-form.field.startdate.title" = "Start Date";
-/* The store subtitle */
-"client-list.subtitle.store" = "Store";
-/* System appearance mode title */
-"theme.appearance.system" = "System default";
-/* The team subtitle */
-"client-list.subtitle.team" = "Team";
+/* Text to show when the sku search fails */
+"product.sku.search.fail" = "Product Not Found";
+/* Sort ascending title */
+"sort.ascending.title" = "%@ (Low to High)";
+/* Sort descending title */
+"sort.descending.title" = "%@ (High to Low)";
+/* The title of the opportunities tab */
+"tab.opportunities.title" = "Opportunities";
 /* Empty view subtitle when there are no templates */
 "template-selection.empty.subtitle" = "template-selection.empty.subtitle";
 /* Empty view title when there are no templates */
@@ -334,14 +390,38 @@
 "outreach.template-selection.heading.subtitle" = "Using a template is optional";
 /* The title for the news widget */
 "home.widgets.news.title" = "What's New in Brilliance?";
+/* Dark mode title */
+"theme.appearance.dark" = "Dark";
+/* Light mode title */
+"theme.appearance.light" = "Light";
+/* System appearance mode title */
+"theme.appearance.system" = "System default";
 /* The placeholder of comment field in timeline client event */
 "timeline-client-event.fields.comment.placeholder" = "Write your comment here";
 /* The heading title to show above the message form view */
 "outreach.message.heading.title" = "Write your message";
 /* the alert yes button to show when presenting an alert */
 "alert-presenter.yes-button.title" = "Yes";
+/* The title of comment field in timeline client event */
+"timeline-client-event.fields.comment.title" = "Comment";
+/* The title of date field in timeline client event */
+"timeline-client-event.fields.date.title" = "Date";
+/* The title of time field in timeline client event */
+"timeline-client-event.fields.time.title" = "Time";
+/* The value to show to a no */
+"typed-value.bool.no" = "No";
 /* The value to show to a yes */
 "typed-value.bool.yes" = "Yes";
+/* The retry button text for appointment widget */
+"widgets.appointments.buttons.retry.text" = "Retry";
+/* The subtitle to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.subtitle" = "Start creating appointments";
+/* The title to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.title" = "There are no appointments to show";
+/* The text for the see all button title in appointments widget */
+"widgets.appointments.see-all.title" = "See All";
+/* Retry button label of the KPI widget */
+"widgets.kpi.buttons.retry.label" = "Retry";
 /* The subtitle to show when there is no data in the kpi widget */
 "widgets.kpis.empty.subtitle" = "You have no stats currently";
 /* The title for the KPI widget */
@@ -388,3 +468,15 @@
 "product-details.title" = "Product Details";
 /* Text to show when the sku search fails */
 "product.sku.search.fail" = "Product Not Found";
+
+"opportunity.menu.client360.title" = "View Client Profile";
+/* The title to show when there is no data in the kpi widget */
+"widgets.kpis.empty.title" = "No KPIs to show";
+/* Retry button label of the news widget */
+"widgets.news.buttons.retry.label" = "Retry";
+/* The subtitle to show when there are no articles in the news widget */
+"widgets.news.empty.subtitle" = "Here you will see the latest news";
+/* The title to show when there are no articles in the news widget */
+"widgets.news.empty.title" = "No news to show";
+
+"opportunity.menu.client360.title" = "View Client Profile";

@@ -44,4 +44,9 @@ final class OpportunityDetailsViewController: StylableViewController<Opportunity
         let path = StylistIdentifier.Path(navBarIdentifier)
         return StylistIdentifier(identifier).within(path)
     }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        self.viewModel.viewWillDisappear()
+    }
 }

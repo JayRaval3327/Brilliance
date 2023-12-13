@@ -28,7 +28,7 @@ public struct SearchClientsSceneView: View {
                     .padding()
                 }
             }
-            .resignKeyboardOnDragGesture()
+            .scrollDismissesKeyboard(.immediately)
             .style("background")
             // WARNING! WHY WOULD YOU PUT THIS PADDING HERE?
             // When updating the minimum deployment version for iOS from 14 to 15, the transparent navigation

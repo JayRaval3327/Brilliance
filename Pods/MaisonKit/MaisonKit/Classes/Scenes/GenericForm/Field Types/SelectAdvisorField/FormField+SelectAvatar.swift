@@ -18,6 +18,7 @@ public extension GenericForm.Field {
     ///   - pickerNoteSubtitle: The subtitle of the `Note` shown in `AvatarPicker`
     ///   - stylistSection: The stylist section the opened `ViewController` will conform to.
     ///   - options: the array of available options to select from
+    ///   - selectFirstAvatar: A boolean that indicates whether or not to make the first advisor selected. `false` by defualt.
     ///   - validator: An optional validation to know whether the field is valid
     ///   - keyPath: The data object key path the field value should be taken from
     /// - Returns: a `GenericForm.Field` configured for a advisor selection field
@@ -28,6 +29,7 @@ public extension GenericForm.Field {
                              pickerNoteSubtitle: String,
                              stylistSection: StylistIdentifier?,
                              options: [SelectedAvatar],
+                             selectFirstAvatar: Bool = false,
                              validator: Validation<SelectedAvatar?>? = nil,
                              keyPath: WritableKeyPath<Object, SelectedAvatar?>) -> GenericForm.Field<Object> {
         // swiftlint:enable function_parameter_count
@@ -44,6 +46,7 @@ public extension GenericForm.Field {
                                       pickerNoteSubtitle: pickerNoteSubtitle,
                                       stylistSection: stylistSection,
                                       options: options,
+                                      selectFirstAvatar: selectFirstAvatar,
                                       validator: validator,
                                       error: error,
                                       onTap: onTap,

@@ -11,54 +11,12 @@ import Combine
 import MaisonKit
 @testable import tiffany_clienteling_ios
 
-final class StubOpportunityProductsAdapter: OpportunitiesAdapter {
-    func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[tiffany_clienteling_ios.OpportunityDisplayable], MaisonKit.ErrorDisplayable>, Error> {
-        fatalError()
-    }
-    
-    func getOpprtunityForm(clientID: String?, opportunityId: String?) -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        fatalError()
-    }
-    
-    func upsertOpportunity(clientID: String?, opportunityId: String?, data: MaisonKit.AnyFormData) -> Future<String, MaisonKit.ErrorDisplayable> {
-        fatalError()
-    }
-    
-    func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<tiffany_clienteling_ios.ProductOpportunityDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        fatalError()
-    }
-    
-    func upsertProductsToOpportunity(opportunityID: String, products: [tiffany_clienteling_ios.ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable> {
-        self._upsertProductsToOpportunity(opportunityID, products)
-    }
-    
-    func fetchOpportunityProducts(opportunityID: String) -> AnyPublisher<Result<[tiffany_clienteling_ios.ProductOpportunityDisplayable], MaisonKit.ErrorDisplayable>, Error> {
-        self._fetchOpportunityProducts(opportunityID)
-    }
-    
-    func deleteOpportunity(opportunityID: String, clientID: String?) -> Future<Void, MaisonKit.ErrorDisplayable> {
-        fatalError()
-    }
-    
-    func updateOpportunities(clientID: String?) {
-        fatalError()
-    }
-    
-    var _upsertProductsToOpportunity: (String, [ProductAddDisplayable]) -> Future<String, ErrorDisplayable> = { _, _ in
-        fatalError()
-    }
-    
-    var _fetchOpportunityProducts: (String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error> = { _ in
-        fatalError()
-    }
-}
-
 final class OpportunityProductsViewModelTests: XCTestCase {
 
-    var adapter: StubOpportunityProductsAdapter!
+    var adapter: StubOpportunitiesAdapter!
     var cancellables = Set<AnyCancellable>()
     override func setUpWithError() throws {
-        self.adapter = StubOpportunityProductsAdapter()
+        self.adapter = StubOpportunitiesAdapter()
         let dependencies = DependencyResolver {
             Module { self.adapter as OpportunitiesAdapter }
         }

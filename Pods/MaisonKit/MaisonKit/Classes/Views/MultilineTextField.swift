@@ -24,7 +24,7 @@ struct MultilineTextField: View {
             TextEditor(text: self.$text)
                 .padding(.top, 4)
                 .frame(minHeight: self.minimumHeight)
-                .clearScrollBackground()
+                .scrollContentBackground(.hidden)
         }
         // Remove default padding to match other views
         .padding(.leading, -4)

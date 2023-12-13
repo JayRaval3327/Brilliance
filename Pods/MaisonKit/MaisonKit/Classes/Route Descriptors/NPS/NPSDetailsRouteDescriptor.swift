@@ -5,10 +5,14 @@ public struct NPSDetailsRouteDescriptor: RouteDescriptor {
 
     /// The ID of the NPS survey
     public let id: String
+    public let shouldShowClient360: Bool
 
     /// Creates a new `NPSDetailsRouteDescriptor`
-    /// - Parameter id: The ID of the NPS survey
-    public init(id: String) {
+    /// - Parameters:
+    ///   - id: The ID of the NPS survey
+    ///   - shouldShowClient360: `Boolean`. Controls the ability to open client details in NPS Details. Defaults to `true`
+    public init(id: String, shouldShowClient360: Bool = true) {
         self.id = id
+        self.shouldShowClient360 = shouldShowClient360
     }
 }

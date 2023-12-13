@@ -23,11 +23,6 @@ extension NumberFormatter {
     }
 }
 
-final class PreviewManager {
-    static var isRunningPreviews: Bool {
-        ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
-    }
-}
 
 struct JewelryBoxView: View {
     @ObservedObject private var viewModel: JewelryBoxViewModel

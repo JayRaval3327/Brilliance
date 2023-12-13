@@ -1,6 +1,6 @@
 # Uncomment the next line to define a global platform for your project
 
-platform :ios, '15.0'
+platform :ios, '16.0'
 
 source 'https://cdn.cocoapods.org/'
 source 'https://github.com/lvmh-clienteling/ios-pod-specs.git'
@@ -24,7 +24,7 @@ target 'tiffany-clienteling-ios' do
   default_pods
   target 'tiffany-clienteling-iosTests' do
     inherit! :search_paths
-    # Pods for testing
+    pod 'CombineExpectations' # Better support for testing Combine sequences
   end
 
   target 'tiffany-clienteling-iosUITests' do
