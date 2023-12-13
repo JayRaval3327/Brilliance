@@ -221,19 +221,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
         let jsonFilters: JSON? = {
             guard let selectedFilters else { return nil }
             let changes = ResourceFieldChange.createChanges(from: selectedFilters.data, removeIfEmpty: true)
-            let dictionary = changes.reduce(into: [String: Any]()) { dict, fieldChange in
-                guard let fieldValue = fieldChange.value else { return }
-                switch fieldValue {
-                case .bool(let wrapped):
-                    dict[fieldChange.fieldId] = wrapped
-                case .double(let wrapped):
-                    dict[fieldChange.fieldId] = wrapped
-                case .string(let wrapped):
-                    dict[fieldChange.fieldId] = wrapped
-                case .stringArray(let wrapped):
-                    dict[fieldChange.fieldId] = wrapped
-                }
-            }
+            let dictionary = changes.asDictionary()
             return JSON(dictionary)
         }()
         
