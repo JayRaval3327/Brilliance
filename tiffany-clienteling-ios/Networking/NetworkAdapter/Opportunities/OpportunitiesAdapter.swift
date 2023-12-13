@@ -35,15 +35,10 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        self.updateclientOpportunities(for: nil, selectedFilters: selectedFilters)
+        self.updateclientOpportunities(for: nil, selectedFilters: selectedFilters, selectedSort: selectedSort)
             .mapToResultViewModel { result in
                 let response = try result.get()
-                let opportunities = response.opportunities.map(OpportunityDisplayable.init)
-                let formSections = response.filters ?? []
-                let filterPage = GenericForm.Page(id: UUID().uuidString, sections: formSections.map(GenericForm.Section.init))
-                return OpportunitiesDisplayable(opportunities: opportunities,
-                                                selectedSortValue: selectedSort,
-                                                filterForm: DynamicFormDisplayable(page: filterPage, data: AnyFormData(data: formSections.formFieldAsDynamicData)))
+                return OpportunitiesDisplayable(from: response)
             }
             .eraseToAnyPublisher()
     }
@@ -191,8 +186,8 @@ extension NetworkAdapter: OpportunitiesAdapter {
 
     @discardableResult
     private func updateclientOpportunities(for clientID: String?, 
-                                           selectedFilters: MaisonKit.AnyFormData? = nil,
-                                           selectedSort: MaisonKit.SelectedSortValue? = nil) -> AnyPublisher<Result<ClientOpportunities, ErrorDisplayable>, Never> {
+                                           selectedFilters: AnyFormData? = nil,
+                                           selectedSort: SelectedSortValue? = nil) -> AnyPublisher<Result<ClientOpportunities, ErrorDisplayable>, Never> {
         
         let jsonFilters: JSON? = {
             guard let selectedFilters else { return nil }
@@ -200,9 +195,9 @@ extension NetworkAdapter: OpportunitiesAdapter {
             let dictionary = changes.asDictionary()
             return JSON(dictionary)
         }()
-        
+        let sort = selectedSort.map { SortKeyValue(string: $0) }
         let publisher = self.networking
-            .opportunityControllerFindOpportunities(text: nil, sort: nil, filters: jsonFilters)
+            .opportunityControllerFindOpportunities(text: nil, sort: sort, filters: jsonFilters)
             .unwrapDefaultSuccessResponse()
             .map { $0.data.result }
         return self.clientOpportunitiesStore.update(objectID: "", from: publisher)
@@ -288,70 +283,6 @@ extension GenericForm.Page {
     }
 }
 
-protocol ProductConvertable {
-    var category: String? { get }
-    var department: Double? { get }
-    var productDescription: String { get }
-    var imageURL: String? { get }
-    var price: Price { get }
-    var sku: String { get }
-    var productQuantity: Int { get }
-}
-
-extension Product: ProductConvertable {
-    var productDescription: String { self.description  }
-    var productQuantity: Int { self.quantity ?? 1 }
-}
-
-extension OpportunityProduct: ProductConvertable {
-    var productDescription: String { self.description ?? "" }
-    var price: Price { self.unitPrice }
-    var productQuantity: Int { self.quantity }
-}
-
-extension ProductOpportunityDisplayable {
-    init(from product: ProductConvertable) {
-        self.init(
-            category: product.category,
-            department: product.department,
-            description: product.productDescription,
-            imageURL: product.imageURL,
-            quantity: product.productQuantity,
-            sku: product.sku,
-            priceWithCurrency: CurrencyConvertable(from: product.price)
-        )
-    }
-}
-
-extension OpportunityDisplayable {
-    init(from opportunity: ClientOpportunity) {
-        var menuActions: [MenuAction] = []
-        if let client = opportunity.client {
-            menuActions.append(.outreachMenuAction(clientId: client.id))
-            menuActions.append(.client360Action(clientID: client.id))
-        }
-        
-        self.init(id: opportunity.id,
-                  tag: MKLocalizedStringOptional(opportunity.stageName, comment: ""),
-                  amount: opportunity.amount.toString(),
-                  name: opportunity.name,
-                  client: opportunity.client,
-                  type: MKLocalizedStringOptional(opportunity.type, comment: ""),
-                  quickActions: menuActions)
-    }
-}
-
-extension MenuAction {
-    static func client360Action(clientID: String) -> MenuAction {
-        let title = MKLocalizedString("opportunity.menu.client360.title",
-                                      comment: "The title of the opportunities button in the client 360 menu")
-        return MenuAction(localizedTitle: title,
-                          imageIdentifier: "icon-eye-open",
-                          preferredPresentationStyle: .push) { _ in
-            Client360RouteDescriptor(clientID: clientID)
-        }
-    }
-}
 
 extension Optional where Wrapped == Price {
     func toString(with formatter: NumberFormatter? = nil) -> String {
@@ -363,14 +294,3 @@ extension GenericForm.Field.Rule where Object == AnyFormData {
     static let alwaysDisable: Self = .disable(if: { _, _ in true })
 }
 
-extension MenuAction {
-    static func notesAndPreferencesAction_(clientId: String) -> MenuAction {
-        let title = MKLocalizedString("client360.actions.notes-and-preferences.title",
-                                      comment: "The title of the notes and preferences button in the client 360 menu")
-        
-        return MenuAction(localizedTitle: title,
-                          imageIdentifier: "pulldown_icon-notes") { _ in
-            NotesAndPreferencesScene(clientId: clientId)
-        }
-    }
-}

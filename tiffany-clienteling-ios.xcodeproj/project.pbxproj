@@ -901,6 +901,9 @@
 		F25E80712A559A6800451414 /* SelectionTextFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25E80702A559A6800451414 /* SelectionTextFilterView.swift */; };
 		F25E80732A55B12500451414 /* SelectionFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25E80722A55B12500451414 /* SelectionFilter.swift */; };
 		F25FB6292A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25FB6282A4B313B00A0FE78 /* Client360JewerlyBoxItem.swift */; };
+		F25FC0BD2B29F96D00782D59 /* OpportunitiesDisplayable+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B5C01C2B29D399002FB836 /* OpportunitiesDisplayable+Extensions.swift */; };
+		F25FC0BE2B29F97B00782D59 /* MenuActions+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B5C0182B29D340002FB836 /* MenuActions+Extensions.swift */; };
+		F25FC0BF2B29F97B00782D59 /* SortItem+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B5C0162B29CCFC002FB836 /* SortItem+Extensions.swift */; };
 		F26378812B01460700DC548D /* AppointmentEventDetail+AppointmentWidgetItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F263787F2B01460700DC548D /* AppointmentEventDetail+AppointmentWidgetItem.swift */; };
 		F26378822B01460700DC548D /* HomeAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F26378802B01460700DC548D /* HomeAdapter.swift */; };
 		F26378872B0146D400DC548D /* MockCreateClientAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F26378862B0146D400DC548D /* MockCreateClientAdapter.swift */; };
@@ -2753,6 +2756,9 @@
 		F2B5C0002B29B2C2002FB836 /* Taner Ardali - Santral SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Taner Ardali - Santral SemiBold.ttf"; sourceTree = "<group>"; };
 		F2B5C0012B29B2C2002FB836 /* Santral-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Santral-SemiBold.ttf"; sourceTree = "<group>"; };
 		F2B5C0022B29B2C2002FB836 /* Avenir Next Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Avenir Next Medium.ttf"; sourceTree = "<group>"; };
+		F2B5C0162B29CCFC002FB836 /* SortItem+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SortItem+Extensions.swift"; sourceTree = "<group>"; };
+		F2B5C0182B29D340002FB836 /* MenuActions+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MenuActions+Extensions.swift"; sourceTree = "<group>"; };
+		F2B5C01C2B29D399002FB836 /* OpportunitiesDisplayable+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OpportunitiesDisplayable+Extensions.swift"; sourceTree = "<group>"; };
 		F2B5C01E2B29F61F002FB836 /* Date+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Date+Extensions.swift"; sourceTree = "<group>"; };
 		F2C0DB012A444D2300C89661 /* JewelryBoxDisplayable+LoadingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JewelryBoxDisplayable+LoadingState.swift"; sourceTree = "<group>"; };
 		F2C626782A40B0A3000215D0 /* LoadableClientListStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadableClientListStore.swift; sourceTree = "<group>"; };
@@ -4965,7 +4971,7 @@
 			isa = PBXGroup;
 			children = (
 				F263787E2B01460700DC548D /* Home */,
-				93859FC52A9B150700F96F46 /* OpportunitiesAdapter.swift */,
+				F2B5C01A2B29D360002FB836 /* Opportunities */,
 				F28F3FBE29FAD61C00CF9D78 /* Clients */,
 				F28F3FCF29FAD61C00CF9D78 /* UserAdapter */,
 				F28F3FD129FAD61C00CF9D78 /* SettingsAdapter.swift */,
@@ -5077,6 +5083,8 @@
 				F28F3FFB29FAD61C00CF9D78 /* Publisher+OnFinished.swift */,
 				F28F3FFC29FAD61C00CF9D78 /* AdapterStore.swift */,
 				F28F3FFD29FAD61C00CF9D78 /* ITypedValue+Extension.swift */,
+				F2B5C0162B29CCFC002FB836 /* SortItem+Extensions.swift */,
+				F2B5C0182B29D340002FB836 /* MenuActions+Extensions.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -5309,6 +5317,15 @@
 				F2B5C0022B29B2C2002FB836 /* Avenir Next Medium.ttf */,
 			);
 			path = fonts;
+			sourceTree = "<group>";
+		};
+		F2B5C01A2B29D360002FB836 /* Opportunities */ = {
+			isa = PBXGroup;
+			children = (
+				93859FC52A9B150700F96F46 /* OpportunitiesAdapter.swift */,
+				F2B5C01C2B29D399002FB836 /* OpportunitiesDisplayable+Extensions.swift */,
+			);
+			path = Opportunities;
 			sourceTree = "<group>";
 		};
 		F2CC81C92A2F51AE0030DC17 /* Model */ = {
@@ -6140,6 +6157,7 @@
 				935D17332B2909FF00937E31 /* OpportunitiesFilterRouter.swift in Sources */,
 				30A7F5A632B2E37BAB5C33E9 /* ClientsControllerFindTimelineActionsOneOperationResponse.swift in Sources */,
 				36B66A62F45A28B53DF85E7A /* GetAppointmentsV1AppointmentsTerritoriesTimeslotsOperationResponse.swift in Sources */,
+				F25FC0BE2B29F97B00782D59 /* MenuActions+Extensions.swift in Sources */,
 				F7348AE98183B6E4506F0124 /* ClientsControllerFindOutreachOneOperationResponse.swift in Sources */,
 				7AD62A6D8842A6072F4F9D2E /* PatchAppointmentsV1AppointmentsAppointmentIdOperationResponse.swift in Sources */,
 				CFA205C334938430094C87B1 /* RegisterToNotificationsOperationResponse.swift in Sources */,
@@ -6476,6 +6494,7 @@
 				34A9FE42F4A3B38A2E989E94 /* ClientListFilter.swift in Sources */,
 				33653400EF7F589C847DAA09 /* AttributeValueItemImageUrl.swift in Sources */,
 				200148E8A408CB5232043313 /* TimelineBirthday.swift in Sources */,
+				F25FC0BD2B29F96D00782D59 /* OpportunitiesDisplayable+Extensions.swift in Sources */,
 				767C3F686AD3260711379508 /* ClientTimelineActionsJSendSuccess.swift in Sources */,
 				2E69AF419261DC4377E72B3E /* AttributesListItem.swift in Sources */,
 				5D1D5A2AFEDCFEEF8D063301 /* ProductsDetailsResult.swift in Sources */,
@@ -6657,6 +6676,7 @@
 				5A8D1512477BBD37CD3B534D /* LinkControllerRedirect.swift in Sources */,
 				829419C5E258E254D35F7B9F /* InteractionsControllerCreate.swift in Sources */,
 				9945BC4C23234FF6EC8A63AB /* PatchAppointmentsV1AppointmentsAppointmentId.swift in Sources */,
+				F25FC0BF2B29F97B00782D59 /* SortItem+Extensions.swift in Sources */,
 				E70FE039354C9424B97A40D7 /* OpportunitiesControllerGetFormSchema.swift in Sources */,
 				B9CB174B14D4306CB8C13200 /* PatchAppointmentsV1AppointmentsAppointmentIdAttendanceDidAttend.swift in Sources */,
 				BFD04F6E065761A33E77684C /* PostConsultationV2ConsultationConnectLinks.swift in Sources */,

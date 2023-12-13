@@ -146,34 +146,6 @@ extension ClientListDisplayable {
     }
 }
 
-extension SortKeyValue {
-    init(string: String) {
-        let parts = string.split(separator: "_")
-        let key = parts.first.map { String($0) }
-        let order: SortDirection? = parts.last.map { $0 == "asc" ? .asc : .desc}
-        self.init(key: key, order: order)
-    }
-}
-
-private extension SortItem {
-     private enum Labels {
-         static let ascendingTitle =  MKLocalizedString("sort.ascending.title", comment: "Sort ascending title")
-         static let descendingTitle =  MKLocalizedString("sort.descending.title", comment: "Sort descending title")
-     }
-
-     init(from sortItem: AvailableSort, order: SortDirection) {
-         let value = sortItem.key
-         let format = order == .asc ? Labels.ascendingTitle : Labels.descendingTitle
-         let title = String(format: format, MKLocalizedString(sortItem.display, comment: "The translated sort"))
-         self.init(id: SortID(from: value, order: order), title: title)
-     }
- }
-
- private extension SortID {
-     init(from sortValue: String, order: SortDirection) {
-         self = "\(sortValue)_\(order.rawValue)"
-     }
- }
 
 extension MemberRowDisplayable {
     init(id: String, from listMember: ClientRowDisplayableInitializable) {
