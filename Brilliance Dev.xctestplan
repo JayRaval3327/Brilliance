@@ -1,0 +1,44 @@
+{
+  "configurations" : [
+    {
+      "id" : "FCE480F0-86F5-4599-9D9F-76E4B5EB3C04",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "environmentVariableEntries" : [
+      {
+        "key" : "isRunningTests",
+        "value" : "YES"
+      }
+    ],
+    "language" : "en",
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:tiffany-clienteling-ios.xcodeproj",
+      "identifier" : "F28F373D29FACE4C00CF9D78",
+      "name" : "tiffany-clienteling-ios"
+    }
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:tiffany-clienteling-ios.xcodeproj",
+        "identifier" : "F28F375329FACE4E00CF9D78",
+        "name" : "tiffany-clienteling-iosTests"
+      }
+    },
+    {
+      "enabled" : false,
+      "target" : {
+        "containerPath" : "container:tiffany-clienteling-ios.xcodeproj",
+        "identifier" : "F28F375D29FACE4E00CF9D78",
+        "name" : "tiffany-clienteling-iosUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

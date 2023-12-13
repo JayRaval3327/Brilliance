@@ -7,14 +7,14 @@
 
 import MaisonKit
 
-protocol OpportunitiesRouter {
+protocol OpportunitiesRouter: ActionScenePresenterRouter {
     func presentCreateNewOpportunityScreen(clientId: String?, onDone: @escaping (String?) -> Void)
     func presentOpportunityDetailsScreen(clientId: String?, opportunityId: String, onDelete: @escaping (Bool) -> Void)
     func presentOpportunityProducts(opportunityID: String, products: [ProductOpportunityDisplayable], onDone: @escaping () -> Void)
+    func presentFiltersForm(form: DynamicFormDisplayable, resultCount: Int?, onDone: @escaping (AnyFormData?) -> Void)
 }
 
-final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
-    
+final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter, DefaultActionScenePresenterRouter {
     func presentCreateNewOpportunityScreen(clientId: String?,
                                            onDone: @escaping (String?) -> Void) {
         let scene = OpportunityFormScene(clientId: clientId) { opportunityID, controller in
@@ -47,6 +47,17 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
             controller.dismiss(animated: true)
             onDone()
         })
+        let controller = self.factory.createViewController(scene)
+        self.presentModally(controller, animated: true, completion: nil)
+    }
+    
+    func presentFiltersForm(form: DynamicFormDisplayable, resultCount: Int?, onDone: @escaping (AnyFormData?) -> Void) {
+        let scene = OpportunitiesFilterScene(filterData: form, resultCount: resultCount) { filterData, controller in
+            onDone(filterData)
+            controller.dismiss(animated: true)
+        } onCancel: { controller in
+            controller.dismiss(animated: true)
+        }
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
     }

@@ -2,6 +2,38 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
   <dict>
+    <key>appointments-screen.timeline.toolbar.title</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@appointments@</string>
+      <key>appointments</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li prossimo</string>
+        <key>other</key>
+        <string>%li prossimi</string>
+      </dict>
+    </dict>
+    <key>appointments.widget.title</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@appointments@</string>
+      <key>appointments</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>Un appuntamento</string>
+        <key>other</key>
+        <string>%li appuntamenti</string>
+      </dict>
+    </dict>
     <key>client-list.toolbar.matched-clients.title</key>
     <dict>
       <key>NSStringLocalizedFormatKey</key>
@@ -160,6 +192,38 @@
         <string>unità</string>
         <key>other</key>
         <string>unità</string>
+      </dict>
+    </dict>
+    <key>task-details.task-due-date.value.in-coming-days.title</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@days@</string>
+      <key>days</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>in %li giorno</string>
+        <key>other</key>
+        <string>in %li giorni</string>
+      </dict>
+    </dict>
+    <key>unassigned-appointments.toolbar.appointments-count.title</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@unassigned@</string>
+      <key>unassigned</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li non assegnato</string>
+        <key>other</key>
+        <string>%li non assegnati</string>
       </dict>
     </dict>
   </dict>

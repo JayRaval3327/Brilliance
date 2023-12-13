@@ -94,9 +94,7 @@ struct TimelineViewCell: View {
                 self.buildTitleView()
                 if !self.detail.attributes.isEmpty {
                     Spacer().frame(height: 6)
-                    StylableGroup("info") {
-                        DetailsView(detail: self.detail)
-                    }
+                    DetailsView(detail: self.detail)
                 }
             }.padding(.leading, 14)
                 .padding(.trailing, 12)
@@ -132,8 +130,8 @@ struct TimelineViewCell: View {
                     .fixedSize(horizontal: false, vertical: true)
                 if let tag = self.tag {
                     Tag(title: tag,
-                        variant: self.tagVariant?.toAvailabilityVariant().stylistVariant.map { .init(rawValue: $0) } ?? nil)
-                    .tagStyle(.status(indicatorColor: self.tagVariant?.toAvailabilityVariant().color))
+                        variant: self.tagVariant.map { TagVariant(rawValue: $0) } ?? nil)
+                    .tagStyle(.status())
                 }
             }
             Spacer()
@@ -165,7 +163,6 @@ struct TimelineViewCell: View {
 }
 
 private struct DetailsView: View {
-
     private let detail: TimelineDisplayable.Entry.Detail
 
     init(detail: TimelineDisplayable.Entry.Detail) {
@@ -186,11 +183,11 @@ private struct DetailsView: View {
                     }
                     Group {
                         if !attribute.title.isEmpty {
-                            Text(verbatim: attribute.title)
-                                .style("subtitle")
+                            Info(label: String(format: Localization.Strings.labelFormat, attribute.title),
+                                 value: attribute.value.toString())
+                        } else {
+                            Info(infoValue: attribute.value.toString(), alignment: .trailing)
                         }
-                        Text(verbatim: attribute.value.toString())
-                            .style("title")
                     }
                     .lineLimit(2)
                     .frame(minHeight: 16)
@@ -200,7 +197,7 @@ private struct DetailsView: View {
     }
 }
 
-struct VerticalLine: View {
+private struct VerticalLine: View {
 
     private enum Constants {
         static let defaultWidth: CGFloat = 1

@@ -10,6 +10,8 @@ final class UnassignedAppointmentsViewController: StylableViewController<Unassig
                                              comment: "The title to show in the navigation bar for the unassigned appointments scene")
     }
 
+    private var cancellables = Set<AnyCancellable>()
+
     var viewModel: UnassignedAppointmentsViewModel! {
         didSet {
             self.childView = UnassignedAppointmentsView(viewModel: viewModel)
@@ -24,5 +26,16 @@ final class UnassignedAppointmentsViewController: StylableViewController<Unassig
         super.viewDidLoad()
         self.title = Labels.title
         self.viewModel.fetchTimelineDetails()
+        self.createNavigationButtons()
+    }
+
+    private func createNavigationButtons() {
+        self.viewModel.$isRefreshing.combineLatest(self.viewModel.$timelineDisplayable).sink { [weak self] isRefreshing, displayable in
+            guard let self else { return }
+            let refreshButton = NavigationButton.getRefreshButton(isRefreshing: isRefreshing,
+                                                                  hasData: displayable.value != nil,
+                                                                  onRefresh: self.viewModel.refreshTimelineDetails)
+            self.setRightBarButtonItems([refreshButton].compactMap { $0 })
+        }.store(in: &self.cancellables)
     }
 }

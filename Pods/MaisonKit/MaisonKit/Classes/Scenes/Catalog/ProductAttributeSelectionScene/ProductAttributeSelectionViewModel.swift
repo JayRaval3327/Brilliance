@@ -19,7 +19,7 @@ final class ProductAttributeSelectionViewModel: ObservableObject {
         return self.onSelectedAttributeRemoved != nil
     }
 
-    @Published private(set) var options: ResultState<[ProductAttributeItem], ErrorDisplayable> = .waiting
+    @Published private(set) var options: ResultState<[SelectionListItem], ErrorDisplayable> = .waiting
     @Published private(set) var otherSelectedAttributes: ResultState<[SelectedAttributePair], ErrorDisplayable> = .waiting
     @Published var selectedAttributeItemId: String?
     let shouldShowToolbar: Bool
@@ -27,7 +27,7 @@ final class ProductAttributeSelectionViewModel: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
 
     private let onSelectedAttributeRemoved: ((ProductAttributes.Attribute.ID) -> Void)?
-    let onDone: ((ProductAttributeItem.ID?) -> Void)?
+    let onDone: ((SelectionListItem.ID?) -> Void)?
     let onCancel: (() -> Void)?
 
     @Inject private var adapter: CatalogDetailsAdapter
@@ -39,8 +39,8 @@ final class ProductAttributeSelectionViewModel: ObservableObject {
          shouldShowToolbar: Bool = true,
          onCancel: (() -> Void)? = nil,
          onSelectedAttributeRemoved: ((ProductAttributes.Attribute.ID) -> Void)? = nil,
-         onDone: ((ProductAttributeItem.ID?) -> Void)? = nil,
-         onUpdate: ((ProductAttributeItem.ID?) -> Void)? = nil) {
+         onDone: ((SelectionListItem.ID?) -> Void)? = nil,
+         onUpdate: ((SelectionListItem.ID?) -> Void)? = nil) {
         self.masterId = masterId
         self.attribute = attribute
         self.selectedAttributeItemId = initiallySelectedItemID

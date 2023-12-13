@@ -6,11 +6,10 @@ import Foundation
 /// By default, this router will present the action sheets from the custom `ActionSheetRouteDescriptor`
 public protocol OutreachSelectionPresentingRouter: RouterProtocol {
 
-    /// Presents the oureach selection modal
+    /// Presents the oureach selection, The default implementation presents the `OutreachSelectionRouteDescriptor`'s scene modally.
     /// - Parameters:
     ///   - getOutreachActions: a closure that will return the publisher used to listen to for outreach actions
     ///   - onItemSelected: a closure to invoke when an outreach item has been selected
-    /// - Note: The default implementation presents the `OutreachSelectionRouteDescriptor`'s scene modally.
     func presentOutreachSelection(getOutreachActions: @escaping GetOutreachActionsMethod,
                                   onItemSelected: @escaping (OutreachType, String?) -> Void)
 }

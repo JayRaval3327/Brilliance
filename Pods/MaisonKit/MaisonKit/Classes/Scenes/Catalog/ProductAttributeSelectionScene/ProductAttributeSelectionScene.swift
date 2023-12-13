@@ -11,9 +11,9 @@ struct ProductAttributeSelectionScene: Scene {
     private let initiallySelectedItemID: String?
     private let shouldShowToolbar: Bool
 
-    private let onUpdate: ((ProductAttributeItem.ID?) -> Void)?
+    private let onUpdate: ((SelectionListItem.ID?) -> Void)?
     private let onSelectedAttributeRemoved: ((ProductAttributes.Attribute.ID) -> Void)?
-    private let onDone: ((ProductAttributeItem.ID?, UIViewController) -> Void)?
+    private let onDone: ((SelectionListItem.ID?, UIViewController) -> Void)?
     private let onCancel: ((UIViewController) -> Void)?
 
     init(masterId: String,
@@ -23,8 +23,8 @@ struct ProductAttributeSelectionScene: Scene {
          shouldShowToolbar: Bool = true,
          onCancel: ((UIViewController) -> Void)? = nil,
          onSelectedAttributeRemoved: ((ProductAttributes.Attribute.ID) -> Void)? = nil,
-         onDone: ((ProductAttributeItem.ID?, UIViewController) -> Void)? = nil,
-         onUpdate: ((ProductAttributeItem.ID?) -> Void)? = nil) {
+         onDone: ((SelectionListItem.ID?, UIViewController) -> Void)? = nil,
+         onUpdate: ((SelectionListItem.ID?) -> Void)? = nil) {
         self.masterId = masterId
         self.attribute = attribute
         self.otherSelectedAttributes = otherSelectedAttributes
@@ -49,7 +49,7 @@ struct ProductAttributeSelectionScene: Scene {
             }
         }
 
-        let onDone: ((ProductAttributeItem.ID?) -> Void)? = self.onDone.map { onDone in
+        let onDone: ((SelectionListItem.ID?) -> Void)? = self.onDone.map { onDone in
             return { [weak controller] selectedItemId in
                 guard let controller else { return }
                 onDone(selectedItemId, controller)

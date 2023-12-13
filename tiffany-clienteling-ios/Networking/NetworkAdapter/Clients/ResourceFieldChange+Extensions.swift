@@ -13,6 +13,23 @@ extension Array where Element == ResourceFieldChange {
     static func createChanges(from data: [String: Any?], removeIfEmpty: Bool = false) -> [ResourceFieldChange] {
         return ResourceFieldChange.createChanges(from: data, removeIfEmpty: removeIfEmpty)
     }
+    
+    func asDictionary() -> [String: Any] {
+        let dictionary = self.reduce(into: [String: Any]()) { dict, fieldChange in
+            guard let fieldValue = fieldChange.value else { return }
+            switch fieldValue {
+            case .bool(let wrapped):
+                dict[fieldChange.fieldId] = wrapped
+            case .double(let wrapped):
+                dict[fieldChange.fieldId] = wrapped
+            case .string(let wrapped):
+                dict[fieldChange.fieldId] = wrapped
+            case .stringArray(let wrapped):
+                dict[fieldChange.fieldId] = wrapped.joined(separator: ",")
+            }
+        }
+        return dictionary
+    }
 }
 
 extension ResourceFieldChange {

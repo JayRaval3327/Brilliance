@@ -13,14 +13,13 @@ struct HomeView: View {
 
     public var body: some View {
         ResultStateViewBuilder(result: self.viewModel.result)
-            .setLoadingView {
-                StylableAnimatedView("loading")
-            }
             .setErroredAction(ButtonData(label: GeneralErrorLabel.retryButtonTitle,
                                          icon: "icon-retry",
                                          action: self.viewModel.fetchHomeItems))
+            .setLoadingView {
+                StylableAnimatedView("loading")
+            }
             .buildContent(self.buildMainView)
-         
     }
 
     @ViewBuilder
@@ -32,8 +31,7 @@ struct HomeView: View {
                         .eraseToAnyView()
                 }
                 .environment(\.isLoading, self.viewModel.isRefreshing)
-            }
-            .refreshable {
+            }.refreshable {
                 self.viewModel.fetchHomeItems()
             }
         }

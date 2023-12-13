@@ -7,7 +7,7 @@ public extension MenuAction {
 
     /// Creates a pay by link menu action
     /// - Parameter payByLinkData: the data for pay by link
-    /// - Returns: an `MenuAction` that will display the pay by link
+    /// - Returns: a `MenuAction` that will display the pay by link
     static func payByLinkMenuAction(payByLinkData: PayByLinkData?) -> MenuAction {
         let title = MKLocalizedString("product-details.actions.pay-by-link",
                                       comment: "The title of the pay by link action in the action sheet")

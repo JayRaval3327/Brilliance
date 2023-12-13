@@ -24,7 +24,7 @@ extension NetworkAdapter: UserAdapter {
                    let response = try? JSONDecoder().decode(DefaultErrorResponse.self, from: data) {
                     AlertPresenter.show(title: response.name,
                                         message: response.errors.first?.message,
-                                        actions: [.confirm(title: "OK")])
+                                        actions: [.confirm(title: "Close")])
                     
                 }
             })

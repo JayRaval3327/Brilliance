@@ -30,9 +30,7 @@ extension AppointmentDetailsDisplayable {
                   isEditable: appointmentEvent.isEditable,
                   isCancellable: appointmentEvent.isEditable,
                   isCancelled: appointmentEvent.isCancelled,
-                  attendance: appointmentEvent.isEditable ? AppointmentAttendance(from: appointmentEvent.appointmentAttendanceStatus,
-                                                    startTime: appointmentEvent.startTime.value,
-                                                                                  endTime: appointmentEvent.endTime.value) : .expired)
+                  attendance: appointmentEvent.attendance)
     }
     private init(from appointmentEvent: LegacyAppointmentEventDetail) {
         self.init(id: appointmentEvent.id,
@@ -43,8 +41,8 @@ extension AppointmentDetailsDisplayable {
                                           imageURL: nil),
                   store: SelectionListItem(id: appointmentEvent.store?.code ?? "",
                                            title: appointmentEvent.store?.name ?? ""),
-                  type: SelectionListItem(id: "", title: ""),
-                  service: SelectionListItem(id: "", title: appointmentEvent.subject),
+                  type: .empty,
+                  service: SelectionListItem(id: UUID().uuidString, title: appointmentEvent.subject),
                   date: DateAndSlot(date: appointmentEvent.startTime.value,
                                     slot: CalendarSlot(id: UUID().uuidString,
                                                        startTime: appointmentEvent.startTime.value,
@@ -53,9 +51,7 @@ extension AppointmentDetailsDisplayable {
                   isEditable: appointmentEvent.isEditable,
                   isCancellable: appointmentEvent.isEditable,
                   isCancelled: appointmentEvent.isCancelled,
-                  attendance: appointmentEvent.isEditable ? AppointmentAttendance(from: appointmentEvent.appointmentAttendanceStatus,
-                                                    startTime: appointmentEvent.startTime.value,
-                                                                                  endTime: appointmentEvent.endTime.value) : .expired)
+                  attendance: appointmentEvent.attendance)
     }
     init(from appointment: AppointmentEventDetail) {
         switch appointment {
@@ -65,6 +61,10 @@ extension AppointmentDetailsDisplayable {
             self.init(from: legacyAppointmentEventDetail)
         }
     }
+}
+
+private extension SelectionListItem {
+    static let empty = SelectionListItem(id: "", title: "")
 }
 
 extension BasicAppointmentEventDetail {
@@ -90,5 +90,27 @@ extension AppointmentEventDetail {
         case .legacyAppointmentEventDetail(let appointment): 
             return appointment.startTime
         }
+    }
+}
+
+extension BasicAppointmentEventDetail {
+    var attendance: AppointmentAttendance {
+        guard self.isEditable else {
+            return .expired
+        }
+        return AppointmentAttendance(from: self.appointmentAttendanceStatus,
+                                     startTime: self.startTime.value,
+                                     endTime: self.endTime.value)
+    }
+}
+
+extension LegacyAppointmentEventDetail {
+    var attendance: AppointmentAttendance {
+        guard self.isEditable else {
+            return .expired
+        }
+        return AppointmentAttendance(from: self.appointmentAttendanceStatus,
+                                     startTime: self.startTime.value,
+                                     endTime: self.endTime.value)
     }
 }

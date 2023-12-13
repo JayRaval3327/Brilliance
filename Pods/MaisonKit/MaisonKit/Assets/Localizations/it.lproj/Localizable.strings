@@ -1,9 +1,15 @@
 /* The title of the outreach action that gives the option to contact with a client */
 "actions.client-outreach.title" = "Contatto";
+/* This text will gives information the fact that the list shows available advisors for that date & time */
+"advisor-picker.note.subtitle" = "I membri del team indicati di seguito sono disponibili per la data e l'orario selezionati";
+/* This text will gives information about the task that will be fullfilled by the choosen advisor */
+"advisor-picker.note.title" = "Quale membro del team si occuperà di questo appuntamento?";
 /* The default 'cancel' button title */
 "alert.buttons.cancel.title" = "Annulla";
 /* The default 'OK' button title */
 "alert.buttons.ok.title" = "OK";
+/* The title of a button in the detail of an appointment that set the appointment as attended */
+"appointment-details.appointment-attended.button.label" = "SÌ";
 /* The title of a normally styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will dismiss the alert and do no change to the appointment when tapped */
 "appointment-details.appointment-cancelled.alert.button.no" = "No";
 /* The title of a destructive styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will cancel the appointment when tapped */
@@ -14,10 +20,30 @@
 "appointment-details.appointment-cancelled.button.label" = "Annulla appuntamento";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "L'appuntamento è stato annullato";
+/* The title of a destructive styled button in the alert presented after a tap on the not attended button in the detail of an appointment */
+"appointment-details.appointment-not-attended.alert.button.yes" = "SÌ";
+/* The title of an alert presented after a tap on the not attend button in the detail of an appointment */
+"appointment-details.appointment-not-attended.alert.title" = "Confermi che il cliente non si è presentato?";
+/* The title of a button in the detail of an appointment that set the appointment as not attended */
+"appointment-details.appointment-not-attended.button.label" = "No";
+/* The description in the banner if the client has not attended the appointment */
+"appointment-details.appointment-not-attended.description" = "Il cliente non si è presentato";
+/* The description in the banner if the client has attended the appointment */
+"appointment-details.appointment.attended.description" = "il cliente si è presentato";
+/* Text to show under the attendance button in appointment details */
+"appointment-details.attendance.description.label" = "Il cliente si è presentato all'appuntamento?";
 /* Title for appointment details edit button in the navigation bar */
 "appointment-details.navigationBar.edit-button.title" = "Modifica";
+/* Title for the navigation bar button to close the appointment details screen */
+"appointment-details.navigationBar.leading.close" = "Chiudere";
 /* Title for appointment details navigation bar */
 "appointment-details.navigationBar.title" = "Dettagli appuntamento";
+/* Placeholder for appointment form advisor field */
+"appointment-form.field.advisor.placeholder" = "-";
+/* Title for appointment form advisor field */
+"appointment-form.field.advisor.title" = "Consulente del cliente";
+/* The value for advisor field in appointment form in case of unassigned appointment */
+"appointment-form.field.advisor.value.unassigned" = "Non assegnato";
 /* Placeholder for appointment form type field */
 "appointment-form.field.appointment-type.placeholder" = "-";
 /* Title for appointment form type field */
@@ -42,36 +68,56 @@
 "appointment-form.field.store.placeholder" = "-";
 /* Title for appointment form store field */
 "appointment-form.field.store.title" = "Negozio";
-/* The text to show on a toast when an appointment has been successfully booked */
-"appointments.appointment-booked.toast.title" = "Appuntamento fissato correttamente";
+/* The title to show in the navigation bar for the appointments calendar scene */
+"appointments-calendar.navigationBar.title" = "Appuntamenti";
+/* The subtitle for the empty state in the appointments calendar view */
+"appointments-calendar.timeline.empty.subtitle" = "Sembra che tu abbia molto tempo libero oggi";
+/* The title for the empty state in the appointments calendar view */
+"appointments-calendar.timeline.empty.title" = "Nessun appuntamento";
+/* The title for the filters button in appointments calendar toolbar */
+"appointments-calendar.toolbar.filters.title" = "Filtri";
+/* The title to show in the navigation bar for the main appointments scene */
+"appointments-screen.navigationBar.title" = "Appuntamenti";
+/* The subtitle for the empty timeline state in the main appointments view */
+"appointments-screen.timeline.empty.subtitle" = "Sembra che tu abbia molto tempo libero oggi";
+/* The title for the empty timeline state in the main appointments view */
+"appointments-screen.timeline.empty.title" = "Nessun appuntamento";
+/* The title for today date for unassigned appointment item in the main appointments screen */
+"appointments-screen.unassigned-appoitment.today-date.title" = "Oggi";
+/* The title for tomorrow date for unassigned appointment item in the main appointments screen */
+"appointments-screen.unassigned-appoitment.tomorrow-date.title" = "Domani";
+/* The text to show for the view all unassined appointments button in the main appointments screen */
+"appointments-screen.unassigned.toolbar.view-all-button" = "Visualizza tutti";
+/* The text to show for the view all appointments button in the main appointments screen */
+"appointments-screen.upcoming.toolbar.view-all-button" = "Mostra il calendario";
 /* The title for the done button in the navigation bar */
 "appointments.filters.navigation-bar.done.title" = "Fatto";
 /* The title for the navigation bar in the filters screen for appointments */
 "appointments.filters.navigation-bar.title" = "Filtra gli appuntamenti";
-/* The title to show in the navigation bar for the appointments scene */
-"appointments.navigationBar.title" = "Appuntamenti";
+/* Unassigned label. this should be displayed when there is no advisor for the appointment. */
+"appointments.timeline.appointments-entry.ca-unassigned" = "Non assegnato";
 /* Title for the timeline entry detail for category */
 "appointments.timeline.appointments-entry.category.title" = "Categoria";
 /* Title for the timeline entry detail for client */
 "appointments.timeline.appointments-entry.client.title" = "Cliente";
-/* The subtitle for the empty state in the appointments view */
-"appointments.timeline.empty.subtitle" = "Sembra che tu abbia molto tempo libero oggi";
-/* The title for the empty state in the appointments view */
-"appointments.timeline.empty.title" = "Nessun appuntamento in programma";
+/* The text to show in the tag if the client hasn't attended the appointment */
+"appointments.timeline.appointments-entry.did-not-attend.title" = "Mancata presentazione";
 /* Title for the timeline entry for in-store appointments */
 "appointments.timeline.in-store-appointments.title" = "In negozio";
 /* The location for a virtual appointment. This will usually be the string 'Online' */
 "appointments.timeline.virtual-appointments.location.title" = "Online";
 /* Title for the timeline entry for virtual appointments */
 "appointments.timeline.virtual-appointments.title" = "Virtuale";
-/* The title for the filters button in appointments toolbar */
-"appointments.toolbar.filters.title" = "Filtri";
-/* The title for the appointments toolbar. This value is shown in an appointments screen where the appointments for the whole store are shown. The user can filter by customer advisor and then this text would change to the advisor's name. So this value means we are searching the whole store. */
-"appointments.toolbar.title" = "Intero negozio";
 /* The title of extra assets amount in assets group block */
 "assets-group.extra-assets-amount.title" = "+%1$@";
 /* The text to show to the user while we are verifying they are logged in */
 "authentication.intermediary.title" = "Verifica stato di accesso...";
+/* The avatar title in case of it's the connected user in the avatars list */
+"avatar.picker.myself-item.title" = "Me";
+/* Title for the apply button in the avatar picker navigation bar */
+"avatar.picker.navigationBar.leading.cancel" = "Chiudere";
+/* Title for the apply button in the avatar picker navigation bar */
+"avatar.picker.navigationBar.trailing.apply" = "Applica";
 /* Title for the button that tells users to enable camera use */
 "barcode-scanner.enable-camera.button.title" = "Tocca per autorizzare l'accesso alla fotocamera";
 /* Title for the navigation bar button that cancels the barcode scanning */
@@ -96,10 +142,16 @@
 "calendar-and-slots.navigationBar.leading.cancel" = "Annulla";
 /* Title for the done button in the calendar and slots screen navigation bar */
 "calendar-and-slots.navigationBar.trailing.done" = "Fatto";
+/* The afternoon section title to mention the avaliable afternoon slots in the calendar */
+"calendar.slots.afternoon.title" = "Pomeriggio";
 /* Empty view subtitle when there are no calendar slots available */
 "calendar.slots.empty.subtitle" = "Purtroppo non c'è una fascia oraria disponibile per questo giorno. Prova un altro giorno.";
 /* Empty view title when there are no calendar slots available */
 "calendar.slots.empty.title" = "Nessuna disponibilità";
+/* The morning section title to mention the avaliable morning slots in the calendar */
+"calendar.slots.morning.title" = "Mattina";
+/* This text is shown in a time slot element and tells in a word the user that the sellor is already busy on that specific slot */
+"calendar.slots.tag.busy" = "Impegnato";
 /* Title for today button in calendar view */
 "calendar.todayButton.title" = "Oggi";
 /* An error to show when the device we are using does not have a camera but we are trying to show the camera feed */
@@ -168,21 +220,23 @@
 "choose-assets.save.error.message" = "Salvataggio delle risorse non riuscito. Riprova.";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "Salvataggio non riuscito";
-/* A title of the screen present in the navigation bar */
-"client-awareness.view-model.navigation.title" = "Prenota un appuntamento";
-/* A warning present in a Banner to tell that the user haven't provided an email address */
+/* The navigation bar title of the client awareness screen for notifing the client after booking a new appointment for him */
+"client-awareness.book-appointment.navigation.title" = "Prenotare un appuntamento";
+/* The navigation bar title of the client awareness screen for notifing the client after canceling an appointment */
+"client-awareness.cancel-appointment.navigation.title" = "Annulla l'appuntamento";
+/* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "Il tuo cliente non ha fornito un canale di contatto, dovrai contattarlo manualmente.";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
-"client-awareness.view.button-action-row.do-notify.description" = "Continua senza notificare il cliente sulla sua prenotazione.";
+"client-awareness.view.button-action-row.do-notify.description" = "Seleziona e invia un messaggio al tuo cliente sulle modifiche alla prenotazione.";
 /* The title of a selectable button that is used to notify the client about the appointment changes */
 "client-awareness.view.button-action-row.do-notify.title" = "Notifica il mio cliente.";
 /* The description of a selectable button that is used to not notify the client about the appointment changes */
-"client-awareness.view.button-action-row.dont-notify.description" = "Seleziona e invia un messaggio al tuo cliente sulle modifiche alla prenotazione.";
+"client-awareness.view.button-action-row.dont-notify.description" = "Continua senza notificare il cliente sulla sua prenotazione.";
 /* The title of a selectable button that is used to not notify the client about the appointment changes */
 "client-awareness.view.button-action-row.dont-notify.title" = "Non notificare il mio cliente.";
 /* The title of the button that is used to validate selection in the screen */
 "client-awareness.view.button.next-screen" = "AVANTI";
-/* The title that details the screen function */
+/* The title that details the client awareness function about contacting client when a change is made to their bookings */
 "client-awareness.view.heading.title" = "Notifica del cliente";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "Crea lista dinamica";
@@ -274,6 +328,8 @@
 "client360.actions.book-appointment.title" = "Prenota un appuntamento";
 /* The title of the notes and preferences button in the client 360 menu */
 "client360.actions.notes-and-preferences.title" = "Note e preferenze";
+/* The title of the client 360 action for sending virtual consultation link through outreach */
+"client360.actions.virtual-consultation-outreach.title" = "Invia un link alla Consulenza virtuale";
 /* Title for the contact disabled button in Client 360 view */
 "client360.contact.button-disabled.title" = "Nessun canale di contatto";
 /* Title for the contact button in Client 360 view */
@@ -316,6 +372,14 @@
 "client360.timeline-item.confirmation.deny-failed.title" = "La rimozione di questo evento non è riuscita. Riprovare.";
 /* Title for the 'ADD' button to create a new timeline event */
 "client360.timeline.button.add.title" = "Aggiungi";
+/* The subtitle to show on the client awareness timeline item for book an appointment awareness reason */
+"client360.timeline.client-awareness.book-appointment.subtitle" = "Appuntamento confermato";
+/* The subtitle to show on the client awareness timeline item for cancel an appointment awareness reason */
+"client360.timeline.client-awareness.cancel-appointment.subtitle" = "Appuntamento annullato";
+/* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
+"client360.timeline.client-awareness.title" = "Conoscenza del cliente";
+/* The default title to show on the timeline item for a consultation invitation */
+"client360.timeline.consultation-invitation.title" = "Invito alla consulenza";
 /* The default title to show on the timeline item for a consultation */
 "client360.timeline.consultation.title" = "Consulenza";
 /* The type of a consultation that is in-store */
@@ -498,6 +562,8 @@
 "dashboard.heading.button.title" = "Filtro";
 /* The title for the dashboard heading */
 "dashboard.heading.title" = "Dashboard";
+/* The title to display above the KPIs widget */
+"dashboard.widget.title" = "Attività recente";
 /* The error description to present when the device authentication has failed */
 "device-authentication.error.description" = "Dobbiamo utilizzare l'autenticazione del dispositivo per eseguire questa azione.";
 /* The error title to present when the device authentication has failed */
@@ -616,7 +682,7 @@
 "generic-form.select-client.validation.error.message" = "Valore non valido";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "Nessun cliente selezionato";
-/* The default error message to show on a selectedClients form field when validation fails */
+/* The default error message to show on selected clients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "Valore non valido";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "Valore non valido";
@@ -638,6 +704,18 @@
 "generic-form.wizard.navigation-bar.next" = "Avanti";
 /* The title for the navigation bar in a form wizard. The first parameter is the page number and the second is the total number of pages. */
 "generic-form.wizard.navigation-bar.title" = "Passo %1$li di %2$li";
+/* The title of the placeholder for searching clients globally */
+"home.navigation-bar.search.placeholder.title" = "Cerca clienti";
+/* The title of the home screen */
+"home.navigationBar.title" = "Home";
+/* The error message to show when we want to load a URL but we are unable to */
+"home.widgets.news.error.unable-open-url.message" = "Impossibile aprire questo elemento";
+/* The text to show above the news widget as a title. */
+"home.widgets.news.title" = "Attualità";
+/* Title for close button in the html screen */
+"html.navigationBar.leading.close.title" = "Fatto";
+/* this is the title the user will tap to trigger the selection or deselection of every elements in the list */
+"image-filter.select-all.title" = "Seleziona tutti";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
 "labeled-value.label.format" = "%1$@:";
 /* Title of the delete list button */
@@ -666,6 +744,8 @@
 "notification-center.empty.subtitle" = "Sembra che tu non abbia ancora nessuna notifica.";
 /* Title for notification center empty data title */
 "notification-center.empty.title" = "Nessuna notifica";
+/* The title for the notification that tells the user to record the attendance of a user to an appointment. The first placeholder is the name of the client. The second placeholder is the time of the appointment. The third placeholder is the date of the appointment. */
+"notification-center.items.appointment-attendance.title" = "%1$@ ha preso parte all'appuntamento il %3$@ alle %2$@?";
 /* The title for the notification that tells the user an appointment was created by another user */
 "notification-center.items.appointment-created-other-user.title" = "Ti è stato assegnato un nuovo appuntamento.";
 /* The title for the notification that tells the user an appointment IN THE FUTURE was cancelled by another user. The first placeholder is the week day and the second is time of the appointment. */
@@ -726,16 +806,16 @@
 "notifications.permission-modal.not-permitted.title" = "Abilita notifiche";
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "Apri impostazioni";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-assigned.subtitle" = "Hai un nuovo appuntamento il %@ alle ore %@";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-assigned.subtitle" = "Hai un nuovo appuntamento il %1@ alle %2@";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-assigned.title" = "Ti è stato assegnato un appuntamento";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.today.subtitle" = "Ti è stato assegnato un nuovo appuntamento oggi alle ore %@";
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "Ti è stato assegnato un nuovo appuntamento domani alle ore %@";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-cancelled.subtitle" = "Il tuo appuntamento del %@ delle ore %@ è stato annullato";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-cancelled.subtitle" = "Il tuo appuntamento il %1@ alle %2@ è stato annullato";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "Appuntamento annullato";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
@@ -746,8 +826,6 @@
 "notifications.push-notification.payment-made.subtitle" = "%1$@! Il cliente ha pagato tramite Pay-by-Link 🎉";
 /* The title for the payment made notification. */
 "notifications.push-notification.payment-made.title" = "Pay-by-link";
-/* The title of the close button in views that are presented after a navigation view */
-"notifications.window.close-button.title" = "Chiudi";
 /* The title for the NPS details screen */
 "nps.details.navigation-bar.title" = "Feedback del cliente";
 /* The title for an NPS that originated after an in-store payment */
@@ -1134,6 +1212,8 @@
 "settings.actions.my-profile.title" = "Il mio profilo";
 /* Title for 'Themes' button in settings */
 "settings.actions.themes.title" = "Tema";
+/* Title for 'Version' field in settings */
+"settings.fields.version.title" = "Versione";
 /* Cancel button title for alert asking user to confirm they want to log out */
 "settings.logout.alert.button.cancel.title" = "Annulla";
 /* Button title for alert asking user to confirm they want to log out */
@@ -1142,6 +1222,8 @@
 "settings.logout.alert.message" = "Confermi di voler uscire dall'account?";
 /* Title for alert asking user to confirm they want to log out */
 "settings.logout.alert.title" = "Uscire?";
+/* Title for close button in the settings screen */
+"settings.navigationBar.leading.close.title" = "Chiudere";
 /* Title for 'Settings' screen */
 "settings.navigationBar.title" = "Impostazioni";
 /* Title for 'My profile' screen in settings */
@@ -1168,6 +1250,80 @@
 "tab.dashboard.title" = "Dashboard";
 /* The tab icon title for Settings */
 "tab.settings.title" = "Impostazioni";
+/* The tab icon title for Tasks */
+"tab.tasks.title" = "Compiti";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.close.title" = "Chiudere";
+/* The title of the disabled button informing that the task is closed */
+"task-details.button.closed.title" = "Chiuso";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.complete.title" = "Completa";
+/* The title of the disabled button informing that the task is completed */
+"task-details.button.completed.title" = "Completato";
+/* The advisor name when it's the connected advisor for putting inside bottom message in the task details scene. */
+"task-details.client-advisor.you.title" = "tu";
+/* The message to show for a closed task in the bottom of the task details scene. The first placeholder is the closed date. The second placeholder is the client advisor. */
+"task-details.closed-date.message" = "Chiuso il %1$@ da %2$@.";
+/* The status title for closed task in the task details scene */
+"task-details.closed-status.title" = "Chiuso";
+/* The message to show for a completed task in the bottom of the task details scene. The first placeholder is the completed date. The second placeholder is the client advisor. */
+"task-details.completed-date.message" = "Completato il %1$@ da %2$@.";
+/* The status title for completed task in the task details scene */
+"task-details.completed-status.title" = "Completato";
+/* The message to show for an open task. The placeholder is the due date. */
+"task-details.due-date.message" = "Scade il %1$@";
+/* The due date value to show for an open task. The placeholder is the due date coming days (today/tomorrow/in X days) */
+"task-details.due-date.value" = "(%@)";
+/* The title of the client field in the task details scene */
+"task-details.field.client.title" = "Cliente";
+/* The title of the details field in the task details scene */
+"task-details.field.details.title" = "Dettagli";
+/* The placeholder of the notes field in the task details scene */
+"task-details.field.notes.placeholder" = "Tocca per aggiungere note";
+/* The title of the notes field in the task details scene */
+"task-details.field.notes.title" = "Appunti";
+/* The navigation bar button title to reopen the task in the task details scene */
+"task-details.navigationBar.navigationButton.reopen" = "Riapri";
+/* The title to show in the navigation bar for the task details scene */
+"task-details.navigationBar.title" = "Dettagli del compito";
+/* The message to show for an open task. The placeholder is the client advisor. */
+"task-details.open-task.message" = "Questo compito è assegnato a %1$@.";
+/* TThe subtitle for the empty view in the tasks scene */
+"tasks.empty.subtitle" = "Sembra che non ci siano compiti";
+/* The title for the empty view in the tasks scene */
+"tasks.empty.title" = "Nessun compito trovato ";
+/* The title to show in the navigation bar for the tasks management scene */
+"tasks.navigationBar.title" = "Compiti";
+/* The section title for overdue tasks in the tasks scene */
+"tasks.ongoing.section.overdue.title" = "Scaduti";
+/* The section title for today tasks in the tasks scene */
+"tasks.ongoing.section.today.title" = "Oggi";
+/* The section title for tomorrow tasks in the tasks scene */
+"tasks.ongoing.section.tomorrow.title" = "Domani";
+/* The section title for upcoming tasks in the tasks scene */
+"tasks.ongoing.section.upcoming.title" = "Prossimo";
+/* The archive tab title in the tasks scene */
+"tasks.tabs.archive.title" = "Archivio";
+/* The ongoing tab title in the tasks scene */
+"tasks.tabs.ongoing.title" = "In corso";
+/* The due date value for an overdue open task in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.overdue.title" = "Scaduto";
+/* The due date value of an open task for today in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.today.title" = "Oggi";
+/* The due date value of an open task for tomorrow in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.tomorrow.title" = "Domani";
+/* The label in a upper right corner of a Task when it's archived and closed */
+"tasks.task-row.archived.closed" = "Chiuso";
+/* The label in a upper right corner of a Task when it's archived and completed */
+"tasks.task-row.archived.completed" = "Completato ";
+/* The client title for task row in the tasks scene */
+"tasks.task-row.client.title" = "Cliente:";
+/* The due date title for ongoing tasks row in the tasks scene */
+"tasks.task-row.info-label.due.title" = "Scadenza:";
+/* The closed date title for archived closed tasks row in the tasks scene */
+"tasks.task-row.tag.close.title" = "Chiusi:";
+/* The completed date title for archived completed tasks row in the tasks scene */
+"tasks.task-row.tag.completed.title" = "Completati:";
 /* Empty view subtitle when there are no templates */
 "template-selection.empty.subtitle" = "Sembra che non ci siano modelli per questa lingua.";
 /* Empty view title when there are no templates */
@@ -1196,5 +1352,43 @@
 "timeline.default.empty.title" = "Timeline vuota";
 /* The label for SKU (Stock Keeping Unit) */
 "transaction-details.item.properties.sku.label" = "SKU";
+/* The title to show in the navigation bar for the unassigned appointments scene */
+"unassigned-appointments.navigationBar.title" = "Tutti non assegnati";
+/* The text to show for the filter unassined appointments button in the unassigned appointments screen */
+"unassigned-appointments.toolbar.filter.button" = "Filtri";
 /* A range of two items. The first placeholder is the lower bound and the second is the upper bound. Usually used for time ranges and price ranges. */
 "utilities.range" = "%1$@ - %2$@";
+/* The title of the cancel button in alert to allow user to continue the virtual consulatation */
+"virtual-consultation.leave-alert.button.cancel.title" = "Annulla";
+/* The title of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.button.leave.title" = "Abbandona sessione";
+/* The message of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.message" = "Potrai tornare alla sessione dalla cronologia del client oppure creare e inviare un nuovo invito a una Consulenza virtuale.";
+/* The title of the confirmation alert to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.title" = "Abbandonare la sessione?";
+/* Title for the navigation bar button that leave the consultation */
+"virtual-consultation.navigationBar.leading.leave-button.title" = "Partire";
+/* Title for the virtual consulation screen */
+"virtual-consultation.title" = "Consulenza virtuale";
+/* The retry button text for appointment widget */
+"widgets.appointments.buttons.retry.text" = "Riprova";
+/* The subtitle to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.subtitle" = "Inizia a creare appuntamenti";
+/* The title to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.title" = "Non ci sono appuntamenti da visualizzare";
+/* Localized time slot description for an appointment item. The first placeholder is the start time and the second one is the end time. */
+"widgets.appointments.item.time-slot-description" = "%1@ - %2@";
+/* The text for the see all button title in appointments widget */
+"widgets.appointments.see-all.title" = "Vedi tutti";
+/* Retry button label of the KPI widget */
+"widgets.kpi.buttons.retry.label" = "Riprova";
+/* The subtitle to show when there is no data in the kpi widget */
+"widgets.kpis.empty.subtitle" = "Al momento non hai statistiche";
+/* The title to show when there is no data in the kpi widget */
+"widgets.kpis.empty.title" = "Nessun KPI da visualizzare";
+/* Retry button label of the news widget */
+"widgets.news.buttons.retry.label" = "Riprova";
+/* The subtitle to show when there are no articles in the news widget */
+"widgets.news.empty.subtitle" = "Qui vedrai le notizie di attualità";
+/* The title to show when there are no articles in the news widget */
+"widgets.news.empty.title" = "Nessuna novità da visualizzare";

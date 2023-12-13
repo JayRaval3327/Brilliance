@@ -49,10 +49,9 @@ final class PBLConfirmOrderViewModel: ObservableObject {
 
     func fetchOrderDetails() {
         self.data = .loading(nil)
-        self.payByLinkAdapter.retrieveOrder(orderId: self.orderId)
-            .map {
-                return ResultState.fromResult(result: $0)
-            }.catch { error in
+        self.payByLinkAdapter.retrieveOrder(orderID: self.orderId)
+            .map(ResultState.fromResult(result:))
+            .catch { error in
                 return Just(.failed(ErrorDisplayable(error))).eraseToAnyPublisher()
             }.assign(to: &self.$data)
     }
@@ -62,7 +61,7 @@ final class PBLConfirmOrderViewModel: ObservableObject {
             title: Labels.alertConfirmationCloseButtonTitle,
             style: .destructive(action: { [weak self] in
                 guard let self else { return }
-                self.payByLinkAdapter.cancelOrder(orderId: self.orderId)
+                self.payByLinkAdapter.cancelOrder(orderID: self.orderId)
                 self.onClose()
             })
         )
@@ -100,12 +99,12 @@ final class PBLConfirmOrderViewModel: ObservableObject {
             return self.$paymentLink.eraseToAnyPublisher()
         }
 
-        return self.payByLinkAdapter.getPaymentLink(orderId: self.orderId)
-            .handleEvents(receiveOutput: { result in
+        return self.payByLinkAdapter.getPaymentLink(orderID: self.orderId)
+            .handleEvents(receiveOutput: { [weak self] result in
                 if let value = result.value {
-                    self.paymentLink = .found(value)
+                    self?.paymentLink = .found(value)
                 } else {
-                    self.paymentLink = .loading(nil)
+                    self?.paymentLink = .loading(nil)
                 }
             })
             .map(ResultState.fromResult)
@@ -139,13 +138,13 @@ final class PBLConfirmOrderViewModel: ObservableObject {
         })
     }
 
-    func didFinishCreatingOutreachFlowItem(flowItem: OutreachFlowItem, linkId: String) {
+    private func didFinishCreatingOutreachFlowItem(flowItem: OutreachFlowItem, linkId: String) {
         self.router.presentTemplateSelection(
             outreachFlowItem: flowItem,
-            getTemplates: { [payByLinkAdapter] in
-                payByLinkAdapter.getTemplates(orderId: self.orderId,
-                                              clientId: flowItem.clientID,
-                                              linkId: linkId)
+            getTemplates: { [orderId, payByLinkAdapter] in
+                payByLinkAdapter.getTemplates(orderID: orderId,
+                                              clientID: flowItem.clientID,
+                                              linkID: linkId)
             },
             onDone: { [weak self] result in
                 self?.handleOutreachResult(result)
@@ -161,7 +160,7 @@ private extension PBLConfirmOrderViewModel {
             // Create an Outreach Interaction Object to send to the server
             let interaction = OutreachInteractionCreation(result: result)
             // Call server to create The Interaction
-            let publisher = self.payByLinkAdapter.createInteraction(interaction: interaction, orderId: self.orderId)
+            let publisher = self.payByLinkAdapter.createInteraction(interaction: interaction, orderID: self.orderId)
             self.handler.sinkPublisherWhenNeeded(publisher, onDone: { [weak self] _ in
                 self?.onShareCompletion()
             })

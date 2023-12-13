@@ -35,6 +35,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Module { self.networkAdapter as DashboardRefreshing }
         Module { self.networkAdapter as TemplateSelectionAdapter }
         Module { self.networkAdapter as HomeAdapter }
+        Module(scope: .singleton) { MockCreateClientAdapter() as CreateClientAdapter }
         Module(scope: .singleton) { LoadableClientListStore() as LoadableClientListStoring }
         Module(scope: .singleton) { DisabledNotificationAdapter() as NotificationsAdapter }
     }
@@ -42,7 +43,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
-        if isRunningTests() {
+        if isRunningTests() || isRunningPreviews() {
             return true
         }
 
@@ -69,9 +70,13 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 
     private func setFeatureFlags() {
         Features.manager.addFeatureFlag(Flag(name: .realtimeLocalizations, isEnabled: true))
-        Features.manager.addFeatureFlag(Flag(name: .showClientAwarness, isEnabled: true))
-        Features.manager.addFeatureFlag(Flag(name: .bookAnAppointment, isEnabled: true))
+        Features.manager.addFeatureFlag(Flag(name: .showClientAwareness, isEnabled: true))
+        Features.manager.addFeatureFlag(Flag(name: .appointments, isEnabled: true))
         Features.manager.addFeatureFlag(Flag(name: .appointmentAttendanceRecording, isEnabled: true))
+        let createEditClientEnabled = Config.default.environment == "develop"
+        Features.manager.addFeatureFlag(Flag(name: .createClient, isEnabled: createEditClientEnabled))
+        Features.manager.addFeatureFlag(Flag(name: .editClientWizard, isEnabled: createEditClientEnabled))
+        Grants.manager.addGrant(.bookAnAppointment)
     }
 
     func application(_ application: UIApplication,

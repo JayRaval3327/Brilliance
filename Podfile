@@ -1,12 +1,12 @@
 # Uncomment the next line to define a global platform for your project
 
-platform :ios, '15.0'
+platform :ios, '16.0'
 
 source 'https://cdn.cocoapods.org/'
 source 'https://github.com/lvmh-clienteling/ios-pod-specs.git'
 
 def default_pods
-  pod 'MaisonKit', :git => 'https://github.com/lvmh-clienteling/maisonkit', :branch => 'commit_rescued'
+  pod 'MaisonKit', :git => 'https://github.com/lvmh-clienteling/maisonkit', :branch => 'master'
   pod 'MaisonKitAuth', "~> 0.4.0" # Authentication framework
   pod 'Firebase/Analytics' # We send analytics to firebase
   pod 'Firebase/Messaging' # We use push notification
@@ -14,7 +14,6 @@ def default_pods
   pod 'Firebase/Crashlytics' # We track the app crashes on firebase crashlytics
   pod 'Moya/Combine', :git => 'https://github.com/lvmh-clienteling/moya.git', :branch => 'master' # Auto-generating networking uses Moya
   pod 'LVMHMoyaPlugins'
-  pod 'StylableSwiftUI/Animated' # For styling the app using sketch files
 end
 
 target 'tiffany-clienteling-ios' do
@@ -25,7 +24,7 @@ target 'tiffany-clienteling-ios' do
   default_pods
   target 'tiffany-clienteling-iosTests' do
     inherit! :search_paths
-    # Pods for testing
+    pod 'CombineExpectations' # Better support for testing Combine sequences
   end
 
   target 'tiffany-clienteling-iosUITests' do
@@ -74,7 +73,11 @@ post_install do |installer_representation|
       end
     end
   end
-
+  
+  project.build_configurations.each do |config|
+      config.build_settings['CODE_SIGNING_REQUIRED'] = "NO"
+      config.build_settings['CODE_SIGNING_ALLOWED'] = "NO"
+  end
   #Xcode beta 8 has this issue: Error 'DT_TOOLCHAIN_DIR cannot be used to evaluate LIBRARY_SEARCH_PATHS, use TOOLCHAIN_DIR instead' in Xcode 15 beta 5, so that's what is being done here.
   project.targets.each do |target|
       target.build_configurations.each do |config|

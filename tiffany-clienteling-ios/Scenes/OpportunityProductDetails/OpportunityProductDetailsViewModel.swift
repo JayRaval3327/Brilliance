@@ -72,15 +72,14 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
         if !self.performAdd {
             self.onDone(product)
             return
-            
         }
         self.isSaving = true
         do {
             defer {
                 self.isSaving = false
             }
-            _ = try await self.adapter.upsertProductsToOpportunity(opportunityID: self.opportunityID,
-                                                                   products: [ProductAddDisplayable(sku: self.product.sku, quantity: self.quantity)]).value
+            _ = try await self.adapter.upsertProductsToOpportunity(for: self.opportunityID,
+                                                                   withProducts: [ProductAddDisplayable(sku: self.product.sku, quantity: self.quantity)]).value
             self.onDone(product)
         } catch {
             print(error)

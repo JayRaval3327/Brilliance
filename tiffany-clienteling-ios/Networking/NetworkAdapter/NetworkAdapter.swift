@@ -11,12 +11,13 @@ import Alamofire
 final class NetworkAdapter {
     let networking: MaisonKitNetworking
     var cancellables = Set<AnyCancellable>()
-
-    let appointmentStore = AdapterStore<[AppointmentEventDetail]>()
+    
     let widgetsStore = AdapterStore<Widgets>()
+    let allAppointmentsStore = AdapterStore<[AppointmentEventDetail]>()
     let appointmentDetailsStore = IdentifiedAdapterStore<AppointmentEventDetail, String>()
     let clientDetailsStore = IdentifiedAdapterStore<ClientDetails, String>()
     let clientHeaderStore = IdentifiedAdapterStore<ClientHeader, String>()
+    let clientIsUnassignedStore = IdentifiedAdapterStore<Bool, String>()
     let clientTimelineStore = IdentifiedAdapterStore<ClientTimelineV3, String>()
     let clientNotesAndPreferencesStore = IdentifiedAdapterStore<ClientPreferences, String>()
     let clientListFormschemeStore = IdentifiedAdapterStore<ClientListsFormsJSendSuccess, String>()
@@ -26,8 +27,8 @@ final class NetworkAdapter {
     let dashboardStore = IdentifiedAdapterStore<DashboardsV2, String>()
     var clientListStatusTask: Task<Void, Never>?
     var appointmentsWidgetSubject = CurrentValueSubject<ResultState<MaisonKit.AppointmentsWidget, ErrorDisplayable>, Never>(.waiting)
-    var KPIsWidgetSubject = CurrentValueSubject<ResultState<[KPIWidgetItem], ErrorDisplayable>, Never>(.waiting)
-    var newsWidgetSubject = CurrentValueSubject<ResultState<[NewsWidgetItem], ErrorDisplayable>, Never>(.waiting)
+    var KPIsWidgetSubject = CurrentValueSubject<ResultState<KPIWidget, ErrorDisplayable>, Never>(.waiting)
+    var newsWidgetSubject = CurrentValueSubject<ResultState<MaisonKit.NewsWidget, ErrorDisplayable>, Never>(.waiting)
 
     enum NetworkLabels {
         static let generalServerError = MKLocalizedString("general-server-error", comment: "General server error to show")

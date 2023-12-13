@@ -40,6 +40,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 
 - [x] Accordion
 - [ ] Alert
+- [x] Appointment
 - [ ] Attributes
 - [x] Badge
 - [x] Banners
@@ -100,6 +101,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [x] Tag Primary Icon
 - [x] Tag Secondary
 - [x] Tag Status
+- [x] Task Row
 - [ ] Tile
 - [ ] Timeline
 - [x] Toast

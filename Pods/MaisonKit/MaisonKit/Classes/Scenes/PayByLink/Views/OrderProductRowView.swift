@@ -3,7 +3,7 @@
 import SwiftUI
 import StylableSwiftUI
 
-public struct OrderProductRowView: View {
+struct OrderProductRowView: View {
 
     private enum Labels {
         static let editLabel = MKLocalizedString("pay-by-link.create-order.product-row.edit-criteria.title",
@@ -15,12 +15,12 @@ public struct OrderProductRowView: View {
     public let product: PayByLinkData.ProductDetails
     private let didTapEditButton: ((PayByLinkData.ProductDetails) -> Void)?
 
-    public init(product: PayByLinkData.ProductDetails, didTapEditButton: ((PayByLinkData.ProductDetails) -> Void)? = nil) {
+    init(product: PayByLinkData.ProductDetails, didTapEditButton: ((PayByLinkData.ProductDetails) -> Void)? = nil) {
         self.product = product
         self.didTapEditButton = didTapEditButton
     }
 
-    public var body: some View {
+    var body: some View {
         HStack(alignment: .top, spacing: 10) {
             self.buildImageSection()
             VStack(alignment: .leading, spacing: 6) {

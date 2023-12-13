@@ -23,12 +23,7 @@ open class StylableViewController<ChildView: View>: UIViewController, Stylable, 
     /// StylableViewController viewDidLoad for defining the view controller style
     override open func viewDidLoad() {
         super.viewDidLoad()
-        // WARNING: It doesn't appear possible to remove the section header top padding from within SwiftUI
-        // so we do a bit of a hack here where we change the appearance for all table views that are inside a
-        // `StylableViewController`.
-        if #unavailable(iOS 16) {
-            UITableView.appearance(whenContainedInInstancesOf: [type(of: self)]).sectionHeaderTopPadding = 0
-        }
+
         if let childView = self.childView {
             self.embedChildView(childView
                 .wrapWithStylistPath(self.stylistPath)
@@ -59,7 +54,7 @@ open class StylableViewController<ChildView: View>: UIViewController, Stylable, 
     func styleNavigationBar(path: StylistIdentifier.Path = "navbar") {
         let backgroundIdentifier = StylistIdentifier("background").within(path).within(self.stylistPath)
         let titleIdentifier = StylistIdentifier("title").within(path).within(self.stylistPath)
-        let largeTitleIdentifier = StylistIdentifier("large-title").within(path).within(self.stylistPath)
+        let largeTitleIdentifier = StylistIdentifier("large/title").within(path).within(self.stylistPath)
         let leftButtonTitleIdentifier = StylistIdentifier("button-icon-left/title").within(path).within(self.stylistPath)
         let leftButtonIconIdentifier = StylistIdentifier("button-icon-left/icon-left").within(path).within(self.stylistPath)
 
@@ -77,8 +72,6 @@ open class StylableViewController<ChildView: View>: UIViewController, Stylable, 
         self.navigationItem.scrollEdgeAppearance = navBarAppearance
     }
 }
-
-extension UIKitStyleContainer: ObservableObject { }
 
 // MARK: - Right Bar button items
 public extension StylableViewController {

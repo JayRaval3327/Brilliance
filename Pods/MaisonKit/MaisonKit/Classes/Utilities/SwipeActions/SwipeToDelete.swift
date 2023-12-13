@@ -18,13 +18,8 @@ extension View {
     func addSwipeToDelete(standardSwipe: Bool = true, action: @escaping () -> Void) -> some View {
         // The standard swipe actions on a list row has a spacing problems in iOS 16
         // The custom swipe has the advantage of having the swipe also for not a full row (like horizontal spacing)
-        // Because of that we always use custom swipe for iOS 16. For iOS 15 we use the both, depends on the design.
-        if #available(iOS 16, *) {
-            self.withSwipeToDeleteModifier(action: action)
-        } else {
-            // Since we decided to use the custom `List` also in iOS 15, we should use also the custom swipe.
-            self.withSwipeToDeleteModifier(action: action)
-        }
+        // Because of that we always use custom swipe for iOS 16 and avove
+        self.withSwipeToDeleteModifier(action: action)
     }
 
     private func standardSwipeToDeleteAction(action: @escaping () -> Void) -> some View {

@@ -13,6 +13,8 @@ public struct ClientListView: View {
                                                     comment: "The text to show for the filter button in client lists")
         static let clientCount = MKLocalizedString("client-list.toolbar.matched-clients.title",
                                                    comment: "The text to show in the client list with the number of clients matching the criteria")
+        static let moreButtonTitle = MKLocalizedString("client-lists.info.more-button.title",
+                                                       comment: "Title of the 'More' button in client list info section")
     }
 
     private var members: ResultState<[ClientMemberDisplayable], Error>
@@ -22,6 +24,7 @@ public struct ClientListView: View {
     private let headerText: String?
     private let headerView: (any View)?
     private let totalNumberOfMembers: Int?
+    private let filterBadge: String?
 
     private let onDelete: (IndexSet) -> Void
     private let onSortButtonTapped: (() -> Void)?
@@ -37,6 +40,7 @@ public struct ClientListView: View {
     ///   - isEditable: whether this list is editable or not
     ///   - emptyMembersViewModel: a view model used for displaying the contents of an empty list
     ///   - headerText: the text to show on the header of the list
+    ///   - filterBadge: the badge text to appear next to the filter button icon.
     ///   - headerView: A view to display above the list. This is usually used to show a utility view like a tab switcher.
     ///   - onSortButtonTapped: an action to execute when the sort button is tapped.
     ///   - onFilterButtonTapped: a closure to invoke when the filter button has been tapped.
@@ -49,6 +53,7 @@ public struct ClientListView: View {
                 isEditable: Bool,
                 emptyMembersViewModel: AuxiliaryViewModel,
                 headerText: String? = nil,
+                filterBadge: String? = nil,
                 headerView: (() -> (any View))? = nil,
                 onSortButtonTapped: (() -> Void)?,
                 onFilterButtonTapped: (() -> Void)?,
@@ -61,6 +66,7 @@ public struct ClientListView: View {
         self.isEditable = isEditable
         self.emptyMembersViewModel = emptyMembersViewModel
         self.headerText = headerText
+        self.filterBadge = filterBadge
         self.onSortButtonTapped = onSortButtonTapped
         self.onFilterButtonTapped = onFilterButtonTapped
         self.onDelete = onDelete
@@ -80,7 +86,8 @@ public struct ClientListView: View {
             .setEmptyView {
                 VStack {
                     if let headerText {
-                        ExpandableView(text: headerText)
+                        Expandable(text: headerText, expandButtonTitle: Labels.moreButtonTitle)
+                            .padding(.horizontal)
                     }
                     if let headerView {
                         headerView.eraseToAnyView()
@@ -99,7 +106,8 @@ public struct ClientListView: View {
         MKList {
             if let headerText {
                 Section {
-                    ExpandableView(text: headerText)
+                    Expandable(text: headerText, expandButtonTitle: Labels.moreButtonTitle)
+                        .padding(.horizontal)
                 }
             }
             Section {
@@ -158,6 +166,7 @@ public struct ClientListView: View {
             if let onFilterButtonTapped {
                 ToolbarButton(title: Labels.filtersTitle,
                               icon: .styledImage(identifier: "icon-filters"),
+                              badge: self.filterBadge,
                               onTap: onFilterButtonTapped)
             }
         }).clipped()

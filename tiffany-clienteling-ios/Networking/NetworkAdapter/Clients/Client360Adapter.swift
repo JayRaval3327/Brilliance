@@ -81,18 +81,18 @@ extension NetworkAdapter: Client360Adapter {
     }
 
     func getClientNavigationActions(clientId: String) -> AnyPublisher<[MenuAction], Never> {
-        self.clientHeaderStore.retrieveOrCreatePublisher(objectID: clientId)
-            .map { result in
+        self.clientIsUnassignedStore.retrieveOrCreatePublisher(objectID: clientId)
+            .map { unassigned in
                 var actions: [MenuAction] = [
                     .additionalInformationAction(clientId: clientId, clientName: nil),
                     .notesAndPreferencesAction(clientId: clientId),
                     .addOpportunityAction(clientId: clientId),
                     .jewelryBoxAction(clientID: clientId)
                 ]
-                if let header = result.value, header.unassigned == true {
+                if unassigned.value == true {
                     actions.append(.addToAddressBook(clientID: clientId))
                 }
-                if Features.manager.isEnabled(.bookAnAppointment) {
+                if Features.manager.isEnabled(.appointments) {
                     actions.append(.bookAppointmentAction(clientID: clientId))
                 }
                 return actions

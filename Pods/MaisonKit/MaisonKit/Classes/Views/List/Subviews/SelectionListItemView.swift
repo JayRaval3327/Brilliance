@@ -6,7 +6,7 @@ import MaisonKitUI
 
 /// The object to model each selection option
 public struct SelectionListItem: Identifiable {
-    @available(*, deprecated, message: "Deprecated on version 0.27.0. `content` has been deprecated in favor of initialising directly with a `color` or `image`")
+    @available(*, unavailable, message: "Deprecated on version 0.27.0. `content` has been deprecated in favor of initialising directly with a `color` or `image`")
     /// The content of the item
     public enum Content {
         case image(ImageSource)
@@ -37,7 +37,7 @@ public struct SelectionListItem: Identifiable {
     ///   - title: The item title to display.
     ///   - content: The content that defines whether we will show an image or color in this selection option view.
     ///   - isEnabled: Defines whether or not this selection list item should be enabled.
-    @available(*, deprecated, message: """
+    @available(*, unavailable, message: """
                 Deprecated on version 0.27.0. has been deprecated in favor
                 of init(id:title:subtitle:badge:image:tag:isEnabled:)
                 or init(id:title:subtitle:badge:color:tag:isEnabled:)
@@ -74,7 +74,7 @@ public struct SelectionListItem: Identifiable {
     ///   - subtitle: The optional subtitle view to display next to the title.
     ///   - content: The content that defines whether we will show an image or color in this selection option view.
     ///   - isEnabled: Defines whether or not this selection list item should be enabled.
-    @available(*, deprecated, message: """
+    @available(*, unavailable, message: """
                 Deprecated on version 0.27.0. has been deprecated in favor
                 of init(id:title:subtitle:badge:image:tag:isEnabled:)
                 or init(id:title:subtitle:badge:color:tag:isEnabled:)
@@ -177,7 +177,7 @@ public struct SelectionListItem: Identifiable {
     }
 }
 
-@available(*, deprecated, message: "Deprecated on version 0.27.0. `SelectionListItem` no longer supports custom views for content.")
+@available(*, unavailable, message: "Deprecated on version 0.27.0. `SelectionListItem` no longer supports custom views for content.")
 /// A protocol for implementing a custom content of selection list item
 public protocol SelectionItemContentView {
     /// Build the view for the custom content of selection list item

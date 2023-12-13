@@ -2,7 +2,7 @@
 
 struct PBLConfirmOrderScene: Scene {
 
-    let orderId: String
+    private let orderId: String
     private let onClose: ((UIViewController) -> Void)
     private let onShareCompletion: (UIViewController) -> Void
 

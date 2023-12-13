@@ -68,3 +68,5 @@ private extension View {
         }
     }
 }
+
+extension MediaTypeView: VideoAspectRatioSupporting { }

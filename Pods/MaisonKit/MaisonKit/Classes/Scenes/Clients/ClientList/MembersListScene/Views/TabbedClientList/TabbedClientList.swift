@@ -29,6 +29,7 @@ struct TabbedClientListView: View {
                            isEditable: self.isListEditable,
                            emptyMembersViewModel: self.viewModel.getEmptyMembersViewModel(),
                            headerText: self.subtitle,
+                           filterBadge: self.viewModel.selectedFilters.filterButtonBadge,
                            headerView: {
                 TabSwitch(selectedTabID: self.$viewModel.selectedTabID, tabs: self.viewTabs)
                     .padding([.horizontal, .top])

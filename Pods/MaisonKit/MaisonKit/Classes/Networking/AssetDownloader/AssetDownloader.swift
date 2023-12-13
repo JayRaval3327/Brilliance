@@ -2,9 +2,6 @@
 
 import Combine
 import Photos
-import Kingfisher
-
-typealias ImageFormat = Kingfisher.ImageFormat
 
 private struct AssetDownload {
     let originalURL: URL

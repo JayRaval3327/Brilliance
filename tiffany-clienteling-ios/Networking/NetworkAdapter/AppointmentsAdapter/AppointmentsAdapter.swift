@@ -6,6 +6,37 @@
  import Moya
 
 extension NetworkAdapter: AppointmentsAdapter {
+    func getAvailableAdvisors(storeID: String, 
+                              topicID: String?,
+                              slot: DateAndSlot?) -> AnyPublisher<Result<FieldOptions<SelectedAvatar>, ErrorDisplayable>, Error> {
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
+    }
+    
+    func editAppointment(newData: MaisonKit.AppointmentUpdateData, for clientID: String) -> Future<Void, MaisonKit.ErrorDisplayable> {
+        return Future { $0(.failure(.dataError)) }
+    }
+    
+    func getAppointmentsCalendar(selectedFilters: MaisonKit.SelectedFilters) -> AnyPublisher<Result<AppointmentsCalendarDisplayable, ErrorDisplayable>, Error> {
+        self.updateAppointments()
+        return self.allAppointmentsStore.storedValue
+            .mapToResultViewModel { response in
+                let appointments = try response.get()
+                return AppointmentsCalendarDisplayable(from: appointments)
+            }
+    }
+
+    func getAppointmentsData() -> AnyPublisher<Result<AppointmentsDisplayable, ErrorDisplayable>, Error> {
+        self.updateAppointments()
+        return self.allAppointmentsStore.storedValue
+            .mapToResultViewModel(responseMap: { response in
+                let appointments = try response.get()
+                return AppointmentsDisplayable(unassignedAppointments: [], futureAppointments: Array(from: appointments))
+            })
+    }
+
+    func getUnassignedAppointments(selectedFilters: MaisonKit.SelectedFilters) -> AnyPublisher<Result<MaisonKit.UnassignedAppointmentsDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
+    }
     
     func getAppointmentStoreOptions() -> AnyPublisher<Result<FieldOptions<SelectionListItem>, ErrorDisplayable>, Error> {
         return self.networking.usersControllerFindCurrent()
@@ -24,7 +55,7 @@ extension NetworkAdapter: AppointmentsAdapter {
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { channels in
                 let options = channels.channels.map {
-                    SelectionListItem(id: $0.key.rawValue, title: MKLocalizedString($0.label, comment: $0.key.rawValue))
+                    SelectionListItem(id: $0.key.rawValue, title: MKLocalizedString($0.label, comment: ""))
                 }
                 return FieldOptions(options: options)
             }
@@ -69,11 +100,7 @@ extension NetworkAdapter: AppointmentsAdapter {
             .setFailureType(to: Error.self)
             .eraseToAnyPublisher()
     }
-    
-    func getUnassignedAppointments(selectedFilters: MaisonKit.SelectedFilters) -> AnyPublisher<Result<UnassignedAppointmentsList, ErrorDisplayable>, Error> {
-        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
-    }
-    
+
     func getAppointmentClientOutreachChannels(clientID: String,
                                               context: AppointmentActionOutreachContext) -> AnyPublisher<Result<OutreachSelectionDisplayable, ErrorDisplayable>, Error> {
         return self.getClientOutreachChannels(clientID: clientID, channelTypes: [.text])
@@ -96,20 +123,6 @@ extension NetworkAdapter: AppointmentsAdapter {
         .mapToFutureViewModel { [weak self] _ in
             self?.updateAppointmentDetails(for: appointmentID)
         }
-    }
-    
-    func getUnassignedAndFutureAppointments() -> AnyPublisher<Result<AppointmentsContainerDisplayable, ErrorDisplayable>, Error> {
-        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
-    }
-    
-    func getAppointments(selectedFilters: MaisonKit.SelectedFilters) -> AnyPublisher<Result<AppointmentsList, ErrorDisplayable>, Error> {
-        self.updateAppointments()
-
-        return self.appointmentStore.storedValue
-            .mapToResultViewModel { response in
-                let appointments = try response.get()
-                return self.parseAppointments(appointments)
-            }
     }
     
     func cancelAppointment(appointmentID: String) -> Future<Void, ErrorDisplayable> {
@@ -183,33 +196,13 @@ extension NetworkAdapter: AppointmentsAdapter {
          let publisher = self.networking.getAppointmentsV2Appointments(clientId: nil, startDate: startDate, endDate: endDate, today: nil)
              .unwrapDefaultSuccessResponse()
              .map { $0.appointments }
-         self.appointmentStore.update(from: publisher)
+             .handleEvents(receiveOutput: { appointments in
+                 let todayAppointments = appointments.filter { Calendar.current.isDateInToday($0.startTime.value) }
+                 self.fillWidgets(from: .appointmentsWidget(todayAppointments))
+             })
+         self.allAppointmentsStore.update(from: publisher)
      }
-
-     private func parseAppointments(_ appointments: [AppointmentEventDetail]) -> AppointmentsList {
-         let result = appointments.reduce([DateComponents: TimelineDisplayable.Section]()) { partialResult, appointment in
-             var acc = partialResult
-             let entry = TimelineDisplayable.Entry(event: appointment)
-
-             let components = Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: appointment.startTime.value)
-
-             if let section = acc[components] {
-                 // TODO: Should sections be reordered?
-                 let items = section.items + CollectionOfOne(entry)
-                 acc[components] = TimelineDisplayable.Section(id: section.id,
-                                                               title: section.title,
-                                                               items: items)
-             } else {
-                 guard let date = Calendar.autoupdatingCurrent.date(from: components) else { return acc }
-                 acc[components] = TimelineDisplayable.Section(title: DateFormatter.medium.string(from: date),
-                                                               items: [entry])
-             }
-             return acc
-         }
-
-         return AppointmentsList(appointments: result, filters: [])
-     }
-
+            
     @discardableResult
     private func updateAppointmentDetails(for appointmentID: String) -> AnyPublisher<Result<AppointmentEventDetail, ErrorDisplayable>, Never> {
         let publisher = self.networking
@@ -229,8 +222,69 @@ extension AppointmentAttendance {
         case .didNotAttend:
             self = .didNotAttend
         case .notStarted:
-            self = .now >= startTime ? .unspecified : .notStarted
+            self = .unspecified
         }
+    }
+}
+
+extension Array where Element == TimelineDisplayable.Section {
+    init(from appointments: [AppointmentEventDetail]) {
+        let appointmentsByDate = Dictionary(grouping: appointments) { appointment in
+            return Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: appointment.startTime.value)
+        }
+
+        let sections: [TimelineDisplayable.Section] = appointmentsByDate.keys.sorted().compactMap { components in
+            guard let date = Calendar.autoupdatingCurrent.date(from: components),
+                  let appointments = appointmentsByDate[components] else {
+                return nil
+            }
+            let entries = appointments.sorted { $0.startTime.value < $1.startTime.value }.map(TimelineDisplayable.Entry.init)
+            return TimelineDisplayable.Section(title: DateFormatter.medium.string(from: date), items: entries)
+        }
+        
+        self = sections
+    }
+
+    init(from appointments: [UnassignedAppointment]) {
+        let appointmentsByDate = Dictionary(grouping: appointments) { appointment in
+            return Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: appointment.startTime.value)
+        }
+
+        let sections: [TimelineDisplayable.Section] = appointmentsByDate.keys.sorted().compactMap { components in
+            guard let date = Calendar.autoupdatingCurrent.date(from: components),
+                  let appointments = appointmentsByDate[components] else {
+                return nil
+            }
+            let entries = appointments.sorted { $0.startTime.value < $1.startTime.value }.map(TimelineDisplayable.Entry.init)
+            return TimelineDisplayable.Section(title: DateFormatter.medium.string(from: date), items: entries)
+        }
+
+        self = sections
+    }
+}
+private extension AppointmentsCalendarDisplayable {
+    init(from appointments: [AppointmentEventDetail]) {
+
+        let numberOfIndicators: [DateComponents: UInt] = [:]
+
+        let appointmentsByDate = Dictionary(grouping: appointments) { appointment in
+            return Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: appointment.startTime.value)
+        }
+        let appointments: [DateComponents: TimelineDisplayable.Section] = appointmentsByDate.mapValues { items in
+            let entries = items.sorted { $0.startTime.value < $1.startTime.value }.map(TimelineDisplayable.Entry.init)
+            let sectionTitle = DateFormatter.medium.string(from: items.first!.startTime.value)
+            return TimelineDisplayable.Section(title: sectionTitle,
+                                               items: entries)
+        }
+//        if !appointments.isEmpty {
+//            appointments.fill(from: response.datePeriod.startDate.value,
+//                              to: response.datePeriod.endDate.value)
+//        }
+
+        self = .init(appointments: appointments,
+                     numberOfIndicators: numberOfIndicators,
+                     filters: [],
+                     selectedFilters: [:])
     }
 }
 

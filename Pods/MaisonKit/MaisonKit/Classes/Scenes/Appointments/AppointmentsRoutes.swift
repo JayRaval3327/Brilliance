@@ -19,16 +19,17 @@ import Foundation
                                            allowClient360Navigation: descriptor.allowClient360Navigation,
                                            onClose: descriptor.onClose)
         }
+        registry.registerScene { (_: AppointmentsCalendarRouteDescriptor) in
+            return AppointmentsCalendarScene()
+        }
         registry.registerScene { (_: AppointmentsRouteDescriptor) in
             return AppointmentsScene()
-        }
-        registry.registerScene { (_: AppointmentsContainerRouteDescriptor) in
-            return AppointmentsContainerScene()
         }
         registry.registerScene { (descriptor: EditAppointmentRouteDescriptor) in
             return EditAppointmentScene(appointmentID: descriptor.appointmentID,
                                         onDismiss: descriptor.onDismiss,
-                                        didCancel: descriptor.didCancel)
+                                        onEditAppointment: descriptor.onEditAppointment,
+                                        onFinishCancelAppointment: descriptor.onFinishCancelAppointment)
         }
         registry.registerScene { (descriptor: AppointmentsFiltersRouteDescriptor) in
             return FiltersScene(selectedFilters: descriptor.selectedFilters,

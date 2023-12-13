@@ -1,9 +1,15 @@
 /* The title of the outreach action that gives the option to contact with a client */
 "actions.client-outreach.title" = "接触";
+/* This text will gives information the fact that the list shows available advisors for that date & time */
+"advisor-picker.note.subtitle" = "下面显示的团队成员在选定的日期和时间有空";
+/* This text will gives information about the task that will be fullfilled by the choosen advisor */
+"advisor-picker.note.title" = "哪位团队成员将促成这次约定的会面？";
 /* The default 'cancel' button title */
 "alert.buttons.cancel.title" = "取消";
 /* The default 'OK' button title */
 "alert.buttons.ok.title" = "确定";
+/* The title of a button in the detail of an appointment that set the appointment as attended */
+"appointment-details.appointment-attended.button.label" = "是";
 /* The title of a normally styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will dismiss the alert and do no change to the appointment when tapped */
 "appointment-details.appointment-cancelled.alert.button.no" = "否";
 /* The title of a destructive styled button in the alert presented after a tap on the cancel button in the detail of an appointment that will cancel the appointment when tapped */
@@ -14,10 +20,30 @@
 "appointment-details.appointment-cancelled.button.label" = "取消预约";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "预约已取消";
+/* The title of a destructive styled button in the alert presented after a tap on the not attended button in the detail of an appointment */
+"appointment-details.appointment-not-attended.alert.button.yes" = "是";
+/* The title of an alert presented after a tap on the not attend button in the detail of an appointment */
+"appointment-details.appointment-not-attended.alert.title" = "您确认客户没有到场吗？";
+/* The title of a button in the detail of an appointment that set the appointment as not attended */
+"appointment-details.appointment-not-attended.button.label" = "否";
+/* The description in the banner if the client has not attended the appointment */
+"appointment-details.appointment-not-attended.description" = "客户未到场";
+/* The description in the banner if the client has attended the appointment */
+"appointment-details.appointment.attended.description" = "客户到场了";
+/* Text to show under the attendance button in appointment details */
+"appointment-details.attendance.description.label" = "客户赴约了吗？";
 /* Title for appointment details edit button in the navigation bar */
 "appointment-details.navigationBar.edit-button.title" = "编辑";
+/* Title for the navigation bar button to close the appointment details screen */
+"appointment-details.navigationBar.leading.close" = "关闭";
 /* Title for appointment details navigation bar */
 "appointment-details.navigationBar.title" = "预约详情";
+/* Placeholder for appointment form advisor field */
+"appointment-form.field.advisor.placeholder" = "-";
+/* Title for appointment form advisor field */
+"appointment-form.field.advisor.title" = "客户顾问";
+/* The value for advisor field in appointment form in case of unassigned appointment */
+"appointment-form.field.advisor.value.unassigned" = "未分配";
 /* Placeholder for appointment form type field */
 "appointment-form.field.appointment-type.placeholder" = "-";
 /* Title for appointment form type field */
@@ -42,36 +68,56 @@
 "appointment-form.field.store.placeholder" = "-";
 /* Title for appointment form store field */
 "appointment-form.field.store.title" = "店铺";
-/* The text to show on a toast when an appointment has been successfully booked */
-"appointments.appointment-booked.toast.title" = "预约已成功预订";
+/* The title to show in the navigation bar for the appointments calendar scene */
+"appointments-calendar.navigationBar.title" = "预约";
+/* The subtitle for the empty state in the appointments calendar view */
+"appointments-calendar.timeline.empty.subtitle" = "看来你今天有很多空闲时间";
+/* The title for the empty state in the appointments calendar view */
+"appointments-calendar.timeline.empty.title" = "没有约定的会面";
+/* The title for the filters button in appointments calendar toolbar */
+"appointments-calendar.toolbar.filters.title" = "筛选条件";
+/* The title to show in the navigation bar for the main appointments scene */
+"appointments-screen.navigationBar.title" = "预约";
+/* The subtitle for the empty timeline state in the main appointments view */
+"appointments-screen.timeline.empty.subtitle" = "看来你今天有很多空闲时间";
+/* The title for the empty timeline state in the main appointments view */
+"appointments-screen.timeline.empty.title" = "没有约定的会面";
+/* The title for today date for unassigned appointment item in the main appointments screen */
+"appointments-screen.unassigned-appoitment.today-date.title" = "今天";
+/* The title for tomorrow date for unassigned appointment item in the main appointments screen */
+"appointments-screen.unassigned-appoitment.tomorrow-date.title" = "明天";
+/* The text to show for the view all unassined appointments button in the main appointments screen */
+"appointments-screen.unassigned.toolbar.view-all-button" = "查看全部";
+/* The text to show for the view all appointments button in the main appointments screen */
+"appointments-screen.upcoming.toolbar.view-all-button" = "显示日历";
 /* The title for the done button in the navigation bar */
 "appointments.filters.navigation-bar.done.title" = "完成";
 /* The title for the navigation bar in the filters screen for appointments */
 "appointments.filters.navigation-bar.title" = "筛选约会";
-/* The title to show in the navigation bar for the appointments scene */
-"appointments.navigationBar.title" = "预约";
+/* Unassigned label. this should be displayed when there is no advisor for the appointment. */
+"appointments.timeline.appointments-entry.ca-unassigned" = "未分配";
 /* Title for the timeline entry detail for category */
 "appointments.timeline.appointments-entry.category.title" = "类别";
 /* Title for the timeline entry detail for client */
 "appointments.timeline.appointments-entry.client.title" = "客户";
-/* The subtitle for the empty state in the appointments view */
-"appointments.timeline.empty.subtitle" = "看来你今天有很多空闲时间";
-/* The title for the empty state in the appointments view */
-"appointments.timeline.empty.title" = "没有即将到来的预约";
+/* The text to show in the tag if the client hasn't attended the appointment */
+"appointments.timeline.appointments-entry.did-not-attend.title" = "没有显示";
 /* Title for the timeline entry for in-store appointments */
 "appointments.timeline.in-store-appointments.title" = "到店";
 /* The location for a virtual appointment. This will usually be the string 'Online' */
 "appointments.timeline.virtual-appointments.location.title" = "在线";
 /* Title for the timeline entry for virtual appointments */
 "appointments.timeline.virtual-appointments.title" = "在线";
-/* The title for the filters button in appointments toolbar */
-"appointments.toolbar.filters.title" = "筛选条件";
-/* The title for the appointments toolbar. This value is shown in an appointments screen where the appointments for the whole store are shown. The user can filter by customer advisor and then this text would change to the advisor's name. So this value means we are searching the whole store. */
-"appointments.toolbar.title" = "所有店铺";
 /* The title of extra assets amount in assets group block */
 "assets-group.extra-assets-amount.title" = "+%1$@";
 /* The text to show to the user while we are verifying they are logged in */
 "authentication.intermediary.title" = "正在验证登录状态...";
+/* The avatar title in case of it's the connected user in the avatars list */
+"avatar.picker.myself-item.title" = "我自己";
+/* Title for the apply button in the avatar picker navigation bar */
+"avatar.picker.navigationBar.leading.cancel" = "关闭";
+/* Title for the apply button in the avatar picker navigation bar */
+"avatar.picker.navigationBar.trailing.apply" = "应用";
 /* Title for the button that tells users to enable camera use */
 "barcode-scanner.enable-camera.button.title" = "点击以启用相机访问权限";
 /* Title for the navigation bar button that cancels the barcode scanning */
@@ -96,10 +142,16 @@
 "calendar-and-slots.navigationBar.leading.cancel" = "取消";
 /* Title for the done button in the calendar and slots screen navigation bar */
 "calendar-and-slots.navigationBar.trailing.done" = "完成";
+/* The afternoon section title to mention the avaliable afternoon slots in the calendar */
+"calendar.slots.afternoon.title" = "下午";
 /* Empty view subtitle when there are no calendar slots available */
 "calendar.slots.empty.subtitle" = "不幸的是，这一天没有可用的时间段。改天试试。";
 /* Empty view title when there are no calendar slots available */
 "calendar.slots.empty.title" = "没有空房";
+/* The morning section title to mention the avaliable morning slots in the calendar */
+"calendar.slots.morning.title" = "上午";
+/* This text is shown in a time slot element and tells in a word the user that the sellor is already busy on that specific slot */
+"calendar.slots.tag.busy" = "忙碌";
 /* Title for today button in calendar view */
 "calendar.todayButton.title" = "今天";
 /* An error to show when the device we are using does not have a camera but we are trying to show the camera feed */
@@ -168,21 +220,23 @@
 "choose-assets.save.error.message" = "保存资产失败。请重试。";
 /* Title for alert shown when saving the selected assets fails */
 "choose-assets.save.error.title" = "保存失败";
-/* A title of the screen present in the navigation bar */
-"client-awareness.view-model.navigation.title" = "预约";
-/* A warning present in a Banner to tell that the user haven't provided an email address */
+/* The navigation bar title of the client awareness screen for notifing the client after booking a new appointment for him */
+"client-awareness.book-appointment.navigation.title" = "预约";
+/* The navigation bar title of the client awareness screen for notifing the client after canceling an appointment */
+"client-awareness.cancel-appointment.navigation.title" = "取消预约";
+/* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "您的客户没有提供联系通道,您需要手动联系他们。";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
-"client-awareness.view.button-action-row.do-notify.description" = "继续,但不向客户告知其预订的情况。";
+"client-awareness.view.button-action-row.do-notify.description" = "选择一条消息并将其发送给您的客户,告知预订的变化情况。";
 /* The title of a selectable button that is used to notify the client about the appointment changes */
 "client-awareness.view.button-action-row.do-notify.title" = "通知我的客户。";
 /* The description of a selectable button that is used to not notify the client about the appointment changes */
-"client-awareness.view.button-action-row.dont-notify.description" = "选择一条消息并将其发送给您的客户,告知预订的变化情况。";
+"client-awareness.view.button-action-row.dont-notify.description" = "继续,但不向客户告知其预订的情况。";
 /* The title of a selectable button that is used to not notify the client about the appointment changes */
 "client-awareness.view.button-action-row.dont-notify.title" = "不通知我的客户。";
 /* The title of the button that is used to validate selection in the screen */
 "client-awareness.view.button.next-screen" = "下一步";
-/* The title that details the screen function */
+/* The title that details the client awareness function about contacting client when a change is made to their bookings */
 "client-awareness.view.heading.title" = "客户通知";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "创建动态列表";
@@ -274,6 +328,8 @@
 "client360.actions.book-appointment.title" = "预约";
 /* The title of the notes and preferences button in the client 360 menu */
 "client360.actions.notes-and-preferences.title" = "备注与偏好";
+/* The title of the client 360 action for sending virtual consultation link through outreach */
+"client360.actions.virtual-consultation-outreach.title" = "发送在线咨询链接";
 /* Title for the contact disabled button in Client 360 view */
 "client360.contact.button-disabled.title" = "没有联系渠道";
 /* Title for the contact button in Client 360 view */
@@ -316,6 +372,14 @@
 "client360.timeline-item.confirmation.deny-failed.title" = "未能移除该事件。请重试。";
 /* Title for the 'ADD' button to create a new timeline event */
 "client360.timeline.button.add.title" = "添加";
+/* The subtitle to show on the client awareness timeline item for book an appointment awareness reason */
+"client360.timeline.client-awareness.book-appointment.subtitle" = "预约已确认";
+/* The subtitle to show on the client awareness timeline item for cancel an appointment awareness reason */
+"client360.timeline.client-awareness.cancel-appointment.subtitle" = "已取消预约";
+/* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
+"client360.timeline.client-awareness.title" = "客户知晓";
+/* The default title to show on the timeline item for a consultation invitation */
+"client360.timeline.consultation-invitation.title" = "咨询邀请";
 /* The default title to show on the timeline item for a consultation */
 "client360.timeline.consultation.title" = "咨询";
 /* The type of a consultation that is in-store */
@@ -498,6 +562,8 @@
 "dashboard.heading.button.title" = "筛选条件";
 /* The title for the dashboard heading */
 "dashboard.heading.title" = "概要面板";
+/* The title to display above the KPIs widget */
+"dashboard.widget.title" = "最近活动";
 /* The error description to present when the device authentication has failed */
 "device-authentication.error.description" = "为了执行这一操作,我们需要使用设备验证。";
 /* The error title to present when the device authentication has failed */
@@ -616,7 +682,7 @@
 "generic-form.select-client.validation.error.message" = "无效值";
 /* The placeholder to show in select clients field when there are no clients selected */
 "generic-form.select-clients.no-clients-selected" = "未选择客户";
-/* The default error message to show on a selectedClients form field when validation fails */
+/* The default error message to show on selected clients form field when validation fails */
 "generic-form.select-clients.validation.error.message" = "无效值";
 /* The default error message to show on a toggle form field when validation fails */
 "generic-form.text.validation.error.message" = "无效值";
@@ -638,6 +704,18 @@
 "generic-form.wizard.navigation-bar.next" = "下一步";
 /* The title for the navigation bar in a form wizard. The first parameter is the page number and the second is the total number of pages. */
 "generic-form.wizard.navigation-bar.title" = "第 %1$li/%2$li 步";
+/* The title of the placeholder for searching clients globally */
+"home.navigation-bar.search.placeholder.title" = "搜索客户";
+/* The title of the home screen */
+"home.navigationBar.title" = "首页";
+/* The error message to show when we want to load a URL but we are unable to */
+"home.widgets.news.error.unable-open-url.message" = "无法打开此新闻项";
+/* The text to show above the news widget as a title. */
+"home.widgets.news.title" = "最新新闻";
+/* Title for close button in the html screen */
+"html.navigationBar.leading.close.title" = "完成";
+/* this is the title the user will tap to trigger the selection or deselection of every elements in the list */
+"image-filter.select-all.title" = "全选";
 /* The format of a labeled value. In English, this will simply be the value passed in with a colon at the end. */
 "labeled-value.label.format" = "%1$@ ：";
 /* Title of the delete list button */
@@ -666,6 +744,8 @@
 "notification-center.empty.subtitle" = "看起来您还没有任何通知。";
 /* Title for notification center empty data title */
 "notification-center.empty.title" = "无通知";
+/* The title for the notification that tells the user to record the attendance of a user to an appointment. The first placeholder is the name of the client. The second placeholder is the time of the appointment. The third placeholder is the date of the appointment. */
+"notification-center.items.appointment-attendance.title" = "%1$@是否在%3$@%2$@如约出席？";
 /* The title for the notification that tells the user an appointment was created by another user */
 "notification-center.items.appointment-created-other-user.title" = "新预约已分配给您。";
 /* The title for the notification that tells the user an appointment IN THE FUTURE was cancelled by another user. The first placeholder is the week day and the second is time of the appointment. */
@@ -726,16 +806,16 @@
 "notifications.permission-modal.not-permitted.title" = "启用通知";
 /* The title of the button to open the settings app */
 "notifications.permission-modal.settings-button.title" = "打开设置";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-assigned.subtitle" = "您有一个新预约,时间为 %@ 的 %@";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-assigned.subtitle" = "您在%1@有一个新的预约,时间为%2@。";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-assigned.title" = "已指派给您一个预约";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.today.subtitle" = "已给您指派了一个新预约,时间为今天 %@";
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-assigned.tomorrow.subtitle" = "已给您指派了一个新预约,时间为明天 %@";
-/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date and time of the appointment and the second one is the time. */
-"notifications.push-notification.appointment-cancelled.subtitle" = "已取消您在 %@ 的 %@ 的预约";
+/* The body of the notification sent to the user when they have been assigned an appointment. The first parameter passed in is the date of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-cancelled.subtitle" = "您在%1@%2@的预约已被取消";
 /* The title for a notification that is sent to the user when they have been assigned an appointment. */
 "notifications.push-notification.appointment-cancelled.title" = "已取消预约";
 /* The body of the notification sent to the user when they have been assigned an appointment for today. The parameter passed in is the time of the appointment. */
@@ -746,8 +826,6 @@
 "notifications.push-notification.payment-made.subtitle" = "%1$@！您的客户已使用 Pay-by-Link 检出 🎉";
 /* The title for the payment made notification. */
 "notifications.push-notification.payment-made.title" = "Pay-by-link";
-/* The title of the close button in views that are presented after a navigation view */
-"notifications.window.close-button.title" = "关闭";
 /* The title for the NPS details screen */
 "nps.details.navigation-bar.title" = "客人反馈";
 /* The title for an NPS that originated after an in-store payment */
@@ -1134,6 +1212,8 @@
 "settings.actions.my-profile.title" = "我的个人信息页";
 /* Title for 'Themes' button in settings */
 "settings.actions.themes.title" = "主题";
+/* Title for 'Version' field in settings */
+"settings.fields.version.title" = "版本";
 /* Cancel button title for alert asking user to confirm they want to log out */
 "settings.logout.alert.button.cancel.title" = "取消";
 /* Button title for alert asking user to confirm they want to log out */
@@ -1142,6 +1222,8 @@
 "settings.logout.alert.message" = "您确定要退出登录吗？";
 /* Title for alert asking user to confirm they want to log out */
 "settings.logout.alert.title" = "退出登录？";
+/* Title for close button in the settings screen */
+"settings.navigationBar.leading.close.title" = "关闭";
 /* Title for 'Settings' screen */
 "settings.navigationBar.title" = "设置";
 /* Title for 'My profile' screen in settings */
@@ -1168,6 +1250,80 @@
 "tab.dashboard.title" = "概要面板";
 /* The tab icon title for Settings */
 "tab.settings.title" = "设置";
+/* The tab icon title for Tasks */
+"tab.tasks.title" = "任务";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.close.title" = "关闭";
+/* The title of the disabled button informing that the task is closed */
+"task-details.button.closed.title" = "已关闭";
+/* The placeholder of the notes field in the task details scene */
+"task-details.button.complete.title" = "完成";
+/* The title of the disabled button informing that the task is completed */
+"task-details.button.completed.title" = "已完成";
+/* The advisor name when it's the connected advisor for putting inside bottom message in the task details scene. */
+"task-details.client-advisor.you.title" = "您";
+/* The message to show for a closed task in the bottom of the task details scene. The first placeholder is the closed date. The second placeholder is the client advisor. */
+"task-details.closed-date.message" = "由 %2$@ 于 %1$@ 关闭。";
+/* The status title for closed task in the task details scene */
+"task-details.closed-status.title" = "已关闭";
+/* The message to show for a completed task in the bottom of the task details scene. The first placeholder is the completed date. The second placeholder is the client advisor. */
+"task-details.completed-date.message" = "由 %2$@ 于 %1$@ 完成。";
+/* The status title for completed task in the task details scene */
+"task-details.completed-status.title" = "已完成";
+/* The message to show for an open task. The placeholder is the due date. */
+"task-details.due-date.message" = "截止日期为 %1$@";
+/* The due date value to show for an open task. The placeholder is the due date coming days (today/tomorrow/in X days) */
+"task-details.due-date.value" = "(%@)";
+/* The title of the client field in the task details scene */
+"task-details.field.client.title" = "客户";
+/* The title of the details field in the task details scene */
+"task-details.field.details.title" = "详细信息";
+/* The placeholder of the notes field in the task details scene */
+"task-details.field.notes.placeholder" = "点按即可添加备注";
+/* The title of the notes field in the task details scene */
+"task-details.field.notes.title" = "笔记";
+/* The navigation bar button title to reopen the task in the task details scene */
+"task-details.navigationBar.navigationButton.reopen" = "重新打开";
+/* The title to show in the navigation bar for the task details scene */
+"task-details.navigationBar.title" = "任务详情";
+/* The message to show for an open task. The placeholder is the client advisor. */
+"task-details.open-task.message" = "此任务已分配给 %1$@。";
+/* TThe subtitle for the empty view in the tasks scene */
+"tasks.empty.subtitle" = "好像没有任务";
+/* The title for the empty view in the tasks scene */
+"tasks.empty.title" = "未找到任务";
+/* The title to show in the navigation bar for the tasks management scene */
+"tasks.navigationBar.title" = "任务";
+/* The section title for overdue tasks in the tasks scene */
+"tasks.ongoing.section.overdue.title" = "过期";
+/* The section title for today tasks in the tasks scene */
+"tasks.ongoing.section.today.title" = "今天";
+/* The section title for tomorrow tasks in the tasks scene */
+"tasks.ongoing.section.tomorrow.title" = "明天";
+/* The section title for upcoming tasks in the tasks scene */
+"tasks.ongoing.section.upcoming.title" = "即将到来";
+/* The archive tab title in the tasks scene */
+"tasks.tabs.archive.title" = "存档";
+/* The ongoing tab title in the tasks scene */
+"tasks.tabs.ongoing.title" = "进行中";
+/* The due date value for an overdue open task in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.overdue.title" = "过期";
+/* The due date value of an open task for today in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.today.title" = "今天";
+/* The due date value of an open task for tomorrow in the tasks scene an in the task details scene */
+"tasks.task-due-date.value.tomorrow.title" = "明天";
+/* The label in a upper right corner of a Task when it's archived and closed */
+"tasks.task-row.archived.closed" = "已关闭";
+/* The label in a upper right corner of a Task when it's archived and completed */
+"tasks.task-row.archived.completed" = "已完成";
+/* The client title for task row in the tasks scene */
+"tasks.task-row.client.title" = "客户:";
+/* The due date title for ongoing tasks row in the tasks scene */
+"tasks.task-row.info-label.due.title" = "到期时间:";
+/* The closed date title for archived closed tasks row in the tasks scene */
+"tasks.task-row.tag.close.title" = "关闭时间:";
+/* The completed date title for archived completed tasks row in the tasks scene */
+"tasks.task-row.tag.completed.title" = "完成时间:";
 /* Empty view subtitle when there are no templates */
 "template-selection.empty.subtitle" = "没有支持该语言的模板。";
 /* Empty view title when there are no templates */
@@ -1196,5 +1352,43 @@
 "timeline.default.empty.title" = "空的时间线";
 /* The label for SKU (Stock Keeping Unit) */
 "transaction-details.item.properties.sku.label" = "SKU";
+/* The title to show in the navigation bar for the unassigned appointments scene */
+"unassigned-appointments.navigationBar.title" = "所有未分配";
+/* The text to show for the filter unassined appointments button in the unassigned appointments screen */
+"unassigned-appointments.toolbar.filter.button" = "筛选条件";
 /* A range of two items. The first placeholder is the lower bound and the second is the upper bound. Usually used for time ranges and price ranges. */
 "utilities.range" = "%1$@ - %2$@";
+/* The title of the cancel button in alert to allow user to continue the virtual consulatation */
+"virtual-consultation.leave-alert.button.cancel.title" = "取消";
+/* The title of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.button.leave.title" = "离开会话";
+/* The message of the confirmation button to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.message" = "您可以从客户时间线重新加入会话，或者创建并发送新的在线咨询邀请。";
+/* The title of the confirmation alert to leave a session of a virtual consultation */
+"virtual-consultation.leave-alert.title" = "离开会话？";
+/* Title for the navigation bar button that leave the consultation */
+"virtual-consultation.navigationBar.leading.leave-button.title" = "离开";
+/* Title for the virtual consulation screen */
+"virtual-consultation.title" = "在线咨询";
+/* The retry button text for appointment widget */
+"widgets.appointments.buttons.retry.text" = "重试";
+/* The subtitle to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.subtitle" = "开始创建预约";
+/* The title to show when there are no appointments in the appointments widget */
+"widgets.appointments.empty.title" = "无可显示预约";
+/* Localized time slot description for an appointment item. The first placeholder is the start time and the second one is the end time. */
+"widgets.appointments.item.time-slot-description" = "%1@ - %2@";
+/* The text for the see all button title in appointments widget */
+"widgets.appointments.see-all.title" = "查看全部";
+/* Retry button label of the KPI widget */
+"widgets.kpi.buttons.retry.label" = "重试";
+/* The subtitle to show when there is no data in the kpi widget */
+"widgets.kpis.empty.subtitle" = "您目前没有统计数据";
+/* The title to show when there is no data in the kpi widget */
+"widgets.kpis.empty.title" = "无可显示 KPI";
+/* Retry button label of the news widget */
+"widgets.news.buttons.retry.label" = "重试";
+/* The subtitle to show when there are no articles in the news widget */
+"widgets.news.empty.subtitle" = "在这里您会看到最新新闻";
+/* The title to show when there are no articles in the news widget */
+"widgets.news.empty.title" = "无可显示新闻";

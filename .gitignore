@@ -90,6 +90,5 @@ fastlane/test_output
 
 iOSInjectionProject/
 .DS_Store
-*.xcscheme
-xcschememanagement.plist
-venv/
+/venv
+.venv
