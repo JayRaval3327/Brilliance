@@ -19,24 +19,18 @@ extension NetworkAdapter: AppointmentsAdapter {
     func getAppointmentsCalendar(selectedFilters: MaisonKit.SelectedFilters) -> AnyPublisher<Result<AppointmentsCalendarDisplayable, ErrorDisplayable>, Error> {
         self.updateAppointments()
         return self.allAppointmentsStore.storedValue
-            .mapToResultViewModel(responseMap: { response in
-                switch response {
-                case .success(let data):
-                    return AppointmentsCalendarDisplayable(from: GetAppointmentsEventResponseV2(appointments: data))
-                case .failure(let error): throw error
-                }
-            })
+            .mapToResultViewModel { response in
+                let appointments = try response.get()
+                return AppointmentsCalendarDisplayable(from: appointments)
+            }
     }
 
     func getAppointmentsData() -> AnyPublisher<Result<AppointmentsDisplayable, ErrorDisplayable>, Error> {
         self.updateAppointments()
         return self.allAppointmentsStore.storedValue
             .mapToResultViewModel(responseMap: { response in
-                switch response {
-                case .success(let appointments):
-                    return AppointmentsDisplayable(unassignedAppointments: [], futureAppointments: Array(from: appointments))
-                case .failure(let error): throw error
-                }
+                let appointments = try response.get()
+                return AppointmentsDisplayable(unassignedAppointments: [], futureAppointments: Array(from: appointments))
             })
     }
 
@@ -268,11 +262,11 @@ extension Array where Element == TimelineDisplayable.Section {
     }
 }
 private extension AppointmentsCalendarDisplayable {
-    init(from response: GetAppointmentsEventResponseV2) {
+    init(from appointments: [AppointmentEventDetail]) {
 
         let numberOfIndicators: [DateComponents: UInt] = [:]
 
-        let appointmentsByDate = Dictionary(grouping: response.appointments) { appointment in
+        let appointmentsByDate = Dictionary(grouping: appointments) { appointment in
             return Calendar.autoupdatingCurrent.dateComponents([.year, .month, .day], from: appointment.startTime.value)
         }
         let appointments: [DateComponents: TimelineDisplayable.Section] = appointmentsByDate.mapValues { items in
