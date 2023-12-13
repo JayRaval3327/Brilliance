@@ -7,6 +7,7 @@
 
 import SwiftUI
 import MaisonKit
+import MaisonKitUI
 import StylableSwiftUI
 
 struct OpportunitiesView: View {
@@ -22,6 +23,15 @@ struct OpportunitiesView: View {
                                                                    comment: "The title of the button when the empty view is shown in a list")
         static let retryButtonTitle = MKLocalizedString("general.error.button.retry.title",
                                                         comment: "The default retry button title")
+        
+        static let sortTitle = MKLocalizedString("opportunities.toolbar.sort.title",
+                                                 comment: "The text to show for the sort button in opportunity list")
+        
+        static let filterTitle = MKLocalizedString("opportunities.toolbar.filter.title",
+                                                    comment: "The text to show for the filter button in opportunity list")
+        
+        static let opportunitiesCount = MKLocalizedString("opportunities.toolbar.matched-opportunities.title",
+                                                   comment: "The text to show in the opportunity list with the number of opportunities matching the criteria")
     }
     
     init(viewModel: OpportunitiesViewModel) {
@@ -29,28 +39,30 @@ struct OpportunitiesView: View {
     }
     
     var body: some View {
-        mainView
-    }
-    
-    var mainView: some View {
-        ResultStateViewBuilder(result: self.viewModel.clientOpportunities)
+        ResultStateViewBuilder(result: self.viewModel.opportunities)
             .setEmptyView {
-                AuxiliaryView(viewModel: self.getEmptyAttributeItemsViewModel())
+                VStack {
+                    self.buildHeader(opportunityCount: 0)
+                        .addStyledRowDivider()
+                    AuxiliaryView(viewModel: self.getEmptyAttributeItemsViewModel())
+                }
             }
             .setLoadingView { displayable in
                 self.buildOpportunityList(opportunities: displayable ?? .loading)
             }
             .setErroredAction(ButtonData(label: Labels.retryButtonTitle, action: self.viewModel.getOpportunities))
             .buildContent(self.buildOpportunityList)
-            .padding(.top)
     }
     
     private func buildOpportunityList(opportunities: [OpportunityDisplayable]) -> some View {
-        MKList {
-            ForEach(opportunities, content: self.buildOpportunityItem)
-        }
-        .refreshable {
-            self.viewModel.getOpportunities()
+        VStack {
+            self.buildHeader(opportunityCount: opportunities.count)
+                .addStyledRowDivider()
+            MKList {
+                ForEach(opportunities, content: self.buildOpportunityItem)
+            }.refreshable {
+                self.viewModel.getOpportunities()
+            }
         }
     }
     
@@ -67,6 +79,24 @@ struct OpportunitiesView: View {
         .contextMenu(actions: opportunity.quickActions) { actionType in
             self.viewModel.didSelectContextMenuItem(action: actionType)
         }
+    }
+    
+    @ViewBuilder
+    private func buildHeader(opportunityCount: Int) -> some View {
+        SearchToolbar(title: String(format: Labels.opportunitiesCount, opportunityCount),
+                      content: {
+//            ToolbarButton(title: Labels.sortTitle,
+//                          icon: .styledImage(identifier: "icon-sort"), onTap: {
+//                
+//            })
+            
+            ToolbarButton(title: Labels.filterTitle,
+                          icon: .styledImage(identifier: "icon-filters"),
+                          badge: self.viewModel.selectedFiltersBadge,
+                          onTap: {
+                self.viewModel.didTapFilter()
+            })
+        }).clipped()
     }
     
     private func getEmptyAttributeItemsViewModel() -> AuxiliaryViewModel {

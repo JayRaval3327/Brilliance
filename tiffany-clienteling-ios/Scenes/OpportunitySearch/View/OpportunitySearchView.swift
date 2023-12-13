@@ -108,14 +108,19 @@ struct OpportunitySearchView_Previews: PreviewProvider {
         func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID, didDeleteOpportunity: @escaping () -> Void) {}
     }
     class PreviewAdapter: OpportunitiesAdapter {
-        func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
+        func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+            fatalError()
+        }
+        
+        func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+            fatalError()
+        }
+        
+        func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
             fatalError()
         }
         
         func getOpportunityEditForm(withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
-            fatalError()
-        }
-        func fetchClientOpportunities(for clientID: String?) -> OpportunitiesResultPublisher {
             fatalError()
         }
 

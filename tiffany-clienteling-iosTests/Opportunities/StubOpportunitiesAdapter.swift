@@ -11,6 +11,10 @@ import MaisonKit
 import Combine
 
 final class StubOpportunitiesAdapter: OpportunitiesAdapter {
+
+    func getOpportunities(selectedFilters: AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, ErrorDisplayable>, Error> {
+        fatalError()
+    }
     
     func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
         fatalError()
@@ -22,10 +26,6 @@ final class StubOpportunitiesAdapter: OpportunitiesAdapter {
     
     func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher {
         return self._searchOpportunities(searchText)
-    }
-    
-    func fetchClientOpportunities(for clientID: String?) -> AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error> {
-        fatalError()
     }
 
     func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable> {

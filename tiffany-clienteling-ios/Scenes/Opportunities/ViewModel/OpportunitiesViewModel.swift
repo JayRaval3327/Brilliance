@@ -12,10 +12,12 @@ import MaisonKit
 @MainActor
 final class OpportunitiesViewModel: ObservableObject {
     
-    @Published private(set) var clientOpportunities: ResultState<[OpportunityDisplayable], ErrorDisplayable> = .waiting
-    
-    let router: OpportunitiesRouter
+    @Published private(set) var opportunities: ResultState<[OpportunityDisplayable], ErrorDisplayable> = .waiting
+    @Published private(set) var filterData: DynamicFormDisplayable?
+
+    private let router: OpportunitiesRouter
     private let clientId: String?
+    private var selectedSort: String?
     @Inject private var adapter: OpportunitiesAdapter
     
     private enum Labels {
@@ -53,12 +55,22 @@ final class OpportunitiesViewModel: ObservableObject {
         }
     }
     
-    func didTapClient(clientID: String) {
-        self.router.pushToClient360(clientID: clientID)
-    }
-    
     func getOpportunities() {
         self.fetchClientOpprtunities()
+    }
+    
+    func didTapFilter() {
+        guard let filterData else { return }
+        self.router.presentFiltersForm(form: filterData, resultCount: opportunities.value?.count ?? 0 ) { [weak self] selectedFilters in
+            self?.filterData = .init(page: filterData.page,
+                                     rules: filterData.rules,
+                                     data: selectedFilters ?? filterData.data)
+            self?.fetchClientOpprtunities()
+        }
+    }
+    
+    var selectedFiltersBadge: String? {
+        return self.filterData?.filterButtonBadge
     }
     
     func didTapOpportunity(opportunityID: String) {
@@ -79,20 +91,44 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     private func fetchClientOpprtunities() {
-        self.clientOpportunities = .loading(self.clientOpportunities.value)
-        self.task = Task { @MainActor in
-            let stream = self.adapter.fetchClientOpportunities(for: self.clientId)
-                .mapErrorToResult { .failure(ErrorDisplayable($0)) }
-                .values
+        let stream = self.adapter.getOpportunities(selectedFilters: self.filterData?.data,
+                                                   selectedSort: self.selectedSort)
+            .handleEvents(receiveSubscription: { [weak self] _ in
+                self?.opportunities = .loading(self?.opportunities.value)
+            })
+            .mapErrorToResult { .failure(ErrorDisplayable($0)) }
+            .values
+        self.task?.cancel()
+        self.task = nil
+        self.task = Task { [weak self] in
             for await result in stream {
-                self.clientOpportunities = .fromResult(result: result)
+                self?.updateOpportunities(from: result)
             }
-            self.task = nil
         }
     }
     
+    @MainActor
+    private func updateOpportunities(from result: Result<OpportunitiesDisplayable, ErrorDisplayable>) {
+        self.opportunities = .fromResult(result: result.map(\.opportunities))
+        self.filterData = result.value?.filterForm
+    }
+
     deinit {
         self.task?.cancel()
+    }
+}
+
+private extension DynamicFormDisplayable {
+    var filterButtonBadge: String? {
+        let filters = self.data.data
+            .compactMapValues { $0 as? EmptyStateRepresentable }
+            .filter { _, value in
+                if let items = value as? [SelectionListItem]? {
+                    return items.map { !$0.isEmpty } ?? false
+                }
+                return !value.isEmpty
+            }
+        return filters.isEmpty ? nil : "\(filters.count)"
     }
 }
 
