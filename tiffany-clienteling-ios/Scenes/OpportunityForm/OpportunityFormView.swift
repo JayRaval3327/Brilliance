@@ -31,7 +31,7 @@ struct OpportunityFormView: View {
     @ViewBuilder
     private func buildDeleteButton() -> some View {
         if self.viewModel.isOpportunityEditable {
-            Button(title: Labels.alertDeleteButtonTitle, action: self.viewModel.didTapDelete)
+            Button(title: Labels.alertDeleteButtonTitle, expandHorizontally: true, action: self.viewModel.didTapDelete)
                 .buttonStyle(.alert)
                 .padding()
         }

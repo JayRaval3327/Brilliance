@@ -7,14 +7,28 @@
 
 import MaisonKit
 
-protocol OpportunitiesRouter {
+protocol OpportunitiesRouter: ActionScenePresenterRouter {
     func presentCreateNewOpportunityScreen(clientId: String?, onDone: @escaping (String?) -> Void)
     func presentOpportunityDetailsScreen(clientId: String?, opportunityId: String, onDelete: @escaping (Bool) -> Void)
     func presentOpportunityProducts(opportunityID: String, products: [ProductOpportunityDisplayable], onDone: @escaping () -> Void)
+    func presentFiltersForm(form: DynamicFormDisplayable, resultCount: Int?, onDone: @escaping (AnyFormData?) -> Void)
+    /// Presents the opportunities list sort scene.
+    /// - Parameters:
+    ///   - sortItems: the set of sort items that should be displayed
+    ///   - initialSortValue: an initial sort value that should be selected by default
+    ///   - onDone: a closure to invoke when the selection has been completed.
+    func presentOpportunitiesSort(sortItems: [SortItem],
+                                  initialSortValue: String?,
+                                  onDone: @escaping (String?) -> Void)
 }
 
-final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter {
-    
+final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter, DefaultActionScenePresenterRouter {
+    private enum Labels {
+        static let sortTitle = MKLocalizedString("opportunities.toolbar.sort.title",
+                                                 comment: "The text to show for the sort button in client lists")
+        static let sortDoneTitle = MKLocalizedString("opportunities.sort.done.title",
+                                                     comment: "The text to show for the sort done button in client lists")
+    }
     func presentCreateNewOpportunityScreen(clientId: String?,
                                            onDone: @escaping (String?) -> Void) {
         let scene = OpportunityFormScene(clientId: clientId) { opportunityID, controller in
@@ -49,5 +63,30 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
         })
         let controller = self.factory.createViewController(scene)
         self.presentModally(controller, animated: true, completion: nil)
+    }
+    
+    func presentFiltersForm(form: DynamicFormDisplayable, resultCount: Int?, onDone: @escaping (AnyFormData?) -> Void) {
+        let scene = OpportunitiesFilterScene(filterData: form, resultCount: resultCount) { filterData, controller in
+            onDone(filterData)
+            controller.dismiss(animated: true)
+        } onCancel: { controller in
+            controller.dismiss(animated: true)
+        }
+        let controller = self.factory.createViewController(scene)
+        self.presentModally(controller, animated: true, completion: nil)
+    }
+    
+    func presentOpportunitiesSort(sortItems: [SortItem], initialSortValue: String?, onDone: @escaping (String?) -> Void) {
+        let scene = SelectionListScene.sortSelectionListScene(items: sortItems,
+                                                              selection: initialSortValue,
+                                                              title: Labels.sortTitle,
+                                                              onDismiss: {  $0.dismiss(animated: true) },
+                                                              doneButtonTitle: Labels.sortDoneTitle,
+                                                              onDone: { controllerToDismiss, criteria in
+            onDone(criteria)
+            controllerToDismiss.dismiss(animated: true)
+        })
+        let controller = self.factory.createViewController(scene)
+        self.presentModally(controller)
     }
 }

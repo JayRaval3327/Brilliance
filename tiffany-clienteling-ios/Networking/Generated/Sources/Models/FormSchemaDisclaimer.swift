@@ -6,6 +6,8 @@
 
 import Foundation
 
+/// Disclaimer message like info or alert referring to the page content
+
 struct FormSchemaDisclaimer: Codable, Equatable {
 
     /// Subtitle of the disclaimer

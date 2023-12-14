@@ -85,14 +85,3 @@ final class OutreachAssetSelectionViewModel: ObservableObject {
         return self.selectedAssetId == item.id
     }
 }
-
-extension ResultState {
-    static func fromResult(result: Result<T, E>) -> ResultState<T, E> {
-        switch result {
-        case .failure(let error):
-            return .failed(error)
-        case .success(let value):
-            return .found(value)
-        }
-    }
-}

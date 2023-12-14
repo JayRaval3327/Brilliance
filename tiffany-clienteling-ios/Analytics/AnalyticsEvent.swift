@@ -81,6 +81,24 @@ struct SMSComposerViewedEvent: EventType {
     }
 }
 
+struct SearchPerformedEvent: EventType {
+
+    enum Source: String {
+        case opportunities
+    }
+
+    var source: Source
+    var query: String
+
+    func name(for provider: ProviderType) -> String? {
+        return "search"
+    }
+
+    func parameters(for provider: ProviderType) -> [String: Any]? {
+        return ["source": self.source.rawValue, "query": self.query]
+    }
+}
+
 struct JewelryFilterViewedEvent: EventType {
     func name(for provider: ProviderType) -> String? {
         return "jewelryBoxFilterViewed"
@@ -96,6 +114,12 @@ struct NotesAndPreferencesViewedEvent: EventType {
 struct NotesAndPreferencesTabViewedEvent: EventType {
     func name(for provider: ProviderType) -> String? {
         return "notes&PreferencesTabViewed"
+    }
+}
+
+struct OpportunitiesFilterViewedEvent: EventType {
+    func name(for provider: MaisonKit.ProviderType) -> String? {
+        return "opportunitiesFilterViewed"
     }
 }
 

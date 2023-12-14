@@ -12,8 +12,9 @@ import MaisonKit
 
 struct OpportunityCard: View {
     let opportunity: OpportunityDisplayable
+    let onActionTapped: (ActionType) -> Void
     var body: some View {
-        StylableGroup("opportunities") {
+        StylableGroup("opportunity-card") {
             VStack(alignment: .leading) {
                 Text.title(verbatim: self.opportunity.name)
                     .stackWithAccessory(if: true)
@@ -23,30 +24,32 @@ struct OpportunityCard: View {
                 }
                 self.buildClientNameView()
                 HStack {
-                    AssetsGroupView(assets: opportunity.images.map { .image(source: .url($0)) }, blockSize: 25)
-                    Text.body(verbatim: "\(opportunity.images.count) products")
+                    AssetsGroupView(assets: self.opportunity.assets.map { .image(source: $0) },
+                                    blockSize: 25)
+                    Text.subtitle(verbatim: "\(opportunity.assets.count) products")
                 }
             }
             .padding()
             .style("background")
+            .contextMenu(actions: self.opportunity.quickActions, performActionType: self.onActionTapped)
         }
+        .padding()
     }
     @ViewBuilder
     private func createTagView() -> some View {
         if let tag = self.opportunity.tag {
-            let view = tag.makeView()
-            AnyView(erasing: view)
+            Tag(title: tag)
+                .tagStyle(.secondary)
         }
     }
     @ViewBuilder
     private func buildClientNameView() -> some View {
         HStack {
             Indicator(contentType: .color(.init(hex: "#6A9A0B")), size: 7)
-            Text.body(verbatim: self.opportunity.clientName ?? "")
+            Text.subtitle(verbatim: self.opportunity.client?.name ?? "")
             Indicator(contentType: .color(.black),
                       size: 4)
-                .padding(.top, 3)
-            Text.body(verbatim: self.opportunity.type ?? "")
+            Text.subtitle(verbatim: self.opportunity.type ?? "")
         }
     }
 }
@@ -55,20 +58,21 @@ struct OpportunityCard_Previews: PreviewProvider {
     static var previews: some View {
         let opportunity = OpportunityDisplayable(
             id: "",
-            tag: TagFactory(title: "Intent to purchase"),
+            tag: "Intent to purchase",
             amount: "100.00$",
             name: "Birthday Gifts",
-            clientName: "Jane Adams",
+            client: .init(id: "Jane Adams", name: "Jane Adams"),
             type: "High Jewelry",
-            images: [
+            quickActions: [.outreachMenuAction(clientId: "")],
+            assets: [
                 URL(string: "https://picsum.photos/200/300")!,
                 URL(string: "https://picsum.photos/200/300")!, 
                 URL(string: "https://picsum.photos/200/300")!
-            ]
+            ].map {.url($0) }
         )
-        OpportunityCard(opportunity: opportunity)
+        OpportunityCard(opportunity: opportunity,
+                        onActionTapped: { _ in })
             .environmentObject(Stylist.create())
-   
     }
 }
 

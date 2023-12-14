@@ -43,13 +43,15 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private enum Labels {
         static let alertConfirmationDeleteButtonTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.button.title",
-                                                                          comment: "Title for button when deleting a preference")
+                                                                          comment: "Title for button when deleting a opportunity")
         static let alertConfirmationDeleteTitle = MKLocalizedString("opprtunity-details.alert.delete-confirmation.title",
-                                                                    comment: "Title for the alert when deleting a preference")
+                                                                    comment: "Title for the alert when deleting an opportunity")
         static let alertConfirmationDeleteMessage = MKLocalizedString("opprtunity-details.alert.delete-confirmation.message",
-                                                                      comment: "Message for the alert when deleting a preference")
-        static let opportunityDeleteFailText = MKLocalizedString("opprtunity.delete.fail", comment: "Text to show when the product deletion fails")
-        static let opportunityCreateFailText = MKLocalizedString("opprtunity.create.fail", comment: "Text to show when the opportunity creation fails")
+                                                                      comment: "Message for the alert when deleting an opportunity")
+        static let opportunityDeleteFailText = MKLocalizedString("opprtunity.delete.fail", 
+                                                                 comment: "Text to show when the product deletion fails")
+        static let opportunityCreateFailText = MKLocalizedString("opprtunity.create.fail", 
+                                                                 comment: "Text to show when the opportunity creation fails")
     }
     
     init(router: OpportunityFormRouter,
@@ -121,16 +123,18 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     @MainActor
     func fetchDynamicForm() async {
-        let stream = self.adapter.getOpportunityForm(for: self.clientId, withOpportunityID: self.opportunityID)
+        let stream = self.adapter.getOpportunityEditForm(withOpportunityID: self.opportunityID)
+            .handleEvents(receiveSubscription: { [weak self] _ in
+                self?.page = .loading(nil)
+            })
             .mapErrorToResult { .failure(ErrorDisplayable($0)) }
             .values
-        self.page = .loading(nil)
-        if let genericFormData {
-            self.page = .found(genericFormData.page)
-            self.data.value = genericFormData.data
-            self.rules = genericFormData.rules
-            return
-        }
+//        if let genericFormData {
+//            self.page = .found(genericFormData.page)
+//            self.data.value = genericFormData.data
+//            self.rules = genericFormData.rules
+//            return
+//        }
         for await result in stream {
             switch result {
             case .success(let displayable):

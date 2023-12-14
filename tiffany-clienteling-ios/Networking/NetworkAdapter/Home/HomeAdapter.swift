@@ -68,6 +68,20 @@ extension NetworkAdapter: HomeAdapter {
         self.fillWidgets(from: .userKpiWidget(widgets.kpi))
         self.fillWidgets(from: .appointmentsWidget(widgets.appointments))
         self.fillWidgets(from: .newsWidget(widgets.news))
+        let mapAppointmentsAction: (ActionType) -> Void = { action in
+            switch action {
+            case .routeDescriptorProvider(let routeDescriptorFactory, _):
+                let descriptor = routeDescriptorFactory(ActionTypeHandler())
+                // mapping appointments to calendar route descriptor
+                if descriptor is AppointmentsRouteDescriptor {
+                    actionPerformer(.openAppointments)
+                } else {
+                    actionPerformer(action)
+                }
+            default:
+                actionPerformer(action)
+            }
+        }
         return [
             .init(id: UUID().uuidString, 
                   builder:
@@ -79,7 +93,7 @@ extension NetworkAdapter: HomeAdapter {
                         storeCancellable: storeCancellable
                     ))),
                 .init(id: UUID().uuidString,
-                      builder: AppointmentsWidgetDisplayable(perform: actionPerformer, handler: .init(buildPublisher: {
+                      builder: AppointmentsWidgetDisplayable(perform: mapAppointmentsAction, handler: .init(buildPublisher: {
                           self.appointmentsWidgetSubject.eraseToAnyPublisher()
                       }, storeCancellable: storeCancellable))),
                 .init(id: UUID().uuidString,
@@ -129,7 +143,7 @@ private extension ActionType {
         return SettingsRouteDescriptor()
     }, preferredPresentationStyle: .push)
     static let openAppointments: Self = .routeDescriptorProvider(routeDescriptorFactory: { _ in
-        return AppointmentsRouteDescriptor()
+        return AppointmentsCalendarRouteDescriptor()
     }, preferredPresentationStyle: .push)
 }
 

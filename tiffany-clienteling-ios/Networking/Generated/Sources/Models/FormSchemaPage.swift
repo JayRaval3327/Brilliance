@@ -8,7 +8,6 @@ import Foundation
 
 struct FormSchemaPage: Codable, Equatable {
 
-    /// Disclaimer message like info or alert referring to the page content
     let pageDisclaimer: FormSchemaDisclaimer?
     /// Integer representing the page ID, can be useful for navigation
     let pageId: Int
