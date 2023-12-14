@@ -104,8 +104,9 @@ private struct OpportunitySearchItemView: View {
         self.opportunity = opportunity
     }
     var body: some View {
-        OpportunityItemView(clientOpportunity: OpportunityDisplayable(from: self.opportunity))
-            .contentShape(Rectangle())
-            .frame(maxWidth: .infinity, alignment: .leading)
+//        OpportunityItemView(clientOpportunity: OpportunityDisplayable(from: self.opportunity))
+//            .contentShape(Rectangle())
+//            .frame(maxWidth: .infinity, alignment: .leading)
+        OpportunityCard(opportunity: .init(from: self.opportunity)) { _ in }
     }
 }
