@@ -151,7 +151,7 @@ final class TemplateSelectionViewModel: ObservableObject {
             return
         }
         
-        let reasonsPublisher = self.adapter.getReasonSelection().mapErrorToResult { error in
+        let reasonsPublisher = self.adapter.getReasons().mapErrorToResult { error in
             return .failure(ErrorDisplayable(error))
         }
 
@@ -168,18 +168,21 @@ final class TemplateSelectionViewModel: ObservableObject {
             .sink(receiveValue: { [weak self] templatesResult, reasonsResult in
             // Handle the combined values
             switch (templatesResult, reasonsResult) {
-            case (.success(let templateDisplayable), .success(let reasons)):
+            case (.success(let templateDisplayable), .success(let reasonData)):
                 let contentTypes = self?.outreachFlowItem.type.supportedContentTypes ?? []
                 let templates = templateDisplayable.templates.filter {
                     contentTypes.contains($0.contentType) || $0.skipsFiltering
                 }
-                self?.selectedReason = reasons.first!.id
+                
+                self?.selectedLanguageId = reasonData.appLanguage
+                
+                self?.selectedReason = reasonData.reasons.first!.id
                 self?.originalTemplateData.send(TemplateSelectionData(
                     availableTemplates: templates,
                     availableLanguages: templateDisplayable.languages,
                     selectedLanguage: .allLanguages,
-                    availableReasons: reasons,
-                    selectedReason: reasons.first!
+                    availableReasons: reasonData.reasons,
+                    selectedReason: reasonData.reasons.first!
                 ))
             case (.failure(let templatesError), .success):
                 self?.templateData = .failed(templatesError)

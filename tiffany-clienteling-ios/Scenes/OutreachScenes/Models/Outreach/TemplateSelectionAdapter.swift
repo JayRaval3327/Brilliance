@@ -9,7 +9,12 @@ import Foundation
 import Combine
 import MaisonKit
 
+struct ReasonSelectionData {
+    let appLanguage: String
+    let reasons: [SelectionListItem]
+}
+
 /// A protocol to conform to to be able to retrieve outreach items
 protocol TemplateSelectionAdapter {
-    func getReasonSelection() -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error>
+    func getReasons() -> AnyPublisher<Result<ReasonSelectionData, ErrorDisplayable>, Error>
 }

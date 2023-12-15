@@ -6,13 +6,15 @@ import Combine
 import Moya
 
 extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter, TemplateSelectionAdapter {
-    func getReasonSelection() -> AnyPublisher<Result<[SelectionListItem], ErrorDisplayable>, Error> {
+    func getReasons() -> AnyPublisher<Result<ReasonSelectionData, ErrorDisplayable>, Error> {
         return networking.templatesControllerFindReasons()
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { response in
-                return [.reasonPlaceholder] + response.data.result.reasons.map {
+                let reasons = [.reasonPlaceholder] + response.data.result.reasons.map {
                     SelectionListItem(id: $0.code, title: MKLocalizedString($0.displayName, comment: ""))
                 }
+                
+                return ReasonSelectionData(appLanguage: self.currentAcceptLanguageHeaderValue, reasons: reasons)
             }
     }
 

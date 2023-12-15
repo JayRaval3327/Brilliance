@@ -466,3 +466,7 @@
 "widgets.news.empty.subtitle" = "Here you will see the latest news";
 /* The title to show when there are no articles in the news widget */
 "widgets.news.empty.title" = "No news to show";
+
+"outreach.languages.navigationBar.trailing.button.done.title" = "Done";
+
+"outreach.reasons.navigationBar.trailing.button.done.title" = "Done";
