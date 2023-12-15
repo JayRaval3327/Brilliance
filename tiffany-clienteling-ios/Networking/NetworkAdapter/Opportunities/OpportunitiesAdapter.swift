@@ -283,7 +283,6 @@ extension GenericForm.Page {
     }
 }
 
-
 extension Optional where Wrapped == Price {
     func toString(with formatter: NumberFormatter? = nil) -> String {
         return self.map { CurrencyConvertable(from: $0).toString(with: formatter) } ?? Localization.Strings.notAvailable
@@ -293,4 +292,3 @@ extension Optional where Wrapped == Price {
 extension GenericForm.Field.Rule where Object == AnyFormData {
     static let alwaysDisable: Self = .disable(if: { _, _ in true })
 }
-

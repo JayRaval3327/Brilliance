@@ -13,6 +13,12 @@ import MaisonKit
 struct OpportunityCard: View {
     let opportunity: OpportunityDisplayable
     let onActionTapped: (ActionType) -> Void
+    
+    private enum Constants {
+        static let indicatorSize: CGFloat = 7
+        static let smallIndicatorSize: CGFloat = 4
+    }
+    
     var body: some View {
         StylableGroup("opportunity-card") {
             VStack(alignment: .leading) {
@@ -20,14 +26,11 @@ struct OpportunityCard: View {
                     .stackWithAccessory(if: true)
                 HStack {
                     self.createTagView()
-                    Info(icon: .styledImage(identifier: "icon-expired"), value: "01/12/2023")
+                    self.createDateView()
                 }
                 self.buildClientNameView()
-                HStack {
-                    AssetsGroupView(assets: self.opportunity.assets.map { .image(source: $0) },
-                                    blockSize: 25)
-                    Text.subtitle(verbatim: "\(opportunity.assets.count) products")
-                }
+                
+                self.buildAssetAndPriceView()
             }
             .padding()
             .style("background")
@@ -35,6 +38,7 @@ struct OpportunityCard: View {
         }
         .padding()
     }
+    
     @ViewBuilder
     private func createTagView() -> some View {
         if let tag = self.opportunity.tag {
@@ -42,14 +46,47 @@ struct OpportunityCard: View {
                 .tagStyle(.secondary)
         }
     }
+    
+    @ViewBuilder
+    private func createDateView() -> some View {
+        if let closeDate = self.opportunity.closeDate?.value {
+            Info(icon: .styledImage(identifier: "icon-expired"), value: DateFormatter.monthDateAndYearFormatter.string(from: closeDate))
+        }
+    }
+    
     @ViewBuilder
     private func buildClientNameView() -> some View {
         HStack {
-            Indicator(contentType: .color(.init(hex: "#6A9A0B")), size: 7)
+            buildClientContactableIndicator()
             Text.subtitle(verbatim: self.opportunity.client?.name ?? "")
             Indicator(contentType: .color(.black),
-                      size: 4)
+                      size: Constants.smallIndicatorSize)
             Text.subtitle(verbatim: self.opportunity.type ?? "")
+        }
+    }
+    
+    @ViewBuilder
+    private func buildClientContactableIndicator() -> some View {
+        StylableGroup(StylistIdentifier.buildFullIdentifier(
+            for: "contactable",
+            variant: opportunity.client?.isContactable == true ? nil : "disabled")) {
+                Rectangle()
+                    .fill(.clear)
+                    .frame(width: Constants.indicatorSize, height: Constants.indicatorSize)
+                    .style("background")
+            }
+    }
+    
+    @ViewBuilder
+    func buildAssetAndPriceView() -> some View {
+        HStack {
+            AssetsGroupView(assets: self.opportunity.assets.map { .image(source: $0) },
+                            blockSize: 25)
+            Text.subtitle(verbatim: "\(opportunity.assets.count) products")
+            
+            Spacer()
+            
+            Text.subtitle(opportunity.amount)
         }
     }
 }
@@ -61,7 +98,7 @@ struct OpportunityCard_Previews: PreviewProvider {
             tag: "Intent to purchase",
             amount: "100.00$",
             name: "Birthday Gifts",
-            client: .init(id: "Jane Adams", name: "Jane Adams"),
+            client: .init(id: "Jane Adams", isContactable: true, name: "Jane Adams"),
             type: "High Jewelry",
             quickActions: [.outreachMenuAction(clientId: "")],
             assets: [
@@ -91,4 +128,14 @@ extension Text {
         return Text(verbatim: text)
             .style("body")
     }
+}
+
+extension DateFormatter {
+    static let monthDateAndYearFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MM/dd/YYYY"
+        formatter.calendar = Calendar(identifier: .iso8601)
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        return formatter
+    }()
 }

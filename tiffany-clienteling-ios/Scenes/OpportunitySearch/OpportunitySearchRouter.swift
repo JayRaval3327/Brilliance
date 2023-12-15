@@ -7,11 +7,11 @@
 
 import MaisonKit
 
-protocol OpportunitySearchRouter {
+protocol OpportunitySearchRouter: ActionScenePresenterRouter {
     func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID, didDeleteOpportunity: @escaping () -> Void)
 }
 
-final class DefaultOpportunitySearchRouter: Router<OpportunitySearchViewController>, OpportunitySearchRouter {
+final class DefaultOpportunitySearchRouter: Router<OpportunitySearchViewController>, OpportunitySearchRouter, DefaultActionScenePresenterRouter {
     func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID, didDeleteOpportunity: @escaping () -> Void) {
         let scene = OpportunityDetailsScene(clientId: nil, opportunityId: opportunityID) { didDelete, controller in
             controller.navigationController?.popViewController(animated: true)
