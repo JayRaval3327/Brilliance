@@ -162,7 +162,6 @@ jobs:
         PROVISIONING_PROFILE_NAME: $(InstallProfile.provisioningProfileName)
         FIREBASE_APP_ID: $(APP_ID)
         RELEASE: ${{ variables['Build.SourceBranchName'] }}
-        AccessToken: $(System.AccessToken)
 
 
 # -------------- Pipeline Documentation ------------------------
