@@ -152,6 +152,11 @@ jobs:
         removeProfile: true
       name: InstallProfile
 
+    - script: echo $(System.AccessToken) | az devops login
+      env:
+        AccessToken: $(System.AccessToken)
+      displayName: AZ login
+
     - script: |
         echo $(InstallProfile.provisioningProfileName)
         bundle install
