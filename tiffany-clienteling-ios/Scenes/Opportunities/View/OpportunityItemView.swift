@@ -79,14 +79,17 @@ struct OpportunityItemView: View {
     
     @ViewBuilder
     private func buildIndicator() -> some View {
-        StylableGroup(StylistIdentifier.buildFullIdentifier(
-            for: "contactable",
-            variant: nil)) {
-                Rectangle()
-                    .fill(.clear)
-                    .frame(width: Constants.indicatorSize, height: Constants.indicatorSize)
-                    .style("background")
-            }
+        StylableGroup(self.indicatorIdentifier) {
+            Rectangle()
+                .fill(.clear)
+                .frame(width: Constants.indicatorSize, height: Constants.indicatorSize)
+                .style("background")
+        }
+    }
+    
+    private var indicatorIdentifier: String {
+        StylistIdentifier.buildFullIdentifier(for: "contactable",
+                                              variant: self.clientOpportunity.client?.isContactable == true ? nil : "disabled")
     }
 }
 

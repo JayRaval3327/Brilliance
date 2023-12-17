@@ -63,7 +63,7 @@ final class OpportunitySearchViewModel: ObservableObject {
             })
             .debounce(for: .milliseconds(500), scheduler: DispatchQueue.main) // If user is still typing don't search yet
             .handleEvents(receiveOutput: { [weak self] _ in // Start loading
-                self?.opportunities = .loading(self?.opportunities.value)
+                self?.opportunities = .loading(nil)
             })
             .map { [weak self] searchText -> PipelinePublisher in
                 guard let self else {
