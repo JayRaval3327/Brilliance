@@ -160,7 +160,7 @@ jobs:
     - script: |
         echo $(InstallProfile.provisioningProfileName)
         bundle install
-        bundle exec fastlane ci
+        bundle exec fastlane pushTest
       displayName: Run Fastlane Release
       env:
         PROVISIONING_PROFILE_NAME: $(InstallProfile.provisioningProfileName)
