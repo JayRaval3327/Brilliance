@@ -134,6 +134,7 @@ jobs:
     vmImage: 'macos-latest'
   steps:
     - checkout: self
+      persistCredentials: true
       # Install Apple Certificate
     - task: InstallAppleCertificate@2
       displayName: 'Install Apple Provision Profile'
@@ -152,8 +153,7 @@ jobs:
         removeProfile: true
       name: InstallProfile
 
-    - script: | 
-        echo $(System.AccessToken) | az devops login
+    - script: |
         echo $(InstallProfile.provisioningProfileName)
         bundle install
         bundle exec fastlane pushTest
