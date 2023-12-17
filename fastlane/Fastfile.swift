@@ -331,6 +331,10 @@ class Fastfile: LaneFile {
                          releaseType: pipeline.type,
                          releaseNotes: pipeline.releaseNotes)
     }
+    
+    func ci_qaLane(withOptions options: [String: String]?) {
+        self.executeLane(options: options, releaseType: .qa, releaseNotes: "automated ci job")
+    }
 
 }
 

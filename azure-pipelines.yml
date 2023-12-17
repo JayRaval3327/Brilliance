@@ -146,7 +146,7 @@ jobs:
             echo "No Changes detected"
         fi
         bundle install
-        bundle exec fastlane ci runtests:false configuration:Staging notes:"New Version"
+        bundle exec fastlane ci_qa
       displayName: Run_Fastline
 
 
