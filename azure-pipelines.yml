@@ -12,7 +12,7 @@ variables:
   - name: IPA_NAME_AND_PATH
     value: initialValue2
 
-#jobs:
+jobs:
 #- job: 'Build_and_Push_IPA_to_FireBase'
 #  displayName: 'Push last contract to the common contract repository'
 #  pool:
