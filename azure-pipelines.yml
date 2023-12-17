@@ -154,7 +154,8 @@ jobs:
       name: InstallProfile
 
     - script: |
-        echo $(InstallProfile.provisioningProfileName)
+        git config --global user.email $(GIT_USER_EMAIL)
+        git config --global user.name $(GIT_USER_NAME)
         bundle install
         bundle exec fastlane pushTest
       displayName: Run Fastlane Release
