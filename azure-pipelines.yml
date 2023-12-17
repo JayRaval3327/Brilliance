@@ -52,7 +52,7 @@ jobs:
 #      provisioningProfileLocation: 'secureFiles'
 #      provProfileSecureFile: '$(PROVISIONING_PROFILE)'
 #      removeProfile: true
-#
+
 #  # Install Firebase tools
 #  - task: CmdLine@2
 #    displayName: 'Install Firebase Tools'
@@ -134,21 +134,33 @@ jobs:
     vmImage: 'macos-latest'
   steps:
     - checkout: self
+      # Install Apple Certificate
+    - task: InstallAppleCertificate@2
+      displayName: 'Install Apple Provision Profile'
+      inputs:
+        certSecureFile: '$(p12FileName)'
+        certPwd: '$(p12Password)'
+        keychain: 'temp'
+        deleteCert: true
+
+      # Install Apple Provision Profile
+    - task: InstallAppleProvisioningProfile@1
+      displayName: 'Install Apple Provision Profile'
+      inputs:
+        provisioningProfileLocation: 'secureFiles'
+        provProfileSecureFile: '$(PROVISIONING_PROFILE)'
+        removeProfile: true
+      name: InstallProfile
 
     - script: |
-        git status --porcelain
-        echo "CHANGES= $CHANGES"
-        if (($CHANGES > 0)); then
-            echo "Changes detected"
-            echo "Please Wait I want to perform Linter Test"
-            echo "Oh ok Be my guest"
-        else
-            echo "No Changes detected"
-        fi
+        echo $(InstallProfile.provisioningProfileName)
         bundle install
-        bundle exec fastlane ciQA
-      displayName: Run_Fastline
-
+        bundle exec fastlane ci
+      displayName: Run Fastlane Release
+      env:
+        PROVISIONING_PROFILE_NAME: $(InstallProfile.provisioningProfileName)
+        FIREBASE_APP_ID: $(APP_ID)
+        RELEASE: ${{ variables['Build.SourceBranchName'] }}
 
 
 # -------------- Pipeline Documentation ------------------------
