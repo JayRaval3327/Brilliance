@@ -283,6 +283,7 @@ class Fastfile: LaneFile {
             if version == "current" { return releaseNotes }
             echo(message: "you have put version \(version)")
             incrementVersionNumberInXcodeproj(versionNumber: .userDefined(version),
+                                              scheme: "\(releaseType.scheme)",
                                               buildConfigurationName: .userDefined(releaseType.releaseConfiguration))
             incrementVersionNumberInXcodeproj(versionNumber: .userDefined(version))
         } else {

@@ -30,7 +30,7 @@ extension FormSchemaPage {
                     partialResult[next.fieldId] = bool.value
                 case .formFieldDateValue(let date):
                     guard let dateValue = date.value?.value else { break }
-                    partialResult[next.fieldId] = DateContext(date: dateValue, isDateOnly: false)
+                    partialResult[next.fieldId] = DateContext(date: dateValue, isDateOnly: true)
                 case .formFieldMultiPicklistValue(let value):
                     switch value.picklistOptions {
                     case .picklistImageOptions(let picklistImageOptions):
