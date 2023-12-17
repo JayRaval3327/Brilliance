@@ -152,7 +152,8 @@ jobs:
         removeProfile: true
       name: InstallProfile
 
-    - script: echo $(System.AccessToken) | az devops login
+    - script: | 
+        echo $(System.AccessToken) | az devops login
         echo $(InstallProfile.provisioningProfileName)
         bundle install
         bundle exec fastlane pushTest
