@@ -146,7 +146,7 @@ jobs:
             echo "No Changes detected"
         fi
         bundle install
-        bundle exec fastlane ci_qa
+        bundle exec fastlane ciQA
       displayName: Run_Fastline
 
 
