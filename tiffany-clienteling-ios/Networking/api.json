@@ -3163,487 +3163,6 @@
         ]
       }
     },
-    "/curations/v1/curations": {
-      "get": {
-        "operationId": "CurationController_findAll",
-        "summary": "Get the list of all curations.",
-        "description": "Get the list of all curations.",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/StoreId"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Curations"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Curations"
-        ]
-      },
-      "post": {
-        "operationId": "CurationController_create",
-        "summary": "Create a curation.",
-        "description": "Create a curation.",
-        "requestBody": {
-          "$ref": "#/components/requestBodies/CreateOrUpdateCurationBody"
-        },
-        "responses": {
-          "201": {
-            "description": "Successful resource creation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DefaultSuccessResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Curations"
-        ]
-      }
-    },
-    "/curations/v1/curations/{curationId}": {
-      "get": {
-        "operationId": "CurationController_findOne",
-        "summary": "Get a curation by Curation or User id.",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/StoreId"
-          },
-          {
-            "name": "currencyCode",
-            "in": "query",
-            "description": "the currency to return the product prices in",
-            "required": false,
-            "schema": {
-              "$ref": "#/components/schemas/CurrencyCode"
-            }
-          },
-          {
-            "name": "curationId",
-            "description": "Curation ID to get curation details",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Curation"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Curations"
-        ]
-      },
-      "put": {
-        "operationId": "CurationController_UpdateOne",
-        "summary": "Update a curation by Curation id.",
-        "requestBody": {
-          "$ref": "#/components/requestBodies/CreateOrUpdateCurationBody"
-        },
-        "parameters": [
-          {
-            "name": "curationId",
-            "description": "Curation ID to update curation information",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "$ref": "#/components/responses/NoContentResponse"
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Curations"
-        ]
-      },
-      "patch": {
-        "operationId": "CurationController_Patch",
-        "summary": "Update a single field of a curation by its id.",
-        "requestBody": {
-          "$ref": "#/components/requestBodies/PatchCurationBody"
-        },
-        "parameters": [
-          {
-            "name": "curationId",
-            "description": "Curation ID to update curation information",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "$ref": "#/components/responses/NoContentResponse"
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Curations"
-        ]
-      },
-      "delete": {
-        "operationId": "CurationController_delete",
-        "summary": "Delete a curation by id.",
-        "parameters": [
-          {
-            "name": "curationId",
-            "description": "Curation ID to delete curation",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "$ref": "#/components/responses/NoContentResponse"
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Curations"
-        ]
-      }
-    },
-    "/curations/v1/curations/{curationId}/duplicate": {
-      "post": {
-        "operationId": "CurationController_Duplicate",
-        "summary": "Duplicate an existing curation.",
-        "parameters": [
-          {
-            "name": "curationId",
-            "description": "Curation ID to duplicate",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": "Successful resource creation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DefaultSuccessResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Curations"
-        ]
-      }
-    },
-    "/curations/v1/curations/{curationId}/freeze": {
-      "put": {
-        "operationId": "CurationController_Freeze",
-        "summary": "Mark a curation a read only.",
-        "parameters": [
-          {
-            "name": "curationId",
-            "description": "Curation ID to freeze",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "$ref": "#/components/responses/NoContentResponse"
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Curations"
-        ]
-      }
-    },
-    "/curations/v1/curations/{curationId}/assets": {
-      "post": {
-        "operationId": "CurationController_UploadAssets",
-        "summary": "Upload personal assets for a given curation.",
-        "requestBody": {
-          "$ref": "#/components/requestBodies/UploadAssetBody"
-        },
-        "parameters": [
-          {
-            "name": "curationId",
-            "description": "Curation ID to update curation information",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": "Successful resource creation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UploadAssetResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Curations"
-        ]
-      }
-    },
-    "/curations/v1/curations/{curationId}/products": {
-      "delete": {
-        "operationId": "CurationController_emptyCuration",
-        "summary": "Empty products list of the given curation.",
-        "parameters": [
-          {
-            "name": "curationId",
-            "description": "Curation ID to empty product list",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "$ref": "#/components/responses/NoContentResponse"
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Curations"
-        ]
-      },
-      "post": {
-        "operationId": "CurationController_addProduct",
-        "summary": "Add multiple products to a given curation.",
-        "tags": [
-          "Curations"
-        ],
-        "parameters": [
-          {
-            "name": "curationId",
-            "description": "Curation ID to add products on",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "$ref": "#/components/requestBodies/AddProductsBody"
-        },
-        "responses": {
-          "204": {
-            "$ref": "#/components/responses/NoContentResponse"
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "409": {
-            "$ref": "#/components/responses/ConflictError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        }
-      }
-    },
-    "/curations/v1/curations/{curationId}/products/{productId}": {
-      "delete": {
-        "operationId": "CurationController_removeProduct",
-        "summary": "Delete a single product in a given curation.",
-        "parameters": [
-          {
-            "name": "curationId",
-            "description": "Curation ID in which we remove a product",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "productId",
-            "description": "Product ID to remove in the given curation",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "$ref": "#/components/responses/NoContentResponse"
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequestError"
-          },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedError"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFoundError"
-          },
-          "500": {
-            "$ref": "#/components/responses/InternalServerError"
-          }
-        },
-        "tags": [
-          "Curations"
-        ]
-      }
-    },
     "/dashboards/v1/dashboards/{userId}": {
       "get": {
         "deprecated": true,
@@ -14055,1772 +13574,6 @@
           "endTime"
         ]
       },
-      "ProductCurationItem": {
-        "type": "object",
-        "properties": {
-          "productId": {
-            "type": "string",
-            "example": "PRODUCTID001"
-          },
-          "sku": {
-            "type": "string",
-            "example": "0J0001-6J0197-017"
-          },
-          "name": {
-            "type": "string",
-            "example": "PRODUCT_NAME"
-          },
-          "shortDescription": {
-            "type": "string",
-            "description": "The short description of the current product",
-            "example": "this product is ..."
-          },
-          "price": {
-            "$ref": "#/components/schemas/Price"
-          },
-          "priceRange": {
-            "type": "object",
-            "properties": {
-              "min": {
-                "$ref": "#/components/schemas/Price"
-              },
-              "max": {
-                "$ref": "#/components/schemas/Price"
-              }
-            },
-            "required": [
-              "min",
-              "max"
-            ]
-          },
-          "category": {
-            "type": "string",
-            "example": "PRODUCT_CATEGORY"
-          },
-          "defaultAsset": {
-            "$ref": "#/components/schemas/Asset"
-          },
-          "assets": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Asset"
-            }
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          },
-          "attributes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "displayName": {
-                  "type": "string"
-                },
-                "displayValue": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "displayName",
-                "displayValue"
-              ]
-            }
-          }
-        },
-        "required": [
-          "productId",
-          "name",
-          "shortDescription",
-          "category",
-          "assets",
-          "attributes"
-        ]
-      },
-      "Asset": {
-        "type": "object",
-        "properties": {
-          "source": {
-            "type": "string",
-            "enum": [
-              "catalog",
-              "personal"
-            ]
-          },
-          "id": {
-            "type": "string",
-            "description": "Unique asset id within the curations"
-          },
-          "url": {
-            "type": "string",
-            "format": "uri"
-          },
-          "contentType": {
-            "type": "string",
-            "example": "image/png"
-          },
-          "isSelected": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "id",
-          "url",
-          "contentType",
-          "source",
-          "isSelected"
-        ]
-      },
-      "Curations": {
-        "type": "object",
-        "properties": {
-          "curations": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Curation"
-            }
-          }
-        },
-        "required": [
-          "curations"
-        ]
-      },
-      "Curation": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "CURATIONID001"
-          },
-          "name": {
-            "type": "string",
-            "example": "test curation"
-          },
-          "ownerName": {
-            "type": "string",
-            "example": "John DOE"
-          },
-          "readOnly": {
-            "type": "boolean",
-            "description": "True if no further modification are possible on this curation."
-          },
-          "parentId": {
-            "type": "string",
-            "description": "Id of a curation which has been duplicated to this one.",
-            "example": "CURATIONID000"
-          },
-          "originalId": {
-            "type": "string",
-            "description": "Id of the oldest ancestor curation from which this curation is derived.",
-            "example": "CURATIONID000"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ProductCurationItem"
-            }
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "items",
-          "ownerName",
-          "readOnly"
-        ]
-      },
-      "ProductDetailAttributes": {
-        "type": "object",
-        "deprecated": true,
-        "properties": {
-          "list": {
-            "$ref": "#/components/schemas/AttributesList"
-          },
-          "values": {
-            "$ref": "#/components/schemas/AttributesValues"
-          }
-        },
-        "required": [
-          "list",
-          "values"
-        ]
-      },
-      "AttributeValues": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/AttributeValue"
-        }
-      },
-      "AttributeValue": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "color"
-          },
-          "translationKey": {
-            "type": "string",
-            "description": "The translation key used to display the translated attribute name.",
-            "example": "product.attribute.color"
-          },
-          "shouldDisplayInStockView": {
-            "type": "boolean",
-            "description": "Defines whether the attribute should be displayed in the stock details view or not.",
-            "example": false
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AttributeValueItem"
-            }
-          }
-        },
-        "required": [
-          "name",
-          "translationKey",
-          "shouldDisplayInStockView",
-          "items"
-        ]
-      },
-      "AttributeValueItem": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/AttributeValueItemHexColor"
-          },
-          {
-            "$ref": "#/components/schemas/AttributeValueItemImageUrl"
-          },
-          {
-            "$ref": "#/components/schemas/AttributeValueItemStringValue"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "hexCode": "#/components/schemas/AttributeValueItemHexColor",
-            "imageUrl": "#/components/schemas/AttributeValueItemImageUrl",
-            "string": "#/components/schemas/AttributeValueItemStringValue"
-          }
-        }
-      },
-      "AttributeValueItemHexColor": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "hexCode"
-            ]
-          },
-          "value": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name that needs to be used by the FE in the query parameter selection.",
-            "example": "red"
-          },
-          "isSelected": {
-            "type": "boolean",
-            "description": "Defines whether the attribute has been selected or not",
-            "example": false
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          }
-        },
-        "required": [
-          "type",
-          "value",
-          "name",
-          "isSelected",
-          "availability"
-        ]
-      },
-      "AttributeValueItemImageUrl": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "imageUrl"
-            ]
-          },
-          "value": {
-            "type": "string",
-            "format": "uri"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name that needs to be used by the FE in the query parameter selection.",
-            "example": "red"
-          },
-          "isSelected": {
-            "type": "boolean",
-            "description": "Defines whether the attribute has been selected or not",
-            "example": false
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          }
-        },
-        "required": [
-          "type",
-          "value",
-          "name",
-          "isSelected",
-          "availability"
-        ]
-      },
-      "AttributeValueItemStringValue": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "description": "The type which will help the FE team to parse and display the value.",
-            "enum": [
-              "string"
-            ]
-          },
-          "value": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name that needs to be used by the FE in the query parameter selection.",
-            "example": "red"
-          },
-          "isSelected": {
-            "type": "boolean",
-            "description": "Defines whether the attribute has been selected or not",
-            "example": false
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          }
-        },
-        "required": [
-          "type",
-          "value",
-          "name",
-          "isSelected",
-          "availability"
-        ]
-      },
-      "ColorHexOrURL": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/ColorAttributeHexCode"
-          },
-          {
-            "$ref": "#/components/schemas/ColorAttributeImageUrl"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "hexCode": "#/components/schemas/ColorAttributeHexCode",
-            "url": "#/components/schemas/ColorAttributeImageUrl"
-          }
-        }
-      },
-      "ColorAttribute": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/ColorHexOrURL"
-        }
-      },
-      "ColorAttributeImageUrl": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "url"
-            ]
-          },
-          "imageUrl": {
-            "type": "string",
-            "format": "uri"
-          }
-        },
-        "required": [
-          "type",
-          "imageUrl"
-        ]
-      },
-      "ColorAttributeHexCode": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "hexCode"
-            ]
-          },
-          "hexCode": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "hexCode"
-        ]
-      },
-      "AttributesListItem": {
-        "type": "object",
-        "properties": {
-          "displayName": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "displayName",
-          "name"
-        ]
-      },
-      "AttributesList": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/AttributesListItem"
-        },
-        "example": [
-          {
-            "displayName": "Color",
-            "name": "color"
-          },
-          {
-            "displayName": "Material",
-            "name": "material"
-          }
-        ]
-      },
-      "AttributesValuesAdditional": {
-        "type": "object",
-        "properties": {
-          "display": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "display",
-          "value"
-        ]
-      },
-      "AttributesValues": {
-        "type": "object",
-        "additionalProperties": {
-          "$ref": "#/components/schemas/AttributesValuesAdditional"
-        },
-        "example": {
-          "color": {
-            "display": "Blue",
-            "value": "blue_code",
-            "isSelected": false
-          },
-          "material": {
-            "display": "Gold",
-            "value": "gold_code",
-            "isSelected": true
-          }
-        }
-      },
-      "AttributeMultipleValuesAdditional": {
-        "type": "object",
-        "properties": {
-          "display": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string",
-            "description": "a string representation of the attribute for display purposes"
-          },
-          "attributeValueItem": {
-            "$ref": "#/components/schemas/AttributeValueItem"
-          }
-        },
-        "required": [
-          "display",
-          "value",
-          "attributeValueItem"
-        ]
-      },
-      "AttributeMultipleValues": {
-        "type": "object",
-        "additionalProperties": {
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/AttributeMultipleValuesAdditional"
-          }
-        },
-        "example": {
-          "color": [
-            {
-              "display": "Blue",
-              "value": "blue_code"
-            },
-            {
-              "display": "Green",
-              "value": "green_code"
-            }
-          ],
-          "material": [
-            {
-              "display": "Gold",
-              "value": "gold_code"
-            },
-            {
-              "display": "Silver",
-              "value": "silver_code"
-            }
-          ]
-        }
-      },
-      "Information": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "description"
-          },
-          "type": {
-            "type": "string",
-            "example": "image"
-          },
-          "value": {
-            "type": "string",
-            "example": "this product is ..."
-          }
-        },
-        "required": [
-          "name",
-          "type",
-          "value"
-        ]
-      },
-      "ProductVideo": {
-        "type": "object",
-        "description": "An object that holds the product video",
-        "properties": {
-          "url": {
-            "type": "string",
-            "description": "The URL of the product video",
-            "format": "uri",
-            "example": "https://www.example.com/video.mp4"
-          },
-          "thumbnail": {
-            "type": "string",
-            "description": "A custom thumbnail to use for the product video",
-            "format": "uri",
-            "example": "https://www.example.com/thumbnail.jpeg"
-          }
-        },
-        "required": [
-          "url"
-        ]
-      },
-      "ProductDetails": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "product"
-            ]
-          },
-          "id": {
-            "type": "string",
-            "example": "A12G564"
-          },
-          "masterId": {
-            "type": "string",
-            "example": "E9TGH67"
-          },
-          "name": {
-            "type": "string",
-            "example": "A product name"
-          },
-          "sku": {
-            "type": "string",
-            "example": "E9TGH67-123"
-          },
-          "images": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "example": "http://example.com/image1.jpg"
-            }
-          },
-          "price": {
-            "$ref": "#/components/schemas/Price"
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/ProductDetailAttributes"
-          },
-          "attributeValues": {
-            "$ref": "#/components/schemas/AttributeValues"
-          },
-          "information": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Information"
-            }
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          },
-          "hasSimilarProducts": {
-            "type": "boolean",
-            "description": "A boolean that indicates whether or not the current product has similar products.",
-            "example": true
-          },
-          "video": {
-            "$ref": "#/components/schemas/ProductVideo"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "name",
-          "sku",
-          "images",
-          "category",
-          "information"
-        ]
-      },
-      "MasterDetails": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "master"
-            ]
-          },
-          "id": {
-            "type": "string",
-            "example": "E9TGH67"
-          },
-          "name": {
-            "type": "string",
-            "example": "A product name"
-          },
-          "images": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "example": "http://example.com/image1.jpg"
-            }
-          },
-          "priceRange": {
-            "type": "object",
-            "properties": {
-              "min": {
-                "$ref": "#/components/schemas/Price"
-              },
-              "max": {
-                "$ref": "#/components/schemas/Price"
-              }
-            },
-            "required": [
-              "min",
-              "max"
-            ]
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/ProductDetailAttributes"
-          },
-          "attributeValues": {
-            "$ref": "#/components/schemas/AttributeValues"
-          },
-          "information": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Information"
-            }
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          },
-          "hasSimilarProducts": {
-            "type": "boolean",
-            "description": "A boolean that indicates whether or not the current product has similar products.",
-            "example": true
-          },
-          "video": {
-            "$ref": "#/components/schemas/ProductVideo"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "name",
-          "images",
-          "category",
-          "attributes",
-          "information"
-        ]
-      },
-      "SummaryTypes": {
-        "type": "string",
-        "enum": [
-          "master",
-          "product"
-        ]
-      },
-      "ProductSummary": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/SummaryTypes"
-          },
-          "id": {
-            "type": "string",
-            "example": "A12G564"
-          },
-          "masterId": {
-            "type": "string",
-            "example": "E9TGH67"
-          },
-          "name": {
-            "type": "string",
-            "example": "A product name"
-          },
-          "sku": {
-            "type": "string",
-            "example": "E9TGH67-123"
-          },
-          "image": {
-            "type": "string",
-            "example": "http://example.com/image1.jpg",
-            "format": "uri"
-          },
-          "price": {
-            "$ref": "#/components/schemas/Price"
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "attributes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "displayName": {
-                  "type": "string"
-                },
-                "displayValue": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "displayName",
-                "displayValue"
-              ]
-            }
-          },
-          "colorAttribute": {
-            "$ref": "#/components/schemas/ColorAttribute"
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          },
-          "shortDescription": {
-            "type": "string",
-            "example": "A short description about the product"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "name",
-          "sku",
-          "image",
-          "category"
-        ]
-      },
-      "MasterSummary": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/SummaryTypes"
-          },
-          "id": {
-            "type": "string",
-            "example": "E9TGH67"
-          },
-          "name": {
-            "type": "string",
-            "example": "A product name"
-          },
-          "image": {
-            "type": "string",
-            "example": "http://example.com/image1.jpg",
-            "format": "uri"
-          },
-          "priceRange": {
-            "type": "object",
-            "properties": {
-              "min": {
-                "$ref": "#/components/schemas/Price"
-              },
-              "max": {
-                "$ref": "#/components/schemas/Price"
-              }
-            },
-            "required": [
-              "min",
-              "max"
-            ]
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "attributes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "displayName": {
-                  "type": "string"
-                },
-                "displayValues": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              },
-              "required": [
-                "displayName",
-                "displayValues"
-              ]
-            }
-          },
-          "colorAttribute": {
-            "$ref": "#/components/schemas/ColorAttribute"
-          },
-          "availability": {
-            "$ref": "#/components/schemas/ProductAvailabilityTag"
-          },
-          "shortDescription": {
-            "type": "string",
-            "example": "A short description about the product"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "name",
-          "image",
-          "category",
-          "attributes"
-        ]
-      },
-      "ProductCategoryNextItemType": {
-        "type": "string",
-        "enum": [
-          "category",
-          "product"
-        ],
-        "example": "category"
-      },
-      "TextItem": {
-        "type": "object",
-        "properties": {
-          "categoryId": {
-            "type": "string"
-          },
-          "categoryName": {
-            "type": "string"
-          },
-          "next": {
-            "$ref": "#/components/schemas/ProductCategoryNextItemType"
-          }
-        },
-        "required": [
-          "categoryId",
-          "categoryName",
-          "next"
-        ]
-      },
-      "CardItem": {
-        "type": "object",
-        "properties": {
-          "categoryId": {
-            "type": "string"
-          },
-          "categoryName": {
-            "type": "string"
-          },
-          "next": {
-            "$ref": "#/components/schemas/ProductCategoryNextItemType"
-          },
-          "image": {
-            "type": "string",
-            "example": "https://example.com/Women.jpg"
-          },
-          "size": {
-            "type": "string",
-            "enum": [
-              "small",
-              "medium",
-              "large"
-            ]
-          }
-        },
-        "required": [
-          "categoryId",
-          "categoryName",
-          "next",
-          "image",
-          "size"
-        ]
-      },
-      "TextItems": {
-        "type": "object",
-        "properties": {
-          "display": {
-            "type": "string",
-            "enum": [
-              "text"
-            ]
-          },
-          "list": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TextItem"
-            }
-          }
-        },
-        "required": [
-          "display",
-          "list"
-        ]
-      },
-      "CardItems": {
-        "type": "object",
-        "properties": {
-          "display": {
-            "type": "string",
-            "enum": [
-              "card"
-            ]
-          },
-          "list": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CardItem"
-            }
-          }
-        },
-        "required": [
-          "display",
-          "list"
-        ]
-      },
-      "CategoriesReduceResult": {
-        "type": "object",
-        "properties": {
-          "categoryId": {
-            "type": "string",
-            "example": "customizable"
-          },
-          "categoryName": {
-            "type": "string",
-            "example": "Customizable"
-          },
-          "items": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/TextItems"
-              },
-              {
-                "$ref": "#/components/schemas/CardItems"
-              }
-            ],
-            "discriminator": {
-              "propertyName": "display",
-              "mapping": {
-                "text": "#/components/schemas/TextItems",
-                "card": "#/components/schemas/CardItems"
-              }
-            }
-          }
-        },
-        "required": [
-          "categoryId",
-          "categoryName",
-          "items"
-        ]
-      },
-      "ProductStockDetailsShop": {
-        "type": "object",
-        "properties": {
-          "quantity": {
-            "type": "integer",
-            "example": 2
-          },
-          "name": {
-            "type": "string",
-            "example": "Boutique des Champs-Élysées"
-          },
-          "address": {
-            "type": "string",
-            "example": "68 avenue des Champs-Élysées, Paris"
-          }
-        },
-        "required": [
-          "quantity",
-          "name",
-          "address"
-        ]
-      },
-      "ProductStockDetails": {
-        "type": "object",
-        "properties": {
-          "currentStore": {
-            "$ref": "#/components/schemas/ProductStockDetailsCurrentStore"
-          },
-          "regions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ProductStockDetailsRegions"
-            }
-          }
-        },
-        "required": [
-          "currentStore"
-        ]
-      },
-      "ProductStockDetailsCurrentStore": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "My Store"
-          },
-          "quantityLabel": {
-            "type": "string",
-            "example": "100+"
-          },
-          "isAvailable": {
-            "type": "boolean",
-            "example": false,
-            "description": "Defines whether this stock item is available or not in the associated region.\nIn privacy-aware situations, a user might want to show a more generic version of\navailability instead of a concrete number of items. This value enables the\ndisplay of an in-stock/out-of-stock interface.\n"
-          },
-          "lastUpdated": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2020-07-23T07:11:26.000+00:00Z"
-          },
-          "quantity": {
-            "type": "integer",
-            "example": 1
-          }
-        },
-        "required": [
-          "name",
-          "quantityLabel",
-          "isAvailable",
-          "quantity"
-        ]
-      },
-      "ProductStockDetailsRegions": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "My Store"
-          },
-          "quantityLabel": {
-            "type": "string",
-            "example": "100+"
-          },
-          "isAvailable": {
-            "type": "boolean",
-            "example": false,
-            "description": "Defines whether this stock item is available or not in the associated region.\nIn privacy-aware situations, a user might want to show a more generic version of\navailability instead of a concrete number of items. This value enables the\ndisplay of an in-stock/out-of-stock interface.\n"
-          },
-          "lastUpdated": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2020-07-23T07:11:26.000+00:00Z"
-          },
-          "shops": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ProductStockDetailsShop"
-            }
-          }
-        },
-        "required": [
-          "name",
-          "quantityLabel",
-          "isAvailable",
-          "shops"
-        ]
-      },
-      "ProductStockResult": {
-        "type": "object",
-        "properties": {
-          "stocks": {
-            "$ref": "#/components/schemas/ProductStockDetails"
-          }
-        },
-        "required": [
-          "stocks"
-        ]
-      },
-      "ProductFilterRequestConstraint": {
-        "type": "object",
-        "description": "A constraint placed on a filter. Constraints can either be \"in\" (an array) or \"equals\" (to a value).\n",
-        "properties": {
-          "operator": {
-            "type": "string",
-            "enum": [
-              "in",
-              "eq"
-            ]
-          },
-          "value": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "operator",
-          "value"
-        ]
-      },
-      "ProductFilterRequestQueryParameter": {
-        "type": "object",
-        "description": "A set of constraints placed on filters, keyed by the filter name, and containg an operator and an array of values.\n",
-        "additionalProperties": {
-          "$ref": "#/components/schemas/ProductFilterRequestConstraint"
-        },
-        "example": {
-          "color": {
-            "operator": "eq",
-            "value": [
-              "blue_code"
-            ]
-          },
-          "material": {
-            "operator": "in",
-            "value": [
-              "gold_code",
-              "blue_code"
-            ]
-          }
-        }
-      },
-      "ProductsDetailsResult": {
-        "title": "ProductsDetailsResult",
-        "description": "A response when requesting for an array of product ids.",
-        "type": "object",
-        "properties": {
-          "products": {
-            "type": "array",
-            "items": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/ProductDetails"
-                },
-                {
-                  "$ref": "#/components/schemas/MasterDetails"
-                }
-              ],
-              "discriminator": {
-                "propertyName": "type",
-                "mapping": {
-                  "product": "#/components/schemas/ProductDetails",
-                  "master": "#/components/schemas/MasterDetails"
-                }
-              }
-            }
-          }
-        },
-        "required": [
-          "products"
-        ]
-      },
-      "ProductsSearchResult": {
-        "type": "object",
-        "properties": {
-          "products": {
-            "type": "array",
-            "items": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/MasterSummary"
-                },
-                {
-                  "$ref": "#/components/schemas/ProductSummary"
-                }
-              ],
-              "discriminator": {
-                "propertyName": "type",
-                "mapping": {
-                  "master": "#/components/schemas/MasterSummary",
-                  "product": "#/components/schemas/ProductSummary"
-                }
-              }
-            }
-          },
-          "filters": {
-            "$ref": "#/components/schemas/Filters"
-          },
-          "sort": {
-            "$ref": "#/components/schemas/Sorts"
-          },
-          "pagination": {
-            "$ref": "#/components/schemas/Pagination"
-          }
-        },
-        "required": [
-          "products",
-          "filters",
-          "pagination"
-        ]
-      },
-      "AttributesSearchResult": {
-        "type": "object",
-        "properties": {
-          "masterId": {
-            "type": "string",
-            "example": "E9TGH67"
-          },
-          "productId": {
-            "type": "string",
-            "example": "E9TGH67-123"
-          },
-          "attributePossibleValues": {
-            "$ref": "#/components/schemas/AttributeMultipleValues"
-          }
-        },
-        "required": [
-          "masterId",
-          "attributePossibleValues"
-        ]
-      },
-      "SelectedFilters": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "color"
-          },
-          "operator": {
-            "type": "string",
-            "enum": [
-              "eq",
-              "in"
-            ],
-            "example": "eq"
-          },
-          "value": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SelectedFilterItem"
-            }
-          }
-        },
-        "required": [
-          "name",
-          "operator",
-          "value"
-        ]
-      },
-      "AvailableFilters": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/FilterText"
-          },
-          {
-            "$ref": "#/components/schemas/FilterImage"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "text": "#/components/schemas/FilterText",
-            "images": "#/components/schemas/FilterImage"
-          }
-        }
-      },
-      "Filters": {
-        "type": "object",
-        "properties": {
-          "availableFilters": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AvailableFilters"
-            }
-          },
-          "selectedFilters": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SelectedFilters"
-            }
-          }
-        },
-        "required": [
-          "availableFilters",
-          "selectedFilters"
-        ]
-      },
-      "SelectedFilterItem": {
-        "type": "object",
-        "properties": {
-          "displayName": {
-            "type": "string",
-            "example": "White"
-          },
-          "value": {
-            "type": "string",
-            "example": "white"
-          }
-        },
-        "required": [
-          "displayName",
-          "value"
-        ]
-      },
-      "FilterItemDefault": {
-        "type": "object",
-        "properties": {
-          "displayName": {
-            "type": "string",
-            "example": "White"
-          },
-          "value": {
-            "type": "string",
-            "example": "white"
-          },
-          "count": {
-            "type": "integer",
-            "example": 100
-          }
-        },
-        "required": [
-          "displayName",
-          "value",
-          "count"
-        ]
-      },
-      "FilterText": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "text"
-            ]
-          },
-          "name": {
-            "type": "string"
-          },
-          "displayName": {
-            "type": "string"
-          },
-          "value": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FilterItemDefault"
-            }
-          },
-          "isRequired": {
-            "type": "boolean"
-          },
-          "isMultiSelect": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "type",
-          "name",
-          "displayName",
-          "value",
-          "isRequired",
-          "isMultiSelect"
-        ]
-      },
-      "FilterImage": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "images"
-            ]
-          },
-          "name": {
-            "type": "string"
-          },
-          "displayName": {
-            "type": "string"
-          },
-          "value": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FilterItemImage"
-            }
-          },
-          "isRequired": {
-            "type": "boolean"
-          },
-          "isMultiSelect": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "type",
-          "name",
-          "displayName",
-          "value",
-          "isRequired",
-          "isMultiSelect"
-        ]
-      },
-      "FilterItemImage": {
-        "type": "object",
-        "properties": {
-          "displayName": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "imageURL": {
-            "type": "string",
-            "format": "uri"
-          },
-          "count": {
-            "type": "integer",
-            "example": 100
-          }
-        },
-        "required": [
-          "displayName",
-          "value",
-          "imageURL",
-          "count"
-        ]
-      },
-      "Sorts": {
-        "type": "object",
-        "properties": {
-          "availableSorts": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AvailableSort"
-            }
-          },
-          "selectedSortKey": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "availableSorts",
-          "selectedSortKey"
-        ]
-      },
-      "Pagination": {
-        "type": "object",
-        "properties": {
-          "actualPageIndex": {
-            "type": "integer"
-          },
-          "totalPageCount": {
-            "type": "integer"
-          },
-          "pageSize": {
-            "type": "integer"
-          },
-          "totalCount": {
-            "type": "integer"
-          }
-        },
-        "required": [
-          "actualPageIndex",
-          "totalPageCount",
-          "pageSize",
-          "totalCount"
-        ]
-      },
-      "Token": {
-        "type": "string",
-        "description": "Firebase device token",
-        "example": "jNkq51OaxDg:APA91bFlxn5bV7tBnCmjw7sODw1Q6XJUhZtsku3iZRwHUVS3vKlev6y1fN-fKuR-0BYanFrpTKOGEZunCju2V5mmsAJTpuPngI0514VlhoP697q9f817wuEIXBUcnHQqtjfINwWSh4dH"
-      },
-      "User": {
-        "properties": {
-          "id": {
-            "example": "a0789DCZsdTU",
-            "type": "string"
-          },
-          "role": {
-            "$ref": "#/components/schemas/UserRole"
-          },
-          "currencyCode": {
-            "example": "EUR",
-            "type": "string",
-            "description": "A currency code in ISO-4217. 3 letters, uppercase.",
-            "pattern": "^[A-Z]{3}$"
-          },
-          "email": {
-            "example": "friend@example.com",
-            "type": "string",
-            "description": "The customer advisor's email"
-          },
-          "firstName": {
-            "type": "string",
-            "description": "The customer first name",
-            "example": "John"
-          },
-          "lastName": {
-            "type": "string",
-            "description": "The customer last name",
-            "example": "Doe"
-          }
-        },
-        "required": [
-          "id",
-          "currencyCode",
-          "email",
-          "lastName"
-        ],
-        "type": "object"
-      },
-      "UserInfo": {
-        "properties": {
-          "contact": {
-            "$ref": "#/components/schemas/UserInfoContact"
-          },
-          "displayFields": {
-            "items": {
-              "$ref": "#/components/schemas/TypedValue"
-            },
-            "type": "array"
-          },
-          "store": {
-            "$ref": "#/components/schemas/UserInfoStore"
-          },
-          "user": {
-            "$ref": "#/components/schemas/User"
-          },
-          "stores": {
-            "items": {
-              "$ref": "#/components/schemas/UserInfoStore"
-            },
-            "type": "array"
-          },
-          "signature": {
-            "type": "string",
-            "description": "The HTML signature",
-            "example": "John Doe<br>CA"
-          }
-        },
-        "required": [
-          "user",
-          "store",
-          "displayFields"
-        ],
-        "type": "object"
-      },
-      "UserInfoContact": {
-        "properties": {
-          "email": {
-            "example": "contact@crm.com",
-            "type": "string"
-          },
-          "information": {
-            "example": "If the information is not accurate, or changed, please contact your CRM team",
-            "type": "string"
-          }
-        },
-        "required": [
-          "information"
-        ],
-        "type": "object"
-      },
-      "UserInfoStore": {
-        "properties": {
-          "code": {
-            "example": "1234",
-            "type": "string"
-          },
-          "id": {
-            "example": "a0789DCZsdzX",
-            "type": "string"
-          },
-          "name": {
-            "example": "Example Store",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "code",
-          "name"
-        ],
-        "type": "object"
-      },
-      "UserRole": {
-        "properties": {
-          "id": {
-            "example": "a0789DCZsdCV",
-            "type": "string"
-          },
-          "name": {
-            "example": "Developer",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name"
-        ],
-        "type": "object"
-      },
-      "CreateProductCurationItem": {
-        "type": "object",
-        "properties": {
-          "productId": {
-            "type": "string",
-            "example": "PRODUCTID001"
-          }
-        },
-        "required": [
-          "productId"
-        ]
-      },
-      "PatchProductCurationItem": {
-        "type": "object",
-        "properties": {
-          "productId": {
-            "type": "string",
-            "example": "PRODUCTID001"
-          },
-          "assets": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PatchAsset"
-            }
-          }
-        },
-        "required": [
-          "productId"
-        ]
-      },
-      "PatchAsset": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique asset id within the curations"
-          },
-          "isSelected": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "id",
-          "isSelected"
-        ]
-      },
-      "CreateOrUpdateCurationBody": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "Test curation"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CreateProductCurationItem"
-            }
-          }
-        },
-        "required": [
-          "name",
-          "items"
-        ]
-      },
-      "PatchCurationBody": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "Test curation"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PatchProductCurationItem"
-            }
-          }
-        }
-      },
-      "UploadAssetBody": {
-        "type": "object",
-        "properties": {
-          "assets": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "binary"
-            }
-          },
-          "productIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "assets",
-          "productIds"
-        ]
-      },
-      "UploadAssetResponse": {
-        "type": "array",
-        "items": {
-          "type": "string",
-          "example": "ksldfio39kekj883"
-        }
-      },
-      "AddProductsBody": {
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CreateProductCurationItem"
-            }
-          }
-        },
-        "required": [
-          "items"
-        ]
-      },
       "Advisor1": {
         "type": "object",
         "properties": {
@@ -17495,6 +15248,1340 @@
           "notificationTypes"
         ]
       },
+      "ProductDetailAttributes": {
+        "type": "object",
+        "deprecated": true,
+        "properties": {
+          "list": {
+            "$ref": "#/components/schemas/AttributesList"
+          },
+          "values": {
+            "$ref": "#/components/schemas/AttributesValues"
+          }
+        },
+        "required": [
+          "list",
+          "values"
+        ]
+      },
+      "AttributeValues": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AttributeValue"
+        }
+      },
+      "AttributeValue": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "color"
+          },
+          "translationKey": {
+            "type": "string",
+            "description": "The translation key used to display the translated attribute name.",
+            "example": "product.attribute.color"
+          },
+          "shouldDisplayInStockView": {
+            "type": "boolean",
+            "description": "Defines whether the attribute should be displayed in the stock details view or not.",
+            "example": false
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttributeValueItem"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "translationKey",
+          "shouldDisplayInStockView",
+          "items"
+        ]
+      },
+      "AttributeValueItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AttributeValueItemHexColor"
+          },
+          {
+            "$ref": "#/components/schemas/AttributeValueItemImageUrl"
+          },
+          {
+            "$ref": "#/components/schemas/AttributeValueItemStringValue"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "hexCode": "#/components/schemas/AttributeValueItemHexColor",
+            "imageUrl": "#/components/schemas/AttributeValueItemImageUrl",
+            "string": "#/components/schemas/AttributeValueItemStringValue"
+          }
+        }
+      },
+      "AttributeValueItemHexColor": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "hexCode"
+            ]
+          },
+          "value": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name that needs to be used by the FE in the query parameter selection.",
+            "example": "red"
+          },
+          "isSelected": {
+            "type": "boolean",
+            "description": "Defines whether the attribute has been selected or not",
+            "example": false
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
+          }
+        },
+        "required": [
+          "type",
+          "value",
+          "name",
+          "isSelected",
+          "availability"
+        ]
+      },
+      "AttributeValueItemImageUrl": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "imageUrl"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "format": "uri"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name that needs to be used by the FE in the query parameter selection.",
+            "example": "red"
+          },
+          "isSelected": {
+            "type": "boolean",
+            "description": "Defines whether the attribute has been selected or not",
+            "example": false
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
+          }
+        },
+        "required": [
+          "type",
+          "value",
+          "name",
+          "isSelected",
+          "availability"
+        ]
+      },
+      "AttributeValueItemStringValue": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The type which will help the FE team to parse and display the value.",
+            "enum": [
+              "string"
+            ]
+          },
+          "value": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name that needs to be used by the FE in the query parameter selection.",
+            "example": "red"
+          },
+          "isSelected": {
+            "type": "boolean",
+            "description": "Defines whether the attribute has been selected or not",
+            "example": false
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
+          }
+        },
+        "required": [
+          "type",
+          "value",
+          "name",
+          "isSelected",
+          "availability"
+        ]
+      },
+      "ColorHexOrURL": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ColorAttributeHexCode"
+          },
+          {
+            "$ref": "#/components/schemas/ColorAttributeImageUrl"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "hexCode": "#/components/schemas/ColorAttributeHexCode",
+            "url": "#/components/schemas/ColorAttributeImageUrl"
+          }
+        }
+      },
+      "ColorAttribute": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ColorHexOrURL"
+        }
+      },
+      "ColorAttributeImageUrl": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "url"
+            ]
+          },
+          "imageUrl": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "type",
+          "imageUrl"
+        ]
+      },
+      "ColorAttributeHexCode": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "hexCode"
+            ]
+          },
+          "hexCode": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "hexCode"
+        ]
+      },
+      "AttributesListItem": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "name"
+        ]
+      },
+      "AttributesList": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AttributesListItem"
+        },
+        "example": [
+          {
+            "displayName": "Color",
+            "name": "color"
+          },
+          {
+            "displayName": "Material",
+            "name": "material"
+          }
+        ]
+      },
+      "AttributesValuesAdditional": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "display",
+          "value"
+        ]
+      },
+      "AttributesValues": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/AttributesValuesAdditional"
+        },
+        "example": {
+          "color": {
+            "display": "Blue",
+            "value": "blue_code",
+            "isSelected": false
+          },
+          "material": {
+            "display": "Gold",
+            "value": "gold_code",
+            "isSelected": true
+          }
+        }
+      },
+      "AttributeMultipleValuesAdditional": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string",
+            "description": "a string representation of the attribute for display purposes"
+          },
+          "attributeValueItem": {
+            "$ref": "#/components/schemas/AttributeValueItem"
+          }
+        },
+        "required": [
+          "display",
+          "value",
+          "attributeValueItem"
+        ]
+      },
+      "AttributeMultipleValues": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AttributeMultipleValuesAdditional"
+          }
+        },
+        "example": {
+          "color": [
+            {
+              "display": "Blue",
+              "value": "blue_code"
+            },
+            {
+              "display": "Green",
+              "value": "green_code"
+            }
+          ],
+          "material": [
+            {
+              "display": "Gold",
+              "value": "gold_code"
+            },
+            {
+              "display": "Silver",
+              "value": "silver_code"
+            }
+          ]
+        }
+      },
+      "Information": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "description"
+          },
+          "type": {
+            "type": "string",
+            "example": "image"
+          },
+          "value": {
+            "type": "string",
+            "example": "this product is ..."
+          }
+        },
+        "required": [
+          "name",
+          "type",
+          "value"
+        ]
+      },
+      "ProductVideo": {
+        "type": "object",
+        "description": "An object that holds the product video",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "The URL of the product video",
+            "format": "uri",
+            "example": "https://www.example.com/video.mp4"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "A custom thumbnail to use for the product video",
+            "format": "uri",
+            "example": "https://www.example.com/thumbnail.jpeg"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "ProductDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "product"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "example": "A12G564"
+          },
+          "masterId": {
+            "type": "string",
+            "example": "E9TGH67"
+          },
+          "name": {
+            "type": "string",
+            "example": "A product name"
+          },
+          "sku": {
+            "type": "string",
+            "example": "E9TGH67-123"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "http://example.com/image1.jpg"
+            }
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price"
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ProductDetailAttributes"
+          },
+          "attributeValues": {
+            "$ref": "#/components/schemas/AttributeValues"
+          },
+          "information": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Information"
+            }
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
+          },
+          "hasSimilarProducts": {
+            "type": "boolean",
+            "description": "A boolean that indicates whether or not the current product has similar products.",
+            "example": true
+          },
+          "video": {
+            "$ref": "#/components/schemas/ProductVideo"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "name",
+          "sku",
+          "images",
+          "category",
+          "information"
+        ]
+      },
+      "MasterDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "master"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "example": "E9TGH67"
+          },
+          "name": {
+            "type": "string",
+            "example": "A product name"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "http://example.com/image1.jpg"
+            }
+          },
+          "priceRange": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "$ref": "#/components/schemas/Price"
+              },
+              "max": {
+                "$ref": "#/components/schemas/Price"
+              }
+            },
+            "required": [
+              "min",
+              "max"
+            ]
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ProductDetailAttributes"
+          },
+          "attributeValues": {
+            "$ref": "#/components/schemas/AttributeValues"
+          },
+          "information": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Information"
+            }
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
+          },
+          "hasSimilarProducts": {
+            "type": "boolean",
+            "description": "A boolean that indicates whether or not the current product has similar products.",
+            "example": true
+          },
+          "video": {
+            "$ref": "#/components/schemas/ProductVideo"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "name",
+          "images",
+          "category",
+          "attributes",
+          "information"
+        ]
+      },
+      "SummaryTypes": {
+        "type": "string",
+        "enum": [
+          "master",
+          "product"
+        ]
+      },
+      "ProductSummary": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SummaryTypes"
+          },
+          "id": {
+            "type": "string",
+            "example": "A12G564"
+          },
+          "masterId": {
+            "type": "string",
+            "example": "E9TGH67"
+          },
+          "name": {
+            "type": "string",
+            "example": "A product name"
+          },
+          "sku": {
+            "type": "string",
+            "example": "E9TGH67-123"
+          },
+          "image": {
+            "type": "string",
+            "example": "http://example.com/image1.jpg",
+            "format": "uri"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price"
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "displayName": {
+                  "type": "string"
+                },
+                "displayValue": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "displayName",
+                "displayValue"
+              ]
+            }
+          },
+          "colorAttribute": {
+            "$ref": "#/components/schemas/ColorAttribute"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
+          },
+          "shortDescription": {
+            "type": "string",
+            "example": "A short description about the product"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "name",
+          "sku",
+          "image",
+          "category"
+        ]
+      },
+      "MasterSummary": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SummaryTypes"
+          },
+          "id": {
+            "type": "string",
+            "example": "E9TGH67"
+          },
+          "name": {
+            "type": "string",
+            "example": "A product name"
+          },
+          "image": {
+            "type": "string",
+            "example": "http://example.com/image1.jpg",
+            "format": "uri"
+          },
+          "priceRange": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "$ref": "#/components/schemas/Price"
+              },
+              "max": {
+                "$ref": "#/components/schemas/Price"
+              }
+            },
+            "required": [
+              "min",
+              "max"
+            ]
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "displayName": {
+                  "type": "string"
+                },
+                "displayValues": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "displayName",
+                "displayValues"
+              ]
+            }
+          },
+          "colorAttribute": {
+            "$ref": "#/components/schemas/ColorAttribute"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/ProductAvailabilityTag"
+          },
+          "shortDescription": {
+            "type": "string",
+            "example": "A short description about the product"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "name",
+          "image",
+          "category",
+          "attributes"
+        ]
+      },
+      "ProductCategoryNextItemType": {
+        "type": "string",
+        "enum": [
+          "category",
+          "product"
+        ],
+        "example": "category"
+      },
+      "TextItem": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "string"
+          },
+          "categoryName": {
+            "type": "string"
+          },
+          "next": {
+            "$ref": "#/components/schemas/ProductCategoryNextItemType"
+          }
+        },
+        "required": [
+          "categoryId",
+          "categoryName",
+          "next"
+        ]
+      },
+      "CardItem": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "string"
+          },
+          "categoryName": {
+            "type": "string"
+          },
+          "next": {
+            "$ref": "#/components/schemas/ProductCategoryNextItemType"
+          },
+          "image": {
+            "type": "string",
+            "example": "https://example.com/Women.jpg"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ]
+          }
+        },
+        "required": [
+          "categoryId",
+          "categoryName",
+          "next",
+          "image",
+          "size"
+        ]
+      },
+      "TextItems": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string",
+            "enum": [
+              "text"
+            ]
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TextItem"
+            }
+          }
+        },
+        "required": [
+          "display",
+          "list"
+        ]
+      },
+      "CardItems": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string",
+            "enum": [
+              "card"
+            ]
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CardItem"
+            }
+          }
+        },
+        "required": [
+          "display",
+          "list"
+        ]
+      },
+      "CategoriesReduceResult": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "string",
+            "example": "customizable"
+          },
+          "categoryName": {
+            "type": "string",
+            "example": "Customizable"
+          },
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TextItems"
+              },
+              {
+                "$ref": "#/components/schemas/CardItems"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "display",
+              "mapping": {
+                "text": "#/components/schemas/TextItems",
+                "card": "#/components/schemas/CardItems"
+              }
+            }
+          }
+        },
+        "required": [
+          "categoryId",
+          "categoryName",
+          "items"
+        ]
+      },
+      "ProductStockDetailsShop": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "type": "integer",
+            "example": 2
+          },
+          "name": {
+            "type": "string",
+            "example": "Boutique des Champs-Élysées"
+          },
+          "address": {
+            "type": "string",
+            "example": "68 avenue des Champs-Élysées, Paris"
+          }
+        },
+        "required": [
+          "quantity",
+          "name",
+          "address"
+        ]
+      },
+      "ProductStockDetails": {
+        "type": "object",
+        "properties": {
+          "currentStore": {
+            "$ref": "#/components/schemas/ProductStockDetailsCurrentStore"
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductStockDetailsRegions"
+            }
+          }
+        },
+        "required": [
+          "currentStore"
+        ]
+      },
+      "ProductStockDetailsCurrentStore": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "My Store"
+          },
+          "quantityLabel": {
+            "type": "string",
+            "example": "100+"
+          },
+          "isAvailable": {
+            "type": "boolean",
+            "example": false,
+            "description": "Defines whether this stock item is available or not in the associated region.\nIn privacy-aware situations, a user might want to show a more generic version of\navailability instead of a concrete number of items. This value enables the\ndisplay of an in-stock/out-of-stock interface.\n"
+          },
+          "lastUpdated": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-07-23T07:11:26.000+00:00Z"
+          },
+          "quantity": {
+            "type": "integer",
+            "example": 1
+          }
+        },
+        "required": [
+          "name",
+          "quantityLabel",
+          "isAvailable",
+          "quantity"
+        ]
+      },
+      "ProductStockDetailsRegions": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "My Store"
+          },
+          "quantityLabel": {
+            "type": "string",
+            "example": "100+"
+          },
+          "isAvailable": {
+            "type": "boolean",
+            "example": false,
+            "description": "Defines whether this stock item is available or not in the associated region.\nIn privacy-aware situations, a user might want to show a more generic version of\navailability instead of a concrete number of items. This value enables the\ndisplay of an in-stock/out-of-stock interface.\n"
+          },
+          "lastUpdated": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-07-23T07:11:26.000+00:00Z"
+          },
+          "shops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductStockDetailsShop"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "quantityLabel",
+          "isAvailable",
+          "shops"
+        ]
+      },
+      "ProductStockResult": {
+        "type": "object",
+        "properties": {
+          "stocks": {
+            "$ref": "#/components/schemas/ProductStockDetails"
+          }
+        },
+        "required": [
+          "stocks"
+        ]
+      },
+      "ProductFilterRequestConstraint": {
+        "type": "object",
+        "description": "A constraint placed on a filter. Constraints can either be \"in\" (an array) or \"equals\" (to a value).\n",
+        "properties": {
+          "operator": {
+            "type": "string",
+            "enum": [
+              "in",
+              "eq"
+            ]
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "operator",
+          "value"
+        ]
+      },
+      "ProductFilterRequestQueryParameter": {
+        "type": "object",
+        "description": "A set of constraints placed on filters, keyed by the filter name, and containg an operator and an array of values.\n",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/ProductFilterRequestConstraint"
+        },
+        "example": {
+          "color": {
+            "operator": "eq",
+            "value": [
+              "blue_code"
+            ]
+          },
+          "material": {
+            "operator": "in",
+            "value": [
+              "gold_code",
+              "blue_code"
+            ]
+          }
+        }
+      },
+      "ProductsDetailsResult": {
+        "title": "ProductsDetailsResult",
+        "description": "A response when requesting for an array of product ids.",
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ProductDetails"
+                },
+                {
+                  "$ref": "#/components/schemas/MasterDetails"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "product": "#/components/schemas/ProductDetails",
+                  "master": "#/components/schemas/MasterDetails"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "products"
+        ]
+      },
+      "ProductsSearchResult": {
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/MasterSummary"
+                },
+                {
+                  "$ref": "#/components/schemas/ProductSummary"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "master": "#/components/schemas/MasterSummary",
+                  "product": "#/components/schemas/ProductSummary"
+                }
+              }
+            }
+          },
+          "filters": {
+            "$ref": "#/components/schemas/Filters"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/Sorts"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "required": [
+          "products",
+          "filters",
+          "pagination"
+        ]
+      },
+      "AttributesSearchResult": {
+        "type": "object",
+        "properties": {
+          "masterId": {
+            "type": "string",
+            "example": "E9TGH67"
+          },
+          "productId": {
+            "type": "string",
+            "example": "E9TGH67-123"
+          },
+          "attributePossibleValues": {
+            "$ref": "#/components/schemas/AttributeMultipleValues"
+          }
+        },
+        "required": [
+          "masterId",
+          "attributePossibleValues"
+        ]
+      },
+      "SelectedFilters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "color"
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "eq",
+              "in"
+            ],
+            "example": "eq"
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SelectedFilterItem"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "operator",
+          "value"
+        ]
+      },
+      "AvailableFilters": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FilterText"
+          },
+          {
+            "$ref": "#/components/schemas/FilterImage"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "text": "#/components/schemas/FilterText",
+            "images": "#/components/schemas/FilterImage"
+          }
+        }
+      },
+      "Filters": {
+        "type": "object",
+        "properties": {
+          "availableFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableFilters"
+            }
+          },
+          "selectedFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SelectedFilters"
+            }
+          }
+        },
+        "required": [
+          "availableFilters",
+          "selectedFilters"
+        ]
+      },
+      "SelectedFilterItem": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "example": "White"
+          },
+          "value": {
+            "type": "string",
+            "example": "white"
+          }
+        },
+        "required": [
+          "displayName",
+          "value"
+        ]
+      },
+      "FilterItemDefault": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "example": "White"
+          },
+          "value": {
+            "type": "string",
+            "example": "white"
+          },
+          "count": {
+            "type": "integer",
+            "example": 100
+          }
+        },
+        "required": [
+          "displayName",
+          "value",
+          "count"
+        ]
+      },
+      "FilterText": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "text"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FilterItemDefault"
+            }
+          },
+          "isRequired": {
+            "type": "boolean"
+          },
+          "isMultiSelect": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "displayName",
+          "value",
+          "isRequired",
+          "isMultiSelect"
+        ]
+      },
+      "FilterImage": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "images"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FilterItemImage"
+            }
+          },
+          "isRequired": {
+            "type": "boolean"
+          },
+          "isMultiSelect": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "displayName",
+          "value",
+          "isRequired",
+          "isMultiSelect"
+        ]
+      },
+      "FilterItemImage": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "imageURL": {
+            "type": "string",
+            "format": "uri"
+          },
+          "count": {
+            "type": "integer",
+            "example": 100
+          }
+        },
+        "required": [
+          "displayName",
+          "value",
+          "imageURL",
+          "count"
+        ]
+      },
+      "Sorts": {
+        "type": "object",
+        "properties": {
+          "availableSorts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableSort"
+            }
+          },
+          "selectedSortKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "availableSorts",
+          "selectedSortKey"
+        ]
+      },
+      "Pagination": {
+        "type": "object",
+        "properties": {
+          "actualPageIndex": {
+            "type": "integer"
+          },
+          "totalPageCount": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "actualPageIndex",
+          "totalPageCount",
+          "pageSize",
+          "totalCount"
+        ]
+      },
       "OrderCreationBody": {
         "title": "OrderCreationBody",
         "type": "object",
@@ -17926,6 +17013,141 @@
         "required": [
           "translations"
         ]
+      },
+      "Token": {
+        "type": "string",
+        "description": "Firebase device token",
+        "example": "jNkq51OaxDg:APA91bFlxn5bV7tBnCmjw7sODw1Q6XJUhZtsku3iZRwHUVS3vKlev6y1fN-fKuR-0BYanFrpTKOGEZunCju2V5mmsAJTpuPngI0514VlhoP697q9f817wuEIXBUcnHQqtjfINwWSh4dH"
+      },
+      "User": {
+        "properties": {
+          "id": {
+            "example": "a0789DCZsdTU",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/UserRole"
+          },
+          "currencyCode": {
+            "example": "EUR",
+            "type": "string",
+            "description": "A currency code in ISO-4217. 3 letters, uppercase.",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "email": {
+            "example": "friend@example.com",
+            "type": "string",
+            "description": "The customer advisor's email"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "The customer first name",
+            "example": "John"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "The customer last name",
+            "example": "Doe"
+          }
+        },
+        "required": [
+          "id",
+          "currencyCode",
+          "email",
+          "lastName"
+        ],
+        "type": "object"
+      },
+      "UserInfo": {
+        "properties": {
+          "contact": {
+            "$ref": "#/components/schemas/UserInfoContact"
+          },
+          "displayFields": {
+            "items": {
+              "$ref": "#/components/schemas/TypedValue"
+            },
+            "type": "array"
+          },
+          "store": {
+            "$ref": "#/components/schemas/UserInfoStore"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          },
+          "stores": {
+            "items": {
+              "$ref": "#/components/schemas/UserInfoStore"
+            },
+            "type": "array"
+          },
+          "signature": {
+            "type": "string",
+            "description": "The HTML signature",
+            "example": "John Doe<br>CA"
+          }
+        },
+        "required": [
+          "user",
+          "store",
+          "displayFields"
+        ],
+        "type": "object"
+      },
+      "UserInfoContact": {
+        "properties": {
+          "email": {
+            "example": "contact@crm.com",
+            "type": "string"
+          },
+          "information": {
+            "example": "If the information is not accurate, or changed, please contact your CRM team",
+            "type": "string"
+          }
+        },
+        "required": [
+          "information"
+        ],
+        "type": "object"
+      },
+      "UserInfoStore": {
+        "properties": {
+          "code": {
+            "example": "1234",
+            "type": "string"
+          },
+          "id": {
+            "example": "a0789DCZsdzX",
+            "type": "string"
+          },
+          "name": {
+            "example": "Example Store",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name"
+        ],
+        "type": "object"
+      },
+      "UserRole": {
+        "properties": {
+          "id": {
+            "example": "a0789DCZsdCV",
+            "type": "string"
+          },
+          "name": {
+            "example": "Developer",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object"
       },
       "RegisterToNotificationsBody": {
         "title": "RegisterToNotificationsBody",
@@ -19315,16 +18537,6 @@
           }
         }
       },
-      "StoreId": {
-        "name": "shopId",
-        "in": "query",
-        "description": "The ID of the shop from which the call is made. This ID is used to retrieve stock availability for this given shop. If no shop ID will be given, the response won't include availability & pricing details.\n",
-        "required": false,
-        "schema": {
-          "type": "string",
-          "example": "015"
-        }
-      },
       "StoreIdHeader": {
         "name": "clienteling-store-id",
         "in": "header",
@@ -19462,46 +18674,6 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/UpdateConnectLinkBody"
-            }
-          }
-        },
-        "required": true
-      },
-      "CreateOrUpdateCurationBody": {
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/CreateOrUpdateCurationBody"
-            }
-          }
-        },
-        "required": true
-      },
-      "PatchCurationBody": {
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/PatchCurationBody"
-            }
-          }
-        },
-        "required": true
-      },
-      "UploadAssetBody": {
-        "content": {
-          "multipart/form-data": {
-            "schema": {
-              "$ref": "#/components/schemas/UploadAssetBody"
-            }
-          }
-        },
-        "required": true
-      },
-      "AddProductsBody": {
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/AddProductsBody"
             }
           }
         },
