@@ -156,6 +156,7 @@ jobs:
     - script: |
         git config --global user.email $(GIT_USER_EMAIL)
         git config --global user.name $(GIT_USER_NAME)
+        brew install xcbeautify
         bundle install
         bundle exec fastlane ci
       displayName: Run Fastlane Release
