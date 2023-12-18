@@ -15,8 +15,12 @@ extension NetworkAdapter: HomeAdapter {
     func getWidgets(actionPerformer: @escaping (ActionType) -> Void, 
                     cancellableProvider: @escaping (AnyCancellable) -> Void) -> AnyPublisher<Result<HomeDisplayable, ErrorDisplayable>, Error> {
         /// Initial call to get all widget ID's
-        return self.networking.usersControllerGetAllWidgets(acceptLanguage: self.currentAcceptLanguageHeaderValue)
-            .unwrapDefaultSuccessResponse()
+        ///
+        self.updateWidgets()
+        let publisher = self.widgetsStore.storedValue.tryMap { try $0.get() }
+//        return self.networking.usersControllerGetAllWidgets(acceptLanguage: self.currentAcceptLanguageHeaderValue)
+//            .unwrapDefaultSuccessResponse()
+        return publisher
             .mapToResultViewModel { [weak self] widgets in
                 guard let self else { throw ErrorDisplayable.emptyResult }
                 guard let name = MaisonKitUser.currentLoggedInUser?.name else {
@@ -109,7 +113,12 @@ extension NetworkAdapter: HomeAdapter {
            
         ]
     }
-
+    
+    func updateWidgets() {
+        let publisher = self.networking.usersControllerGetAllWidgets(acceptLanguage: self.currentAcceptLanguageHeaderValue)
+            .unwrapDefaultSuccessResponse()
+        self.widgetsStore.update(from: publisher)
+    }
     private enum Labels {
         static let homePageTitle = MKLocalizedString("home.title", comment: "The title for the home page")
         static let newsHeaderTitle = MKLocalizedString("home.widgets.news.title",

@@ -47,10 +47,10 @@ extension OpportunityDisplayable {
     init(from opportunity: ClientOpportunity) {
         var menuActions: [MenuAction] = []
         if let client = opportunity.client {
+            menuActions.append(.client360Action(clientID: client.id))
             if client.isContactable {
                 menuActions.append(.outreachMenuAction(clientId: client.id))
             }
-            menuActions.append(.client360Action(clientID: client.id))
         }
         let assets = opportunity.skuImages?.compactMap(ImageSource.init)
         self.init(id: opportunity.id,

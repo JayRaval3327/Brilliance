@@ -117,7 +117,8 @@ struct OpportunitySearchView_Previews: PreviewProvider {
             fatalError()
         }
         
-        func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, 
+                              selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
             fatalError()
         }
         

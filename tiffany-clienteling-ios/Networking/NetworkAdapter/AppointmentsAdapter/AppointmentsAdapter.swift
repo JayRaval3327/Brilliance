@@ -75,9 +75,8 @@ extension NetworkAdapter: AppointmentsAdapter {
     func getAvailableSlots(storeID: String,
                            serviceID: String,
                            advisorID: String?) -> AnyPublisher<Result<[Date: CalendarSlotsDisplayable], ErrorDisplayable>, Error> {
-        let today = Calendar(identifier: .iso8601).startOfDay(for: .now)
-        return self.networking.getAppointmentsV2AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: today),
-                                                                      endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .month, value: 3, to: today)!))
+        return self.networking.getAppointmentsV2AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .yesterday),
+                                                                      endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .month, value: 3, to: .now)!))
         .unwrapDefaultSuccessResponse()
         .mapToResultViewModel { timeslots in
             let slotsArray = timeslots.timeslots
@@ -131,6 +130,7 @@ extension NetworkAdapter: AppointmentsAdapter {
             .unwrapDefaultSuccessResponse()
             .handleEvents(receiveOutput: { [weak self] _ in
                 self?.updateAppointments()
+                self?.updateWidgets()
                 self?.updateAppointmentDetails(for: appointmentID)
             })
             .mapToFutureViewModel { }
@@ -157,8 +157,9 @@ extension NetworkAdapter: AppointmentsAdapter {
 
          return self.networking.postAppointmentsV1Appointments(body: appointmentEvent)
              .handleEvents(receiveOutput: { [weak self] _ in
-                  self?.updateAppointments()
-                  self?.updateClientTimeline(for: data.clientID)
+                 self?.updateAppointments()
+                 self?.updateWidgets()
+                 self?.updateClientTimeline(for: data.clientID)
              })
              .unwrapDefaultSuccessResponse()
              .mapToFutureViewModel { res in

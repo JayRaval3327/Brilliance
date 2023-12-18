@@ -48,8 +48,27 @@ struct Constants {
     ]
 }
 
+extension OptionalConfigValue<String?> {
+    static let FIREBASE_APP_ID: Self = "FIREBASE_APP_ID"
+    static let PROVISIONING_PROFILE_NAME: Self = "PROVISIONING_PROFILE_NAME"
+    static let RELEASE: Self = "RELEASE"
+}
+
 enum ReleaseType: String {
     case dev, qa, preprod, prod, staff
+    
+    init?(from branchName: String) {
+        switch branchName {
+        case "develop":
+            self = .dev
+        case "qa":
+            self = .qa
+        case "prod":
+            self = .prod
+        default:
+            return nil
+        }
+    }
 }
 
 extension ReleaseType {
@@ -120,6 +139,9 @@ extension ReleaseType {
         return [dev, prod, staff, qa].map(\.rawValue).joined(separator: ", ")
     }
 }
+extension ReleaseType: Selectionable {
+    var optionDescription: String { self.releaseConfiguration }
+}
 
 class Fastfile: LaneFile {
     
@@ -131,11 +153,23 @@ class Fastfile: LaneFile {
     }
 
     func createReleaseLane(withOptions options: [String: String]?) {
-        let selection = prompt(text: "Choose options:\n1.Dev\n2.Staff\n3.QA\n4.Prod")
-        let index = Int(selection)!
-        let types: [ReleaseType] = [.dev, .staff, .qa, .prod]
-        self.executeLane(options: options, releaseType: types[index - 1])
+        let type: ReleaseType = self.selectOption(options: [.dev, .staff, .qa, .prod], 
+                                                  title: "Choose configuration")
+        self.executeLane(options: options, releaseType: type)
     }
+    
+    func selectOption<Option: Selectionable>(options: [Option], title: String = "Choose Options:") -> Option {
+        var index = 1
+        let breakLine = "\n"
+        let promptText = title + breakLine + options.reduce(into: "") { text, option in
+            text += "\(index). \(option.optionDescription)" + breakLine
+            index += 1
+        }
+        let selection = prompt(text: promptText)
+        let selectedIndex = Int(selection)!
+        return options[selectedIndex - 1]
+    }
+
     
     func releaseLane(withOptions options: [String: String]?) {
         desc("Release Lane")
@@ -180,9 +214,11 @@ class Fastfile: LaneFile {
         desc("Push a new dev version")
         executeLane(options: options, releaseType: .staff)
     }
-    
+
     func buildApp(for releaseType: ReleaseType, version: String) {
         let name = "Brilliance \(releaseType.scheme) Version \(version).ipa"
+        let profile = environmentVariable(get: .PROVISIONING_PROFILE_NAME)
+        let bundleID = releaseType.bundleID ?? ""
         gym(workspace: .userDefined(Constants.XCWorkspaceName),
             scheme: .userDefined(releaseType.scheme),
             outputDirectory: "ipa/\(releaseType.rawValue)",
@@ -192,28 +228,34 @@ class Fastfile: LaneFile {
             includeSymbols: .userDefined(false),
             includeBitcode: .userDefined(false),
             exportMethod: "enterprise",
-            exportOptions: .userDefined(Constants.exportOptions))
+            exportOptions: .userDefined([
+                Constants.provisioningProfilesKey: [ bundleID: profile ]
+            ]),
+            skipProfileDetection: true
+        )
     }
     
-    func executeLane(options: [String: String]?, releaseType: ReleaseType, releaseNotes: String? = nil) {
+    func executeLane(options: [String: String]?, releaseType: ReleaseType, releaseNotes: String? = nil, fromCI: Bool = false) {
         let releaseNotes = updateVersion(
             version: options?["version"],
             for: releaseType,
             releaseNotes: releaseNotes
         )
-        let appVersion = getVersionNumber()
+        let appVersion = getVersionNumber(configuration: "\(releaseType.releaseConfiguration)")
         echo(message: "version number: \(appVersion)")
-        notification(title: appVersion,message: "Version number updated, starting building")
+        notification(title: appVersion, message: "Version number updated, starting building")
         buildApp(for: releaseType, version: appVersion)
         notification(title: "Finished Building Brilliance \(releaseType.scheme)",
                      message: "uploading to Fireabse")
-        if (options?["firebase"] as? Bool) ?? true {
-            firebaseAppDistribution(app: releaseType.appId,
+        if options?["firebase"]?.trimmingCharacters(in: .whitespacesAndNewlines) != "false" {
+            firebaseAppDistribution(app: "\(environmentVariable(get: .FIREBASE_APP_ID))",
                                     groups: .userDefined(["testers"].joined(separator: ", ")),
                                     releaseNotes: .userDefined(releaseNotes))
             notification(message: "uploaded IPA to Firebase")
         }
-        pushGit(type: releaseType, version: appVersion)
+        if !fromCI {
+            pushGit(type: releaseType, version: appVersion)
+        }
     }
     
     func addVersionTagLane(withOptions options: [String: String]?) {
@@ -243,10 +285,10 @@ class Fastfile: LaneFile {
     ///   - type: the type of release (target)
     ///   - version: the new release version
     func pushGit(type: ReleaseType, version: String) {
-        self.pushGit(title: type.rawValue, commitMessage: type.commitMessage, version: version)
+        self.pushGit(title: type.rawValue, 
+                     commitMessage: type.commitMessage,
+                     version: version)
     }
-    
-    
     /// pushing git tag into the current branch
     /// - Parameters:
     ///   - title: tag title
@@ -268,13 +310,16 @@ class Fastfile: LaneFile {
     func updateVersion(version: String?, for releaseType: ReleaseType, releaseNotes: String? = nil) -> String {
         let releaseNotes = releaseNotes ?? prompt(text: "Please enter release notes", ciInput: "firebase release")
         if let version {
+            if version == "current" { return releaseNotes }
             echo(message: "you have put version \(version)")
             incrementVersionNumberInXcodeproj(versionNumber: .userDefined(version),
+                                              scheme: "\(releaseType.scheme)",
                                               buildConfigurationName: .userDefined(releaseType.releaseConfiguration))
             incrementVersionNumberInXcodeproj(versionNumber: .userDefined(version))
         } else {
             echo(message: "incrementing version autmatically")
             incrementVersionNumberInXcodeproj(bumpType: "patch",
+                                              scheme: "\(releaseType.scheme)",
                                               buildConfigurationName: .userDefined(releaseType.releaseConfiguration))
         }
         return releaseNotes
@@ -305,33 +350,31 @@ class Fastfile: LaneFile {
         )
     }
     
-    func ciLane(withOptions options: [String: String]?) {
-        echo(message: "Running Azure Pipeline")
-        guard let pipeline = PipelineOptions(options: options ?? [:]) else { 
-            fatalError("Not enough parameters")
-        }
-        if options?["run_test"] != "false" {
-            self.testsLane(withOptions: nil)
-        }
-        self.runSwiftlintLane(withOptions: nil)
-        self.executeLane(options: options,
-                         releaseType: pipeline.type,
-                         releaseNotes: pipeline.releaseNotes)
-    }
 
+    func ciLane(withOptions options: [String: String]?) {
+        ensureEnvVars(envVars: [
+            "FIREBASE_APP_ID",
+            "PROVISIONING_PROFILE_NAME",
+            "RELEASE"
+        ])
+        puts(message: "app id: \(environmentVariable(get: .FIREBASE_APP_ID))")
+        puts(message: "profile: \(environmentVariable(get: .PROVISIONING_PROFILE_NAME))")
+        let branch = environmentVariable(get: .RELEASE)
+        puts(message: "Release: \(branch)")
+        self.executeLane(options: options?.merging(["version": "current"], uniquingKeysWith: { $1 }),
+                         releaseType: ReleaseType(from: branch)!,
+                         releaseNotes: "automated ci job for \(branch)",
+                         fromCI: false)
+    }
+    
+    func pushTestLane(withOptions options: [String: String]?) {
+        self.pushGit(title: "QA", 
+                     commitMessage: "Firebase Release",
+                     version: "2.2.4")
+    }
+    
 }
 
-
-struct PipelineOptions {
-    let type: ReleaseType
-    let releaseNotes: String
-    init?(options: [String: String]) {
-        guard let configuration = options["configuration"],
-              let releaseNotes = options["notes"],
-              let type = ReleaseType(rawValue: configuration) else {
-            return nil
-        }
-        self.type = type
-        self.releaseNotes = releaseNotes
-    }
+protocol Selectionable {
+    var optionDescription: String { get }
 }
