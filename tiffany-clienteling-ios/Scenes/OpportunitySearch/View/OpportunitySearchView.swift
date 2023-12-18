@@ -10,6 +10,8 @@ import MaisonKitUI
 import StylableSwiftUI
 import MaisonKit
 import CoreData
+import Combine
+import Biodag
 
 struct OpportunitySearchViewWrapper: View {
     @ObservedObject private var viewModel: OpportunitySearchViewModel
@@ -26,7 +28,7 @@ struct OpportunitySearchViewWrapper: View {
     }
 }
 
-struct OpportunitySearchView: View {
+private struct OpportunitySearchView: View {
 
     @ObservedObject private var viewModel: OpportunitySearchViewModel
     @FetchRequest(fetchRequest: Opportunity.fetchRequest()) private var recentSearches
@@ -64,7 +66,8 @@ struct OpportunitySearchView: View {
     
     private func buildWaitingView() -> some View {
         OpportunityRecentlySearchedView(onRecentlySearchTapped: self.viewModel.didTapOpportunity,
-                                        onClearTapped: self.viewModel.resetRecentSearchesAlert, performActionType: self.viewModel.handleActionType,
+                                        onClearTapped: self.viewModel.resetRecentSearchesAlert, 
+                                        performActionType: self.viewModel.handleActionType,
                                         recentSearches: Array(self.recentSearches),
                                         recentlySearchedHelpBodyText: Labels.recentlySearchedHelpBody)
     }
@@ -79,8 +82,6 @@ struct OpportunitySearchView: View {
     }
 }
 
-import Combine
-import Biodag
 struct OpportunitySearchView_Previews: PreviewProvider {
     static var previews: some View {
         Preview()
@@ -103,54 +104,12 @@ struct OpportunitySearchView_Previews: PreviewProvider {
     }
     
     struct PreviewRouter: OpportunitySearchRouter {
-        func presentActionScene(factory: @escaping (MaisonKit.ActionTypeHandler) -> MaisonKit.RouteDescriptor, preferredPresentationStyle: MaisonKit.PresentationStyle?) {}
-        
-        func presentActionScene(factory: @escaping (MaisonKit.ActionTypeHandler) -> MaisonKit.AnyScene, preferredPresentationStyle: MaisonKit.PresentationStyle?) {}
-        
+        func presentActionScene(factory: @escaping (ActionTypeHandler) -> RouteDescriptor, preferredPresentationStyle: PresentationStyle?) {}
+        func presentActionScene(factory: @escaping (ActionTypeHandler) -> AnyScene, preferredPresentationStyle: PresentationStyle?) {}
         func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID, didDeleteOpportunity: @escaping () -> Void) {}
     }
-    class PreviewAdapter: OpportunitiesAdapter {
-        func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-            fatalError()
-        }
-        
-        func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, 
-                              selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-            fatalError()
-        }
-        
-        func getOpportunityForm(for clientID: String?, withOpportunityID opportunityId: String?) -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-            fatalError()
-        }
-        
-        func getOpportunityEditForm(withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
-            fatalError()
-        }
 
-        func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: MaisonKit.AnyFormData) -> Future<String, MaisonKit.ErrorDisplayable> {
-            fatalError()
-        }
-        
-        func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-            fatalError()
-        }
-        
-        func upsertProductsToOpportunity(for opportunityID: String, withProducts products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable> {
-            fatalError()
-        }
-        
-        func fetchOpportunityProducts(for opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], MaisonKit.ErrorDisplayable>, Error> {
-            fatalError()
-        }
-        
-        func deleteOpportunity(for opportunityID: String, withClientID clientID: String?) -> Future<Void, MaisonKit.ErrorDisplayable> {
-            fatalError()
-        }
-        
-        func updateOpportunities(for clientID: String?) {
-            fatalError()
-        }
-        
+    class PreviewAdapter: OpportunitiesAdapter {
         func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher {
             return Just(.success(.loading))
                 .delay(for: .seconds(1), scheduler: DispatchQueue.main)
