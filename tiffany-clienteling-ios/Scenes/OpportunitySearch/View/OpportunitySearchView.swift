@@ -74,10 +74,7 @@ struct OpportunitySearchView: View {
         Button {
             self.viewModel.didTapOpportunity(opportunity.id)
         } label: {
-            OpportunityCard(opportunity: opportunity) { _ in }
-                .contentShape(Rectangle())
-                .frame(maxWidth: .infinity, alignment: .leading)
-//            OpportunityItemView(clientOpportunity: opportunity)
+            OpportunityCard(opportunity: opportunity, onActionTapped: self.viewModel.handleActionType)
         }
     }
 }
