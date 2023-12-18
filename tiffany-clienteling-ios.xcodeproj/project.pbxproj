@@ -865,6 +865,7 @@
 		F2308ABD2B16268A00C02D74 /* OpportunitySearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2308AB72B16268A00C02D74 /* OpportunitySearchView.swift */; };
 		F2308ABE2B16268A00C02D74 /* OpportunitySearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2308AB82B16268A00C02D74 /* OpportunitySearchViewModel.swift */; };
 		F2308AC22B1631B000C02D74 /* OpportunitySearchViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2308AC12B1631B000C02D74 /* OpportunitySearchViewModelTests.swift */; };
+		F234B52A2B3099D50083C079 /* OpportunitiesAdapterProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = F234B5292B3099D50083C079 /* OpportunitiesAdapterProtocol.swift */; };
 		F2379AA52AA85162003DB827 /* AssetDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2379AA42AA85162003DB827 /* AssetDisplayable.swift */; };
 		F237E7162A3F6059004A275D /* ListStatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E7142A3F6059004A275D /* ListStatView.swift */; };
 		F237E7172A3F6059004A275D /* PagedTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F237E7152A3F6059004A275D /* PagedTabView.swift */; };
@@ -1985,6 +1986,7 @@
 		F2308AB72B16268A00C02D74 /* OpportunitySearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpportunitySearchView.swift; sourceTree = "<group>"; };
 		F2308AB82B16268A00C02D74 /* OpportunitySearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpportunitySearchViewModel.swift; sourceTree = "<group>"; };
 		F2308AC12B1631B000C02D74 /* OpportunitySearchViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpportunitySearchViewModelTests.swift; sourceTree = "<group>"; };
+		F234B5292B3099D50083C079 /* OpportunitiesAdapterProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesAdapterProtocol.swift; sourceTree = "<group>"; };
 		F2379AA42AA85162003DB827 /* AssetDisplayable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AssetDisplayable.swift; sourceTree = "<group>"; };
 		F237E7142A3F6059004A275D /* ListStatView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ListStatView.swift; sourceTree = "<group>"; };
 		F237E7152A3F6059004A275D /* PagedTabView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PagedTabView.swift; sourceTree = "<group>"; };
@@ -4089,6 +4091,7 @@
 		F2B5C01A2B29D360002FB836 /* Opportunities */ = {
 			isa = PBXGroup;
 			children = (
+				F234B5292B3099D50083C079 /* OpportunitiesAdapterProtocol.swift */,
 				93859FC52A9B150700F96F46 /* OpportunitiesAdapter.swift */,
 				F2B5C01C2B29D399002FB836 /* OpportunitiesDisplayable+Extensions.swift */,
 			);
@@ -4651,6 +4654,7 @@
 				F202E9F72A2361AF0005C741 /* BackgroundScrollViewModifier.swift in Sources */,
 				F2E5D17D2A309F7F0000604D /* Array+PicklistImageOptions.swift in Sources */,
 				F2CC81D12A2F51AE0030DC17 /* ScrollableTabView.swift in Sources */,
+				F234B52A2B3099D50083C079 /* OpportunitiesAdapterProtocol.swift in Sources */,
 				F2004B6E2A02A20C00FAA5B2 /* PageIndicatorView.swift in Sources */,
 				F25732142A48823800FC590E /* Client360JewerlyBoxView.swift in Sources */,
 				F28F42DB29FAD61E00CF9D78 /* Result+Extensions.swift in Sources */,
@@ -5762,7 +5766,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 2.2.5;
+				MARKETING_VERSION = 2.2.6;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios.staging";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -5911,7 +5915,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 2.2.5;
+				MARKETING_VERSION = 2.2.6;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.balink.tiffany-clienteling-ios.staging";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -6119,7 +6123,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 2.2.5;
+				MARKETING_VERSION = 2.2.6;
 				PRODUCT_BUNDLE_IDENTIFIER = com.balink.brilliance.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -6166,7 +6170,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 2.2.5;
+				MARKETING_VERSION = 2.2.6;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tiffany.brilliance;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -6354,7 +6358,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 2.2.5;
+				MARKETING_VERSION = 2.2.6;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tiffany.brilliance.qa;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -6507,7 +6511,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 2.2.5;
+				MARKETING_VERSION = 2.2.6;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tiffany.brilliance.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -6664,7 +6668,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 2.2.5;
+				MARKETING_VERSION = 2.2.6;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tiffany.brilliance.staff;
 				PRODUCT_NAME = "$(TARGET_NAME)";
