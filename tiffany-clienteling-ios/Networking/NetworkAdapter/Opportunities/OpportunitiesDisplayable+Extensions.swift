@@ -52,9 +52,7 @@ extension OpportunityDisplayable {
             }
             menuActions.append(.client360Action(clientID: client.id))
         }
-        
-        let assets = opportunity.skuImages.flatMap{ $0.map { ImageSource.url( URL(string: $0)! ) } }
-        
+        let assets = opportunity.skuImages?.compactMap(ImageSource.init)
         self.init(id: opportunity.id,
                   tag: MKLocalizedStringOptional(opportunity.stageName, comment: ""),
                   amount: opportunity.amount.toString(),
@@ -63,7 +61,7 @@ extension OpportunityDisplayable {
                   type: MKLocalizedStringOptional(opportunity.type, comment: ""),
                   quickActions: menuActions,
                   assets: assets ?? [],
-                  closeDate: opportunity.closeDate)
+                  closeDate: opportunity.closeDate.value)
     }
 }
 
@@ -82,5 +80,12 @@ extension OpportunitiesDisplayable {
                   sortItems: sortItems,
                   selectedSortValue: selectedSortValue,
                   filterForm: DynamicFormDisplayable(page: filterPage, data: AnyFormData(data: formSections.formFieldAsDynamicData)))
+    }
+}
+
+extension ImageSource {
+    init?(from urlString: String) {
+        guard let url = URL(string: urlString) else { return nil }
+        self = .url(url)
     }
 }

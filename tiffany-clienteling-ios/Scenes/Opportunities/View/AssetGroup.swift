@@ -31,24 +31,22 @@ struct AssetsGroupView: View {
     var body: some View {
         StylableGroup("image") {
             self.buildAssetsBlock()
-                .frame(width: self.blockSize, height: self.blockSize)
+                .frame(height: self.blockSize)
                 .style("background")
         }
     }
 
     @ViewBuilder
     private func buildAssetsBlock() -> some View {
-        if self.assets.count == 1 {
-            self.build1AssetBlock(asset: self.assets[0], width: self.blockSize)
-        } else if self.assets.count == 2 {
-            self.build2AssetsBlock(asset1: self.assets[0], asset2: self.assets[1])
-        } else if self.assets.count >= 3 {
-            self.build3AssetsBlock(asset1: self.assets[0],
-                                   asset2: self.assets[1],
-                                   asset3: self.assets[2],
-                                   extraAssetsAmount: self.assets.count - 3)
-        } else {
-            Spacer()
+        HStack(spacing: 0) {
+            ForEach(Array(self.assets.enumerated()), id: \.offset) { index, asset in
+                if index == self.assets.count - 1 {
+                    self.build1AssetBlock(asset: asset, width: self.blockSize, height: self.blockSize)
+                } else {
+                    self.build1AssetBlock(asset: asset, width: (self.blockSize/2), height: self.blockSize)
+                    self.buildSpacer()
+                }
+            }
         }
     }
 
@@ -72,21 +70,7 @@ struct AssetsGroupView: View {
             self.build1AssetBlock(asset: asset1, width: self.blockSize * 0.4 - Constants.dividerWidth/2)
             self.buildSpacer()
             VStack(spacing: 0) {
-                self.build1AssetBlock(asset: asset2,
-                                      width: self.blockSize * 0.6 - Constants.dividerWidth/2,
-                                      height: self.blockSize/2 - Constants.dividerWidth/2)
-                self.buildSpacer(isVertical: false)
-                ZStack {
-                    self.build1AssetBlock(asset: asset3,
-                                          width: self.blockSize * 0.6 - Constants.dividerWidth/2,
-                                          height: self.blockSize/2 - Constants.dividerWidth/2)
-                    if extraAssetsAmount > 0 {
-                        Text(String(format: Labels.extraAssetsAmountTitle, String(extraAssetsAmount)))
-                            .style("title")
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .style("overlay")
-                    }
-                }.frame(height: self.blockSize/2 - Constants.dividerWidth/2)
+                self.build2AssetsBlock(asset1: asset2, asset2: asset3)
             }
         }
     }
@@ -94,10 +78,10 @@ struct AssetsGroupView: View {
     private func buildSpacer(isVertical: Bool = true) -> some View {
         Group {
             if isVertical {
-                Rectangle().fill(.clear)
+                Rectangle().fill(.white)
                     .frame(width: Constants.dividerWidth)
             } else {
-                Rectangle().fill(.clear)
+                Rectangle().fill(.white)
                     .frame(height: Constants.dividerWidth)
             }
         }
@@ -113,5 +97,33 @@ extension ExtendedMediaType {
         case .video(let source, let preview):
             self = .video(source: source, preview: preview)
         }
+    }
+}
+
+struct AssetGroupView_Previews: PreviewProvider {
+    static var previews: some View {
+        let opportunity = OpportunityDisplayable(
+            id: "",
+            tag: "Intent to purchase",
+            amount: "100.00$",
+            name: "Birthday Gifts",
+            client: .init(id: "Jane Adams", isContactable: true, name: "Jane Adams"),
+            type: "High Jewelry",
+            quickActions: [.outreachMenuAction(clientId: "")],
+            assets: [
+                URL(string: "https://picsum.photos/200/300")!,
+                URL(string: "https://picsum.photos/200/300")!,
+                URL(string: "https://picsum.photos/200/300")!,
+                URL(string: "https://picsum.photos/200/300")!,
+                URL(string: "https://picsum.photos/200/300")!,
+                URL(string: "https://picsum.photos/200/300")!,
+                URL(string: "https://picsum.photos/200/300")!
+
+            ].map {.url($0) },
+            closeDate: .now
+        )
+        OpportunityCard(opportunity: opportunity,
+                        onActionTapped: { _ in })
+            .environmentObject(Stylist.create())
     }
 }

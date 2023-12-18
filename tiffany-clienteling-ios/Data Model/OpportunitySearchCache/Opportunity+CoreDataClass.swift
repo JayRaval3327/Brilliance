@@ -22,6 +22,8 @@ public final class Opportunity: NSManagedObject, Identifiable {
         self.name = ""
         self.tag = ""
         self.dateAdded = .now
+        self.isContactable = false
+        self.closeDate = .now
     }
 
     func populate(from opportunity: OpportunityDisplayable) {
@@ -32,6 +34,9 @@ public final class Opportunity: NSManagedObject, Identifiable {
         self.priceString = opportunity.amount
         self.clientName = opportunity.client?.name
         self.dateAdded = .now
+        self.closeDate = opportunity.closeDate
+        self.isContactable = opportunity.client?.isContactable ?? false
+        self.clientID = opportunity.client?.id
     }
 }
 

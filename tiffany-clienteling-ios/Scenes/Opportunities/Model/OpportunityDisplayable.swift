@@ -39,7 +39,7 @@ struct OpportunityDisplayable: Identifiable {
     let type: String?
     let quickActions: [MenuAction]
     let assets: [ImageSource]
-    let closeDate: UTCDate?
+    let closeDate: Date?
 
     init(id: String,
          tag: String? = nil,
@@ -49,7 +49,7 @@ struct OpportunityDisplayable: Identifiable {
          type: String? = nil,
          quickActions: [MenuAction] = [],
          assets: [ImageSource] = [],
-         closeDate: UTCDate? = nil) {
+         closeDate: Date? = nil) {
         self.id = id
         self.tag = tag
         self.amount = amount
@@ -75,11 +75,24 @@ extension Array where Element == OpportunityDisplayable {
 
 extension OpportunityDisplayable {
     init(from model: Opportunity) {
+        let client: ClientOpportunityInfo? = {
+            guard let clientID = model.clientID, let clientName = model.clientName else { return nil }
+            return ClientOpportunityInfo(id: clientID, isContactable: model.isContactable, name: clientName)
+        }()
+        var menuActions: [MenuAction] = []
+        if let client {
+            if client.isContactable {
+                menuActions.append(.outreachMenuAction(clientId: client.id))
+            }
+            menuActions.append(.client360Action(clientID: client.id))
+        }
         self.init(id: model.id,
                   tag: model.tag,
                   amount: model.priceString ?? "",
                   name: model.name ?? "",
-                  client: model.clientName.map { .init(id: UUID().uuidString, isContactable: true, name: $0) },
-                  type: model.type)
+                  client: client,
+                  type: model.type,
+                  quickActions: menuActions,
+                  closeDate: model.closeDate)
     }
 }

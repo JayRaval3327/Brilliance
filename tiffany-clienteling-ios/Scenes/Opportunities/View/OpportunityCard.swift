@@ -17,26 +17,41 @@ struct OpportunityCard: View {
     private enum Constants {
         static let indicatorSize: CGFloat = 7
         static let smallIndicatorSize: CGFloat = 4
+        static let assetsBlockSize: CGFloat = 30
+    }
+    
+    private enum Labels {
+        static let numberOfProductsFormat = MKLocalizedStringEnglishFallBack("opportunity.item.products.count",
+                                                                             comment: "the number of products text")
     }
     
     var body: some View {
         StylableGroup("opportunity-card") {
             VStack(alignment: .leading) {
-                Text.title(verbatim: self.opportunity.name)
-                    .stackWithAccessory(if: true)
-                HStack {
-                    self.createTagView()
-                    self.createDateView()
-                }
-                self.buildClientNameView()
-                
+                self.buildOpportunityInfo()
                 self.buildAssetAndPriceView()
             }
-            .padding()
             .style("background")
+            .shadow(color: .black.opacity(0.06), radius: 6, x: 0, y: 4)
             .contextMenu(actions: self.opportunity.quickActions, performActionType: self.onActionTapped)
         }
-        .padding()
+        .padding(.vertical, 9)
+        .padding(.horizontal, 15)
+    }
+    
+    @ViewBuilder
+    private func buildOpportunityInfo() -> some View {
+        VStack(alignment: .leading) {
+            Text.title(verbatim: self.opportunity.name)
+                .stackWithAccessory(if: true)
+            HStack {
+                self.createTagView()
+                self.createDateView()
+            }
+            self.buildClientNameView()
+        }
+        .padding(.top, 10)
+        .padding(.horizontal, 12)
     }
     
     @ViewBuilder
@@ -49,8 +64,10 @@ struct OpportunityCard: View {
     
     @ViewBuilder
     private func createDateView() -> some View {
-        if let closeDate = self.opportunity.closeDate?.value {
-            Info(icon: .styledImage(identifier: "icon-expired"), value: DateFormatter.monthDateAndYearFormatter.string(from: closeDate))
+        if let closeDate = self.opportunity.closeDate {
+            Info(icon: .styledImage(identifier: "icon-expired"),
+                 value: closeDate.formatted(date: .numeric, time: .omitted))
+            
         }
     }
     
@@ -58,18 +75,16 @@ struct OpportunityCard: View {
     private func buildClientNameView() -> some View {
         HStack {
             buildClientContactableIndicator()
-            Text.subtitle(verbatim: self.opportunity.client?.name ?? "")
+            Text.subtitle(verbatim: self.opportunity.client?.name ?? Localization.Strings.notAvailable)
             Indicator(contentType: .color(.black),
                       size: Constants.smallIndicatorSize)
-            Text.subtitle(verbatim: self.opportunity.type ?? "")
+            Text.subtitle(verbatim: self.opportunity.type ?? Localization.Strings.notAvailable)
         }
     }
     
     @ViewBuilder
     private func buildClientContactableIndicator() -> some View {
-        StylableGroup(StylistIdentifier.buildFullIdentifier(
-            for: "contactable",
-            variant: opportunity.client?.isContactable == true ? nil : "disabled")) {
+        StylableGroup(self.contactableIdentifier) {
                 Rectangle()
                     .fill(.clear)
                     .frame(width: Constants.indicatorSize, height: Constants.indicatorSize)
@@ -77,17 +92,28 @@ struct OpportunityCard: View {
             }
     }
     
+    private var contactableIdentifier: String {
+        StylistIdentifier.buildFullIdentifier(
+            for: "contactable",
+            variant: opportunity.client?.isContactable == true ? nil : "disabled")
+    }
+
     @ViewBuilder
-    func buildAssetAndPriceView() -> some View {
-        HStack {
-            AssetsGroupView(assets: self.opportunity.assets.map { .image(source: $0) },
-                            blockSize: 25)
-            Text.subtitle(verbatim: "\(opportunity.assets.count) products")
-            
-            Spacer()
-            
-            Text.subtitle(opportunity.amount)
+    private func buildAssetAndPriceView() -> some View {
+        StylableGroup("tray") {
+            HStack {
+                let assets: [MediaType] = self.opportunity.assets.map { .image(source: $0) }
+                HStack {
+                    AssetsGroupView(assets: assets, blockSize: Constants.assetsBlockSize)
+                    Text.subtitle(verbatim: String(format: Labels.numberOfProductsFormat, assets.count))
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Text.subtitle(self.opportunity.amount)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 7)
         }
+        .style("overlay")
     }
 }
 
@@ -98,44 +124,18 @@ struct OpportunityCard_Previews: PreviewProvider {
             tag: "Intent to purchase",
             amount: "100.00$",
             name: "Birthday Gifts",
-            client: .init(id: "Jane Adams", isContactable: true, name: "Jane Adams"),
+            client: .init(id: "Jane Adams", isContactable: false, name: "Jane Adams"),
             type: "High Jewelry",
             quickActions: [.outreachMenuAction(clientId: "")],
             assets: [
                 URL(string: "https://picsum.photos/200/300")!,
                 URL(string: "https://picsum.photos/200/300")!, 
                 URL(string: "https://picsum.photos/200/300")!
-            ].map {.url($0) }
+            ].map { .url($0) },
+            closeDate: .now
         )
         OpportunityCard(opportunity: opportunity,
                         onActionTapped: { _ in })
             .environmentObject(Stylist.create())
     }
-}
-
-extension Text {
-    static func title(verbatim text: String) -> some View {
-        return Text(verbatim: text)
-            .style("title")
-    }
-    
-    static func subtitle(verbatim text: String) -> some View {
-        return Text(verbatim: text)
-            .style("subtitle")
-    }
-
-    static func body(verbatim text: String) -> some View {
-        return Text(verbatim: text)
-            .style("body")
-    }
-}
-
-extension DateFormatter {
-    static let monthDateAndYearFormatter = {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MM/dd/YYYY"
-        formatter.calendar = Calendar(identifier: .iso8601)
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        return formatter
-    }()
 }

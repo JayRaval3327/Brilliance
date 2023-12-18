@@ -3,8 +3,10 @@
     <entity name="Opportunity" representedClassName="Opportunity" syncable="YES">
         <attribute name="clientID" optional="YES" attributeType="String"/>
         <attribute name="clientName" optional="YES" attributeType="String"/>
+        <attribute name="closeDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="dateAdded" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="id" attributeType="String"/>
+        <attribute name="isContactable" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
         <attribute name="name" optional="YES" attributeType="String"/>
         <attribute name="priceString" optional="YES" attributeType="String"/>
         <attribute name="tag" optional="YES" attributeType="String"/>

@@ -34,6 +34,24 @@
 			<string>%li items</string>
 		</dict>
 	</dict>
+	<key>opportunity.item.products.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@products@</string>
+		<key>products</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>li</string>
+			<key>one</key>
+			<string>1 product</string>
+			<key>other</key>
+			<string>%li products</string>
+			<key>zero</key>
+			<string>No products</string>
+		</dict>
+	</dict>
 	<key>home.widgets.appointments.title</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

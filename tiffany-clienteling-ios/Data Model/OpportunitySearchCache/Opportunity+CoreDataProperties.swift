@@ -27,4 +27,6 @@ extension Opportunity {
     @NSManaged public var clientName: String?
     @NSManaged public var clientID: String?
     @NSManaged public var dateAdded: Date
+    @NSManaged public var isContactable: Bool
+    @NSManaged public var closeDate: Date?
 }

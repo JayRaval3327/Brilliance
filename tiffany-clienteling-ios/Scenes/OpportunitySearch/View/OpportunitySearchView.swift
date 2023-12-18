@@ -43,7 +43,7 @@ struct OpportunitySearchView: View {
     var body: some View {
         ResultStateViewBuilder(result: self.viewModel.opportunities)
             .setLoadingView {
-                self.buildOpportunityList(opportunities: $0 ?? .loading)
+                self.buildOpportunityList(opportunities: .loading)
             }.setWaitingView {
                 self.buildWaitingView()
             }.setEmptyView {
@@ -64,7 +64,7 @@ struct OpportunitySearchView: View {
     
     private func buildWaitingView() -> some View {
         OpportunityRecentlySearchedView(onRecentlySearchTapped: self.viewModel.didTapOpportunity,
-                                        onClearTapped: self.viewModel.resetRecentSearchesAlert,
+                                        onClearTapped: self.viewModel.resetRecentSearchesAlert, performActionType: self.viewModel.handleActionType,
                                         recentSearches: Array(self.recentSearches),
                                         recentlySearchedHelpBodyText: Labels.recentlySearchedHelpBody)
     }
