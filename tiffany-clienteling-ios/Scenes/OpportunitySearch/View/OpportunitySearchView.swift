@@ -64,7 +64,7 @@ struct OpportunitySearchView: View {
     
     private func buildWaitingView() -> some View {
         OpportunityRecentlySearchedView(onRecentlySearchTapped: self.viewModel.didTapOpportunity,
-                                        onClearTapped: self.viewModel.resetRecentSearchesAlert,
+                                        onClearTapped: self.viewModel.resetRecentSearchesAlert, performActionType: self.viewModel.handleActionType,
                                         recentSearches: Array(self.recentSearches),
                                         recentlySearchedHelpBodyText: Labels.recentlySearchedHelpBody)
     }
@@ -74,9 +74,10 @@ struct OpportunitySearchView: View {
         Button {
             self.viewModel.didTapOpportunity(opportunity.id)
         } label: {
-            OpportunityItemView(clientOpportunity: opportunity)
+            OpportunityCard(opportunity: opportunity) { _ in }
                 .contentShape(Rectangle())
                 .frame(maxWidth: .infinity, alignment: .leading)
+//            OpportunityItemView(clientOpportunity: opportunity)
         }
     }
 }
@@ -105,6 +106,10 @@ struct OpportunitySearchView_Previews: PreviewProvider {
     }
     
     struct PreviewRouter: OpportunitySearchRouter {
+        func presentActionScene(factory: @escaping (MaisonKit.ActionTypeHandler) -> MaisonKit.RouteDescriptor, preferredPresentationStyle: MaisonKit.PresentationStyle?) {}
+        
+        func presentActionScene(factory: @escaping (MaisonKit.ActionTypeHandler) -> MaisonKit.AnyScene, preferredPresentationStyle: MaisonKit.PresentationStyle?) {}
+        
         func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID, didDeleteOpportunity: @escaping () -> Void) {}
     }
     class PreviewAdapter: OpportunitiesAdapter {

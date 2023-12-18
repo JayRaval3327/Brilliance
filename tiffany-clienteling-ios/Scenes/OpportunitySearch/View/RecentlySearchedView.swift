@@ -14,6 +14,7 @@ struct RecentlySearchedOpportunitiesData {
     let onRecentlySearchTapped: (String) -> Void
     let onClearTapped: () -> Void
     let recentSearches: [Opportunity]
+    let perormActionType: (ActionType) -> Void
     let recentlySearchedHelpBodyText: String
 }
 
@@ -38,11 +39,13 @@ struct OpportunityRecentlySearchedView: View {
 
     init(onRecentlySearchTapped: @escaping (String) -> Void,
          onClearTapped: @escaping () -> Void,
+         performActionType: @escaping (ActionType) -> Void,
          recentSearches: [Opportunity],
          recentlySearchedHelpBodyText: String) {
         self.data = RecentlySearchedOpportunitiesData(onRecentlySearchTapped: onRecentlySearchTapped,
                                                       onClearTapped: onClearTapped,
                                                       recentSearches: recentSearches,
+                                                      perormActionType: performActionType,
                                                       recentlySearchedHelpBodyText: recentlySearchedHelpBodyText)
     }
 
@@ -86,7 +89,8 @@ struct OpportunityRecentlySearchedView: View {
         Button {
             self.data.onRecentlySearchTapped(opportunity.id)
         } label: {
-           OpportunitySearchItemView(opportunity: opportunity)
+            OpportunitySearchItemView(opportunity: opportunity,
+                                      onActionTapped: self.data.perormActionType)
         }
     }
     
@@ -98,14 +102,14 @@ struct OpportunityRecentlySearchedView: View {
     }
 }
 
-private struct OpportunitySearchItemView: View {
+fileprivate struct OpportunitySearchItemView: View {
     @ObservedObject private var opportunity: Opportunity
-    init(opportunity: Opportunity) {
+    private let onActionTapped: (ActionType) -> Void
+    init(opportunity: Opportunity, onActionTapped: @escaping (ActionType) -> Void) {
         self.opportunity = opportunity
+        self.onActionTapped = onActionTapped
     }
     var body: some View {
-        OpportunityItemView(clientOpportunity: OpportunityDisplayable(from: self.opportunity))
-            .contentShape(Rectangle())
-            .frame(maxWidth: .infinity, alignment: .leading)
+        OpportunityCard(opportunity: .init(from: self.opportunity), onActionTapped: self.onActionTapped)
     }
 }

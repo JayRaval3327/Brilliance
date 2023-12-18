@@ -72,13 +72,13 @@ struct OpportunitiesView: View {
             self.viewModel.didTapOpportunity(opportunityID: opportunity.id)
         },
                label: {
-            OpportunityItemView(clientOpportunity: opportunity)
-            .contentShape(Rectangle())
-            .frame(maxWidth: .infinity, alignment: .leading)
+            OpportunityCard(opportunity: opportunity) { actionType in
+                self.viewModel.didSelectContextMenuItem(action: actionType)
+            }
         })
-        .contextMenu(actions: opportunity.quickActions) { actionType in
-            self.viewModel.didSelectContextMenuItem(action: actionType)
-        }
+//        .contextMenu(actions: opportunity.quickActions) { actionType in
+//            self.viewModel.didSelectContextMenuItem(action: actionType)
+//        }
     }
     
     @ViewBuilder

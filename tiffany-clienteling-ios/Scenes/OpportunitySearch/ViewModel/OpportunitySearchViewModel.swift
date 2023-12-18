@@ -91,6 +91,10 @@ final class OpportunitySearchViewModel: ObservableObject {
         self.saveToRecentSearches(id: id)
     }
     
+    func didSelectContextMenuItem(action: ActionType) {
+        self.handleActionType(action: action)
+    }
+    
     private func removeFromRecentSearches(id: String) {
         do {
             try self.recentSearchPerformer.deleteItem(id: id)
@@ -154,4 +158,8 @@ final class OpportunitySearchViewModel: ObservableObject {
             subtitle: Labels.emptySubtitle
         )
     }
+}
+
+extension OpportunitySearchViewModel: ActionHandlerViewModel {
+    var actionHandlingRouter: ActionScenePresenterRouter { return self.router }
 }
