@@ -157,7 +157,7 @@ jobs:
         git config --global user.email $(GIT_USER_EMAIL)
         git config --global user.name $(GIT_USER_NAME)
         bundle install
-        bundle exec fastlane pushTest
+        bundle exec fastlane ci
       displayName: Run Fastlane Release
       env:
         PROVISIONING_PROFILE_NAME: $(InstallProfile.provisioningProfileName)

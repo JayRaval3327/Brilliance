@@ -236,13 +236,11 @@ class Fastfile: LaneFile {
     }
     
     func executeLane(options: [String: String]?, releaseType: ReleaseType, releaseNotes: String? = nil, fromCI: Bool = false) {
-        if !fromCI {
-            let releaseNotes = updateVersion(
-                version: options?["version"],
-                for: releaseType,
-                releaseNotes: releaseNotes
-            )
-        }
+        let releaseNotes = updateVersion(
+            version: options?["version"],
+            for: releaseType,
+            releaseNotes: releaseNotes
+        )
         let appVersion = getVersionNumber(configuration: "\(releaseType.releaseConfiguration)")
         echo(message: "version number: \(appVersion)")
         notification(title: appVersion, message: "Version number updated, starting building")
@@ -255,7 +253,9 @@ class Fastfile: LaneFile {
                                     releaseNotes: .userDefined(releaseNotes))
             notification(message: "uploaded IPA to Firebase")
         }
-        pushGit(type: releaseType, version: appVersion)
+        if !fromCI {
+            pushGit(type: releaseType, version: appVersion)
+        }
     }
     
     func addVersionTagLane(withOptions options: [String: String]?) {
@@ -352,11 +352,16 @@ class Fastfile: LaneFile {
     
 
     func ciLane(withOptions options: [String: String]?) {
+        ensureEnvVars(envVars: [
+            "FIREBASE_APP_ID",
+            "PROVISIONING_PROFILE_NAME",
+            "RELEASE"
+        ])
         puts(message: "app id: \(environmentVariable(get: .FIREBASE_APP_ID))")
         puts(message: "profile: \(environmentVariable(get: .PROVISIONING_PROFILE_NAME))")
         let branch = environmentVariable(get: .RELEASE)
         puts(message: "Release: \(branch)")
-        self.executeLane(options: options,
+        self.executeLane(options: options?.merging(["version": "current"], uniquingKeysWith: { $1 }),
                          releaseType: ReleaseType(from: branch)!,
                          releaseNotes: "automated ci job for \(branch)",
                          fromCI: false)
