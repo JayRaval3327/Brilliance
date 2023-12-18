@@ -43,7 +43,7 @@ struct OpportunitySearchView: View {
     var body: some View {
         ResultStateViewBuilder(result: self.viewModel.opportunities)
             .setLoadingView {
-                self.buildOpportunityList(opportunities: $0 ?? .loading)
+                self.buildOpportunityList(opportunities: .loading)
             }.setWaitingView {
                 self.buildWaitingView()
             }.setEmptyView {
@@ -112,7 +112,8 @@ struct OpportunitySearchView_Previews: PreviewProvider {
             fatalError()
         }
         
-        func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, 
+                              selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
             fatalError()
         }
         
