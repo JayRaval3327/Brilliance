@@ -116,7 +116,6 @@ final class OpportunitiesViewModel: ObservableObject {
         }
     }
 
-    @MainActor
     private func setLoading() {
         withAnimation {
             self.opportunities = .loading(self.opportunities.value)
