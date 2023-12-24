@@ -10,7 +10,6 @@ import MaisonKit
 import Combine
 import MaisonKitUI
 
-
 extension NetworkAdapter: OpportunitiesAdapter {
     private enum Constant {
         static let selectedClientKey = "selectedClient"
@@ -21,7 +20,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        self.updateclientOpportunities(for: nil, selectedFilters: selectedFilters, selectedSort: selectedSort)
+        self.updateClientOpportunities(selectedFilters: selectedFilters, selectedSort: selectedSort)
             .mapToResultViewModel { result in
                 let response = try result.get()
                 return OpportunitiesDisplayable(from: response)
@@ -41,7 +40,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
         if let clientID {
             self.updateClientTimeline(for: clientID)
         }
-        self.updateclientOpportunities(for: nil)
+        self.updateClientOpportunities()
     }
 
     func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
@@ -93,7 +92,8 @@ extension NetworkAdapter: OpportunitiesAdapter {
         return publisher
             .unwrapDefaultSuccessResponse()
             .mapToFutureViewModel { [weak self] _ in
-                self?.updateclientOpportunities(for: clientID)
+                try Opportunity.deleteItem(id: opportunityID, in: CacheProvider.shared.viewContext)
+                self?.updateOpportunities(for: clientID)
             }
     }
     
@@ -171,8 +171,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
 
     @discardableResult
-    private func updateclientOpportunities(for clientID: String?, 
-                                           selectedFilters: AnyFormData? = nil,
+    private func updateClientOpportunities(selectedFilters: AnyFormData? = nil,
                                            selectedSort: SelectedSortValue? = nil) -> AnyPublisher<Result<ClientOpportunities, ErrorDisplayable>, Never> {
         
         let jsonFilters: JSON? = {
