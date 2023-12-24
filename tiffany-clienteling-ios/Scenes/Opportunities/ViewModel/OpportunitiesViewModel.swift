@@ -139,8 +139,8 @@ final class OpportunitiesViewModel: ObservableObject {
 
 private extension DynamicFormDisplayable {
     var filterButtonBadge: String? {
-        let dictionary = ResourceFieldChange.createChanges(from: self.data.data, removeIfEmpty: true).asDictionary()
-        return dictionary.isEmpty ? nil : "\(dictionary.count)"
+        let filters = ResourceFieldChange.createChanges(from: self.data.data, removeIfEmpty: true)
+        return filters.isEmpty ? nil : "\(filters.count)"
     }
 }
 

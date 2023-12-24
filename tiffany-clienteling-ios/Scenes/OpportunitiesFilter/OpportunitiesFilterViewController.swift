@@ -15,7 +15,7 @@ final class OpportunitiesFilterViewController: StylableViewController<Opportunit
             self.childView = OpportunitiesFilterView(viewModel: viewModel)
         }
     }
-    
+
     private enum Labels {
         static let title = MKLocalizedString("opportunities-filter.form.title", comment: "The title of the navigation bar in the opportunity form page")
         static let saveButtonTitle = MKLocalizedString("opportunities-filter.form.navigationBar.trailing.title",
@@ -23,6 +23,8 @@ final class OpportunitiesFilterViewController: StylableViewController<Opportunit
         static let canceButtonlTitle = MKLocalizedString("opportunities-filter.form.navigationBar.leading.title",
                                                          comment: "The cancel button title of the navigation bar in the opportunity filter form page")
     }
+
+    override var stylistSection: String? { "opportunities" }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -36,5 +38,4 @@ final class OpportunitiesFilterViewController: StylableViewController<Opportunit
         }))
         self.viewModel.logViewAnalytics()
     }
-    
 }
