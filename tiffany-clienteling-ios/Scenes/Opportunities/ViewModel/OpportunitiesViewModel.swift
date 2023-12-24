@@ -130,15 +130,8 @@ final class OpportunitiesViewModel: ObservableObject {
 
 private extension DynamicFormDisplayable {
     var filterButtonBadge: String? {
-        let filters = self.data.data
-            .compactMapValues { $0 as? EmptyStateRepresentable }
-            .filter { _, value in
-                if let items = value as? [SelectionListItem]? {
-                    return items.map { !$0.isEmpty } ?? false
-                }
-                return !value.isEmpty
-            }
-        return filters.isEmpty ? nil : "\(filters.count)"
+        let dictionary = ResourceFieldChange.createChanges(from: self.data.data, removeIfEmpty: true).asDictionary()
+        return dictionary.isEmpty ? nil : "\(dictionary.count)"
     }
 }
 
