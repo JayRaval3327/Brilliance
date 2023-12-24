@@ -85,22 +85,12 @@ final class OpportunitySearchViewModel: ObservableObject {
     }
 
     func didTapOpportunity(_ id: OpportunityDisplayable.ID) {
-        self.router.presentOpportunityDetails(opportunityID: id, didDeleteOpportunity: { [weak self] in
-            self?.removeFromRecentSearches(id: id)
-        })
+        self.router.presentOpportunityDetails(opportunityID: id)
         self.saveToRecentSearches(id: id)
     }
     
     func didSelectContextMenuItem(action: ActionType) {
         self.handleActionType(action: action)
-    }
-    
-    private func removeFromRecentSearches(id: String) {
-        do {
-            try self.recentSearchPerformer.deleteItem(id: id)
-        } catch {
-            Self.logger.error("Could not delete item \(error.localizedDescription)")
-        }
     }
 
     private func saveToRecentSearches(id: String) {

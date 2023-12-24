@@ -31,7 +31,6 @@ struct OpportunitySearchViewWrapper: View {
 private struct OpportunitySearchView: View {
 
     @ObservedObject private var viewModel: OpportunitySearchViewModel
-    @FetchRequest(fetchRequest: Opportunity.fetchRequest()) private var recentSearches
 
     private enum Labels {
         static let recentlySearchedHelpBody = MKLocalizedString("opportunities.search.recently-searched.help.body", 
@@ -68,7 +67,6 @@ private struct OpportunitySearchView: View {
         OpportunityRecentlySearchedView(onRecentlySearchTapped: self.viewModel.didTapOpportunity,
                                         onClearTapped: self.viewModel.resetRecentSearchesAlert, 
                                         performActionType: self.viewModel.handleActionType,
-                                        recentSearches: Array(self.recentSearches),
                                         recentlySearchedHelpBodyText: Labels.recentlySearchedHelpBody)
     }
     
@@ -106,7 +104,7 @@ struct OpportunitySearchView_Previews: PreviewProvider {
     struct PreviewRouter: OpportunitySearchRouter {
         func presentActionScene(factory: @escaping (ActionTypeHandler) -> RouteDescriptor, preferredPresentationStyle: PresentationStyle?) {}
         func presentActionScene(factory: @escaping (ActionTypeHandler) -> AnyScene, preferredPresentationStyle: PresentationStyle?) {}
-        func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID, didDeleteOpportunity: @escaping () -> Void) {}
+        func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID) {}
     }
 
     class PreviewAdapter: OpportunitiesAdapter {

@@ -18,13 +18,14 @@ struct AssetsGroupView: View {
 
     private enum Constants {
         static let dividerWidth: Double = 3
+        static let maxItems: Int = 5
     }
 
     let assets: [MediaType]
     let blockSize: CGFloat
 
     init(assets: [MediaType], blockSize: CGFloat = 120) {
-        self.assets = assets
+        self.assets = Array(assets.prefix(Constants.maxItems))
         self.blockSize = blockSize
     }
 

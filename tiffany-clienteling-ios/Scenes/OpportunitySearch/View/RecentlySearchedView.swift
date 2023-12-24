@@ -13,7 +13,6 @@ import MaisonKit
 struct RecentlySearchedOpportunitiesData {
     let onRecentlySearchTapped: (String) -> Void
     let onClearTapped: () -> Void
-    let recentSearches: [Opportunity]
     let perormActionType: (ActionType) -> Void
     let recentlySearchedHelpBodyText: String
 }
@@ -32,6 +31,7 @@ struct OpportunityRecentlySearchedView: View {
     }
 
     private let data: RecentlySearchedOpportunitiesData
+    @FetchRequest(fetchRequest: Opportunity.fetchRequest(), animation: .easeInOut) private var recentSearches
 
     init(data: RecentlySearchedOpportunitiesData) {
         self.data = data
@@ -40,18 +40,16 @@ struct OpportunityRecentlySearchedView: View {
     init(onRecentlySearchTapped: @escaping (String) -> Void,
          onClearTapped: @escaping () -> Void,
          performActionType: @escaping (ActionType) -> Void,
-         recentSearches: [Opportunity],
          recentlySearchedHelpBodyText: String) {
         self.data = RecentlySearchedOpportunitiesData(onRecentlySearchTapped: onRecentlySearchTapped,
                                                       onClearTapped: onClearTapped,
-                                                      recentSearches: recentSearches,
                                                       perormActionType: performActionType,
                                                       recentlySearchedHelpBodyText: recentlySearchedHelpBodyText)
     }
 
     var body: some View {
         MKList {
-            if !self.data.recentSearches.isEmpty {
+            if !self.recentSearches.isEmpty {
                 self.buildRecentSearches()
             }
             self.buildSearchInitial()
@@ -64,7 +62,7 @@ struct OpportunityRecentlySearchedView: View {
                 self.buildRecentListHeader()
                     .addStyledRowDivider()
                     .padding(.horizontal)
-                ForEach(self.data.recentSearches) { opportunity in
+                ForEach(self.recentSearches) { opportunity in
                     self.buildOpportunityItem(opportunity: opportunity)
                 }
             }

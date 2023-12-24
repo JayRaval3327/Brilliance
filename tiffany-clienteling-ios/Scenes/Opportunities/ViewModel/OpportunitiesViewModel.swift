@@ -8,6 +8,7 @@
 import Combine
 import Biodag
 import MaisonKit
+import SwiftUI
 
 @MainActor
 final class OpportunitiesViewModel: ObservableObject {
@@ -102,7 +103,7 @@ final class OpportunitiesViewModel: ObservableObject {
         let stream = self.adapter.getOpportunities(selectedFilters: self.filterData?.data,
                                                    selectedSort: self.selectedSort)
             .handleEvents(receiveSubscription: { [weak self] _ in
-                self?.opportunities = .loading(self?.opportunities.value)
+                self?.setLoading()
             })
             .mapErrorToResult { .failure(ErrorDisplayable($0)) }
             .values
@@ -114,11 +115,19 @@ final class OpportunitiesViewModel: ObservableObject {
             }
         }
     }
-    
+
+    private func setLoading() {
+        withAnimation {
+            self.opportunities = .loading(self.opportunities.value)
+        }
+    }
+
     @MainActor
     private func updateOpportunities(from result: Result<OpportunitiesDisplayable, ErrorDisplayable>) {
-        self.opportunities = .fromResult(result: result.map(\.opportunities))
-        self.filterData = result.value?.filterForm
+        withAnimation {
+            self.opportunities = .fromResult(result: result.map(\.opportunities))
+            self.filterData = result.value?.filterForm
+        }
         self.sortItems = result.value?.sortItems ?? []
         self.selectedSort = result.value?.selectedSortValue
     }
@@ -130,14 +139,7 @@ final class OpportunitiesViewModel: ObservableObject {
 
 private extension DynamicFormDisplayable {
     var filterButtonBadge: String? {
-        let filters = self.data.data
-            .compactMapValues { $0 as? EmptyStateRepresentable }
-            .filter { _, value in
-                if let items = value as? [SelectionListItem]? {
-                    return items.map { !$0.isEmpty } ?? false
-                }
-                return !value.isEmpty
-            }
+        let filters = ResourceFieldChange.createChanges(from: self.data.data, removeIfEmpty: true)
         return filters.isEmpty ? nil : "\(filters.count)"
     }
 }
