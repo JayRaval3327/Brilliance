@@ -366,13 +366,6 @@ class Fastfile: LaneFile {
                          releaseNotes: "automated ci job for \(branch)",
                          fromCI: false)
     }
-    
-    func pushTestLane(withOptions options: [String: String]?) {
-        self.pushGit(title: "QA", 
-                     commitMessage: "Firebase Release",
-                     version: "2.2.4")
-    }
-    
 }
 
 protocol Selectionable {
