@@ -116,7 +116,7 @@ extension NetworkAdapter: AppointmentsAdapter {
         return self.createInteraction(interaction: interaction)
     }
     
-    func setAppointmentAttendance(appointmentID: String, didAttend: Bool) -> Future<Void, ErrorDisplayable> {
+    func setAppointmentAttendance(appointmentID: String, didAttend: Bool, clientID: String) -> Future<Void, ErrorDisplayable> {    
         return self.networking.patchAppointmentsV1AppointmentsAppointmentIdAttendanceDidAttend(appointmentId: appointmentID,
                                                                                                didAttend: didAttend)
         .unwrapDefaultSuccessResponse()
