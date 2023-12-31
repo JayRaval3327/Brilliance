@@ -31,7 +31,9 @@ struct OpportunityRecentlySearchedView: View {
     }
 
     private let data: RecentlySearchedOpportunitiesData
-    @FetchRequest(fetchRequest: Opportunity.fetchRequest(), animation: .easeInOut) private var recentSearches
+    @FetchRequest<Opportunity>(sortDescriptors: [NSSortDescriptor(keyPath: \Opportunity.dateAdded, ascending: false)],
+                               animation: .bouncy)
+    private var recentSearches
 
     init(data: RecentlySearchedOpportunitiesData) {
         self.data = data
