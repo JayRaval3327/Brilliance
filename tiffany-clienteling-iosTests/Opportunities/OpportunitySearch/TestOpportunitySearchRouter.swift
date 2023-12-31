@@ -6,11 +6,16 @@
 //
 
 import Foundation
+import MaisonKit
 @testable import tiffany_clienteling_ios
 
-final class TestOpportunitySearchRouter: OpportunitySearchRouter { 
-    func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID, didDeleteOpportunity: @escaping () -> Void) {
-        self._pushOpportunityDetails(opportunityID, didDeleteOpportunity)
+final class TestOpportunitySearchRouter: OpportunitySearchRouter {
+    func presentActionScene(factory: @escaping (ActionTypeHandler) -> RouteDescriptor, preferredPresentationStyle: PresentationStyle?) {}
+    
+    func presentActionScene(factory: @escaping (ActionTypeHandler) -> AnyScene, preferredPresentationStyle: PresentationStyle?) {}
+    
+    func presentOpportunityDetails(opportunityID: OpportunityDisplayable.ID) {
+        self._pushOpportunityDetails(opportunityID)
     }
-    var _pushOpportunityDetails: (OpportunityDisplayable.ID, @escaping () -> Void) -> Void = { _, _ in fatalError() }
+    var _pushOpportunityDetails: (OpportunityDisplayable.ID) -> Void = { _ in fatalError() }
 }

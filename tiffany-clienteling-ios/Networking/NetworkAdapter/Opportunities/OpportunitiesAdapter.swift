@@ -10,21 +10,6 @@ import MaisonKit
 import Combine
 import MaisonKitUI
 
-typealias OpportunitiesResultPublisher = AnyPublisher<Result<[OpportunityDisplayable], ErrorDisplayable>, Error>
-
-protocol OpportunitiesAdapter {
-    func getOpportunities(selectedFilters: AnyFormData?, selectedSort: SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, ErrorDisplayable>, Error>
-    func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
-    func getOpportunityEditForm(withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
-    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
-    func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, ErrorDisplayable>, Error>
-    func upsertProductsToOpportunity(for opportunityID: String, withProducts products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
-    func fetchOpportunityProducts(for opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error>
-    func deleteOpportunity(for opportunityID: String, withClientID clientID: String?) -> Future<Void, ErrorDisplayable>
-    func updateOpportunities(for clientID: String?)
-    func searchOpportunities(searchText: String) -> OpportunitiesResultPublisher
-}
-
 extension NetworkAdapter: OpportunitiesAdapter {
     private enum Constant {
         static let selectedClientKey = "selectedClient"
@@ -35,7 +20,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {
-        self.updateclientOpportunities(for: nil, selectedFilters: selectedFilters, selectedSort: selectedSort)
+        self.updateClientOpportunities(selectedFilters: selectedFilters, selectedSort: selectedSort)
             .mapToResultViewModel { result in
                 let response = try result.get()
                 return OpportunitiesDisplayable(from: response)
@@ -55,7 +40,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
         if let clientID {
             self.updateClientTimeline(for: clientID)
         }
-        self.updateclientOpportunities(for: nil)
+        self.updateClientOpportunities()
     }
 
     func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
@@ -107,7 +92,8 @@ extension NetworkAdapter: OpportunitiesAdapter {
         return publisher
             .unwrapDefaultSuccessResponse()
             .mapToFutureViewModel { [weak self] _ in
-                self?.updateclientOpportunities(for: clientID)
+                try Opportunity.deleteItem(id: opportunityID, in: CacheProvider.shared.viewContext)
+                self?.updateOpportunities(for: clientID)
             }
     }
     
@@ -185,8 +171,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
 
     @discardableResult
-    private func updateclientOpportunities(for clientID: String?, 
-                                           selectedFilters: AnyFormData? = nil,
+    private func updateClientOpportunities(selectedFilters: AnyFormData? = nil,
                                            selectedSort: SelectedSortValue? = nil) -> AnyPublisher<Result<ClientOpportunities, ErrorDisplayable>, Never> {
         
         let jsonFilters: JSON? = {
@@ -283,7 +268,6 @@ extension GenericForm.Page {
     }
 }
 
-
 extension Optional where Wrapped == Price {
     func toString(with formatter: NumberFormatter? = nil) -> String {
         return self.map { CurrencyConvertable(from: $0).toString(with: formatter) } ?? Localization.Strings.notAvailable
@@ -293,4 +277,3 @@ extension Optional where Wrapped == Price {
 extension GenericForm.Field.Rule where Object == AnyFormData {
     static let alwaysDisable: Self = .disable(if: { _, _ in true })
 }
-

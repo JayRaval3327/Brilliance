@@ -35,17 +35,21 @@ struct OpportunityDisplayable: Identifiable {
     let tag: String?
     let amount: String
     let name: String
-    let client: Client?
+    let client: ClientOpportunityInfo?
     let type: String?
     let quickActions: [MenuAction]
+    let assets: [ImageSource]
+    let closeDate: Date?
 
     init(id: String,
          tag: String? = nil,
          amount: String,
          name: String,
-         client: Client? = nil,
+         client: ClientOpportunityInfo? = nil,
          type: String? = nil,
-         quickActions: [MenuAction] = []) {
+         quickActions: [MenuAction] = [],
+         assets: [ImageSource] = [],
+         closeDate: Date? = nil) {
         self.id = id
         self.tag = tag
         self.amount = amount
@@ -53,6 +57,8 @@ struct OpportunityDisplayable: Identifiable {
         self.client = client
         self.type = type
         self.quickActions = quickActions
+        self.assets = assets
+        self.closeDate = closeDate
     }
 }
 
@@ -69,11 +75,24 @@ extension Array where Element == OpportunityDisplayable {
 
 extension OpportunityDisplayable {
     init(from model: Opportunity) {
+        let client: ClientOpportunityInfo? = {
+            guard let clientID = model.clientID, let clientName = model.clientName else { return nil }
+            return ClientOpportunityInfo(id: clientID, isContactable: model.isContactable, name: clientName)
+        }()
+        var menuActions: [MenuAction] = []
+        if let client {
+            if client.isContactable {
+                menuActions.append(.outreachMenuAction(clientId: client.id))
+            }
+            menuActions.append(.client360Action(clientID: client.id))
+        }
         self.init(id: model.id,
                   tag: model.tag,
                   amount: model.priceString ?? "",
                   name: model.name ?? "",
-                  client: model.clientName.map { .init(id: UUID().uuidString, name: $0) },
-                  type: model.type)
+                  client: client,
+                  type: model.type,
+                  quickActions: menuActions,
+                  closeDate: model.closeDate)
     }
 }

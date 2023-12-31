@@ -74,13 +74,13 @@ extension TimelineItemDisplayable {
                                      productImages: productShareMetadata.product.productImageURLs.map { .url($0) },
                                      requireConfirmation: interaction.shouldValidate)
         case .interactionConsultationMetadata(let virtualConsultationMetadata):
-            return .consultationItem(id: interaction.id,
-                                     date: interaction.datetime.value,
-                                     consultationType: .virtual,
-                                     timeRange: TimeRange(startTime: virtualConsultationMetadata.startTime.value,
-                                                          endTime: virtualConsultationMetadata.endTime.value),
-                                     advisorName: interaction.advisorName,
-                                     storeName: interaction.advisorStore.name)
+            return .appointmentItem(id: interaction.id,
+                                    date: interaction.datetime.value,
+                                    consultationType: .virtual,
+                                    timeRange: TimeRange(startTime: virtualConsultationMetadata.startTime.value,
+                                                         endTime: virtualConsultationMetadata.endTime.value),
+                                    advisorName: interaction.advisorName,
+                                    storeName: interaction.advisorStore.name)
         }
     }
     

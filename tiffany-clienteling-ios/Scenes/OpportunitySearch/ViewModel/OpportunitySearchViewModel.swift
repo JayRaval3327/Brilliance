@@ -63,7 +63,7 @@ final class OpportunitySearchViewModel: ObservableObject {
             })
             .debounce(for: .milliseconds(500), scheduler: DispatchQueue.main) // If user is still typing don't search yet
             .handleEvents(receiveOutput: { [weak self] _ in // Start loading
-                self?.opportunities = .loading(self?.opportunities.value)
+                self?.opportunities = .loading(nil)
             })
             .map { [weak self] searchText -> PipelinePublisher in
                 guard let self else {
@@ -85,18 +85,12 @@ final class OpportunitySearchViewModel: ObservableObject {
     }
 
     func didTapOpportunity(_ id: OpportunityDisplayable.ID) {
-        self.router.presentOpportunityDetails(opportunityID: id, didDeleteOpportunity: { [weak self] in
-            self?.removeFromRecentSearches(id: id)
-        })
+        self.router.presentOpportunityDetails(opportunityID: id)
         self.saveToRecentSearches(id: id)
     }
     
-    private func removeFromRecentSearches(id: String) {
-        do {
-            try self.recentSearchPerformer.deleteItem(id: id)
-        } catch {
-            Self.logger.error("Could not delete item \(error.localizedDescription)")
-        }
+    func didSelectContextMenuItem(action: ActionType) {
+        self.handleActionType(action: action)
     }
 
     private func saveToRecentSearches(id: String) {
@@ -154,4 +148,8 @@ final class OpportunitySearchViewModel: ObservableObject {
             subtitle: Labels.emptySubtitle
         )
     }
+}
+
+extension OpportunitySearchViewModel: ActionHandlerViewModel {
+    var actionHandlingRouter: ActionScenePresenterRouter { return self.router }
 }

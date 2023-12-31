@@ -13,7 +13,7 @@ import MaisonKit
 struct RecentlySearchedOpportunitiesData {
     let onRecentlySearchTapped: (String) -> Void
     let onClearTapped: () -> Void
-    let recentSearches: [Opportunity]
+    let perormActionType: (ActionType) -> Void
     let recentlySearchedHelpBodyText: String
 }
 
@@ -31,6 +31,7 @@ struct OpportunityRecentlySearchedView: View {
     }
 
     private let data: RecentlySearchedOpportunitiesData
+    @FetchRequest(fetchRequest: Opportunity.fetchRequest(), animation: .easeInOut) private var recentSearches
 
     init(data: RecentlySearchedOpportunitiesData) {
         self.data = data
@@ -38,17 +39,17 @@ struct OpportunityRecentlySearchedView: View {
 
     init(onRecentlySearchTapped: @escaping (String) -> Void,
          onClearTapped: @escaping () -> Void,
-         recentSearches: [Opportunity],
+         performActionType: @escaping (ActionType) -> Void,
          recentlySearchedHelpBodyText: String) {
         self.data = RecentlySearchedOpportunitiesData(onRecentlySearchTapped: onRecentlySearchTapped,
                                                       onClearTapped: onClearTapped,
-                                                      recentSearches: recentSearches,
+                                                      perormActionType: performActionType,
                                                       recentlySearchedHelpBodyText: recentlySearchedHelpBodyText)
     }
 
     var body: some View {
         MKList {
-            if !self.data.recentSearches.isEmpty {
+            if !self.recentSearches.isEmpty {
                 self.buildRecentSearches()
             }
             self.buildSearchInitial()
@@ -61,7 +62,7 @@ struct OpportunityRecentlySearchedView: View {
                 self.buildRecentListHeader()
                     .addStyledRowDivider()
                     .padding(.horizontal)
-                ForEach(self.data.recentSearches) { opportunity in
+                ForEach(self.recentSearches) { opportunity in
                     self.buildOpportunityItem(opportunity: opportunity)
                 }
             }
@@ -86,7 +87,8 @@ struct OpportunityRecentlySearchedView: View {
         Button {
             self.data.onRecentlySearchTapped(opportunity.id)
         } label: {
-           OpportunitySearchItemView(opportunity: opportunity)
+            OpportunitySearchItemView(opportunity: opportunity,
+                                      onActionTapped: self.data.perormActionType)
         }
     }
     
@@ -98,14 +100,14 @@ struct OpportunityRecentlySearchedView: View {
     }
 }
 
-private struct OpportunitySearchItemView: View {
+fileprivate struct OpportunitySearchItemView: View {
     @ObservedObject private var opportunity: Opportunity
-    init(opportunity: Opportunity) {
+    private let onActionTapped: (ActionType) -> Void
+    init(opportunity: Opportunity, onActionTapped: @escaping (ActionType) -> Void) {
         self.opportunity = opportunity
+        self.onActionTapped = onActionTapped
     }
     var body: some View {
-        OpportunityItemView(clientOpportunity: OpportunityDisplayable(from: self.opportunity))
-            .contentShape(Rectangle())
-            .frame(maxWidth: .infinity, alignment: .leading)
+        OpportunityCard(opportunity: .init(from: self.opportunity), onActionTapped: self.onActionTapped)
     }
 }

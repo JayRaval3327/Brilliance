@@ -12087,7 +12087,7 @@
             "type": "string"
           },
           "client": {
-            "$ref": "#/components/schemas/Client"
+            "$ref": "#/components/schemas/ClientOpportunityInfo"
           },
           "createdDate": {
             "$ref": "#/components/schemas/ISO8601DateTimeString"
@@ -12103,6 +12103,25 @@
           "id",
           "name",
           "closeDate"
+        ]
+      },
+      "ClientOpportunityInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "isContactable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "isContactable"
         ]
       },
       "TimelineOpportunityEntry": {
@@ -18396,7 +18415,7 @@
         "description": "Clientlist members sorting preferences. The following example will be translated to `sort[key]=name&sort[order]=asc`",
         "required": false,
         "style": "deepObject",
-        "explode": false,
+        "explode": true,
         "in": "query",
         "schema": {
           "$ref": "#/components/schemas/SortKeyValue"

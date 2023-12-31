@@ -47,17 +47,21 @@ extension OpportunityDisplayable {
     init(from opportunity: ClientOpportunity) {
         var menuActions: [MenuAction] = []
         if let client = opportunity.client {
-            menuActions.append(.outreachMenuAction(clientId: client.id))
             menuActions.append(.client360Action(clientID: client.id))
+            if client.isContactable {
+                menuActions.append(.outreachMenuAction(clientId: client.id))
+            }
         }
-        
+        let assets = opportunity.skuImages?.compactMap(ImageSource.init)
         self.init(id: opportunity.id,
                   tag: MKLocalizedStringOptional(opportunity.stageName, comment: ""),
                   amount: opportunity.amount.toString(),
                   name: opportunity.name,
                   client: opportunity.client,
                   type: MKLocalizedStringOptional(opportunity.type, comment: ""),
-                  quickActions: menuActions)
+                  quickActions: menuActions,
+                  assets: assets ?? [],
+                  closeDate: opportunity.closeDate.value)
     }
 }
 
@@ -76,5 +80,12 @@ extension OpportunitiesDisplayable {
                   sortItems: sortItems,
                   selectedSortValue: selectedSortValue,
                   filterForm: DynamicFormDisplayable(page: filterPage, data: AnyFormData(data: formSections.formFieldAsDynamicData)))
+    }
+}
+
+extension ImageSource {
+    init?(from urlString: String) {
+        guard let url = URL(string: urlString) else { return nil }
+        self = .url(url)
     }
 }

@@ -31,9 +31,9 @@ struct SMSComposerScene: Scene {
 
     func configure(controller: SMSComposerViewController,
                    using factory: SceneFactory) {
+        controller.viewModel = SMSComposerViewModel(onDone: self.onDone)
         controller.recipients = self.messageData.recipients
         controller.body = self.messageData.content
         controller.attachAssetsIfPossible(assets: self.messageData.assets)
-        controller.viewModel = SMSComposerViewModel(onDone: self.onDone)
     }
 }
