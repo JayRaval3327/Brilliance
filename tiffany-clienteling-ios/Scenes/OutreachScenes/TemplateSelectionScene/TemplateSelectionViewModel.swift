@@ -67,21 +67,18 @@ final class TemplateSelectionViewModel: ObservableObject {
         self.getTemplates = getTemplates
         self.onDone = onDone
         self.router = router
-        self.setupSelectedLanguageSubscription()
-        self.setupSelectedReasonSubscription()
+        self.setupSubscriptions()
     }
-    
-    private func setupSelectedLanguageSubscription() {
+
+    private func setupSubscriptions() {
         // Get a stream of the datasource's template data, but only if it was not `nil`.
         let originalData = self.originalTemplateData.compactMap { $0 }
-
-        // When the selected language changes, we want to update the list of available templates
-        self.$selectedLanguageId
-            .combineLatest(originalData) // combine with the original non-nil source
-            .map { [weak self] selectedLanguageId, originalData in
+        
+        Publishers.CombineLatest3(self.$selectedLanguageId, self.$selectedReason, originalData)
+            .map { [weak self] selectedLanguageId, selectedReasonID, originalData in
                 guard let self = self else { return originalData }
                 return self.handleReasonLanguageChanges(selectedLanguageID: selectedLanguageId,
-                                                        selectedReason: self.selectedReason,
+                                                        selectedReason: selectedReasonID,
                                                         originalData: originalData)
             }
             .handleEvents(receiveOutput: { [weak self] templateSelectionData in
@@ -93,22 +90,6 @@ final class TemplateSelectionViewModel: ObservableObject {
                     self?.selectedTemplateId = Template.blankTemplate.id
                 }
             })
-            .map { .found($0) }
-            .weakAssign(to: \.templateData, on: self)
-            .store(in: &self.cancellables)
-    }
-    
-    private func setupSelectedReasonSubscription() {
-        let originalData = self.originalTemplateData.compactMap { $0 }
-        
-        self.$selectedReason
-            .combineLatest(originalData) // combine with the original non-nil source
-            .map { [weak self] selectedReason, originalData in
-                guard let self = self else { return originalData }
-                return self.handleReasonLanguageChanges(selectedLanguageID: self.selectedLanguageId,
-                                                        selectedReason: selectedReason,
-                                                        originalData: originalData)
-            }
             .map { .found($0) }
             .weakAssign(to: \.templateData, on: self)
             .store(in: &self.cancellables)
