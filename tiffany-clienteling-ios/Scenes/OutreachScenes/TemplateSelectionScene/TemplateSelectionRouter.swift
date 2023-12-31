@@ -41,24 +41,30 @@ protocol TemplateSelectionRouter {
 }
 
 final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewController>, TemplateSelectionRouter {
+    
+    enum Lables {
+        static let languageNavigationBartitle = MKLocalizedString("outreach.languages.navigationBar.title",
+                                                          comment: "Title for the 'Select language' screen in outreach")
+        
+        static let reasonNavigationBarTitle = MKLocalizedString("outreach-selection.reason.navigation-bar.title",
+                                       comment: "Title shown in the navigation bar of the outreach selection screen")
+        
+        static let languageDoneTitle = MKLocalizedString("outreach.languages.navigationBar.trailing.button.done.title",
+                                                     comment: "The text to show for the sort done button in client lists")
+        
+        static let reasonDoneTitle = MKLocalizedString("outreach.reasons.navigationBar.trailing.button.done.title",
+                                                     comment: "The text to show for the sort done button in client lists")
+    }
+    
     func presentLanguageSelection(languages: [TemplateLanguage],
                                   selectedLanguageId: TemplateLanguage.ID?,
                                   onSelectLanguage: @escaping (TemplateLanguage.ID) -> Void) {
-//        let scene = self.factory.retrieveScene(with: LanguageSelectionRouteDescriptor(
-//            languages: languages,
-//            selectedLanguageId: selectedLanguageId,
-//            onSelectLanguage: onSelectLanguage
-//        ))
-//        let controller = self.factory.createViewController(scene)
-//        self.push(controller)
         
-        let title = MKLocalizedString("outreach.languages.navigationBar.title",
-                                                          comment: "Title for the 'Select language' screen in outreach")
         let items = languages.map { SelectionListItem(id: $0.id, title: $0.name) }
         let scene = SelectionListScene.singleSelectionListScene(items: items,
                                        selection: selectedLanguageId,
-                                       title: title,
-                                       doneButtonTitle: "Done") { controller, selectedLanguageID in
+                                                                title: Lables.languageNavigationBartitle,
+                                                                doneButtonTitle: Lables.languageDoneTitle) { controller, selectedLanguageID in
             controller.navigationController?.popViewController(animated: true)
             if let selectedLanguageID {
                 onSelectLanguage(selectedLanguageID)
@@ -90,12 +96,10 @@ final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewControll
     }
     
     func presentReasonsSelection(reasons: [SelectionListItem], selectedReason: String, onSelectReason: @escaping (String) -> Void) {
-        let title = MKLocalizedString("outreach-selection.reason.navigation-bar.title",
-                                       comment: "Title shown in the navigation bar of the outreach selection screen")
         let scene = SelectionListScene.singleSelectionListScene(items: reasons,
                                                                 selection: selectedReason,
-                                                                title: title,
-                                                                doneButtonTitle: "Done") { controller, selectedReason in
+                                                                title: Lables.reasonNavigationBarTitle,
+                                                                doneButtonTitle: Lables.reasonDoneTitle) { controller, selectedReason in
             controller.navigationController?.popViewController(animated: true)
             if let selectedReason {
                 onSelectReason(selectedReason)
