@@ -9,6 +9,11 @@ import Combine
 import Biodag
 import MaisonKit
 
+enum OpportunityFieldID {
+    static let clientID = "accountId"
+    static let clientName = "accountNameId"
+}
+
 final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     
     @Published private(set) var opportunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable> = .waiting
@@ -119,6 +124,9 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
                     }
                     self.data.value = displayable.data
                     self.rules = displayable.structure.rules
+                    if self.clientId == nil {
+                        self.clientId = displayable.data.getData(forKey: OpportunityFieldID.clientID)
+                    }
                 case .failure(let error):
                     self.page = .failed(error)
                 }

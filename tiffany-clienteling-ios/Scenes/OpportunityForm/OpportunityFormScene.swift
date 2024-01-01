@@ -11,12 +11,14 @@ struct OpportunityFormScene: Scene {
     
     private let opportunityId: String?
     private let clientId: String?
+    private let isFromClient360: Bool
     private let onDone: (_ opportunityID: String?, UIViewController) -> Void
     private let onDelete: () -> Void
     private let data: GenericFormData<AnyFormData>?
     
     init(clientId: String?,
          opportunityId: String? = nil,
+         isFromClient360: Bool = false,
          data: GenericFormData<AnyFormData>? = nil,
          onDone: @escaping (_ opportunityID: String?, UIViewController) -> Void,
          onDelete: @escaping () -> Void = {}) {
@@ -25,6 +27,7 @@ struct OpportunityFormScene: Scene {
         self.onDone = onDone
         self.onDelete = onDelete
         self.data = data
+        self.isFromClient360 = isFromClient360
     }
 
     func createViewController() -> OpportunityFormViewController {
@@ -43,7 +46,8 @@ struct OpportunityFormScene: Scene {
         let viewModel = OpportunityFormViewModel(router: router,
                                                  clientId: self.clientId,
                                                  formData: self.data,
-                                                 opportunityID: self.opportunityId,
+                                                 opportunityID: self.opportunityId, 
+                                                 isFromClient360: self.isFromClient360,
                                                  onCancel: onCancelAction) { [weak controller] result in
             guard let controller else { return }
             switch result {
