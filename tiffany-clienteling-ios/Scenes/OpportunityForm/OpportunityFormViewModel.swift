@@ -23,7 +23,8 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     private let onCancel: () -> Void
     private let onDone: (EditResult) -> Void
     private let genericFormData: GenericFormData<AnyFormData>?
-    
+    private let isFromClient360: Bool
+
     @Published private(set) var isSaving = false
     
     @Inject private var adapter: OpportunitiesAdapter
@@ -58,6 +59,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
          clientId: String?,
          formData: GenericFormData<AnyFormData>?,
          opportunityID: String? = nil,
+         isFromClient360: Bool,
          onCancel: @escaping () -> Void,
          onDone: @escaping (_ result: EditResult) -> Void = { _ in }) {
         self.router = router
@@ -65,6 +67,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         self.clientId = clientId
         self.onCancel = onCancel
         self.onDone = onDone
+        self.isFromClient360 = isFromClient360
         self.genericFormData = formData
         super.init(page: GenericForm.Page(id: "", sections: []), data: CurrentValueSubject(AnyFormData.init(data: [:])), router: router)
     }
@@ -79,12 +82,16 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     func didTapSave() async {
         self.isSaving = true
         self.page = .loading(self.page.value)
+        let client = self.data.value.clientName as MaisonKit.SelectedClient?
+        guard let clientID = self.clientId ?? client?.id else {
+            return
+        }
         do {
             defer {
                 self.isSaving = false
                 self.page = .found(self.page.value!)
             }
-            let opprtunityID = try await self.adapter.upsertOpportunity(for: self.clientId,
+            let opprtunityID = try await self.adapter.upsertOpportunity(for: clientID,
                                                                         withOpportunityID: self.opportunityID,
                                                                         data: self.data.value).value
             if self.isCreating {
@@ -123,7 +130,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     @MainActor
     func fetchDynamicForm() async {
-        let stream = self.adapter.getOpportunityEditForm(withOpportunityID: self.opportunityID)
+        let stream = self.adapter.getOpportunityEditForm(withOpportunityID: self.opportunityID, fromClient360: self.isFromClient360)
             .handleEvents(receiveSubscription: { [weak self] _ in
                 self?.page = .loading(nil)
             })

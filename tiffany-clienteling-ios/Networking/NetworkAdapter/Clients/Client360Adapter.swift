@@ -378,7 +378,7 @@ extension MenuAction {
         return MenuAction(localizedTitle: title,
                           imageIdentifier: "pulldown-item_icon-opportunity",
                           preferredPresentationStyle: .modal) { handler in
-            OpportunityFormScene(clientId: clientId) { opportunityID, controller in
+            OpportunityFormScene(clientId: clientId, isFromClient360: true) { opportunityID, controller in
                 handler.onDone?(controller)
                 if let opportunityID {
                     let action = self.getPushOppportunityAction(clientID: clientId, opportunityID: opportunityID)
