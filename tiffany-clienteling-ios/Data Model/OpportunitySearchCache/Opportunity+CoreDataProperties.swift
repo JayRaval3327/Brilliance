@@ -14,8 +14,6 @@ extension Opportunity {
 
     @nonobjc public class func fetchRequest() -> NSFetchRequest<Opportunity> {
         let request = NSFetchRequest<Opportunity>(entityName: self.entityName)
-        let descriptor = NSSortDescriptor(keyPath: \Opportunity.dateAdded, ascending: false)
-        request.sortDescriptors = [descriptor]
         return request
     }
     

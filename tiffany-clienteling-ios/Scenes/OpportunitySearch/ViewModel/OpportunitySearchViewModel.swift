@@ -85,8 +85,8 @@ final class OpportunitySearchViewModel: ObservableObject {
     }
 
     func didTapOpportunity(_ id: OpportunityDisplayable.ID) {
-        self.router.presentOpportunityDetails(opportunityID: id)
         self.saveToRecentSearches(id: id)
+        self.router.presentOpportunityDetails(opportunityID: id)
     }
     
     func didSelectContextMenuItem(action: ActionType) {
@@ -94,14 +94,20 @@ final class OpportunitySearchViewModel: ObservableObject {
     }
 
     private func saveToRecentSearches(id: String) {
-        guard let opportunities = self.opportunities.value,
-              let opportunity = opportunities.first(where: { $0.id == id }) else {
-            return
-        }
+        let opportunity = self.getOpportunity(from: id)
         self.recentSearchPerformer.addToRecentSearches(id: id) { context in
+            guard let opportunity else { throw ErrorDisplayable.dataError }
             let cacheItem = Opportunity(context: context)
             cacheItem.populate(from: opportunity)
         }
+    }
+    
+    private func getOpportunity(from id: String) -> OpportunityDisplayable? {
+        guard let opportunities = self.opportunities.value,
+              let opportunity = opportunities.first(where: { $0.id == id }) else {
+            return nil
+        }
+        return opportunity
     }
     
     private func clearRecentSearches() {

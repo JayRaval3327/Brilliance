@@ -14,8 +14,8 @@ typealias OpportunitiesResultPublisher = AnyPublisher<Result<[OpportunityDisplay
 protocol OpportunitiesAdapter {
     func getOpportunities(selectedFilters: AnyFormData?, selectedSort: SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, ErrorDisplayable>, Error>
     func getOpportunityDetailsForm(opportunityID: String) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
-    func getOpportunityEditForm(withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
-    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
+    func getOpportunityEditForm(withOpportunityID opportunityId: String?, fromClient360: Bool) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error>
+    func upsertOpportunity(for clientID: String, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable>
     func searchProduct(sku: String, opportunityID: String) -> AnyPublisher<Result<ProductOpportunityDisplayable, ErrorDisplayable>, Error>
     func upsertProductsToOpportunity(for opportunityID: String, withProducts products: [ProductAddDisplayable]) -> Future<String, MaisonKit.ErrorDisplayable>
     func fetchOpportunityProducts(for opportunityID: String) -> AnyPublisher<Result<[ProductOpportunityDisplayable], ErrorDisplayable>, Error>
@@ -38,11 +38,11 @@ extension OpportunitiesAdapter {
         Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }
     
-    func getOpportunityEditForm(withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
+    func getOpportunityEditForm(withOpportunityID opportunityId: String?, fromClient360: Bool) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
         Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }
 
-    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: MaisonKit.AnyFormData) -> Future<String, MaisonKit.ErrorDisplayable> {
+    func upsertOpportunity(for clientID: String, withOpportunityID opportunityId: String?, data: MaisonKit.AnyFormData) -> Future<String, MaisonKit.ErrorDisplayable> {
         Future { $0(.failure(.emptyResult)) }
     }
     

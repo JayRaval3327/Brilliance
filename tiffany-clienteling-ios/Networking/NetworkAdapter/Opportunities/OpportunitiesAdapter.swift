@@ -50,7 +50,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
                     guard let page = schema.pages.first else { return [] }
                     var genericPage = GenericForm.Page(page: page)
                     if let clientID = self.extractClientID(from: page) {
-                        genericPage.replaceField(withID: FieldID.accountNameId,
+                        genericPage.replaceField(withID: OpportunityFieldID.clientName,
                                                  with: self.getClient360Field(clientID: clientID))
                     }
                     return [genericPage]
@@ -63,7 +63,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
             }
     }
     
-    func getOpportunityEditForm(withOpportunityID opportunityId: String?) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
+    func getOpportunityEditForm(withOpportunityID opportunityId: String?, fromClient360: Bool) -> AnyPublisher<Result<AnyFormWizardDisplayable, ErrorDisplayable>, Error> {
         self.buildSchemaPublisher(for: opportunityId)
             .mapToResultViewModel { [weak self] schema in
                 guard let self else { throw ErrorDisplayable.emptyResult }
@@ -72,7 +72,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
                         return []
                     }
                     var genericPage = GenericForm.Page(page: page)
-                    if opportunityId == nil {
+                    if opportunityId == nil, !fromClient360 {
                         /// means we are creating a new opportunity and we need to select a client
                         /// if it is an existing opportunity we can't change the client.
                         genericPage.insertField(withField: self.getClientSelectionField(), at: 0)
@@ -108,31 +108,29 @@ extension NetworkAdapter: OpportunitiesAdapter {
                 }
             }
     }
-    
-    func upsertOpportunity(for clientID: String?, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable> {
+
+    func upsertOpportunity(for clientID: String, withOpportunityID opportunityId: String?, data: AnyFormData) -> Future<String, ErrorDisplayable> {
         if let opportunityId {
             return self.networking.opportunitiesControllerUpdateClient(opportunityId: opportunityId,
                                                                        validationOnly: nil,
                                                                        pageId: nil,
                                                                        acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                        patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
-            .mapToFutureViewModel { [weak self] _ in
+            .handleEvents(receiveOutput: { [weak self] _ in
                 self?.updateOpportunities(for: clientID)
+            })
+            .mapToFutureViewModel { _ in
                 return opportunityId
             }
         }
-        let client = data.clientName as MaisonKit.SelectedClient?
-        guard let upsertedClientID = clientID ?? client?.id else {
-            return Future { $0(.failure(.dataError)) }
-        }
-        return self.networking.clientControllerCreateOpportunity(clientId: upsertedClientID,
+        return self.networking.clientControllerCreateOpportunity(clientId: clientID,
                                                                  validationOnly: nil,
                                                                  pageId: nil,
                                                                  acceptLanguage: self.currentAcceptLanguageHeaderValue,
                                                                  patchOrPostClient: ResourceFieldChange.createChanges(from: data.data))
         .unwrapDefaultSuccessResponse()
         .handleEvents(receiveOutput: { [weak self] _ in
-            self?.updateOpportunities(for: upsertedClientID)
+            self?.updateOpportunities(for: clientID)
         })
         .mapToFutureViewModel { $0 }
     }
@@ -199,11 +197,6 @@ extension NetworkAdapter: OpportunitiesAdapter {
         return self.clientOpportunityProductsStore.update(objectID: opportunityID, from: publisher)
     }
     
-    private enum FieldID {
-        static let accountId = "accountId"
-        static let accountNameId = "accountNameId"
-    }
-    
     private func getClient360Field(clientID: String) -> GenericForm.Field<AnyFormData> {
         let action = ActionType.routeDescriptorProvider(routeDescriptorFactory: { _ in
             Client360RouteDescriptor(clientID: clientID)
@@ -227,7 +220,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     
     private func extractClientID(from page: FormSchemaPage) -> String? {
         if let section = page.sections.first,
-           let index = section.fields.firstIndex(where: { $0.fieldId == FieldID.accountId }),
+           let index = section.fields.firstIndex(where: { $0.fieldId == OpportunityFieldID.clientID }),
            case let .formFieldTextValue(formFieldTextValue) = section.fields[index].value {
             return formFieldTextValue.value
         }

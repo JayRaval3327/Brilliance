@@ -12,12 +12,10 @@ import Biodag
 @testable import tiffany_clienteling_ios
 
 final class StubTemplateSelectionAdapter: TemplateSelectionAdapter {
-
-    var _getReasonSelection: () -> AnyPublisher<Result<[MaisonKit.SelectionListItem], MaisonKit.ErrorDisplayable>, Error> = {  fatalError("Unimplemented") }
-    
-    func getReasonSelection() -> AnyPublisher<Result<[MaisonKit.SelectionListItem], MaisonKit.ErrorDisplayable>, Error> {
-        return self._getReasonSelection()
+    func getReasons() -> AnyPublisher<Result<ReasonSelectionData, ErrorDisplayable>, Error> {
+        return self._getReasons()
     }
+    var _getReasons: () -> AnyPublisher<Result<ReasonSelectionData, ErrorDisplayable>, Error> = { fatalError("Unimplemented") }
 }
 
 final class StubOutreachAdapter: OutreachAdapter {
@@ -37,6 +35,8 @@ final class StubOutreachAdapter: OutreachAdapter {
         fatalError("Unimplemented")
     }
 }
+
+private let englishTemplateLanguage = TemplateLanguage(code: "en", name: "English")
 
 final class TemplateSelectionViewModelTests: XCTestCase {
     
@@ -75,8 +75,8 @@ final class TemplateSelectionViewModelTests: XCTestCase {
         viewModel.$templateData.sink { newData in
             XCTAssertEqual(newData.value?.availableLanguages.first?.code, TemplateLanguage.allLanguages.code)
             XCTAssertEqual(newData.value?.availableTemplates.first?.skipsFiltering, true)
-            XCTAssertEqual(newData.value?.availableTemplates.count, 6) // 5 templates (html) from server + blank template
-            XCTAssertEqual(newData.value?.selectedLanguage, .allLanguages)
+            XCTAssertEqual(newData.value?.availableTemplates.count, 4) // 5 templates (html) from server + blank template
+            XCTAssertEqual(newData.value?.selectedLanguage.code, englishTemplateLanguage.code)
         }.store(in: &cancellables)
     }
     
@@ -96,8 +96,8 @@ final class TemplateSelectionViewModelTests: XCTestCase {
         viewModel.$templateData.sink { newData in
             XCTAssertEqual(newData.value?.availableLanguages.first?.code, TemplateLanguage.allLanguages.code)
             XCTAssertEqual(newData.value?.availableTemplates.first?.skipsFiltering, true)
-            XCTAssertEqual(newData.value?.availableTemplates.count, 6) // 5 templates (text) from server + blank template
-            XCTAssertEqual(newData.value?.selectedLanguage, .allLanguages)
+            XCTAssertEqual(newData.value?.availableTemplates.count, 2) // 1 templates (text) from server + blank template
+            XCTAssertEqual(newData.value?.selectedLanguage.code, englishTemplateLanguage.code)
         }.store(in: &cancellables)
     }
     
@@ -123,11 +123,11 @@ final class TemplateSelectionViewModelTests: XCTestCase {
             XCTAssertEqual(newData.value?.availableTemplates.first?.skipsFiltering, true)
             
             if numberOfCalls == 0 {
-                XCTAssertEqual(newData.value?.availableTemplates.count, 6) // 5 templates (html) from server + blank template
-                XCTAssertEqual(newData.value?.selectedLanguage, .allLanguages)
+                XCTAssertEqual(newData.value?.availableTemplates.count, 4) // 5 templates (html) from server + blank template
+                XCTAssertEqual(newData.value?.selectedLanguage.code, englishTemplateLanguage.code)
             } else if numberOfCalls == 1 {
-                XCTAssertEqual(newData.value?.availableTemplates.count, 4) // 1 english templates (html) + blank template
-                XCTAssertEqual(newData.value?.selectedLanguage.code, "en")
+                XCTAssertEqual(newData.value?.availableTemplates.count, 1) // 0 french templates (html) + blank template
+                XCTAssertEqual(newData.value?.selectedLanguage.code, "fr")
                 callExpectation.fulfill()
             } else {
                 XCTFail("Should only be called twice")
@@ -135,7 +135,7 @@ final class TemplateSelectionViewModelTests: XCTestCase {
             numberOfCalls += 1
         }.store(in: &cancellables)
         
-        viewModel.selectedLanguageId = "en"
+        viewModel.selectedLanguageId = "fr"
         
         self.waitForExpectations(timeout: 1, handler: nil)
     }
@@ -146,8 +146,8 @@ final class TemplateSelectionViewModelTests: XCTestCase {
         }
     }
     
-    private func setMockReasonsResult(_ result: Result<[SelectionListItem], ErrorDisplayable>) {
-        self.templateSelectionAdapter._getReasonSelection = {
+    private func setMockReasonsResult(_ result: Result<ReasonSelectionData, ErrorDisplayable>) {
+        self.templateSelectionAdapter._getReasons = {
             return Future { $0(.success(result))}.eraseToAnyPublisher()
         }
     }
@@ -175,11 +175,12 @@ final class TemplateSelectionViewModelTests: XCTestCase {
         return TemplatesDisplayable(templates: templates, languages: languages)
     }
     
-    private func buildMockReasonsSelectionItems() -> [SelectionListItem] {
-        return [
-            .init(id: "1", title: "First"),
-            .init(id: "2", title: "Second"),
-            .init(id: "3", title: "Third")
-        ]
+    private func buildMockReasonsSelectionItems() -> ReasonSelectionData {
+        return .init(appLanguage: englishTemplateLanguage.code,
+                     reasons: [
+                        .init(id: "1", title: "First"),
+                        .init(id: "2", title: "Second"),
+                        .init(id: "3", title: "Third")
+                     ])
     }
 }

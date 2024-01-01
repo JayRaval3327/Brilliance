@@ -258,6 +258,13 @@ class Fastfile: LaneFile {
         }
     }
     
+    func prepare_for_ciLane(withOptions options: [String: String]?) {
+        let type: ReleaseType = self.selectOption(options: [.dev, .qa, .prod], title: "Select Release")
+        self.updateVersion(version: nil, for: type)
+        let version = getVersionNumber()
+        self.pushGit(type: type, version: version)
+    }
+    
     func addVersionTagLane(withOptions options: [String: String]?) {
         let title = prompt(text: "provide tag title")
         let commitMessage = prompt(text: "Provide commite message")
@@ -307,6 +314,7 @@ class Fastfile: LaneFile {
     ///   - version: optional, if doesn't exists, the patch will be incremented
     ///   - releaseType: the type of release (target)
     /// - Returns: the release notes input by user
+    @discardableResult
     func updateVersion(version: String?, for releaseType: ReleaseType, releaseNotes: String? = nil) -> String {
         let releaseNotes = releaseNotes ?? prompt(text: "Please enter release notes", ciInput: "firebase release")
         if let version {
