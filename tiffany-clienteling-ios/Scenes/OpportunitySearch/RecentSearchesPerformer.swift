@@ -37,13 +37,13 @@ final class RecentSearchesPerformer<CacheObject: CachedObject>: ObservableObject
         try CacheObject.resetCache(in: self.provider.viewContext)
     }
 
-    func addToRecentSearches(id: String, makeItem: @escaping (NSManagedObjectContext) -> Void) {
+    func addToRecentSearches(id: String, onUpsert: @escaping (NSManagedObjectContext) throws -> Void) {
         let context = self.provider.viewContext
         do {
             if let object = CacheObject.itemExists(at: id, context: context) {
                 object.updateLastTapped()
             } else {
-                makeItem(context)
+                try onUpsert(context)
             }
             try self.provider.persist(in: context)
         } catch {
