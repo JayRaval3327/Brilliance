@@ -32,7 +32,7 @@ struct OpportunityRecentlySearchedView: View {
 
     private let data: RecentlySearchedOpportunitiesData
     @FetchRequest<Opportunity>(sortDescriptors: [NSSortDescriptor(keyPath: \Opportunity.dateAdded, ascending: false)],
-                               animation: .interpolatingSpring())
+                               animation: .easeInOut)
     private var recentSearches
 
     init(data: RecentlySearchedOpportunitiesData) {
@@ -110,6 +110,6 @@ fileprivate struct OpportunitySearchItemView: View {
         self.onActionTapped = onActionTapped
     }
     var body: some View {
-        OpportunityCard(opportunity: .init(from: self.opportunity), onActionTapped: self.onActionTapped)
+        OpportunityCard(opportunity: OpportunityDisplayable(from: self.opportunity), onActionTapped: self.onActionTapped)
     }
 }
