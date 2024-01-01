@@ -32,7 +32,7 @@ struct OpportunityRecentlySearchedView: View {
 
     private let data: RecentlySearchedOpportunitiesData
     @FetchRequest<Opportunity>(sortDescriptors: [NSSortDescriptor(keyPath: \Opportunity.dateAdded, ascending: false)],
-                               animation: .bouncy)
+                               animation: .interpolatingSpring())
     private var recentSearches
 
     init(data: RecentlySearchedOpportunitiesData) {
