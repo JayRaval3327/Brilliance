@@ -2,14 +2,14 @@
 /// IF YOU EDIT THIS FILE, THE MOST LIKELY SCENARIO IS THAT
 /// YOUR CHANGES WILL BE OVERRIDDEN NEXT TIME THE FILE IS GENERATED.
 ///
-/// Copyright © 2023 LVMH. All rights reserved.
+/// Copyright © 2024 LVMH. All rights reserved.
 
 import Foundation
 
 struct CreateInteraction: Codable, Equatable {
 
     let advisorId: String
-    let channel: InteractionChannel?
+    let channel: InteractionChannel1?
     let clientId: String
     let context: InteractionContext
     let datetime: ISO8601DateTime
@@ -30,7 +30,7 @@ struct CreateInteraction: Codable, Equatable {
         case title = "title"
     }
 
-    init(advisorId: String, channel: InteractionChannel? = nil, clientId: String, context: InteractionContext, datetime: ISO8601DateTime, metadata: InteractionMetadata? = nil, subtitle: String? = nil, templateId: String? = nil, title: String) {
+    init(advisorId: String, channel: InteractionChannel1? = nil, clientId: String, context: InteractionContext, datetime: ISO8601DateTime, metadata: InteractionMetadata? = nil, subtitle: String? = nil, templateId: String? = nil, title: String) {
         self.advisorId = advisorId
         self.channel = channel
         self.clientId = clientId
@@ -45,7 +45,7 @@ struct CreateInteraction: Codable, Equatable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.advisorId = try container.mkDecode(String.self, forKey: .advisorId)
-        self.channel = try container.mkDecodeIfPresent(InteractionChannel.self, forKey: .channel)
+        self.channel = try container.mkDecodeIfPresent(InteractionChannel1.self, forKey: .channel)
         self.clientId = try container.mkDecode(String.self, forKey: .clientId)
         self.context = try container.mkDecode(InteractionContext.self, forKey: .context)
         self.datetime = try container.mkDecode(ISO8601DateTime.self, forKey: .datetime)

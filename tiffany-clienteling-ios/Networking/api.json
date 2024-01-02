@@ -5914,6 +5914,34 @@
         ]
       }
     },
+    "/users/v1/users/advisors": {
+      "get": {
+        "operationId": "UsersController_findAdvisors",
+        "summary": "Get list of advisors managed in user.",
+        "description": "Get list of advisors managed in user.",
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserInfoJSendSuccess"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
     "/users/v1/widget": {
       "get": {
         "operationId": "UsersController_getAllWidgets",
@@ -8737,7 +8765,7 @@
             "example": "2020-07-23T07:11:26.000+00:00Z"
           },
           "channel": {
-            "$ref": "#/components/schemas/InteractionChannel"
+            "$ref": "#/components/schemas/InteractionChannel1"
           },
           "advisorName": {
             "type": "string",
@@ -8796,7 +8824,7 @@
           "interactions": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/InteractionV1"
+              "$ref": "#/components/schemas/InteractionV11"
             }
           }
         },
@@ -9436,12 +9464,17 @@
             "items": {
               "$ref": "#/components/schemas/OutreachTemplatesContent"
             }
+          },
+          "outreachLanguageCode": {
+            "type": "string",
+            "example": "en"
           }
         },
         "required": [
           "reasons",
           "languages",
-          "templates"
+          "templates",
+          "outreachLanguageCode"
         ]
       },
       "AEMAsset": {
@@ -9487,10 +9520,92 @@
           "assets"
         ]
       },
+      "CreateManualDateInteraction": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "example": "aX7652csaaB32"
+          },
+          "advisorId": {
+            "type": "string",
+            "example": "aX7652csaaB32"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Stay connected"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ManualDateInteractionType"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "example": "2020-07-23"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ManualDateInteractionMetadata"
+          },
+          "outreachLanguageCode": {
+            "type": "string",
+            "example": "en"
+          }
+        },
+        "required": [
+          "reason",
+          "clientId",
+          "type",
+          "date",
+          "metadata"
+        ]
+      },
+      "CreateManualDateTimeInteraction": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "example": "aX7652csaaB32"
+          },
+          "advisorId": {
+            "type": "string",
+            "example": "aX7652csaaB32"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Stay connected"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ManualDateTimeInteractionType"
+          },
+          "datetime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-07-23T07:11:26.000+00:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ManualDateTimeInteractionMetadata"
+          },
+          "outreachLanguageCode": {
+            "type": "string",
+            "example": "en"
+          }
+        },
+        "required": [
+          "reason",
+          "clientId",
+          "type",
+          "datetime",
+          "metadata"
+        ]
+      },
       "CreateStandardInteraction": {
         "type": "object",
         "properties": {
           "clientId": {
+            "type": "string",
+            "example": "aX7652csaaB32"
+          },
+          "advisorId": {
             "type": "string",
             "example": "aX7652csaaB32"
           },
@@ -9511,6 +9626,10 @@
           },
           "metadata": {
             "$ref": "#/components/schemas/InteractionV3CreationMetadata"
+          },
+          "outreachLanguageCode": {
+            "type": "string",
+            "example": "en"
           }
         },
         "required": [
@@ -9518,68 +9637,6 @@
           "type",
           "datetime",
           "channel",
-          "metadata"
-        ]
-      },
-      "CreateManualDateTimeInteraction": {
-        "type": "object",
-        "properties": {
-          "clientId": {
-            "type": "string",
-            "example": "aX7652csaaB32"
-          },
-          "reason": {
-            "type": "string",
-            "example": "Stay connected"
-          },
-          "type": {
-            "$ref": "#/components/schemas/ManualDateTimeInteractionType"
-          },
-          "datetime": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2020-07-23T07:11:26.000+00:00Z"
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/ManualDateTimeInteractionMetadata"
-          }
-        },
-        "required": [
-          "reason",
-          "clientId",
-          "type",
-          "datetime",
-          "metadata"
-        ]
-      },
-      "CreateManualDateInteraction": {
-        "type": "object",
-        "properties": {
-          "clientId": {
-            "type": "string",
-            "example": "aX7652csaaB32"
-          },
-          "reason": {
-            "type": "string",
-            "example": "Stay connected"
-          },
-          "type": {
-            "$ref": "#/components/schemas/ManualDateInteractionType"
-          },
-          "date": {
-            "type": "string",
-            "format": "date",
-            "example": "2020-07-23"
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/ManualDateInteractionMetadata"
-          }
-        },
-        "required": [
-          "reason",
-          "clientId",
-          "type",
-          "date",
           "metadata"
         ]
       },
@@ -16663,6 +16720,72 @@
           }
         }
       },
+      "InteractionV11": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "aX7652csa4132"
+          },
+          "title": {
+            "type": "string",
+            "example": "WhatsApp Message"
+          },
+          "subtitle": {
+            "type": "string",
+            "example": "Chance Infinie"
+          },
+          "datetime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-07-23T07:11:26+00:00"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/InteractionChannel1"
+          },
+          "context": {
+            "$ref": "#/components/schemas/InteractionContext"
+          },
+          "type": {
+            "type": "string",
+            "example": "Interaction"
+          },
+          "advisorName": {
+            "type": "string",
+            "example": "Foo Bar"
+          },
+          "clientName": {
+            "type": "string",
+            "example": "Bar Baz"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/InteractionMetadata"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "datetime",
+          "advisorName",
+          "context"
+        ]
+      },
+      "InteractionChannel1": {
+        "type": "string",
+        "enum": [
+          "Call",
+          "SMS",
+          "Email",
+          "WhatsApp",
+          "WeChat",
+          "Line",
+          "LineWorks",
+          "Kakao",
+          "Social Media",
+          "Mail",
+          "Other"
+        ]
+      },
       "CreateInteraction": {
         "type": "object",
         "properties": {
@@ -16688,7 +16811,7 @@
             "example": "aX7652csaaB35"
           },
           "channel": {
-            "$ref": "#/components/schemas/InteractionChannel"
+            "$ref": "#/components/schemas/InteractionChannel1"
           },
           "context": {
             "$ref": "#/components/schemas/InteractionContext"
@@ -16730,7 +16853,7 @@
             "example": "2020-07-23T07:11:26.000+00:00Z"
           },
           "channel": {
-            "$ref": "#/components/schemas/InteractionChannel"
+            "$ref": "#/components/schemas/InteractionChannel1"
           },
           "metadata": {
             "$ref": "#/components/schemas/InteractionV2CreationMetadata"
@@ -17263,6 +17386,20 @@
           "news",
           "kpi"
         ]
+      },
+      "AdvisorsInfo": {
+        "properties": {
+          "advisors": {
+            "items": {
+              "$ref": "#/components/schemas/Advisor"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "advisors"
+        ],
+        "type": "object"
       },
       "ClientHeaderJSendSuccessClientHeaderJSendSuccessPluginResponse": {
         "allOf": [
@@ -18138,11 +18275,28 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/UserInfoJSendSuccessUserInfoPluginResponse"
+                "$ref": "#/components/schemas/UserInfoJSendSuccessAdvisorsInfoPluginResponse"
               }
             },
             "required": [
               "data"
+            ]
+          }
+        ]
+      },
+      "UserInfoJSendSuccessAdvisorsInfoPluginResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PluginResponse"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/AdvisorsInfo"
+              }
+            },
+            "required": [
+              "result"
             ]
           }
         ]

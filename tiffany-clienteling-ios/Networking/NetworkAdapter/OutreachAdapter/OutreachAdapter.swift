@@ -40,6 +40,21 @@ extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter, TemplateSelect
         return self.createOutreach(interaction: interaction)
     }
     
+    func getTemplates(clientId: String) -> AnyPublisher<Result<ExtendedTemplatesDisplayable, ErrorDisplayable>, Error> {
+        let templatesPublisher = self.networking.templatesControllerFindAll(category: .outreach)
+            .unwrapDefaultSuccessResponse()
+        let clientPlaceholderFieldsPublisher = self.getClientPlaceholderFieldsPublisher(clientId: clientId)
+        
+        return Publishers.Zip(templatesPublisher, clientPlaceholderFieldsPublisher)
+            .map { (templatesResponse, clientPlaceholderFields) -> ExtendedTemplatesDisplayable in
+                let placeholderFields = clientPlaceholderFields + self.getUserPlaceholderFields()
+                let templates = TemplatesDisplayable(templatesResponse.data.result, placeholders: placeholderFields)
+                return ExtendedTemplatesDisplayable(templates: templates,
+                                                    defaultLanguage: templatesResponse.data.result.outreachLanguageCode)
+            }
+            .mapToResultViewModel { $0 }
+    }
+    
     func getTemplates(clientId: String) -> AnyPublisher<Result<TemplatesDisplayable, ErrorDisplayable>, Error> {
         let templatesPublisher = self.networking.templatesControllerFindAll(category: .outreach)
             .unwrapDefaultSuccessResponse()
@@ -141,4 +156,14 @@ extension SelectionListItem {
                                                                    comment: "The place holder of the select reason instruction text")
     }
     static let reasonPlaceholder = SelectionListItem(id: "__SELECT_REASON__", title: Labels.selectReasonPlaceholderText)
+}
+
+struct ExtendedTemplatesDisplayable {
+    let templates: TemplatesDisplayable
+    let defaultLanguage: TemplateLanguage?
+    
+    init(templates: TemplatesDisplayable, defaultLanguage: String) {
+        self.templates = templates
+        self.defaultLanguage = templates.languages.first(where: { $0.code == defaultLanguage })
+    }
 }

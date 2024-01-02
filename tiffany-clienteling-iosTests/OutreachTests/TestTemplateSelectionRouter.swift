@@ -8,21 +8,14 @@
 import MaisonKit
 
 final class TestTemplateSelectionRouter: TemplateSelectionRouter {
-    
-    func presentLanguageSelection(languages: [TemplateLanguage], selectedLanguageId: TemplateLanguage.ID?, onSelectLanguage: @escaping (TemplateLanguage.ID) -> Void) {
-        self._presentLanguageSelection(languages, selectedLanguageId, onSelectLanguage)
-    }
-    
-    func presentReasonsSelection(reasons: [MaisonKit.SelectionListItem], selectedReason: String, onSelectReason: @escaping (String) -> Void) {
-        self._presentReasonsSelection(reasons, selectedReason, onSelectReason)
-    }
-    
+    // swiftlint:disable function_parameter_count
     func presentOutreachMessageForm(outreachType: MaisonKit.OutreachType,
                                     assetURLs: [URL],
                                     clientId: String,
                                     recipient: String?,
                                     template: MaisonKit.Template?,
                                     reason: String,
+                                    languageCode: String?,
                                     validator: MaisonKit.OutreachValidator?,
                                     onDone: @escaping MaisonKit.OutreachResultClosure) {
         self.presentOutreachMessageForm(outreachType,
@@ -33,7 +26,14 @@ final class TestTemplateSelectionRouter: TemplateSelectionRouter {
                                         validator,
                                         onDone)
     }
+    // swiftlint:enable function_parameter_count
+    func presentLanguageSelection(languages: [TemplateLanguage], selectedLanguageId: TemplateLanguage.ID?, onSelectLanguage: @escaping (TemplateLanguage.ID) -> Void) {
+        self._presentLanguageSelection(languages, selectedLanguageId, onSelectLanguage)
+    }
     
+    func presentReasonsSelection(reasons: [MaisonKit.SelectionListItem], selectedReason: String, onSelectReason: @escaping (String) -> Void) {
+        self._presentReasonsSelection(reasons, selectedReason, onSelectReason)
+    }
     
     var _presentLanguageSelection: ([TemplateLanguage], TemplateLanguage.ID?, @escaping (TemplateLanguage.ID) -> Void) -> Void = { _, _, _ in
         fatalError("Unimplemented" )

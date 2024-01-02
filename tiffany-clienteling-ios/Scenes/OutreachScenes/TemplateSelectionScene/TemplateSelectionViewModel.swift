@@ -30,8 +30,6 @@ final class TemplateSelectionViewModel: ObservableObject {
     private let outreachFlowItem: OutreachFlowItem
     /// The assets that will be shared
     private let assetURLs: [URL]
-    /// A function to perform to get the templates to show
-    private let getTemplates: GetTemplatesMethod
     /// A function to perform when the outreach will finish
     let onDone: OutreachResultClosure
     /// The router for this viewmodel.
@@ -59,12 +57,10 @@ final class TemplateSelectionViewModel: ObservableObject {
     /// - Parameter router: The router for this viewmodel.
     init(outreachFlowItem: OutreachFlowItem,
          assetURLs: [URL],
-         getTemplates: @escaping GetTemplatesMethod,
          onDone: @escaping OutreachResultClosure,
          router: TemplateSelectionRouter) {
         self.outreachFlowItem = outreachFlowItem
         self.assetURLs = assetURLs
-        self.getTemplates = getTemplates
         self.onDone = onDone
         self.router = router
         self.setupSubscriptions()
@@ -136,7 +132,7 @@ final class TemplateSelectionViewModel: ObservableObject {
             return .failure(ErrorDisplayable(error))
         }
 
-        let templatesPublisher = self.getTemplates().mapErrorToResult { error in
+        let templatesPublisher = self.adapter.getTemplates(clientId: self.outreachFlowItem.clientID).mapErrorToResult { error in
             return .failure(ErrorDisplayable(error))
         }
 
@@ -151,17 +147,19 @@ final class TemplateSelectionViewModel: ObservableObject {
             switch (templatesResult, reasonsResult) {
             case (.success(let templateDisplayable), .success(let reasonData)):
                 let contentTypes = self?.outreachFlowItem.type.supportedContentTypes ?? []
-                let templates = templateDisplayable.templates.filter {
+                let templates = templateDisplayable.templates.templates.filter {
                     contentTypes.contains($0.contentType) || $0.skipsFiltering
                 }
-                
-                self?.selectedLanguageId = reasonData.appLanguage
-                
+                if let language = templateDisplayable.defaultLanguage {
+                    self?.selectedLanguageId = language.id
+                } else {
+                    self?.selectedLanguageId = reasonData.appLanguage
+                }
                 self?.selectedReason = reasonData.reasons.first!.id
                 self?.originalTemplateData.send(TemplateSelectionData(
                     availableTemplates: templates,
-                    availableLanguages: templateDisplayable.languages,
-                    selectedLanguage: .allLanguages,
+                    availableLanguages: templateDisplayable.templates.languages,
+                    selectedLanguage: templateDisplayable.defaultLanguage ?? .allLanguages,
                     availableReasons: reasonData.reasons,
                     selectedReason: reasonData.reasons.first!
                 ))
@@ -201,6 +199,7 @@ final class TemplateSelectionViewModel: ObservableObject {
                                                recipient: self.outreachFlowItem.recipient,
                                                template: selectedTemplate,
                                                reason: self.selectedReason,
+                                               languageCode: self.selectedLanguageId,
                                                validator: OutreachValidator(),
                                                onDone: self.onDone)
     }

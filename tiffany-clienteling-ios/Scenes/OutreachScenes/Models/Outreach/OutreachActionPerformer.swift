@@ -31,6 +31,7 @@ struct OutreachActionPerformer {
     private let subject: String
     private let message: String
     private let reason: String
+    private let languageCode: String?
     /// We only show success toast for email and sms because they are the only methods we get a callback telling us if
     /// the outreach is successful or not.
     private var shouldShowSuccessToast: Bool {
@@ -40,6 +41,7 @@ struct OutreachActionPerformer {
     init(outreachType: OutreachType,
          template: Template?,
          clientId: String,
+         languageCode: String?,
          recipient: String?,
          subject: String,
          message: String,
@@ -53,17 +55,20 @@ struct OutreachActionPerformer {
         self.subject = subject
         self.message = message
         self.reason = reason
+        self.languageCode = languageCode
     }
 
     // swiftlint:disable:next function_body_length cyclomatic_complexity
     func performAction() -> InternalOutreachItemContext? {
         let callback: (CancellableResult) -> Void = { result in
             self.showToast(for: result)
-            let outreachResult = OutreachResult(outreachType: self.outreachType,
-                                                templateId: "\(self.template?.id ?? "")" + ("#\(self.reason)"),
+            let outreachResult = OutreachResult(type: self.outreachType,
+                                                languageCode: self.languageCode,
+                                                reason: self.reason,
+                                                templateID: self.template?.id,
                                                 templateName: self.template?.name,
-                                                clientId: self.clientId,
-                                                resultStatus: result)
+                                                clientID: self.clientId,
+                                                result: result)
             self.onDone(outreachResult)
         }
         switch self.outreachType {

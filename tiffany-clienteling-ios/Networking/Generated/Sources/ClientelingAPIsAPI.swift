@@ -2,7 +2,7 @@
 /// IF YOU EDIT THIS FILE, THE MOST LIKELY SCENARIO IS THAT
 /// YOUR CHANGES WILL BE OVERRIDDEN NEXT TIME THE FILE IS GENERATED.
 ///
-/// Copyright © 2023 LVMH. All rights reserved.
+/// Copyright © 2024 LVMH. All rights reserved.
 ///
 /// Clienteling APIs
 /// Clienteling APIs.
@@ -3581,6 +3581,30 @@ extension ClientelingAPIsAPI {
                 case 400:
                     let val = try response.mkMap(JSendFail.self, using: JSONDecoder.withISO8601Date)
                     return .jSendBadRequestError(val)
+                case 401:
+                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+                    return .unauthorizedError(val)
+                case 500:
+                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+                    return .jSendInternalServerError(val)
+                default:
+                    throw MoyaError.statusCode(response)
+                }
+            }
+            .mapError { return $0 as? MoyaError ?? MoyaError.underlying($0, nil) }
+            .eraseToAnyPublisher()
+    }
+
+    /// @summary Get list of advisors managed in user.
+    /// @description Get list of advisors managed in user.
+    func usersControllerFindAdvisors() -> AnyPublisher<UsersControllerFindAdvisorsResponses, MoyaError> {
+        let target = UsersControllerFindAdvisors()
+        return self.buildRequest(for: target)
+            .tryMap { response in
+                switch response.statusCode {
+                case 200:
+                    let val = try response.mkMap(UserInfoJSendSuccess.self, using: JSONDecoder.withISO8601Date)
+                    return .status200(val)
                 case 401:
                     let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
                     return .unauthorizedError(val)
