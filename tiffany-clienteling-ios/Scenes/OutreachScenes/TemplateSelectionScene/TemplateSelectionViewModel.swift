@@ -201,6 +201,7 @@ final class TemplateSelectionViewModel: ObservableObject {
                                                recipient: self.outreachFlowItem.recipient,
                                                template: selectedTemplate,
                                                reason: self.selectedReason,
+                                               languageCode: self.selectedLanguageId,
                                                validator: OutreachValidator(),
                                                onDone: self.onDone)
     }

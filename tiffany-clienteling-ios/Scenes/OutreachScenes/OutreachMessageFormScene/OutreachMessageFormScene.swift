@@ -13,6 +13,7 @@ struct OutreachMessageFormScene: Scene {
     private let reason: String
     private let validator: OutreachValidator?
     private let onDone: OutreachResultClosure
+    private let languageCode: String?
 
     init(outreachType: OutreachType,
          assetURLs: [URL],
@@ -20,6 +21,7 @@ struct OutreachMessageFormScene: Scene {
          recipient: String?,
          template: Template?,
          reason: String,
+         languageCode: String?,
          validator: OutreachValidator?,
          onDone: @escaping OutreachResultClosure) {
         self.outreachType = outreachType
@@ -30,6 +32,7 @@ struct OutreachMessageFormScene: Scene {
         self.validator = validator
         self.template = template
         self.reason = reason
+        self.languageCode = languageCode
     }
 
     func createViewController() -> OutreachMessageFormViewController {
@@ -42,6 +45,7 @@ struct OutreachMessageFormScene: Scene {
         let viewModel = OutreachMessageViewModel(outreachType: self.outreachType,
                                                  assetURLs: self.assetURLs,
                                                  clientId: self.clientId,
+                                                 languageCode: self.languageCode,
                                                  recipient: self.recipient,
                                                  template: self.template,
                                                  reason: self.reason,

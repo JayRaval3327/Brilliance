@@ -5914,6 +5914,34 @@
         ]
       }
     },
+    "/users/v1/users/advisors": {
+      "get": {
+        "operationId": "UsersController_findAdvisors",
+        "summary": "Get list of advisors managed in user.",
+        "description": "Get list of advisors managed in user.",
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserInfoJSendSuccess"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "500": {
+            "$ref": "#/components/responses/JSendInternalServerError"
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
     "/users/v1/widget": {
       "get": {
         "operationId": "UsersController_getAllWidgets",
@@ -17264,6 +17292,20 @@
           "kpi"
         ]
       },
+      "AdvisorsInfo": {
+        "properties": {
+          "advisors": {
+            "items": {
+              "$ref": "#/components/schemas/Advisor"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "advisors"
+        ],
+        "type": "object"
+      },
       "ClientHeaderJSendSuccessClientHeaderJSendSuccessPluginResponse": {
         "allOf": [
           {
@@ -18138,11 +18180,28 @@
           {
             "properties": {
               "data": {
-                "$ref": "#/components/schemas/UserInfoJSendSuccessUserInfoPluginResponse"
+                "$ref": "#/components/schemas/UserInfoJSendSuccessAdvisorsInfoPluginResponse"
               }
             },
             "required": [
               "data"
+            ]
+          }
+        ]
+      },
+      "UserInfoJSendSuccessAdvisorsInfoPluginResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PluginResponse"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/AdvisorsInfo"
+              }
+            },
+            "required": [
+              "result"
             ]
           }
         ]

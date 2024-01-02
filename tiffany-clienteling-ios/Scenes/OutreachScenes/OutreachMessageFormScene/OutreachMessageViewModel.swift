@@ -59,7 +59,8 @@ final class OutreachMessageViewModel: ObservableObject {
     private let onDone: OutreachCallback
     private var actionPerformer: OutreachActionPerformer?
     private let router: OutreachMessageFormRouter
-    
+    private let languageCode: String?
+
     @Published var subject: String
     @Published var message: String
     @Published private(set) var isValidForm = false
@@ -113,6 +114,7 @@ final class OutreachMessageViewModel: ObservableObject {
     public init(outreachType: OutreachType,
                 assetURLs: [URL],
                 clientId: String,
+                languageCode: String?,
                 recipient: String?,
                 template: Template?,
                 reason: String,
@@ -131,6 +133,7 @@ final class OutreachMessageViewModel: ObservableObject {
         self.template = template
         self.router = router
         self.reason = reason
+        self.languageCode = languageCode
         self.setupValidFormListener()
     }
     
@@ -156,6 +159,7 @@ final class OutreachMessageViewModel: ObservableObject {
         self.actionPerformer = OutreachActionPerformer(outreachType: self.outreachType,
                                                        template: self.template,
                                                        clientId: self.clientId,
+                                                       languageCode: self.languageCode,
                                                        recipient: self.recipient,
                                                        subject: self.subject,
                                                        message: getMessage(),
@@ -166,10 +170,13 @@ final class OutreachMessageViewModel: ObservableObject {
             // present SMS/Mail
             let onDoneClosure: (CancellableResult) -> Void = { [weak self]  result in
                 guard let self = self else { return }
-                self.onDone(OutreachResult(outreachType: self.outreachType,
-                                      templateId: "\(self.template?.id ?? "")" + ("#\(self.reason)"),
-                                      clientId: self.clientId,
-                                      resultStatus: result))
+                self.onDone(OutreachResult(type: self.outreachType,
+                                           languageCode: self.languageCode,
+                                           reason: self.reason,
+                                           templateID: self.template?.id,
+                                           templateName: self.template?.name,
+                                           clientID: self.clientId,
+                                           result: result))
             }
             switch outreachItem {
             case .mail(let message):
@@ -188,15 +195,25 @@ final class OutreachMessageViewModel: ObservableObject {
     
     private func goToNextScreen() {
         if self.shouldPresentInstructions {
+            let callback: OutreachCallback = { [weak self] result in
+                guard let self else { return }
+                self.onDone(OutreachResult(type: self.outreachType,
+                                           languageCode: self.languageCode,
+                                           reason: self.reason,
+                                           templateID: self.template?.id,
+                                           templateName: self.template?.name,
+                                           clientID: self.clientId,
+                                           result: result.resultStatus))
+            }
             let instructionsData = InstructionsData(outreachType: self.outreachType,
                                                     assetURLs: self.assetURLs,
                                                     template: self.template,
-                                                    clientId: self.clientId + "#" + self.reason,
+                                                    clientId: self.clientId,
                                                     recipient: self.recipient,
                                                     subject: self.subject,
                                                     message: getMessage(),
                                                     urlOpener: UIApplication.shared,
-                                                    onDone: self.onDone)
+                                                    onDone: callback)
             self.router.presentInstructions(instructionsData: instructionsData)
         } else {
             self.didTapSendMessage()
@@ -219,5 +236,22 @@ final class OutreachMessageViewModel: ObservableObject {
         let assetToInsert = self.assetURLs.isEmpty ? "" : self.assetURLs.first?.absoluteString ?? ""
         let tag = assetToInsert.isEmpty ? "" : "<img width= \"500\" src=\(assetToInsert)/>"
         return self.message.replacingOccurrences(of: "{asset}", with: tag)
+    }
+}
+
+extension OutreachResult {
+    init(type: OutreachType,
+         languageCode: String?,
+         reason: String,
+         templateID: String?,
+         templateName: String?,
+         clientID: String,
+         result: CancellableResult) {
+        self.init(outreachType: type,
+                  title: languageCode,
+                  templateId: "\(templateID ?? "")" + ("#\(reason)"),
+                  templateName: templateName,
+                  clientId: clientID,
+                  resultStatus: result)
     }
 }

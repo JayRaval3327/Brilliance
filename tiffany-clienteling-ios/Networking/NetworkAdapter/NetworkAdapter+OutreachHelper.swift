@@ -82,12 +82,13 @@ extension CreateStandardInteraction {
     init(interaction: OutreachInteractionCreation) {
         let channel = StandardInteractionChannel(interaction.channel)
         self.init(channel: channel,
-                  clientId: interaction.realClientID,
+                  clientId: interaction.clientId,
                   datetime: ISO8601DateTime(value: interaction.date),
                   metadata: .interactionOutreachCreationMetadata(InteractionOutreachCreationMetadata(context: .outreachTemplate, 
                                                                                                      templateId: interaction.realTemplateID)),
                   reason: interaction.reason,
-                  type: .standardInteraction)
+                  type: .standardInteraction,
+                  outreachLanguageCode: interaction.languageCode)
     }
 }
 
@@ -143,14 +144,10 @@ extension OutreachInteractionCreation {
         if self.templateId?.contains("#") == true {
             return self.templateId?.components(separatedBy: "#").last
         }
-        if self.clientId.contains("#") {
-            return self.clientId.components(separatedBy: "#").last
-        }
         return nil
     }
-
-    /// ID of the client associated to the outreach
-    var realClientID: String {
-        return self.clientId.components(separatedBy: "#").first!
+    
+    var languageCode: String? {
+        return self.title
     }
 }

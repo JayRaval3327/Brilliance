@@ -2,7 +2,7 @@
 /// IF YOU EDIT THIS FILE, THE MOST LIKELY SCENARIO IS THAT
 /// YOUR CHANGES WILL BE OVERRIDDEN NEXT TIME THE FILE IS GENERATED.
 ///
-/// Copyright © 2023 LVMH. All rights reserved.
+/// Copyright © 2024 LVMH. All rights reserved.
 
 import Foundation
 
@@ -14,6 +14,7 @@ struct CreateStandardInteraction: Codable, Equatable {
     let metadata: InteractionV3CreationMetadata
     let reason: String?
     let type: StandardInteractionType
+    let outreachLanguageCode: String?
 
     enum CodingKeys: String, CodingKey {
         case channel = "channel"
@@ -22,15 +23,17 @@ struct CreateStandardInteraction: Codable, Equatable {
         case metadata = "metadata"
         case reason = "reason"
         case type = "type"
+        case outreachLanguageCode = "outreachLanguageCode"
     }
 
-    init(channel: StandardInteractionChannel, clientId: String, datetime: ISO8601DateTime, metadata: InteractionV3CreationMetadata, reason: String? = nil, type: StandardInteractionType) {
+    init(channel: StandardInteractionChannel, clientId: String, datetime: ISO8601DateTime, metadata: InteractionV3CreationMetadata, reason: String? = nil, type: StandardInteractionType, outreachLanguageCode: String? = nil) {
         self.channel = channel
         self.clientId = clientId
         self.datetime = datetime
         self.metadata = metadata
         self.reason = reason
         self.type = type
+        self.outreachLanguageCode = outreachLanguageCode
     }
 
     init(from decoder: Decoder) throws {
@@ -41,5 +44,6 @@ struct CreateStandardInteraction: Codable, Equatable {
         self.metadata = try container.mkDecode(InteractionV3CreationMetadata.self, forKey: .metadata)
         self.reason = try container.mkDecodeIfPresent(String.self, forKey: .reason)
         self.type = try container.mkDecode(StandardInteractionType.self, forKey: .type)
+        self.outreachLanguageCode = try container.mkDecodeIfPresent(String.self, forKey: .outreachLanguageCode)
     }
 }

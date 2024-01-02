@@ -136,9 +136,9 @@ final class TemplateSelectionViewModelTests: XCTestCase {
         }.store(in: &cancellables)
         
         viewModel.selectedLanguageId = "fr"
-        
         self.waitForExpectations(timeout: 1, handler: nil)
     }
+    
     
     private func setMockTemplatesResult(_ result: Result<TemplatesDisplayable, ErrorDisplayable>) {
         self.outreachAdapter._getTemplates = { _ in
