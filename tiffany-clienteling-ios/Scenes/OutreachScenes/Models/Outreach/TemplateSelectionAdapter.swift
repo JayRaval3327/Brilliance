@@ -17,4 +17,5 @@ struct ReasonSelectionData {
 /// A protocol to conform to to be able to retrieve outreach items
 protocol TemplateSelectionAdapter {
     func getReasons() -> AnyPublisher<Result<ReasonSelectionData, ErrorDisplayable>, Error>
+    func getTemplates(clientId: String) -> AnyPublisher<Result<ExtendedTemplatesDisplayable, ErrorDisplayable>, Error>
 }

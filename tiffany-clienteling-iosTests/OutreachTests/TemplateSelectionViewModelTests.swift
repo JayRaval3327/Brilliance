@@ -12,10 +12,15 @@ import Biodag
 @testable import tiffany_clienteling_ios
 
 final class StubTemplateSelectionAdapter: TemplateSelectionAdapter {
+    func getTemplates(clientId: String) -> AnyPublisher<Result<ExtendedTemplatesDisplayable, ErrorDisplayable>, Error> {
+        return self._getTemplates()
+    }
+    
     func getReasons() -> AnyPublisher<Result<ReasonSelectionData, ErrorDisplayable>, Error> {
         return self._getReasons()
     }
     var _getReasons: () -> AnyPublisher<Result<ReasonSelectionData, ErrorDisplayable>, Error> = { fatalError("Unimplemented") }
+    var _getTemplates: () -> AnyPublisher<Result<ExtendedTemplatesDisplayable, ErrorDisplayable>, Error> = { fatalError("Unimplemented") }
 }
 
 final class StubOutreachAdapter: OutreachAdapter {
@@ -65,9 +70,6 @@ final class TemplateSelectionViewModelTests: XCTestCase {
         self.setMockReasonsResult(.success(self.buildMockReasonsSelectionItems()))
         let viewModel = TemplateSelectionViewModel(outreachFlowItem: flowItem,
                                                    assetURLs: [],
-                                                   getTemplates: {
-                                                    return self.outreachAdapter.getTemplates(clientId: flowItem.clientID)
-                                                   },
                                                    onDone: { _, _ in },
                                                    router: TestTemplateSelectionRouter())
         
@@ -86,9 +88,6 @@ final class TemplateSelectionViewModelTests: XCTestCase {
         self.setMockReasonsResult(.success(self.buildMockReasonsSelectionItems()))
         let viewModel = TemplateSelectionViewModel(outreachFlowItem: flowItem,
                                                    assetURLs: [],
-                                                   getTemplates: {
-                                                    return self.outreachAdapter.getTemplates(clientId: flowItem.clientID)
-                                                   },
                                                    onDone: { _, _ in },
                                                    router: TestTemplateSelectionRouter())
         
@@ -107,9 +106,6 @@ final class TemplateSelectionViewModelTests: XCTestCase {
         self.setMockReasonsResult(.success(self.buildMockReasonsSelectionItems()))
         let viewModel = TemplateSelectionViewModel(outreachFlowItem: flowItem,
                                                    assetURLs: [],
-                                                   getTemplates: {
-                                                    return self.outreachAdapter.getTemplates(clientId: flowItem.clientID)
-                                                   },
                                                    onDone: { _, _ in },
                                                    router: TestTemplateSelectionRouter())
         
@@ -139,9 +135,8 @@ final class TemplateSelectionViewModelTests: XCTestCase {
         self.waitForExpectations(timeout: 1, handler: nil)
     }
     
-    
-    private func setMockTemplatesResult(_ result: Result<TemplatesDisplayable, ErrorDisplayable>) {
-        self.outreachAdapter._getTemplates = { _ in
+    private func setMockTemplatesResult(_ result: Result<ExtendedTemplatesDisplayable, ErrorDisplayable>) {
+        self.templateSelectionAdapter._getTemplates = {
             return Future { $0(.success(result)) }.eraseToAnyPublisher()
         }
     }
@@ -152,7 +147,7 @@ final class TemplateSelectionViewModelTests: XCTestCase {
         }
     }
     
-    private func buildMockTemplateData() -> TemplatesDisplayable {
+    private func buildMockTemplateData() -> ExtendedTemplatesDisplayable {
         let templates = [
             .blankTemplate,
             Template(id: "1", name: "Template 1", languageCode: "en", content: "This is the content 1", contentType: .text),
@@ -172,7 +167,8 @@ final class TemplateSelectionViewModelTests: XCTestCase {
             TemplateLanguage(code: "fr", name: "Francaise"),
             TemplateLanguage(code: "es", name: "Español")
         ]
-        return TemplatesDisplayable(templates: templates, languages: languages)
+        let displayable = TemplatesDisplayable(templates: templates, languages: languages)
+        return .init(templates: displayable, defaultLanguage: "en")
     }
     
     private func buildMockReasonsSelectionItems() -> ReasonSelectionData {

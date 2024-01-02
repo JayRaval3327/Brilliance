@@ -86,9 +86,9 @@ extension CreateStandardInteraction {
                   datetime: ISO8601DateTime(value: interaction.date),
                   metadata: .interactionOutreachCreationMetadata(InteractionOutreachCreationMetadata(context: .outreachTemplate, 
                                                                                                      templateId: interaction.realTemplateID)),
+                  outreachLanguageCode: interaction.languageCode, 
                   reason: interaction.reason,
-                  type: .standardInteraction,
-                  outreachLanguageCode: interaction.languageCode)
+                  type: .standardInteraction)
     }
 }
 
