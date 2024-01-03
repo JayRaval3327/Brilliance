@@ -2124,6 +2124,7 @@
 		F265A6B92B307E0D00406C90 /* Text+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Text+Extensions.swift"; sourceTree = "<group>"; };
 		F265A6BB2B3086FD00406C90 /* Date+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Date+Extensions.swift"; sourceTree = "<group>"; };
 		F2695EB02A3A158D008CB811 /* ResignKeyboardOnTapGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResignKeyboardOnTapGesture.swift; sourceTree = "<group>"; };
+		F26A387E2B45B0DB00C82A2D /* Brilliance Dev CI.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Brilliance Dev CI.xctestplan"; sourceTree = "<group>"; };
 		F26C91C92A4644E00073AC5E /* ClientListSectionAction+CreateListActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClientListSectionAction+CreateListActions.swift"; sourceTree = "<group>"; };
 		F278BFEA2AD5D2FB00C27878 /* api.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = api.json; sourceTree = "<group>"; };
 		F27D5D252A39AFB200FB8CD6 /* Client360DetailsAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client360DetailsAdapter.swift; sourceTree = "<group>"; };
@@ -3839,6 +3840,7 @@
 		F28F375729FACE4E00CF9D78 /* tiffany-clienteling-iosTests */ = {
 			isa = PBXGroup;
 			children = (
+				F26A387E2B45B0DB00C82A2D /* Brilliance Dev CI.xctestplan */,
 				F2D9FB242B0E5C8900E65BE7 /* Brilliance Dev.xctestplan */,
 				F27E7DAA2B15010F00DC3BC4 /* Opportunities */,
 				F2ECE28E2B14E06400169C58 /* NotesAndPreferencesTests */,
