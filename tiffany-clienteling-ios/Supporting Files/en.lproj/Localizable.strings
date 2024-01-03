@@ -189,7 +189,7 @@
 /* The text of the button to add a new preferences */
 "notes-and-preferences.sections.buttons.add-preference.title" = "Add New";
 /* This text will gives information the fact that the list shows available advisors */
-"offline-outreach-form.advisor-picker.note.subtitle" = "offline-outreach-form.advisor-picker.note.subtitle";
+"offline-outreach-form.advisor-picker.note.subtitle" = "Select the CA that handled this outreach";
 /* This text will gives information about the advisor that made the outreach */
 "offline-outreach-form.advisor-picker.note.title" = "Members";
 /* Placeholder for offline outreach form advisor field */
@@ -220,6 +220,8 @@
 "offline-outreach-form.field.time.placeholder" = "Select Time";
 /* Title for offline outreach form time field */
 "offline-outreach-form.field.time.title" = "Time";
+/* The title for the create offline outreach button */
+"offline-outreach.menu-action.title" = "Offline Outreach";
 /* Title for the navigation bar button that cancel offline outreach form */
 "offline-outreach.navigationBar.leading.cancel" = "Cancel";
 /* Title for offline outreach navigation bar */

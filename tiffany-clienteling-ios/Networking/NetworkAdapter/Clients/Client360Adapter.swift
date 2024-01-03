@@ -41,12 +41,12 @@ extension NetworkAdapter: Client360Adapter {
     }
 
     func getAvailableTimelineActions(clientId: String) -> AnyPublisher<Result<[ContextualAction], ErrorDisplayable>, Error> {
-        Just(.success([ManualInteractionFormScene.menuAction(clientID: clientId,
-                                                             onDone: { [weak self] didCreate in
-            self?.updateClientTimeline(for: clientId)
-        })]))
-        .setFailureType(to: Error.self)
-        .eraseToAnyPublisher()
+        let actions: [MenuAction] = [
+            .offlineOutreach(clientID: clientId)
+        ]
+        return Just(.success(actions))
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
     }
 
     func createDynamicView(clientID: String) -> AnyPublisher<DynamicViewDisplayable, Error> {

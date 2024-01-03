@@ -9,6 +9,7 @@ import Foundation
 import MaisonKit
 
 struct ManualInteractionFormData {
+
     enum FieldID {
         static let advisor = "advisor"
         static let reason = "reason"
@@ -18,6 +19,7 @@ struct ManualInteractionFormData {
         static let notes = "notes"
         static let subject = "subject"
     }
+
     var advisor: SelectedAvatar?
     var reason: SelectionListItem?
     var date: DateContext?

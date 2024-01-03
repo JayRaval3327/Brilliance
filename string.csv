@@ -76,6 +76,7 @@ notes-and-preferences.form.navigation-bar.cancel.title + Cancel + Cancel button 
 notes-and-preferences.form.navigation-bar.title + Edit Preference + Title shown in the navigation bar of the notes and preferences form screen
 notes-and-preferences.form.navigation-bar.trailing.save + Save + The title of the save button when creating/editing a preferences
 notes-and-preferences.sections.buttons.add-preference.title + Add New + The text of the button to add a new preferences
+offline-outreach-form.advisor-picker.note.subtitle + Select the CA that handled this outreach + This text will gives information the fact that the list shows available advisors
 offline-outreach-form.advisor-picker.note.title + Members + This text will gives information about the advisor that made the outreach
 offline-outreach-form.field.advisor.placeholder + Select CA + Placeholder for offline outreach form advisor field
 offline-outreach-form.field.advisor.title + Assigned CA + Title for offline outreach form advisor field
@@ -91,6 +92,7 @@ offline-outreach-form.field.subject.placeholder + Enter subject + Placeholder fo
 offline-outreach-form.field.subject.title + Subject + Title for offline outreach form subject field
 offline-outreach-form.field.time.placeholder + Select Time + Placeholder for offline outreach form time field
 offline-outreach-form.field.time.title + Time + Title for offline outreach form time field
+offline-outreach.menu-action.title + Offline Outreach + The title for the create offline outreach button
 offline-outreach.navigationBar.leading.cancel + Cancel + Title for the navigation bar button that cancel offline outreach form
 offline-outreach.navigationBar.title + Offline Outreach + Title for offline outreach navigation bar
 offline-outreach.navigationBar.trailing.save + Add + Title for the save button in offline outreach navigation bar

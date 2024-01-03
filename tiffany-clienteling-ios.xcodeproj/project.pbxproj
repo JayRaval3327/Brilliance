@@ -1103,6 +1103,7 @@
 		F2E5FBD72B44A74D0026CC77 /* OfflineInteractionAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5FBD62B44A74D0026CC77 /* OfflineInteractionAdapter.swift */; };
 		F2E5FBD92B457CEC0026CC77 /* ManualInteractionFormLabels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5FBD82B457CEC0026CC77 /* ManualInteractionFormLabels.swift */; };
 		F2E5FBDB2B457D090026CC77 /* ManualInteractionFormData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5FBDA2B457D090026CC77 /* ManualInteractionFormData.swift */; };
+		F2E5FBDD2B45A2F70026CC77 /* OfflineOutreachDisplayable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E5FBDC2B45A2F70026CC77 /* OfflineOutreachDisplayable.swift */; };
 		F2E67472420F0F5E96C0CBA3 /* TransactionsControllerFindOneV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDF9F4858FB39400DBD5FB2E /* TransactionsControllerFindOneV2.swift */; };
 		F2ECE28B2B14BBCC00169C58 /* JewelryBoxViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2ECE28A2B14BBCC00169C58 /* JewelryBoxViewModelTests.swift */; };
 		F2ECE28D2B14BDAD00169C58 /* TestJewelryBoxRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2ECE28C2B14BDAD00169C58 /* TestJewelryBoxRouter.swift */; };
@@ -2303,6 +2304,7 @@
 		F2E5FBD62B44A74D0026CC77 /* OfflineInteractionAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineInteractionAdapter.swift; sourceTree = "<group>"; };
 		F2E5FBD82B457CEC0026CC77 /* ManualInteractionFormLabels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualInteractionFormLabels.swift; sourceTree = "<group>"; };
 		F2E5FBDA2B457D090026CC77 /* ManualInteractionFormData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualInteractionFormData.swift; sourceTree = "<group>"; };
+		F2E5FBDC2B45A2F70026CC77 /* OfflineOutreachDisplayable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineOutreachDisplayable.swift; sourceTree = "<group>"; };
 		F2ECE28A2B14BBCC00169C58 /* JewelryBoxViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelryBoxViewModelTests.swift; sourceTree = "<group>"; };
 		F2ECE28C2B14BDAD00169C58 /* TestJewelryBoxRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestJewelryBoxRouter.swift; sourceTree = "<group>"; };
 		F2ECE28F2B14E08B00169C58 /* NotesAndPreferencesViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesViewModelTests.swift; sourceTree = "<group>"; };
@@ -4358,6 +4360,7 @@
 				F2E5FBDA2B457D090026CC77 /* ManualInteractionFormData.swift */,
 				F2E5FBCF2B44A30A0026CC77 /* ManualInteractionFormViewModel.swift */,
 				F2E5FBD62B44A74D0026CC77 /* OfflineInteractionAdapter.swift */,
+				F2E5FBDC2B45A2F70026CC77 /* OfflineOutreachDisplayable.swift */,
 			);
 			path = ManualInteractionForm;
 			sourceTree = "<group>";
@@ -5462,6 +5465,7 @@
 				83CED1D1E40F3DCE26DAEBC0 /* ClientPreferencesJSendSuccess.swift in Sources */,
 				419603F4F4E71A1686328A0F /* FormFieldTestOperator.swift in Sources */,
 				6A4E22CA4FFAFCA183563496 /* TypedValueNumber.swift in Sources */,
+				F2E5FBDD2B45A2F70026CC77 /* OfflineOutreachDisplayable.swift in Sources */,
 				072E22B41B23C5FFF06CFCF6 /* FormFieldDependentSinglePicklistValue.swift in Sources */,
 				17AF6E41B68694991CF2168F /* DashboardFilterText.swift in Sources */,
 				22DF00894E7A44519EFF079C /* Sorts.swift in Sources */,

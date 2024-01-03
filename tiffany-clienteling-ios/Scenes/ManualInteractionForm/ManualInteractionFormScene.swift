@@ -8,7 +8,7 @@ import MaisonKit
 
 struct ManualInteractionFormScene: Scene {
     let clientID: String
-    let onDone: (UIViewController,_ didCreate: Bool) -> Void
+    let onDone: (UIViewController, _ didCreate: Bool) -> Void
     
     func createViewController() -> ManualInteractionFormViewController {
         return ManualInteractionFormViewController()
@@ -25,15 +25,19 @@ struct ManualInteractionFormScene: Scene {
     }
 }
 
-extension ManualInteractionFormScene {
-    static func menuAction(clientID: String, onDone: @escaping (_ didCreate: Bool) -> Void) -> MenuAction {
+extension MenuAction {
+    private enum Labels {
+        static let menuActionTitle = MKLocalizedStringEnglishFallBack("offline-outreach.menu-action.title",
+                                                                      comment: "The title for the create offline outreach button")
+    }
+    static func offlineOutreach(clientID: String, onDone: ((_ didCreate: Bool) -> Void)? = nil) -> MenuAction {
         return MenuAction(accessibilityIdentifier: "create_timeline_event",
-                          localizedTitle: "Create Offline Outreach",
+                          localizedTitle: Labels.menuActionTitle,
                           preferredPresentationStyle: .modal,
                           sceneFactory: { handler in
             return ManualInteractionFormScene(clientID: clientID) { controller, didCreate in
                 handler.onDone?(controller)
-                onDone(didCreate)
+                onDone?(didCreate)
             }
         })
     }

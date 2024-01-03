@@ -44,7 +44,22 @@ final class ManualInteractionFormViewModel: GenericForm.ViewModel<ManualInteract
     }
     
     func createInteraction() {
-        self.onDone(true)
+        guard let offlineOutreach = self.data.value.getDisplayable(clientID: self.clientID) else { return }
+        Task {
+            await self.createInteraction(data: offlineOutreach)
+        }
+    }
+    
+    @MainActor
+    private func createInteraction(data: OfflineOutreachDisplayable) async {
+        self.isLoading = true
+        do {
+            defer { self.isLoading = false }
+            try await self.adapter.createOutreach(data: data).value
+            self.onDone(true)
+        } catch {
+            ToastView.show(text: error.localizedDescription, style: .error)
+        }
     }
     
     private func observeFieldsToReload() {
@@ -81,7 +96,7 @@ final class ManualInteractionFormViewModel: GenericForm.ViewModel<ManualInteract
             .assign(to: &self.$advisorOptions)
     }
     
-    func observeAdvisorsPublisher() {
+    private func observeAdvisorsPublisher() {
         self.$advisorOptions.sink { [weak self] options in
             guard let self else { return }
             if let defaultSelection = options.value?.defaultSelection {
@@ -93,7 +108,8 @@ final class ManualInteractionFormViewModel: GenericForm.ViewModel<ManualInteract
         }
         .store(in: &self.cancellables)
     }
-    func observeChannelPublisher() {
+
+    private func observeChannelPublisher() {
         self.$channelOptions.sink { [weak self] options in
             guard let self else { return }
             if let defaultSelection = options.value?.defaultSelection {
@@ -105,7 +121,8 @@ final class ManualInteractionFormViewModel: GenericForm.ViewModel<ManualInteract
         }
         .store(in: &self.cancellables)
     }
-    func observeReasonOptionsPublisher() {
+    
+    private func observeReasonOptionsPublisher() {
         self.$reasonOptions.sink { [weak self] options in
             guard let self else { return }
             self.data.value.reason = options.value?.defaultSelection
@@ -147,6 +164,7 @@ final class ManualInteractionFormViewModel: GenericForm.ViewModel<ManualInteract
             }
             .assign(to: &self.$channelOptions)
     }
+
     private func setFieldStatus<Options>(for fieldID: FieldID,
                                          by optionsResult: ResultState<Options, ErrorDisplayable>,
                                          replaceField: @escaping (Options) -> GenericForm.Field<ManualInteractionFormData>) {
@@ -169,5 +187,23 @@ final class ManualInteractionFormViewModel: GenericForm.ViewModel<ManualInteract
             self.errors = self.errors.filter { $0.fieldID != fieldID }
             self.setLoadingError(for: fieldID)
         }
+    }
+}
+
+private extension ManualInteractionFormData {
+    func getDisplayable(clientID: String) -> OfflineOutreachDisplayable? {
+        guard let date = self.date,
+              let time = self.time,
+              let channel = self.channel else {
+            return nil
+        }
+        return OfflineOutreachDisplayable(clientID: clientID,
+                                          channel: channel,
+                                          reason: self.reason,
+                                          advisor: self.advisor,
+                                          notes: self.notes,
+                                          subject: self.subject,
+                                          date: date,
+                                          time: time)
     }
 }
