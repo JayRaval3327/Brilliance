@@ -479,7 +479,6 @@
 		9232328DC1C5093C4422D70B /* UserInfoJSendSuccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90AB86EA32850094A551CF53 /* UserInfoJSendSuccess.swift */; };
 		92A2B389113388B325F48B85 /* FormFieldAndOperator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A082187583E58EF33A4AA74 /* FormFieldAndOperator.swift */; };
 		9347ADAABB1250FE5DA21AB2 /* FormFieldOperationCondition.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE551CA8758D7E13A45F19B5 /* FormFieldOperationCondition.swift */; };
-		935D172E2B2909FF00937E31 /* OpportunitiesFilterData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935D17252B2909FF00937E31 /* OpportunitiesFilterData.swift */; };
 		935D172F2B2909FF00937E31 /* OpportunitiesFilterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935D17262B2909FF00937E31 /* OpportunitiesFilterViewModel.swift */; };
 		935D17302B2909FF00937E31 /* OpportunitiesFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935D17272B2909FF00937E31 /* OpportunitiesFilterView.swift */; };
 		935D17312B2909FF00937E31 /* OpportunitiesFilterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935D17282B2909FF00937E31 /* OpportunitiesFilterViewController.swift */; };
@@ -1670,7 +1669,6 @@
 		91AB765766DFA7231AB50615 /* OpportunitiesControllerGetFormSchemaByResourceIdOperationResponse.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OpportunitiesControllerGetFormSchemaByResourceIdOperationResponse.swift; sourceTree = "<group>"; };
 		9348B53B8C38D1EF775C8A98 /* PreferencesControllerDelete.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PreferencesControllerDelete.swift; sourceTree = "<group>"; };
 		934A876C17F31F18B336CA7A /* EditAppointmentBody.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EditAppointmentBody.swift; sourceTree = "<group>"; };
-		935D17252B2909FF00937E31 /* OpportunitiesFilterData.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesFilterData.swift; sourceTree = "<group>"; };
 		935D17262B2909FF00937E31 /* OpportunitiesFilterViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesFilterViewModel.swift; sourceTree = "<group>"; };
 		935D17272B2909FF00937E31 /* OpportunitiesFilterView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesFilterView.swift; sourceTree = "<group>"; };
 		935D17282B2909FF00937E31 /* OpportunitiesFilterViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpportunitiesFilterViewController.swift; sourceTree = "<group>"; };
@@ -2450,7 +2448,6 @@
 		935D17242B2909FF00937E31 /* OpportunitiesFilter */ = {
 			isa = PBXGroup;
 			children = (
-				935D17252B2909FF00937E31 /* OpportunitiesFilterData.swift */,
 				935D17262B2909FF00937E31 /* OpportunitiesFilterViewModel.swift */,
 				935D17272B2909FF00937E31 /* OpportunitiesFilterView.swift */,
 				935D17282B2909FF00937E31 /* OpportunitiesFilterViewController.swift */,
@@ -5008,7 +5005,6 @@
 				F246B8FC2B1660A6000C3EEB /* ResultState+Extensions.swift in Sources */,
 				935D17342B2909FF00937E31 /* OpportunitiesFilterScene.swift in Sources */,
 				935D17332B2909FF00937E31 /* OpportunitiesFilterRouter.swift in Sources */,
-				935D172E2B2909FF00937E31 /* OpportunitiesFilterData.swift in Sources */,
 				93B528782B2B776E000B2601 /* ISO8601DateTime.swift in Sources */,
 				935D172F2B2909FF00937E31 /* OpportunitiesFilterViewModel.swift in Sources */,
 				F265A6B82B2A06C700406C90 /* OpportunityCard.swift in Sources */,

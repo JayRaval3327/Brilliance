@@ -94,25 +94,11 @@ offline-outreach-form.field.time.title + Time + Title for offline outreach form 
 offline-outreach.navigationBar.leading.cancel + Cancel + Title for the navigation bar button that cancel offline outreach form
 offline-outreach.navigationBar.title + Offline Outreach + Title for offline outreach navigation bar
 offline-outreach.navigationBar.trailing.save + Add + Title for the save button in offline outreach navigation bar
-opportunities-filter-form.field.enddate.title + To + Placeholder for opportunities filter form end date field
-opportunities-filter-form.field.has-products.title + Has Products + Title for opportunities filter form status field
-opportunities-filter-form.field.startdate.title + From + Title for opportunities filter form start date field
-opportunities-filter-form.field.status.title + Status + Title for opportunities filter form status field
-opportunities-filter-form.field.type.title + Opportunity Type + Title for opportunities filter form type field
 opportunities-filter.form.navigationBar.leading.title + Cancel + The cancel button title of the navigation bar in the opportunity filter form page
 opportunities-filter.form.navigationBar.trailing.title + Done + The save button title of the navigation bar in the opportunity filter form page
 opportunities-filter.form.title + Filters + The title of the navigation bar in the opportunity form page
 opportunities-filter.toolbar.clear-filters.title + Clear Filters
 opportunities-filter.toolbar.matched-opportunities.title + %d Matches Found + The text to show in the opportunity list with the number of opportunities matching the criteria
-opportunities-has-products.all.title + All + Title for opportunities products all option
-opportunities-has-products.no.title + No + Title for opportunities products no option
-opportunities-has-products.yes.title + Yes + Title for opportunities products yes option
-opportunities-status.closed-lost.title + Closed Lost + Title for opportunities status closed lost option
-opportunities-status.closed-won.title + Closed Won + Title for opportunities status closed won option
-opportunities-status.intent-to-purchase.title + Intent to Purchase + Title for opportunities status intent to purchase option
-opportunities-type.general.title + General + Title for opportunities type general option
-opportunities-type.high-jewelery.title + High Jewelry + Title for opportunities type high jewelry option
-opportunities-type.l&e.title + L&E + Title for opportunities type l&e option
 opportunities.details.title + Opportunities Details + The navigation bar title for the opportunity details page
 opportunities.product.quantity + Quantity
 opportunities.product.sku + SKU + product details sku title
