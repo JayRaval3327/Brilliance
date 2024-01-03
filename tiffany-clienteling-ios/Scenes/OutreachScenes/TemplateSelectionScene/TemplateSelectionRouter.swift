@@ -35,6 +35,7 @@ protocol TemplateSelectionRouter {
                                     recipient: String?,
                                     template: Template?,
                                     reason: String,
+                                    languageCode: String?,
                                     validator: OutreachValidator?,
                                     onDone: @escaping OutreachResultClosure)
     // swiftlint:enable function_parameter_count
@@ -43,16 +44,16 @@ protocol TemplateSelectionRouter {
 final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewController>, TemplateSelectionRouter {
     
     enum Lables {
-        static let languageNavigationBartitle = MKLocalizedString("outreach.languages.navigationBar.title",
+        static let languageNavigationBartitle = MKLocalizedStringEnglishFallBack("outreach.languages.navigationBar.title",
                                                           comment: "Title for the 'Select language' screen in outreach")
         
-        static let reasonNavigationBarTitle = MKLocalizedString("outreach-selection.reason.navigation-bar.title",
+        static let reasonNavigationBarTitle = MKLocalizedStringEnglishFallBack("outreach-selection.reason.navigation-bar.title",
                                        comment: "Title shown in the navigation bar of the outreach selection screen")
         
-        static let languageDoneTitle = MKLocalizedString("outreach.languages.navigationBar.trailing.button.done.title",
+        static let languageDoneTitle = MKLocalizedStringEnglishFallBack("outreach.languages.navigationBar.trailing.button.done.title",
                                                      comment: "The text to show for the sort done button in client lists")
         
-        static let reasonDoneTitle = MKLocalizedString("outreach.reasons.navigationBar.trailing.button.done.title",
+        static let reasonDoneTitle = MKLocalizedStringEnglishFallBack("outreach.reasons.navigationBar.trailing.button.done.title",
                                                      comment: "The text to show for the sort done button in client lists")
     }
     
@@ -82,6 +83,7 @@ final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewControll
                                     recipient: String?,
                                     template: Template?,
                                     reason: String,
+                                    languageCode: String?,
                                     validator: OutreachValidator?,
                                     onDone: @escaping OutreachResultClosure) {
         let controller = self.factory.createViewController(OutreachMessageFormScene(outreachType: outreachType,
@@ -90,6 +92,7 @@ final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewControll
                                                                                     recipient: recipient,
                                                                                     template: template,
                                                                                     reason: reason,
+                                                                                    languageCode: languageCode,
                                                                                     validator: validator,
                                                                                     onDone: onDone))
         self.push(controller)

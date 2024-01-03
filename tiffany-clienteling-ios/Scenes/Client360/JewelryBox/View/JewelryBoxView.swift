@@ -23,7 +23,6 @@ extension NumberFormatter {
     }
 }
 
-
 struct JewelryBoxView: View {
     @ObservedObject private var viewModel: JewelryBoxViewModel
 

@@ -41,17 +41,12 @@ extension NetworkAdapter: Client360Adapter {
     }
 
     func getAvailableTimelineActions(clientId: String) -> AnyPublisher<Result<[ContextualAction], ErrorDisplayable>, Error> {
-        return self.networking.clientsControllerFindTimelineActionsOneV2(clientId: clientId)
-            .unwrapDefaultSuccessResponse()
-            .mapToResultViewModel { actions in
-                return actions.actions.map {
-                    .createTimelineClientEventAction(
-                        clientID: clientId,
-                        eventType: TimelineClientEventType(id: TimelineEventType(action: $0.type).rawValue,
-                                                           title: MKLocalizedString($0.translationKey,
-                                                                                    comment: "The timeline event action.")))
-                }
-            }
+        let actions: [MenuAction] = [
+            .offlineOutreach(clientID: clientId)
+        ]
+        return Just(.success(actions))
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
     }
 
     func createDynamicView(clientID: String) -> AnyPublisher<DynamicViewDisplayable, Error> {
@@ -429,8 +424,7 @@ extension JSON {
         static let pathKey = "path"
     }
     func getErrorMessage() -> String? {
-        guard let errors = self.dictionaryValue[Constants.errorsKey],
-              let error = errors.arrayValue.first,
+        guard let error = self.dictionaryValue[Constants.errorsKey]?.arrayValue.first,
               let message = error.dictionaryValue[Constants.messageKey]?.string else {
             return nil
         }

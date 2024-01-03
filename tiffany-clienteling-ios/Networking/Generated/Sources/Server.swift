@@ -2,7 +2,7 @@
 /// IF YOU EDIT THIS FILE, THE MOST LIKELY SCENARIO IS THAT
 /// YOUR CHANGES WILL BE OVERRIDDEN NEXT TIME THE FILE IS GENERATED.
 ///
-/// Copyright © 2023 LVMH. All rights reserved.
+/// Copyright © 2024 LVMH. All rights reserved.
 ///
 /// Clienteling APIs
 /// Clienteling APIs.
@@ -39,5 +39,5 @@ extension Server {
     /// Staging server
     static let staging = Server(url: URL(string: "https://qa-brilliance.tiffany.com")!)
     /// Production server
-    static let production = Server(url: URL(string: "https://brilliance.tiffany.com")!)
+    static let production = Server(url: URL(string: "https://apis.lvmh.clienteling.lvmhda.com")!)
 }

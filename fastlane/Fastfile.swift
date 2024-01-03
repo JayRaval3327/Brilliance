@@ -339,7 +339,7 @@ class Fastfile: LaneFile {
             scheme: "Dev",
             devices: .userDefined(["iPhone 14", "iPhone 15"]),
             prelaunchSimulator: .userDefined(true),
-            testplan: "Brilliance Dev",
+            testplan: "Brilliance Dev CI",
             clean: true
         )
     }

@@ -102,7 +102,7 @@ struct OpportunityRecentlySearchedView: View {
     }
 }
 
-fileprivate struct OpportunitySearchItemView: View {
+private struct OpportunitySearchItemView: View {
     @ObservedObject private var opportunity: Opportunity
     private let onActionTapped: (ActionType) -> Void
     init(opportunity: Opportunity, onActionTapped: @escaping (ActionType) -> Void) {

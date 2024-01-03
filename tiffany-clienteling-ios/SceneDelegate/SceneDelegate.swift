@@ -107,7 +107,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         registry.registerScene { (descriptor: TemplateSelectionRouteDescriptor) in
             return TemplateSelectionScene(outreachFlowItem: descriptor.outreachFlowItem,
                                           assetURLs: descriptor.assetURLs,
-                                          getTemplates: descriptor.getTemplates,
+//                                          getTemplates: descriptor.getTemplates,
                                           onDone: descriptor.onDone,
                                           onCancel: descriptor.onCancel)
         }
