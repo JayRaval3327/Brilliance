@@ -17,7 +17,7 @@ func MKLocalizedStringEnglishFallBack(_ key: String, defaultValue: String? = nil
 private func englishLocalized(_ key: String, defaultValue: String? = nil, comment: String) -> String {
      // 1. Find out if the dynamic bundle is available and it has the translation we're looking for
     if let bundle = Bundle.englishLocalization {
-        var translatedString = NSLocalizedString(key, bundle: bundle, value: defaultValue ?? "", comment: comment)
+        let translatedString = NSLocalizedString(key, bundle: bundle, value: defaultValue ?? "", comment: comment)
         // 2. If the translated string from the dynamic bundle is == key then we don't have a translation for this key
         if translatedString == key {
             // 3. Try to translate from the app's bundle

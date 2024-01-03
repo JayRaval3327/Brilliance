@@ -76,25 +76,31 @@ notes-and-preferences.form.navigation-bar.cancel.title + Cancel + Cancel button 
 notes-and-preferences.form.navigation-bar.title + Edit Preference + Title shown in the navigation bar of the notes and preferences form screen
 notes-and-preferences.form.navigation-bar.trailing.save + Save + The title of the save button when creating/editing a preferences
 notes-and-preferences.sections.buttons.add-preference.title + Add New + The text of the button to add a new preferences
-opportunities-filter-form.field.enddate.title + To + Placeholder for opportunities filter form end date field
-opportunities-filter-form.field.has-products.title + Has Products + Title for opportunities filter form status field
-opportunities-filter-form.field.startdate.title + From + Title for opportunities filter form start date field
-opportunities-filter-form.field.status.title + Status + Title for opportunities filter form status field
-opportunities-filter-form.field.type.title + Opportunity Type + Title for opportunities filter form type field
+offline-outreach-form.advisor-picker.note.subtitle + Select the CA that handled this outreach + This text will gives information the fact that the list shows available advisors
+offline-outreach-form.advisor-picker.note.title + Members + This text will gives information about the advisor that made the outreach
+offline-outreach-form.field.advisor.placeholder + Select CA + Placeholder for offline outreach form advisor field
+offline-outreach-form.field.advisor.title + Assigned CA + Title for offline outreach form advisor field
+offline-outreach-form.field.channel.placeholder + Select Channel + Placeholder for offline outreach form channel field
+offline-outreach-form.field.channel.title + Channel + Title for offline outreach form channel field
+offline-outreach-form.field.date.placeholder + Date + Placeholder for offline outreach form date field
+offline-outreach-form.field.date.title + Select Date + Title for offline outreach form date field
+offline-outreach-form.field.notes.placeholder + Write Your Comment Here + Placeholder for offline outreach form notes field
+offline-outreach-form.field.notes.title + Notes + Title for offline outreach form notes field
+offline-outreach-form.field.reason.placeholder + Subject + Placeholder for offline outreach form reason field
+offline-outreach-form.field.reason.title + Reason + Title for offline outreach form reason field
+offline-outreach-form.field.subject.placeholder + Enter subject + Placeholder for offline outreach form subject field
+offline-outreach-form.field.subject.title + Subject + Title for offline outreach form subject field
+offline-outreach-form.field.time.placeholder + Select Time + Placeholder for offline outreach form time field
+offline-outreach-form.field.time.title + Time + Title for offline outreach form time field
+offline-outreach.menu-action.title + Offline Outreach + The title for the create offline outreach button
+offline-outreach.navigationBar.leading.cancel + Cancel + Title for the navigation bar button that cancel offline outreach form
+offline-outreach.navigationBar.title + Offline Outreach + Title for offline outreach navigation bar
+offline-outreach.navigationBar.trailing.save + Add + Title for the save button in offline outreach navigation bar
 opportunities-filter.form.navigationBar.leading.title + Cancel + The cancel button title of the navigation bar in the opportunity filter form page
 opportunities-filter.form.navigationBar.trailing.title + Done + The save button title of the navigation bar in the opportunity filter form page
 opportunities-filter.form.title + Filters + The title of the navigation bar in the opportunity form page
 opportunities-filter.toolbar.clear-filters.title + Clear Filters
 opportunities-filter.toolbar.matched-opportunities.title + %d Matches Found + The text to show in the opportunity list with the number of opportunities matching the criteria
-opportunities-has-products.all.title + All + Title for opportunities products all option
-opportunities-has-products.no.title + No + Title for opportunities products no option
-opportunities-has-products.yes.title + Yes + Title for opportunities products yes option
-opportunities-status.closed-lost.title + Closed Lost + Title for opportunities status closed lost option
-opportunities-status.closed-won.title + Closed Won + Title for opportunities status closed won option
-opportunities-status.intent-to-purchase.title + Intent to Purchase + Title for opportunities status intent to purchase option
-opportunities-type.general.title + General + Title for opportunities type general option
-opportunities-type.high-jewelery.title + High Jewelry + Title for opportunities type high jewelry option
-opportunities-type.l&e.title + L&E + Title for opportunities type l&e option
 opportunities.details.title + Opportunities Details + The navigation bar title for the opportunity details page
 opportunities.product.quantity + Quantity
 opportunities.product.sku + SKU + product details sku title
@@ -106,11 +112,11 @@ opportunities.search.recently-searched.alert.clear-confirmation.message + Are yo
 opportunities.search.recently-searched.alert.clear-confirmation.title + Clear search history? + The title for the alert when clearing recent opportunity searches
 opportunities.search.recently-searched.help.body + You can search an opportunity using its name or its related SKU. + The help text body in the recently searched clients view
 opportunities.search.recently-searched.title + Recently Viewed + The title in the recently searched view
+opportunities.sort.done.title + Done + The text to show for the sort done button in client lists
 opportunities.title + Opportunities + The title of the opportunities navigation title
 opportunities.toolbar.filter.title + Filter + The text to show for the filter button in opportunity list
 opportunities.toolbar.matched-opportunities.title + %d Matched + The text to show in the opportunity list with the number of opportunities matching the criteria
 opportunities.toolbar.sort.title + Sort
-opportunity.client.label + Client + The label for the client name in the opportunity item
 opportunity.empty.button.title + Add opportunity + The title of the button when the empty view is shown in a list
 opportunity.empty.subtitle + Opportunities will appear here when you add them to this client + The subtitle to show for empty attribute items in opportunity screen
 opportunity.empty.title + No opportunity + The title to show for empty attribute items in opportunity screen
@@ -155,10 +161,12 @@ outreach.asset-selection.navigationBar.leading.title + Cancel + Title for the na
 outreach.asset-selection.navigationBar.title + 3 of 3 + Title for the screen where the user selects assets
 outreach.asset-selection.navigationBar.trailing.title + Next + Title for the navigation bar button that moves from asset selection to instructions page
 outreach.asset-selection.navigationBar.trailing.title.finish + Send + Title for the navigation bar button that moves from asset selection to sending a message
+outreach.languages.navigationBar.trailing.button.done.title + Done + The text to show for the sort done button in client lists
 outreach.message.form.navigationBar.title + 2 of 3 + Title for the outreach message form scene
 outreach.message.heading.subtitle + Please ensure your message is polite + The heading title to show above the message form view
 outreach.message.heading.title + Write your message + The heading title to show above the message form view
 outreach.navigationBar.trailing.title + Next + Button for navigation bar in outreach 'Next'
+outreach.reasons.navigationBar.trailing.button.done.title + Done + The text to show for the sort done button in client lists
 outreach.reasons.placeholder + Select Reason + The place holder of the select reason instruction text
 outreach.template-selection.heading.subtitle + Using a template is optional + The heading subtitle to show above the page
 outreach.template-selection.heading.title + Select Template + The heading title to show above the page
@@ -171,7 +179,11 @@ preference.edit.button.delete + Delete Preference + Title of the delete list but
 product-details.navigationBar.trailing.add.title + Add + The add button title of the product details page when viewing a product of an opportunity
 product-details.title + Product Details + The title of the product details page when viewing a product of an opportunity
 product.sku.search.fail + Product Not Found + Text to show when the sku search fails
+sort.alphabetical.ascending.title + %@ (A to Z) + Alphabetical Sort ascending title
+sort.alphabetical.descending.title + %@ (Z to A) + Alphabetical Sort descending title
 sort.ascending.title + %@ (Low to High) + Sort ascending title
+sort.date.ascending.title + %@ (Oldest to Newest) + Date Sort ascending title
+sort.date.descending.title + %@ (Newest to Oldest) + Date Sort descending title
 sort.descending.title + %@ (High to Low) + Sort descending title
 tab.opportunities.title + Opportunities + The title of the opportunities tab
 theme.appearance.dark + Dark + Dark mode title

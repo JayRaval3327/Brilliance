@@ -37,10 +37,22 @@ final class OutreachMessageViewModelTests: XCTestCase {
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.
+        if isRunningCI() {
+            MaisonKitUser.currentLoggedInUser = User(id: "1",
+                                                     email: "1",
+                                                     name: "1",
+                                                     role: nil,
+                                                     store: nil,
+                                                     contact: nil,
+                                                     displayFields: nil)
+        }
     }
 
     override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
+        if isRunningCI() {
+            // Put teardown code here. This method is called after the invocation of each test method in the class.
+            MaisonKitUser.currentLoggedInUser = nil
+        }
     }
     
     func testWhenSelectedLanguageAndSelectedReason_withoutAssets_AdapterGetsTheRightValues() {

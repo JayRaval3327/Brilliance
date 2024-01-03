@@ -34,6 +34,8 @@
 "asset-selection.header.subtitle" = "Add some optional imagery to your message";
 /* Header title for the asset selection view */
 "asset-selection.header.title" = "Add Asset";
+/* The title of extra assets amount in assets group block */
+"assets-group.extra-assets-amount.title" = "assets-group.extra-assets-amount.title";
 /* Title of the create dynamic list button */
 "client-list.create-dynamic-list.button.title" = "client-list.create-dynamic-list.button.title";
 /* Title of the create list button */
@@ -186,16 +188,46 @@
 "notes-and-preferences.form.navigation-bar.trailing.save" = "Save";
 /* The text of the button to add a new preferences */
 "notes-and-preferences.sections.buttons.add-preference.title" = "Add New";
-/* Placeholder for opportunities filter form end date field */
-"opportunities-filter-form.field.enddate.title" = "To";
-/* Title for opportunities filter form status field */
-"opportunities-filter-form.field.has-products.title" = "Has Products";
-/* Title for opportunities filter form start date field */
-"opportunities-filter-form.field.startdate.title" = "From";
-/* Title for opportunities filter form status field */
-"opportunities-filter-form.field.status.title" = "Status";
-/* Title for opportunities filter form type field */
-"opportunities-filter-form.field.type.title" = "Opportunity Type";
+/* This text will gives information the fact that the list shows available advisors */
+"offline-outreach-form.advisor-picker.note.subtitle" = "Select the CA that handled this outreach";
+/* This text will gives information about the advisor that made the outreach */
+"offline-outreach-form.advisor-picker.note.title" = "Members";
+/* Placeholder for offline outreach form advisor field */
+"offline-outreach-form.field.advisor.placeholder" = "Select CA";
+/* Title for offline outreach form advisor field */
+"offline-outreach-form.field.advisor.title" = "Assigned CA";
+/* Placeholder for offline outreach form channel field */
+"offline-outreach-form.field.channel.placeholder" = "Select Channel";
+/* Title for offline outreach form channel field */
+"offline-outreach-form.field.channel.title" = "Channel";
+/* Placeholder for offline outreach form date field */
+"offline-outreach-form.field.date.placeholder" = "Date";
+/* Title for offline outreach form date field */
+"offline-outreach-form.field.date.title" = "Select Date";
+/* Placeholder for offline outreach form notes field */
+"offline-outreach-form.field.notes.placeholder" = "Write Your Comment Here";
+/* Title for offline outreach form notes field */
+"offline-outreach-form.field.notes.title" = "Notes";
+/* Placeholder for offline outreach form reason field */
+"offline-outreach-form.field.reason.placeholder" = "Subject";
+/* Title for offline outreach form reason field */
+"offline-outreach-form.field.reason.title" = "Reason";
+/* Placeholder for offline outreach form subject field */
+"offline-outreach-form.field.subject.placeholder" = "Enter subject";
+/* Title for offline outreach form subject field */
+"offline-outreach-form.field.subject.title" = "Subject";
+/* Placeholder for offline outreach form time field */
+"offline-outreach-form.field.time.placeholder" = "Select Time";
+/* Title for offline outreach form time field */
+"offline-outreach-form.field.time.title" = "Time";
+/* The title for the create offline outreach button */
+"offline-outreach.menu-action.title" = "Offline Outreach";
+/* Title for the navigation bar button that cancel offline outreach form */
+"offline-outreach.navigationBar.leading.cancel" = "Cancel";
+/* Title for offline outreach navigation bar */
+"offline-outreach.navigationBar.title" = "Offline Outreach";
+/* Title for the save button in offline outreach navigation bar */
+"offline-outreach.navigationBar.trailing.save" = "Add";
 /* The cancel button title of the navigation bar in the opportunity filter form page */
 "opportunities-filter.form.navigationBar.leading.title" = "Cancel";
 /* The save button title of the navigation bar in the opportunity filter form page */
@@ -206,24 +238,6 @@
 
 /* The text to show in the opportunity list with the number of opportunities matching the criteria */
 "opportunities-filter.toolbar.matched-opportunities.title" = "%d Matches Found";
-/* Title for opportunities products all option */
-"opportunities-has-products.all.title" = "All";
-/* Title for opportunities products no option */
-"opportunities-has-products.no.title" = "No";
-/* Title for opportunities products yes option */
-"opportunities-has-products.yes.title" = "Yes";
-/* Title for opportunities status closed lost option */
-"opportunities-status.closed-lost.title" = "Closed Lost";
-/* Title for opportunities status closed won option */
-"opportunities-status.closed-won.title" = "Closed Won";
-/* Title for opportunities status intent to purchase option */
-"opportunities-status.intent-to-purchase.title" = "Intent to Purchase";
-/* Title for opportunities type general option */
-"opportunities-type.general.title" = "General";
-/* Title for opportunities type high jewelry option */
-"opportunities-type.high-jewelery.title" = "High Jewelry";
-/* Title for opportunities type l&e option */
-"opportunities-type.l&e.title" = "L&E";
 /* The navigation bar title for the opportunity details page */
 "opportunities.details.title" = "Opportunities Details";
 "opportunities.product.quantity" = "Quantity";
@@ -256,8 +270,6 @@
 "opportunities.toolbar.matched-opportunities.title" = "%d Matched";
 "opportunities.toolbar.sort.title" = "Sort";
 
-/* The label for the client name in the opportunity item */
-"opportunity.client.label" = "Client";
 /* The title of the button when the empty view is shown in a list */
 "opportunity.empty.button.title" = "Add opportunity";
 /* The subtitle to show for empty attribute items in opportunity screen */
@@ -276,6 +288,8 @@
 "opportunity.form.navigationBar.trailing.save.title" = "Save";
 /* The title of the navigation bar in the opportunity form page */
 "opportunity.form.title" = "New Opportunity";
+/* the number of products text */
+"opportunity.item.products.count" = "opportunity.item.products.count";
 /* The title of the opportunities button in the client 360 menu */
 "opportunity.menu.client360.title" = "View Client Profile";
 /* The subtitle to show for empty attribute items in product details screen */
@@ -350,6 +364,8 @@
 "outreach.asset-selection.navigationBar.trailing.title.finish" = "Send";
 /* Title for the 'Select language' screen in outreach */
 "outreach.languages.navigationBar.title" = "outreach.languages.navigationBar.title";
+/* The text to show for the sort done button in client lists */
+"outreach.languages.navigationBar.trailing.button.done.title" = "Done";
 /* Title for the outreach message form scene */
 "outreach.message.form.navigationBar.title" = "2 of 3";
 /* The heading title to show above the message form view */
@@ -366,6 +382,8 @@
 "outreach.message.input.subject.title" = "outreach.message.input.subject.title";
 /* Button for navigation bar in outreach 'Next' */
 "outreach.navigationBar.trailing.title" = "Next";
+/* The text to show for the sort done button in client lists */
+"outreach.reasons.navigationBar.trailing.button.done.title" = "Done";
 /* The place holder of the select reason instruction text */
 "outreach.reasons.placeholder" = "Select Reason";
 /* A title to show above the email to tell the user they can edit it on the next step */
@@ -466,7 +484,3 @@
 "widgets.news.empty.subtitle" = "Here you will see the latest news";
 /* The title to show when there are no articles in the news widget */
 "widgets.news.empty.title" = "No news to show";
-
-"outreach.languages.navigationBar.trailing.button.done.title" = "Done";
-
-"outreach.reasons.navigationBar.trailing.button.done.title" = "Done";

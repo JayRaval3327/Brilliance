@@ -32,6 +32,9 @@
             reference = "container:Brilliance Dev.xctestplan"
             default = "YES">
          </TestPlanReference>
+         <TestPlanReference
+            reference = "container:tiffany-clienteling-iosTests/Brilliance Dev CI.xctestplan">
+         </TestPlanReference>
       </TestPlans>
       <Testables>
          <TestableReference

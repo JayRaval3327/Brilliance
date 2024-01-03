@@ -1,22 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites tests="7" failures="0">
-    <testsuite name="tiffany-clienteling-iosTests" tests="7" failures="0" skipped="0" time="0.008762001991271973">
+<testsuites tests="18" failures="0">
+    <testsuite name="tiffany-clienteling-iosTests" tests="18" failures="0" skipped="0" time="3.5849868059158325">
         <properties>
           <property name="Configuration" value="Configuration 1"/>
         </properties>
-        <testcase classname="OutreachAssetSelectionViewModelTests" name="testOnDoneReturnsTheRightSelectedAsset()" time="0.002667069435119629">
+        <testcase classname="JewelryBoxViewModelTests" name="testWhenSelectedFiltersAreNilThePurchasesAreEqualToOriginalData()" time="0.0055999755859375">
         </testcase>
-        <testcase classname="OutreachAssetSelectionViewModelTests" name="testWhenNoneSelectedReturnsEmptyArray()" time="0.0004140138626098633">
+        <testcase classname="JewelryBoxViewModelTests" name="testWhenSelectedFiltersHaveDateOutsideOfRangeThePurchasesAreEmpty()" time="0.0008080005645751953">
         </testcase>
-        <testcase classname="OutreachAssetSelectionViewModelTests" name="testWhenSelectedCheckboxReturnsEmptyArray()" time="0.000370025634765625">
+        <testcase classname="JewelryBoxViewModelTests" name="testWhenSelectedFiltersThePurchasesAreFilteredCorrectly()" time="0.0006669759750366211">
         </testcase>
-        <testcase classname="SMSOutreachComposerTests" name="testExample()" time="0.0002669095993041992">
+        <testcase classname="NotesAndPreferencesViewModelTests" name="testWhenChangingAPreferenceViewModelUpdates()" time="1.0137969255447388">
         </testcase>
-        <testcase classname="TemplateSelectionViewModelTests" name="testTemplateSelection_filtersAvailableTemplatesByOutreachEmailType()" time="0.003001093864440918">
+        <testcase classname="OpportunityProductsViewModelTests" name="testWhenChangingTheQuantityFromProductDetailsScreen_viewModelUpdatesAccordingly()" time="0.0023599863052368164">
         </testcase>
-        <testcase classname="TemplateSelectionViewModelTests" name="testTemplateSelection_filtersAvailableTemplatesByOutreachSmsType()" time="0.0004099607467651367">
+        <testcase classname="OpportunitySearchViewModelTests" name="testWhenSearchQueryIsEmpty_resultStateIsWaiting()" time="2.011412024497986">
         </testcase>
-        <testcase classname="TemplateSelectionViewModelTests" name="testTemplateSelection_whenUpdatingSelectedLanguage_filtersAvailableTemplates()" time="0.0016329288482666016">
+        <testcase classname="OpportunitySearchViewModelTests" name="testWhenSearchQueryIsInvalid_resultsEmpty()" time="0.5020109415054321">
+        </testcase>
+        <testcase classname="OutreachAssetSelectionViewModelTests" name="testOnDoneReturnsTheRightSelectedAsset()" time="0.003522038459777832">
+        </testcase>
+        <testcase classname="OutreachAssetSelectionViewModelTests" name="testWhenNoneSelectedReturnsEmptyArray()" time="0.0005110502243041992">
+        </testcase>
+        <testcase classname="OutreachAssetSelectionViewModelTests" name="testWhenSelectedCheckboxReturnsEmptyArray()" time="0.0005289316177368164">
+        </testcase>
+        <testcase classname="OutreachMessageViewModelTests" name="testWhenSelectedLanguageAndSelectedReason_withAssets_AdapterGetsTheRightValues()" time="0.02742600440979004">
+        </testcase>
+        <testcase classname="OutreachMessageViewModelTests" name="testWhenSelectedLanguageAndSelectedReason_withoutAssets_AdapterGetsTheRightValues()" time="0.005964994430541992">
+        </testcase>
+        <testcase classname="OutreachMessageViewModelTests" name="testWhenSMSAndSelectedLanguageAndSelectedReason_withAssets_AdapterGetsTheRightValues()" time="0.002588987350463867">
+        </testcase>
+        <testcase classname="OutreachMessageViewModelTests" name="testWhenSMSAndSelectedLanguageAndSelectedReason_withoutAssets_AdapterGetsTheRightValues()" time="0.0024939775466918945">
+        </testcase>
+        <testcase classname="SMSOutreachComposerTests" name="testExample()" time="0.00029909610748291016">
+        </testcase>
+        <testcase classname="TemplateSelectionViewModelTests" name="testTemplateSelection_filtersAvailableTemplatesByOutreachEmailType()" time="0.003942966461181641">
+        </testcase>
+        <testcase classname="TemplateSelectionViewModelTests" name="testTemplateSelection_filtersAvailableTemplatesByOutreachSmsType()" time="0.0004729032516479492">
+        </testcase>
+        <testcase classname="TemplateSelectionViewModelTests" name="testTemplateSelection_whenUpdatingSelectedLanguage_filtersAvailableTemplates()" time="0.0005810260772705078">
         </testcase>
     </testsuite>
 </testsuites>
