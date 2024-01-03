@@ -119,7 +119,8 @@ final class OpportunitySearchViewModel: ObservableObject {
     }
     
     private func buildNetworkRequestIfNecessary(text: String) -> PipelinePublisher {
-        // Decide if we want to make a request or not
+        // Decide if we want to make a request or not   
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         if text.count < Constants.minimumNumberOfCharacters {
             return Just(.waiting).eraseToAnyPublisher()
         } else {

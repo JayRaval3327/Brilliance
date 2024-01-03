@@ -3597,20 +3597,20 @@ extension ClientelingAPIsAPI {
 
     /// @summary Get list of advisors managed in user.
     /// @description Get list of advisors managed in user.
-    func usersControllerFindAdvisors() -> AnyPublisher<UsersControllerFindAdvisorsResponses, MoyaError> {
+    func usersControllerFindAdvisors() -> AnyPublisher<AdvisorsResponse, MoyaError> {
         let target = UsersControllerFindAdvisors()
         return self.buildRequest(for: target)
             .tryMap { response in
                 switch response.statusCode {
                 case 200:
-                    let val = try response.mkMap(UserInfoJSendSuccess.self, using: JSONDecoder.withISO8601Date)
-                    return .status200(val)
-                case 401:
-                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
-                    return .unauthorizedError(val)
-                case 500:
-                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
-                    return .jSendInternalServerError(val)
+                    let val = try response.mkMap(AdvisorsResponse.self, using: JSONDecoder.withISO8601Date)
+                    return val
+//                case 401:
+//                    let val = try response.mkMap(JSON.self, using: JSONDecoder.withISO8601Date)
+//                    return .unauthorizedError(val)
+//                case 500:
+//                    let val = try response.mkMap(JSendError.self, using: JSONDecoder.withISO8601Date)
+//                    return .jSendInternalServerError(val)
                 default:
                     throw MoyaError.statusCode(response)
                 }

@@ -28,3 +28,21 @@ extension ResultState {
         }
     }
 }
+extension ResultState {
+    func map<Out>(_ map: (T) -> Out) -> ResultState<Out, ErrorDisplayable> where E == ErrorDisplayable {
+        switch self {
+        case .found(let item):
+            return .found(map(item))
+        case .failed(let error):
+            return .failed(error)
+        case .loading(let item):
+            if let item {
+                return .loading(map(item))
+            } else {
+                return .loading(nil)
+            }
+        case .waiting:
+            return .waiting
+        }
+    }
+}

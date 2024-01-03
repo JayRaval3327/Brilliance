@@ -6,6 +6,10 @@
 
 import Foundation
 
+struct AdvisorsResponse: Codable {
+    let data: UserInfoJSendSuccessAdvisorsInfoPluginResponse
+}
+
 struct UserInfoJSendSuccessAdvisorsInfoPluginResponse: Codable, Equatable {
 
     let actionId: String
