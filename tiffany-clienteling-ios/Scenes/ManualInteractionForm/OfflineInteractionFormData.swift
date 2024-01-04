@@ -1,5 +1,5 @@
 //
-//  ManualInteractionFormData.swift
+//  OfflineInteractionFormData.swift
 //  tiffany-clienteling-ios
 //
 //  Created by Yona Harel on 03/01/2024.
@@ -8,7 +8,7 @@
 import Foundation
 import MaisonKit
 
-struct ManualInteractionFormData {
+struct OfflineInteractionFormData {
 
     enum FieldID {
         static let advisor = "advisor"
@@ -28,29 +28,29 @@ struct ManualInteractionFormData {
     var subject: String = ""
     var notes: String = ""
     
-    func getPage() -> GenericForm.Page<ManualInteractionFormData> {
-        let sections: [GenericForm.Section<ManualInteractionFormData>] = [
+    func getPage() -> GenericForm.Page<OfflineInteractionFormData> {
+        let sections: [GenericForm.Section<OfflineInteractionFormData>] = [
             .init(fields: [
                 .text(id: FieldID.subject, 
-                      title: ManualInteractionFormLabels.subjectFieldTitle,
-                      placeHolder: ManualInteractionFormLabels.subjectFieldPlaceholder, 
+                      title: OfflineInteractionFormLabels.subjectFieldTitle,
+                      placeHolder: OfflineInteractionFormLabels.subjectFieldPlaceholder, 
                       keyPath: \.subject),
                 self.getReasonField(options: []),
                 self.getAdvisorField(options: []),
                 .date(id: FieldID.date,
-                      title: ManualInteractionFormLabels.dateFieldTitle,
-                      placeholder: ManualInteractionFormLabels.dateFieldPlaceholder,
+                      title: OfflineInteractionFormLabels.dateFieldTitle,
+                      placeholder: OfflineInteractionFormLabels.dateFieldPlaceholder,
                       validator: .required,
                       keyPath: \.date),
                 .time(id: FieldID.time, 
-                      title: ManualInteractionFormLabels.timeFieldTitle,
-                      placeholder: ManualInteractionFormLabels.timeFieldPlaceholder,
+                      title: OfflineInteractionFormLabels.timeFieldTitle,
+                      placeholder: OfflineInteractionFormLabels.timeFieldPlaceholder,
                       validator: .required,
                       keyPath: \.time),
                 self.getChannelField(options: []),
                 .textArea(id: FieldID.notes,
-                          title: ManualInteractionFormLabels.notesFieldTitle,
-                          placeHolder: ManualInteractionFormLabels.notesFieldPlaceholder,
+                          title: OfflineInteractionFormLabels.notesFieldTitle,
+                          placeHolder: OfflineInteractionFormLabels.notesFieldPlaceholder,
                           keyPath: \.notes)
             ])
         ]
@@ -59,26 +59,26 @@ struct ManualInteractionFormData {
     }
     func getReasonField(options: [SelectionListItem]) -> GenericForm.Field<Self> {
         .inlineSingleSelection(id: FieldID.reason,
-                               title: ManualInteractionFormLabels.reasonFieldTitle,
+                               title: OfflineInteractionFormLabels.reasonFieldTitle,
                                items: options,
-                               placeholder: ManualInteractionFormLabels.reasonFieldPlaceholder,
+                               placeholder: OfflineInteractionFormLabels.reasonFieldPlaceholder,
                                keyPath: \.reason)
     }
     
     func getChannelField(options: [SelectionListItem]) -> GenericForm.Field<Self> {
         .inlineSingleSelection(id: FieldID.channel,
-                               title: ManualInteractionFormLabels.channelFieldTitle,
+                               title: OfflineInteractionFormLabels.channelFieldTitle,
                                items: options,
-                               placeholder: ManualInteractionFormLabels.channelFieldPlaceholder,
+                               placeholder: OfflineInteractionFormLabels.channelFieldPlaceholder,
                                keyPath: \.channel)
     }
     
     func getAdvisorField(options: [SelectedAvatar]) -> GenericForm.Field<Self> {
         .selectAvatar(id: FieldID.advisor,
-                      title: ManualInteractionFormLabels.advisorFieldTitle,
-                      placeholder: ManualInteractionFormLabels.advisorFieldPlaceholder,
-                      pickerNoteTitle: ManualInteractionFormLabels.advisorPickerNoteTitle,
-                      pickerNoteSubtitle: ManualInteractionFormLabels.advisorPickerNoteSubtitle,
+                      title: OfflineInteractionFormLabels.advisorFieldTitle,
+                      placeholder: OfflineInteractionFormLabels.advisorFieldPlaceholder,
+                      pickerNoteTitle: OfflineInteractionFormLabels.advisorPickerNoteTitle,
+                      pickerNoteSubtitle: OfflineInteractionFormLabels.advisorPickerNoteSubtitle,
                       stylistSection: "clients/profile",
                       options: options,
                       validator: .required,
