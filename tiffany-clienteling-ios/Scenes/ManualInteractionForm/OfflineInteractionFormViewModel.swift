@@ -19,6 +19,7 @@ final class OfflineInteractionFormViewModel: GenericForm.ViewModel<OfflineIntera
     private let router: GenericFormRouter
     private let clientID: String
     private let onDone: (_ didCreate: Bool) -> Void
+
     init(clientID: String, router: GenericFormRouter, onDone: @escaping (_ didCreate: Bool) -> Void) {
         self.router = router
         self.clientID = clientID
@@ -81,25 +82,19 @@ final class OfflineInteractionFormViewModel: GenericForm.ViewModel<OfflineIntera
     }
     
     private func fetchAdvisorOptions() {
-//        self.advisorOptions = .loading(nil)
-//        self.adapter.getAvailableAdvisors()
-//            .tryMap { items in
-//                if items.value?.options.isEmpty == true {
-//                    throw ErrorDisplayable.emptyResult
-//                }
-//                return items
-//            }
-//            .map(ResultState.fromResult)
-//            .catch { error in
-//                return Just(.failed(ErrorDisplayable(error)))
-//            }
-//            .assign(to: &self.$advisorOptions)
-        
-        Task { @MainActor in
-            self.advisorOptions = .loading(nil)
-            let publisher = self.adapter.getAvailableAdvisors()
-            self.advisorOptions = await .fromAsyncPublisher(publisher)
-        }
+        self.advisorOptions = .loading(nil)
+        self.adapter.getAvailableAdvisors()
+            .tryMap { items in
+                if items.value?.options.isEmpty == true {
+                    throw ErrorDisplayable.emptyResult
+                }
+                return items
+            }
+            .map(ResultState.fromResult)
+            .catch { error in
+                return Just(.failed(ErrorDisplayable(error)))
+            }
+            .assign(to: &self.$advisorOptions)
     }
     
     private func observeAdvisorsPublisher() {
