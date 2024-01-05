@@ -221,7 +221,7 @@
 /* Title for offline outreach form time field */
 "offline-outreach-form.field.time.title" = "Time";
 /* The title for the create offline outreach button */
-"offline-outreach.menu-action.title" = "Offline Outreach";
+"offline-outreach.menu-action.title" = "Log Offline Outreach";
 /* Title for the navigation bar button that cancel offline outreach form */
 "offline-outreach.navigationBar.leading.cancel" = "Cancel";
 /* Title for offline outreach navigation bar */
