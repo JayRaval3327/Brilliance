@@ -6,7 +6,7 @@
 //
 
 import Foundation
-enum ManualInteractionFormLabels {
+enum OfflineInteractionFormLabels {
     static let subjectFieldTitle = MKLocalizedStringEnglishFallBack("offline-outreach-form.field.subject.title",
                                                                    comment: "Title for offline outreach form subject field")
     static let subjectFieldPlaceholder = MKLocalizedStringEnglishFallBack("offline-outreach-form.field.subject.placeholder",

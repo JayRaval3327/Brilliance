@@ -1,5 +1,5 @@
 // 
-//  ManualInteractionFormViewController.swift
+//  OfflineInteractionViewController.swift
 //  tiffany-clienteling-ios
 //
 //  Created by Yona Harel on 02/01/2024.
@@ -10,7 +10,7 @@ import StylableSwiftUI
 import MaisonKit
 import Combine
 
-final class ManualInteractionFormViewController: StylableViewController<GenericForm.FormView<ManualInteractionFormData>> {
+final class OfflineInteractionViewController: StylableViewController<GenericForm.FormView<OfflineInteractionFormData>> {
 
     private enum Labels {
         static let title = MKLocalizedStringEnglishFallBack("offline-outreach.navigationBar.title",
@@ -23,7 +23,7 @@ final class ManualInteractionFormViewController: StylableViewController<GenericF
     
     private var cancellables = Set<AnyCancellable>()
     
-    var viewModel: ManualInteractionFormViewModel! {
+    var viewModel: OfflineInteractionFormViewModel! {
         didSet {
             self.childView = GenericForm.FormView(viewModel: self.viewModel)
         }

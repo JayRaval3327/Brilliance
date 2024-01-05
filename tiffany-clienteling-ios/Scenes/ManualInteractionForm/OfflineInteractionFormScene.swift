@@ -1,23 +1,23 @@
 // 
-//  ManualInteractionFormScene.swift
+//  OfflineInteractionFormScene.swift
 //  tiffany-clienteling-ios
 //
 //  Created by Yona Harel on 02/01/2024.
 //
 import MaisonKit
 
-struct ManualInteractionFormScene: Scene {
+struct OfflineInteractionFormScene: Scene {
     let clientID: String
     let onDone: (UIViewController, _ didCreate: Bool) -> Void
     
-    func createViewController() -> ManualInteractionFormViewController {
-        return ManualInteractionFormViewController()
+    func createViewController() -> OfflineInteractionViewController {
+        return OfflineInteractionViewController()
     }
 
-    func configure(controller: ManualInteractionFormViewController,
+    func configure(controller: OfflineInteractionViewController,
                    using factory: SceneFactory) {
         let router = DefaultGenericFormRouter(controller: controller, factory: factory)
-        let viewModel = ManualInteractionFormViewModel(clientID: self.clientID, router: router) { [weak controller] didCreate in
+        let viewModel = OfflineInteractionFormViewModel(clientID: self.clientID, router: router) { [weak controller] didCreate in
             guard let controller else { return }
             self.onDone(controller, didCreate)
         }
@@ -35,7 +35,7 @@ extension MenuAction {
                           localizedTitle: Labels.menuActionTitle,
                           preferredPresentationStyle: .modal,
                           sceneFactory: { handler in
-            return ManualInteractionFormScene(clientID: clientID) { controller, didCreate in
+            return OfflineInteractionFormScene(clientID: clientID) { controller, didCreate in
                 handler.onDone?(controller)
                 onDone?(didCreate)
             }
