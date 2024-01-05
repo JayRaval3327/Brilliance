@@ -201,9 +201,9 @@
 /* Title for offline outreach form channel field */
 "offline-outreach-form.field.channel.title" = "Channel";
 /* Placeholder for offline outreach form date field */
-"offline-outreach-form.field.date.placeholder" = "Date";
+"offline-outreach-form.field.date.placeholder" = "Select Date";
 /* Title for offline outreach form date field */
-"offline-outreach-form.field.date.title" = "Select Date";
+"offline-outreach-form.field.date.title" = "Date";
 /* Placeholder for offline outreach form notes field */
 "offline-outreach-form.field.notes.placeholder" = "Write Your Comment Here";
 /* Title for offline outreach form notes field */
@@ -221,7 +221,7 @@
 /* Title for offline outreach form time field */
 "offline-outreach-form.field.time.title" = "Time";
 /* The title for the create offline outreach button */
-"offline-outreach.menu-action.title" = "Offline Outreach";
+"offline-outreach.menu-action.title" = "Log Offline Outreach";
 /* Title for the navigation bar button that cancel offline outreach form */
 "offline-outreach.navigationBar.leading.cancel" = "Cancel";
 /* Title for offline outreach navigation bar */

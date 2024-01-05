@@ -31,12 +31,12 @@ struct OfflineInteractionFormData {
     func getPage() -> GenericForm.Page<OfflineInteractionFormData> {
         let sections: [GenericForm.Section<OfflineInteractionFormData>] = [
             .init(fields: [
-                .text(id: FieldID.subject, 
+                self.getAdvisorField(options: []),
+                .text(id: FieldID.subject,
                       title: OfflineInteractionFormLabels.subjectFieldTitle,
-                      placeHolder: OfflineInteractionFormLabels.subjectFieldPlaceholder, 
+                      placeHolder: OfflineInteractionFormLabels.subjectFieldPlaceholder,
                       keyPath: \.subject),
                 self.getReasonField(options: []),
-                self.getAdvisorField(options: []),
                 .date(id: FieldID.date,
                       title: OfflineInteractionFormLabels.dateFieldTitle,
                       placeholder: OfflineInteractionFormLabels.dateFieldPlaceholder,
@@ -70,6 +70,7 @@ struct OfflineInteractionFormData {
                                title: OfflineInteractionFormLabels.channelFieldTitle,
                                items: options,
                                placeholder: OfflineInteractionFormLabels.channelFieldPlaceholder,
+                               validator: .required,
                                keyPath: \.channel)
     }
     
