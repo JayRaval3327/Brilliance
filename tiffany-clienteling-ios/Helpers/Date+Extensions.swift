@@ -25,3 +25,15 @@ extension Date {
         return dayAfter.month != month
     }
 }
+
+extension Date {
+    static func dateTime(date: Date, time: Date, calendar: Calendar = .current) -> Date? {
+        let dateComponents = calendar.dateComponents([.day, .month, .year], from: date)
+        let timeComponents = calendar.dateComponents([.minute, .hour], from: time)
+        return calendar.date(from: DateComponents(year: dateComponents.year,
+                                                  month: dateComponents.month,
+                                                  day: dateComponents.day,
+                                                  hour: timeComponents.hour,
+                                                  minute: timeComponents.minute))
+    }
+}

@@ -122,7 +122,7 @@ final class OpportunitySearchViewModel: ObservableObject {
         // Decide if we want to make a request or not   
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         if text.count < Constants.minimumNumberOfCharacters {
-            return Just(.found([])).eraseToAnyPublisher()
+            return Just(.waiting).eraseToAnyPublisher()
         } else {
             return self.adapter.searchOpportunities(searchText: text)
                 .mapErrorToResult { .failure(ErrorDisplayable($0)) }

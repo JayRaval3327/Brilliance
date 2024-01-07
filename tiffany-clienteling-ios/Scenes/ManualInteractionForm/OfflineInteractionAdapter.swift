@@ -35,11 +35,15 @@ extension NetworkAdapter: OfflineInteractionAdapter {
     }
     
     func getChannels(clientID: String) -> AnyPublisher<Result<FieldOptions<SelectionListItem>, ErrorDisplayable>, Error> {
-        return self.networking.clientsControllerFindOutreachOne(clientId: clientID, channels: [])
-            .unwrapDefaultSuccessResponse()
-            .mapToResultViewModel { response in
-                return .init(options: response.data.result.channels.map { .init(id: $0.type.rawValue, title: $0.type.rawValue )})
-            }
+//        return self.networking.clientsControllerFindOutreachOne(clientId: clientID, channels: [])
+//            .unwrapDefaultSuccessResponse()
+//            .mapToResultViewModel { response in
+//                return .init(options: response.data.result.channels.map { .init(id: $0.type.rawValue, title: $0.type.rawValue )})
+//            }
+        let channels = StandardInteractionChannel.allCases.map { SelectionListItem(id: $0.rawValue, title: $0.rawValue) }
+        return Just(.success(FieldOptions(options: channels)))
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
     }
     func createOutreach(data: OfflineOutreachDisplayable) -> Future<Void, ErrorDisplayable> {
         guard let interaction = CreateStandardInteraction(data: data) else {
@@ -57,15 +61,10 @@ extension NetworkAdapter: OfflineInteractionAdapter {
 
 extension CreateStandardInteraction {
     init?(data: OfflineOutreachDisplayable) {
-        guard let channel = StandardInteractionChannel(rawValue: data.channel.id) else { return nil }
-        let calendar = Calendar.current
-        let dateComponents = calendar.dateComponents([.day, .month, .year], from: data.date.date)
-        let timeComponents = calendar.dateComponents([.minute, .hour], from: data.time.date)
-        guard let creationDate = calendar.date(from: DateComponents(year: dateComponents.year,
-                                                                    month: dateComponents.month,
-                                                                    day: dateComponents.day,
-                                                                    hour: timeComponents.hour,
-                                                                    minute: timeComponents.minute)) else { return nil}
+        guard let channel = StandardInteractionChannel(rawValue: data.channel.id),
+              let creationDate = Date.dateTime(date: data.date.date, time: data.time.date) else {
+            return nil
+        }
         self.init(advisorId: data.advisor?.id,
                   channel: channel,
                   clientId: data.clientID,

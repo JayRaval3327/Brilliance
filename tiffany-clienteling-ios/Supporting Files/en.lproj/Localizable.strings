@@ -209,7 +209,7 @@
 /* Title for offline outreach form notes field */
 "offline-outreach-form.field.notes.title" = "Notes";
 /* Placeholder for offline outreach form reason field */
-"offline-outreach-form.field.reason.placeholder" = "Subject";
+"offline-outreach-form.field.reason.placeholder" = "Select a reason";
 /* Title for offline outreach form reason field */
 "offline-outreach-form.field.reason.title" = "Reason";
 /* Placeholder for offline outreach form subject field */
