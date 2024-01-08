@@ -15,12 +15,15 @@ typealias MetricPath = String
 final class FirebaseNetworkLogger: PluginType {
     private var metrics: [MetricPath: HTTPMetric] = [:]
     private let concurrentQueue = DispatchQueue(label: "firebase metrics logger", attributes: .concurrent)
+
     func didReceive(_ result: Result<Response, MoyaError>, target: TargetType) {
-        guard let metric = self.metrics[target.path] else { return }
-        if let response = result.value {
-            metric.responseCode = response.statusCode
+        self.concurrentQueue.sync {
+            guard let metric = self.metrics[target.path] else { return }
+            if let response = result.value {
+                metric.responseCode = response.statusCode
+            }
+            metric.stop()
         }
-        metric.stop()
     }
     
     func willSend(_ request: RequestType, target: TargetType) {
