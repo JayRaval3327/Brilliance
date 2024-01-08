@@ -26,13 +26,17 @@ final class MaisonKitNetworking: ClientelingAPIsAPI {
         return [
             LoggerPlugin(options: [
                 .outputHeaders,
-                .outputBody(prettyPrint: true, pastable: true),
-            ])
+                .outputBody(prettyPrint: true, pastable: true)
+            ]),
+            FirebaseNetworkLogger()
+            
             // Comment this out if you want to get CURL requests for debugging
             // NetworkLoggerPlugin(configuration: NetworkLoggerPlugin.Configuration(logOptions: .formatRequestAscURL))
         ]
 #else
-        return []
+        return [ 
+            FirebaseNetworkLogger()
+        ]
 #endif
     }
 

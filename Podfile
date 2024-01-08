@@ -12,6 +12,7 @@ def default_pods
   pod 'Firebase/Messaging' # We use push notification
   pod 'Firebase/RemoteConfig' # Backend for feature flags
   pod 'Firebase/Crashlytics' # We track the app crashes on firebase crashlytics
+  pod 'Firebase/Performance'
   pod 'Moya/Combine', :git => 'https://github.com/lvmh-clienteling/moya.git', :branch => 'master' # Auto-generating networking uses Moya
   pod 'LVMHMoyaPlugins'
 end

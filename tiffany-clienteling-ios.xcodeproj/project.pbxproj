@@ -1075,6 +1075,7 @@
 		F2CC81D12A2F51AE0030DC17 /* ScrollableTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CC81CC2A2F51AE0030DC17 /* ScrollableTabView.swift */; };
 		F2CC81D22A2F51AE0030DC17 /* NotesAndPreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CC81CD2A2F51AE0030DC17 /* NotesAndPreferencesView.swift */; };
 		F2CC81D32A2F51AE0030DC17 /* NotesAndPreferencesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CC81CF2A2F51AE0030DC17 /* NotesAndPreferencesViewModel.swift */; };
+		F2D001F82B4C4B3E00AA061A /* FirebaseNetworkLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D001F72B4C4B3E00AA061A /* FirebaseNetworkLogger.swift */; };
 		F2D8AD3E2A57108C006683E7 /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D8AD3D2A57108C006683E7 /* ImageCache.swift */; };
 		F2D9FB1F2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D9FB1E2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift */; };
 		F2D9FB212B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D9FB202B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift */; };
@@ -2275,6 +2276,7 @@
 		F2CC81CC2A2F51AE0030DC17 /* ScrollableTabView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScrollableTabView.swift; sourceTree = "<group>"; };
 		F2CC81CD2A2F51AE0030DC17 /* NotesAndPreferencesView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesView.swift; sourceTree = "<group>"; };
 		F2CC81CF2A2F51AE0030DC17 /* NotesAndPreferencesViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesAndPreferencesViewModel.swift; sourceTree = "<group>"; };
+		F2D001F72B4C4B3E00AA061A /* FirebaseNetworkLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseNetworkLogger.swift; sourceTree = "<group>"; };
 		F2D8AD3D2A57108C006683E7 /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
 		F2D9FB1E2B0E12D000E65BE7 /* SMSOutreachComposerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSOutreachComposerTests.swift; sourceTree = "<group>"; };
 		F2D9FB202B0E1C8400E65BE7 /* OutreachAssetSelectionViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutreachAssetSelectionViewModelTests.swift; sourceTree = "<group>"; };
@@ -3924,6 +3926,7 @@
 				F25732112A4880D100FC590E /* MKTypedValue.swift */,
 				F2F46CF72A95FEF4001718A7 /* DashboardRefresher.swift */,
 				F2B010392AFAF54D001523DA /* RedirectingSessionDelegate.swift */,
+				F2D001F72B4C4B3E00AA061A /* FirebaseNetworkLogger.swift */,
 			);
 			path = Networking;
 			sourceTree = "<group>";
@@ -5544,6 +5547,7 @@
 				F70D88DF7DA5E03D302E7994 /* InteractionsJSendSuccess.swift in Sources */,
 				B7F86B616FE42BC23F392001 /* NewsletterV1.swift in Sources */,
 				07AC88FD75037609A7195EE6 /* ClientKPIJSendSuccess.swift in Sources */,
+				F2D001F82B4C4B3E00AA061A /* FirebaseNetworkLogger.swift in Sources */,
 				5A030386775A6C224C388815 /* EditAppointmentEventBody.swift in Sources */,
 				7859BE5FC900C67995B2B5EF /* GetAppointmentsResponseV1.swift in Sources */,
 				E4C2134E0BC36AA04B2A43BF /* FormFieldSinglePicklistValue.swift in Sources */,
