@@ -26,6 +26,7 @@ client-list.subtitle.team + Team + The team subtitle
 client-list.subtitle.timespan + Timespan + The timespan subtitle
 client-lists.navigationBar.title + Clients + The title of the client lists screen
 client-lists.sections.personal.title + My Lists + The title for the personal client lists section
+client360.actions.add-an-event.title + Offline Outreach + The title for the 'Add an event' action sheet
 client360.actions.additional-information.title + Client Details + The title of the client 360 action for additional information
 client360.actions.jewelry-box.title + Jewelry Box + The title of the jewelry box button in the client 360 menu
 client360.actions.opportunities.title + Add Opportunity + The title of the opportunities button in the client 360 menu
@@ -77,22 +78,22 @@ notes-and-preferences.form.navigation-bar.title + Edit Preference + Title shown 
 notes-and-preferences.form.navigation-bar.trailing.save + Save + The title of the save button when creating/editing a preferences
 notes-and-preferences.sections.buttons.add-preference.title + Add New + The text of the button to add a new preferences
 offline-outreach-form.advisor-picker.note.subtitle + Select the CA that handled this outreach + This text will gives information the fact that the list shows available advisors
-offline-outreach-form.advisor-picker.note.title + Members + This text will gives information about the advisor that made the outreach
+offline-outreach-form.advisor-picker.note.title + Team + This text will gives information about the advisor that made the outreach
 offline-outreach-form.field.advisor.placeholder + Select CA + Placeholder for offline outreach form advisor field
 offline-outreach-form.field.advisor.title + Assigned CA + Title for offline outreach form advisor field
 offline-outreach-form.field.channel.placeholder + Select Channel + Placeholder for offline outreach form channel field
 offline-outreach-form.field.channel.title + Channel + Title for offline outreach form channel field
-offline-outreach-form.field.date.placeholder + Date + Placeholder for offline outreach form date field
-offline-outreach-form.field.date.title + Select Date + Title for offline outreach form date field
+offline-outreach-form.field.date.placeholder + Select Date + Placeholder for offline outreach form date field
+offline-outreach-form.field.date.title + Date + Title for offline outreach form date field
 offline-outreach-form.field.notes.placeholder + Write Your Comment Here + Placeholder for offline outreach form notes field
 offline-outreach-form.field.notes.title + Notes + Title for offline outreach form notes field
-offline-outreach-form.field.reason.placeholder + Subject + Placeholder for offline outreach form reason field
+offline-outreach-form.field.reason.placeholder + Select a reason + Placeholder for offline outreach form reason field
 offline-outreach-form.field.reason.title + Reason + Title for offline outreach form reason field
 offline-outreach-form.field.subject.placeholder + Enter subject + Placeholder for offline outreach form subject field
 offline-outreach-form.field.subject.title + Subject + Title for offline outreach form subject field
 offline-outreach-form.field.time.placeholder + Select Time + Placeholder for offline outreach form time field
 offline-outreach-form.field.time.title + Time + Title for offline outreach form time field
-offline-outreach.menu-action.title + Offline Outreach + The title for the create offline outreach button
+offline-outreach.menu-action.title + Log Offline Outreach + The title for the create offline outreach button
 offline-outreach.navigationBar.leading.cancel + Cancel + Title for the navigation bar button that cancel offline outreach form
 offline-outreach.navigationBar.title + Offline Outreach + Title for offline outreach navigation bar
 offline-outreach.navigationBar.trailing.save + Add + Title for the save button in offline outreach navigation bar

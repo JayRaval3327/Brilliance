@@ -26,7 +26,7 @@ extension NetworkAdapter: OfflineInteractionAdapter {
 
     func getAvailableAdvisors() -> AnyPublisher<Result<FieldOptions<SelectedAvatar>, ErrorDisplayable>, Error> {
         self.networking.usersControllerFindAdvisors()
-            .mapError { ErrorDisplayable($0) }
+            .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { response in
                 let advisors = response.data.result.advisors.map { SelectedAvatar(id: $0.id, name: $0.name, imageURL: nil) }
                 let defaultSelection = advisors.first(where: { $0.id == MaisonKitUser.currentLoggedInUser!.id })

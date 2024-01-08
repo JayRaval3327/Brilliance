@@ -18,6 +18,9 @@ struct ClientOutreachChannel: Codable, Equatable {
         case line = "Line"
         case lineWorks = "LineWorks"
         case kakao = "Kakao"
+        case socialMedia = "Social Media"
+        case mail = "Mail"
+        case other = "Other"
     }
 
     enum ClientOutreachChannelSupportedTemplateTypes: String, Codable, Equatable, CaseIterable {

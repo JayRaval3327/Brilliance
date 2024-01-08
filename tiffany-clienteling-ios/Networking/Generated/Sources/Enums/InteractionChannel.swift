@@ -12,8 +12,10 @@ enum InteractionChannel: String, Codable, Equatable, CaseIterable {
     case email = "Email"
     case whatsApp = "WhatsApp"
     case weChat = "WeChat"
-    case postal = "Postal"
     case line = "Line"
     case lineWorks = "LineWorks"
     case kakao = "Kakao"
+    case socialMedia = "Social Media"
+    case mail = "Mail"
+    case other = "Other"
 }

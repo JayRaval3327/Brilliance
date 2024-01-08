@@ -15,4 +15,7 @@ enum StandardInteractionChannel: String, Codable, Equatable, CaseIterable {
     case line = "Line"
     case lineWorks = "LineWorks"
     case kakao = "Kakao"
+    case socialMedia = "Social Media"
+    case mail = "Mail"
+    case other = "Other"
 }

@@ -8,13 +8,13 @@ import Foundation
 import Combine
 
 enum UsersControllerFindAdvisorsResponses {
-    case status200(UserInfoJSendSuccess)
+    case status200(AdvisorsInfoJSendSuccess)
     case unauthorizedError(JSON)
     case jSendInternalServerError(JSendError)
 }
 
 extension Publisher where Output == UsersControllerFindAdvisorsResponses {
-    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, UserInfoJSendSuccess> {
+    func unwrapDefaultSuccessResponse() -> Publishers.TryMap<Self, AdvisorsInfoJSendSuccess> {
         self.tryMap { response in
             switch response {
             case .status200(let value):
