@@ -122,6 +122,7 @@ extension NetworkAdapter: AppointmentsAdapter {
         .unwrapDefaultSuccessResponse()
         .mapToFutureViewModel { [weak self] _ in
             self?.updateAppointmentDetails(for: appointmentID)
+            self?.updateClientTimeline(for: clientID)
         }
     }
     
@@ -162,9 +163,7 @@ extension NetworkAdapter: AppointmentsAdapter {
                  self?.updateClientTimeline(for: data.clientID)
              })
              .unwrapDefaultSuccessResponse()
-             .mapToFutureViewModel { res in
-                 return res.id
-             }
+             .mapToFutureViewModel { $0.id }
      }
      
      func getAppointmentTopicOptions() -> AnyPublisher<[SelectionListItem], ErrorDisplayable> {

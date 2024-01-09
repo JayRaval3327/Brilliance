@@ -165,7 +165,7 @@ extension TimelineItemDisplayable {
         case .call, .video, .virtualAppointment:
             return .appointmentItem(id: appointment.id,
                                     date: appointment.startTime.value,
-                                    didClientAttend: appointment.appointmentAttendanceStatus == .didAttend,
+                                    didClientAttend: appointment.didAttend,
                                     consultationType: .virtual,
                                     timeRange: TimeRange(startTime: appointment.startTime.value,
                                                          endTime: appointment.endTime.value),
@@ -174,7 +174,7 @@ extension TimelineItemDisplayable {
         case .people, .inStoreAppointment, .none:
             return .appointmentItem(id: appointment.id,
                                     date: appointment.startTime.value,
-                                    didClientAttend: appointment.appointmentAttendanceStatus == .didAttend,
+                                    didClientAttend: appointment.didAttend,
                                     consultationType: .inStore,
                                     timeRange: TimeRange(startTime: appointment.startTime.value,
                                                          endTime: appointment.endTime.value),
@@ -233,3 +233,5 @@ extension TimelineDisplayable.Filter {
                                   name: MKLocalizedString("client360.timeline.filters.opportunity.title",
                                                           comment: "Title for the opportunity filter type"))
 }
+
+extension TimelineAppointmentEntry: HasAttendanceStatus { }
