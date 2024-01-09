@@ -43,7 +43,7 @@ final class OpportunitiesViewModel: ObservableObject {
         self.router.presentCreateNewOpportunityScreen(clientId: clientId) { [weak self] opportunityID in
             guard let self = self else { return }
             if let opportunityID {
-                self.fetchClientOpprtunities()
+                self.fetchOpportunities()
                 self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
             }
         }
@@ -52,29 +52,29 @@ final class OpportunitiesViewModel: ObservableObject {
     func presentOpportunityProducts(opportunityID: String) {
         self.router.presentOpportunityProducts(opportunityID: opportunityID, products: []) { [weak self] in
             guard let self else { return }
-            self.fetchClientOpprtunities()
+            self.fetchOpportunities()
             self.presentOpportunityDetailsScreen(opportunityID: opportunityID)
         }
     }
     
     func getOpportunities() {
-        self.fetchClientOpprtunities()
+        self.fetchOpportunities(firstLoad: true)
     }
     
     func didTapFilter() {
         guard let filterData else { return }
         self.router.presentFiltersForm(form: filterData, resultCount: opportunities.value?.count ?? 0 ) { [weak self] selectedFilters in
-            self?.filterData = .init(page: filterData.page,
-                                     rules: filterData.rules,
-                                     data: selectedFilters ?? filterData.data)
-            self?.fetchClientOpprtunities()
+            self?.filterData = DynamicFormDisplayable(page: filterData.page,
+                                                      rules: filterData.rules,
+                                                      data: selectedFilters ?? filterData.data)
+            self?.fetchOpportunities()
         }
     }
     
     func didTapSort() {
         self.router.presentOpportunitiesSort(sortItems: self.sortItems, initialSortValue: self.selectedSort) { [weak self] criteria in
             self?.selectedSort = criteria
-            self?.fetchClientOpprtunities()
+            self?.fetchOpportunities()
         }
     }
     
@@ -87,7 +87,7 @@ final class OpportunitiesViewModel: ObservableObject {
     }
     
     func presentOpportunityDetailsScreen(opportunityID: String) {
-        self.router.presentOpportunityDetailsScreen(clientId: clientId, opportunityId: opportunityID) {[weak self] didDelete in
+        self.router.presentOpportunityDetailsScreen(clientId: clientId, opportunityId: opportunityID) { [weak self] didDelete in
             if didDelete {
                 self?.getOpportunities()
                 ToastView.show(text: Labels.deleteSuccessText, style: .success)
@@ -99,14 +99,17 @@ final class OpportunitiesViewModel: ObservableObject {
         self.handleActionType(action: action)
     }
     
-    private func fetchClientOpprtunities() {
+    private func fetchOpportunities(firstLoad: Bool = false) {
         let stream = self.adapter.getOpportunities(selectedFilters: self.filterData?.data,
                                                    selectedSort: self.selectedSort)
-            .handleEvents(receiveSubscription: { [weak self] _ in
-                self?.setLoading()
-            })
+//            .handleEvents(receiveSubscription: { [weak self] _ in
+//                self?.setLoading()
+//            })
             .mapErrorToResult { .failure(ErrorDisplayable($0)) }
             .values
+        if firstLoad {
+            self.setLoading()
+        }
         self.task?.cancel()
         self.task = nil
         self.task = Task { [weak self] in

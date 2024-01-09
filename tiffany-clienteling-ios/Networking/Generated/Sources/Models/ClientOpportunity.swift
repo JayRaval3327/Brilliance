@@ -8,6 +8,7 @@ import Foundation
 
 struct ClientOpportunity: Codable, Equatable {
 
+    let advisor: Advisor?
     let amount: Price?
     let client: ClientOpportunityInfo?
     let closeDate: UTCDate
@@ -21,6 +22,7 @@ struct ClientOpportunity: Codable, Equatable {
     let type: String?
 
     enum CodingKeys: String, CodingKey {
+        case advisor = "advisor"
         case amount = "amount"
         case client = "client"
         case closeDate = "closeDate"
@@ -34,7 +36,8 @@ struct ClientOpportunity: Codable, Equatable {
         case type = "type"
     }
 
-    init(amount: Price? = nil, client: ClientOpportunityInfo? = nil, closeDate: UTCDate, createdDate: ISO8601DateTimeString? = nil, description: String? = nil, id: String, lostReason: String? = nil, name: String, skuImages: [String]? = nil, stageName: String? = nil, type: String? = nil) {
+    init(advisor: Advisor? = nil, amount: Price? = nil, client: ClientOpportunityInfo? = nil, closeDate: UTCDate, createdDate: ISO8601DateTimeString? = nil, description: String? = nil, id: String, lostReason: String? = nil, name: String, skuImages: [String]? = nil, stageName: String? = nil, type: String? = nil) {
+        self.advisor = advisor
         self.amount = amount
         self.client = client
         self.closeDate = closeDate
@@ -50,6 +53,7 @@ struct ClientOpportunity: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.advisor = try container.mkDecodeIfPresent(Advisor.self, forKey: .advisor)
         self.amount = try container.mkDecodeIfPresent(Price.self, forKey: .amount)
         self.client = try container.mkDecodeIfPresent(ClientOpportunityInfo.self, forKey: .client)
         self.closeDate = try container.mkDecode(UTCDate.self, forKey: .closeDate)

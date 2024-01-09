@@ -12,8 +12,10 @@ struct CreateManualDateInteraction: Codable, Equatable {
     let clientId: String
     let date: UTCDate
     let metadata: ManualDateInteractionMetadata
+    let notes: String?
     let outreachLanguageCode: String?
     let reason: String
+    let subject: String?
     let type: ManualDateInteractionType
 
     enum CodingKeys: String, CodingKey {
@@ -21,18 +23,22 @@ struct CreateManualDateInteraction: Codable, Equatable {
         case clientId = "clientId"
         case date = "date"
         case metadata = "metadata"
+        case notes = "notes"
         case outreachLanguageCode = "outreachLanguageCode"
         case reason = "reason"
+        case subject = "subject"
         case type = "type"
     }
 
-    init(advisorId: String? = nil, clientId: String, date: UTCDate, metadata: ManualDateInteractionMetadata, outreachLanguageCode: String? = nil, reason: String, type: ManualDateInteractionType) {
+    init(advisorId: String? = nil, clientId: String, date: UTCDate, metadata: ManualDateInteractionMetadata, notes: String? = nil, outreachLanguageCode: String? = nil, reason: String, subject: String? = nil, type: ManualDateInteractionType) {
         self.advisorId = advisorId
         self.clientId = clientId
         self.date = date
         self.metadata = metadata
+        self.notes = notes
         self.outreachLanguageCode = outreachLanguageCode
         self.reason = reason
+        self.subject = subject
         self.type = type
     }
 
@@ -42,8 +48,10 @@ struct CreateManualDateInteraction: Codable, Equatable {
         self.clientId = try container.mkDecode(String.self, forKey: .clientId)
         self.date = try container.mkDecode(UTCDate.self, forKey: .date)
         self.metadata = try container.mkDecode(ManualDateInteractionMetadata.self, forKey: .metadata)
+        self.notes = try container.mkDecodeIfPresent(String.self, forKey: .notes)
         self.outreachLanguageCode = try container.mkDecodeIfPresent(String.self, forKey: .outreachLanguageCode)
         self.reason = try container.mkDecode(String.self, forKey: .reason)
+        self.subject = try container.mkDecodeIfPresent(String.self, forKey: .subject)
         self.type = try container.mkDecode(ManualDateInteractionType.self, forKey: .type)
     }
 }

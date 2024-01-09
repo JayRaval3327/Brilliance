@@ -59,7 +59,7 @@ extension NetworkAdapter: OfflineInteractionAdapter {
     }
 }
 
-extension CreateStandardInteraction {
+private extension CreateStandardInteraction {
     init?(data: OfflineOutreachDisplayable) {
         guard let channel = StandardInteractionChannel(rawValue: data.channel.id),
               let creationDate = Date.dateTime(date: data.date.date, time: data.time.date) else {
@@ -70,8 +70,10 @@ extension CreateStandardInteraction {
                   clientId: data.clientID,
                   datetime: ISO8601DateTime(value: creationDate),
                   metadata: .interactionOutreachCreationMetadata(InteractionOutreachCreationMetadata(context: .outreachTemplate, templateId: nil)),
+                  notes: data.notes,
                   outreachLanguageCode: nil,
                   reason: data.reason?.id,
+                  subject: data.subject,
                   type: .standardInteraction)
     }
 }

@@ -8586,6 +8586,14 @@
             "type": "string",
             "example": "Stay connected"
           },
+          "subject": {
+            "type": "string",
+            "example": "Keep contact"
+          },
+          "notes": {
+            "type": "string",
+            "example": "Keeping contact after 6 months"
+          },
           "advisorStore": {
             "$ref": "#/components/schemas/Store"
           }
@@ -9541,6 +9549,14 @@
             "type": "string",
             "example": "Stay connected"
           },
+          "subject": {
+            "type": "string",
+            "example": "Keep contact"
+          },
+          "notes": {
+            "type": "string",
+            "example": "Keeping contact after 6 months"
+          },
           "type": {
             "$ref": "#/components/schemas/StandardInteractionType"
           },
@@ -9583,6 +9599,14 @@
             "type": "string",
             "example": "Stay connected"
           },
+          "subject": {
+            "type": "string",
+            "example": "Keep contact"
+          },
+          "notes": {
+            "type": "string",
+            "example": "Keeping contact after 6 months"
+          },
           "type": {
             "$ref": "#/components/schemas/ManualDateTimeInteractionType"
           },
@@ -9621,6 +9645,14 @@
           "reason": {
             "type": "string",
             "example": "Stay connected"
+          },
+          "subject": {
+            "type": "string",
+            "example": "Keep contact"
+          },
+          "notes": {
+            "type": "string",
+            "example": "Keeping contact after 6 months"
           },
           "type": {
             "$ref": "#/components/schemas/ManualDateInteractionType"
@@ -12151,6 +12183,9 @@
           },
           "client": {
             "$ref": "#/components/schemas/ClientOpportunityInfo"
+          },
+          "advisor": {
+            "$ref": "#/components/schemas/Advisor"
           },
           "createdDate": {
             "$ref": "#/components/schemas/ISO8601DateTimeString"

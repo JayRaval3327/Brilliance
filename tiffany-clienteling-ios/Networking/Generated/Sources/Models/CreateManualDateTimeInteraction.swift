@@ -12,8 +12,10 @@ struct CreateManualDateTimeInteraction: Codable, Equatable {
     let clientId: String
     let datetime: ISO8601DateTime
     let metadata: ManualDateTimeInteractionMetadata
+    let notes: String?
     let outreachLanguageCode: String?
     let reason: String
+    let subject: String?
     let type: ManualDateTimeInteractionType
 
     enum CodingKeys: String, CodingKey {
@@ -21,18 +23,22 @@ struct CreateManualDateTimeInteraction: Codable, Equatable {
         case clientId = "clientId"
         case datetime = "datetime"
         case metadata = "metadata"
+        case notes = "notes"
         case outreachLanguageCode = "outreachLanguageCode"
         case reason = "reason"
+        case subject = "subject"
         case type = "type"
     }
 
-    init(advisorId: String? = nil, clientId: String, datetime: ISO8601DateTime, metadata: ManualDateTimeInteractionMetadata, outreachLanguageCode: String? = nil, reason: String, type: ManualDateTimeInteractionType) {
+    init(advisorId: String? = nil, clientId: String, datetime: ISO8601DateTime, metadata: ManualDateTimeInteractionMetadata, notes: String? = nil, outreachLanguageCode: String? = nil, reason: String, subject: String? = nil, type: ManualDateTimeInteractionType) {
         self.advisorId = advisorId
         self.clientId = clientId
         self.datetime = datetime
         self.metadata = metadata
+        self.notes = notes
         self.outreachLanguageCode = outreachLanguageCode
         self.reason = reason
+        self.subject = subject
         self.type = type
     }
 
@@ -42,8 +48,10 @@ struct CreateManualDateTimeInteraction: Codable, Equatable {
         self.clientId = try container.mkDecode(String.self, forKey: .clientId)
         self.datetime = try container.mkDecode(ISO8601DateTime.self, forKey: .datetime)
         self.metadata = try container.mkDecode(ManualDateTimeInteractionMetadata.self, forKey: .metadata)
+        self.notes = try container.mkDecodeIfPresent(String.self, forKey: .notes)
         self.outreachLanguageCode = try container.mkDecodeIfPresent(String.self, forKey: .outreachLanguageCode)
         self.reason = try container.mkDecode(String.self, forKey: .reason)
+        self.subject = try container.mkDecodeIfPresent(String.self, forKey: .subject)
         self.type = try container.mkDecode(ManualDateTimeInteractionType.self, forKey: .type)
     }
 }
