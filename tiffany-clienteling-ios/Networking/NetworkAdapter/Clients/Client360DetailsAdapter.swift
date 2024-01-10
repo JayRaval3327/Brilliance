@@ -20,9 +20,11 @@ extension NetworkAdapter: Client360DetailsAdapter {
     
     func deletePreference(preferenceID: String, clientID: String) -> Future<Void, ErrorDisplayable> {
         self.networking.preferencesControllerDelete(preferenceId: preferenceID)
-            .mapToFutureViewModel { _ in
-                self.updateClientNotesAndPreferences(for: clientID)
-            }
+            .handleEvents(receiveOutput: { [weak self] _ in
+                self?.updateClientNotesAndPreferences(for: clientID)
+                self?.updateClientTimeline(for: clientID)
+            })
+            .mapToFutureViewModel { _ in }
     }
 
     func upsertPrefernce(preferenceID: String?, recordTypeID: String, clientID: String, data: AnyFormData) -> Future<Void, ErrorDisplayable> {
@@ -46,9 +48,11 @@ extension NetworkAdapter: Client360DetailsAdapter {
                     throw ErrorDisplayable.dataError
                 }
             })
-            .mapToFutureViewModel { _ in
-                self.updateClientNotesAndPreferences(for: clientID)
-            }
+            .handleEvents(receiveOutput: { [weak self] _ in
+                self?.updateClientNotesAndPreferences(for: clientID)
+                self?.updateClientTimeline(for: clientID)
+            })
+            .mapToFutureViewModel { _ in }
         }
         return self.networking.preferencesControllerCreatePreference(recordTypeId: recordTypeID,
                                                                      clientId: clientID,
@@ -69,9 +73,11 @@ extension NetworkAdapter: Client360DetailsAdapter {
                 throw ErrorDisplayable.dataError
             }
         })
-        .mapToFutureViewModel { _ in
-            self.updateClientNotesAndPreferences(for: clientID)
-        }
+        .handleEvents(receiveOutput: { [weak self] _ in
+            self?.updateClientNotesAndPreferences(for: clientID)
+            self?.updateClientTimeline(for: clientID)
+        })
+        .mapToFutureViewModel { _ in }
     }
     
     func fetchNotesAndPreferences(clientID: String) -> AnyPublisher<Result<NotesAndPreferencesDisplayable, ErrorDisplayable>, Error> {

@@ -40,11 +40,12 @@ extension NetworkAdapter: OfflineInteractionAdapter {
 //            .mapToResultViewModel { response in
 //                return .init(options: response.data.result.channels.map { .init(id: $0.type.rawValue, title: $0.type.rawValue )})
 //            }
-        let channels = StandardInteractionChannel.allCases.map { SelectionListItem(id: $0.rawValue, title: $0.rawValue) }
+        let channels = Self.defaultChannels.map { SelectionListItem(id: $0.rawValue, title: $0.rawValue) }
         return Just(.success(FieldOptions(options: channels)))
             .setFailureType(to: Error.self)
             .eraseToAnyPublisher()
     }
+    
     func createOutreach(data: OfflineOutreachDisplayable) -> Future<Void, ErrorDisplayable> {
         guard let interaction = CreateStandardInteraction(data: data) else {
             return Future { $0(.failure(ErrorDisplayable.dataError)) }
@@ -57,6 +58,17 @@ extension NetworkAdapter: OfflineInteractionAdapter {
             })
             .mapToFutureViewModel { _ in }
     }
+    static let defaultChannels: [StandardInteractionChannel] = [.sms,
+                                                                .call,
+                                                                .email,
+                                                                .whatsApp,
+                                                                .weChat,
+                                                                .line,
+                                                                .lineWorks,
+                                                                .kakao,
+                                                                .socialMedia,
+                                                                .mail,
+                                                                .other]
 }
 
 private extension CreateStandardInteraction {
