@@ -26,7 +26,7 @@ extension NetworkAdapter: OfflineInteractionAdapter {
 
     func getAvailableAdvisors() -> AnyPublisher<Result<FieldOptions<SelectedAvatar>, ErrorDisplayable>, Error> {
         self.networking.usersControllerFindAdvisors()
-            .mapError { ErrorDisplayable($0) }
+            .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { response in
                 let advisors = response.data.result.advisors.map { SelectedAvatar(id: $0.id, name: $0.name, imageURL: nil) }
                 let defaultSelection = advisors.first(where: { $0.id == MaisonKitUser.currentLoggedInUser!.id })
@@ -40,11 +40,12 @@ extension NetworkAdapter: OfflineInteractionAdapter {
 //            .mapToResultViewModel { response in
 //                return .init(options: response.data.result.channels.map { .init(id: $0.type.rawValue, title: $0.type.rawValue )})
 //            }
-        let channels = StandardInteractionChannel.allCases.map { SelectionListItem(id: $0.rawValue, title: $0.rawValue) }
+        let channels = Self.defaultChannels.map { SelectionListItem(id: $0.rawValue, title: $0.rawValue) }
         return Just(.success(FieldOptions(options: channels)))
             .setFailureType(to: Error.self)
             .eraseToAnyPublisher()
     }
+    
     func createOutreach(data: OfflineOutreachDisplayable) -> Future<Void, ErrorDisplayable> {
         guard let interaction = CreateStandardInteraction(data: data) else {
             return Future { $0(.failure(ErrorDisplayable.dataError)) }
@@ -57,9 +58,20 @@ extension NetworkAdapter: OfflineInteractionAdapter {
             })
             .mapToFutureViewModel { _ in }
     }
+    static let defaultChannels: [StandardInteractionChannel] = [.sms,
+                                                                .call,
+                                                                .email,
+                                                                .whatsApp,
+                                                                .weChat,
+                                                                .line,
+                                                                .lineWorks,
+                                                                .kakao,
+                                                                .socialMedia,
+                                                                .mail,
+                                                                .other]
 }
 
-extension CreateStandardInteraction {
+private extension CreateStandardInteraction {
     init?(data: OfflineOutreachDisplayable) {
         guard let channel = StandardInteractionChannel(rawValue: data.channel.id),
               let creationDate = Date.dateTime(date: data.date.date, time: data.time.date) else {
@@ -70,8 +82,10 @@ extension CreateStandardInteraction {
                   clientId: data.clientID,
                   datetime: ISO8601DateTime(value: creationDate),
                   metadata: .interactionOutreachCreationMetadata(InteractionOutreachCreationMetadata(context: .outreachTemplate, templateId: nil)),
+                  notes: data.notes,
                   outreachLanguageCode: nil,
                   reason: data.reason?.id,
+                  subject: data.subject,
                   type: .standardInteraction)
     }
 }

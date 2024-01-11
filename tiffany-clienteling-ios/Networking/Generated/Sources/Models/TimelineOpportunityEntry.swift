@@ -12,6 +12,7 @@ struct TimelineOpportunityEntry: Codable, Equatable {
         case opportunity = "opportunity"
     }
 
+    let advisor: Advisor?
     let amount: Price?
     let client: Client?
     let closeDate: UTCDate
@@ -26,6 +27,7 @@ struct TimelineOpportunityEntry: Codable, Equatable {
     let type: TimelineOpportunityEntryType?
 
     enum CodingKeys: String, CodingKey {
+        case advisor = "advisor"
         case amount = "amount"
         case client = "client"
         case closeDate = "closeDate"
@@ -40,7 +42,8 @@ struct TimelineOpportunityEntry: Codable, Equatable {
         case type = "type"
     }
 
-    init(amount: Price? = nil, client: Client? = nil, closeDate: UTCDate, createdDate: ISO8601DateTimeString? = nil, description: String? = nil, id: String, lostReason: String? = nil, opportunityType: String? = nil, skuImages: [String]? = nil, stageName: String? = nil, title: String, type: TimelineOpportunityEntryType? = nil) {
+    init(advisor: Advisor? = nil, amount: Price? = nil, client: Client? = nil, closeDate: UTCDate, createdDate: ISO8601DateTimeString? = nil, description: String? = nil, id: String, lostReason: String? = nil, opportunityType: String? = nil, skuImages: [String]? = nil, stageName: String? = nil, title: String, type: TimelineOpportunityEntryType? = nil) {
+        self.advisor = advisor
         self.amount = amount
         self.client = client
         self.closeDate = closeDate
@@ -57,6 +60,7 @@ struct TimelineOpportunityEntry: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.advisor = try container.mkDecodeIfPresent(Advisor.self, forKey: .advisor)
         self.amount = try container.mkDecodeIfPresent(Price.self, forKey: .amount)
         self.client = try container.mkDecodeIfPresent(Client.self, forKey: .client)
         self.closeDate = try container.mkDecode(UTCDate.self, forKey: .closeDate)

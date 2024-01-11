@@ -27,7 +27,8 @@ extension TimelineDisplayable.Entry {
                                                     endTime: appointment.endTime.value,
                                                     clientName: appointment.client?.name ?? Localization.Strings.notAvailable,
                                                     appointmentCategory: appointment.localizedCategory,
-                                                    advisorName: appointment.advisor.name)
+                                                    advisorName: appointment.advisor.name,
+                                                    didAttend: appointment.didAttend)
         case .video:
             self = .virtualAppointmentTimelineEntry(appointmentID: appointment.id,
                                                     typeIcon: .virtualAppointmentVideoIcon,
@@ -35,7 +36,8 @@ extension TimelineDisplayable.Entry {
                                                     endTime: appointment.endTime.value,
                                                     clientName: appointment.client?.name ?? Localization.Strings.notAvailable,
                                                     appointmentCategory: appointment.localizedCategory,
-                                                    advisorName: appointment.advisor.name)
+                                                    advisorName: appointment.advisor.name,
+                                                    didAttend: appointment.didAttend)
         case .people, .inStoreAppointment, .none:
             self = .inStoreAppointmentTimelineEntry(appointmentID: appointment.id,
                                                     startTime: appointment.startTime.value,
@@ -43,6 +45,7 @@ extension TimelineDisplayable.Entry {
                                                     clientName: appointment.client?.name ?? Localization.Strings.notAvailable,
                                                     appointmentCategory: appointment.localizedCategory,
                                                     advisorName: appointment.advisor.name,
+                                                    didAttend: appointment.didAttend,
                                                     appointmentLocation: appointment.store?.name ?? Localization.Strings.notAvailable)
         }
     }
@@ -83,6 +86,7 @@ private extension TimelineDisplayable.Entry {
                                                 clientName: appointment.client?.name ?? "",
                                                 appointmentCategory: appointment.subject,
                                                 advisorName: appointment.advisor.name,
+                                                didAttend: appointment.didAttend,
                                                 appointmentLocation: appointment.store?.name ?? "")
     }
 }

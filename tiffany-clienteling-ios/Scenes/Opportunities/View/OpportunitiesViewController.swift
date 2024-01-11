@@ -12,10 +12,10 @@ import StylableSwiftUI
 final class OpportunitiesViewController: StylableViewController<OpportunitiesView> {
 
     private enum Labels {
-        static let title = MKLocalizedString("opportunities.title",
-                                             comment: "The title of the opportunities navigation title")
-        static let searchBarPlaceholder = MKLocalizedString("opportunities.search.navigationBar.search.placeholder",
-                                                            comment: "Placeholder for the search bar while searching for clients")
+        static let title = MKLocalizedStringEnglishFallBack("opportunities.title",
+                                                            comment: "The title of the opportunities navigation title")
+        static let searchBarPlaceholder = MKLocalizedStringEnglishFallBack("opportunities.search.navigationBar.search.placeholder",
+                                                                           comment: "Placeholder for the search bar while searching for clients")
     }
     
     var viewModel: OpportunitiesViewModel! {

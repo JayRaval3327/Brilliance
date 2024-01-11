@@ -10,7 +10,7 @@ struct InteractionV2: Codable, Equatable {
 
     let advisorName: String
     let advisorStore: Store
-    let channel: InteractionChannel1
+    let channel: InteractionChannel
     let datetime: ISO8601DateTime
     let id: String
     let metadata: InteractionV2Metadata
@@ -28,7 +28,7 @@ struct InteractionV2: Codable, Equatable {
         case storeName = "storeName"
     }
 
-    init(advisorName: String, advisorStore: Store, channel: InteractionChannel1, datetime: ISO8601DateTime, id: String, metadata: InteractionV2Metadata, shouldValidate: Bool, storeName: String? = nil) {
+    init(advisorName: String, advisorStore: Store, channel: InteractionChannel, datetime: ISO8601DateTime, id: String, metadata: InteractionV2Metadata, shouldValidate: Bool, storeName: String? = nil) {
         self.advisorName = advisorName
         self.advisorStore = advisorStore
         self.channel = channel
@@ -43,7 +43,7 @@ struct InteractionV2: Codable, Equatable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.advisorName = try container.mkDecode(String.self, forKey: .advisorName)
         self.advisorStore = try container.mkDecode(Store.self, forKey: .advisorStore)
-        self.channel = try container.mkDecode(InteractionChannel1.self, forKey: .channel)
+        self.channel = try container.mkDecode(InteractionChannel.self, forKey: .channel)
         self.datetime = try container.mkDecode(ISO8601DateTime.self, forKey: .datetime)
         self.id = try container.mkDecode(String.self, forKey: .id)
         self.metadata = try container.mkDecode(InteractionV2Metadata.self, forKey: .metadata)

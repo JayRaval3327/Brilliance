@@ -62,6 +62,7 @@ struct OfflineInteractionFormData {
                                title: OfflineInteractionFormLabels.reasonFieldTitle,
                                items: options,
                                placeholder: OfflineInteractionFormLabels.reasonFieldPlaceholder,
+                               validator: .required,
                                keyPath: \.reason)
     }
     

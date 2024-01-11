@@ -163,23 +163,23 @@ extension TimelineItemDisplayable {
     private static func buildAppointmentItem(appointment: TimelineAppointmentEntry) -> Self {
         switch appointment.channel {
         case .call, .video, .virtualAppointment:
-            return .consultationItem(id: appointment.id,
-                                     filterId: .consultation,
-                                     date: appointment.startTime.value,
-                                     consultationType: .virtual,
-                                     timeRange: TimeRange(startTime: appointment.startTime.value,
-                                                          endTime: appointment.endTime.value),
-                                     advisorName: appointment.advisor.name,
-                                     storeName: appointment.store?.name)
+            return .appointmentItem(id: appointment.id,
+                                    date: appointment.startTime.value,
+                                    didClientAttend: appointment.didAttend,
+                                    consultationType: .virtual,
+                                    timeRange: TimeRange(startTime: appointment.startTime.value,
+                                                         endTime: appointment.endTime.value),
+                                    advisorName: appointment.advisor.name,
+                                    storeName: appointment.store?.name)
         case .people, .inStoreAppointment, .none:
-            return .consultationItem(id: appointment.id,
-                                     filterId: .consultation,
-                                     date: appointment.startTime.value,
-                                     consultationType: .inStore,
-                                     timeRange: TimeRange(startTime: appointment.startTime.value,
-                                                          endTime: appointment.endTime.value),
-                                     advisorName: appointment.advisor.name,
-                                     storeName: appointment.store?.name)
+            return .appointmentItem(id: appointment.id,
+                                    date: appointment.startTime.value,
+                                    didClientAttend: appointment.didAttend,
+                                    consultationType: .inStore,
+                                    timeRange: TimeRange(startTime: appointment.startTime.value,
+                                                         endTime: appointment.endTime.value),
+                                    advisorName: appointment.advisor.name,
+                                    storeName: appointment.store?.name)
         }
     }
     
@@ -205,7 +205,7 @@ extension TimelineItemDisplayable {
                                        filterId: .opportunity,
                                        date: opportunity.closeDate.value,
                                        title: "\(Labels.opportunityItemTitle): \(opportunity.title)",
-                                       footer: opportunity.client?.name,
+                                       footer: opportunity.advisor?.name,
                                        tag: opportunity.stageName,
                                        tagVariant: "highlighted",
                                        mediaItems: products,
@@ -217,7 +217,8 @@ extension TimelineItemDisplayable {
     }
     
     enum Labels {
-        static let opportunityItemTitle = MKLocalizedString("client360.timeline.opportunity-item", comment: "Prefix for the opportunity item's title in timeline")
+        static let opportunityItemTitle = MKLocalizedString("client360.timeline.opportunity-item", 
+                                                            comment: "Prefix for the opportunity item's title in timeline")
     }
 }
 
@@ -232,3 +233,5 @@ extension TimelineDisplayable.Filter {
                                   name: MKLocalizedString("client360.timeline.filters.opportunity.title",
                                                           comment: "Title for the opportunity filter type"))
 }
+
+extension TimelineAppointmentEntry: HasAttendanceStatus { }

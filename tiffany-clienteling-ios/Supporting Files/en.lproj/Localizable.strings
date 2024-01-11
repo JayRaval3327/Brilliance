@@ -72,6 +72,8 @@
 "client-lists.sections.personal.title" = "My Lists";
 /* Error message when text searched doesn't have required length */
 "client-search.required-query-length.error.title" = "client-search.required-query-length.error.title";
+/* The title for the 'Add an event' action sheet */
+"client360.actions.add-an-event.title" = "Offline Outreach";
 /* The title of the client 360 action for additional information */
 "client360.actions.additional-information.title" = "Client Details";
 /* The title of the jewelry box button in the client 360 menu */
@@ -191,7 +193,7 @@
 /* This text will gives information the fact that the list shows available advisors */
 "offline-outreach-form.advisor-picker.note.subtitle" = "Select the CA that handled this outreach";
 /* This text will gives information about the advisor that made the outreach */
-"offline-outreach-form.advisor-picker.note.title" = "Members";
+"offline-outreach-form.advisor-picker.note.title" = "Team";
 /* Placeholder for offline outreach form advisor field */
 "offline-outreach-form.field.advisor.placeholder" = "Select CA";
 /* Title for offline outreach form advisor field */

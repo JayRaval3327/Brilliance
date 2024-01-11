@@ -78,14 +78,16 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     
     private var isCreating: Bool { self.opportunityID == nil }
     
+    private var opportunityClientID: String? {
+        let client = self.data.value.clientName as MaisonKit.SelectedClient?
+        return self.clientId ?? client?.id
+    }
+    
     @MainActor
     func didTapSave() async {
         self.isSaving = true
         self.page = .loading(self.page.value)
-        let client = self.data.value.clientName as MaisonKit.SelectedClient?
-        guard let clientID = self.clientId ?? client?.id else {
-            return
-        }
+        guard let clientID = self.opportunityClientID else { return }
         do {
             defer {
                 self.isSaving = false
@@ -160,7 +162,7 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
         guard let opportunityID else { return }
         self.opportunityDeleteTask = Task { @MainActor in
             do {
-                try await self.adapter.deleteOpportunity(for: opportunityID, withClientID: self.clientId).value
+                try await self.adapter.deleteOpportunity(for: opportunityID, withClientID: self.opportunityClientID).value
                 self.adapter.updateOpportunities(for: self.clientId)
                 self.onDone(.delete)
             } catch {

@@ -81,34 +81,42 @@ extension BasicAppointmentEventDetail {
     }
     
 }
-
 extension AppointmentEventDetail {
     var startTime: ISO8601DateTime {
         switch self {
-        case .basicAppointmentEventDetail(let appointment): 
+        case .basicAppointmentEventDetail(let appointment):
             return appointment.startTime
-        case .legacyAppointmentEventDetail(let appointment): 
+        case .legacyAppointmentEventDetail(let appointment):
             return appointment.startTime
         }
     }
 }
 
-extension BasicAppointmentEventDetail {
-    var attendance: AppointmentAttendance {
-        guard self.isEditable else {
-            return .expired
+protocol HasAttendanceStatus {
+    var appointmentAttendanceStatus: AppointmentAttendanceStatus { get }
+    var isEditable: Bool { get }
+    var startTime: ISO8601DateTime { get }
+    var endTime: ISO8601DateTime { get }
+}
+
+extension LegacyAppointmentEventDetail: HasAttendanceStatus { }
+extension BasicAppointmentEventDetail: HasAttendanceStatus { }
+extension HasAttendanceStatus {
+    var didAttend: Bool? {
+        switch self.appointmentAttendanceStatus {
+        case .didAttend:
+            return true
+        case .didNotAttend:
+            return false
+        default:
+            return nil
         }
-        return AppointmentAttendance(from: self.appointmentAttendanceStatus,
-                                     startTime: self.startTime.value,
-                                     endTime: self.endTime.value)
     }
 }
 
-extension LegacyAppointmentEventDetail {
+extension HasAttendanceStatus {
     var attendance: AppointmentAttendance {
-        guard self.isEditable else {
-            return .expired
-        }
+        guard self.isEditable else { return .expired }
         return AppointmentAttendance(from: self.appointmentAttendanceStatus,
                                      startTime: self.startTime.value,
                                      endTime: self.endTime.value)

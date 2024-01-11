@@ -103,7 +103,7 @@ extension SelectionTextFilterView.Item {
 extension AvailableClientlistFilter {
     /// The localized display string
     var title: String {
-        return MKLocalizedString(self.display, comment: "")
+        return MKLocalizedStringEnglishFallBack(self.display, comment: "")
     }
 }
 
@@ -145,7 +145,6 @@ extension ClientListDisplayable {
         }
     }
 }
-
 
 extension MemberRowDisplayable {
     init(id: String, from listMember: ClientRowDisplayableInitializable) {

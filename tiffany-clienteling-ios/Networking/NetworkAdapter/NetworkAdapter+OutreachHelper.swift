@@ -65,6 +65,8 @@ extension OutreachSelectionEntry {
             self = .lineWorks(isPreferred: channel.isPreferred)
         case .kakao:
             self = .kakao(isPreferred: channel.isPreferred)
+        default:
+            return nil
         }
     }
 }

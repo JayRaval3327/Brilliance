@@ -8,7 +8,7 @@ import Foundation
 
 struct CreateInteractionV2: Codable, Equatable {
 
-    let channel: InteractionChannel1
+    let channel: InteractionChannel
     let clientId: String
     let datetime: ISO8601DateTime
     let metadata: InteractionV2CreationMetadata
@@ -24,7 +24,7 @@ struct CreateInteractionV2: Codable, Equatable {
         case title = "title"
     }
 
-    init(channel: InteractionChannel1, clientId: String, datetime: ISO8601DateTime, metadata: InteractionV2CreationMetadata, subtitle: String? = nil, title: String? = nil) {
+    init(channel: InteractionChannel, clientId: String, datetime: ISO8601DateTime, metadata: InteractionV2CreationMetadata, subtitle: String? = nil, title: String? = nil) {
         self.channel = channel
         self.clientId = clientId
         self.datetime = datetime
@@ -35,7 +35,7 @@ struct CreateInteractionV2: Codable, Equatable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.channel = try container.mkDecode(InteractionChannel1.self, forKey: .channel)
+        self.channel = try container.mkDecode(InteractionChannel.self, forKey: .channel)
         self.clientId = try container.mkDecode(String.self, forKey: .clientId)
         self.datetime = try container.mkDecode(ISO8601DateTime.self, forKey: .datetime)
         self.metadata = try container.mkDecode(InteractionV2CreationMetadata.self, forKey: .metadata)

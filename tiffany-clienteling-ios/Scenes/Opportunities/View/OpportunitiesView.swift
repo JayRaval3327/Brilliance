@@ -15,23 +15,20 @@ struct OpportunitiesView: View {
     @ObservedObject private var viewModel: OpportunitiesViewModel
     
     private enum Labels {
-        static let emptyAttributeItemsTitle = MKLocalizedString("opportunity.empty.title",
-                                                                comment: "The title to show for empty attribute items in opportunity screen")
-        static let emptyAttributeItemsSubtitle = MKLocalizedString("opportunity.empty.subtitle",
-                                                                   comment: "The subtitle to show for empty attribute items in opportunity screen")
-        static let opportunityEmptyButtonTitle = MKLocalizedString("opportunity.empty.button.title",
-                                                                   comment: "The title of the button when the empty view is shown in a list")
-        static let retryButtonTitle = MKLocalizedString("general.error.button.retry.title",
-                                                        comment: "The default retry button title")
-        
-        static let sortTitle = MKLocalizedString("opportunities.toolbar.sort.title",
-                                                 comment: "The text to show for the sort button in opportunity list")
-        
-        static let filterTitle = MKLocalizedString("opportunities.toolbar.filter.title",
-                                                    comment: "The text to show for the filter button in opportunity list")
-        
-        static let opportunitiesCount = MKLocalizedString("opportunities.toolbar.matched-opportunities.title",
-                                                   comment: "The text to show in the opportunity list with the number of opportunities matching the criteria")
+        static let emptyAttributeItemsTitle = MKLocalizedStringEnglishFallBack("opportunity.empty.title",
+                                                                               comment: "The title to show for empty attribute items in opportunity screen")
+        static let emptyAttributeItemsSubtitle = MKLocalizedStringEnglishFallBack("opportunity.empty.subtitle",
+                                                                                  comment: "The subtitle to show for empty attribute items in opportunity screen")
+        static let opportunityEmptyButtonTitle = MKLocalizedStringEnglishFallBack("opportunity.empty.button.title",
+                                                                                  comment: "The title of the button when the empty view is shown in a list")
+        static let retryButtonTitle = MKLocalizedStringEnglishFallBack("general.error.button.retry.title",
+                                                                       comment: "The default retry button title")
+        static let sortTitle = MKLocalizedStringEnglishFallBack("opportunities.toolbar.sort.title",
+                                                                comment: "The text to show for the sort button in opportunity list")
+        static let filterTitle = MKLocalizedStringEnglishFallBack("opportunities.toolbar.filter.title",
+                                                                  comment: "The text to show for the filter button in opportunity list")
+        static let opportunitiesCount = MKLocalizedStringEnglishFallBack("opportunities.toolbar.matched-opportunities.title",
+                                                                         comment: "The text to show in the opportunity list with the number of opportunities matching the criteria")
     }
     
     init(viewModel: OpportunitiesViewModel) {

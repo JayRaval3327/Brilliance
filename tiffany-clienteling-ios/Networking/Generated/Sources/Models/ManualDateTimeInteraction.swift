@@ -16,7 +16,9 @@ struct ManualDateTimeInteraction: Codable, Equatable {
     let isDeletable: Bool
     let isEditable: Bool
     let metadata: ManualDateTimeInteractionMetadata
+    let notes: String?
     let reason: String?
+    let subject: String?
     /// The translation key used at the creation to display the title of the interaction
     let titleTranslationKey: String
     let type: ManualDateTimeInteractionType
@@ -30,12 +32,14 @@ struct ManualDateTimeInteraction: Codable, Equatable {
         case isDeletable = "isDeletable"
         case isEditable = "isEditable"
         case metadata = "metadata"
+        case notes = "notes"
         case reason = "reason"
+        case subject = "subject"
         case titleTranslationKey = "titleTranslationKey"
         case type = "type"
     }
 
-    init(advisorName: String, advisorStore: Store, clientId: String, datetime: ISO8601DateTime, id: String, isDeletable: Bool, isEditable: Bool, metadata: ManualDateTimeInteractionMetadata, reason: String? = nil, titleTranslationKey: String, type: ManualDateTimeInteractionType) {
+    init(advisorName: String, advisorStore: Store, clientId: String, datetime: ISO8601DateTime, id: String, isDeletable: Bool, isEditable: Bool, metadata: ManualDateTimeInteractionMetadata, notes: String? = nil, reason: String? = nil, subject: String? = nil, titleTranslationKey: String, type: ManualDateTimeInteractionType) {
         self.advisorName = advisorName
         self.advisorStore = advisorStore
         self.clientId = clientId
@@ -44,7 +48,9 @@ struct ManualDateTimeInteraction: Codable, Equatable {
         self.isDeletable = isDeletable
         self.isEditable = isEditable
         self.metadata = metadata
+        self.notes = notes
         self.reason = reason
+        self.subject = subject
         self.titleTranslationKey = titleTranslationKey
         self.type = type
     }
@@ -59,7 +65,9 @@ struct ManualDateTimeInteraction: Codable, Equatable {
         self.isDeletable = try container.mkDecode(Bool.self, forKey: .isDeletable)
         self.isEditable = try container.mkDecode(Bool.self, forKey: .isEditable)
         self.metadata = try container.mkDecode(ManualDateTimeInteractionMetadata.self, forKey: .metadata)
+        self.notes = try container.mkDecodeIfPresent(String.self, forKey: .notes)
         self.reason = try container.mkDecodeIfPresent(String.self, forKey: .reason)
+        self.subject = try container.mkDecodeIfPresent(String.self, forKey: .subject)
         self.titleTranslationKey = try container.mkDecode(String.self, forKey: .titleTranslationKey)
         self.type = try container.mkDecode(ManualDateTimeInteractionType.self, forKey: .type)
     }

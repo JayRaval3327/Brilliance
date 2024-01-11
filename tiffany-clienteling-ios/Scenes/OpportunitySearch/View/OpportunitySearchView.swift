@@ -33,8 +33,8 @@ private struct OpportunitySearchView: View {
     @ObservedObject private var viewModel: OpportunitySearchViewModel
 
     private enum Labels {
-        static let recentlySearchedHelpBody = MKLocalizedString("opportunities.search.recently-searched.help.body", 
-                                                                comment: "The help text body in the recently searched clients view")
+        static let recentlySearchedHelpBody = MKLocalizedStringEnglishFallBack("opportunities.search.recently-searched.help.body",
+                                                                               comment: "The help text body in the recently searched clients view")
     }
     
     init(viewModel: OpportunitySearchViewModel) {
