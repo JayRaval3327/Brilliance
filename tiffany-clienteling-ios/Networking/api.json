@@ -12260,6 +12260,9 @@
           "client": {
             "$ref": "#/components/schemas/Client"
           },
+          "advisor": {
+            "$ref": "#/components/schemas/Advisor"
+          },
           "createdDate": {
             "$ref": "#/components/schemas/ISO8601DateTimeString"
           },
