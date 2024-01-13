@@ -55,7 +55,7 @@ extension ClientListDisplayable {
                                                                     order: $0.selectedSort.order) }
         if let tabs = result.items.tabs {
             let tabs = tabs.map { ClientMemberListTab(id: $0.id,
-                                                      name: MKLocalizedString($0.title, comment: "The title of the list tab"),
+                                                      name: BLocalizedString($0.title, comment: "The title of the list tab"),
                                                       members: $0.members.map { ClientMemberDisplayable(from: $0) },
                                                       currentTabCursor: $0.nextCursor,
                                                       totalNumberOfClients: $0.totalMembers ?? $0.members.count) }
@@ -103,14 +103,14 @@ extension SelectionTextFilterView.Item {
 extension AvailableClientlistFilter {
     /// The localized display string
     var title: String {
-        return MKLocalizedStringEnglishFallBack(self.display, comment: "")
+        return BLocalizedString(self.display, comment: "")
     }
 }
 
 extension ClientListDisplayable {
     enum Labels {
-        static let lastModifiedDateString = MKLocalizedString("client-list.header.description.last-modified", comment: "The last modified date description for a client list header")
-        static let listIsBeingGeneratedErrorTitle = MKLocalizedString("client-list.header.description.being-generated", comment: "The message to show when the list is still being generated")
+        static let lastModifiedDateString = BLocalizedString("client-list.header.description.last-modified", comment: "The last modified date description for a client list header")
+        static let listIsBeingGeneratedErrorTitle = BLocalizedString("client-list.header.description.being-generated", comment: "The message to show when the list is still being generated")
     }
     
     init(_ clientList: ClientList, listType: ListType? = nil) {
@@ -124,7 +124,7 @@ extension ClientListDisplayable {
                                 isEditable: clientList.isEditable)
         if let tabs = clientList.tabs {
             let tabs = tabs.map { ClientMemberListTab(id: $0.id,
-                                                      name: MKLocalizedString($0.title, comment: "The title of the list tab"),
+                                                      name: BLocalizedString($0.title, comment: "The title of the list tab"),
                                                       members: $0.members.map { ClientMemberDisplayable(from: $0) },
                                                       currentTabCursor: $0.nextCursor,
                                                       totalNumberOfClients: $0.totalMembers ?? $0.members.count) }
@@ -152,7 +152,7 @@ extension MemberRowDisplayable {
             if let clientName = listMember.clientName {
                 return clientName
             }
-            return MKLocalizedString("No name",
+            return BLocalizedString("No name",
                                      comment: "The string to display when there is not client name")
         }()
         let memberFields = listMember.detailsFields.map { fields in
@@ -177,16 +177,16 @@ extension TagFactory {
     }
 }
 
-func MKLocalizedStringOptional(_ key: String?, defaultValue: String? = nil, comment: String) -> String? {
-    return key.map { MKLocalizedString($0, defaultValue: defaultValue, comment: comment) }
+func BLocalizedStringOptional(_ key: String?, defaultValue: String? = nil, comment: String) -> String? {
+    return key.map { BLocalizedString($0, defaultValue: defaultValue, comment: comment) }
 }
 
 extension ClientListHeader {
     var localizedTitle: String {
-        return MKLocalizedString(self.title, comment: "")
+        return BLocalizedString(self.title, comment: "")
     }
     
     var localizedDescription: String? {
-        return MKLocalizedStringOptional(self.description, comment: "")
+        return BLocalizedStringOptional(self.description, comment: "")
     }
 }

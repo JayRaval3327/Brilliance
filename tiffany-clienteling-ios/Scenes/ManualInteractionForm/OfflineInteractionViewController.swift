@@ -11,14 +11,14 @@ import MaisonKit
 import Combine
 
 final class OfflineInteractionViewController: StylableViewController<GenericForm.FormView<OfflineInteractionFormData>> {
-
+    
     private enum Labels {
-        static let title = MKLocalizedStringEnglishFallBack("offline-outreach.navigationBar.title",
-                                             comment: "Title for offline outreach navigation bar")
-        static let cancelButtonTitle = MKLocalizedStringEnglishFallBack("offline-outreach.navigationBar.leading.cancel",
-                                                         comment: "Title for the navigation bar button that cancel offline outreach form")
-        static let saveButtonTitle = MKLocalizedStringEnglishFallBack("offline-outreach.navigationBar.trailing.save",
-                                                       comment: "Title for the save button in offline outreach navigation bar")
+        static let title = BLocalizedString("offline-outreach.navigationBar.title",
+                                            comment: "Title for offline outreach navigation bar")
+        static let cancelButtonTitle = BLocalizedString("offline-outreach.navigationBar.leading.cancel",
+                                                        comment: "Title for the navigation bar button that cancel offline outreach form")
+        static let saveButtonTitle = BLocalizedString("offline-outreach.navigationBar.trailing.save",
+                                                      comment: "Title for the save button in offline outreach navigation bar")
     }
     
     private var cancellables = Set<AnyCancellable>()

@@ -13,11 +13,11 @@ import Combine
 final class NotesAndPreferencesTabFormViewController: StylableViewController<NotesAndPreferencesTabFormView> {
     
     private enum Labels {
-        static let navigationBarCancelTitle = MKLocalizedString("notes-and-preferences.form.navigation-bar.cancel.title",
+        static let navigationBarCancelTitle = BLocalizedString("notes-and-preferences.form.navigation-bar.cancel.title",
                                                                 comment: "Cancel button shown in the navigation bar of the notes and preferences form screen")
-        static let navigationTitle = MKLocalizedString("notes-and-preferences.form.navigation-bar.title",
+        static let navigationTitle = BLocalizedString("notes-and-preferences.form.navigation-bar.title",
                                                                 comment: "Title shown in the navigation bar of the notes and preferences form screen")
-        static let saveButtonTitle = MKLocalizedString("notes-and-preferences.form.navigation-bar.trailing.save",
+        static let saveButtonTitle = BLocalizedString("notes-and-preferences.form.navigation-bar.trailing.save",
                                                        comment: "The title of the save button when creating/editing a preferences")
     }
     

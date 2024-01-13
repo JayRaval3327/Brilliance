@@ -8,10 +8,9 @@
 import Foundation
 import MaisonKit
 
-func MKLocalizedStringEnglishFallBack(_ key: String, defaultValue: String? = nil, comment: String) -> String {
-    return MKLocalizedString(key,
-                             defaultValue: englishLocalized(key, defaultValue: defaultValue, comment: comment),
-                             comment: comment)
+func BLocalizedString(_ key: String, defaultValue: String? = nil, comment: String) -> String {
+    let englishDefault = englishLocalized(key, defaultValue: defaultValue, comment: comment)
+    return MKLocalizedString(key, defaultValue: englishDefault, comment: comment)
 }
 
 private func englishLocalized(_ key: String, defaultValue: String? = nil, comment: String) -> String {

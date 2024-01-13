@@ -21,12 +21,12 @@ struct OpportunityRecentlySearchedView: View {
 
     private enum Labels {
         static let clearButtonTitleRaw = "search.recently-searched.clearButton.title"
-        static let clearButtonTitle = MKLocalizedStringEnglishFallBack(clearButtonTitleRaw,
+        static let clearButtonTitle = BLocalizedString(clearButtonTitleRaw,
                                                         comment: "The title of the clear button in the recently searched view")
-        static let recentlySearchedTitle = MKLocalizedStringEnglishFallBack("opportunities.search.recently-searched.title",
+        static let recentlySearchedTitle = BLocalizedString("opportunities.search.recently-searched.title",
                                                              comment: "The title in the recently searched view")
         static let recentlySearchedHelpTitleRaw = "search.recently-searched.help.title"
-        static let recentlySearchedHelpTitle = MKLocalizedStringEnglishFallBack(recentlySearchedHelpTitleRaw,
+        static let recentlySearchedHelpTitle = BLocalizedString(recentlySearchedHelpTitleRaw,
                                                                  comment: "The help text title in the recently searched view")
     }
 

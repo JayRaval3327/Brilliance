@@ -12,14 +12,14 @@ import Combine
 final class OpportunityFormViewController: StylableViewController<OpportunityFormView> {
     
     private enum Labels {
-        static let title = MKLocalizedString("opportunity.form.title", comment: "The title of the navigation bar in the opportunity form page")
-        static let editTitle = MKLocalizedString("opportunity.form.edit.title",
+        static let title = BLocalizedString("opportunity.form.title", comment: "The title of the navigation bar in the opportunity form page")
+        static let editTitle = BLocalizedString("opportunity.form.edit.title",
                                                  comment: "The edit button title of the navigation bar in the opportunity form page")
-        static let saveButtonTitle = MKLocalizedString("opportunity.form.navigationBar.trailing.save.title",
+        static let saveButtonTitle = BLocalizedString("opportunity.form.navigationBar.trailing.save.title",
                                                        comment: "The save button title of the navigation bar in the opportunity form page")
-        static let canceButtonlTitle = MKLocalizedString("opportunity.form.navigationBar.leading.title", 
+        static let canceButtonlTitle = BLocalizedString("opportunity.form.navigationBar.leading.title", 
                                                          comment: "The cancel button title of the navigation bar in the opportunity form page")
-        static let nextTitle = MKLocalizedString("opportunity.form.navigationBar.trailing.next.title",
+        static let nextTitle = BLocalizedString("opportunity.form.navigationBar.trailing.next.title",
                                                  comment: "The next button title of the navigation bar in the opportunity form page")
     }
     

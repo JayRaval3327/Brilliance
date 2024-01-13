@@ -10,7 +10,7 @@ extension NetworkAdapter: LocalizationAdapter {
         // get the latest localizations unless we are logged in, so return a failure if we are
         // not logged in
         guard SceneDelegate.hasAllLoginRequirements else {
-            return Fail(error: ErrorDisplayable(localizedDescription: MKLocalizedString("localizations.not-logged-in.title",
+            return Fail(error: ErrorDisplayable(localizedDescription: BLocalizedString("localizations.not-logged-in.title",
                                                                                         comment: "An error to return when we request localizations but we are not logged in")))
             .eraseToAnyPublisher()
         }

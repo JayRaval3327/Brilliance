@@ -12,7 +12,7 @@ import MaisonKit
 struct AssetsGroupView: View {
 
     private enum Labels {
-        static let extraAssetsAmountTitle = MKLocalizedString("assets-group.extra-assets-amount.title",
+        static let extraAssetsAmountTitle = BLocalizedString("assets-group.extra-assets-amount.title",
                                                               comment: "The title of extra assets amount in assets group block")
     }
 

@@ -31,7 +31,7 @@ final class NetworkAdapter {
     var newsWidgetSubject = CurrentValueSubject<ResultState<MaisonKit.NewsWidget, ErrorDisplayable>, Never>(.waiting)
 
     enum NetworkLabels {
-        static let generalServerError = MKLocalizedString("general-server-error", comment: "General server error to show")
+        static let generalServerError = BLocalizedString("general-server-error", comment: "General server error to show")
     }
 
     private enum Constants {
@@ -117,15 +117,15 @@ let iconsByFieldApiName: [String: StylistIdentifier] = [
 ]
 
 let titleByFieldApiName: [String: String] = [
-    "lastPurchaseDate": MKLocalizedString("client-list.subtitle.last-purchase-date", comment: "The last purchase date subtitle"),
-    "lastContactDate": MKLocalizedString("client-list.subtitle.last-contact-date", comment: "The last contact date subtitle"),
-    "advisor": MKLocalizedString("client-list.subtitle.advisor", comment: "The advisor subtitle"),
-    "cart": MKLocalizedString("client-list.subtitle.cart", comment: "The cart subtitle"),
-    "store": MKLocalizedString("client-list.subtitle.store", comment: "The store subtitle"),
-    "outreachTemplate": MKLocalizedString("client-list.subtitle.outreach-template", comment: "The outreach template subtitle"),
-    "productShare": MKLocalizedString("client-list.subtitle.product-share", comment: "The product share subtitle"),
-    "newsletter": MKLocalizedString("client-list.subtitle.newsletter", comment: "The newsletter subtitle"),
-    "timespan": MKLocalizedString("client-list.subtitle.timespan", comment: "The timespan subtitle"),
-    "team": MKLocalizedString("client-list.subtitle.team", comment: "The team subtitle"),
-    "mainStoreName": MKLocalizedString("client-list.subtitle.store", comment: "The store subtitle")
+    "lastPurchaseDate": BLocalizedString("client-list.subtitle.last-purchase-date", comment: "The last purchase date subtitle"),
+    "lastContactDate": BLocalizedString("client-list.subtitle.last-contact-date", comment: "The last contact date subtitle"),
+    "advisor": BLocalizedString("client-list.subtitle.advisor", comment: "The advisor subtitle"),
+    "cart": BLocalizedString("client-list.subtitle.cart", comment: "The cart subtitle"),
+    "store": BLocalizedString("client-list.subtitle.store", comment: "The store subtitle"),
+    "outreachTemplate": BLocalizedString("client-list.subtitle.outreach-template", comment: "The outreach template subtitle"),
+    "productShare": BLocalizedString("client-list.subtitle.product-share", comment: "The product share subtitle"),
+    "newsletter": BLocalizedString("client-list.subtitle.newsletter", comment: "The newsletter subtitle"),
+    "timespan": BLocalizedString("client-list.subtitle.timespan", comment: "The timespan subtitle"),
+    "team": BLocalizedString("client-list.subtitle.team", comment: "The team subtitle"),
+    "mainStoreName": BLocalizedString("client-list.subtitle.store", comment: "The store subtitle")
 ]

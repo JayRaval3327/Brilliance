@@ -26,9 +26,9 @@ protocol JewelryBoxRouter {
 final class DefaultJewelryBoxRouter: Router<JewelryBoxViewController>, JewelryBoxRouter {
 
     private enum Labels {
-        static let sortTitle = MKLocalizedString("product-list.toolbar.sort.title",
+        static let sortTitle = BLocalizedString("product-list.toolbar.sort.title",
                                                  comment: "The text to show for the sort button in product lists")
-        static let sortDoneTitle = MKLocalizedString("product-list.sort.done.title",
+        static let sortDoneTitle = BLocalizedString("product-list.sort.done.title",
                                                      comment: "The text to show for the sort done button in product lists")
     }
 

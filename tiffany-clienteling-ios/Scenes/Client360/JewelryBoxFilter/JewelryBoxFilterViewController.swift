@@ -12,11 +12,11 @@ import Combine
 final class JewelryBoxFilterViewController: StylableViewController<GenericForm.FormView<JewelryBoxFilterData>> {
     
     private enum Labels {
-        static let title = MKLocalizedString("jewelry.filter.title",
+        static let title = BLocalizedString("jewelry.filter.title",
                                              comment: "The title for the jewelry box filters screen")
-        static let doneTitle = MKLocalizedString("jewelry.filter.button.done.title",
+        static let doneTitle = BLocalizedString("jewelry.filter.button.done.title",
                                                  comment: "The save button title for the jewelry box filters screen")
-        static let cancelTitle = MKLocalizedString("jewelry.filter.button.cancel.title",
+        static let cancelTitle = BLocalizedString("jewelry.filter.button.cancel.title",
                                                    comment: "The cancel button title for the jewelry box filters screen")
     }
     

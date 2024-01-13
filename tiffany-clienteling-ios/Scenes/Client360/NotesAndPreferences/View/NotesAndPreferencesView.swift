@@ -13,7 +13,7 @@ import MaisonKit
 struct NotesAndPreferencesView: View {
 
     private enum Labels {
-        static let addNewPreferencesButtonText = MKLocalizedString("notes-and-preferences.sections.buttons.add-preference.title", comment: "The text of the button to add a new preferences")
+        static let addNewPreferencesButtonText = BLocalizedString("notes-and-preferences.sections.buttons.add-preference.title", comment: "The text of the button to add a new preferences")
     }
 
     @ObservedObject private var viewModel: NotesAndPreferencesViewModel

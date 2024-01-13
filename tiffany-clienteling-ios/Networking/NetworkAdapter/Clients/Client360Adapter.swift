@@ -193,14 +193,14 @@ extension Client360Displayable.Details {
                     let day = Calendar.gregorian.component(.day, from: date)
                     let month = Calendar.gregorian.component(.month, from: date)
                     let birthday = Birthday(day: day, month: month, year: nil)
-                    return TypedField(title: MKLocalizedString(dateTypedValue.translationKey ?? "",
+                    return TypedField(title: BLocalizedString(dateTypedValue.translationKey ?? "",
                                                                comment: "The translation for this typed field's title"),
                                       value: .text(lines: [birthday.toString()]))
                 } else {
                     return TypedField(from: item)
                 }
             }
-            return FormTypedFieldSection(title: MKLocalizedString(section.title, comment: "Client details section title"),
+            return FormTypedFieldSection(title: BLocalizedString(section.title, comment: "Client details section title"),
                                          fields: typedFields)
         })
     }
@@ -241,7 +241,7 @@ extension TimelineDisplayable.Filter {
                 return .opportunity
             default:
                 return TimelineDisplayable.Filter(id: id,
-                                                  name: MKLocalizedString(id.value,
+                                                  name: BLocalizedString(id.value,
                                                                           comment: "Timeline filter name"))
             }
         }
@@ -326,7 +326,7 @@ extension TimelineDisplayable.Section {
             }
         }()
         guard datetime < Date() else {
-            return MKLocalizedString("Upcoming", comment: "The title for the timeline items that are upcoming")
+            return BLocalizedString("Upcoming", comment: "The title for the timeline items that are upcoming")
         }
 
         let year = Calendar.autoupdatingCurrent.dateComponents([.year], from: datetime).year!
@@ -358,7 +358,7 @@ extension MenuAction {
     ///   - clientId: the ID of the client to display the notes and preferences for
     /// - Returns: an instance of `MenuAction` that will return the Client360 notes & preferences scene.
     static func notesAndPreferencesAction(clientId: String) -> MenuAction {
-        let title = MKLocalizedString("client360.actions.notes-and-preferences.title",
+        let title = BLocalizedString("client360.actions.notes-and-preferences.title",
                                       comment: "The title of the notes and preferences button in the client 360 menu")
 
         return MenuAction(localizedTitle: title,
@@ -368,7 +368,7 @@ extension MenuAction {
     }
 
     static func addOpportunityAction(clientId: String) -> MenuAction {
-        let title = MKLocalizedString("client360.actions.opportunities.title",
+        let title = BLocalizedString("client360.actions.opportunities.title",
                                       comment: "The title of the opportunities button in the client 360 menu")
         return MenuAction(localizedTitle: title,
                           imageIdentifier: "pulldown-item_icon-opportunity",
@@ -393,7 +393,7 @@ extension MenuAction {
     }
 
     static func jewelryBoxAction(clientID: String) -> MenuAction {
-        let title = MKLocalizedString("client360.actions.jewelry-box.title",
+        let title = BLocalizedString("client360.actions.jewelry-box.title",
                                       comment: "The title of the jewelry box button in the client 360 menu")
         return MenuAction(localizedTitle: title,
                           imageIdentifier: "icon-jewelry-box") { _ in

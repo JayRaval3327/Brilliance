@@ -12,7 +12,7 @@ import MaisonKit
 final class NotesAndPreferencesViewController: StylableViewController<NotesAndPreferencesView> {
 
     private enum Lables {
-        static let defaultNavigationBarTitle =  MKLocalizedString("client360.notes-and-preferences.navigationBar.title",
+        static let defaultNavigationBarTitle =  BLocalizedString("client360.notes-and-preferences.navigationBar.title",
                                                                   comment: "Title for the client 360 notes and preferences subview navigation bar")
     }
     

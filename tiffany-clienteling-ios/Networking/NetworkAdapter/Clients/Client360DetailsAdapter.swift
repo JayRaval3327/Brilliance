@@ -42,7 +42,7 @@ extension NetworkAdapter: Client360DetailsAdapter {
                 case .status400(let errors):
                     guard let error = errors.first else { fallthrough }
                     throw ErrorDisplayable(localizedDescription: error.field ?? "",
-                                           localizedTitle: MKLocalizedString(error.translationKey, comment: ""),
+                                           localizedTitle: BLocalizedString(error.translationKey, comment: ""),
                                            image: nil)
                 default:
                     throw ErrorDisplayable.dataError
@@ -67,7 +67,7 @@ extension NetworkAdapter: Client360DetailsAdapter {
             case .status400(let errors):
                 guard let error = errors.first else { fallthrough }
                 throw ErrorDisplayable(localizedDescription: error.field ?? "",
-                                       localizedTitle: MKLocalizedString(error.translationKey, comment: ""),
+                                       localizedTitle: BLocalizedString(error.translationKey, comment: ""),
                                        image: nil)
             default:
                 throw ErrorDisplayable.dataError
@@ -120,7 +120,7 @@ extension NotesAndPreferencesDisplayable {
                 NotesAndPreferencesDisplayable.Section(from: section)
             }
             return Tab(id: tab.tabName,
-                       title: MKLocalizedString(tab.tabName, comment: ""),
+                       title: BLocalizedString(tab.tabName, comment: ""),
                        sections: sections)
         }
         self.init(tabs: tabs)
@@ -130,8 +130,8 @@ extension NotesAndPreferencesDisplayable {
 extension NotesAndPreferencesDisplayable.Section {
     init(from section: ClientPreferencesTabSection) {
         self.init(id: section.recordTypeId,
-                  title: section.title.map { MKLocalizedString($0, comment: "title of the section") },
-                  subtitle: section.description.map { MKLocalizedString($0, comment: "description of the section") },
+                  title: section.title.map { BLocalizedString($0, comment: "title of the section") },
+                  subtitle: section.description.map { BLocalizedString($0, comment: "description of the section") },
                   records: section.records.map(NotesAndPreferencesDisplayable.Record.init),
                   isCreatable: section.createable)
     }
@@ -140,7 +140,7 @@ extension NotesAndPreferencesDisplayable.Section {
 extension NotesAndPreferencesDisplayable.Record {
     init(from record: ClientPreferencesTabSectionRecord) {
         self.init(id: record.recordId,
-                  title: MKLocalizedString(record.title, comment: ""),
+                  title: BLocalizedString(record.title, comment: ""),
                   isEditable: record.editable,
                   values: record.values.map { MKTypedValue(from: $0).toString() })
     }

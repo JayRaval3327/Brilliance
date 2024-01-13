@@ -13,9 +13,9 @@ struct JewelryBoxFilterData {
     var endDate: DateContext?
     
     private enum Labels {
-        static let startDateFieldTitle = MKLocalizedString("filter-form.field.startdate.title",
+        static let startDateFieldTitle = BLocalizedString("filter-form.field.startdate.title",
                                                        comment: "Title for appointment form store field")
-        static let endDateFieldTitle = MKLocalizedString("filter-form.field.enddate.title",
+        static let endDateFieldTitle = BLocalizedString("filter-form.field.enddate.title",
                                                              comment: "Placeholder for appointment form store field")
     }
 

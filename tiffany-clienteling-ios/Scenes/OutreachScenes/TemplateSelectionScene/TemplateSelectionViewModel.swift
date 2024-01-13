@@ -218,9 +218,9 @@ extension TemplateSelectionViewModel {
 
 private extension TemplateSelectionViewModel {
     enum Labels {
-        static let emptyTitle = MKLocalizedString("template-selection.empty.title",
+        static let emptyTitle = BLocalizedString("template-selection.empty.title",
                                                   comment: "Empty view title when there are no templates")
-        static let emptySubtitle = MKLocalizedString("template-selection.empty.subtitle",
+        static let emptySubtitle = BLocalizedString("template-selection.empty.subtitle",
                                                      comment: "Empty view subtitle when there are no templates")
     }
 }

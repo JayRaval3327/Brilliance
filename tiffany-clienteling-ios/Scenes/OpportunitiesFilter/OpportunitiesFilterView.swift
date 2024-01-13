@@ -15,9 +15,9 @@ struct OpportunitiesFilterView: View {
     @ObservedObject private var viewModel: OpportunitiesFilterViewModel
     
     enum Labels {
-        static let resultCount = MKLocalizedString("opportunities-filter.toolbar.matched-opportunities.title",
+        static let resultCount = BLocalizedString("opportunities-filter.toolbar.matched-opportunities.title",
                                                    comment: "The text to show in the opportunity list with the number of opportunities matching the criteria")
-        static let clearFilterTitle = MKLocalizedString("opportunities-filter.toolbar.clear-filters.title",
+        static let clearFilterTitle = BLocalizedString("opportunities-filter.toolbar.clear-filters.title",
                                                         comment: "")
     }
 

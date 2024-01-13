@@ -59,7 +59,7 @@ extension TagFactory {
                 Tag.icon10K(type: type)
             }
         } else {
-            self.init(title: MKLocalizedString(label.translationKey, comment: "The translation key for the badge"),
+            self.init(title: BLocalizedString(label.translationKey, comment: "The translation key for the badge"),
                       style: label.tagStyle)
         }
     }

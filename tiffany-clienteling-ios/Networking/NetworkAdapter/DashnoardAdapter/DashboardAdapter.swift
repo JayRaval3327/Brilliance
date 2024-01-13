@@ -61,9 +61,9 @@ extension DashboardDisplayable {
         let filters: [FilterData] = dashboard.filters?.availableFilters.map {
             switch $0 {
             case .dashboardFilterImage(let imageFilter):
-                return FilterData(title: MKLocalizedString(imageFilter.translationKey, comment: "The translation for the filter's title"),
+                return FilterData(title: BLocalizedString(imageFilter.translationKey, comment: "The translation for the filter's title"),
                                   icon: iconsByFieldApiName[imageFilter.apiName],
-                                  pluralTitleFormat: MKLocalizedString(imageFilter.pluralTranslationKey ?? "Several filters",
+                                  pluralTitleFormat: BLocalizedString(imageFilter.pluralTranslationKey ?? "Several filters",
                                                                        comment: "The title for filters"),
                                   viewBuilder: .imageFilter(.init(id: imageFilter.key,
                                                                   filterItems: imageFilter.items.map(ImageFilterItem.init),
@@ -71,9 +71,9 @@ extension DashboardDisplayable {
                                                                   selectionMode: imageFilter.isMultiSelect ? .multiple : .single,
                                                                   required: imageFilter.isRequired)))
             case .dashboardFilterText(let textFilter):
-                return FilterData(title: MKLocalizedString(textFilter.translationKey, comment: "The translation for the filter's title"),
+                return FilterData(title: BLocalizedString(textFilter.translationKey, comment: "The translation for the filter's title"),
                                   icon: iconsByFieldApiName[textFilter.apiName],
-                                  pluralTitleFormat: MKLocalizedString(textFilter.pluralTranslationKey ?? "Several filters",
+                                  pluralTitleFormat: BLocalizedString(textFilter.pluralTranslationKey ?? "Several filters",
                                                                        comment: "The title for filters"),
                                   viewBuilder: .textFilter(.init(id: textFilter.key,
                                                                  filterItems: textFilter.items.map(TextFilterView.Item.init),
@@ -127,7 +127,7 @@ extension DashboardTranslation {
             }
         } ?? []
 
-        return String(format: MKLocalizedString(self.key, comment: "Localized string from dashboard"), arguments: values)
+        return String(format: BLocalizedString(self.key, comment: "Localized string from dashboard"), arguments: values)
     }
 }
 

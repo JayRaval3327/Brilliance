@@ -12,17 +12,17 @@ import os
 import SwiftUI
 
 private enum Labels {
-    static let alertConfirmationClearButtonTitle = MKLocalizedString("opportunities.search.recently-searched.alert.clear-confirmation.button.title",
+    static let alertConfirmationClearButtonTitle = BLocalizedString("opportunities.search.recently-searched.alert.clear-confirmation.button.title",
                                                                      comment: "Title for button when clearing recent opportunity searches")
-    static let alertConfirmationClearTitle = MKLocalizedString("opportunities.search.recently-searched.alert.clear-confirmation.title",
+    static let alertConfirmationClearTitle = BLocalizedString("opportunities.search.recently-searched.alert.clear-confirmation.title",
                                                                comment: "The title for the alert when clearing recent opportunity searches")
-    static let alertConfirmationClearMessage = MKLocalizedString("opportunities.search.recently-searched.alert.clear-confirmation.message",
+    static let alertConfirmationClearMessage = BLocalizedString("opportunities.search.recently-searched.alert.clear-confirmation.message",
                                                                  comment: "Message for the alert when clearing recent opportunity searches")
-    static let minimumNumberOfCharactersText = MKLocalizedString("client-search.required-query-length.error.title",
+    static let minimumNumberOfCharactersText = BLocalizedString("client-search.required-query-length.error.title",
                                                                  comment: "Error message when text searched doesn't have required length")
-    static let emptyTitle = MKLocalizedString("opportunities.search.empty.title",
+    static let emptyTitle = BLocalizedString("opportunities.search.empty.title",
                                               comment: "Empty view title when there are no opportunities")
-    static let emptySubtitle = MKLocalizedString("opportunities.search.empty.subtitle",
+    static let emptySubtitle = BLocalizedString("opportunities.search.empty.subtitle",
                                                  comment: "Empty view subtitle when there are no opportunities")
 
 }

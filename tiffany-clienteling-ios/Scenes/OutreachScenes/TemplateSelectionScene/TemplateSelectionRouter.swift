@@ -44,16 +44,16 @@ protocol TemplateSelectionRouter {
 final class DefaultTemplateSelectionRouter: Router<TemplateSelectionViewController>, TemplateSelectionRouter {
     
     enum Lables {
-        static let languageNavigationBartitle = MKLocalizedStringEnglishFallBack("outreach.languages.navigationBar.title",
+        static let languageNavigationBartitle = BLocalizedString("outreach.languages.navigationBar.title",
                                                           comment: "Title for the 'Select language' screen in outreach")
         
-        static let reasonNavigationBarTitle = MKLocalizedStringEnglishFallBack("outreach-selection.reason.navigation-bar.title",
+        static let reasonNavigationBarTitle = BLocalizedString("outreach-selection.reason.navigation-bar.title",
                                        comment: "Title shown in the navigation bar of the outreach selection screen")
         
-        static let languageDoneTitle = MKLocalizedStringEnglishFallBack("outreach.languages.navigationBar.trailing.button.done.title",
+        static let languageDoneTitle = BLocalizedString("outreach.languages.navigationBar.trailing.button.done.title",
                                                      comment: "The text to show for the sort done button in client lists")
         
-        static let reasonDoneTitle = MKLocalizedStringEnglishFallBack("outreach.reasons.navigationBar.trailing.button.done.title",
+        static let reasonDoneTitle = BLocalizedString("outreach.reasons.navigationBar.trailing.button.done.title",
                                                      comment: "The text to show for the sort done button in client lists")
     }
     

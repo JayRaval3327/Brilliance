@@ -45,7 +45,7 @@ struct OutreachViewConfigurator {
 final class OutreachMessageViewModel: ObservableObject {
     
     private enum Labels {
-        static let editEmailNoticeText = MKLocalizedString("outreach.template-preview.email-notice.title",
+        static let editEmailNoticeText = BLocalizedString("outreach.template-preview.email-notice.title",
                                                            comment: "A title to show above the email to tell the user they can edit it on the next step")
     }
     

@@ -8,18 +8,18 @@ import MessageUI
 struct OutreachActionPerformer {
 
     private enum Labels {
-        static let outreachToastErrorNoSMSTitle =  MKLocalizedString("outreach.toast.error.no-sms-available.title",
+        static let outreachToastErrorNoSMSTitle =  BLocalizedString("outreach.toast.error.no-sms-available.title",
                                                                      comment: "Message to show on a toast view when a user cannot use text messaging")
-        static let outreachToastErrorNoEmailTitle = MKLocalizedString("outreach.toast.error.no-email-available.title",
+        static let outreachToastErrorNoEmailTitle = BLocalizedString("outreach.toast.error.no-email-available.title",
                                                                       comment: "Message to show on a toast view when a user cannot use emailing")
 
-        static let outreachFailedToastErrorFormat = MKLocalizedString("outreach.toast.error",
+        static let outreachFailedToastErrorFormat = BLocalizedString("outreach.toast.error",
                                                                       comment: """
             Toast message to show when an outreach failed with an error. The error's description is passed in as a parameter.
             """)
-        static let outreachFailedToastErrorUnknownTitle = MKLocalizedString("outreach.toast.error.unknown.title",
+        static let outreachFailedToastErrorUnknownTitle = BLocalizedString("outreach.toast.error.unknown.title",
                                                                             comment: "Toast message to show when an outreach failed with an unknown error")
-        static let outreachSucceededToastTitle = MKLocalizedString("outreach.toast.success.title",
+        static let outreachSucceededToastTitle = BLocalizedString("outreach.toast.success.title",
                                                                    comment: "Toast message to show when outreach was successful")
     }
 
@@ -150,7 +150,7 @@ struct OutreachActionPerformer {
 extension UIPasteboard {
 
     enum Labels {
-        static let valueCopiedGenericString = MKLocalizedString("general.value-copied.success.title",
+        static let valueCopiedGenericString = BLocalizedString("general.value-copied.success.title",
                                                                 comment: "A default message to show in a toast view when a value is copied to the pasteboard")
     }
 

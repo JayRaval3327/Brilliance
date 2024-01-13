@@ -8,16 +8,16 @@ import MaisonKit
 struct OutreachMessageFormView: View {
 
     private enum Labels {
-        static let outreachMessageInputSubjectTitle = MKLocalizedString("outreach.message.input.subject.title",
+        static let outreachMessageInputSubjectTitle = BLocalizedString("outreach.message.input.subject.title",
                                                                         comment: "Title for subject input field in outreach")
-        static let outreachMessageInputSubjectPlaceholder = MKLocalizedString("outreach.message.input.subject.placeholder",
+        static let outreachMessageInputSubjectPlaceholder = BLocalizedString("outreach.message.input.subject.placeholder",
                                                                               comment: "Placeholder for subject line when editing a message in outreach")
-        static let outreachMessageInputMessageTitle = MKLocalizedString("outreach.message.input.message.title",
+        static let outreachMessageInputMessageTitle = BLocalizedString("outreach.message.input.message.title",
                                                                         comment: "Title for message input field in outreach")
-        static let outreachMessageInputMessagePlaceholder = MKLocalizedString("outreach.message.input.message.placeholder",
+        static let outreachMessageInputMessagePlaceholder = BLocalizedString("outreach.message.input.message.placeholder",
                                                                               comment: "Placeholder for message line when editing a message in outreach")
-        static let headerTitle = MKLocalizedString("outreach.message.heading.title", comment: "The heading title to show above the message form view")
-        static let headerSubtitle = MKLocalizedString("outreach.message.heading.subtitle", comment: "The heading title to show above the message form view")
+        static let headerTitle = BLocalizedString("outreach.message.heading.title", comment: "The heading title to show above the message form view")
+        static let headerSubtitle = BLocalizedString("outreach.message.heading.subtitle", comment: "The heading title to show above the message form view")
     }
 
     @ObservedObject var viewModel: OutreachMessageViewModel

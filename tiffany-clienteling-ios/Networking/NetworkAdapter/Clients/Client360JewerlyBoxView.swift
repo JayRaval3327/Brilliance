@@ -16,7 +16,7 @@ struct Client360JewerlyBoxView: View {
     private let performAction: () -> Void
 
     private enum Labels {
-        static let title = MKLocalizedString("jewelry-box.title", comment: "The title of the jewelry box screen")
+        static let title = BLocalizedString("jewelry-box.title", comment: "The title of the jewelry box screen")
     }
     
     init(items: [Client360Displayable.JewelryBoxItem],

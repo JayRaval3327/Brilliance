@@ -14,8 +14,8 @@ struct ProductItemView: View {
     private let product: ProductOpportunityDisplayable
     
     private enum Labels {
-        static let sku = MKLocalizedString("opportunities.product.sku", comment: "product details sku title")
-        static let quantity = MKLocalizedString("opportunities.product.quantity", comment: "product details quantity title")
+        static let sku = BLocalizedString("opportunities.product.sku", comment: "product details sku title")
+        static let quantity = BLocalizedString("opportunities.product.quantity", comment: "product details quantity title")
     }
     
     init(product: ProductOpportunityDisplayable) {

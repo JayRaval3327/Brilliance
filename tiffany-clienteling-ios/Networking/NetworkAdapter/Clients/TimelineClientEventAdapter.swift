@@ -27,13 +27,13 @@ enum TimelineEventType: String {
 extension NetworkAdapter: TimelineClientEventAdapter {
 
     private enum Labels {
-        static let dateTitle = MKLocalizedString("timeline-client-event.fields.date.title",
+        static let dateTitle = BLocalizedString("timeline-client-event.fields.date.title",
                                                  comment: "The title of date field in timeline client event")
-        static let timeTitle = MKLocalizedString("timeline-client-event.fields.time.title",
+        static let timeTitle = BLocalizedString("timeline-client-event.fields.time.title",
                                                  comment: "The title of time field in timeline client event")
-        static let commentTitle = MKLocalizedString("timeline-client-event.fields.comment.title",
+        static let commentTitle = BLocalizedString("timeline-client-event.fields.comment.title",
                                                     comment: "The title of comment field in timeline client event")
-        static let commentPlaceholder = MKLocalizedString("timeline-client-event.fields.comment.placeholder",
+        static let commentPlaceholder = BLocalizedString("timeline-client-event.fields.comment.placeholder",
                                                           comment: "The placeholder of comment field in timeline client event")
     }
 

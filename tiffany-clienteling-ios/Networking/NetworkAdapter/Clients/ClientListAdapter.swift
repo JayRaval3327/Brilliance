@@ -208,7 +208,7 @@ extension ClientListSections {
         let clientListSections = result.clientLists.filter { $0.listLevel != .personal}.map { section in
             let sectionID = section.listLevel.rawValue
             let clientListSection = ClientListSectionDisplayable(id: sectionID,
-                                                                 title: MKLocalizedString(section.translationListLevel.rawValue, comment: ""),
+                                                                 title: BLocalizedString(section.translationListLevel.rawValue, comment: ""),
                                                                  actions: section.isEditable ? [.createStaticAndDynamicListsMenuAction(sectionID: sectionID)] : [],
                                                                  listTypeIdentifier: sectionID,
                                                                  clientLists: section.clientLists.map {
@@ -226,7 +226,7 @@ extension ClientListSections {
     }
     
     private enum Labels {
-        static let personalClientListsSectionsTitle = MKLocalizedString("client-lists.sections.personal.title",
+        static let personalClientListsSectionsTitle = BLocalizedString("client-lists.sections.personal.title",
                                                                         defaultValue: "My Lists",
                                                                         comment: "The title for the personal client lists section")
     }

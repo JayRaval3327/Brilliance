@@ -17,7 +17,7 @@ extension ThemeDisplayable.Theme {
 
     static var systemDefault: ThemeDisplayable.Theme {
         return ThemeDisplayable.Theme(identifier: "system",
-                                      displayName: MKLocalizedString("theme.appearance.system", comment: "System appearance mode title"),
+                                      displayName: BLocalizedString("theme.appearance.system", comment: "System appearance mode title"),
                                       onSelect: {
             Self.sceneDelegate?.setSystemDefaultTheme()
         })
@@ -25,7 +25,7 @@ extension ThemeDisplayable.Theme {
 
     static var light: ThemeDisplayable.Theme {
         return ThemeDisplayable.Theme(identifier: "light",
-                                      displayName: MKLocalizedString("theme.appearance.light", comment: "Light mode title"),
+                                      displayName: BLocalizedString("theme.appearance.light", comment: "Light mode title"),
                                       onSelect: {
                                         Self.sceneDelegate?.setLightTheme()
                                       })
@@ -33,7 +33,7 @@ extension ThemeDisplayable.Theme {
 
     static var dark: ThemeDisplayable.Theme {
         return ThemeDisplayable.Theme(identifier: "dark",
-                                      displayName: MKLocalizedString("theme.appearance.dark", comment: "Dark mode title"),
+                                      displayName: BLocalizedString("theme.appearance.dark", comment: "Dark mode title"),
                                       onSelect: {
                                         Self.sceneDelegate?.setDarkTheme()
                                       })

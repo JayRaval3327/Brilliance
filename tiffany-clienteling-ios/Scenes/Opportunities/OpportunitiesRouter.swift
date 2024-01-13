@@ -24,9 +24,9 @@ protocol OpportunitiesRouter: ActionScenePresenterRouter {
 
 final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, OpportunitiesRouter, DefaultActionScenePresenterRouter {
     private enum Labels {
-        static let sortTitle = MKLocalizedString("opportunities.toolbar.sort.title",
+        static let sortTitle = BLocalizedString("opportunities.toolbar.sort.title",
                                                  comment: "The text to show for the sort button in client lists")
-        static let sortDoneTitle = MKLocalizedString("opportunities.sort.done.title",
+        static let sortDoneTitle = BLocalizedString("opportunities.sort.done.title",
                                                      comment: "The text to show for the sort done button in client lists")
     }
     func presentCreateNewOpportunityScreen(clientId: String?,

@@ -17,7 +17,7 @@ struct OpportunityFormView: View {
     }
     
     private enum Labels {
-        static let alertDeleteButtonTitle = MKLocalizedString("opprtunity.edit.button.delete", comment: "Title of the delete list button")
+        static let alertDeleteButtonTitle = BLocalizedString("opprtunity.edit.button.delete", comment: "Title of the delete list button")
     }
 
     var body: some View {

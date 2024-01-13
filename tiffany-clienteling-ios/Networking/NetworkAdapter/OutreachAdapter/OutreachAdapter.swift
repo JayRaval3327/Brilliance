@@ -11,7 +11,7 @@ extension NetworkAdapter: OutreachAdapter, AssetSelectionAdapter, TemplateSelect
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { response in
                 let reasons = [.reasonPlaceholder] + response.data.result.reasons.map {
-                    SelectionListItem(id: $0.code, title: MKLocalizedString($0.displayName, comment: ""))
+                    SelectionListItem(id: $0.code, title: BLocalizedString($0.displayName, comment: ""))
                 }
                 
                 return ReasonSelectionData(appLanguage: self.currentAcceptLanguageHeaderValue, reasons: reasons)
@@ -151,7 +151,7 @@ extension Template.ContentType {
 
 extension SelectionListItem {
     private enum Labels {
-        static let selectReasonPlaceholderText = MKLocalizedString("outreach.reasons.placeholder", 
+        static let selectReasonPlaceholderText = BLocalizedString("outreach.reasons.placeholder", 
                                                                    defaultValue: "Select reason",
                                                                    comment: "The place holder of the select reason instruction text")
     }

@@ -18,11 +18,11 @@ final class OpportunitiesFilterViewModel: GenericForm.ViewModel<AnyFormData> {
     @Published var alertContext: AlertContext?
     
     private enum Labels {
-        static let alertConfirmationResetButtonTitle = MKLocalizedString("opprtunity-filter.alert.reset-confirmation.button.title",
+        static let alertConfirmationResetButtonTitle = BLocalizedString("opprtunity-filter.alert.reset-confirmation.button.title",
                                                                           comment: "Title for button when reseting filters")
-        static let alertConfirmationResetTitle = MKLocalizedString("opprtunity-filter.alert.reset-confirmation.title",
+        static let alertConfirmationResetTitle = BLocalizedString("opprtunity-filter.alert.reset-confirmation.title",
                                                                     comment: "Title for the alert when reseting filters")
-        static let alertConfirmationResetMessage = MKLocalizedString("opprtunity-filter.alert.reset-confirmation.message",
+        static let alertConfirmationResetMessage = BLocalizedString("opprtunity-filter.alert.reset-confirmation.message",
                                                                       comment: "Message for the alert when reseting filters")
     }
     

@@ -8,8 +8,8 @@ import MaisonKit
 final class OutreachMessageFormViewController: StylableViewController<OutreachMessageFormView> {
 
     private enum Labels {
-        static let navigationBarTitle = MKLocalizedString("outreach.message.form.navigationBar.title", comment: "Title for the outreach message form scene")
-        static let navigationBarNextButtonTitle = MKLocalizedString(
+        static let navigationBarTitle = BLocalizedString("outreach.message.form.navigationBar.title", comment: "Title for the outreach message form scene")
+        static let navigationBarNextButtonTitle = BLocalizedString(
             "outreach.navigationBar.trailing.title",
             comment: "Button for navigation bar in outreach 'Next'")
     }

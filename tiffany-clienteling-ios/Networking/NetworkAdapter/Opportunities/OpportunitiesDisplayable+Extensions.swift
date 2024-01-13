@@ -54,11 +54,11 @@ extension OpportunityDisplayable {
         }
         let assets = opportunity.skuImages?.compactMap(ImageSource.init)
         self.init(id: opportunity.id,
-                  tag: MKLocalizedStringOptional(opportunity.stageName, comment: ""),
+                  tag: BLocalizedStringOptional(opportunity.stageName, comment: ""),
                   amount: opportunity.amount.toString(),
                   name: opportunity.name,
                   client: opportunity.client,
-                  type: MKLocalizedStringOptional(opportunity.type, comment: ""),
+                  type: BLocalizedStringOptional(opportunity.type, comment: ""),
                   quickActions: menuActions,
                   assets: assets ?? [],
                   closeDate: opportunity.closeDate.value)

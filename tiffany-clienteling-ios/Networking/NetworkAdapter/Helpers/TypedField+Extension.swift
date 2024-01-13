@@ -29,7 +29,7 @@ extension TypedField {
     init(from typedValue: ITypedValue, dateFormatter: DateFormatter? = nil, currencyFormatter: CurrencyFormatterFactory? = nil, icon: StylistIdentifier? = nil) {
         let valueParser = MaisonKit.TypedValue(from: typedValue, dateFormatter: dateFormatter, currencyFormatter: currencyFormatter)
         self = .init(id: typedValue.apiName,
-                     title: MKLocalizedString(typedValue.translationKey ?? "", comment: "The translation for this typed field's title"),
+                     title: BLocalizedString(typedValue.translationKey ?? "", comment: "The translation for this typed field's title"),
                      value: valueParser,
                      isCopyable: typedValue.isCopyable,
                      icon: icon)
@@ -40,8 +40,8 @@ extension TypedField {
 extension MaisonKit.TypedValue {
     
     private enum Labels {
-        static let yesTextValue = MKLocalizedString("typed-value.bool.yes", comment: "The value to show to a yes")
-        static let noTextValue = MKLocalizedString("typed-value.bool.no", comment: "The value to show to a no")
+        static let yesTextValue = BLocalizedString("typed-value.bool.yes", comment: "The value to show to a yes")
+        static let noTextValue = BLocalizedString("typed-value.bool.no", comment: "The value to show to a no")
 
     }
     

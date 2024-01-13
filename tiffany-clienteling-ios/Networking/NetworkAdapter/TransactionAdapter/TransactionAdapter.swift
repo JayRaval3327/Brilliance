@@ -110,7 +110,7 @@ private extension OrderSectionField {
                                                                                               paymentId: orderPayment.id,
                                                                                               paymentLink: $0) }
         if let paymentInformation = paymentInformation {
-            self.init(title: MKLocalizedString("payment-information.pay-by-link.title", comment: "The title for pay by link"),
+            self.init(title: BLocalizedString("payment-information.pay-by-link.title", comment: "The title for pay by link"),
                       subtitle: orderPayment.datetime.map { DateFormatter.default.string(from: $0.value) },
                       tag: amount.toString(),
                       paymentInformation: paymentInformation)
@@ -227,7 +227,7 @@ extension TransactionDetailsDisplayable.Item {
 extension Collection where Element == ITypedValue {
     func toLabeledValues() -> [LabeledValue] {
         map { item in
-            LabeledValue(label: MKLocalizedString(item.translationKey ?? "", comment: ""),
+            LabeledValue(label: BLocalizedString(item.translationKey ?? "", comment: ""),
                          value: MaisonKit.TypedValue(from: item).toString())
         }
     }

@@ -120,15 +120,15 @@ extension NetworkAdapter: HomeAdapter {
         self.widgetsStore.update(from: publisher)
     }
     private enum Labels {
-        static let homePageTitle = MKLocalizedString("home.title", comment: "The title for the home page")
-        static let newsHeaderTitle = MKLocalizedString("home.widgets.news.title",
+        static let homePageTitle = BLocalizedString("home.title", comment: "The title for the home page")
+        static let newsHeaderTitle = BLocalizedString("home.widgets.news.title",
                                                        comment: "The title for the news widget")
-        static let kpiWidgetTitle = MKLocalizedString("home.widgets.kpis.title",
+        static let kpiWidgetTitle = BLocalizedString("home.widgets.kpis.title",
                                                       comment: "The title for the KPI widget")
-        static let appointmentsWidgetTitle = MKLocalizedString("home.widgets.appointments.title",
+        static let appointmentsWidgetTitle = BLocalizedString("home.widgets.appointments.title",
                                                       comment: "The title for the appointments widget")
         /// Temporary because translations are not that fun for this
-        static let upcomingFeedTitle = MKLocalizedString("appointments-screen.timeline.toolbar.title",
+        static let upcomingFeedTitle = BLocalizedString("appointments-screen.timeline.toolbar.title",
                                                          comment: "The toolbar title for showing the upcoming appointments count in the main appointments screen")
     }
 }
@@ -158,7 +158,7 @@ private extension ActionType {
 
 extension TypedValueNumber {
     var title: String {
-        return MKLocalizedStringOptional(self.translationKey, comment: "") ?? ""
+        return BLocalizedStringOptional(self.translationKey, comment: "") ?? ""
     }
 }
 

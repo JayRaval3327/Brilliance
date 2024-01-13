@@ -25,7 +25,7 @@ final class AddProductViewModel: ObservableObject {
     private var task: Task<Void, Never>?
     
     private enum Labels {
-        static let productSearchFailText = MKLocalizedString("product.sku.search.fail", comment: "Text to show when the sku search fails")
+        static let productSearchFailText = BLocalizedString("product.sku.search.fail", comment: "Text to show when the sku search fails")
     }
     
     init(opportunityId: String,

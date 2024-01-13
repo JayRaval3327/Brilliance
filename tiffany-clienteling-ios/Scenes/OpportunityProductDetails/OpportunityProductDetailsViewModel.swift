@@ -26,7 +26,7 @@ final class OpportunityProductDetailsViewModel: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
     
     private enum Labels {
-        static let productAddFail = MKLocalizedString("opprtunity.product.fail", comment: "Text to show when the product failed to add in the opportunity")
+        static let productAddFail = BLocalizedString("opprtunity.product.fail", comment: "Text to show when the product failed to add in the opportunity")
     }
     
     init(router: OpportunityProductDetailsRouter,
