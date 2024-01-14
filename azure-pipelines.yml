@@ -148,10 +148,10 @@ jobs:
       echo "the pipeline is for release: $(triggerPipeline)"
     displayName: "Echo Trigger Pipeline"
 # --------------------------------------------------------------------------------------------------
-- job: 'Run_Fastlane'
+- job: 'ReleaseWithFastlane'
   dependsOn: CheckCommitMessage
-  condition: eq(variables.triggerPipeline, true)
-  displayName: 'Run_Fastlane'
+  condition: eq(variables['triggerPipeline'], true)
+  displayName: 'ReleaseWithFastlane'
   pool:
     vmImage: 'macos-latest'
   steps:
