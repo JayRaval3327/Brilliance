@@ -13,6 +13,7 @@ variables:
     value: initialValue2
   - name: triggerPipeline
     value: false
+
   # - name: commitMessage
   #   value: ${{ variables['Build.SourceVersionMessage'] }}
 jobs:
@@ -137,7 +138,9 @@ jobs:
       echo "Commit Message: $commitMessage"
       if [[ $commitMessage =~ 'release' ]]; then
         echo "Changing trigger pipeline"
-        echo "##vso[task.setvariable variable=triggerPipeline;]true"
+       echo "##vso[task.setvariable variable=triggerPipeline]true"
+      else
+        echo "##vso[task.setvariable variable=triggerPipeline]false"
       fi
     displayName: 'Check Commit Message'
   - script: |
@@ -147,7 +150,7 @@ jobs:
 # --------------------------------------------------------------------------------------------------
 - job: 'Run_Fastlane'
   dependsOn: CheckCommitMessage
-  condition: eq($(triggerPipeline), 'true')
+  condition: eq(variables['triggerPipeline'], 'true')
   displayName: 'Run_Fastlane'
   pool:
     vmImage: 'macos-latest'
