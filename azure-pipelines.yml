@@ -11,6 +11,8 @@ variables:
   - group: Firebase
   - name: IPA_NAME_AND_PATH
     value: initialValue2
+  - name: triggerPipeline
+    value: false
 
 jobs:
 #- job: 'Build_and_Push_IPA_to_FireBase'
@@ -125,10 +127,21 @@ jobs:
 #        --release-notes "$(BUILD_SOURCE_VERSION_MESSAGE)"
 #      workingDirectory: '/Users/runner/work/1/a/output/$(SDK)/$(CONFIGURATION)/'
 #
-
+- job: CheckCommitMessage
+  pool:
+    vmImage: 'macos-latest'
+  steps:
+  - script: |
+      commitMessage=$(Build.SourceVersionMessage)
+      if [[ $commitMessage =~ 'firebase release' ]]; then
+        echo "##vso[task.setvariable variable=triggerPipeline]true"
+      fi
+    displayName: 'Check Commit Message'
 
 # --------------------------------------------------------------------------------------------------
 - job: 'Run_Fastlane'
+  dependsOn: CheckCommitMessage
+  condition: eq(variables['triggerPipeline'], 'true')
   displayName: 'Run_Fastlane'
   pool:
     vmImage: 'macos-latest'
