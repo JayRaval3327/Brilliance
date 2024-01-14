@@ -137,10 +137,12 @@ jobs:
       echo "Commit Message: $commitMessage"
       if [[ $commitMessage =~ 'release' ]]; then
         echo "Changing trigger pipeline"
-        echo '##vso[task.setvariable variable=triggerPipeline]true'
+        echo "##vso[task.setvariable variable=triggerPipeline;]true"
+        # echo '##vso[task.setvariable variable=triggerPipeline]true'
       fi
       
       echo "${{ variables['triggerPipeline'] }}"
+      echo "the pipeline is for release: $(triggerPipeline)"
     displayName: 'Check Commit Message'
 
 # --------------------------------------------------------------------------------------------------
