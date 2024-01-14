@@ -43,15 +43,15 @@ final class OpportunityFormViewModel: GenericForm.ViewModel<AnyFormData> {
     }
     
     private enum Labels {
-        static let alertConfirmationDeleteButtonTitle = BLocalizedString("opprtunity-details.alert.delete-confirmation.button.title",
+        static let alertConfirmationDeleteButtonTitle = LocalizedString("opprtunity-details.alert.delete-confirmation.button.title",
                                                                           comment: "Title for button when deleting a opportunity")
-        static let alertConfirmationDeleteTitle = BLocalizedString("opprtunity-details.alert.delete-confirmation.title",
+        static let alertConfirmationDeleteTitle = LocalizedString("opprtunity-details.alert.delete-confirmation.title",
                                                                     comment: "Title for the alert when deleting an opportunity")
-        static let alertConfirmationDeleteMessage = BLocalizedString("opprtunity-details.alert.delete-confirmation.message",
+        static let alertConfirmationDeleteMessage = LocalizedString("opprtunity-details.alert.delete-confirmation.message",
                                                                       comment: "Message for the alert when deleting an opportunity")
-        static let opportunityDeleteFailText = BLocalizedString("opprtunity.delete.fail", 
+        static let opportunityDeleteFailText = LocalizedString("opprtunity.delete.fail", 
                                                                  comment: "Text to show when the product deletion fails")
-        static let opportunityCreateFailText = BLocalizedString("opprtunity.create.fail", 
+        static let opportunityCreateFailText = LocalizedString("opprtunity.create.fail", 
                                                                  comment: "Text to show when the opportunity creation fails")
     }
     

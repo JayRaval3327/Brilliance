@@ -5,13 +5,13 @@ import MaisonKit
 
 extension FormSchemaField {
     var title: String {
-        return self.translationKey.map { BLocalizedString($0, comment: "") } ?? ""
+        return self.translationKey.map { LocalizedString($0, comment: "") } ?? ""
     }
 }
 
 extension PicklistOption {
     /// localized label
     var title: String {
-        return BLocalizedString(self.label, comment: "")
+        return LocalizedString(self.label, comment: "")
     }
 }

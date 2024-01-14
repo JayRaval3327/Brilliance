@@ -23,15 +23,15 @@ final class ClientAddressBookProvider {
     static let shared = ClientAddressBookProvider()
 
     private enum Labels {
-        static let addToBookSuccessText = BLocalizedString("clients.actions.addToAdressBook.success.title",
+        static let addToBookSuccessText = LocalizedString("clients.actions.addToAdressBook.success.title",
                                                             comment: "a toast message to show when adding to address book is successfull")
-        static let addToAddressBookActionTitle = BLocalizedString("clients.actions.addToAdressBook.title",
+        static let addToAddressBookActionTitle = LocalizedString("clients.actions.addToAdressBook.title",
                                                                    comment: "The title of adding to address book action")
-        static let addToBookErrorText = BLocalizedString("clients.actions.addToAdressBook.error.title",
+        static let addToBookErrorText = LocalizedString("clients.actions.addToAdressBook.error.title",
                                                           comment: "an error toast message to show when adding to address book failed")
-        static let addToBookConfirmationTitle = BLocalizedString("clients.actions.addToAdressBook.alert.title",
+        static let addToBookConfirmationTitle = LocalizedString("clients.actions.addToAdressBook.alert.title",
                                                                   comment: "the alert title to show when adding to address book")
-        static let addToBookConfirmationMessage = BLocalizedString("clients.actions.addToAdressBook.alert.message",
+        static let addToBookConfirmationMessage = LocalizedString("clients.actions.addToAdressBook.alert.message",
                                                                   comment: "the alert message to show when adding to address book")
     }
     

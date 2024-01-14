@@ -18,7 +18,7 @@ final class OpportunityDetailsViewController: StylableViewController<Opportunity
     }
     
     private enum Labels {
-        static let title = BLocalizedString("opportunities.details.title", comment: "The navigation bar title for the opportunity details page")
+        static let title = LocalizedString("opportunities.details.title", comment: "The navigation bar title for the opportunity details page")
     }
     
     private var task: Task<Void, Never>?

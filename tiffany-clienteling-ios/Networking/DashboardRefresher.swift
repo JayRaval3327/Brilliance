@@ -24,11 +24,11 @@ class DashboardRefresher {
     }
 
     enum Labels {
-        static let refreshDashboardFinishedText = BLocalizedString("dashboards.toast.refresh-finished",
+        static let refreshDashboardFinishedText = LocalizedString("dashboards.toast.refresh-finished",
                                                                     comment: "A toast message to tell the user the refresh has finished")
-        static let refreshFailedText = BLocalizedString("dashboards.toast.refresh-failed",
+        static let refreshFailedText = LocalizedString("dashboards.toast.refresh-failed",
                                                          comment: "A toast to show with a refresh fail message")
-        static let refreshStartedText = BLocalizedString("dashboards.toast.refresh-started",
+        static let refreshStartedText = LocalizedString("dashboards.toast.refresh-started",
                                                          comment: "A toast to show when user starts refreshing")
     }
   

@@ -31,7 +31,7 @@ extension GenericForm.Field where Object == AnyFormData {
         switch field.value {
         case .formFieldTextValue(let text):
             self = .text(id: field.fieldId,
-                         title: field.translationKey.map { BLocalizedString($0, comment: "The text translation key") },
+                         title: field.translationKey.map { LocalizedString($0, comment: "The text translation key") },
                          placeHolder: field.translatedPlaceholder,
                          validator: field.isRequired ? .fromRegex(validations: field.validation) : nil,
                          keyboardType: text.uiVariation.keyboardType,
@@ -39,13 +39,13 @@ extension GenericForm.Field where Object == AnyFormData {
                          keyPath: \AnyFormData[dynamicMember: field.fieldId])
         case .formFieldDateValue:
             self = .date(id: field.fieldId,
-                         title: field.translationKey.map { BLocalizedString($0, comment: "The text translation key") },
+                         title: field.translationKey.map { LocalizedString($0, comment: "The text translation key") },
                          placeholder: field.translatedPlaceholder,
                          validator: field.isRequired ? .required : nil,
                          keyPath: \AnyFormData[dynamicMember: field.fieldId])
         case .formFieldBirthdayDateValue:
             self = .birthday(id: field.fieldId,
-                             title: field.translationKey.map { BLocalizedString($0, comment: "The birthday translation key") },
+                             title: field.translationKey.map { LocalizedString($0, comment: "The birthday translation key") },
                              placeholder: field.translatedPlaceholder,
                              validator: field.isRequired ? .required : nil,
                              keyPath: \AnyFormData[dynamicMember: field.fieldId])
@@ -53,7 +53,7 @@ extension GenericForm.Field where Object == AnyFormData {
             switch picklist.picklistOptions {
             case .picklistImageOptions(let images):
                 self = .multiSelectCarousel(id: field.fieldId,
-                                            title: field.translationKey.map { BLocalizedString($0, comment: "The image picklist translation key") },
+                                            title: field.translationKey.map { LocalizedString($0, comment: "The image picklist translation key") },
                                             items: Array(images),
                                             keyPath: \AnyFormData[dynamicMember: field.fieldId])
             case .picklistTextOptions(let text):
@@ -79,7 +79,7 @@ extension GenericForm.Field where Object == AnyFormData {
             switch picklist.picklistOptions {
             case .picklistImageOptions(let images):
                 self = .carousel(id: field.fieldId,
-                                 title: field.translationKey.map { BLocalizedString($0, comment: "The image picklist translation key") },
+                                 title: field.translationKey.map { LocalizedString($0, comment: "The image picklist translation key") },
                                  items: Array(images),
                                  keyPath: \AnyFormData[dynamicMember: field.fieldId])
             case .picklistTextOptions(let text):
@@ -88,7 +88,7 @@ extension GenericForm.Field where Object == AnyFormData {
                 }.sorted(by: { $0.title < $1.title })
                 if options.count > 5 {
                     self = .nestedSingleSelection(id: field.fieldId,
-                                                  title: field.translationKey.map { BLocalizedString($0, comment: "The picklist translation key") },
+                                                  title: field.translationKey.map { LocalizedString($0, comment: "The picklist translation key") },
                                                   items: options,
                                                   placeholder: field.translatedPlaceholder,
                                                   validator: field.isRequired ? .required : nil,
@@ -123,7 +123,7 @@ extension GenericForm.Field where Object == AnyFormData {
             }
         case .formFieldDateTimeValue:
             self = .dateTime(id: field.fieldId,
-                             title: field.translationKey.map { BLocalizedString($0, comment: "The text translation key") },
+                             title: field.translationKey.map { LocalizedString($0, comment: "The text translation key") },
                              placeholder: field.translatedPlaceholder,
                              validator: field.isRequired ? .required : nil,
                              keyPath: \AnyFormData[dynamicMember: field.fieldId])

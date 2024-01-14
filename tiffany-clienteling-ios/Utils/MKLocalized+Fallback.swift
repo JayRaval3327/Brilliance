@@ -8,7 +8,7 @@
 import Foundation
 import MaisonKit
 
-func BLocalizedString(_ key: String, defaultValue: String? = nil, comment: String) -> String {
+func LocalizedString(_ key: String, defaultValue: String? = nil, comment: String) -> String {
     let englishDefault = englishLocalized(key, defaultValue: defaultValue, comment: comment)
     return MKLocalizedString(key, defaultValue: englishDefault, comment: comment)
 }

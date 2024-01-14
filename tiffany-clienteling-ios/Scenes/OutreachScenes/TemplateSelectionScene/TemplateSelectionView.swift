@@ -9,14 +9,14 @@ import MaisonKitUI
 struct TemplateSelectionView: View {
     
     private enum Labels {
-        static let templateHeadingTitle = BLocalizedString("outreach.template-selection.templates.heading.title",
+        static let templateHeadingTitle = LocalizedString("outreach.template-selection.templates.heading.title",
                                                             comment: "The heading to show above the template selection UI in singular")
-        static let languagesFormTitle = BLocalizedString("outreach.template-selection.languages.form.title",
+        static let languagesFormTitle = LocalizedString("outreach.template-selection.languages.form.title",
                                                           comment: "The title for the form field in language selection")
-        static let reasonFormTitle = BLocalizedString("outreach.template-selection.reason.form.title",
+        static let reasonFormTitle = LocalizedString("outreach.template-selection.reason.form.title",
                                                           comment: "The title for the form field in Reason selection")
-        static let headingTitle = BLocalizedString("outreach.template-selection.heading.title", comment: "The heading title to show above the page")
-        static let headingSubtitle = BLocalizedString("outreach.template-selection.heading.subtitle", comment: "The heading subtitle to show above the page")
+        static let headingTitle = LocalizedString("outreach.template-selection.heading.title", comment: "The heading title to show above the page")
+        static let headingSubtitle = LocalizedString("outreach.template-selection.heading.subtitle", comment: "The heading subtitle to show above the page")
     }
     
     /// This view's view model

@@ -5,6 +5,6 @@ import MaisonKit
 
 extension FormSchemaField {
     var translatedPlaceholder: String {
-        return self.placeholder.map { BLocalizedString($0, comment: "") } ?? ""
+        return self.placeholder.map { LocalizedString($0, comment: "") } ?? ""
     }
 }

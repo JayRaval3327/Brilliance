@@ -29,16 +29,16 @@ final class OpportunityDetailsViewModel: GenericForm.ViewModel<AnyFormData> {
     @Inject private var adapter: OpportunitiesAdapter
     
     private enum Labels {
-        static let opportunityUpdateSuccessText = BLocalizedString("opprtunity.update.success", comment: "Text to show when the opportunity was updated successfully")
-        static let productAddSuccessText = BLocalizedString("opprtunity.add.product.success", comment: "Text to show when the product was added successfully")
+        static let opportunityUpdateSuccessText = LocalizedString("opprtunity.update.success", comment: "Text to show when the opportunity was updated successfully")
+        static let productAddSuccessText = LocalizedString("opprtunity.add.product.success", comment: "Text to show when the product was added successfully")
         
-        static let alertProductConfirmationDeleteButtonTitle = BLocalizedString("opprtunity-details.product.alert.delete-confirmation.title",
+        static let alertProductConfirmationDeleteButtonTitle = LocalizedString("opprtunity-details.product.alert.delete-confirmation.title",
                                                                                  comment: "Title for button when deleting a preference")
-        static let alertProductConfirmationDeleteTitle = BLocalizedString("opprtunity-details.product.alert.delete-confirmation.title",
+        static let alertProductConfirmationDeleteTitle = LocalizedString("opprtunity-details.product.alert.delete-confirmation.title",
                                                                            comment: "Title for the alert when deleting a preference")
-        static let alertProductConfirmationDeleteMessage = BLocalizedString("opprtunity-details.product.alert.delete-confirmation.message",
+        static let alertProductConfirmationDeleteMessage = LocalizedString("opprtunity-details.product.alert.delete-confirmation.message",
                                                                              comment: "Message for the alert when deleting a preference")
-        static let productDeleteFailText = BLocalizedString("opprtunity.delete.product.fail", comment: "Text to show when the product deletion fails")
+        static let productDeleteFailText = LocalizedString("opprtunity.delete.product.fail", comment: "Text to show when the product deletion fails")
     }
     
     init(clientId: String?,

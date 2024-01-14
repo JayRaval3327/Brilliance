@@ -21,7 +21,7 @@ struct OpportunityCard: View {
     }
     
     private enum Labels {
-        static let numberOfProductsFormat = BLocalizedString("opportunity.item.products.count",
+        static let numberOfProductsFormat = LocalizedString("opportunity.item.products.count",
                                                                              comment: "the number of products text")
     }
     

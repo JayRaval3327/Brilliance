@@ -15,7 +15,7 @@ struct NotesAndPreferencesTabFormView: View {
     @ObservedObject private var viewModel: NotesAndPreferencesTabFormViewModel
     
     private enum Labels {
-        static let alertDeleteButtonTitle = BLocalizedString("preference.edit.button.delete", comment: "Title of the delete list button")
+        static let alertDeleteButtonTitle = LocalizedString("preference.edit.button.delete", comment: "Title of the delete list button")
     }
     
     init(viewModel: NotesAndPreferencesTabFormViewModel) {

@@ -27,13 +27,13 @@ struct JewelryBoxView: View {
     @ObservedObject private var viewModel: JewelryBoxViewModel
 
     private enum Labels {
-        static let filterButtonTitle = BLocalizedString("jewelry-box.toolbar.filter.title",
+        static let filterButtonTitle = LocalizedString("jewelry-box.toolbar.filter.title",
                                                                         comment: "The text to show on the sort button in jewelry box")
-        static let toolbarTitle = BLocalizedString("jewelry-box.toolbar.title",
+        static let toolbarTitle = LocalizedString("jewelry-box.toolbar.title",
                                                                    comment: "The title of the jewelry box toolbar")
-        static let emptyPurchasesTitle = BLocalizedString("jewelry-box.empty-purchases.title",
+        static let emptyPurchasesTitle = LocalizedString("jewelry-box.empty-purchases.title",
                                                                           comment: "The title to show when the purchases are empty")
-        static let emptyStatsTitle = BLocalizedString("jewelry-box.empty-stats.title",
+        static let emptyStatsTitle = LocalizedString("jewelry-box.empty-stats.title",
                                                                       comment: "The title to show when the stats are empty")
     }
     

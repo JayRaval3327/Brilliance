@@ -31,15 +31,15 @@ final class NotesAndPreferencesTabFormViewModel: GenericForm.ViewModel<AnyFormDa
     }
     
     private enum Labels {
-        static let alertConfirmationDeleteButtonTitle = BLocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.button.title",
+        static let alertConfirmationDeleteButtonTitle = LocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.button.title",
                                                                           comment: "Title for button when deleting a preference")
-        static let alertConfirmationDeleteTitle = BLocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.title",
+        static let alertConfirmationDeleteTitle = LocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.title",
                                                                     comment: "Title for the alert when deleting a preference")
-        static let alertConfirmationDeleteMessage = BLocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.message",
+        static let alertConfirmationDeleteMessage = LocalizedString("client360.notes-and-preferences.form.alert.delete-confirmation.message",
                                                                       comment: "Message for the alert when deleting a preference")
-        static let toastPreferenceDeletionErrorTitleFormat = BLocalizedString("client360.notes-and-preferences.form.delete.toast.error.title",
+        static let toastPreferenceDeletionErrorTitleFormat = LocalizedString("client360.notes-and-preferences.form.delete.toast.error.title",
                                                                                comment: "Title for the toast shown when deleting a preference fails")
-        static let toastPreferenceSavingErrorTitle = BLocalizedString("client360.notes-and-preferences.form.save.toast.error.title",
+        static let toastPreferenceSavingErrorTitle = LocalizedString("client360.notes-and-preferences.form.save.toast.error.title",
                                                                        comment: "Title for the toast shown when saving a preference fails")
     }
     

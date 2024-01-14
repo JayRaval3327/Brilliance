@@ -9,7 +9,7 @@ extension GenericForm.Page where Object == AnyFormData {
             return GenericForm.Section(section: section)
         }
         self.init(id: "\(page.pageId)",
-                  title: page.pageTitle.map { BLocalizedString($0, comment: "The title for the page") },
+                  title: page.pageTitle.map { LocalizedString($0, comment: "The title for the page") },
                   sections: sections)
     }
 }

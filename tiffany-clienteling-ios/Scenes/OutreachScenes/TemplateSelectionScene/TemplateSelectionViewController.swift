@@ -8,11 +8,11 @@ import MaisonKit
 final class TemplateSelectionViewController: StylableViewController<TemplateSelectionView> {
 
     private enum Labels {
-        static let navigationBarTitle = BLocalizedString("outreach.template-selection.navigationBar.title",
+        static let navigationBarTitle = LocalizedString("outreach.template-selection.navigationBar.title",
                                                           comment: "Title for the screen where the user selects templates")
-        static let navigationBarCancelButtonTitle = BLocalizedString("outreach.template-selection.navigationBar.leading.title",
+        static let navigationBarCancelButtonTitle = LocalizedString("outreach.template-selection.navigationBar.leading.title",
                                                                     comment: "Title for the navigation bar button that cancel the template selection")
-        static let navigationBarNextButtonTitle = BLocalizedString("outreach.template-selection.navigationBar.trailing.title",
+        static let navigationBarNextButtonTitle = LocalizedString("outreach.template-selection.navigationBar.trailing.title",
                                                                     comment: "Title for the navigation bar button that moves from template selection to template editing")
     }
 

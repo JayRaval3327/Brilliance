@@ -21,11 +21,11 @@ final class OpportunitiyProductsViewController: StylableViewController<Opportuni
     private var cancellables = Set<AnyCancellable>()
     
     private enum Labels {
-        static let saveTitle = BLocalizedString("opportunity.product.navigationBar.trailing.save.title",
+        static let saveTitle = LocalizedString("opportunity.product.navigationBar.trailing.save.title",
                                                                 comment: "The save button title of the opportunity products page")
-        static let cancelTitle = BLocalizedString("opportunity.product.navigationBar.trailing.cancel.title",
+        static let cancelTitle = LocalizedString("opportunity.product.navigationBar.trailing.cancel.title",
                                                                   comment: "The cancel button title of the opportunity products page")
-        static let title = BLocalizedString("opportunity.product.navigationBar.title",
+        static let title = LocalizedString("opportunity.product.navigationBar.title",
                                                             comment: "The title of the opportunity products  page")
     }
 

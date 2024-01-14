@@ -22,19 +22,19 @@ final class NotesAndPreferencesViewModel: ObservableObject {
     @Published private(set) var selectedTabId: String?
     
     private enum Labels {
-        static let updateSuccessText = BLocalizedString("client360.notes-and-preferences.update.success",
+        static let updateSuccessText = LocalizedString("client360.notes-and-preferences.update.success",
                                                          comment: "Text to show when the preference was updated successfully")
-        static let deleteSuccessText = BLocalizedString("client360.notes-and-preferences.delete.success",
+        static let deleteSuccessText = LocalizedString("client360.notes-and-preferences.delete.success",
                                                          comment: "Text to show when the preference was deleted successfully")
-        static let createSuccessText = BLocalizedString("client360.notes-and-preferences.create.success",
+        static let createSuccessText = LocalizedString("client360.notes-and-preferences.create.success",
                                                          comment: "Text to show when the preference was created successfully")
         
         // Empty labels
-        static let emptyDataAddButtonTitle = BLocalizedString("client360.notes-and-preferences.empty.button.title",
+        static let emptyDataAddButtonTitle = LocalizedString("client360.notes-and-preferences.empty.button.title",
                                                       comment: "text to show when preferences and notes are empty")
-        static let emptyDataTitle = BLocalizedString("client360.notes-and-preferences.empty.title",
+        static let emptyDataTitle = LocalizedString("client360.notes-and-preferences.empty.title",
                                                       comment: "text to show when preferences and notes are empty")
-        static let emptyDataSubtitle = BLocalizedString("client360.notes-and-preferences.empty.subtitle",
+        static let emptyDataSubtitle = LocalizedString("client360.notes-and-preferences.empty.subtitle",
                                                          comment: "subtitle to show when preferences and notes are empty")
     }
     

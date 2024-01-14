@@ -16,7 +16,7 @@ extension NetworkAdapter: OpportunitiesAdapter {
     }
     
     private enum Labels {
-        static let clientNameFieldTitle = BLocalizedString("opportunity.form-field.client-name.title", comment: "Title for the client name field in the form")
+        static let clientNameFieldTitle = LocalizedString("opportunity.form-field.client-name.title", comment: "Title for the client name field in the form")
     }
     
     func getOpportunities(selectedFilters: MaisonKit.AnyFormData?, selectedSort: MaisonKit.SelectedSortValue?) -> AnyPublisher<Result<OpportunitiesDisplayable, MaisonKit.ErrorDisplayable>, Error> {

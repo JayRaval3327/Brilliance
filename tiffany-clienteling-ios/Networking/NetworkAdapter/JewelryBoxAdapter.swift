@@ -98,7 +98,7 @@ extension SpendingBreakdownDisplayable {
 extension SpendingBreakdownDisplayable.ListCard {
     init(from stat: BreakdownListStat) {
         self.init(id: stat.title,
-                  title: BLocalizedString(stat.title, comment: ""),
+                  title: LocalizedString(stat.title, comment: ""),
                   subtitle: nil,
                   items: stat.items.map { item in
             SelectionListItem(id: UUID().uuidString, title: item.title, image: URL(string: item.icon).map { .url($0) })
@@ -107,12 +107,12 @@ extension SpendingBreakdownDisplayable.ListCard {
 }
 extension SpendingBreakdownDisplayable.GraphCard {
     init(from stat: BreakdownMultiValueCircular) {
-        let title = stat.title.isEmpty ? Localization.Strings.notAvailable : BLocalizedString(stat.title, comment: "title of the stat")
+        let title = stat.title.isEmpty ? Localization.Strings.notAvailable : LocalizedString(stat.title, comment: "title of the stat")
         self.init(id: UUID().uuidString,
                   title: title,
                   subtitle: nil,
                   items: stat.items.map {
-            let title = $0.title.isEmpty ? Localization.Strings.notAvailable : BLocalizedString($0.title,
+            let title = $0.title.isEmpty ? Localization.Strings.notAvailable : LocalizedString($0.title,
                                                                                                  comment: "title of the stat")
             return SpendingBreakdownDisplayable.GraphItem(title: title,
                                                           subtitle: NumberFormatter.percentFormatter.string(from: $0.value as NSNumber),

@@ -9,7 +9,7 @@ import Foundation
 import MaisonKit
 extension MenuAction {
     static func notesAndPreferencesAction_(clientId: String) -> MenuAction {
-        let title = BLocalizedString("client360.actions.notes-and-preferences.title",
+        let title = LocalizedString("client360.actions.notes-and-preferences.title",
                                       comment: "The title of the notes and preferences button in the client 360 menu")
         
         return MenuAction(localizedTitle: title,
@@ -20,7 +20,7 @@ extension MenuAction {
 }
 extension MenuAction {
     static func client360Action(clientID: String) -> MenuAction {
-        let title = BLocalizedString("opportunity.menu.client360.title",
+        let title = LocalizedString("opportunity.menu.client360.title",
                                       comment: "The title of the opportunities button in the client 360 menu")
         return MenuAction(localizedTitle: title,
                           imageIdentifier: "icon-eye-open",

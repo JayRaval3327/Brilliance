@@ -23,7 +23,7 @@ final class OpportunitiesViewModel: ObservableObject {
     @Inject private var adapter: OpportunitiesAdapter
     
     private enum Labels {
-        static let deleteSuccessText = BLocalizedString("opprtunity-details.delete.success",
+        static let deleteSuccessText = LocalizedString("opprtunity-details.delete.success",
                                                          comment: "Text to show when the opportunity was deleted successfully")
     }
     

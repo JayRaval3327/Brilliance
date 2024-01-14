@@ -17,10 +17,10 @@ final class OpportunitiesFilterViewController: StylableViewController<Opportunit
     }
 
     private enum Labels {
-        static let title = BLocalizedString("opportunities-filter.form.title", comment: "The title of the navigation bar in the opportunity form page")
-        static let saveButtonTitle = BLocalizedString("opportunities-filter.form.navigationBar.trailing.title",
+        static let title = LocalizedString("opportunities-filter.form.title", comment: "The title of the navigation bar in the opportunity form page")
+        static let saveButtonTitle = LocalizedString("opportunities-filter.form.navigationBar.trailing.title",
                                                        comment: "The save button title of the navigation bar in the opportunity filter form page")
-        static let canceButtonlTitle = BLocalizedString("opportunities-filter.form.navigationBar.leading.title",
+        static let canceButtonlTitle = LocalizedString("opportunities-filter.form.navigationBar.leading.title",
                                                          comment: "The cancel button title of the navigation bar in the opportunity filter form page")
     }
 

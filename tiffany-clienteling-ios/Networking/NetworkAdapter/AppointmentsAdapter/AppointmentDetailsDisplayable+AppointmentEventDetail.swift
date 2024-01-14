@@ -74,10 +74,10 @@ extension BasicAppointmentEventDetail {
     }
     
     var localizedCategory: String {
-        return (self.category?.rawValue).map { BLocalizedString(Constants.categoryPrefix + $0, comment: "") } ?? ""
+        return (self.category?.rawValue).map { LocalizedString(Constants.categoryPrefix + $0, comment: "") } ?? ""
     }
     var localizedType: String {
-        return (self.type?.rawValue).map { BLocalizedString(Constants.typePrefix + $0, comment: "") } ?? ""
+        return (self.type?.rawValue).map { LocalizedString(Constants.typePrefix + $0, comment: "") } ?? ""
     }
     
 }

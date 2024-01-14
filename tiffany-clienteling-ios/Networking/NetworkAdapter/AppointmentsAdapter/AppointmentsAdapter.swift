@@ -55,7 +55,7 @@ extension NetworkAdapter: AppointmentsAdapter {
             .unwrapDefaultSuccessResponse()
             .mapToResultViewModel { channels in
                 let options = channels.channels.map {
-                    SelectionListItem(id: $0.key.rawValue, title: BLocalizedString($0.label, comment: ""))
+                    SelectionListItem(id: $0.key.rawValue, title: LocalizedString($0.label, comment: ""))
                 }
                 return FieldOptions(options: options)
             }
@@ -289,7 +289,7 @@ private extension AppointmentsCalendarDisplayable {
 
 extension TopicGroup {
     var localizedTitle: String {
-        return BLocalizedString(self.title, comment: "")
+        return LocalizedString(self.title, comment: "")
     }
 }
 

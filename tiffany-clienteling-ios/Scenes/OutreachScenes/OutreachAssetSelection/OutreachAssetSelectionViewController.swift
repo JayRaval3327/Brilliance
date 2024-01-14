@@ -12,13 +12,13 @@ import Combine
 final class OutreachAssetSelectionViewController: StylableViewController<OutreachAssetSelectionView> {
     
     private enum Labels {
-        static let navigationBarTitle = BLocalizedString("outreach.asset-selection.navigationBar.title",
+        static let navigationBarTitle = LocalizedString("outreach.asset-selection.navigationBar.title",
                                                           comment: "Title for the screen where the user selects assets")
-        static let navigationBarCancelButtonTitle = BLocalizedString("outreach.asset-selection.navigationBar.leading.title",
+        static let navigationBarCancelButtonTitle = LocalizedString("outreach.asset-selection.navigationBar.leading.title",
                                                                     comment: "Title for the navigation bar button that cancel the asset selection")
-        static let navigationBarNextButtonTitle = BLocalizedString("outreach.asset-selection.navigationBar.trailing.title",
+        static let navigationBarNextButtonTitle = LocalizedString("outreach.asset-selection.navigationBar.trailing.title",
                                                                     comment: "Title for the navigation bar button that moves from asset selection to instructions page")
-        static let navigationBarFinishButtonTitle = BLocalizedString("outreach.asset-selection.navigationBar.trailing.title.finish",
+        static let navigationBarFinishButtonTitle = LocalizedString("outreach.asset-selection.navigationBar.trailing.title.finish",
                                                                       comment: "Title for the navigation bar button that moves from asset selection to sending a message")
     }
     

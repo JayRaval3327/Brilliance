@@ -241,7 +241,8 @@ let command = RubyCommand(commandID: "", methodName: "firebase_app_distribution_
  Download the UDIDs of your Firebase App Distribution testers
 
  - parameters:
-   - app: Your app's Firebase App ID. You can find the App ID in the Firebase console, on the General Settings page
+   - projectNumber: Your Firebase project number. You can find the project number in the Firebase console, on the General Settings page
+   - app: **DEPRECATED!** Use project_number (FIREBASEAPPDISTRO_PROJECT_NUMBER) instead - Your app's Firebase App ID. You can find the App ID in the Firebase console, on the General Settings page
    - outputFile: The path to the file where the tester UDIDs will be written
    - firebaseCliToken: Auth token generated using the Firebase CLI's login:ci command
    - serviceCredentialsFile: Path to Google service account json
@@ -249,17 +250,20 @@ let command = RubyCommand(commandID: "", methodName: "firebase_app_distribution_
 
  Export your testers' device identifiers in a CSV file, so you can add them your provisioning profile. This file can be imported into your Apple developer account using the Register Multiple Devices option. See the [App Distribution docs](https://firebase.google.com/docs/app-distribution/ios/distribute-console#register-tester-devices) for more info.
 */
-public func firebaseAppDistributionGetUdids(app: String,
+public func firebaseAppDistributionGetUdids(projectNumber: OptionalConfigValue<Int?> = .fastlaneDefault(nil),
+                                            app: OptionalConfigValue<String?> = .fastlaneDefault(nil),
                                             outputFile: String,
                                             firebaseCliToken: OptionalConfigValue<String?> = .fastlaneDefault(nil),
                                             serviceCredentialsFile: OptionalConfigValue<String?> = .fastlaneDefault(nil),
                                             debug: OptionalConfigValue<Bool> = .fastlaneDefault(false)) {
-let appArg = RubyCommand.Argument(name: "app", value: app, type: nil)
+let projectNumberArg = projectNumber.asRubyArgument(name: "project_number", type: nil)
+let appArg = app.asRubyArgument(name: "app", type: nil)
 let outputFileArg = RubyCommand.Argument(name: "output_file", value: outputFile, type: nil)
 let firebaseCliTokenArg = firebaseCliToken.asRubyArgument(name: "firebase_cli_token", type: nil)
 let serviceCredentialsFileArg = serviceCredentialsFile.asRubyArgument(name: "service_credentials_file", type: nil)
 let debugArg = debug.asRubyArgument(name: "debug", type: nil)
-let array: [RubyCommand.Argument?] = [appArg,
+let array: [RubyCommand.Argument?] = [projectNumberArg,
+appArg,
 outputFileArg,
 firebaseCliTokenArg,
 serviceCredentialsFileArg,

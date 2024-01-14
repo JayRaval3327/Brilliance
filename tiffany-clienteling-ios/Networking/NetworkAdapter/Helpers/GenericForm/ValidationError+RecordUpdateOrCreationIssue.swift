@@ -8,7 +8,7 @@ extension GenericForm.ValidationError {
         let fieldErrors = errors.filter { $0.field != nil }
         if fieldErrors.isEmpty {
             if let generalError = errors.first {
-                self = .general(ErrorDisplayable(localizedDescription: BLocalizedString(generalError.translationKey,
+                self = .general(ErrorDisplayable(localizedDescription: LocalizedString(generalError.translationKey,
                                                                                          comment: "The error translation key")))
             } else {
                 self = .general(ErrorDisplayable(localizedDescription: NetworkAdapter.NetworkLabels.generalServerError))
@@ -17,7 +17,7 @@ extension GenericForm.ValidationError {
             self = .fields(fieldErrors.map {
                 GenericForm.FieldError(fieldID: $0.field!,
                                        variant: $0.type == .warning ? .warning : .error,
-                                       message: BLocalizedString($0.translationKey, comment: "The error translation key"),
+                                       message: LocalizedString($0.translationKey, comment: "The error translation key"),
                                        blocksNextPage: $0.type == .error)
             })
         }

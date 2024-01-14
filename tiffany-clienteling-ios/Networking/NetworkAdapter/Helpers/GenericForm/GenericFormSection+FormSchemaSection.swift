@@ -8,7 +8,7 @@ extension GenericForm.Section where Object == AnyFormData {
         let fields = section.fields.compactMap { field in
             return GenericForm.Field(field: field)
         }
-        self.init(title: section.sectionTitle.map { BLocalizedString($0, comment: "The title for the section") },
+        self.init(title: section.sectionTitle.map { LocalizedString($0, comment: "The title for the section") },
                   fields: fields)
     }
 }

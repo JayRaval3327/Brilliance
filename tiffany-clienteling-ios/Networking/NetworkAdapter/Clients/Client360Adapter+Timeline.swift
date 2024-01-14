@@ -32,7 +32,7 @@ extension TimelineItemDisplayable {
         case .timelineBirthday(let birthday):
             self = .importantDateItem(id: birthday.id,
                                       date: birthday.date.value,
-                                      eventName: BLocalizedString(birthday.subject, comment: ""))
+                                      eventName: LocalizedString(birthday.subject, comment: ""))
         case .timelineOpportunityEntry(let opportunity):
             self = .opportunityItem(opportunity: opportunity)
         default:
@@ -100,7 +100,7 @@ extension TimelineItemDisplayable {
                 date: event.date.value,
                 showTime: false,
                 eventType: TimelineClientEventType(id: TimelineEventType.postal.rawValue,
-                                                   title: BLocalizedString(event.titleTranslationKey, comment: "The event title")),
+                                                   title: LocalizedString(event.titleTranslationKey, comment: "The event title")),
                 attributes: Self.buildManualItemAttributes(note: metadata.note),
                 advisorName: event.advisorName)
         }
@@ -114,7 +114,7 @@ extension TimelineItemDisplayable {
                 date: event.datetime.value,
                 showTime: true,
                 eventType: TimelineClientEventType(id: TimelineEventType.clientContact.rawValue,
-                                                   title: BLocalizedString(event.titleTranslationKey, comment: "The event title")),
+                                                   title: LocalizedString(event.titleTranslationKey, comment: "The event title")),
                 attributes: Self.buildManualItemAttributes(note: metadata.note),
                 advisorName: event.advisorName)
         case .interactionStoreVisitMetadata(let metadata):
@@ -123,7 +123,7 @@ extension TimelineItemDisplayable {
                 date: event.datetime.value,
                 showTime: true,
                 eventType: TimelineClientEventType(id: TimelineEventType.storeVisit.rawValue,
-                                                   title: BLocalizedString(event.titleTranslationKey, comment: "The event title")),
+                                                   title: LocalizedString(event.titleTranslationKey, comment: "The event title")),
                 attributes: Self.buildManualItemAttributes(note: metadata.note),
                 advisorName: event.advisorName)
         case .interactionVisitPickUpMetadata(let metadata):
@@ -132,7 +132,7 @@ extension TimelineItemDisplayable {
                 date: event.datetime.value,
                 showTime: true,
                 eventType: TimelineClientEventType(id: TimelineEventType.storePickup.rawValue,
-                                                   title: BLocalizedString(event.titleTranslationKey, comment: "The event title")),
+                                                   title: LocalizedString(event.titleTranslationKey, comment: "The event title")),
                 attributes: Self.buildManualItemAttributes(note: metadata.note),
                 advisorName: event.advisorName)
         }
@@ -217,7 +217,7 @@ extension TimelineItemDisplayable {
     }
     
     enum Labels {
-        static let opportunityItemTitle = BLocalizedString("client360.timeline.opportunity-item", 
+        static let opportunityItemTitle = LocalizedString("client360.timeline.opportunity-item", 
                                                             comment: "Prefix for the opportunity item's title in timeline")
     }
 }
@@ -230,7 +230,7 @@ extension TimelineFilterID {
 extension TimelineDisplayable.Filter {
     /// A convenience filter for the opportunity category
     static let opportunity = Self(id: .opportunity,
-                                  name: BLocalizedString("client360.timeline.filters.opportunity.title",
+                                  name: LocalizedString("client360.timeline.filters.opportunity.title",
                                                           comment: "Title for the opportunity filter type"))
 }
 

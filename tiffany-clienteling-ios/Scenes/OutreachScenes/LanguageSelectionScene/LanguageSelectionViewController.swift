@@ -7,7 +7,7 @@ import MaisonKit
 final class LanguageSelectionViewController: StylableViewController<LanguageSelectionView> {
 
     private enum Labels {
-        static let navigationBarTitle = BLocalizedString("outreach.languages.navigationBar.title",
+        static let navigationBarTitle = LocalizedString("outreach.languages.navigationBar.title",
                                                           comment: "Title for the 'Select language' screen in outreach")
     }
 

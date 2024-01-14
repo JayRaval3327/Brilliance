@@ -27,7 +27,7 @@ struct OfflineInteractionFormScene: Scene {
 
 extension MenuAction {
     private enum Labels {
-        static let menuActionTitle = BLocalizedString("offline-outreach.menu-action.title",
+        static let menuActionTitle = LocalizedString("offline-outreach.menu-action.title",
                                                                       comment: "The title for the create offline outreach button")
     }
     static func offlineOutreach(clientID: String, onDone: ((_ didCreate: Bool) -> Void)? = nil) -> MenuAction {

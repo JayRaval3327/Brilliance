@@ -18,9 +18,9 @@ struct AlertNotificationKey {
 struct AlertAction {
     
     private enum Labels {
-        static let alertYesButtonText = BLocalizedString("alert-presenter.yes-button.title",
+        static let alertYesButtonText = LocalizedString("alert-presenter.yes-button.title",
                                                           comment: "the alert yes button to show when presenting an alert")
-        static let alertNoButtonText = BLocalizedString("alert-presenter.no-button.title",
+        static let alertNoButtonText = LocalizedString("alert-presenter.no-button.title",
                                                          comment: "the alert no button to show when presenting an alert")
     }
     

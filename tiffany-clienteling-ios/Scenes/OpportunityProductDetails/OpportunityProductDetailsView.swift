@@ -19,11 +19,11 @@ struct OpportunityProductDetailsView: View {
     }
     
     private enum Labels {
-        static let sku = BLocalizedString("opportunity.product.details.sku.title", comment: "Title For SKU")
-        static let lineDescription = BLocalizedString("opportunity.product.details.line.description.title", comment: "Title For Line description")
-        static let salesPrice = BLocalizedString("opportunity.product.details.sales.price.title", comment: "Title For Sales Price")
-        static let totalPrice = BLocalizedString("opportunity.product.details.total.price.title", comment: "Title For Total Price")
-        static let quantityLabel = BLocalizedString("opportunities.product.quantity", comment: "quantity of items label")
+        static let sku = LocalizedString("opportunity.product.details.sku.title", comment: "Title For SKU")
+        static let lineDescription = LocalizedString("opportunity.product.details.line.description.title", comment: "Title For Line description")
+        static let salesPrice = LocalizedString("opportunity.product.details.sales.price.title", comment: "Title For Sales Price")
+        static let totalPrice = LocalizedString("opportunity.product.details.total.price.title", comment: "Title For Total Price")
+        static let quantityLabel = LocalizedString("opportunities.product.quantity", comment: "quantity of items label")
     }
     
     var body: some View {

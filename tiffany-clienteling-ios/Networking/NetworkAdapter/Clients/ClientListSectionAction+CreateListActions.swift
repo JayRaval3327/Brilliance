@@ -12,11 +12,11 @@ import StylableSwiftUI
 public extension ClientListSectionAction {
     
     private enum Labels {
-        static var createButtonTitle = BLocalizedString("client-list.create-list.button.title",
+        static var createButtonTitle = LocalizedString("client-list.create-list.button.title",
                                                          comment: "Title of the create list button")
-        static var createStaticListTitle = BLocalizedString("client-list.create-static-list.button.title",
+        static var createStaticListTitle = LocalizedString("client-list.create-static-list.button.title",
                                                              comment: "Title of the create static list button")
-        static var createDynamicListTitle = BLocalizedString("client-list.create-dynamic-list.button.title",
+        static var createDynamicListTitle = LocalizedString("client-list.create-dynamic-list.button.title",
                                                               comment: "Title of the create dynamic list button")
     }
     /// Creates a new `ClientListSectionAction` that will be used to display the create static client list scene

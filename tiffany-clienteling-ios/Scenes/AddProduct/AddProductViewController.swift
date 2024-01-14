@@ -12,12 +12,12 @@ import StylableSwiftUI
 final class AddProductViewController: StylableViewController<AddProductView> {
 
     private enum Labels {
-        static let title = BLocalizedString("add-product.title", comment: "Title for the add producct page")
-        static let searchBarPlaceholder = BLocalizedString("add-product.search.placeholder",
+        static let title = LocalizedString("add-product.title", comment: "Title for the add producct page")
+        static let searchBarPlaceholder = LocalizedString("add-product.search.placeholder",
                                                             comment: "The placeholder for searching in add product")
-        static let saveTitle = BLocalizedString("add-product.navigationBar.trailing.save.title", comment: "The title for the save button of the add product screen")
-        static let cancelTitle = BLocalizedString("add-product.navigationBar.leading.title", comment: "The title for the cancel button of the add product screen")
-        static let nextTitle = BLocalizedString("add-product.navigationBar.trailing.next.title", comment: "The title for the next button of the add product screen")
+        static let saveTitle = LocalizedString("add-product.navigationBar.trailing.save.title", comment: "The title for the save button of the add product screen")
+        static let cancelTitle = LocalizedString("add-product.navigationBar.leading.title", comment: "The title for the cancel button of the add product screen")
+        static let nextTitle = LocalizedString("add-product.navigationBar.trailing.next.title", comment: "The title for the next button of the add product screen")
     }
     
     var searchController: MKSearchController? {

@@ -19,16 +19,16 @@ struct ProductList: View {
     private var isEditable: Bool
     
     private enum Labels {
-        static let alertDeleteButtonTitle = BLocalizedString("opprtunity.edit.button.delete", comment: "Title of the delete list button")
-        static let productTitle = BLocalizedString("opprtunity-details.product.title", comment: "")
-        static let addProductButtonTitle = BLocalizedString("opprtunity-details.add.product.button.title", comment: "Title of the add product button")
-        static let editProductButtonTitle = BLocalizedString("opprtunity-details.edit.product.button.title", comment: "Title of the edit product button")
-        static let emptyAttributeItemsTitle = BLocalizedString("opportunity.product.attributes.selection.empty.title",
+        static let alertDeleteButtonTitle = LocalizedString("opprtunity.edit.button.delete", comment: "Title of the delete list button")
+        static let productTitle = LocalizedString("opprtunity-details.product.title", comment: "")
+        static let addProductButtonTitle = LocalizedString("opprtunity-details.add.product.button.title", comment: "Title of the add product button")
+        static let editProductButtonTitle = LocalizedString("opprtunity-details.edit.product.button.title", comment: "Title of the edit product button")
+        static let emptyAttributeItemsTitle = LocalizedString("opportunity.product.attributes.selection.empty.title",
                                                                 comment: "The title to show for empty attribute items in product details screen")
-        static let emptyAttributeItemsSubtitle = BLocalizedString("opportunity.product.attributes.selection.empty.subtitle",
+        static let emptyAttributeItemsSubtitle = LocalizedString("opportunity.product.attributes.selection.empty.subtitle",
                                                                    comment: "The subtitle to show for empty attribute items in product details screen")
-        static let productsQuantityTitle = BLocalizedString("opportunity.products.title.quantity", comment: "the quantity of products title")
-        static let emptyProductsTitle = BLocalizedString("opportunity.products.title.empty", comment: "the title to show for empty products")
+        static let productsQuantityTitle = LocalizedString("opportunity.products.title.quantity", comment: "the quantity of products title")
+        static let emptyProductsTitle = LocalizedString("opportunity.products.title.empty", comment: "the title to show for empty products")
     }
     
     init(opportunityProducts: ResultState<[ProductOpportunityDisplayable], ErrorDisplayable>,

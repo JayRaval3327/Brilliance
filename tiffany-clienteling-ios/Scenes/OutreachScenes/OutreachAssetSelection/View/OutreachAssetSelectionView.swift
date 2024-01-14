@@ -24,10 +24,10 @@ struct OutreachAssetSelectionView: View {
     }
 
     private enum Labels {
-        static let headerTitle = BLocalizedString("asset-selection.header.title", comment: "Header title for the asset selection view")
-        static let headerSubtitle = BLocalizedString("asset-selection.header.subtitle", comment: "Header subtitle for the asset selection view")
-        static let noAssetCheckboxTitle = BLocalizedString("asset-selection.check-box.title", comment: "The title for the checkbox in the asset selection view")
-        static let noAssetCheckboxSubtitle = BLocalizedString("asset-selection.check-box.subtitle", comment: "The subtitle for the checkbox in the asset selection view")
+        static let headerTitle = LocalizedString("asset-selection.header.title", comment: "Header title for the asset selection view")
+        static let headerSubtitle = LocalizedString("asset-selection.header.subtitle", comment: "Header subtitle for the asset selection view")
+        static let noAssetCheckboxTitle = LocalizedString("asset-selection.check-box.title", comment: "The title for the checkbox in the asset selection view")
+        static let noAssetCheckboxSubtitle = LocalizedString("asset-selection.check-box.subtitle", comment: "The subtitle for the checkbox in the asset selection view")
     }
     
     var body: some View {

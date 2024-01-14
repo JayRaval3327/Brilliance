@@ -46,7 +46,7 @@ extension MaisonKit.User {
         }()
         let crmInfo: UserContact? = {
             if let email = userInfo.contact?.email, let information = userInfo.contact?.information {
-                return UserContact(information: BLocalizedString(information, comment: ""), email: email)
+                return UserContact(information: LocalizedString(information, comment: ""), email: email)
             }
             return nil
         }()
@@ -60,7 +60,7 @@ extension MaisonKit.User {
 
         let displayFields = userInfo.displayFields.map {
             TypedField(id: $0.apiName,
-                       title: BLocalizedString($0.translationKey ?? Localization.Strings.notAvailable, comment: "The translation for this typed field"),
+                       title: LocalizedString($0.translationKey ?? Localization.Strings.notAvailable, comment: "The translation for this typed field"),
                        value: MaisonKit.TypedValue(from: $0),
                        isCopyable: $0.isCopyable)
         }

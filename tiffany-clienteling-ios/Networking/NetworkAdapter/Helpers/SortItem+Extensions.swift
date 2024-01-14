@@ -10,18 +10,18 @@ import MaisonKit
 
 extension SortItem {
     private enum Labels {
-        static let ascendingTitle = BLocalizedString("sort.ascending.title", comment: "Sort ascending title")
-        static let descendingTitle = BLocalizedString("sort.descending.title", comment: "Sort descending title")
-        static let dateAscendingTitle = BLocalizedString("sort.date.ascending.title", comment: "Date Sort ascending title")
-        static let dateDescendingTitle = BLocalizedString("sort.date.descending.title", comment: "Date Sort descending title")
-        static let alphabeticalAscendingTitle = BLocalizedString("sort.alphabetical.ascending.title", comment: "Alphabetical Sort ascending title")
-        static let alphabeticalDescendingTitle = BLocalizedString("sort.alphabetical.descending.title", comment: "Alphabetical Sort descending title")
+        static let ascendingTitle = LocalizedString("sort.ascending.title", comment: "Sort ascending title")
+        static let descendingTitle = LocalizedString("sort.descending.title", comment: "Sort descending title")
+        static let dateAscendingTitle = LocalizedString("sort.date.ascending.title", comment: "Date Sort ascending title")
+        static let dateDescendingTitle = LocalizedString("sort.date.descending.title", comment: "Date Sort descending title")
+        static let alphabeticalAscendingTitle = LocalizedString("sort.alphabetical.ascending.title", comment: "Alphabetical Sort ascending title")
+        static let alphabeticalDescendingTitle = LocalizedString("sort.alphabetical.descending.title", comment: "Alphabetical Sort descending title")
     }
     
     init(from sortItem: AvailableSort, order: SortDirection) {
         let value = sortItem.key
         let format = order == .asc ? Labels.ascendingTitle : Labels.descendingTitle
-        let title = String(format: format, BLocalizedString(sortItem.display, comment: "The translated sort"))
+        let title = String(format: format, LocalizedString(sortItem.display, comment: "The translated sort"))
         self.init(id: SortID(from: value, order: order), title: title)
     }
     
@@ -37,7 +37,7 @@ extension SortItem {
                 return order == .asc ? Labels.ascendingTitle : Labels.descendingTitle
             }
         }()
-        let title = String(format: format, BLocalizedString(sortItem.display, comment: "The translated sort"))
+        let title = String(format: format, LocalizedString(sortItem.display, comment: "The translated sort"))
         self.init(id: SortID(from: value, order: order), title: title)
     }
 }

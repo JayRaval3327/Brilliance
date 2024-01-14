@@ -261,7 +261,10 @@ class Fastfile: LaneFile {
     func prepare_for_ciLane(withOptions options: [String: String]?) {
         let type: ReleaseType = self.selectOption(options: [.dev, .qa, .prod], title: "Select Release")
         self.updateVersion(version: nil, for: type)
-        let version = getVersionNumber()
+        let version = getVersionNumber(
+            xcodeproj: .userDefined(Constants.XCProjectName),
+            configuration: .userDefined(type.releaseConfiguration)
+        )
         self.pushGit(type: type, version: version)
     }
     
@@ -372,7 +375,7 @@ class Fastfile: LaneFile {
         self.executeLane(options: options?.merging(["version": "current"], uniquingKeysWith: { $1 }),
                          releaseType: ReleaseType(from: branch)!,
                          releaseNotes: "automated ci job for \(branch)",
-                         fromCI: false)
+                         fromCI: true)
     }
 }
 

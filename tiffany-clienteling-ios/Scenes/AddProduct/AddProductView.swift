@@ -12,8 +12,8 @@ import MaisonKit
 struct AddProductView: View {
     
     private enum Labels {
-        static let scanButtonTitle = BLocalizedString("add-product.scan.product.title", comment: "The title for the scan button")
-        static let skuTextTitle = BLocalizedString("add-product.scan.product.sku.title", comment: "The title for the text that displays the sku")
+        static let scanButtonTitle = LocalizedString("add-product.scan.product.title", comment: "The title for the scan button")
+        static let skuTextTitle = LocalizedString("add-product.scan.product.sku.title", comment: "The title for the text that displays the sku")
     }
     
     @ObservedObject private var viewModel: AddProductViewModel

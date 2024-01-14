@@ -11,7 +11,7 @@ import MaisonKit
 final class JewelryBoxViewController: StylableViewController<JewelryBoxView> {
 
     enum Labels {
-        static let title = BLocalizedString("jewelry-box.title",
+        static let title = LocalizedString("jewelry-box.title",
                                              comment: "The title of the jewelry box screen")
     }
     
