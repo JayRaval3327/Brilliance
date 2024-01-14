@@ -139,15 +139,15 @@ jobs:
         echo "Changing trigger pipeline"
         echo "##vso[task.setvariable variable=triggerPipeline;]true"
       fi
+    displayName: 'Check Commit Message'
   - script: |
       echo "${{ variables['triggerPipeline'] }}"
       echo "the pipeline is for release: $(triggerPipeline)"
-    displayName: 'Check Commit Message'
 
 # --------------------------------------------------------------------------------------------------
 - job: 'Run_Fastlane'
   dependsOn: CheckCommitMessage
-  condition: eq(variables['triggerPipeline'], 'true')
+  condition: eq($(triggerPipeline), 'true')
   displayName: 'Run_Fastlane'
   pool:
     vmImage: 'macos-latest'
