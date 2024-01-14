@@ -129,6 +129,7 @@ jobs:
 #        --release-notes "$(BUILD_SOURCE_VERSION_MESSAGE)"
 #      workingDirectory: '/Users/runner/work/1/a/output/$(SDK)/$(CONFIGURATION)/'
 #
+# check if the commit has the word "release" in it
 - job: CheckCommitMessage
   pool:
     vmImage: 'macos-latest'
