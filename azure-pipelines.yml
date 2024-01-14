@@ -150,7 +150,7 @@ jobs:
 # --------------------------------------------------------------------------------------------------
 - job: 'Run_Fastlane'
   dependsOn: CheckCommitMessage
-  condition: eq(variables.triggerPipeline, 'true')
+  condition: eq(variables.triggerPipeline, true)
   displayName: 'Run_Fastlane'
   pool:
     vmImage: 'macos-latest'
