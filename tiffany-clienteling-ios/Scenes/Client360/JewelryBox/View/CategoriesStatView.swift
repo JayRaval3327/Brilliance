@@ -35,13 +35,6 @@ struct CategoryDetailStatView: View {
         let title: String
         let subtitle: String
         let style: Style
-        
-        init(color: Color, title: String, subtitle: String, style: Style) {
-            self.color = color
-            self.title = title
-            self.subtitle = subtitle
-            self.style = style
-        }
     }
 
     let data: Data

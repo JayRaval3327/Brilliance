@@ -122,14 +122,14 @@ extension NetworkAdapter: HomeAdapter {
     private enum Labels {
         static let homePageTitle = LocalizedString("home.title", comment: "The title for the home page")
         static let newsHeaderTitle = LocalizedString("home.widgets.news.title",
-                                                       comment: "The title for the news widget")
+                                                     comment: "The title for the news widget")
         static let kpiWidgetTitle = LocalizedString("home.widgets.kpis.title",
-                                                      comment: "The title for the KPI widget")
+                                                    comment: "The title for the KPI widget")
         static let appointmentsWidgetTitle = LocalizedString("home.widgets.appointments.title",
-                                                      comment: "The title for the appointments widget")
+                                                             comment: "The title for the appointments widget")
         /// Temporary because translations are not that fun for this
         static let upcomingFeedTitle = LocalizedString("appointments-screen.timeline.toolbar.title",
-                                                         comment: "The toolbar title for showing the upcoming appointments count in the main appointments screen")
+                                                       comment: "The toolbar title for showing the upcoming appointments count in the main appointments screen")
     }
 }
 

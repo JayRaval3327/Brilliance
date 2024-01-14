@@ -15,15 +15,6 @@ import Foundation
     let id: AssetsItemID
     /// The asset image source
     let asset: ExtendedMediaType
-
-    /// Creates a new `ChooseAssetsItem`
-    /// - Parameters:
-    ///   - id: The asset identifier to identify the selected assets
-    ///   - asset: The asset image source
-    init(id: AssetsItemID, asset: ExtendedMediaType) {
-        self.id = id
-        self.asset = asset
-    }
 }
 
 /// A representation of an object to be displayed in Choose Assets screen

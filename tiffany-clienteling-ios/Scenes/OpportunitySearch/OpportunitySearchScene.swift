@@ -8,8 +8,6 @@ import MaisonKit
 
 struct OpportunitySearchScene: Scene {
 
-    init() {}
-
     func createViewController() -> OpportunitySearchViewController {
         return OpportunitySearchViewController()
     }
