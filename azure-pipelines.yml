@@ -131,9 +131,10 @@ jobs:
   pool:
     vmImage: 'macos-latest'
   steps:
-  - bash: |
+  - script: |
       commitMessage=$(Build.SourceVersionMessage)
-      if [[ $commitMessage =~ 'your_specific_flag' ]]; then
+      echo "Commit Message: $commitMessage"
+      if [[ $commitMessage =~ 'release' ]]; then
         echo "##vso[task.setvariable variable=triggerPipeline]true"
       fi
     displayName: 'Check Commit Message'
