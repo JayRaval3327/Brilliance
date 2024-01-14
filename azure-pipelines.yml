@@ -139,7 +139,7 @@ jobs:
         echo "Changing trigger pipeline"
         echo "##vso[task.setvariable variable=triggerPipeline;]true"
       fi
-      
+  - script: |
       echo "${{ variables['triggerPipeline'] }}"
       echo "the pipeline is for release: $(triggerPipeline)"
     displayName: 'Check Commit Message'
