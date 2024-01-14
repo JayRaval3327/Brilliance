@@ -144,12 +144,12 @@ jobs:
         echo "##vso[task.setvariable variable=triggerPipeline]false"
         echo "##vso[task.setvariable variable=triggerPipeline;isOutput=true]false"
       fi
+    name: CommitArgs
     displayName: 'Check Commit Message'
   - script: |
       echo "${{ variables['triggerPipeline'] }}"
       echo "the pipeline is for release: $(triggerPipeline)"
     displayName: "Echo Trigger Pipeline"
-    name: CommitArgs
 # --------------------------------------------------------------------------------------------------
 - job: 'ReleaseWithFastlane'
   dependsOn: CheckCommitMessage
