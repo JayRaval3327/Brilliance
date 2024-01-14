@@ -127,21 +127,21 @@ jobs:
 #        --release-notes "$(BUILD_SOURCE_VERSION_MESSAGE)"
 #      workingDirectory: '/Users/runner/work/1/a/output/$(SDK)/$(CONFIGURATION)/'
 #
-# - job: CheckCommitMessage
-#   pool:
-#     vmImage: 'macos-latest'
-#   steps:
-#   - script: |
-#       commitMessage=$(Build.SourceVersionMessage)
-#       if [[ $commitMessage =~ 'release' ]]; then
-#         echo "##vso[task.setvariable variable=triggerPipeline]true"
-#       fi
-#     displayName: 'Check Commit Message'
+- job: CheckCommitMessage
+  pool:
+    vmImage: 'macos-latest'
+  steps:
+  - bash: |
+      commitMessage=$(Build.SourceVersionMessage)
+      if [[ $commitMessage =~ 'your_specific_flag' ]]; then
+        echo "##vso[task.setvariable variable=triggerPipeline]true"
+      fi
+    displayName: 'Check Commit Message'
 
 # --------------------------------------------------------------------------------------------------
 - job: 'Run_Fastlane'
-  # dependsOn: CheckCommitMessage
-  # condition: eq(variables['triggerPipeline'], 'true')
+  dependsOn: CheckCommitMessage
+  condition: eq(variables['triggerPipeline'], 'true')
   displayName: 'Run_Fastlane'
   pool:
     vmImage: 'macos-latest'
@@ -167,15 +167,11 @@ jobs:
       name: InstallProfile
 
     - script: |
-        commitMessage=$(Build.SourceVersionMessage)
-        echo commitMessage
-        if [[ $commitMessage =~ 'release' ]]; then
         git config --global user.email $(GIT_USER_EMAIL)
         git config --global user.name $(GIT_USER_NAME)
         brew install xcbeautify
         bundle install
         bundle exec fastlane ci
-        fi
       displayName: Run Fastlane Release
       env:
         PROVISIONING_PROFILE_NAME: $(InstallProfile.provisioningProfileName)
