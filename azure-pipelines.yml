@@ -139,18 +139,21 @@ jobs:
       if [[ $commitMessage =~ 'release' ]]; then
         echo "Changing trigger pipeline"
        echo "##vso[task.setvariable variable=triggerPipeline]true"
+       echo "##vso[task.setvariable variable=triggerPipeline;isOutput=true]true"
       else
         echo "##vso[task.setvariable variable=triggerPipeline]false"
+        echo "##vso[task.setvariable variable=triggerPipeline;isOutput=true]false"
       fi
     displayName: 'Check Commit Message'
   - script: |
       echo "${{ variables['triggerPipeline'] }}"
       echo "the pipeline is for release: $(triggerPipeline)"
     displayName: "Echo Trigger Pipeline"
+    name: CommitArgs
 # --------------------------------------------------------------------------------------------------
 - job: 'ReleaseWithFastlane'
   dependsOn: CheckCommitMessage
-  condition: eq(variables['triggerPipeline'], true)
+  condition: eq(dependencies.CheckCommitMessage.outputs['CommitArgs.triggerPipeline'], true)
   displayName: 'ReleaseWithFastlane'
   pool:
     vmImage: 'macos-latest'
