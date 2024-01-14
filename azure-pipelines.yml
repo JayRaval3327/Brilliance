@@ -146,7 +146,7 @@ jobs:
   - script: |
       echo "${{ variables['triggerPipeline'] }}"
       echo "the pipeline is for release: $(triggerPipeline)"
-
+    displayName: "Echo Trigger Pipeline"
 # --------------------------------------------------------------------------------------------------
 - job: 'Run_Fastlane'
   dependsOn: CheckCommitMessage
