@@ -133,7 +133,7 @@ jobs:
   steps:
   - script: |
       commitMessage=$(Build.SourceVersionMessage)
-      if [[ $commitMessage =~ 'firebase release' ]]; then
+      if [[ $commitMessage =~ 'release' ]]; then
         echo "##vso[task.setvariable variable=triggerPipeline]true"
       fi
     displayName: 'Check Commit Message'
