@@ -16,12 +16,13 @@ func LocalizedString(_ key: String, defaultValue: String? = nil, comment: String
 private func englishLocalized(_ key: String, defaultValue: String? = nil, comment: String) -> String {
      // 1. Find out if the dynamic bundle is available and it has the translation we're looking for
     if let bundle = Bundle.englishLocalization {
-        let translatedString = NSLocalizedString(key, bundle: bundle, value: defaultValue ?? "", comment: comment)
+        var translatedString = NSLocalizedString(key, bundle: bundle, value: defaultValue ?? "", comment: comment)
         // 2. If the translated string from the dynamic bundle is == key then we don't have a translation for this key
         if translatedString == key {
             // 3. Try to translate from the app's bundle
-            return appLocalization(for: key, comment: comment, defaultValue: defaultValue)
+            translatedString = appLocalization(for: key, comment: comment, defaultValue: defaultValue)
         }
+        return translatedString
     }
    return appLocalization(for: key, comment: comment, defaultValue: defaultValue)
 }
