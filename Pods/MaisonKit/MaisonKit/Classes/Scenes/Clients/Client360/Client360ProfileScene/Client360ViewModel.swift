@@ -364,28 +364,25 @@ extension Client360ViewModel {
                 return self?.filterResults(result, filters: filters)
             }.eraseToAnyPublisher()
     }
-
+    
     private func filterResults(_ result: Result<TimelineDisplayable, ErrorDisplayable>,
                                filters: Set<TimelineDisplayable.Filter>) -> Result<TimelineDisplayable, ErrorDisplayable> {
-        switch result {
-        case .success(let timeline):
+        return result.map { timeline in
+            let allFilters = Set(timeline.sections.flatMap(\.items).map(\.filterId))
+            let filters = Set(filters.map(\.id)).intersection(allFilters)
             if filters.isEmpty {
-                return result
+                return timeline
             }
             let sections = timeline.sections.map { section in
                 return TimelineDisplayable.Section(
                     id: section.id,
                     title: section.title,
-                    items: section.items.filter { item in
-                        filters.map { filter in filter.id }.contains(item.filterId)
-                    })
+                    items: section.items.filter { filters.contains($0.filterId) })
             }.filter {
                 !$0.items.isEmpty
             }
-            return .success(TimelineDisplayable(sections: sections,
-                                                filters: timeline.filters))
-        case .failure:
-            return result
+            return TimelineDisplayable(sections: sections,
+                                       filters: timeline.filters)
         }
     }
 }
