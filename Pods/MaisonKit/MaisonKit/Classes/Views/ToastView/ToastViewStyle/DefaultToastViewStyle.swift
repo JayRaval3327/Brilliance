@@ -1,6 +1,7 @@
 // Copyright © 2021 LVMH. All rights reserved.
 
 import SwiftUI
+import MaisonKitUI
 import StylableSwiftUI
 
 public extension ToastViewStyle where Self == DefaultToastViewStyle {
@@ -24,23 +25,23 @@ public extension ToastViewStyle where Self == DefaultToastViewStyle {
 /// This style does not use the image in the configuration.
 public struct DefaultToastViewStyle: ToastViewStyle {
 
-    private var toastIcon: StylistIdentifier {
+    private var toastIcon: ImageSource {
         switch self.status {
         case .error:
-            return StylistIdentifier("icon-fail")
+            return .styledImage(identifier: "icon-fail")
         case .success:
-            return StylistIdentifier("icon-success")
+            return .styledImage(identifier: "icon-success")
         case .info:
-            return StylistIdentifier("icon-message")
+            return .styledImage(identifier: "icon-message")
         }
     }
 
-    private var toastVariant: String? {
+    private var toastVariant: ToastVariant? {
         switch self.status {
         case .error:
-            return "fail"
+            return .fail
         case .success:
-            return "success"
+            return .success
         case .info:
             return nil
         }
@@ -60,18 +61,7 @@ public struct DefaultToastViewStyle: ToastViewStyle {
 
     @ViewBuilder
     public func makeBody(configuration: Configuration) -> some View {
-        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "toast", variant: self.toastVariant)) {
-            ZStack {
-                HStack(spacing: 10) {
-                    MaisonKitImage(source: .styledImage(identifier: self.toastIcon))
-                        .frame(width: 20, height: 20)
-                    configuration.title
-                        .style("title")
-                }
-                .padding()
-                .style("background")
-            }
+        Toast(message: { configuration.title }, variant: self.toastVariant, icon: self.toastIcon)
             .frame(maxWidth: .infinity, alignment: .center)
-        }
     }
 }

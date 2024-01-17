@@ -1,7 +1,7 @@
 // Copyright © 2020 LVMH. All rights reserved.
 
 import SwiftUI
-import StylableSwiftUI
+import MaisonKitUI
 
 public struct TransactionDetailsView: View {
 
@@ -24,22 +24,28 @@ public struct TransactionDetailsView: View {
             VStack(spacing: 0) {
                 TransactionDetailsHeaderView(header: transactionDetails.header)
                 self.buildItems(items: transactionDetails.items)
-                if !transactionDetails.sectionFields.isEmpty {
-                    OrderOptionsView(title: nil, sectionFields: transactionDetails.sectionFields)
-                }
-                if let pricingDataView = transactionDetails.pricingDataView {
-                    pricingDataView()
-                        .eraseToAnyView()
-                }
+                    .padding(.bottom)
+                FormGroup {
+                    if !transactionDetails.sectionFields.isEmpty {
+                        OrderFieldsView(sectionFields: transactionDetails.sectionFields)
+                    }
+                    if let pricingDataView = transactionDetails.pricingDataView {
+                        FormField(showDivider: false) {
+                            pricingDataView().eraseToAnyView()
+                        }
+                    }
+                }.padding(.bottom)
                 ForEach(0..<transactionDetails.additionalDetails.count, id: \.self) { index in
                     if !transactionDetails.additionalDetails[index].fields.isEmpty {
-                        OrderOptionsView(title: transactionDetails.additionalDetails[index].title,
-                                         sectionFields: transactionDetails.additionalDetails[index].fields)
+                        FormGroup(title: transactionDetails.additionalDetails[index].title) {
+                            OrderFieldsView(sectionFields: transactionDetails.additionalDetails[index].fields,
+                                            removeLastDivider: true)
+                        }.padding(.bottom)
                     }
                 }
                 Spacer(minLength: 40)
             }.padding(.horizontal)
-        }.style("background")
+        }
     }
 
     @ViewBuilder private func buildItems(items: [TransactionDetailsDisplayable.Item]) -> some View {

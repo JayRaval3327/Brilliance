@@ -95,7 +95,7 @@ struct StandardSelectionListView: View {
                                         .disabled(!self.isRowEnabled(item))
                                 }
                             }
-                        }.style("background")
+                        }
                     }
                 }
             }

@@ -17,6 +17,7 @@ import Foundation
         self.registerGlobalClientSearchRoute(onto: registry)
         self.registerSelectClientRoute(onto: registry)
         self.registerCreateClientRoute(onto: registry)
+        self.registerDCMLanguageSelectionRoute(onto: registry)
     }
 }
 
@@ -53,12 +54,13 @@ private extension ClientListRoutes {
 
     static func registerSortClientsRoute(onto registry: SceneRegistry) {
         registry.registerScene { (descriptor: SortMemberListRouteDescriptor) in
-            return SelectionListScene.sortSelectionListScene(items: descriptor.sortItems,
-                                                             selection: descriptor.initialSortValue,
-                                                             title: descriptor.title,
-                                                             onDismiss: descriptor.onClose,
-                                                             doneButtonTitle: descriptor.doneButtonTitle,
-                                                             onDone: descriptor.onDone)
+            return StandardSelectionListScene.sortSelectionListScene(items: descriptor.sortItems,
+                                                                     selection: descriptor.initialSortValue,
+                                                                     title: descriptor.title,
+                                                                     onDismiss: descriptor.onClose,
+                                                                     doneButtonTitle: descriptor.doneButtonTitle,
+                                                                     onDone: descriptor.onDone,
+                                                                     stylistHostingPath: "clients")
         }
     }
 
@@ -104,7 +106,14 @@ private extension ClientListRoutes {
 
     static func registerCreateClientRoute(onto registry: SceneRegistry) {
         registry.registerScene { (descriptor: CreateClientRouteDescriptor) in
-            return CreateClientScene(onDismiss: descriptor.onDismiss)
+            return CreateClientScene(onDismiss: descriptor.onDismiss, formParameters: descriptor.formParameters)
+        }
+    }
+
+    static func registerDCMLanguageSelectionRoute(onto registry: SceneRegistry) {
+        registry.registerScene { (descriptor: DCMOptionsRouteDescriptor) in
+            return DCMOptionsScene(onCancel: descriptor.onCancel,
+                                   onDone: descriptor.onDone)
         }
     }
 }

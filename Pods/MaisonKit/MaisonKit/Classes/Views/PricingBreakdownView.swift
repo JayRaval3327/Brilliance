@@ -1,10 +1,15 @@
 // Copyright © 2021 LVMH. All rights reserved.
 
 import SwiftUI
-import StylableSwiftUI
+import MaisonKitUI
 
 /// A view that displays pricing information for a transaction
 public struct PricingBreakdownView: View {
+
+    private enum Labels {
+        static let priceTitle = MKLocalizedString("pricing-item.title",
+                                                  comment: "The pricing item title. The place holder is the item title.")
+    }
 
     /// Determines how to align text of the pricing items and the info.
     public enum AlignmentOption {
@@ -29,60 +34,23 @@ public struct PricingBreakdownView: View {
     }
 
     public var body: some View {
-        StylableGroup("totals") {
-            self.buildContent()
-                .padding(.vertical)
-                .addStyledRowDivider()
-        }
+        FormTypeTotals(items: self.items.map { FormTypeTotals.Item(label: String(format: Labels.priceTitle, $0.title),
+                                                                   value: $0.subtitle,
+                                                                   variant: $0.isHighlighted ? .highlighted : nil) },
+                       whitespacePosition: HorizontalAlignment(from: self.alignmentOption))
     }
+}
 
-    private func buildInfoView() -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            ForEach(0..<self.items.count, id: \.self) { index in
-                // Yes, title/subtitle are the opposite between style and data
-                StylableGroup(StylistIdentifier.buildFullIdentifier(for: "info",
-                                                                    variant: self.getVariantForItem(at: index))) {
-                    Text(verbatim: "\(self.items[index].title):")
-                        .style("subtitle")
-                        .alignmentGuide(.leading, computeValue: { dimension in
-                            dimension[.leading]
-                        })
-                }
-            }
+private extension HorizontalAlignment {
+    // The alignments are opposite because the FormTypeTotals form takes a the alignemnt for the whitespace
+    init(from alignment: PricingBreakdownView.AlignmentOption) {
+        switch alignment {
+        case .leading:
+            self = .trailing
+        case .trailing:
+            self = .leading
+        case .center:
+            self = .center
         }
-    }
-
-    private func buildPricingView() -> some View {
-        VStack(alignment: .trailing, spacing: 10) {
-            ForEach(0..<self.items.count, id: \.self) { index in
-                StylableGroup(StylistIdentifier.buildFullIdentifier(for: "info",
-                                                                    variant: self.getVariantForItem(at: index))) {
-                    Text(verbatim: self.items[index].subtitle).style("title")
-                }
-            }
-        }
-    }
-
-    private func buildContent() -> some View {
-        HStack {
-            switch self.alignmentOption {
-            case .leading:
-                self.buildInfoView()
-                self.buildPricingView()
-                Spacer()
-            case .center:
-                self.buildInfoView()
-                Spacer()
-                self.buildPricingView()
-            case .trailing:
-                Spacer()
-                self.buildInfoView()
-                self.buildPricingView()
-            }
-        }
-    }
-
-    private func getVariantForItem(at index: Int) -> String {
-        return self.items[index].isHighlighted ? "label-highlighted" : "label"
     }
 }

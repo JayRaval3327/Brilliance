@@ -10,7 +10,7 @@ public struct Block: View {
     private let title: String?
     private let subtitle: String?
     private let iconIdentifier: StylistIdentifier?
-    private let variant: String?
+    private let bodyText: String?
 
     @Environment(\.blockStyle) private var style
 
@@ -19,24 +19,24 @@ public struct Block: View {
     ///   - title: The more prominent of the text displays in the view. Usually displayed above the subtitle.
     ///   - subtitle: The less prominent of the text displays in the view. Usually dislplayed below the title.
     ///   - iconIdentifier: If the style of this block shows the icon, usually it will replace the title. This is an icon identifier.
-    ///   - variant: The stylist variant to apply to this block. If you pass in a variant, the `block` wrapper will be styled with it. For example `block[variant]`.
+    ///   - body: The least prominent of the text displays in the view. Only some styles will implement showing this.
     public init(title: String? = nil,
                 subtitle: String? = nil,
                 iconIdentifier: StylistIdentifier? = nil,
-                variant: String? = nil) {
+                body: String? = nil) {
         self.title = title
         self.subtitle = subtitle
         self.iconIdentifier = iconIdentifier
-        self.variant = variant
+        self.bodyText = body
     }
 
     public var body: some View {
-        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "block", variant: self.variant)) {
+        StylableGroup("block") {
             self.style.makeBody(configuration: BlockStyleConfiguration(title: self.title.map {  BlockStyleConfiguration.Title(text: $0) },
                                                                        subtitle: self.subtitle.map { BlockStyleConfiguration.Subtitle(text: $0) },
-                                                                       icon: self.iconIdentifier.map { BlockStyleConfiguration.Icon(identifier: $0) }))
+                                                                       icon: self.iconIdentifier.map { BlockStyleConfiguration.Icon(identifier: $0) },
+                                                                       body: self.bodyText.map { BlockStyleConfiguration.Body(text: $0) }))
             .eraseToAnyView()
-            .style("background")
         }
     }
 }
@@ -44,19 +44,49 @@ public struct Block: View {
 #if DEBUG
 struct Block_Previews: PreviewProvider {
     static var previews: some View {
-        Group {
-            VStack {
+        VStack {
+            Group {
+                MaisonKitUI.Divider(title: "Default")
                 Block(title: "Value", subtitle: "Label")
-                Block(title: "Value", subtitle: "Label", variant: "available")
-                Block(title: "Value", subtitle: "Label", variant: "out-of-stock")
+                MaisonKitUI.Divider(title: "Availability")
+                HStack(alignment: .bottom) {
+                    Block(title: "Value", subtitle: "Label").blockStyle(.available)
+                    Block(subtitle: "Label", iconIdentifier: "icon-success").blockStyle(.availableIcon)
+                    Block(title: "Value", subtitle: "Label").blockStyle(.outOfStock)
+                    Block(subtitle: "Label", iconIdentifier: "icon-fail").blockStyle(.outOfStockIcon)
+                }
+                MaisonKitUI.Divider(title: "Icon")
+                Block(iconIdentifier: "icon-info").blockStyle(.icon)
+                MaisonKitUI.Divider(title: "Icon + Label")
+                HStack {
+                    Block(subtitle: "Label", iconIdentifier: "icon-info")
+                    Block(subtitle: "Label", iconIdentifier: "icon-add")
+                }.blockStyle(.labeledIcon)
+                MaisonKitUI.Divider(title: "Counter")
             }
-            Block(iconIdentifier: "icon-info").blockStyle(IconBlockStyle())
-            VStack {
-                Block(subtitle: "Label", iconIdentifier: "icon-info").blockStyle(LabeledIconBlockStyle())
+            Group {
+                HStack {
+                    Block(title: "00", subtitle: "Label", body: "00").blockStyle(.counter(phase: 1))
+                    Block(title: "00", subtitle: "Label", body: "00").blockStyle(.counter(phase: 2))
+                    Block(title: "00", subtitle: "Label", body: "00").blockStyle(.counter(phase: 3))
+                }
+                HStack {
+                    Block(title: "00", subtitle: "Label", body: "00").blockStyle(.counter(phase: 4))
+                    Block(title: "00", subtitle: "Label", body: "00").blockStyle(.counter(phase: 5))
+                    Block(title: "00", subtitle: "Label", body: "00").blockStyle(.counter(phase: 6))
+                }
+                HStack {
+                    Block(title: "00", subtitle: "Label", body: "00").blockStyle(.counter(phase: 7))
+                    Block(title: "00", subtitle: "Label", body: "00").blockStyle(.counter(phase: 8))
+                    Block(title: "00", subtitle: "Label", body: "00").blockStyle(.counter(phase: 9))
+                    Block(title: "00", subtitle: "Label", body: "00").blockStyle(.counter(phase: 10))
+                }
+                MaisonKitUI.Divider(title: "Action")
+                Block(title: "Title", subtitle: "Subtitle", iconIdentifier: "icon-right", body: "Action").blockStyle(.action)
             }
         }
-        .fixedSize()
         .inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)
+        .background(Color(.systemGroupedBackground))
     }
 }
 #endif

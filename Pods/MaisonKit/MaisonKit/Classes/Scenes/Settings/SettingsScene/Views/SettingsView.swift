@@ -1,7 +1,6 @@
 // Copyright © 2020 LVMH. All rights reserved.
 
 import SwiftUI
-import StylableSwiftUI
 import MaisonKitUI
 
 /// A view that shows a link to the profile, the language settings and the logout
@@ -107,7 +106,7 @@ struct SettingsView: View {
                     self.additionalActionsSection
                     self.versionField
                     self.logoutField
-                }.style("background")
+                }
             }
             .buttonStyle(.plain)
             .padding()

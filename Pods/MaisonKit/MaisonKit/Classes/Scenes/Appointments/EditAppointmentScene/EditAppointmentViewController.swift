@@ -36,14 +36,14 @@ final class EditAppointmentViewController: StylableViewController<EditAppointmen
     }
 
     private func createSaveButton() {
-        self.viewModel.$isLoading.combineLatest(self.viewModel.$isCancelling, self.viewModel.$isEnabled).sink { [weak self] isSaving, isCancelling, isEnabled in
+        self.viewModel.$isLoading.combineLatest(self.viewModel.$isCancelling, self.viewModel.$isSavingEnabled).sink { [weak self] isSaving, isCancelling, isSavingEnabled in
             guard let self else { return }
             if isSaving {
                 self.setRightBarButtonItem(.loading)
             } else {
                 self.setRightBarButtonItem(NavigationButton(title: .text(Labels.saveButtonTitle),
                                                             accessibilityIdentifier: "apply",
-                                                            isEnabled: !isCancelling && isEnabled,
+                                                            isEnabled: !isCancelling && isSavingEnabled,
                                                             action: self.viewModel.saveAppointment))
             }
         }.store(in: &self.cancellables)

@@ -7,7 +7,7 @@ import StylableSwiftUI
 
 /// A convenience class to handle the tab bar's buttons changing between themes.
 /// Inherit from this class if your controller is going to provide a `tabBarItem`
-class TabBarRootViewController<V: View>: StylableViewController<V> {
+open class TabBarRootViewController<V: View>: StylableViewController<V> {
 
     private var stylistSubscription: AnyCancellable?
 
@@ -19,7 +19,7 @@ class TabBarRootViewController<V: View>: StylableViewController<V> {
         self.stylist.uiImage(for: StylistIdentifier("button-tabbar/" + self.tabBarImageIcon))
     }
 
-    override var stylist: Stylist {
+    open override var stylist: Stylist {
         didSet {
             self.stylistSubscription?.cancel()
             self.stylistSubscription = self.stylist.$currentTheme.receive(on: DispatchQueue.main)
@@ -31,7 +31,7 @@ class TabBarRootViewController<V: View>: StylableViewController<V> {
         }
     }
 
-    override var title: String? {
+    open override var title: String? {
         didSet {
             self.tabBarItem.title = self.tabBarTitle
         }
@@ -47,7 +47,7 @@ class TabBarRootViewController<V: View>: StylableViewController<V> {
         self.sharedInit()
     }
 
-    required init?(coder: NSCoder) {
+    required public init?(coder: NSCoder) {
         super.init(coder: coder)
         self.sharedInit()
     }

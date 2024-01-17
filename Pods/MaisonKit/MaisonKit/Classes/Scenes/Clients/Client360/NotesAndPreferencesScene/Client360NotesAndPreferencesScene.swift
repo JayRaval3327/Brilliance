@@ -4,10 +4,10 @@ import Foundation
 
 struct Client360NotesAndPreferencesScene: Scene {
 
-    let clientId: String
+    private let clientID: String
 
-    init(clientId: String) {
-        self.clientId = clientId
+    init(clientID: String) {
+        self.clientID = clientID
     }
 
     func createViewController() -> Client360NotesAndPreferencesViewController {
@@ -16,6 +16,7 @@ struct Client360NotesAndPreferencesScene: Scene {
 
     func configure(controller: Client360NotesAndPreferencesViewController,
                    using factory: SceneFactory) {
-        controller.viewModel = Client360NotesAndPreferencesViewModel(clientId: self.clientId)
+        let router = DefaultGenericFormRouter(controller: controller, factory: factory)
+        controller.viewModel = Client360NotesAndPreferencesViewModel(clientID: self.clientID, router: router)
     }
 }

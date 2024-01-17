@@ -2,7 +2,6 @@
 
 import SwiftUI
 import MaisonKitUI
-import StylableSwiftUI
 
 struct AvatarPickerView: View {
 
@@ -31,7 +30,6 @@ struct AvatarPickerView: View {
                             }
                         }
                     }
-                    .style("background")
                 }
                 Spacer()
             }

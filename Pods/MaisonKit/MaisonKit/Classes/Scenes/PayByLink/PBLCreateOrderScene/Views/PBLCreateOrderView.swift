@@ -1,7 +1,7 @@
 // Copyright © 2021 LVMH. All rights reserved.
 
 import SwiftUI
-import StylableSwiftUI
+import MaisonKitUI
 
 struct PBLCreateOrderView: View {
 
@@ -48,22 +48,31 @@ struct PBLCreateOrderView: View {
                 .padding(.horizontal)
         }
         .padding(.bottom, if: self.isPresentedModally)
-        .style("background")
         .edgesIgnoringSafeArea(.bottom, if: self.isPresentedModally)
     }
 
     @ViewBuilder
     private func buildOrderOptions() -> some View {
-        OrderOptionsView(
-            title: Labels.orderOptionsSectionTitle,
-            sectionFields: [
-                OrderSectionField(title: self.viewModel.selectedDeliveryMethod?.title ?? Labels.deliveryFieldPlaceholder,
-                                  subtitle: Labels.deliveryFieldTitle,
-                                  onTap: self.viewModel.presentDeliveryMethods),
-                OrderSectionField(title: self.viewModel.selectedClient?.name ?? Labels.clientFieldPlaceholder,
-                                  subtitle: Labels.clientFieldTitle,
-                                  onTap: self.viewModel.presentClientSearch)
-            ])
+        FormGroup(title: Labels.orderOptionsSectionTitle) {
+            FormField(title: Labels.deliveryFieldTitle,
+                      showRequiredIndicator: true,
+                      state: self.viewModel.selectedDeliveryMethod == nil ? .placeholder : nil) {
+                FormTypePicklist(title: self.viewModel.selectedDeliveryMethod?.title ?? Labels.deliveryFieldPlaceholder,
+                                 trailingIcon: .styledImage(identifier: "icon-right"))
+                .padding(.horizontal, 10)
+                .onPicklistTapped(self.viewModel.presentDeliveryMethods)
+            }
+            FormField(title: Labels.clientFieldTitle,
+                      showRequiredIndicator: true,
+                      state: self.viewModel.selectedClient == nil ? .placeholder : nil,
+                      showDivider: false) {
+                FormTypePicklist(title: self.viewModel.selectedClient?.name ?? Labels.clientFieldPlaceholder,
+                                 trailingIcon: .styledImage(identifier: "icon-right"))
+                .padding(.horizontal, 10)
+                .onPicklistTapped(self.viewModel.presentClientSearch)
+            }
+        }
+        .padding(.bottom)
     }
 
     @ViewBuilder

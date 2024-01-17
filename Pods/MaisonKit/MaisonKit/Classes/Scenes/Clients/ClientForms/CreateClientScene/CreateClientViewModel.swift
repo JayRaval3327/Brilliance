@@ -28,10 +28,12 @@ final class CreateClientViewModel: SecureFormViewModel<AnyFormData> {
 
     private let router: CreateClientRouter
     private let onDismiss: (CreateClientResult?) -> Void
+    private let formParameters: AnyFormData?
 
-    init(router: CreateClientRouter, onDismiss: @escaping (CreateClientResult?) -> Void) {
+    init(router: CreateClientRouter, onDismiss: @escaping (CreateClientResult?) -> Void, formParameters: AnyFormData? = nil) {
         self.router = router
         self.onDismiss = onDismiss
+        self.formParameters = formParameters
         super.init(data: AnyFormData(data: [:]),
                    doneButtonTitle: Labels.doneButtonTitle)
         self.onSubmit = self.saveClient
@@ -43,7 +45,9 @@ final class CreateClientViewModel: SecureFormViewModel<AnyFormData> {
         self.structure = .loading(nil)
         Task {
             do {
-                for try await result in self.adapter.getCreateClientFormWizard().values {
+                let publisher = self.adapter.getCreateClientFormWizard(formParameters: self.formParameters)
+                    .patchUnimplemented(to: self.adapter.getCreateClientFormWizard())
+                for try await result in publisher.values {
                     await MainActor.run {
                         switch result {
                         case .failure(let error):

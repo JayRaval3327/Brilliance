@@ -19,6 +19,7 @@ struct AppointmentFormData {
     var store: SelectionListItem?
     var date: DateAndSlot?
     var notes: String
+    var isEditable: Bool
 
     private var advisorName: String
 
@@ -31,8 +32,8 @@ struct AppointmentFormData {
         self.store = displayable.store
         self.date = displayable.date
         self.notes = displayable.notes ?? ""
-
         self.advisorName = self.advisor?.name ?? AppointmentFormLabels.unassignedAdvisorValue
+        self.isEditable = displayable.isEditable
     }
 
     func getPage(allowClient360Navigation: Bool, allowEditAdvisor: Bool, advisors: [SelectedAvatar] = []) -> GenericForm.Page<AppointmentFormData> {

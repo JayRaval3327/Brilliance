@@ -5,11 +5,16 @@ import Combine
 import StylableSwiftUI
 
 // swiftlint:disable:next type_name
-final class Client360NotesAndPreferencesViewController: StylableViewController<Client360NotesAndPreferencesView> {
+final class Client360NotesAndPreferencesViewController: StylableViewController<GenericForm.FormView<AnyFormData>> {
+
+    enum Labels {
+        static let defaultNavigationBarTitle =  MKLocalizedString("client360.notes-and-preferences.navigationBar.title",
+                                                                  comment: "Title for the client 360 notes and preferences subview navigation bar")
+    }
 
     var viewModel: Client360NotesAndPreferencesViewModel! {
         didSet {
-            self.childView = Client360NotesAndPreferencesView(viewModel: self.viewModel)
+            self.childView = GenericForm.FormView(viewModel: self.viewModel)
         }
     }
 
@@ -19,9 +24,8 @@ final class Client360NotesAndPreferencesViewController: StylableViewController<C
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.title = self.viewModel.title
-        self.viewModel.fetchNotes()
-        self.viewModel.fetchPreferences()
+        self.title = Labels.defaultNavigationBarTitle
+        self.viewModel.fetchNotesAndPreferences()
         self.viewModel.logViewAnalytics()
     }
 }

@@ -104,18 +104,6 @@ class BaseAppointmentFormViewModel: GenericForm.ViewModel<AppointmentFormData> {
             } receiveValue: { _ in }
             .store(in: &self.cancellables)
     }
-    
-//    func setTimerOfAttendance() {
-//        let timeInterval = Date().timeIntervalSince(self.displayable.value?.date.date ?? .distantFuture)
-////        let timer = Timer.scheduledTimer(withTimeInterval: timeInterval, repeats: false) { _ in
-////            self.attendance
-////        }
-//        guard let date = self.displayable.value?.date.date else { return }
-//        let timer = Timer(fire: date, interval: 0, repeats: false) { _ in
-//            print("Hi")
-//        }
-////        Timer(fireAt: date, interval: timeInterval, target: nil, selector: nil, userInfo: nuk, repeats: <#T##Bool#>)
-//    }
 }
 
 private extension AppointmentDetailsDisplayable {

@@ -38,13 +38,9 @@ public struct FormTypeText<Icon: View>: View {
     @ViewBuilder
     private var textfield: some View {
         if self.multiline {
-            if #available(iOS 16, *) {
-                TextField("", text: self.$value, axis: .vertical)
-                    .padding(.horizontal, 2)
-                    .style("title")
-            } else {
-                OS15MultiLineTextView(value: self.$value)
-            }
+            TextField("", text: self.$value, axis: .vertical)
+                .padding(.horizontal, 2)
+                .style("title")
         } else {
             TextField("", text: self.$value)
                 .padding(.horizontal, 2)

@@ -20,6 +20,8 @@
 "appointment-details.appointment-cancelled.button.label" = "取消预约";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "预约已取消";
+/* The meassge in the CA field to tell the user in case of unassigned appointment, that he should select an advisor to be able to update the appointment */
+"appointment-details.appointment-edit.ca-select.message" = "选择客户顾问以便更新预约。";
 /* The title of a destructive styled button in the alert presented after a tap on the not attended button in the detail of an appointment */
 "appointment-details.appointment-not-attended.alert.button.yes" = "是";
 /* The title of an alert presented after a tap on the not attend button in the detail of an appointment */
@@ -56,6 +58,8 @@
 "appointment-form.field.date.placeholder" = "-";
 /* Title for appointment form date field */
 "appointment-form.field.date.title" = "日期和时间";
+/* Placeholder to inform the user to select an advisor */
+"appointment-form.field.edit.advisor.placeholder" = "选择客户顾问";
 /* Placeholder for appointment form notes field */
 "appointment-form.field.notes.placeholder" = "-";
 /* Title for appointment form notes field */
@@ -224,6 +228,8 @@
 "client-awareness.book-appointment.navigation.title" = "预约";
 /* The navigation bar title of the client awareness screen for notifing the client after canceling an appointment */
 "client-awareness.cancel-appointment.navigation.title" = "取消预约";
+/* The navigation bar title of the client awareness screen for notifing the client after editing an appointment */
+"client-awareness.edit-appointment.navigation.title" = "编辑预约";
 /* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "您的客户没有提供联系通道,您需要手动联系他们。";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
@@ -376,6 +382,8 @@
 "client360.timeline.client-awareness.book-appointment.subtitle" = "预约已确认";
 /* The subtitle to show on the client awareness timeline item for cancel an appointment awareness reason */
 "client360.timeline.client-awareness.cancel-appointment.subtitle" = "已取消预约";
+/* The subtitle to show on the client awareness timeline item for edit an appointment awareness reason */
+"client360.timeline.client-awareness.edit-appointment.subtitle" = "预约已编辑";
 /* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
 "client360.timeline.client-awareness.title" = "客户知晓";
 /* The default title to show on the timeline item for a consultation invitation */
@@ -822,6 +830,14 @@
 "notifications.push-notification.appointment-cancelled.today.subtitle" = "已取消您今天 %@ 的预约";
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-cancelled.tomorrow.subtitle" = "已取消您明天 %@ 的预约";
+/* The body of the notification to use for the appointment to assign notification. The first parameter is the date of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-to-assign.body.format" = "%1$@：%2$@";
+/* The subtitle of the notification that is sent to the user when they have a new appointment they should assign to a client advisor and the appointment is in store. */
+"notifications.push-notification.appointment-to-assign.instore.subtitle" = "门店预约";
+/* The title for a notification that is sent to the user when they have a new appointment they should assign to a client advisor. */
+"notifications.push-notification.appointment-to-assign.title" = "新预约待分配";
+/* The subtitle of the notification that is sent to the user when they have a new appointment they should assign to a client advisor and the appointment is virtual. */
+"notifications.push-notification.appointment-to-assign.virtual.subtitle" = "虚拟预约";
 /* The format for the payment made notification. This is displayed when a notification is received. The parameter is the amount of the transaction, in the currency given in the notification payload and formatted according to the information on the user's device. */
 "notifications.push-notification.payment-made.subtitle" = "%1$@！您的客户已使用 Pay-by-Link 检出 🎉";
 /* The title for the payment made notification. */
@@ -1192,6 +1208,10 @@
 "product.attributes.expand-cta.title" = "显示更多";
 /* The price is not available it is 'Price On Demand' */
 "product.price.on-demand" = "按需价格";
+/* The subtitle of the view to show when the user's profile has no data */
+"profile.empty.subtitle" = "您的个人资料中没有可用数据";
+/* The title of the view to show when the user's profile has no data */
+"profile.empty.title" = "没有可用数据";
 /* The format to display the score over the maximum score available. The first parameter is the score and the second one is the maximum score. */
 "progress.score.format" = "%1$@/%2$@";
 /* The title of the clear button in the recently searched view */

@@ -7,7 +7,7 @@ import MaisonKitUI
 
 /// Client 360 view.
 /// Shows all the details of a client
-public struct Client360View: View {
+ struct Client360View: View {
 
     @ObservedObject private var viewModel: Client360ViewModel
     @Environment(\.isModalPresentationStyle) private var isPresentedModally
@@ -15,11 +15,11 @@ public struct Client360View: View {
     /// Creates a new `Client360View`.
     /// - Parameters:
     ///   - viewModel: a `Client360ViewModel` that will handle the fetching of all the informations of the client.
-    public init(viewModel: Client360ViewModel) {
+     init(viewModel: Client360ViewModel) {
         self.viewModel = viewModel
     }
 
-    public var body: some View {
+     var body: some View {
         self.buildMainView(viewModel: self.viewModel.isLoading ? Client360View.loadingDataProvider() : self.viewModel)
             .edgesIgnoringSafeArea(.bottom, if: self.isPresentedModally)
             .alert(alertContext: self.$viewModel.alertContext)

@@ -68,8 +68,8 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [ ] Button Tertiary Center
 - [x] Button Toolbar
 - [x] Calendar
-- [ ] Carousel
-- [ ] Client Row
+- [x] Carousel
+- [x] Client Row
 - [x] Divider
 - [x] Expandable
 - [x] FAB
@@ -84,7 +84,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [ ] Input
 - [ ] List
 - [ ] List Row
-- [ ] Message View
+- [x] Message View
 - [x] Note
 - [ ] Note Info
 - [x] Note Instructions
@@ -94,7 +94,7 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [ ] QR Code
 - [ ] Rating Details
 - [x] Stat Item
-- [ ] Stepper
+- [x] Stepper
 - [x] Subheading
 - [x] Tabswitch
 - [x] Tag Primary
@@ -110,4 +110,4 @@ kerrmarin, kerr.miller.ext@lvmh.com
 - [ ] Totals
 - [x] Transaction Details
 - [ ] Tray
-- [ ] Widget
+- [x] Widget

@@ -16,6 +16,7 @@ final class ClientAwarenessViewModel: ObservableObject {
     private let context: AppointmentActionOutreachContext
     private let onDone: () -> Void
     private let router: ClientAwarenessRouter
+    private let outreachFlowItemHandler = OutreachFlowItemHandler()
 
     @Inject private var adapter: AppointmentsAdapter
     private(set) var cancellables: Set<AnyCancellable> = []
@@ -147,22 +148,24 @@ final class ClientAwarenessViewModel: ObservableObject {
     }
 
     private func goToOutreachScene() {
-        self.router.presentOutreachScene(getOutreachActions: { [adapter, clientID, context] in
-            adapter.getAppointmentClientOutreachChannels(clientID: clientID, context: context)
-        }, onItemSelected: { [weak self] type, recipient in
-            guard let self else { return }
-            self.router.presentTemplateSelection(
-                outreachFlowItem: OutreachFlowItem(clientID: self.clientID,
-                                                   type: type,
-                                                   recipient: recipient),
-                getTemplates: {
-                    self.adapter.getAppointmentTemplates(appointmentID: self.appointmentID,
-                                                         clientID: self.clientID,
-                                                         context: self.context)
-                },
-                onDone: { result in
-                    self.handleOutreachResult(result)
-                })
+        self.router.presentOutreachSelection(getOutreachActions: { [weak self] in
+            guard let self else { return Fail(error: ReleasedSelfError()).eraseToAnyPublisher() }
+            return self.adapter.getAppointmentClientOutreachChannels(clientID: self.clientID, context: self.context)
+        }, onItemSelected: { [weak self] outreachType, recipient in
+            self?.outreachActionSelected(outreachType: outreachType, recipient: recipient)
+        })
+    }
+
+    private func outreachActionSelected(outreachType: OutreachType, recipient: String?) {
+        let flowItem = OutreachFlowItem(clientID: self.clientID, type: outreachType, recipient: recipient)
+        self.outreachFlowItemHandler.handle(flowItem: flowItem,
+                                            handleOutreachResult: self.handleOutreachResult,
+                                            presentTemplateSelection: { [adapter, appointmentID, clientID, context, router] onDone in
+            router.presentTemplateSelection(outreachFlowItem: flowItem,
+                                            getTemplates: { return adapter.getAppointmentTemplates(appointmentID: appointmentID,
+                                                                                                   clientID: clientID,
+                                                                                                   context: context) },
+                                            onDone: onDone)
         })
     }
 

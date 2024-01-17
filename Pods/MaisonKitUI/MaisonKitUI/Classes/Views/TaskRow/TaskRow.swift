@@ -76,7 +76,6 @@ public struct TaskRow: View {
                 MaisonKitImage(source: trailingIcon)
                     .frame(width: 20, height: 20)
                     .alignmentGuide(.firstTextBaseline) { $0.height / 1.3 }
-
             }
         }
     }
@@ -95,6 +94,8 @@ public struct TaskRow: View {
                          value: data.value,
                          variant: data.variant,
                          alignment: .trailing)
+                case .none:
+                    Info(infoValue: data.value, variant: data.variant)
                 }
             }
         }
@@ -128,7 +129,6 @@ struct TaskRow_Previews: PreviewProvider {
                     info: [.init(label: "Due: ", value: "Today", variant: .warning),
                            .init(label: "Client: ", value: "client name")],
                     variant: .completed)
-
         }
         .padding()
         .inAllModes(stylist: .defaultStylist, darkModeStylist: .darkModeStylist)

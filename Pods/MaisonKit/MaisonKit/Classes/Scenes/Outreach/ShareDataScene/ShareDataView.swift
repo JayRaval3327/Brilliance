@@ -3,27 +3,28 @@
 import SwiftUI
 import StylableSwiftUI
 
-public struct ShareDataView: View {
+struct ShareDataView: View {
 
     @ObservedObject private var viewModel: ShareDataViewModel
 
-    public init(viewModel: ShareDataViewModel) {
+    init(viewModel: ShareDataViewModel) {
         self.viewModel = viewModel
     }
 
-    public var body: some View {
+    var body: some View {
         SearchClientsView(shareDataViewModel: self.viewModel)
             .alert(alertContext: self.$viewModel.alertContext)
             .style("background")
     }
 }
 
-private enum ShareDataViewLabels {
-    static let recordingInteractionLabel = MKLocalizedString("share-data.interaction.notice-message.title",
-                                                             comment: "A string to show while the SDK records the interaction")
-}
-
 extension SearchClientsView {
+
+    private enum Labels {
+        static let recordingInteractionLabel = MKLocalizedString("share-data.interaction.notice-message.title",
+                                                                 comment: "A string to show while the SDK records the interaction")
+    }
+
     init(shareDataViewModel: ShareDataViewModel) {
         let searchText = Binding<String> { () -> String in
             return shareDataViewModel.searchText
@@ -34,7 +35,7 @@ extension SearchClientsView {
                   editMode: .constant(.inactive),
                   selectedClients: .constant([]),
                   searchText: searchText,
-                  noticeMessage: shareDataViewModel.isLoading ? ShareDataViewLabels.recordingInteractionLabel : nil,
+                  noticeMessage: shareDataViewModel.isLoading ? Labels.recordingInteractionLabel : nil,
                   emptyDataModel: shareDataViewModel.getEmptyDataViewModel(),
                   recentlySearchedData: shareDataViewModel.recentSearchesData,
                   didSelectRow: { row in

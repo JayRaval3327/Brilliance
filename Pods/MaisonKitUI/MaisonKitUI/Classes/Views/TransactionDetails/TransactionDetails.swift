@@ -113,6 +113,8 @@ public struct TransactionDetails: View {
                         Info(icon: icon,
                              value: self.quantity.value,
                              variant: self.quantity.variant)
+                    case .none:
+                        Info(infoValue: self.quantity.value, variant: self.quantity.variant)
                     }
                     self.tag?.eraseToAnyView()
                 }

@@ -5,9 +5,11 @@ import Foundation
 struct CreateClientScene: Scene {
 
     private let onDismiss: (UIViewController, CreateClientResult?) -> Void
+    private let formParameters: AnyFormData?
 
-    init(onDismiss: @escaping (UIViewController, CreateClientResult?) -> Void) {
+    init(onDismiss: @escaping (UIViewController, CreateClientResult?) -> Void, formParameters: AnyFormData? = nil) {
         self.onDismiss = onDismiss
+        self.formParameters = formParameters
     }
 
     func createViewController() -> CreateClientViewController {
@@ -19,7 +21,7 @@ struct CreateClientScene: Scene {
         controller.viewModel = CreateClientViewModel(router: router, onDismiss: { [weak controller, onDismiss] clientResult in
             guard let controller else { return }
             onDismiss(controller, clientResult)
-        })
+        }, formParameters: self.formParameters)
 
         let stylistPath = "clients/create"
 

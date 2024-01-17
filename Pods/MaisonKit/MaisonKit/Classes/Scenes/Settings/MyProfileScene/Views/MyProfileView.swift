@@ -1,7 +1,6 @@
 // Copyright © 2020 LVMH. All rights reserved.
 
 import SwiftUI
-import StylableSwiftUI
 import MessageUI
 import MaisonKitUI
 
@@ -40,7 +39,7 @@ struct MyProfileView: View {
     @ViewBuilder
     private var form: some View {
         FormGroup {
-            Group {
+            VStack(spacing: 0) {
                 if self.viewModel.fields.isEmpty {
                     AuxiliaryView(viewModel: .emptyDataModel(title: Labels.emptyProfileTitle,
                                                              subtitle: Labels.emptyProfileSubtitle))
@@ -52,7 +51,6 @@ struct MyProfileView: View {
                     }
                 }
             }
-            .style("background")
             // Use a mask to remove the last row of pixels of the form group.
             // We use this to remove the last divider from a form group
             .maskLastRowOfPixels()

@@ -32,7 +32,7 @@ private extension Client360Routes {
 
     static func registerNotesAndPreferencesRoute(onto registry: SceneRegistry) {
         registry.registerScene { (descriptor: Client360NotesAndPreferencesRouteDescriptor) in
-            return Client360NotesAndPreferencesScene(clientId: descriptor.clientId)
+            return Client360NotesAndPreferencesScene(clientID: descriptor.clientId)
         }
     }
 

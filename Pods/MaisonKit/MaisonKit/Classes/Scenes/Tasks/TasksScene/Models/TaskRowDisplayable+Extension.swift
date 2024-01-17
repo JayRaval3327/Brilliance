@@ -31,7 +31,6 @@ extension TaskStatus {
         case .archived:
             return nil
         }
-
     }
 
     /// Return the label that preceed the date of a TaskRowDisplayable depending on the task status

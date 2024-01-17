@@ -2,7 +2,7 @@
 
 import SwiftUI
 /// A view representing a list selection item.
-struct StandardSelectionListViewItem: View {
+public struct StandardSelectionListViewItem: View {
 
     @ObservedObject private var viewModel: StandardSelectionListViewModel
 
@@ -12,7 +12,7 @@ struct StandardSelectionListViewItem: View {
         self.viewModel = viewModel
     }
 
-    var body: some View {
+    public var body: some View {
         Group {
             if self.viewModel.selectionMode == .multiple {
                 StandardSelectionListView(items: self.viewModel.items,

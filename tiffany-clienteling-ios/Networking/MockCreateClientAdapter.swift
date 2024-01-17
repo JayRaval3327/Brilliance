@@ -9,6 +9,10 @@ import MaisonKit
 import StylableSwiftUI
 
 struct MockCreateClientAdapter: CreateClientAdapter {
+    func getCreateClientOptionsFormWizard() -> AnyPublisher<Result<MaisonKit.AnyFormWizardDisplayable, MaisonKit.ErrorDisplayable>, Error> {
+        getCreateClientOptionsFormWizard()
+    }
+    
 
     func createNewClient(data: AnyFormData) -> Future<CreateClientResult, ErrorDisplayable> {
         return Future { promise in

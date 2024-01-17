@@ -71,12 +71,16 @@ struct AppointmentsView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
                 ForEach(appointments) { appointment in
-                    BlockAction(title: appointment.date.getUnassignedDateString(),
-                                subtitle: appointment.clientName,
-                                actionTitle: appointment.date.getUnassignedTimeString(),
-                                iconIdentifier: "icon-right",
-                                onTap: { self.viewModel.presentAppointmentDetails(appointment.id) })
-                    .frame(width: 95)
+                    Button(action: {
+                        self.viewModel.presentAppointmentDetails(appointment.id)
+                    }, label: {
+                        Block(title: appointment.date.getUnassignedDateString(),
+                              subtitle: appointment.clientName,
+                              iconIdentifier: "icon-right",
+                              body: appointment.date.getUnassignedTimeString())
+                        .blockStyle(.action)
+                        .frame(width: 95)
+                    })
                 }
             }
             .padding(.horizontal, 14)

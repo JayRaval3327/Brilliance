@@ -55,6 +55,22 @@ public struct BlockStyleConfiguration {
         }
     }
 
+    /// The icon shown in the block
+    public struct Body: View {
+        private let text: String
+
+        /// Creates a new `Body` view with the given text. This `String` is then
+        /// inserted into a `Text` view and styled with `body`.
+        /// - Parameter text: The string to show as a body style
+        public init(text: String) {
+            self.text = text
+        }
+
+        public var body: some View {
+            Text.body(self.text)
+        }
+    }
+
     /// A description of the badge view item.
     public private(set) var title: BlockStyleConfiguration.Title?
 
@@ -63,4 +79,7 @@ public struct BlockStyleConfiguration {
 
     /// A symbolic representation of the badge view item.
     public private(set) var icon: BlockStyleConfiguration.Icon?
+
+    /// The body of the block. This is usually a tertiary text.
+    public private(set) var body: BlockStyleConfiguration.Body?
 }

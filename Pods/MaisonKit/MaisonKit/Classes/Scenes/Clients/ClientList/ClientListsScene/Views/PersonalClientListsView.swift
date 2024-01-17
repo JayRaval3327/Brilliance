@@ -45,7 +45,7 @@ public struct PersonalClientListsView<EmptyListsView: View>: View {
         Button(action: {
             self.presentMemberListScene(clientList.id)
         }, label: {
-            ListItemView(title: clientList.listInfo.title)
+            ListItemView(title: clientList.listInfo.title, subtitle: clientList.listInfo.subtitle)
                 .stackWithDeleteButton(if: self.isEditing) {
                     self.didTapDeleteClientList?(clientList.id)
                 }

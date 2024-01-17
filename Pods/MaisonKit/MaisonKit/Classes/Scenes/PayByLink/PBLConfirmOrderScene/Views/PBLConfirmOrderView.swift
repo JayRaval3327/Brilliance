@@ -1,7 +1,7 @@
 //  Copyright © 2021 LVMH. All rights reserved.
 
 import SwiftUI
-import StylableSwiftUI
+import MaisonKitUI
 
 struct PBLConfirmOrderView: View {
 
@@ -44,8 +44,13 @@ struct PBLConfirmOrderView: View {
     @ViewBuilder
     private func buildMain(displayable: ConfirmOrderDisplayable) -> some View {
         OrderProductsView(title: Labels.productsSectionTitle, productData: displayable.productsData)
-        OrderOptionsView(title: Labels.formFieldsSectionTitle, sectionFields: displayable.sectionFields)
-        PricingBreakdownView(items: displayable.pricingData)
+        FormGroup(title: Labels.formFieldsSectionTitle) {
+            OrderFieldsView(sectionFields: displayable.sectionFields)
+            FormField(showDivider: false) {
+                PricingBreakdownView(items: displayable.pricingData)
+            }
+        }
+        .padding(.bottom)
     }
 
     @ViewBuilder

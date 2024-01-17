@@ -58,6 +58,8 @@ public struct ClientRow: View {
                                 Info(label: label,
                                      value: data.value,
                                      variant: data.variant)
+                            case .none:
+                                Info(infoValue: data.value, variant: data.variant)
                             }
                         }
                     }

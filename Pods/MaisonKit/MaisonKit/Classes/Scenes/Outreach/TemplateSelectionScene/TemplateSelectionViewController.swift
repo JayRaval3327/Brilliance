@@ -31,6 +31,7 @@ final class TemplateSelectionViewController: StylableViewController<TemplateSele
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = Labels.navigationBarTitle
+        self.isModalInPresentation = true
         self.addNavigationItems()
         self.viewModel.fetchTemplatesAndLanguages()
     }

@@ -6,50 +6,78 @@ import Combine
 import Biodag
 
 /// A view model to handle the notes and preferences from the `Client360NotesAndPreferencesView`.
-final class Client360NotesAndPreferencesViewModel: ObservableObject {
+final class Client360NotesAndPreferencesViewModel: GenericForm.ViewModel<AnyFormData> {
 
-    enum Labels {
-        static let defaultNavigationBarTitle =  MKLocalizedString("client360.notes-and-preferences.navigationBar.title",
-                                                                  comment: "Title for the client 360 notes and preferences subview navigation bar")
+    // swiftlint:disable line_length
+    private enum Labels {
+        static let notesHeader =  MKLocalizedString("client360.notesAndPreferences.notes.title",
+                                                    comment: "The title for the form section header for 'Notes'")
+        static let preferencesHeader = MKLocalizedString("client360.notesAndPreferences.preferences.title",
+                                                         comment: "The title for the form section header for 'Preferences'")
+        static let notesTitleFormat = MKLocalizedString("client360.notesAndPreferences.notes.default-title-format.title",
+                                                        comment: "The format for the title in each note. The first placeholder is the client advisor's name, the second is the store name and the third one is the date the note was recorded.")
     }
+    // swiftlint:enable line_length
 
-    /// List of various notes regarding the client
-    @Published var notes: ResultState<Client360Displayable.Notes, ErrorDisplayable> = .waiting
-
-    /// List of various informations related to the preferences of the client
-    @Published var preferences: ResultState<Client360Displayable.Preferences, ErrorDisplayable> = .waiting
-
-    let clientId: String
-    let title: String
+    private let clientID: String
 
     @Inject private var client360Adapter: Client360Adapter
+    private var cancellables = Set<AnyCancellable>()
 
-    /// Creates a new Client360NotesAndPreferencesViewModel to be used in `Client360NotesAndPreferencesView`
-    /// - Parameters:
-    ///   - clientId: the ID of the client to show the preferences for
-    init(clientId: String) {
-        self.title = Labels.defaultNavigationBarTitle
-        self.clientId = clientId
+    init(clientID: String, router: GenericFormRouter) {
+        self.clientID = clientID
+        super.init(data: CurrentValueSubject(AnyFormData(data: [:])),
+                   isReadOnly: true,
+                   router: router)
     }
 
-    func fetchNotes() {
-        self.notes = .loading(nil)
-        self.client360Adapter.getNotes(clientId: self.clientId)
-            .map(ResultState.fromResult)
-            .catch { error in
-                return Just(.failed(ErrorDisplayable(error)))
-            }
-            .assign(to: &self.$notes)
-    }
+    func fetchNotesAndPreferences() {
+        self.page = .loading(nil)
+        // Fallback in case the new adapter method hasn't been implemented
+        // TODO: Remove when we make these methods unavailable
+        let fallback = Publishers.Zip(self.client360Adapter.getNotes(clientId: self.clientID),
+                                      self.client360Adapter.getPreferences(clientId: self.clientID))
+            .map { notes, preferences in
+                let notesFields = notes.value?.items.map { noteItem in
+                    let title = String(format: Labels.notesTitleFormat,
+                                       noteItem.advisorNameField.value.toString(),
+                                       noteItem.storeNameField.value.toString(),
+                                       noteItem.dateField.toString())
+                    return TypedField(id: noteItem.id,
+                                      title: title,
+                                      value: .text(lines: [noteItem.content]),
+                                      isCopyable: false,
+                                      icon: nil)
+                }
 
-    func fetchPreferences() {
-        self.preferences = .loading(nil)
-        self.client360Adapter.getPreferences(clientId: self.clientId)
-            .map(ResultState.fromResult)
-            .catch { error in
-                return Just(.failed(ErrorDisplayable(error)))
+                let notesSection = notesFields.map { notes in
+                    FormTypedFieldSection(title: Labels.notesHeader, fields: notes)
+                }
+
+                let preferencesSection = preferences.value.map {
+                    FormTypedFieldSection(title: Labels.preferencesHeader, fields: $0.items)
+                }
+
+                let details = Client360Displayable.Details(items: [preferencesSection, notesSection].compactMap { $0 })
+                return Result<Client360Displayable.Details, ErrorDisplayable>.success(details)
             }
-            .assign(to: &self.$preferences)
+
+        // First try to fetch the new adapter method
+        self.client360Adapter.getPreferences(clientID: self.clientID)
+            // If that didn't work, fetch the deprecated methods
+            .patchUnimplemented(to: fallback)
+            .catch { Just(.failure(ErrorDisplayable($0))) }
+            .sink(receiveValue: { [weak self] result in
+                guard let self else { return }
+                switch result {
+                case .success(let displayable):
+                    self.page = .found(displayable.page)
+                    self.data.send(displayable.data)
+                case .failure(let error):
+                    self.page = .failed(error)
+                }
+            })
+            .store(in: &self.cancellables)
     }
 
     func logViewAnalytics() {

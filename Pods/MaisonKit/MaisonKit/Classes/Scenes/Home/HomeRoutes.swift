@@ -13,11 +13,17 @@ import Foundation
 
 /// Defines the route registrations available for the landing page module
 private extension HomeRoutes {
+    private enum Labels {
+        static let title = MKLocalizedString("home.navigationBar.title",
+                                             comment: "The title of the home screen")
+    }
     static func registerClientsHomeRoute(onto registry: SceneRegistry) {
         registry.registerScene { (descriptor: HomeRouteDescriptor) in
-            return HomeScene(
-                searchRouteDescriptor: descriptor.searchRouteDescriptor
-            )
+            return LandingPageScene(searchRouteDescriptor: descriptor.searchRouteDescriptor,
+                                    identifier: "home",
+                                    stylistSection: "homepage",
+                                    tabBarImageIcon: "icon-home",
+                                    tabBarTitle: Labels.title)
         }
     }
 }

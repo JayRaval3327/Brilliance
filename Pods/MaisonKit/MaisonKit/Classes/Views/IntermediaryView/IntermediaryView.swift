@@ -30,7 +30,8 @@ struct SplashView<Content: View>: View {
     private enum Constants {
         static var verticalSpacing: CGFloat { 20 }
         static var topSpacerLayoutPriority: Double { 2 }
-        static var bottomSpacerHeight: CGFloat { 60 }
+        static var topSpacerLogoPadding: Double { UIDevice.current.name.contains("iPhone SE") ? 120 : 190 }
+        static var bottomSpacerHeight: CGFloat { 40 }
         static var logoSize: CGSize { CGSize(width: 220, height: 220) }
     }
 
@@ -41,7 +42,7 @@ struct SplashView<Content: View>: View {
     }
 
     var body: some View {
-        ZStack {
+        ZStack(alignment: .top) {
             VStack(alignment: .center, spacing: Constants.verticalSpacing) {
                 Spacer().layoutPriority(Constants.topSpacerLayoutPriority)
                 self.content
@@ -53,6 +54,7 @@ struct SplashView<Content: View>: View {
                 .allowsHitTesting(false)
                 .frame(width: Constants.logoSize.width,
                        height: Constants.logoSize.height)
+                .padding(.top, Constants.topSpacerLogoPadding)
         }
         .style("background")
         .edgesIgnoringSafeArea(.all)
