@@ -239,7 +239,7 @@ final class OutreachMessageViewModel: ObservableObject {
     }
     
     private enum Constants {
-        static let htmlFormat = #"<img width="625" style="max-width:100%" src=%@ />"#
+        static let htmlFormat = #"<img class="tiffany-logo" src="%@" width="575" style="vertical-align: middle;width:100%;"/>"#
     }
 }
 
