@@ -261,7 +261,7 @@ class Fastfile: LaneFile {
     func prepare_for_ciLane(withOptions options: [String: String]?) {
         let branch = gitBranch()
         let type: ReleaseType = ReleaseType(from: branch) ?? self.selectOption(options: [.dev, .qa])
-        self.updateVersion(version: nil, for: type)
+        self.updateVersion(version: options?["version"], for: type, releaseNotes: "")
         let version = getVersionNumber(
             xcodeproj: .userDefined(Constants.XCProjectName),
             configuration: .userDefined(type.releaseConfiguration)
