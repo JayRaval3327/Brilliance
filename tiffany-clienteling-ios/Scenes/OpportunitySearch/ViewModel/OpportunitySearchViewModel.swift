@@ -121,6 +121,8 @@ final class OpportunitySearchViewModel: ObservableObject {
     private func buildNetworkRequestIfNecessary(text: String) -> PipelinePublisher {
         // Decide if we want to make a request or not   
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            .components(separatedBy: .salesforceReservedCharacers)
+            .joined()
         if text.count < Constants.minimumNumberOfCharacters {
             return Just(.waiting).eraseToAnyPublisher()
         } else {
@@ -159,4 +161,10 @@ final class OpportunitySearchViewModel: ObservableObject {
 
 extension OpportunitySearchViewModel: ActionHandlerViewModel {
     var actionHandlingRouter: ActionScenePresenterRouter { return self.router }
+}
+
+extension CharacterSet {
+    static let salesforceReservedCharacers = CharacterSet(
+        charactersIn: #"? & | ! { } [ ] ( ) ^ ~ * : \ " ' + -"#
+    )
 }
