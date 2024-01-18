@@ -230,11 +230,9 @@ final class OutreachMessageViewModel: ObservableObject {
     }
     
     private func getMessage() -> String {
-        guard self.outreachType == .outlook,
-                let assetURL = self.assetURLs.first?.absoluteString else {
-            return self.message
-        }
-        let tag = String(format: Constants.htmlFormat, assetURL)
+        guard self.outreachType == .outlook else { return self.message }
+        let assetURL = self.assetURLs.first?.absoluteString
+        let tag = assetURL.map { String(format: Constants.htmlFormat, $0) } ?? ""
         return self.message.replacingOccurrences(of: "{asset}", with: tag)
     }
     
