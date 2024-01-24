@@ -15,5 +15,16 @@ import Foundation
         registry.registerScene { (descriptor: TaskDetailsRouteDescriptor) in
             return TaskDetailsScene(taskID: descriptor.taskID)
         }
+
+        registry.registerScene { (descriptor: TasksFiltersRouteDescriptor) in
+            return FiltersScene(selectedFilters: descriptor.selectedFilters,
+                                filters: descriptor.filters,
+                                title: descriptor.title,
+                                onDismiss: descriptor.onDismiss,
+                                doneButtonTitle: descriptor.doneButtonTitle,
+                                shouldShowToolbar: descriptor.shouldShowToolbar,
+                                stylistHostingPath: "tasks",
+                                onDone: descriptor.onDone)
+        }
     }
 }

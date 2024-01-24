@@ -4,7 +4,7 @@ import UIKit
 import Combine
 import StylableSwiftUI
 
-final class Client360DetailsViewController: StylableViewController<GenericFormView<Client360Displayable.Details>> {
+final class Client360DetailsViewController: StylableViewController<GenericForm.FormView<AnyFormData>> {
 
     private enum Labels {
         static let editButtonTitle = MKLocalizedString("client360.details.navigation-bar.trailing.edit",
@@ -13,7 +13,7 @@ final class Client360DetailsViewController: StylableViewController<GenericFormVi
 
     var viewModel: Client360DetailsViewModel! {
         didSet {
-            self.childView = GenericFormView(viewModel: self.viewModel)
+            self.childView = GenericForm.FormView(viewModel: self.viewModel)
         }
     }
 

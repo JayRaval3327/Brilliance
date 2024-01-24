@@ -4,7 +4,7 @@ import Foundation
 import Biodag
 import Combine
 
-final class Client360DetailsViewModel: GenericFormViewModel<Client360Displayable.Details> {
+final class Client360DetailsViewModel: GenericForm.ViewModel<AnyFormData> {
 
     private enum Labels {
         static let defaultNavigationBarTitle = MKLocalizedString("client360.details.navigationBar.title",
@@ -25,7 +25,9 @@ final class Client360DetailsViewModel: GenericFormViewModel<Client360Displayable
         self.clientId = clientId
         self.title = title ?? Labels.defaultNavigationBarTitle
         self.router = router
-        super.init(data: Client360Displayable.Details(), isReadOnly: true, router: router)
+        super.init(data: CurrentValueSubject(AnyFormData(data: [:])),
+                   isReadOnly: true,
+                   router: router)
     }
 
     func fetchClientData() {
@@ -33,32 +35,20 @@ final class Client360DetailsViewModel: GenericFormViewModel<Client360Displayable
     }
 
     func fetchClientDetails() {
-        self.sections = .loading(nil)
+        self.page = .loading(nil)
         self.client360Adapter.getClientDetails(clientId: self.clientId)
-            .map(ResultState.fromResult)
-            .map { [weak self] in
-                guard let self else { return .waiting }
-                switch $0 {
-                case .found(let details):
-                    return .found(self.buildFields(from: details))
-                case .waiting:
-                    return .waiting
-                case .loading(let details):
-                    return .loading(details.map { self.buildFields(from: $0) })
-                case .failed(let error):
-                    return .failed(error)
+            .catch { Just(.failure(ErrorDisplayable($0))) }
+            .sink(receiveValue: { [weak self] result in
+                guard let self else { return }
+                switch result {
+                case .success(let displayable):
+                    self.page = .found(displayable.page)
+                    self.data.send(displayable.data)
+                case .failure(let error):
+                    self.page = .failed(error)
                 }
-            }
-            .catch { error in
-                return Just(.failed(ErrorDisplayable(error)))
-            }.weakAssign(to: \.sections, on: self)
+            })
             .store(in: &self.cancellables)
-    }
-
-    private func buildFields(from details: Client360Displayable.Details) -> [FormSection<Client360Displayable.Details>] {
-        return details.sections.map {
-            return FormSection(title: $0.title, fields: $0.fields)
-        }
     }
 
     func didTapEditClientButton() {

@@ -13,12 +13,12 @@ public struct LabeledIconBlockStyle: BlockStyle {
 
     @ViewBuilder
     public func makeBody(configuration: Configuration) -> some View {
-        VStack {
+        VStack(alignment: .leading, spacing: 8) {
             configuration.icon.frame(width: 20, height: 20)
             configuration.subtitle
         }
-        // this was added previously on each Block element, and moved here since it's not relevant anymore for the .icon styleConfiguration.
-        .padding(5)
+        .padding(10)
+        .style("background")
     }
 }
 

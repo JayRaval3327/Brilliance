@@ -32,16 +32,24 @@ public protocol AppointmentsAdapter {
     ///   - storeID: the store id the slots should be related to
     ///   - serviceID: the service id the slots should be related to
     ///   - advisorID: the advisor id the options should be related to
+    ///   - appointmentID: The appointment ID being currently in edit and should not be calculated as part of the availability.
     /// - Returns: a publisher with the available slots to book an appointment on
-    func getAvailableSlots(storeID: String, serviceID: String, advisorID: String?) -> AnyPublisher<Result<[Date: CalendarSlotsDisplayable], ErrorDisplayable>, Error>
+    func getAvailableSlots(storeID: String,
+                           serviceID: String,
+                           advisorID: String?,
+                           appointmentID: String?) -> AnyPublisher<Result<[Date: CalendarSlotsDisplayable], ErrorDisplayable>, Error>
 
     /// Requests the available advisors for a given store
     /// - Parameters:
     ///   - storeID: the ID of the store for which to fetch advisors
     ///   - topicID: the ID of the service.
     ///   - slot: the date/time slot for the appointment.
+    ///   - appointmentID: The appointment ID being currently in edit and should not be calculated as part of the availability.
     /// - Returns: A publisher with the avaialble advisors to book an appointment with
-    func getAvailableAdvisors(storeID: String, topicID: String?, slot: DateAndSlot?) -> AnyPublisher<Result<FieldOptions<SelectedAvatar>, ErrorDisplayable>, Error>
+    func getAvailableAdvisors(storeID: String,
+                              topicID: String?,
+                              slot: DateAndSlot?,
+                              appointmentID: String?) -> AnyPublisher<Result<FieldOptions<SelectedAvatar>, ErrorDisplayable>, Error>
 
     /// Requests the appointment details
     /// - Parameter appointmentID: the appointment id

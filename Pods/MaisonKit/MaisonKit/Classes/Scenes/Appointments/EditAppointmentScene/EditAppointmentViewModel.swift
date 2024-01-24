@@ -5,9 +5,14 @@ import Biodag
 import Combine
 
 final class EditAppointmentViewModel: BaseAppointmentFormViewModel {
-
+    enum Labels {
+        // swiftlint:disable line_length
+        static let errorMessage = MKLocalizedString("appointment-details.appointment-edit.ca-select.message",
+                                                    comment: "The meassge in the CA field to tell the user in case of unassigned appointment, that he should select an advisor to be able to update the appointment ")
+        // swiftlint:enable line_length
+    }
     private let onDismiss: () -> Void
-    @Published private(set) var isEnabled: Bool = false
+    @Published private(set) var isSavingEnabled: Bool = false
     private let onEditAppointment: (_ previousData: AppointmentDetailsDisplayable) -> Void
     private var cancellables = Set<AnyCancellable>()
 
@@ -41,6 +46,9 @@ final class EditAppointmentViewModel: BaseAppointmentFormViewModel {
                 self.data.send(AppointmentFormData(from: displayable))
                 self.page = .found(self.data.value.getPage(allowClient360Navigation: false, allowEditAdvisor: self.canEditCA))
                 self.rules = self.getFormRules()
+                if self.canEditDetails {
+                    self.loadingFields.insert(AppointmentFormData.FieldID.type)
+                }
             case .failed(let error):
                 self.page = .failed(error)
             }
@@ -69,13 +77,9 @@ final class EditAppointmentViewModel: BaseAppointmentFormViewModel {
     private func observeFieldsChanges() {
         self.data.sink { data in
             guard let displayableValue = self.displayable.value else { return }
-            let isAdvisorChanged = data.advisor !=  displayableValue.advisor
-            let isTypeChanged = data.type?.title != nil && data.type?.title != displayableValue.type.title
-            let isDateChanged = data.date != displayableValue.date
-            self.isEnabled = (!data.notes.isEmpty && data.notes != displayableValue.notes) ||
-            isAdvisorChanged ||
-            isTypeChanged ||
-            isDateChanged
+            let updatedData = AppointmentUpdateData(newData: data, previousData: displayableValue)
+            self.isSavingEnabled = updatedData.isValid
+            // Remove the error from the CA field after setting the advisor for an unssigned appointment.
             if self.previousData?.advisor != data.advisor {
                 self.errors = self.errors.filter { $0.fieldID != AppointmentFormData.FieldID.advisor }
             }
@@ -88,7 +92,8 @@ final class EditAppointmentViewModel: BaseAppointmentFormViewModel {
         }
         self.adapter.getAvailableAdvisors(storeID: storeID,
                                           topicID: self.data.value.service?.id,
-                                          slot: self.data.value.date)
+                                          slot: self.data.value.date,
+                                          appointmentID: self.appointmentID)
         .map(ResultState.fromResult)
         .catch { error in
             return Just(.failed(ErrorDisplayable(error)))
@@ -100,7 +105,9 @@ final class EditAppointmentViewModel: BaseAppointmentFormViewModel {
                 self.data.value.getAdvisorField(allowEditAdvisor: true, options: options)
             }
             if self.data.value.advisor == nil {
-                self.errors = [GenericForm.FieldError(fieldID: AppointmentFormData.FieldID.advisor, variant: .warning)]
+                self.errors = [GenericForm.FieldError(fieldID: AppointmentFormData.FieldID.advisor,
+                                                      variant: .error,
+                                                      message: self.canEditDetails ? Labels.errorMessage : nil)]
             }
         })
         .store(in: &self.cancellables)
@@ -115,7 +122,7 @@ final class EditAppointmentViewModel: BaseAppointmentFormViewModel {
             }
             .sink(receiveValue: { [weak self] options in
                 guard let self else { return }
-                self.data.value[keyPath: \.type] = options.value?.defaultSelection
+                self.data.value[keyPath: \.type] = self.data.value.type ?? self.displayable.value?.type
                 self.setFieldStatus(for: AppointmentFormData.FieldID.type,
                                     by: options.map { $0.options },
                                     replaceField: self.data.value.getTypeField)
@@ -130,7 +137,8 @@ final class EditAppointmentViewModel: BaseAppointmentFormViewModel {
         }
         self.adapter.getAvailableSlots(storeID: storeID,
                                        serviceID: serviceID,
-                                       advisorID: self.data.value.advisor?.id)
+                                       advisorID: self.data.value.advisor?.id,
+                                       appointmentID: self.appointmentID)
         .map(ResultState.fromResult)
         .catch { error in
             return Just(.failed(ErrorDisplayable(error)))
@@ -178,97 +186,96 @@ final class EditAppointmentViewModel: BaseAppointmentFormViewModel {
 extension EditAppointmentViewModel {
     // check if we assigne/ reassign a CA.
     private var canEditCA: Bool {
-        return Date() < (self.displayable.value?.date.slot.startTime ?? Date()) && Grants.manager.contains(.reassignAppointment)
+        return self.data.value.isEditable && Grants.manager.contains(.reassignAppointment)
     }
-    // check if we can edit the details.
+    // check if we can edit the details including assigning and reassigning a CA.
     private var canEditDetails: Bool {
-        return Date() < (self.displayable.value?.date.slot.startTime ?? Date()) && Grants.manager.contains(.canEditAppointmentDetails)
-    }
-    // check if we have to show the client awareness screen
-    private var hasEditedAppointmentInformation: Bool {
-        // check if any data has been changed except note, an action will be called according to this value.
-        return (self.data.value.advisor != self.displayable.value?.advisor ||
-                self.data.value.type != self.displayable.value?.type ||
-                self.data.value.date != self.displayable.value?.date)
+        return self.data.value.isEditable && Grants.manager.contains(.canEditAppointmentDetails)
     }
 
     private func getFormRules() -> FieldRuleDictionary<AppointmentFormData> {
-        // create array of fileds to be disabled, all fields, except "notes," are set to be disabled.
+        // Rules will be added to these fields based on grants.
+        let grantsBasedFields = [AppointmentFormData.FieldID.notes,
+                                 AppointmentFormData.FieldID.advisor,
+                                 AppointmentFormData.FieldID.type,
+                                 AppointmentFormData.FieldID.date]
         let fieldIDsToDisable = self.page.value?.sections
             .map { $0.fields.map { $0.id }}
             .flatMap { $0 }
-            .filter { $0 != AppointmentFormData.FieldID.notes } ?? []
-        // Create a default disable rule for fields to be disabled
+            .filter { !grantsBasedFields.contains($0)} ?? []
         let disableRule: GenericForm.Field<AppointmentFormData>.Rule = .disable(if: { _, _ in true })
         // Create a dictionary with field IDs mapped to the default disable rule
         var rules = Dictionary(uniqueKeysWithValues: fieldIDsToDisable.map { ($0, [disableRule]) })
-        // Check if user can edit CA details
-        if self.canEditCA {
-            // Define rules for the AppointmentFormData.FieldID.advisor field
-            let advisorRules: [GenericForm.Field<AppointmentFormData>.Rule] =  [
-                // Reload the field if the current appointment has no advisor.
-                .reload(fieldID: AppointmentFormData.FieldID.advisor, if: { current, previous in
-                    return current.date != previous?.date
-                }),
-                // Enable advisor field because it was disabled at the beginning.
-                .disable(if: { _, _ in false }),
-                // Hide the field if the user don't have the grant permission to reassign appointments
-                .hide(if: { _, _ in !Grants.manager.contains(.reassignAppointment) }) ]
-            // Apply advisor rules to "advisor" field
-            rules[AppointmentFormData.FieldID.advisor] = advisorRules
-        }
-        // Check if user can edit appointment details
-        if self.canEditDetails {
-            let typeRules: [GenericForm.Field<AppointmentFormData>.Rule] = [
-                // Enable type field because it was disabled at the beginning.
-                .disable(if: { _, _ in false }),
-                // Reload the field if the advisor changes.
-                .reload(fieldID: AppointmentFormData.FieldID.type, if: { current, previous in
-                    return current.advisor != previous?.advisor
-                })
-            ]
-            // Apply type rule to the "type" field
-            rules[AppointmentFormData.FieldID.type] = typeRules
 
-            let dateRules: [GenericForm.Field<AppointmentFormData>.Rule] = [
-                // Enable date field because it was disabled at the beginning.
-                .disable(if: { _, _ in false }),
-                // Reload the field if the advisor changes.
-                .reload(fieldID: AppointmentFormData.FieldID.date, if: { current, previous in
-                    return current.advisor != previous?.advisor
-                })
-            ]
-            // Apply date rule to the "date" field
-            rules[AppointmentFormData.FieldID.date] = dateRules
-        }
+        let advisorRules: [GenericForm.Field<AppointmentFormData>.Rule] =  [
+            // Reload the field if the current appointment slot has changed and you have the grants to edit this field.
+            .reload(fieldID: AppointmentFormData.FieldID.advisor, if: { current, previous in
+                return current.date != previous?.date && (self.canEditCA || self.canEditDetails)
+            }),
+            .hide(if: { _, _ in !self.canEditCA && !self.canEditDetails })
+        ]
+        rules[AppointmentFormData.FieldID.advisor] = advisorRules
+
+        let typeRules: [GenericForm.Field<AppointmentFormData>.Rule] = [
+            .disable(if: {current, _ in
+                current.advisor == nil || !self.canEditDetails
+            })
+        ]
+        rules[AppointmentFormData.FieldID.type] = typeRules
+
+        let dateRules: [GenericForm.Field<AppointmentFormData>.Rule] = [
+            // Reload the field if the advisor changes and user have the grant.
+            .reload(fieldID: AppointmentFormData.FieldID.date, if: { current, previous in
+                return current.advisor != previous?.advisor && self.canEditDetails
+            }),
+            .disable(if: {current, _ in
+                current.advisor == nil || !self.canEditDetails
+            })
+        ]
+        rules[AppointmentFormData.FieldID.date] = dateRules
+
         return rules
     }
 
     func saveAppointment() {
-        guard self.page.isSuccess, let clientID = self.displayable.value?.clientID else { return }
+        guard let displayable = self.displayable.value else {return }
+        guard self.page.isSuccess else { return }
         self.isLoading = true
-        // check the changed values and pass it only to be updated.
-        self.adapter.editAppointment(newData: .init(id: self.appointmentID,
-                                                    note: self.data.value.notes != self.displayable.value?.notes ? self.data.value[keyPath: \.notes] : nil,
-                                                    advisorID: self.data.value.advisor != self.displayable.value?.advisor ? self.data.value[keyPath: \.advisor]?.id : nil,
-                                                    type: self.data.value.type != self.displayable.value?.type ? self.data.value[keyPath: \.type] : nil,
-                                                    date: self.data.value.date != self.displayable.value?.date ? self.data.value[keyPath: \.date] : nil),
-                                     for: clientID)
-        .sink { [weak self] completion in
-            self?.isLoading = false
-            if case .failure(let error) = completion {
-                ToastView.show(text: error.localizedDescription, style: .error)
+        let updatedData = AppointmentUpdateData(newData: self.data.value, previousData: displayable)
+        self.adapter.editAppointment(newData: updatedData, for: displayable.clientID)
+            .sink { [weak self] completion in
+                self?.isLoading = false
+                if case .failure(let error) = completion {
+                    ToastView.show(text: error.localizedDescription, style: .error)
+                }
+            } receiveValue: { [weak self] _ in
+                guard let self else { return }
+                if updatedData.hasUpdatedImportantData {
+                    self.onEditAppointment(displayable)
+                } else {
+                    self.onDismiss()
+                }
             }
-        } receiveValue: { [weak self] _ in
-            guard let self else { return }
-            if self.hasEditedAppointmentInformation {
-                guard let displayable = self.displayable.value else { return }
-                self.onEditAppointment(displayable)
-            } else {
-                self.onDismiss()
-            }
-        }
-        .store(in: &self.cancellables)
+            .store(in: &self.cancellables)
+    }
+}
+
+extension AppointmentUpdateData {
+    init(newData: AppointmentFormData, previousData: AppointmentDetailsDisplayable) {
+        self = .init(id: previousData.id,
+                     note: newData.notes != (previousData.notes ?? "") ? newData[keyPath: \.notes] : nil,
+                     advisorID: newData.advisor != previousData.advisor ? newData[keyPath: \.advisor]?.id : nil,
+                     type: newData.type != previousData.type ? newData[keyPath: \.type] : nil,
+                     date: newData.date != previousData.date ? newData[keyPath: \.date] : nil)
     }
 
+    var hasUpdatedImportantData: Bool {
+        // check if any data has been changed except note, an action will be called according to this value.
+        // usally used to send client awaraness.
+        return self.advisorID != nil || self.type != nil || self.date != nil
+    }
+
+    var isValid: Bool {
+        return self.hasUpdatedImportantData || self.note != nil
+    }
 }

@@ -7,7 +7,7 @@ import Biodag
 // Subclasses don't publish updates if their parent class is `ObservableObject`, it has to be the actual
 // subclass. https://stackoverflow.com/questions/57615920/published-property-wrapper-not-working-on-subclass-of-observableobject
 /// A view model to manage ShareDataScene
-public class ShareDataViewModel: BaseSearchClientsViewModel, ObservableObject {
+class ShareDataViewModel: BaseSearchClientsViewModel, ObservableObject {
 
     private let assets: [URL]
     private let adapter: ShareDataAdapter
@@ -15,14 +15,15 @@ public class ShareDataViewModel: BaseSearchClientsViewModel, ObservableObject {
 
     private var cancellables = Set<AnyCancellable>()
     private let outreachHandler = OutreachPublisherHandler()
+    private let outreachFlowItemHandler = OutreachFlowItemHandler()
 
     @Published private(set) var isLoading = false
 
-    public init(title: String,
-                assets: [URL],
-                adapter: ShareDataAdapter,
-                onClose: @escaping () -> Void = { },
-                router: ShareDataRouter) {
+    init(title: String,
+         assets: [URL],
+         adapter: ShareDataAdapter,
+         onClose: @escaping () -> Void = { },
+         router: ShareDataRouter) {
 
         self.assets = assets
         self.adapter = adapter
@@ -42,21 +43,20 @@ public class ShareDataViewModel: BaseSearchClientsViewModel, ObservableObject {
             let flowItem = OutreachFlowItem(clientID: clientID,
                                             type: outreachType,
                                             recipient: recipient)
-            self?.didFinishCreatingOutreachFlowItem(flowItem: flowItem)
+            self?.outreachActionSelected(flowItem: flowItem)
             Analytics.log(OutreachActionInvokedEvent(type: outreachType))
         })
     }
 
-    func didFinishCreatingOutreachFlowItem(flowItem: OutreachFlowItem) {
-        self.router.presentTemplateSelection(
-            outreachFlowItem: flowItem,
-            assetURLs: self.assets,
-            getTemplates: { [adapter] in
-                adapter.getTemplates(clientId: flowItem.clientID)
-            },
-            onDone: { [weak self] result in
-                self?.handleOutreachResult(result)
-            })
+    private func outreachActionSelected(flowItem: OutreachFlowItem) {
+        self.outreachFlowItemHandler.handle(flowItem: flowItem,
+                                            handleOutreachResult: self.handleOutreachResult,
+                                            presentTemplateSelection: { [router, assets, adapter] onDone in
+            router.presentTemplateSelection(outreachFlowItem: flowItem,
+                                            assetURLs: assets,
+                                            getTemplates: { return adapter.getTemplates(clientId: flowItem.clientID) },
+                                            onDone: onDone)
+        })
     }
 }
 

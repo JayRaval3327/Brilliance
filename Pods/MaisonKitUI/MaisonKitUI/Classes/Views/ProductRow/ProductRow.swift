@@ -73,6 +73,8 @@ struct ProductRow: View {
                                      value: data.value,
                                      variant: data.variant,
                                      alignment: .trailing)
+                            case .none:
+                                Info(infoValue: data.value, variant: data.variant)
                             }
                         }
                         if let actionView {

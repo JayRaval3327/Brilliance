@@ -36,6 +36,7 @@ final class PBLConfirmOrderViewModel: ObservableObject {
 
     private var cancellables = Set<AnyCancellable>()
     private let handler = OutreachPublisherHandler()
+    private let outreachFlowItemHandler = OutreachFlowItemHandler()
 
     init(orderId: String,
          router: PBLConfirmOrderRouter,
@@ -129,26 +130,26 @@ final class PBLConfirmOrderViewModel: ObservableObject {
     }
 
     private func presentOutreachSelection(paymentLink: PaymentLinkDisplayable, clientID: String) {
-        self.router.presentOutreachSelection(getOutreachActions: { [payByLinkAdapter, orderId] in
-            payByLinkAdapter.getPayByLinkClientOutreachChannels(clientID: clientID, orderID: orderId)
-        },
-                                             onItemSelected: { [weak self] outreachType, recipient in
-            let flowItem = OutreachFlowItem(clientID: clientID, type: outreachType, recipient: recipient)
-            self?.didFinishCreatingOutreachFlowItem(flowItem: flowItem, linkId: paymentLink.id)
-        })
+        self.router.presentOutreachSelection(
+            getOutreachActions: { [payByLinkAdapter, orderId] in
+                payByLinkAdapter.getPayByLinkClientOutreachChannels(clientID: clientID, orderID: orderId)
+            },
+            onItemSelected: { [weak self] outreachType, recipient in
+                let flowItem = OutreachFlowItem(clientID: clientID, type: outreachType, recipient: recipient)
+                self?.outreachActionSelected(flowItem: flowItem, paymentLink: paymentLink)
+            })
     }
 
-    private func didFinishCreatingOutreachFlowItem(flowItem: OutreachFlowItem, linkId: String) {
-        self.router.presentTemplateSelection(
-            outreachFlowItem: flowItem,
-            getTemplates: { [orderId, payByLinkAdapter] in
-                payByLinkAdapter.getTemplates(orderID: orderId,
-                                              clientID: flowItem.clientID,
-                                              linkID: linkId)
-            },
-            onDone: { [weak self] result in
-                self?.handleOutreachResult(result)
-            })
+    private func outreachActionSelected(flowItem: OutreachFlowItem, paymentLink: PaymentLinkDisplayable) {
+        self.outreachFlowItemHandler.handle(flowItem: flowItem,
+                                            handleOutreachResult: self.handleOutreachResult,
+                                            presentTemplateSelection: { [router, payByLinkAdapter, orderId] onDone in
+            router.presentTemplateSelection(outreachFlowItem: flowItem,
+                                            getTemplates: { return payByLinkAdapter.getTemplates(orderID: orderId,
+                                                                                                 clientID: flowItem.clientID,
+                                                                                                 linkID: paymentLink.id) },
+                                            onDone: onDone)
+        })
     }
 }
 

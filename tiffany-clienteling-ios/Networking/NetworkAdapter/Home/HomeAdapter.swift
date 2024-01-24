@@ -11,9 +11,10 @@ import Combine
 
 typealias BrillianceWidget = tiffany_clienteling_ios.Widget
 
-extension NetworkAdapter: HomeAdapter {
-    func getWidgets(actionPerformer: @escaping (ActionType) -> Void, 
-                    cancellableProvider: @escaping (AnyCancellable) -> Void) -> AnyPublisher<Result<HomeDisplayable, ErrorDisplayable>, Error> {
+extension NetworkAdapter: LandingPageAdapter {
+    func getWidgets(for id: String?,
+                    actionPerformer: @escaping (ActionType) -> Void,
+                    cancellableProvider: @escaping (AnyCancellable) -> Void) -> AnyPublisher<Result<LandingPageDisplayable, ErrorDisplayable>, Error> {
         /// Initial call to get all widget ID's
         ///
         self.updateWidgets()
@@ -26,14 +27,14 @@ extension NetworkAdapter: HomeAdapter {
                 guard let name = MaisonKitUser.currentLoggedInUser?.name else {
                     throw ErrorDisplayable.dataError
                 }
-                return HomeDisplayable(title: String(format: Labels.homePageTitle, name),
-                                       widgets: self.buildWidgets(from: widgets,
-                                                                  actionPerformer: actionPerformer,
-                                                                  storeCancellable: cancellableProvider))
+                return LandingPageDisplayable(title: String(format: Labels.homePageTitle, name),
+                                              widgets: self.buildWidgets(from: widgets,
+                                                                         actionPerformer: actionPerformer,
+                                                                         storeCancellable: cancellableProvider))
             }
     }
-
-    func getLeadingNavigationActions() -> AnyPublisher<[MaisonKit.NavigationBarAction], Never> {
+    
+    func getLeadingNavigationActions(for id: String?) -> AnyPublisher<[NavigationBarAction], Never> {
         return Just([.settingsAction])
             .eraseToAnyPublisher()
     }
@@ -61,14 +62,14 @@ extension NetworkAdapter: HomeAdapter {
         }
     }
 
-    func getTrailingNavigationActions() -> AnyPublisher<[MaisonKit.NavigationBarAction], Never> {
+    func getTrailingNavigationActions(for id: String?) -> AnyPublisher<[NavigationBarAction], Never> {
         return Just([.appointmentsPageAction])
             .eraseToAnyPublisher()
     }
 
     func buildWidgets(from widgets: Widgets,
                       actionPerformer: @escaping (ActionType) -> Void,
-                      storeCancellable: @escaping (AnyCancellable) -> Void) -> [HomeDisplayable.Widget] {
+                      storeCancellable: @escaping (AnyCancellable) -> Void) -> [LandingPageDisplayable.Widget] {
         self.fillWidgets(from: .userKpiWidget(widgets.kpi))
         self.fillWidgets(from: .appointmentsWidget(widgets.appointments))
         self.fillWidgets(from: .newsWidget(widgets.news))

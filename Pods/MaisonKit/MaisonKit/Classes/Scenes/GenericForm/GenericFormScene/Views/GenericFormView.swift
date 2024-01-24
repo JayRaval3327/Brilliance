@@ -1,6 +1,7 @@
 // Copyright © 2021 LVMH. All rights reserved.
 import SwiftUI
 import Combine
+import MaisonKitUI
 
 /// The view to show generic form fields and data
 public struct GenericFormView<Object>: View {
@@ -48,8 +49,7 @@ public struct GenericFormView<Object>: View {
     private func buildSections(_ sections: [FormSection<Object>]) -> some View {
         ForEach(Array(0..<sections.count), id: \.self) { index in
             if let title = sections[index].title {
-                FormSectionHeaderView(title: title)
-                    .addStyledRowDivider()
+                Heading(title: title, showDivider: true)
                     .padding(.horizontal)
             }
             if sections[index].fields.isEmpty {

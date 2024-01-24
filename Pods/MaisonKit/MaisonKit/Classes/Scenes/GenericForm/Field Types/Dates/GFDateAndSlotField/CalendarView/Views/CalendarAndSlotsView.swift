@@ -54,8 +54,6 @@ struct CalendarAndSlotsView: View {
         .onChange(of: self.viewModel.selectedDate, perform: {_ in
             self.isWeek = true
         })
-        .style("background")
-        .edgesIgnoringSafeArea(.bottom)
     }
 
     private func buildCalendar() -> some View {
@@ -73,10 +71,9 @@ struct CalendarAndSlotsView: View {
                 .accessibilityIdentifier("calendar")
                 .padding(.horizontal, 10)
             }
-            .style("background")
-            .padding(.top)
-            .padding(.horizontal)
         }
+        .padding(.top)
+        .padding(.horizontal)
     }
 
     private func buildSlots() -> some View {

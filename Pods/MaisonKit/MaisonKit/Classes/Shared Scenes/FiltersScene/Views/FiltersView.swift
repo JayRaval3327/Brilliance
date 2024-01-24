@@ -110,7 +110,7 @@ public struct FiltersView: View {
                                             totalItems: self.totalItems,
                                             stylistHostingPath: self.stylistHostingPath,
                                             onSelectedPresent: self.presentFilterDetails)
-            }.style("background")
+            }
         }
     }
 }

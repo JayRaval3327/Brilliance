@@ -2,7 +2,6 @@
 
 import SwiftUI
 import Combine
-import StylableSwiftUI
 import MaisonKitUI
 
 struct OutreachMessageFormView: View {
@@ -28,66 +27,67 @@ struct OutreachMessageFormView: View {
     var body: some View {
         self.buildForm()
             .padToAvoidKeyboardIfNeeded()
+            .withNoticeText(text: self.viewModel.noticeText)
     }
 
     @ViewBuilder
     private func buildForm() -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            if self.viewModel.messageFieldType == .html {
-                self.buildHtmlPreviewFields()
-                    .withNoticeText(text: self.viewModel.noticeText)
-            } else {
-                self.buildTextFields()
+        VStack(spacing: 16) {
+            FormGroup {
+                if self.viewModel.shouldShowSubject {
+                    self.buildSubjectField()
+                }
+                if self.viewModel.messageFieldType == .editableText {
+                    self.buildMessageField()
+                }
             }
-            Spacer()
+            .padding(.top)
+            .padding(.horizontal)
+            if self.viewModel.messageFieldType == .html {
+                self.buildHtmlPreviewField()
+            }
         }
-        .style("background")
-    }
-
-    @ViewBuilder private func buildTextFields() -> some View {
-        Spacer().frame(height: 20)
-        if self.viewModel.shouldShowSubject {
-            self.buildSubjectField()
-        }
-        self.buildMessageField()
     }
 
     @ViewBuilder
-    private func buildHtmlPreviewFields() -> some View {
-        if self.viewModel.shouldShowSubject {
-            self.buildSubjectField()
-        }
+    private func buildHtmlPreviewField() -> some View {
         ScrollView {
             // We don't want to have a navigation for this web view so we block the link tapping by having an empty closure for `didTapLink`
             WebView(htmlSource: .string(self.viewModel.message), didTapLink: { _ in }, contentHeight: self.$contentHeight)
                 .frame(height: self.contentHeight)
-                .padding(.top)
         }
     }
 
     @ViewBuilder
     private func buildSubjectField() -> some View {
-        FormFieldView(subtitle: Labels.outreachMessageInputSubjectTitle, isRequired: self.viewModel.isSubjectRequired) {
-            if self.viewModel.isSubjectEditable {
-                TextField(self.$viewModel.subject).placeHolder(Text(Labels.outreachMessageInputSubjectPlaceholder),
-                                                               shouldShow: self.viewModel.subject.isEmpty)
-                    .frame(height: 22)
-            } else {
-                Text(verbatim: self.viewModel.subject)
+        FormField(title: Labels.outreachMessageInputSubjectTitle,
+                  showRequiredIndicator: self.viewModel.isSubjectRequired,
+                  showDivider: self.viewModel.messageFieldType == .editableText) {
+            Group {
+                if self.viewModel.isSubjectEditable {
+                    FormTypeText(value: self.$viewModel.subject,
+                                 placeholder: Labels.outreachMessageInputSubjectPlaceholder,
+                                 icon: nil)
+
+                } else {
+                    FormTypeValue(title: self.viewModel.subject)
+                }
             }
+            .padding(.horizontal, 8)
         }
-        .styleInputContent()
-        .styleAsInputRow(isBlurred: self.viewModel.subject.isEmpty, includeDivider: true)
     }
 
     @ViewBuilder
     private func buildMessageField() -> some View {
-        FormFieldView(subtitle: Labels.outreachMessageInputMessageTitle, isRequired: self.viewModel.isMessageRequired) {
-            MultilineTextField(Labels.outreachMessageInputMessagePlaceholder,
-                               text: self.$viewModel.message)
-                .frame(minHeight: 22)
+        FormField(title: Labels.outreachMessageInputMessageTitle,
+                  showRequiredIndicator: self.viewModel.isMessageRequired,
+                  showDivider: false) {
+            FormTypeText(value: self.$viewModel.message,
+                         multiline: true,
+                         placeholder: Labels.outreachMessageInputMessagePlaceholder,
+                         icon: nil)
+            .padding(.horizontal, 8)
+            .frame(minHeight: 22)
         }
-        .styleInputContent(edges: [.top, .horizontal])
-        .styleAsInputRow(isBlurred: self.viewModel.message.isEmpty)
     }
 }

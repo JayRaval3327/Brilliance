@@ -20,6 +20,8 @@
 "appointment-details.appointment-cancelled.button.label" = "방문 예약 취소";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "약속이 취소되었습니다";
+/* The meassge in the CA field to tell the user in case of unassigned appointment, that he should select an advisor to be able to update the appointment */
+"appointment-details.appointment-edit.ca-select.message" = "약속을 업데이트할 수 있는 CA를 선택하세요.";
 /* The title of a destructive styled button in the alert presented after a tap on the not attended button in the detail of an appointment */
 "appointment-details.appointment-not-attended.alert.button.yes" = "예";
 /* The title of an alert presented after a tap on the not attend button in the detail of an appointment */
@@ -56,6 +58,8 @@
 "appointment-form.field.date.placeholder" = "-";
 /* Title for appointment form date field */
 "appointment-form.field.date.title" = "날짜 및 시간";
+/* Placeholder to inform the user to select an advisor */
+"appointment-form.field.edit.advisor.placeholder" = "클라이언트 어드바이저 선택";
 /* Placeholder for appointment form notes field */
 "appointment-form.field.notes.placeholder" = "-";
 /* Title for appointment form notes field */
@@ -224,6 +228,8 @@
 "client-awareness.book-appointment.navigation.title" = "약속을 잡다";
 /* The navigation bar title of the client awareness screen for notifing the client after canceling an appointment */
 "client-awareness.cancel-appointment.navigation.title" = "약속 취소";
+/* The navigation bar title of the client awareness screen for notifing the client after editing an appointment */
+"client-awareness.edit-appointment.navigation.title" = "약속 수정";
 /* A warning present in a Banner to tell that the user hasn't provided a contact channel to be able to be contacted to notify a change into their bookings */
 "client-awareness.view.banner.title" = "고객이 연락 채널을 제공하지 않아 직접 연락해야 합니다.";
 /* The description of a selectable button that is used to notify the client about the appointment changes */
@@ -376,6 +382,8 @@
 "client360.timeline.client-awareness.book-appointment.subtitle" = "예약 확정";
 /* The subtitle to show on the client awareness timeline item for cancel an appointment awareness reason */
 "client360.timeline.client-awareness.cancel-appointment.subtitle" = "방문 예약 취소됨";
+/* The subtitle to show on the client awareness timeline item for edit an appointment awareness reason */
+"client360.timeline.client-awareness.edit-appointment.subtitle" = "약속이 수정됨";
 /* The default title to show on the timeline item for a client awareness event. This means that we are in the process of making the client aware e.g. "informing the client" of something.  */
 "client360.timeline.client-awareness.title" = "고객에게 알림";
 /* The default title to show on the timeline item for a consultation invitation */
@@ -822,6 +830,14 @@
 "notifications.push-notification.appointment-cancelled.today.subtitle" = "오늘 %@에 예정된 방문 예약이 취소되었습니다";
 /* The body of the notification sent to the user when they have been assigned an appointment for tomorrow. The parameter passed in is the time of the appointment. */
 "notifications.push-notification.appointment-cancelled.tomorrow.subtitle" = "내일 %@에 예정된 방문 예약이 취소되었습니다";
+/* The body of the notification to use for the appointment to assign notification. The first parameter is the date of the appointment and the second one is the time. */
+"notifications.push-notification.appointment-to-assign.body.format" = "%1$@, %2$@";
+/* The subtitle of the notification that is sent to the user when they have a new appointment they should assign to a client advisor and the appointment is in store. */
+"notifications.push-notification.appointment-to-assign.instore.subtitle" = "매장 내 직책 (or 임무)";
+/* The title for a notification that is sent to the user when they have a new appointment they should assign to a client advisor. */
+"notifications.push-notification.appointment-to-assign.title" = "지정할 새로운 자리 (직책) or 임무";
+/* The subtitle of the notification that is sent to the user when they have a new appointment they should assign to a client advisor and the appointment is virtual. */
+"notifications.push-notification.appointment-to-assign.virtual.subtitle" = "가상 약속";
 /* The format for the payment made notification. This is displayed when a notification is received. The parameter is the amount of the transaction, in the currency given in the notification payload and formatted according to the information on the user's device. */
 "notifications.push-notification.payment-made.subtitle" = "%1$@! 고객이 링크로 결제를 사용하여 결제했습니다 🎉";
 /* The title for the payment made notification. */
@@ -1192,6 +1208,10 @@
 "product.attributes.expand-cta.title" = "더 많이 표시";
 /* The price is not available it is 'Price On Demand' */
 "product.price.on-demand" = "P.O.D.";
+/* The subtitle of the view to show when the user's profile has no data */
+"profile.empty.subtitle" = "프로필에 사용 가능한 데이터가 없습니다";
+/* The title of the view to show when the user's profile has no data */
+"profile.empty.title" = "사용 가능한 데이터 없음";
 /* The format to display the score over the maximum score available. The first parameter is the score and the second one is the maximum score. */
 "progress.score.format" = "%1$@/%2$@";
 /* The title of the clear button in the recently searched view */

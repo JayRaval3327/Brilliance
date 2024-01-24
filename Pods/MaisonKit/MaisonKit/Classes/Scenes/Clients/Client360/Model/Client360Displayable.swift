@@ -124,8 +124,11 @@ extension Client360Displayable {
 
 extension Client360Displayable {
 
+    // swiftlint:disable line_length
     /// Model used for holding and displaying all notes associated to a client
+    @available(*, deprecated, message: "Deprecated on version 0.32.0. `Client360Displayable.Notes` has been deprecated in favor the new form `page` and `data`. You should update your adapter to implement `getPreferences(clientID: String)` and return a form page.")
     public struct Notes {
+    // swiftlint:enable line_length
 
         /// The array containing all the notes as `NoteDisplayable`
         let items: [NoteDisplayable]
@@ -141,8 +144,11 @@ extension Client360Displayable {
 
 extension Client360Displayable {
 
+    // swiftlint:disable line_length
     /// Model used for holding and displaying all preferences associated to a client
+    @available(*, deprecated, message: "Deprecated on version 0.32.0. `Client360Displayable.Notes` has been deprecated in favor the new form `page` and `data`. You should update your adapter to implement `getPreferences(clientID: String)` and return a form page.")
     public struct Preferences {
+    // swiftlint:enable line_length
 
         /// The array containing all the preferences as `TypedField`
         let items: [TypedField]
@@ -161,7 +167,13 @@ extension Client360Displayable {
     /// Model used for holding and displaying detailed informations of the client
     public struct Details {
 
+        /// The form to display on the client details
+        public let page: GenericForm.Page<AnyFormData>
+        /// The data displayed on the form attached to this displayable
+        public let data: AnyFormData
+
         /// List of various detailed sections regarding the client
+        @available(*, deprecated, message: "Deprecated on version 0.32.0. `Client360Displayable.Details.sections` has been deprecated in favor the new form `page` and `data`.")
         public let sections: [FormTypedFieldSection]
 
         /// Creates a new Details to be used in `Client360DetailsView`
@@ -169,6 +181,46 @@ extension Client360Displayable {
         ///   - items: List of various detailed sections regarding the client
         public init(items: [FormTypedFieldSection] = []) {
             self.sections = items
+
+            let typesFields = items.flatMap { $0.fields }
+            self.data = AnyFormData(data: typesFields.reduce([String: Any](), { acc, next in
+                var acc = acc
+                acc[next.id] = next.value.toString()
+                return acc
+            }))
+
+            self.page = .init(id: "page", sections: items.map {
+                return GenericForm.Section(title: $0.title, fields: $0.fields)
+            })
         }
+
+        /// Creates a new Details to be used in `Client360DetailsView`
+        /// Creates a new `PBLCopyLinkFormDisplayable`
+        /// - Parameters:
+        ///   - page: The form to display on the client details
+        ///   - data: The data displayed on the form attached to this displayable
+        public init(page: GenericForm.Page<AnyFormData>, data: AnyFormData) {
+            self.page = page
+            self.data = data
+            self.sections = []
+        }
+    }
+}
+
+private extension GenericForm.Section<AnyFormData> {
+
+    init(title: String? = nil, fields: [TypedField]) {
+        self.init(title: title,
+                  fields: fields.map {
+            if $0.isCopyable {
+                return GenericForm.Field<AnyFormData>.copyValue(id: $0.id,
+                                                                title: $0.title,
+                                                                keyPath: \.[dynamicMember: $0.id])
+            } else {
+                return GenericForm.Field<AnyFormData>.text(id: $0.id,
+                                                           title: $0.title,
+                                                           keyPath: \.[dynamicMember: $0.id])
+            }
+        })
     }
 }

@@ -4,7 +4,7 @@ import UIKit
 import Combine
 
 /// Manages the presentation of a list selection view
-final class StandardSelectionListViewController: StylableViewController<StandardSelectionListViewItem> {
+public final class StandardSelectionListViewController: StylableViewController<StandardSelectionListViewItem> {
 
     var viewModel: StandardSelectionListViewModel! {
         didSet {
@@ -12,13 +12,13 @@ final class StandardSelectionListViewController: StylableViewController<Standard
         }
     }
 
-    override var stylistSection: String? {
+    override public var stylistSection: String? {
         "\(self.viewModel.stylistHostingPath.map { $0 + "/" } ?? "")filters"
     }
 
     private var cancellables = Set<AnyCancellable>()
 
-    override func viewDidLoad() {
+    override public func viewDidLoad() {
         super.viewDidLoad()
         self.title = self.viewModel.title
 

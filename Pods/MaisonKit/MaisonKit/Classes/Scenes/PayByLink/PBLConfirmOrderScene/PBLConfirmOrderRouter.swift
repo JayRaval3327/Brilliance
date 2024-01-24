@@ -3,7 +3,7 @@
 import Foundation
 
 /// The router for pay by link information
-public protocol PBLConfirmOrderRouter: OutreachSelectionPresentingRouter, TemplateSelectionPresentingRouter {
+public protocol PBLConfirmOrderRouter: OutreachFlowPresentingRouter {
     /// Presents the pay by link copying scene
     /// - Parameters:
     ///   - orderId: the order ID to use to get the details of this pay-by-link

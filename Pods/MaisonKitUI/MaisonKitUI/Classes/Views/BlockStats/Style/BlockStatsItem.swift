@@ -17,7 +17,7 @@ public struct BlockStatsItem: Identifiable {
     ///   - itemValue: Will be used to describe the stats value in `StatItem`
     ///   - value: Will be used to show the progress of the `Graph`
     ///   - color: The variant will be applied to show the progress color and stat indication color.
-    public init (itemTitle: String? = nil, itemValue: String? = nil, value: Double, color: Color) {
+    public init(itemTitle: String? = nil, itemValue: String? = nil, value: Double, color: Color) {
         self.graphItem = .init(value: value, color: color)
         if itemTitle == nil && itemValue == nil {
             self.statItem = nil
@@ -31,7 +31,7 @@ public struct BlockStatsItem: Identifiable {
     ///   - itemValue: Will be used to describe the stats value in `StatItem`
     ///   - value: Will be used to show the progress of the `Graph`
     ///   - variant: The variant will be applied to show the progress and stat indication color.
-    public init (itemTitle: String? = nil, itemValue: String? = nil, value: Double, variant: GraphItemVariant = .accent) {
+    public init(itemTitle: String? = nil, itemValue: String? = nil, value: Double, variant: GraphItemVariant = .accent) {
         self.graphItem = .init(value: value, variant: variant)
         if itemTitle == nil && itemValue == nil {
             self.statItem = nil

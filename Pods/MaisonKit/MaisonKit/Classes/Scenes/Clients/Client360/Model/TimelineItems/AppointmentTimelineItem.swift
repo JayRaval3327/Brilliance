@@ -15,7 +15,7 @@ public extension TimelineItemDisplayable {
     ///   - advisorName: the name of the advisor that carried or will carry out the consultation.
     ///   - storeName: the name of the store iin which the client advisor that carries out the consultation is attributed to.
     /// - Returns: A fully initialized timeline `Item`.
-    @available(*, deprecated, message: "Deprecated on version 0.29.0. `TimelineItemDisplayable.consultationItem` has been deprecated in favor of `TimelineItemDisplayable.appointmentItem` with the same parameters.")
+    @available(*, unavailable, message: "Deprecated on version 0.29.0. `TimelineItemDisplayable.consultationItem` has been deprecated in favor of `TimelineItemDisplayable.appointmentItem` with the same parameters.")
     // swiftlint:enable line_length
     static func consultationItem(id consultationId: String,
                                  filterId: TimelineFilterID = .consultation,

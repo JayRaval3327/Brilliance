@@ -3,6 +3,6 @@
 import Foundation
 
 /// The router used for the share data scene
-public protocol ShareDataRouter: OutreachSelectionPresentingRouter, TemplateSelectionPresentingRouter { }
+public protocol ShareDataRouter: OutreachFlowPresentingRouter { }
 
 final class DefaultShareDataRouter: Router<ShareDataViewController>, ShareDataRouter { }

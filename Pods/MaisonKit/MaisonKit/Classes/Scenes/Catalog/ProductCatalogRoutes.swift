@@ -90,12 +90,13 @@ private extension ProductCatalogRoutes {
 
     static func registerProductSortRoute(onto registry: SceneRegistry) {
         registry.registerScene { (descriptor: ProductSortRouteDescriptor) in
-            return SelectionListScene.sortSelectionListScene(items: descriptor.availableSortCriteria,
-                                                             selection: descriptor.selectedSort,
-                                                             title: descriptor.title,
-                                                             onDismiss: descriptor.onDismiss,
-                                                             doneButtonTitle: descriptor.doneButtonTitle,
-                                                             onDone: descriptor.onDone)
+            return StandardSelectionListScene.sortSelectionListScene(items: descriptor.availableSortCriteria,
+                                                                     selection: descriptor.selectedSort,
+                                                                     title: descriptor.title,
+                                                                     onDismiss: descriptor.onDismiss,
+                                                                     doneButtonTitle: descriptor.doneButtonTitle,
+                                                                     onDone: descriptor.onDone,
+                                                                     stylistHostingPath: "products")
         }
     }
 

@@ -8,6 +8,9 @@ public struct OrderOptionsView: View {
     private let title: String?
     private let sectionFields: [OrderSectionField]
 
+    // swiftlint:disable line_length
+    @available(*, deprecated, message: "Deprecated on version 0.32.0. `OrderOptionsView` has been deprecated in favor of MaisonKitUI components. You can check `TransactionDetailsView` for an example.")
+    // swiftlint:enable line_length
     public init(title: String?, sectionFields: [OrderSectionField]) {
         self.title = title
         self.sectionFields = sectionFields

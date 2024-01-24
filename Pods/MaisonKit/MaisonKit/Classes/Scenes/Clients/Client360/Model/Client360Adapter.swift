@@ -32,15 +32,24 @@ public protocol Client360Adapter {
     /// - Returns: a publisher that, on success, will return a result containing either a `Client360Displayable.Details` or an error.
     func getClientDetails(clientId: String) -> AnyPublisher<Result<Client360Displayable.Details, ErrorDisplayable>, Error>
 
+    // swiftlint:disable line_length
     /// Requests notes for a given client ID
     /// - Parameter clientId: the ID of the client for which the notes are requested
     /// - Returns: a publisher that, on success, will return a result containing either a `Client360Displayable.Notes` or an error.
+    @available(*, deprecated, message: "Deprecated on version 0.32.0. `getNotes(clientId:)` has been deprecated in favor of getPreferences(clientID:). Use this new method to return a generic form page for notes and preferences.")
     func getNotes(clientId: String) -> AnyPublisher<Result<Client360Displayable.Notes, ErrorDisplayable>, Error>
 
     /// Requests preferences for a given client ID
     /// - Parameter clientId: the ID of the client for which the preferences are requested
     /// - Returns: a publisher that, on success, will return a result containing either a `Client360Displayable.Preferences` or an error.
+    @available(*, deprecated, message: "Deprecated on version 0.32.0. `getPreferences(clientId:)` has been deprecated in favor of getPreferences(clientID:). Use this new method to return a generic form page for notes and preferences.")
     func getPreferences(clientId: String) -> AnyPublisher<Result<Client360Displayable.Preferences, ErrorDisplayable>, Error>
+    // swiftlint:enable line_length
+
+    /// Requests preferences for a given client ID
+    /// - Parameter clientID: the ID of the client for which the preferences are requested
+    /// - Returns: a publisher that, on success, will return a result containing either a `Client360Displayable.Details` or an error.
+    func getPreferences(clientID: String) -> AnyPublisher<Result<Client360Displayable.Details, ErrorDisplayable>, Error>
 
     /// Requests the actions to be displayed in the top-right corner of the client 360 view
     /// - Parameter clientId: the ID of the client for which the actions will be shown
@@ -68,6 +77,18 @@ public protocol Client360Adapter {
 public extension Client360Adapter {
     // A default implementaion that returns `NotImplementedError`
     func createDynamicView(clientID: String) -> AnyPublisher<DynamicViewDisplayable, Error> {
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
+    }
+
+    func getNotes(clientId: String) -> AnyPublisher<Result<Client360Displayable.Notes, ErrorDisplayable>, Error> {
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
+    }
+
+    func getPreferences(clientId: String) -> AnyPublisher<Result<Client360Displayable.Preferences, ErrorDisplayable>, Error> {
+        return Fail(error: NotImplementedError()).eraseToAnyPublisher()
+    }
+
+    func getPreferences(clientID: String) -> AnyPublisher<Result<Client360Displayable.Details, ErrorDisplayable>, Error> {
         return Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }
 }

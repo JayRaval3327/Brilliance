@@ -4,7 +4,7 @@ import Foundation
 
 /// The router for Client360 screen.
 /// Its main responsibility is to allow navigation outside of this screen
-public protocol Client360Router: ActionScenePresenterRouter, ActionSheetPresentingRouter, OutreachSelectionPresentingRouter, TemplateSelectionPresentingRouter {
+public protocol Client360Router: ActionScenePresenterRouter, ActionSheetPresentingRouter, OutreachFlowPresentingRouter {
 
     /// Presents the transaction scene
     /// - Parameter transactionId: the transaction ID to be used to gather the details a transaction

@@ -272,7 +272,8 @@ private extension BookAppointmentViewModel {
         self.availableSlots = .loading(nil)
         self.adapter.getAvailableSlots(storeID: storeID,
                                        serviceID: serviceID,
-                                       advisorID: self.data.value.advisor?.id)
+                                       advisorID: self.data.value.advisor?.id,
+                                       appointmentID: nil)
             .tryMap { items in
                 if items.value?.values.compactMap({ $0 }).isEmpty == true {
                     throw EmptyDataError()
@@ -294,7 +295,8 @@ private extension BookAppointmentViewModel {
         self.advisorOptions = .loading(nil)
         self.adapter.getAvailableAdvisors(storeID: storeID,
                                           topicID: self.data.value.service?.id,
-                                          slot: self.data.value.date)
+                                          slot: self.data.value.date,
+                                          appointmentID: nil)
             .tryMap { items in
                 if items.value?.options.isEmpty == true {
                     throw EmptyDataError()

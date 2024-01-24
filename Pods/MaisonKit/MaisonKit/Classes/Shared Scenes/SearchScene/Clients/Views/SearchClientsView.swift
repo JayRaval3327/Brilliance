@@ -74,7 +74,9 @@ struct SearchClientsView: View {
     var body: some View {
         ResultStateViewBuilder(result: self.dataSource)
             .setWaitingView {
-                RecentlySearchedView(data: self.recentlySearchedData)
+                ScrollView(.vertical) {
+                    RecentlySearchedView(data: self.recentlySearchedData)
+                }.scrollDismissesKeyboard(.immediately)
             }.setEmptyView {
                 AuxiliaryView(viewModel: self.emptyDataModel, automaticallyCenterInView: false)
                     .padding(.horizontal)

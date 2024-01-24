@@ -6,9 +6,7 @@
  import Moya
 
 extension NetworkAdapter: AppointmentsAdapter {
-    func getAvailableAdvisors(storeID: String, 
-                              topicID: String?,
-                              slot: DateAndSlot?) -> AnyPublisher<Result<FieldOptions<SelectedAvatar>, ErrorDisplayable>, Error> {
+    func getAvailableAdvisors(storeID: String, topicID: String?, slot: DateAndSlot?, appointmentID: String?) -> AnyPublisher<Result<FieldOptions<SelectedAvatar>, ErrorDisplayable>, Error> {
         return Fail(error: NotImplementedError()).eraseToAnyPublisher()
     }
     
@@ -72,9 +70,7 @@ extension NetworkAdapter: AppointmentsAdapter {
             }
     }
     
-    func getAvailableSlots(storeID: String,
-                           serviceID: String,
-                           advisorID: String?) -> AnyPublisher<Result<[Date: CalendarSlotsDisplayable], ErrorDisplayable>, Error> {
+    func getAvailableSlots(storeID: String, serviceID: String, advisorID: String?, appointmentID: String?) -> AnyPublisher<Result<[Date : CalendarSlotsDisplayable], ErrorDisplayable>, Error> {
         return self.networking.getAppointmentsV2AppointmentsTimeslots(beginPeriod: ISO8601DateString(value: .yesterday),
                                                                       endPeriod: ISO8601DateString(value: Calendar.current.date(byAdding: .month, value: 3, to: .now)!))
         .unwrapDefaultSuccessResponse()

@@ -24,7 +24,7 @@ struct ClientAwarenessScene: Scene {
     }
 
     func configure(controller: ClientAwarenessViewController, using factory: SceneFactory) {
-        let router = ClientAwarenessRouter(controller: controller, factory: factory)
+        let router = DefaultClientAwarenessRouter(controller: controller, factory: factory)
         let viewModel = ClientAwarenessViewModel(
             appointmentID: self.appointmentID,
             clientID: self.clientID,

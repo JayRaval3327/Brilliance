@@ -1,8 +1,8 @@
 // Copyright © 2023 LVMH. All rights reserved.
 
 import Foundation
-
-extension Date {
+// An extension for formatting due dates of tasks.
+public extension Date {
 
     // swiftlint:disable line_length
     private enum Labels {
@@ -17,6 +17,9 @@ extension Date {
     }
     // swiftlint:enable line_length
 
+    ///  Converts a date into a due date string representation.
+    /// - Parameter showComingDays:  A boolean indicating whether to show the number of coming days for future due dates.
+    /// - Returns:  A string representing the due date in a human-readable format.
     func toDueDate(showComingDays: Bool) -> String {
         if Calendar.current.isDateInToday(self) {
             return Labels.todayTitle

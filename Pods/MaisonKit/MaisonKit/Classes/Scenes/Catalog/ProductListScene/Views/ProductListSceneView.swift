@@ -27,7 +27,9 @@ public struct ProductListSceneView: View {
         GeometryReader { proxy in
             Group {
                 if self.viewModel.shouldPresentRecentSearches {
-                    RecentlySearchedView(viewModel: self.viewModel)
+                    ScrollView(.vertical) {
+                        RecentlySearchedView(viewModel: self.viewModel)
+                    }.scrollDismissesKeyboard(.immediately)
                 } else {
                     ProductsView(datasource: self.viewModel.dataSource,
                                  onRetryTapped: self.viewModel.didCommitSearch,

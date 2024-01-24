@@ -36,6 +36,9 @@ final class TasksViewModel: ObservableObject {
     private var ongoingNextCursor: String?
     private var archivedNextCursor: String?
 
+    @Published private(set) var filters: ResultState<[FilterData], ErrorDisplayable> = .waiting
+    @Published private(set) var selectedFilters: SelectedFilters = [:]
+
     @Inject private var adapter: TasksAdapter
     private var cancellables = Set<AnyCancellable>()
 
@@ -58,13 +61,14 @@ final class TasksViewModel: ObservableObject {
     }
 
     func fetchTasks() {
-        self.adapter.getAllTasks()
+        self.adapter.getAllTasks(filters: self.selectedFilters)
             .handleEvents(receiveSubscription: { [weak self] _ in
                 self?.ongoingTasks = .loading(nil)
                 self?.archivedTasks = .loading(nil)
                 self?.selectedTabTasks = .loading(nil)
                 self?.ongoingNextCursor = nil
                 self?.archivedNextCursor = nil
+                self?.filters = .loading(nil)
             })
             .catch { error in
                 return Just(.failure(ErrorDisplayable(error)))
@@ -76,7 +80,7 @@ final class TasksViewModel: ObservableObject {
 
     @MainActor
     func refreshData() async {
-        let publisher = self.adapter.getAllTasks()
+        let publisher = self.adapter.getAllTasks(filters: self.selectedFilters)
         let task = Task {
             return try await publisher.getResultAsync()
         }
@@ -89,17 +93,22 @@ final class TasksViewModel: ObservableObject {
         case .failure(let error):
             self.ongoingTasks = .failed(error)
             self.archivedTasks = .failed(error)
+            self.filters = self.filters.value.map { .found($0) } ?? .failed(error)
         case .success(let displayable):
             self.ongoingTasks = .found(self.getOngoingTasks(tasks: displayable.ongoingTasks.tasks))
             self.archivedTasks = .found(self.getArchivedTasks(tasks: displayable.archivedTasks.tasks))
             self.ongoingNextCursor = result.value?.ongoingTasks.nextCursor
             self.archivedNextCursor = result.value?.archivedTasks.nextCursor
+            self.filters = .found(displayable.filters)
+            self.selectedFilters = displayable.selectedFilters
         }
         self.setSelectedTabTasks(tabID: self.selectedTabID)
     }
 
     private func getMoreTasks(for tab: TasksTabType, nextCursor: String) {
-        self.adapter.getMoreTasks(tab: tab, cursor: nextCursor)
+        self.adapter.getMoreTasks(tab: tab,
+                                  cursor: nextCursor,
+                                  filters: self.selectedFilters)
             .catch { error in
                 return Just(.failure(ErrorDisplayable(error)))
             }
@@ -147,5 +156,15 @@ final class TasksViewModel: ObservableObject {
 
     func presentTaskDetails(taskID: String) {
         self.router.presentTaskDetails(taskID: taskID)
+    }
+
+    func presentFilters() {
+        guard let filters = self.filters.value else { return }
+        self.router.presentFilters(selectedFilters: self.selectedFilters,
+                                   filters: filters,
+                                   onDone: { [weak self] selectedFilters in
+            self?.selectedFilters = selectedFilters
+            self?.fetchTasks()
+        })
     }
 }

@@ -8,19 +8,25 @@ import StylableSwiftUI
 public struct IconBlockStyle: BlockStyle {
 
     private let edgeInsets: EdgeInsets
+    private let variant: BlockVariant?
 
     /// Creates a new `IconBlockStyle`.
     /// - Parameters:
     ///   - edgeInsets: add padding conformably with defined insets, defaults to .zero.
-    public init(edgeInsets: EdgeInsets = EdgeInsets(vertical: 5, horizontal: 5)) {
+    ///   - variant: A variant to use to customise the block.
+    public init(edgeInsets: EdgeInsets = EdgeInsets(vertical: 10, horizontal: 14), variant: BlockVariant? = nil) {
         self.edgeInsets = edgeInsets
+        self.variant = variant
     }
 
     @ViewBuilder
     public func makeBody(configuration: Configuration) -> some View {
-        configuration.icon
-            .frame(width: 40, height: 40)
-            .padding(self.edgeInsets)
+        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "icon", variant: self.variant)) {
+            configuration.icon
+                .frame(width: 40, height: 40)
+                .padding(self.edgeInsets)
+                .style("background")
+        }
     }
 }
 

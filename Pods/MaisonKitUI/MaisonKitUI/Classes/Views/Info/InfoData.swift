@@ -18,7 +18,7 @@ public struct InfoData: Identifiable {
     /// The identifier for this data object.
     public let id: String
     /// The style for the info label to show. Depending on the value passed in here, the info component that is displayed will either be an `info` group or `info-label` group.
-    public let style: Style
+    public let style: Style?
     /// The value to display next to the label/icon.
     public let value: String
     /// A variant to be applied to the info component.
@@ -69,6 +69,21 @@ public struct InfoData: Identifiable {
                 variant: InfoVariant? = nil) {
         self.id = id
         self.style = .icon(icon)
+        self.value = value
+        self.variant = variant
+    }
+
+    /// Creates a new `InfoData` value.
+    /// - Parameters:
+    ///   - id: The identifier for this value. This is used to be able to enumerate through InfoData values in an array in SwiftUI. Defaults to `UUID().uuidString`.
+    ///   Depending on the value passed in here, the info component that is displayed will either be an `info` group or `info-label` group.
+    ///   - value: The value to display as info.
+    ///   - variant: A variant to be applied to the info component.
+    public init(id: String = UUID().uuidString,
+                value: String,
+                variant: InfoVariant? = nil) {
+        self.id = id
+        self.style = nil
         self.value = value
         self.variant = variant
     }

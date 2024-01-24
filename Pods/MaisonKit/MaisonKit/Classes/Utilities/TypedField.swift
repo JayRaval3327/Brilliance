@@ -3,14 +3,28 @@
 import Foundation
 import StylableSwiftUI
 
+/// A field used for displaying values next to a title. Usually this is used for
+/// forms or other locations where we want to show a list of key, value pairs.
 public struct TypedField: Codable, Identifiable {
 
+    /// A stable identifier for this field.
     public let id: String
-    let title: String
+    /// The title of the field - usually describes what the content of the value is. For example "first name".
+    public let title: String
+    /// The value to be displayed on the field.
     public let value: TypedValue
-    let isCopyable: Bool
-    let icon: StylistIdentifier?
+    /// Whether the value can be copied or not. Setting this to true will add a symbol showing the value can be copied.
+    public let isCopyable: Bool
+    /// Optional. An icon to display on the field.
+    public let icon: StylistIdentifier?
 
+    /// Creates a new `TypedField`
+    /// - Parameters:
+    ///   - id: A stable identifier for this field.
+    ///   - title: The title of the field - usually describes what the content of the value is. For example "first name".
+    ///   - value: The value to be displayed on the field.
+    ///   - isCopyable: Whether the value can be copied or not. Setting this to true will add a symbol showing the value can be copied.
+    ///   - icon: Optional. An icon to display on the field.
     public init(id: String = UUID().uuidString,
                 title: String = "",
                 value: TypedValue,

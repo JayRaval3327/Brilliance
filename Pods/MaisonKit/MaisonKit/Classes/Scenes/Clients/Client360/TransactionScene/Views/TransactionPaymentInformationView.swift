@@ -2,7 +2,7 @@
 
 import Foundation
 import SwiftUI
-import StylableSwiftUI
+import MaisonKitUI
 
 struct TransactionPaymentInformationView: View {
 
@@ -16,15 +16,14 @@ struct TransactionPaymentInformationView: View {
     let data: TransactionPaymentInformation
 
     var body: some View {
-        StylableGroup(StylistIdentifier.buildFullIdentifier(for: "info", variant: "label")) {
-            VStack(alignment: .leading, spacing: 2) {
-                LabeledValueView(values: [
-                    LabeledValue(label: Labels.statusTitle, value: self.data.status),
-                    LabeledValue(label: Labels.paymentIdTitle, value: self.data.paymentId)
-                ])
-                TypedFieldView(typedField: TypedField(value: .text(lines: [self.data.paymentLink.absoluteString]), isCopyable: true))
-                    .style("title")
-            }
+        VStack(alignment: .leading, spacing: 4) {
+            Info(label: Labels.statusTitle, value: self.data.status)
+            Info(label: Labels.paymentIdTitle, value: self.data.paymentId)
+            Info(icon: .styledImage(identifier: "icon-copy"), value: self.data.paymentLink.absoluteString)
+                .onTapGesture {
+                    UIPasteboard.general.copyToPasteboard(self.data.paymentLink.absoluteString,
+                                                          toastMessage: UIPasteboard.Labels.valueCopiedGenericString)
+                }
         }
     }
 }

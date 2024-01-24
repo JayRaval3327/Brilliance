@@ -1,7 +1,6 @@
 // Copyright © 2021 LVMH. All rights reserved.
 
 import SwiftUI
-import StylableSwiftUI
 import MaisonKitUI
 
 struct ProductAttributesView: View {
@@ -90,9 +89,8 @@ struct ProductAttributesView: View {
                     }
                 }
             }
-            .style("background")
-            .padding(.horizontal)
         }
+        .padding(.horizontal)
     }
 
     @ViewBuilder

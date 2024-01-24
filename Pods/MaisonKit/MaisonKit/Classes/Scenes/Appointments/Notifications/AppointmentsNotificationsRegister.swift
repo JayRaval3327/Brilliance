@@ -8,5 +8,6 @@ import Foundation
         InboundItemHandler.default.register(AppointmentCancelledInboundItemRegistration())
         InboundItemHandler.default.register(AppointmentShowNoShowInboundItemRegistration())
         InboundItemHandler.default.register(AppointmentStartingSoonInboundItemRegistration())
+        InboundItemHandler.default.register(AppointmentToAssignInboundItemRegistration())
     }
 }

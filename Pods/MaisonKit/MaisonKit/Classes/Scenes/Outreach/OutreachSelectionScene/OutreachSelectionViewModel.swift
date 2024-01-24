@@ -21,22 +21,20 @@ final class OutreachSelectionViewModel: ObservableObject {
     private let router: OutreachSelectionRouter
     private let onCancel: () -> Void
     private let onSelected: ((OutreachType, String?) -> Void)?
-    private let phoneLine: PhoneLine
+    private let outreachFlowItemHandler = OutreachFlowItemHandler()
 
     private var cancellables = Set<AnyCancellable>()
-    private let outreachHandler = OutreachPublisherHandler.shared
+    private let outreachHandler = OutreachPublisherHandler()
 
     @Published private(set) var outreachChannels: ResultState<OutreachSelectionDisplayable, ErrorDisplayable> = .waiting
 
     init(getOutreachActions: @escaping GetOutreachActionsMethod,
          router: OutreachSelectionRouter,
-         phoneLine: PhoneLine = UIApplication.shared,
          onSelected: ((OutreachType, String?) -> Void)?,
          outreachFlowContainer: OutreachFlowContainer?,
          onCancel: @escaping () -> Void) {
         self.getOutreachActions = getOutreachActions
         self.onSelected = onSelected
-        self.phoneLine = phoneLine
         self.onCancel = onCancel
         self.router = router
         self.outreachFlowContainer = outreachFlowContainer
@@ -77,41 +75,22 @@ final class OutreachSelectionViewModel: ObservableObject {
             let flowItem = OutreachFlowItem(clientID: outreachFlowContainer.clientID,
                                             type: outreachType,
                                             recipient: recipient)
-            self.handleOutreachFlowItem(flowItem, outreachFlowContainer: outreachFlowContainer)
+            self.outreachActionSelected(flowItem, outreachFlowContainer: outreachFlowContainer)
         }
     }
 
-    private func handleOutreachFlowItem(_ flowItem: OutreachFlowItem, outreachFlowContainer: OutreachFlowContainer) {
-        switch flowItem.type {
-        case .call:
-            guard let recipient = flowItem.recipient else { return }
-            self.phoneLine.call(potentialNumber: recipient) { [weak self] result in
-                let outreachResult = OutreachResult(
-                    outreachType: .call,
-                    clientId: flowItem.clientID,
-                    resultStatus: result
-                )
-                self?.handleOutreachResult(outreachResult, outreachFlowContainer: outreachFlowContainer)
-            }
-        case .facetime:
-            guard let recipient = flowItem.recipient else { return }
-            self.phoneLine.faceTime(potentialNumber: recipient) { [weak self] result in
-                let outreachResult = OutreachResult(
-                    outreachType: .facetime,
-                    clientId: flowItem.clientID,
-                    resultStatus: result
-                )
-                self?.handleOutreachResult(outreachResult, outreachFlowContainer: outreachFlowContainer)
-            }
-        default:
-            self.router.presentTemplateSelection(
-                outreachFlowItem: flowItem,
-                assetURLs: outreachFlowContainer.assets,
-                getTemplates: outreachFlowContainer.getTemplatesMethod,
-                onDone: { [weak self] result in
-                    self?.handleOutreachResult(result, outreachFlowContainer: outreachFlowContainer)
-                })
-        }
+    private func outreachActionSelected(_ flowItem: OutreachFlowItem, outreachFlowContainer: OutreachFlowContainer) {
+        self.outreachFlowItemHandler.handle(
+            flowItem: flowItem,
+            handleOutreachResult: { [weak self] result in
+                self?.handleOutreachResult(result, outreachFlowContainer: outreachFlowContainer)
+            },
+            presentTemplateSelection: { [router] onDone in
+                router.presentTemplateSelection(outreachFlowItem: flowItem,
+                                                assetURLs: outreachFlowContainer.assets,
+                                                getTemplates: outreachFlowContainer.getTemplatesMethod,
+                                                onDone: onDone)
+            })
     }
 
     private func handleOutreachResult(_ result: OutreachResult, outreachFlowContainer: OutreachFlowContainer) {
@@ -144,9 +123,9 @@ private extension OutreachSelectionViewModel {
         case .sms:
             return Messaging.canSendTextMessage
         case .call:
-            return self.phoneLine.isCallAvailable
+            return self.outreachFlowItemHandler.phoneLine.isCallAvailable
         case .facetime:
-            return self.phoneLine.isFaceTimeAvailable
+            return self.outreachFlowItemHandler.phoneLine.isFaceTimeAvailable
         case .whatsapp:
             return WhatsappOutreachAction.isAvailable
         case .lineWorks:

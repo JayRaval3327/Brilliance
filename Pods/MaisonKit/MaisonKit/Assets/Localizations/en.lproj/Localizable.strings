@@ -20,6 +20,8 @@
 "appointment-details.appointment-cancelled.button.label" = "Cancel appointment";
 /* The banner description showing after the appointment has been cancelled */
 "appointment-details.appointment-cancelled.description" = "Appointment has been cancelled";
+/* The meassge in the CA field to tell the user in case of unassigned appointment, that he should select an advisor to be able to update the appointment  */
+"appointment-details.appointment-edit.ca-select.message" = "Select a CA to be able to update the appointment.";
 /* The title of a destructive styled button in the alert presented after a tap on the not attended button in the detail of an appointment */
 "appointment-details.appointment-not-attended.alert.button.yes" = "Yes";
 /* The title of an alert presented after a tap on the not attend button in the detail of an appointment */
@@ -352,16 +354,10 @@
 "client360.navigation-bar.close.title" = "Close";
 /* Title for the client 360 notes and preferences subview navigation bar */
 "client360.notes-and-preferences.navigationBar.title" = "Notes and preferences";
-/* The subtitle for the empty view in notes and preferences section 'Notes' */
-"client360.notesAndPreferences.notes.empty.subtitle" = "It seems there are no notes.";
-/* The title for the empty view in notes and preferences section 'Notes' */
-"client360.notesAndPreferences.notes.empty.title" = "No notes found";
+/* The format for the title in each note. The first placeholder is the client advisor's name, the second is the store name and the third one is the date the note was recorded. */
+"client360.notesAndPreferences.notes.default-title-format.title" = "By %1$@ (%2$@) on %3$@";
 /* The title for the form section header for 'Notes' */
 "client360.notesAndPreferences.notes.title" = "Notes";
-/* The subtitle for the empty view in notes and preferences section 'Preferences' */
-"client360.notesAndPreferences.preferences.empty.subtitle" = "It seems there are no preferences.";
-/* The title for the empty view in notes and preferences section 'Preferences' */
-"client360.notesAndPreferences.preferences.empty.title" = "No preferences found";
 /* The title for the form section header for 'Preferences' */
 "client360.notesAndPreferences.preferences.title" = "Preferences";
 /* The button title to deny the timeline item */
@@ -465,9 +461,9 @@
 /* The title of the total line item in the transaction details pricing section */
 "client360.transactions.pricing.total.title" = "Total";
 /* The title of the line item that displays the payment ID */
-"client360.transactions.sections.pay-by-link.paymentId.title" = "Payment ID";
+"client360.transactions.sections.pay-by-link.paymentId.title" = "Payment ID:";
 /* The title of the line item that displays the payment status */
-"client360.transactions.sections.pay-by-link.status.title" = "Status";
+"client360.transactions.sections.pay-by-link.status.title" = "Status:";
 /* Title for the transactions screen */
 "client360.transactions.title" = "Transaction";
 /* The cancel button title when canceling edit/create client process */
@@ -598,6 +594,8 @@
 "filters.clear.button.title" = "Clear filters";
 /* The total matched items title in filter item. The placeholder is the total items intager. */
 "filters.item.total-items.title" = "(%1$li)";
+/* Generic text show as a fallback when many filters are selected */
+"filters.many-selected.title" = "Several filters selected";
 /* Title for the navigation bar button that cancel the filters selection */
 "filters.navigationBar.leading.cancel" = "Cancel";
 /* Title of the button to clear the signature */
@@ -1080,6 +1078,8 @@
 "pay-by-link.delivery-methods.navigationBar.button.done" = "Done";
 /* The title for the delivery methods navigation bar when accessed from the pay by link form */
 "pay-by-link.delivery-methods.navigationBar.title" = "Delivery";
+/* The pricing item title. The place holder is the item title. */
+"pricing-item.title" = "%1$@:";
 /* The placeholder for searching in product catalog */
 "product-catalog.search.placeholder" = "Search products";
 /* The title of the button to send payment link in product curator */
@@ -1258,6 +1258,10 @@
 "share-data.navigationBar.client-searchbar.placeholder" = "Search clients";
 /* Title for the navigation bar button that cancel the share data screen */
 "share-data.navigationBar.leading.cancel" = "Cancel";
+/* The ascending sort item subtitle */
+"sort-item.subtitle.ascending" = "Ascending";
+/* The descending sort item subtitle */
+"sort-item.subtitle.descending" = "Descending";
 /* The tab icon title for Appointments */
 "tab.appointments.title" = "Appointments";
 /* The tab icon title for Product catalogue */
@@ -1310,6 +1314,10 @@
 "tasks.empty.subtitle" = "It seems there are no tasks";
 /* The title for the empty view in the tasks scene */
 "tasks.empty.title" = "No tasks found";
+/* The title for the tasks filters done button */
+"tasks.filters.done" = "Done";
+/* The title for the tasks filters */
+"tasks.filters.title" = "Filters";
 /* The title to show in the navigation bar for the tasks management scene */
 "tasks.navigationBar.title" = "Tasks";
 /* The section title for overdue tasks in the tasks scene */
@@ -1410,3 +1418,9 @@
 "widgets.news.empty.subtitle" = "Here you will see the latest news";
 /* The title to show when there are no articles in the news widget */
 "widgets.news.empty.title" = "No news to show";
+/* The retry button text for appointment widget */
+"widgets.task.buttons.retry.text" = "Retry";
+/* The text to show in the widget when there are no tasks in the task widget */
+"widgets.task.empty-content.title" = "All your tasks are complete";
+/* The text for the see all button title in task widget */
+"widgets.task.see-all.title" = "Show all";

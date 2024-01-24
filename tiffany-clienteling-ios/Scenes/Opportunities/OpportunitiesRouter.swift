@@ -77,12 +77,12 @@ final class DefaultOpportunitiesRouter: Router<OpportunitiesViewController>, Opp
     }
     
     func presentOpportunitiesSort(sortItems: [SortItem], initialSortValue: String?, onDone: @escaping (String?) -> Void) {
-        let scene = SelectionListScene.sortSelectionListScene(items: sortItems,
-                                                              selection: initialSortValue,
-                                                              title: Labels.sortTitle,
-                                                              onDismiss: {  $0.dismiss(animated: true) },
-                                                              doneButtonTitle: Labels.sortDoneTitle,
-                                                              onDone: { controllerToDismiss, criteria in
+        let scene = SelectionListScene.singleSelectionListScene(items: sortItems.map { .init(id: $0.id, title: $0.title) },
+                                                                selection: initialSortValue,
+                                                                title: Labels.sortTitle,
+                                                                onDismiss: {  $0.dismiss(animated: true) },
+                                                                doneButtonTitle: Labels.sortDoneTitle,
+                                                                onDone: { controllerToDismiss, criteria in
             onDone(criteria)
             controllerToDismiss.dismiss(animated: true)
         })

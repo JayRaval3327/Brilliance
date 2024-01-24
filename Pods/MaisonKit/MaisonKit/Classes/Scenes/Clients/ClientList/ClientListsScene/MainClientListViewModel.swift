@@ -80,7 +80,13 @@ public final class MainClientListViewModel: ObservableObject {
     }
 
     func didTapCreateClient() {
-        self.router.presentCreateClient()
+        if Features.manager.isEnabled(.dcmOptions) {
+            self.router.presentDCMOptionsSelection { [weak self] formParameters in
+                self?.router.presentCreateClient(formParameters: formParameters)
+            }
+        } else {
+            self.router.presentCreateClient(formParameters: nil)
+        }
     }
 }
 

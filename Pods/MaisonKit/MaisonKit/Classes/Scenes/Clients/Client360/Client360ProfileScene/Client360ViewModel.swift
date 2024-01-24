@@ -7,7 +7,7 @@ import Biodag
 
 // swiftlint:disable file_length
 /// The Client360 view model
-public final class Client360ViewModel: ObservableObject {
+final class Client360ViewModel: ObservableObject {
 
     private enum Labels {
         static let addAnEvent = MKLocalizedString("client360.actions.add-an-event.title",
@@ -39,7 +39,7 @@ public final class Client360ViewModel: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
     private let clientId: String
     private let router: Client360Router
-    private let phoneLine: PhoneLine
+    private let outreachFlowItemHandler = OutreachFlowItemHandler()
     private let outreachHandler = OutreachPublisherHandler()
 
     @Inject private var client360Adapter: Client360Adapter
@@ -49,14 +49,11 @@ public final class Client360ViewModel: ObservableObject {
     /// - Parameter clientId: the ID of the client that will be used to retrieve data
     /// - Parameter clientName: the name of the client we're showing the details for, if available. Defaults to `nil`.
     /// - Parameter router: the router to handle navigation away from this view
-    /// - Parameter phoneLine: an object that handles making phone calls
-    public init(clientId: String,
-                clientName: String? = nil,
-                router: Client360Router,
-                phoneLine: PhoneLine = UIApplication.shared) {
+    init(clientId: String,
+         clientName: String? = nil,
+         router: Client360Router) {
         self.clientId = clientId
         self.router = router
-        self.phoneLine = phoneLine
         self.title = clientName
 
         self.initIsLoading()
@@ -70,40 +67,6 @@ public final class Client360ViewModel: ObservableObject {
         .sink { filterTypes in
             Analytics.log(TimelineFilteredEvent(filters: filterTypes.map { $0.value }))
         }.store(in: &self.cancellables)
-    }
-
-    private func handleOutreachFlowItem(_ flowItem: OutreachFlowItem) {
-        switch flowItem.type {
-        case .call:
-            guard let recipient = flowItem.recipient else { return }
-            self.phoneLine.call(potentialNumber: recipient) { [weak self] result in
-                let outreachResult = OutreachResult(
-                    outreachType: .call,
-                    clientId: flowItem.clientID,
-                    resultStatus: result
-                )
-                self?.handleOutreachResult(outreachResult)
-            }
-        case .facetime:
-            guard let recipient = flowItem.recipient else { return }
-            self.phoneLine.faceTime(potentialNumber: recipient) { [weak self] result in
-                let outreachResult = OutreachResult(
-                    outreachType: .facetime,
-                    clientId: flowItem.clientID,
-                    resultStatus: result
-                )
-                self?.handleOutreachResult(outreachResult)
-            }
-        default:
-            self.router.presentTemplateSelection(
-                outreachFlowItem: flowItem,
-                getTemplates: { [outreachAdapter, clientId] in
-                    outreachAdapter.getTemplates(clientId: clientId)
-                },
-                onDone: { [weak self] result in
-                    self?.handleOutreachResult(result)
-                })
-        }
     }
 
     private func initIsLoading() {
@@ -207,11 +170,19 @@ extension Client360ViewModel {
             guard let self else { return Fail(error: ReleasedSelfError()).eraseToAnyPublisher() }
             return self.outreachAdapter.getClientOutreachChannels(clientID: self.clientId)
         } onItemSelected: { [weak self] outreachType, recipient in
-            guard let self else { return }
-            self.handleOutreachFlowItem(OutreachFlowItem(clientID: self.clientId,
-                                                         type: outreachType,
-                                                         recipient: recipient))
+            self?.outreachActionSelected(outreachType: outreachType, recipient: recipient)
         }
+    }
+
+    private func outreachActionSelected(outreachType: OutreachType, recipient: String?) {
+        let flowItem = OutreachFlowItem(clientID: self.clientId, type: outreachType, recipient: recipient)
+        self.outreachFlowItemHandler.handle(flowItem: flowItem,
+                                            handleOutreachResult: self.handleOutreachResult,
+                                            presentTemplateSelection: { [outreachAdapter, clientId, router] onDone in
+            router.presentTemplateSelection(outreachFlowItem: flowItem,
+                                            getTemplates: { return outreachAdapter.getTemplates(clientId: clientId) },
+                                            onDone: onDone)
+        })
     }
 
     func onSelectTimelineItem(_ item: TimelineDisplayable.Entry) {
@@ -364,25 +335,28 @@ extension Client360ViewModel {
                 return self?.filterResults(result, filters: filters)
             }.eraseToAnyPublisher()
     }
-    
+
     private func filterResults(_ result: Result<TimelineDisplayable, ErrorDisplayable>,
                                filters: Set<TimelineDisplayable.Filter>) -> Result<TimelineDisplayable, ErrorDisplayable> {
-        return result.map { timeline in
-            let allFilters = Set(timeline.sections.flatMap(\.items).map(\.filterId))
-            let filters = Set(filters.map(\.id)).intersection(allFilters)
+        switch result {
+        case .success(let timeline):
             if filters.isEmpty {
-                return timeline
+                return result
             }
             let sections = timeline.sections.map { section in
                 return TimelineDisplayable.Section(
                     id: section.id,
                     title: section.title,
-                    items: section.items.filter { filters.contains($0.filterId) })
+                    items: section.items.filter { item in
+                        filters.map { filter in filter.id }.contains(item.filterId)
+                    })
             }.filter {
                 !$0.items.isEmpty
             }
-            return TimelineDisplayable(sections: sections,
-                                       filters: timeline.filters)
+            return .success(TimelineDisplayable(sections: sections,
+                                                filters: timeline.filters))
+        case .failure:
+            return result
         }
     }
 }

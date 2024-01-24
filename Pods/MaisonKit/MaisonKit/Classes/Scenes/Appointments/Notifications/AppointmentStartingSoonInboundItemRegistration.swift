@@ -23,7 +23,7 @@ struct AppointmentStartingSoonInboundItemRegistration: InboundItemRegistration {
     ///   - onDone: A closure to invoke when the scene that has been returned has finished doing any work it required.
     /// - Returns: a wrapped `AppointmentDetailsRouteDescriptor` if we were able to parse the identifier and data, `nil` otherwise.
     func handleInboundItem(identifier: InboundItemIdentifier, data: [String: Any], onDone: @escaping (UIViewController) -> Void) -> RouteDescriptor? {
-        guard identifier == .appointmentShowNoShowNotification else { return nil }
+        guard identifier == .appointmentStartingSoonNotification else { return nil }
 
         guard let appointmentID = data["appointmentId"] as? String else { return nil }
 

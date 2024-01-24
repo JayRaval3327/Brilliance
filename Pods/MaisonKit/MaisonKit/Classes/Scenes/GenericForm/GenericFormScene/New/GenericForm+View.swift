@@ -4,7 +4,6 @@ import Foundation
 import Combine
 import SwiftUI
 import MaisonKitUI
-import StylableSwiftUI
 
 extension GenericForm {
 
@@ -25,11 +24,10 @@ extension GenericForm {
                     if let page {
                         self.buildContent(self.buildSections(page))
                     } else {
-                        self.buildContent(self.buildLoadingFields())
+                        self.buildContent(self.buildSections(GenericForm.Page<Object>.loading()))
                     }
                 }
                 .buildContent { self.buildContent(self.buildSections($0)) }
-                .style("background")
                 .scrollDismissesKeyboard(.immediately)
                 .disabled(self.viewModel.isLoading)
                 .onPreferenceChange(ReloadPreferenceKey.self, perform: { loadingFields in
@@ -63,21 +61,14 @@ extension GenericForm {
             self.buildHeading(for: page)
                 .padding(.vertical)
             ForEach(Array(0..<page.sections.count), id: \.self) { index in
-                FormGroup {
+                FormGroup(title: self.shouldShowSection(at: index) ? page.sections[index].title : nil) {
                     VStack(spacing: 0) {
-                        if self.shouldShowSection(at: index), let title = page.sections[index].title {
-                            FormField {
-                                FormTypeTitle(title: title)
-                                    .padding(.horizontal, 10)
-                            }
-                        }
                         if page.sections[index].fields.isEmpty {
                             AuxiliaryView(viewModel: AuxiliaryViewModel(displayableError: .emptyResult))
                         } else {
                             self.buildFields(page.sections[index].fields, sectionIndex: index)
                         }
                     }
-                    .style("background")
                     // Use a mask to remove the last row of pixels of the form group.
                     // We use this to remove the last divider from a form group
                     .maskLastRowOfPixels()
@@ -120,20 +111,13 @@ extension GenericForm {
     }
 }
 
-private extension GenericForm.FormView {
-    @ViewBuilder
-    func buildLoadingFields() -> some View {
-        ForEach(0..<6) { _ in
-            TextFormField<AnyFormData>(fieldID: UUID().uuidString,
-                                       subject: CurrentValueSubject(AnyFormData(data: [:])),
-                                       title: "Title",
-                                       validator: nil,
-                                       placeholder: nil,
-                                       keyboardType: .default,
-                                       textInputAutocapitalization: nil,
-                                       keyPath: \.loading,
-                                       isMultiline: false,
-                                       error: .constant(nil))
-        }
+private extension GenericForm.Page {
+    static func loading<T>() -> GenericForm.Page<T> {
+        GenericForm.Page(id: "loadingPage",
+                         sections: [GenericForm.Section(fields: (0..<6).map { _ in
+                .init(id: UUID().uuidString, makeBody: { _, _, _, _ in
+                    ReadTextFormField(fieldID: UUID().uuidString, title: "Title", value: "Mock value")
+                })
+        })])
     }
 }
