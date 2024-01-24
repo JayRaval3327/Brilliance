@@ -230,16 +230,14 @@ final class OutreachMessageViewModel: ObservableObject {
     }
     
     private func getMessage() -> String {
-        guard self.outreachType == .outlook,
-                let assetURL = self.assetURLs.first?.absoluteString else {
-            return self.message
-        }
-        let tag = String(format: Constants.htmlFormat, assetURL)
+        guard self.outreachType == .outlook else { return self.message }
+        let assetURL = self.assetURLs.first?.absoluteString
+        let tag = assetURL.map { String(format: Constants.htmlFormat, $0) } ?? ""
         return self.message.replacingOccurrences(of: "{asset}", with: tag)
     }
     
     private enum Constants {
-        static let htmlFormat = #"<img width="625" style="max-width:100%" src=%@ />"#
+        static let htmlFormat = #"<img width="100%%" style="width:100%%;display:block;" src="%@" />"#
     }
 }
 

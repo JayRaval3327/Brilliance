@@ -2753,7 +2753,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "button-filters-avatar/background") {
             $0
-                .background(Color(red: 0, green: 0, blue: 0, opacity: 1).overlay(Image("853732577995ec08625706620b0235b0184b90e8", bundle: nil).resizable().aspectRatio(contentMode: .fill)))
+                .background(Color(red: 0, green: 0, blue: 0, opacity: 1).overlay(Image("5c953cc19e315c165d7ba22a7547d815284a5ccb", bundle: nil).resizable().aspectRatio(contentMode: .fill)))
         }
         stylist.addStyle(identifier: "button-filters-avatar/badge/title") {
             $0
@@ -3692,7 +3692,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "clients/profile/navbar/background") {
             $0
-                .background(Color(red: 0.98, green: 0.98, blue: 0.97, opacity: 1))
+                .background(Color(red: 0.96, green: 0.94, blue: 0.92, opacity: 1))
         }
         stylist.addStyle(identifier: "clients/profile/navbar/divider/background") {
             $0
@@ -5987,7 +5987,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "navbar/background") {
             $0
-                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
+                .background(Color(red: 0.96, green: 0.94, blue: 0.92, opacity: 1))
         }
         stylist.addStyle(identifier: "navbar/divider/background") {
             $0
@@ -6638,7 +6638,7 @@ extension Stylist {
         }
         stylist.addStyle(identifier: "search/background") {
             $0
-                .background(Color(red: 0.98, green: 0.98, blue: 0.98, opacity: 1))
+                .background(Color(red: 1, green: 1, blue: 1, opacity: 1))
         }
         stylist.addStyle(identifier: "search/title") {
             $0
@@ -10265,7 +10265,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "clients/profile/navbar/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.984313725490196, green: 0.9764705882352941, blue: 0.9686274509803922, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.9568627450980391, green: 0.9411764705882353, blue: 0.9176470588235294, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "clients/profile/navbar/divider/background") {
@@ -11963,7 +11963,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "navbar/background") {
                     return [
-                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
+                            .backgroundColor(UIColor(red: 0.9568627450980391, green: 0.9411764705882353, blue: 0.9176470588235294, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "navbar/divider/background") {
@@ -12481,7 +12481,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "search/background") {
                     return [
-                            .backgroundColor(UIColor(red: 0.9803921568627451, green: 0.9803921568627451, blue: 0.9803921568627451, alpha: 1))
+                            .backgroundColor(UIColor(red: 1, green: 1, blue: 1, alpha: 1))
                     ]
                 }
                 container.addProperty(identifier: "search/title") {

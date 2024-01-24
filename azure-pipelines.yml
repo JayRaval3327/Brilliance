@@ -4,7 +4,8 @@ trigger:
     include:
       - develop
       - qa
-      - sprint17/*
+      - sprint17/develop
+      - sprint17/qa
 
 
 variables:
