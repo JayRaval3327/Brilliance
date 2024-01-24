@@ -2780,7 +2780,7 @@ extension Stylist {
                         .tracking(-0.2)
                 }
                 .font(Font.custom("SantralW01-Regular", size: 14))
-                .foregroundColor(Color(red: 0.12, green: 0.14, blue: 0.23, opacity: 1))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 1))
                 .multilineTextAlignment(.center)
                 .frame(alignment: .center)
                 .withTextCase(.none)
@@ -3346,6 +3346,11 @@ extension Stylist {
                 .frame(alignment: .leading)
                 .withTextCase(.none)
         }
+        stylist.addStyle(identifier: "button-tertiary[disabled]/background") {
+            $0
+                .background(Color(red: 0.98, green: 0.98, blue: 0.98, opacity: 1))
+                .overlay(RoundedRectangle(cornerRadius: 0).strokeBorder(Color(red: 0, green: 0, blue: 0, opacity: 0.08), style: StrokeStyle(lineWidth: 1, lineCap: CGLineCap(rawValue: 0), lineJoin: CGLineJoin(rawValue: 0))))
+        }
         stylist.addStyle(identifier: "button-tertiary[disabled]/title") {
             $0
                 .styleText { text in
@@ -3353,7 +3358,7 @@ extension Stylist {
                         .tracking(0.2)
                 }
                 .font(Font.custom("SFProDisplay-Medium", size: 12))
-                .foregroundColor(Color(red: 0.78, green: 0.83, blue: 0.91, opacity: 1))
+                .foregroundColor(Color(red: 0, green: 0, blue: 0, opacity: 0.08))
                 .lineSpacing(2)
                 .multilineTextAlignment(.leading)
                 .frame(alignment: .leading)
@@ -9528,7 +9533,7 @@ extension UIKitStyleContainer {
                 }
                 container.addProperty(identifier: "button-filters-avatar/title") {
                     return [
-                            .textColor(UIColor(red: 0.1235505566000938, green: 0.1434680819511414, blue: 0.2327242195606232, alpha: 1)),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 1)),
                             .font(UIFont(name: "SantralW01-Regular", size: 14)!),
                             .textCase(.none),
                             .kerning(-0.2)
@@ -9978,9 +9983,14 @@ extension UIKitStyleContainer {
                             .kerning(-0.2)
                     ]
                 }
+                container.addProperty(identifier: "button-tertiary[disabled]/background") {
+                    return [
+                            .backgroundColor(UIColor(red: 0.9803921568627451, green: 0.9803921568627451, blue: 0.9803921568627451, alpha: 1))
+                    ]
+                }
                 container.addProperty(identifier: "button-tertiary[disabled]/title") {
                     return [
-                            .textColor(UIColor(red: 0.7764705882352941, green: 0.8274509803921568, blue: 0.9098039215686274, alpha: 1)),
+                            .textColor(UIColor(red: 0, green: 0, blue: 0, alpha: 0.08)),
                             .font(UIFont(name: "SFProDisplay-Medium", size: 12)!),
                             .textCase(.uppercase),
                             .kerning(0.2)
