@@ -72,6 +72,8 @@
 "client-lists.sections.personal.title" = "My Lists";
 /* Error message when text searched doesn't have required length */
 "client-search.required-query-length.error.title" = "client-search.required-query-length.error.title";
+/* client 360 inactive header label */
+"client.label.inactive" = "Inactive";
 /* The title for the 'Add an event' action sheet */
 "client360.actions.add-an-event.title" = "Offline Outreach";
 /* The title of the client 360 action for additional information */
@@ -294,6 +296,10 @@
 "opportunity.item.products.count" = "opportunity.item.products.count";
 /* The title of the opportunities button in the client 360 menu */
 "opportunity.menu.client360.title" = "View Client Profile";
+/* filter for the from amount in opportunity */
+"opportunity.placeholder.fromAmount" = "Enter from amount";
+/* filter for the from amount in opportunity */
+"opportunity.placeholder.toAmount" = "Enter to amount";
 /* The subtitle to show for empty attribute items in product details screen */
 "opportunity.product.attributes.selection.empty.subtitle" = "Products will appear here when you add them to this opportunity";
 /* The title to show for empty attribute items in product details screen */
@@ -316,6 +322,10 @@
 "opportunity.products.title.empty" = "No Products";
 /* the quantity of products title */
 "opportunity.products.title.quantity" = "Products (%d)";
+/* filter for the from amount in opportunity */
+"opportunity.translationKey.fromAmount" = "From";
+/* filter for the to amount in opportunity */
+"opportunity.translationKey.toAmount" = "To";
 /* Title of the add product button */
 "opprtunity-details.add.product.button.title" = "Add";
 /* Title for button when deleting a opportunity */

@@ -60,4 +60,10 @@ struct LocalizationOverride {
         static let emptyNewsSubtitle = MKLocalizedString("widgets.news.empty.subtitle",
                                                          comment: "The subtitle to show when there are no articles in the news widget")
     }
+    
+    let opportunityFilterAmountFrom = MKLocalizedString("opportunity.translationKey.fromAmount", comment: "filter for the from amount in opportunity")
+    let opportunityFilterAmountTo = MKLocalizedString("opportunity.translationKey.toAmount", comment: "filter for the to amount in opportunity")
+    let opportunityFilterAmountFromPlaceholder = MKLocalizedString("opportunity.placeholder.fromAmount", comment: "filter for the from amount in opportunity")
+    let opportunityFilterAmountToPlaceholder = MKLocalizedString("opportunity.placeholder.toAmount", comment: "filter for the from amount in opportunity")
+    let inactive = MKLocalizedString("client.label.inactive", comment: "client 360 inactive header label")
 }
