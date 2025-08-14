@@ -21,6 +21,7 @@
 				68D78868874C6A88B79FB118B5F0C3B0 /* PBXTargetDependency */,
 			);
 			name = Firebase;
+			productName = Firebase;
 		};
 		B53D977A951AFC38B21751B706C1DF83 /* GoogleAppMeasurement */ = {
 			isa = PBXAggregateTarget;
@@ -33,6 +34,7 @@
 				70FE3B518A488EF1B8A74E830C89B462 /* PBXTargetDependency */,
 			);
 			name = GoogleAppMeasurement;
+			productName = GoogleAppMeasurement;
 		};
 		C49E7A4D59E5C8BE8DE9FB1EFB150185 /* FirebaseAnalytics */ = {
 			isa = PBXAggregateTarget;
@@ -48,6 +50,7 @@
 				48DE30EE1411184E3A2454C92AFAC9E0 /* PBXTargetDependency */,
 			);
 			name = FirebaseAnalytics;
+			productName = FirebaseAnalytics;
 		};
 /* End PBXAggregateTarget section */
 
@@ -3992,14 +3995,14 @@
 
 /* Begin PBXFileReference section */
 		000FB74C7481541E1A81A10504C3A11F /* SessionGenerator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SessionGenerator.swift; path = FirebaseSessions/Sources/SessionGenerator.swift; sourceTree = "<group>"; };
-		001FCD363EE62AFB0F33FDC64EC11666 /* GoogleAppMeasurementIdentitySupport.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = GoogleAppMeasurementIdentitySupport.xcframework; path = Frameworks/GoogleAppMeasurementIdentitySupport.xcframework; sourceTree = "<group>"; };
+		001FCD363EE62AFB0F33FDC64EC11666 /* GoogleAppMeasurementIdentitySupport.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; name = GoogleAppMeasurementIdentitySupport.xcframework; path = Frameworks/GoogleAppMeasurementIdentitySupport.xcframework; sourceTree = "<group>"; };
 		00571BDA7B3E73795B2D062FD5DF6927 /* VoidResultPublisher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = VoidResultPublisher.swift; path = MaisonKit/Classes/Utilities/VoidResultPublisher.swift; sourceTree = "<group>"; };
 		0057AA8724C28042568B98B5D448FA2D /* TimelineViewCell+Date.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "TimelineViewCell+Date.swift"; path = "MaisonKit/Classes/Views/Timeline/TimelineViewCell+Date.swift"; sourceTree = "<group>"; };
 		005BB877C6DCEB003D3EB4F6A4E64499 /* FSCalendarStickyHeader.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FSCalendarStickyHeader.m; path = FSCalendar/FSCalendarStickyHeader.m; sourceTree = "<group>"; };
 		00940336DDA17E31C101EEB30CAE2EB6 /* StackedFormTypePicklistStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StackedFormTypePicklistStyle.swift; path = "MaisonKitUI/Classes/Views/Forms/Form Types/Picklist/Styles/StackedFormTypePicklistStyle.swift"; sourceTree = "<group>"; };
 		00A8BBCD8FE1DA0C4155D6F7C3FA0D51 /* GULHeartbeatDateStorageUserDefaults.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = GULHeartbeatDateStorageUserDefaults.m; path = GoogleUtilities/Environment/GULHeartbeatDateStorageUserDefaults.m; sourceTree = "<group>"; };
 		00ADAAB26461E6D061781123ED8EAAEC /* PromisesSwift-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "PromisesSwift-prefix.pch"; sourceTree = "<group>"; };
-		00B1CBD7B7C8F14BF974891EA7EF3120 /* client_metrics.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; name = client_metrics.nanopb.c; path = GoogleDataTransport/GDTCCTLibrary/Protogen/nanopb/client_metrics.nanopb.c; sourceTree = "<group>"; };
+		00B1CBD7B7C8F14BF974891EA7EF3120 /* client_metrics.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = client_metrics.nanopb.c; path = GoogleDataTransport/GDTCCTLibrary/Protogen/nanopb/client_metrics.nanopb.c; sourceTree = "<group>"; };
 		00D595A5DC1158E35A4743FE46F122A1 /* LVMHMoyaPlugins.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = LVMHMoyaPlugins.release.xcconfig; sourceTree = "<group>"; };
 		00EFCB8180087E1DB67A5F73306BB75F /* Pods-tiffany-clienteling-iosTests-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-tiffany-clienteling-iosTests-frameworks.sh"; sourceTree = "<group>"; };
 		00F54693E9A83ED37E55B1F19B4628E4 /* FIRCLSFABAsyncOperation.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FIRCLSFABAsyncOperation.m; path = Crashlytics/Shared/FIRCLSOperation/FIRCLSFABAsyncOperation.m; sourceTree = "<group>"; };
@@ -4019,7 +4022,7 @@
 		02117968421E80E4B26D5F438D0F70F6 /* CreateClientResult.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CreateClientResult.swift; path = MaisonKit/Classes/Scenes/Clients/ClientForms/CreateClientScene/Adapter/CreateClientResult.swift; sourceTree = "<group>"; };
 		02134DE8533A8A519B0793875A94E147 /* DateAndSlot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DateAndSlot.swift; path = MaisonKit/Classes/Utilities/DateAndSlot.swift; sourceTree = "<group>"; };
 		0239EAFDCCD40C7E1F07B7FB073C75B0 /* CGFloatExtensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CGFloatExtensions.swift; path = Sources/Private/Utility/Extensions/CGFloatExtensions.swift; sourceTree = "<group>"; };
-		0284744862FB6771B1999B25FE55F8F4 /* compliance.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; name = compliance.nanopb.c; path = GoogleDataTransport/GDTCCTLibrary/Protogen/nanopb/compliance.nanopb.c; sourceTree = "<group>"; };
+		0284744862FB6771B1999B25FE55F8F4 /* compliance.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = compliance.nanopb.c; path = GoogleDataTransport/GDTCCTLibrary/Protogen/nanopb/compliance.nanopb.c; sourceTree = "<group>"; };
 		028D1D5D34A9ADD7DBAEE53CA2D2550A /* TabbedClientList.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TabbedClientList.swift; path = MaisonKit/Classes/Scenes/Clients/ClientList/MembersListScene/Views/TabbedClientList/TabbedClientList.swift; sourceTree = "<group>"; };
 		028F145227EF4F1AE41A7C3D147D58EA /* FirebaseCoreExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = FirebaseCoreExtension.release.xcconfig; sourceTree = "<group>"; };
 		02905C4458E2DCBF8C743E0C37ACEABE /* MaisonKitUI.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = MaisonKitUI.release.xcconfig; sourceTree = "<group>"; };
@@ -4028,7 +4031,7 @@
 		02AFBB9F3991A7DE8C00F8584669F242 /* TVMonogramView+Kingfisher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "TVMonogramView+Kingfisher.swift"; path = "Sources/Extensions/TVMonogramView+Kingfisher.swift"; sourceTree = "<group>"; };
 		02CAACFD71E3AF8F7A0F589918F59DA9 /* Pods-tiffany-clienteling-iosTests.dev staff release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-tiffany-clienteling-iosTests.dev staff release.xcconfig"; sourceTree = "<group>"; };
 		02CB68FCC89E58B5D52C2FB968A1D73B /* StyledView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StyledView.swift; path = Sources/Private/EmbeddedLibraries/EpoxyCore/Views/StyledView.swift; sourceTree = "<group>"; };
-		02D25068E1C9A21B0C0C9499B6DF9592 /* perf_metric.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; name = perf_metric.nanopb.c; path = FirebasePerformance/Sources/Protogen/nanopb/perf_metric.nanopb.c; sourceTree = "<group>"; };
+		02D25068E1C9A21B0C0C9499B6DF9592 /* perf_metric.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = perf_metric.nanopb.c; path = FirebasePerformance/Sources/Protogen/nanopb/perf_metric.nanopb.c; sourceTree = "<group>"; };
 		02F9E93FF9E3DE4BC7C0B93BCA936EDE /* RCNConfigExperiment.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = RCNConfigExperiment.m; path = FirebaseRemoteConfig/Sources/RCNConfigExperiment.m; sourceTree = "<group>"; };
 		0319633FB604C7C8979A5E9789B5BCE2 /* FPRSelectorInstrumentor.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FPRSelectorInstrumentor.h; path = FirebasePerformance/Sources/Instrumentation/FPRSelectorInstrumentor.h; sourceTree = "<group>"; };
 		032FD4B34448B7A66EE7C98A00D08968 /* FPRGDTRateLimiter.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FPRGDTRateLimiter.h; path = FirebasePerformance/Sources/Loggers/FPRGDTRateLimiter.h; sourceTree = "<group>"; };
@@ -4110,7 +4113,7 @@
 		08BFE70B4C070B5EC9E2E972D37EF568 /* FeatureFlagsRouteDescriptor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FeatureFlagsRouteDescriptor.swift; path = MaisonKit/Classes/Scenes/Settings/FeatureFlagsScene/FeatureFlagsRouteDescriptor.swift; sourceTree = "<group>"; };
 		08C2DB1F6F1FF8240325149B4BB34D16 /* SecondaryButtonStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SecondaryButtonStyle.swift; path = MaisonKitUI/Classes/Views/Button/Styles/SecondaryButtonStyle.swift; sourceTree = "<group>"; };
 		08E0505FFB8E2EEAF300BD6D7A3151EA /* KeyframeData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KeyframeData.swift; path = Sources/Private/Model/Keyframes/KeyframeData.swift; sourceTree = "<group>"; };
-		08ECF696F88526F77CDA20084FE8AE12 /* FIRCLSCompactUnwind.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSCompactUnwind.c; path = Crashlytics/Crashlytics/Unwind/Compact/FIRCLSCompactUnwind.c; sourceTree = "<group>"; };
+		08ECF696F88526F77CDA20084FE8AE12 /* FIRCLSCompactUnwind.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSCompactUnwind.c; path = Crashlytics/Crashlytics/Unwind/Compact/FIRCLSCompactUnwind.c; sourceTree = "<group>"; };
 		091D442586C8E2E4121D7A8DC9C8DBB2 /* StylableEditButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StylableEditButton.swift; path = MaisonKit/Classes/Views/StylableEditButton.swift; sourceTree = "<group>"; };
 		0921D5F9CEF055C4A0A5BF8C37E5E933 /* NavigationButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NavigationButton.swift; path = MaisonKit/Classes/Views/NavigationButton.swift; sourceTree = "<group>"; };
 		093445C26D24F112BEAA2F411EAB21D2 /* String+Initials.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "String+Initials.swift"; path = "MaisonKit/Classes/Utilities/String+Initials.swift"; sourceTree = "<group>"; };
@@ -4150,7 +4153,7 @@
 		0B3DEBF150839DF36451CC01A5E18C83 /* Promise+Delay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Promise+Delay.swift"; path = "Sources/Promises/Promise+Delay.swift"; sourceTree = "<group>"; };
 		0B4358E2CCA17EA16276B09646851670 /* Pods-tiffany-clienteling-iosTests.dev release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-tiffany-clienteling-iosTests.dev release.xcconfig"; sourceTree = "<group>"; };
 		0B547D693C225B7AFDB6820373EAF2AA /* GULAppEnvironmentUtil.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = GULAppEnvironmentUtil.m; path = GoogleUtilities/Environment/GULAppEnvironmentUtil.m; sourceTree = "<group>"; };
-		0B5BFBF676F3D9336DF840DCABEAAB42 /* me.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; name = me.nanopb.c; path = FirebaseMessaging/Sources/Protogen/nanopb/me.nanopb.c; sourceTree = "<group>"; };
+		0B5BFBF676F3D9336DF840DCABEAAB42 /* me.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = me.nanopb.c; path = FirebaseMessaging/Sources/Protogen/nanopb/me.nanopb.c; sourceTree = "<group>"; };
 		0B8EE5044220791E8A8FAEBB418153B5 /* GULLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GULLogger.h; path = GoogleUtilities/Logger/Public/GoogleUtilities/GULLogger.h; sourceTree = "<group>"; };
 		0B936235AA99B73629C9DA36B31748F6 /* GDTCORReachability_Private.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GDTCORReachability_Private.h; path = GoogleDataTransport/GDTCORLibrary/Private/GDTCORReachability_Private.h; sourceTree = "<group>"; };
 		0BB7AF2B3D5EEB81897BDCC26E4C3505 /* MailComposeViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MailComposeViewController.swift; path = "MaisonKit/Classes/Shared Scenes/MailScene/MailComposeViewController.swift"; sourceTree = "<group>"; };
@@ -4192,7 +4195,7 @@
 		0E6E8B96DAA8C5A0CA09D970DAD1AE06 /* RCNConfigContent.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = RCNConfigContent.m; path = FirebaseRemoteConfig/Sources/RCNConfigContent.m; sourceTree = "<group>"; };
 		0E74684A5DD4B795E1DA93FEC77D4CD7 /* FPRURLFilter.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FPRURLFilter.m; path = FirebasePerformance/Sources/FPRURLFilter.m; sourceTree = "<group>"; };
 		0E78F5CFDD785CCCD94AAF6895213F36 /* StackedWidgetHeadingStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StackedWidgetHeadingStyle.swift; path = MaisonKitUI/Classes/Views/Widget/WidgetTasks/WidgetHeading/Style/StackedWidgetHeadingStyle.swift; sourceTree = "<group>"; };
-		0EBEBE633AA37D56B56C9F7202FB0E84 /* cct.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; name = cct.nanopb.c; path = GoogleDataTransport/GDTCCTLibrary/Protogen/nanopb/cct.nanopb.c; sourceTree = "<group>"; };
+		0EBEBE633AA37D56B56C9F7202FB0E84 /* cct.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = cct.nanopb.c; path = GoogleDataTransport/GDTCCTLibrary/Protogen/nanopb/cct.nanopb.c; sourceTree = "<group>"; };
 		0EC79E8A46E4437E93A0219A39845D2E /* LocalizationKey.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LocalizationKey.swift; path = MaisonKit/Classes/Localization/Models/LocalizationKey.swift; sourceTree = "<group>"; };
 		0ECFD5DDA708C8E3F797DED0C4312C18 /* Task.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Task.swift; path = Sources/Moya/Task.swift; sourceTree = "<group>"; };
 		0ED3EF404FAC1E93C1E05A022905E134 /* FiltersRouter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FiltersRouter.swift; path = "MaisonKit/Classes/Shared Scenes/FiltersScene/FiltersRouter.swift"; sourceTree = "<group>"; };
@@ -4229,7 +4232,7 @@
 		11A8EE49E4749934361D74253B8DD5BD /* StockInformationDisplayable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StockInformationDisplayable.swift; path = MaisonKit/Classes/Scenes/Catalog/Model/Objects/Stock/StockInformationDisplayable.swift; sourceTree = "<group>"; };
 		11AC638E829DC99F6C5BFD18DAAAE866 /* FIRCLSThreadArrayOperation.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FIRCLSThreadArrayOperation.m; path = Crashlytics/Crashlytics/Operations/Symbolication/FIRCLSThreadArrayOperation.m; sourceTree = "<group>"; };
 		11E2AD58463E41C09A5542AA6BB47665 /* TemplateLanguage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TemplateLanguage.swift; path = "MaisonKit/Classes/Route Descriptors/Outreach/Models/TemplateLanguage.swift"; sourceTree = "<group>"; };
-		123201D29EE6F393C2E96B78D6D24967 /* FIRCLSThreadState.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSThreadState.c; path = Crashlytics/Crashlytics/Helpers/FIRCLSThreadState.c; sourceTree = "<group>"; };
+		123201D29EE6F393C2E96B78D6D24967 /* FIRCLSThreadState.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSThreadState.c; path = Crashlytics/Crashlytics/Helpers/FIRCLSThreadState.c; sourceTree = "<group>"; };
 		1238542796C9C052A6DC83E4E6B395D8 /* FIRMessagingCheckinService.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FIRMessagingCheckinService.m; path = FirebaseMessaging/Sources/Token/FIRMessagingCheckinService.m; sourceTree = "<group>"; };
 		1273BC29E583F661C6E31746A124AB02 /* ParameterEncoding.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ParameterEncoding.swift; path = Source/ParameterEncoding.swift; sourceTree = "<group>"; };
 		1275345E08DD63655CD5F008E719F2E6 /* FIRCLSSettingsManager.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRCLSSettingsManager.h; path = Crashlytics/Crashlytics/Settings/FIRCLSSettingsManager.h; sourceTree = "<group>"; };
@@ -4489,12 +4492,12 @@
 		290E06729089D2F7288A92863770EC37 /* GoogleAppMeasurement.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = GoogleAppMeasurement.release.xcconfig; sourceTree = "<group>"; };
 		29213CEE8B19F6F7D3965BA7F81B524F /* KeychainAccess.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = KeychainAccess.modulemap; sourceTree = "<group>"; };
 		294A46D37FDBA1EEF0EFB8B9169B4B1E /* FPRRemoteConfigFlags.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FPRRemoteConfigFlags.h; path = FirebasePerformance/Sources/Configurations/FPRRemoteConfigFlags.h; sourceTree = "<group>"; };
-		295570FA9DAF86890F0D29A9A9978DA2 /* sessions.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; name = sessions.nanopb.c; path = FirebaseSessions/SourcesObjC/Protogen/nanopb/sessions.nanopb.c; sourceTree = "<group>"; };
+		295570FA9DAF86890F0D29A9A9978DA2 /* sessions.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = sessions.nanopb.c; path = FirebaseSessions/SourcesObjC/Protogen/nanopb/sessions.nanopb.c; sourceTree = "<group>"; };
 		296CE7EB89DA58FBC9E8790F6D60E141 /* SearchClientsViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SearchClientsViewController.swift; path = MaisonKit/Classes/Scenes/Clients/ClientList/ClientSearchScene/SearchClientsViewController.swift; sourceTree = "<group>"; };
 		297D6CB30CC76444B83010E6EEE646C0 /* FirebaseSessions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FirebaseSessions.swift; path = FirebaseSessions/Sources/FirebaseSessions.swift; sourceTree = "<group>"; };
 		298BC64FE8717AC7AC2B8731CF643B7E /* FIRComponentType.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FIRComponentType.m; path = FirebaseCore/Sources/FIRComponentType.m; sourceTree = "<group>"; };
 		298CAFF8C6EFFD475D9E0D28CF08F051 /* FirebaseABTestingInternal.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FirebaseABTestingInternal.h; path = FirebaseABTesting/Sources/Private/FirebaseABTestingInternal.h; sourceTree = "<group>"; };
-		298E131EB5BDBDBCCD3CD6E9A6C2344C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Sources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		298E131EB5BDBDBCCD3CD6E9A6C2344C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = Sources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		29964DAEE33A1A395DB3F8DB846217F9 /* CoreAnimationLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CoreAnimationLayer.swift; path = Sources/Private/CoreAnimation/CoreAnimationLayer.swift; sourceTree = "<group>"; };
 		29C0FDAF4319CA70E9EE85DE87EF3678 /* GDTCORLogSourceMetrics.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = GDTCORLogSourceMetrics.m; path = GoogleDataTransport/GDTCORLibrary/GDTCORLogSourceMetrics.m; sourceTree = "<group>"; };
 		29D6C40DE6A2A101B118D80C4E9F482A /* MaisonKitUI.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = MaisonKitUI.modulemap; sourceTree = "<group>"; };
@@ -4690,7 +4693,7 @@
 		3923318383653135AA2BCEF762DCA302 /* FBLPromise+Validate.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "FBLPromise+Validate.h"; path = "Sources/FBLPromises/include/FBLPromise+Validate.h"; sourceTree = "<group>"; };
 		392460FAA6CF1FCC75095B912C5F5E41 /* StylistIdentifier+Variant.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "StylistIdentifier+Variant.swift"; path = "MaisonKitUI/Classes/StylistIdentifier+Variant.swift"; sourceTree = "<group>"; };
 		39259743F9551CF6F272E501D75BBDCD /* FirebaseSharedSwift.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = FirebaseSharedSwift.modulemap; sourceTree = "<group>"; };
-		3934B507FEEB87F8C2A47B7F1E2BBE32 /* external_prequest_context.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; name = external_prequest_context.nanopb.c; path = GoogleDataTransport/GDTCCTLibrary/Protogen/nanopb/external_prequest_context.nanopb.c; sourceTree = "<group>"; };
+		3934B507FEEB87F8C2A47B7F1E2BBE32 /* external_prequest_context.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = external_prequest_context.nanopb.c; path = GoogleDataTransport/GDTCCTLibrary/Protogen/nanopb/external_prequest_context.nanopb.c; sourceTree = "<group>"; };
 		3960920C6B0209F43A844B4EC4D7D447 /* FirebaseSessionsError.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FirebaseSessionsError.swift; path = FirebaseSessions/Sources/FirebaseSessionsError.swift; sourceTree = "<group>"; };
 		3993D41D4801B62F4026D236A8B69D02 /* FPRConfiguration.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FPRConfiguration.h; path = FirebasePerformance/Sources/FPRConfiguration.h; sourceTree = "<group>"; };
 		39A67468E46817399D477E31D5C25DAE /* Archive+Writing.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Archive+Writing.swift"; path = "Sources/Private/EmbeddedLibraries/ZipFoundation/Archive+Writing.swift"; sourceTree = "<group>"; };
@@ -4714,11 +4717,11 @@
 		3AEAD45975DE165A047C85B78553005D /* GDTCCTUploader.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GDTCCTUploader.h; path = GoogleDataTransport/GDTCCTLibrary/Private/GDTCCTUploader.h; sourceTree = "<group>"; };
 		3AF1A10209190442B3101A19D5BB1E04 /* ProductCatalogFeatureFlags.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProductCatalogFeatureFlags.swift; path = MaisonKit/Classes/Scenes/Catalog/ProductCatalogFeatureFlags.swift; sourceTree = "<group>"; };
 		3AF487839AFF65B121787A30AFF4432F /* Curator+Localization.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Curator+Localization.swift"; path = "MaisonKit/Classes/Scenes/Curator/ProductCuratorScene/Model/Curator+Localization.swift"; sourceTree = "<group>"; };
-		3B0319C66563C192CA3D4376412C1E6B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Sources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		3B0319C66563C192CA3D4376412C1E6B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = Sources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		3B0B315C118BBC456FD514B112D9AA88 /* FIRHTTPMetric.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRHTTPMetric.h; path = FirebasePerformance/Sources/Public/FirebasePerformance/FIRHTTPMetric.h; sourceTree = "<group>"; };
 		3B10401235F8257220E0194E4F000DD5 /* Pods-tiffany-clienteling-ios-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-tiffany-clienteling-ios-frameworks.sh"; sourceTree = "<group>"; };
 		3B12F1924AB10AC3BFF14EE33475C494 /* FIRMessagingTopicOperation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRMessagingTopicOperation.h; path = FirebaseMessaging/Sources/FIRMessagingTopicOperation.h; sourceTree = "<group>"; };
-		3B1FA926350F645769A6D0EA58598A5F /* crashlytics.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; name = crashlytics.nanopb.c; path = Crashlytics/Protogen/nanopb/crashlytics.nanopb.c; sourceTree = "<group>"; };
+		3B1FA926350F645769A6D0EA58598A5F /* crashlytics.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = crashlytics.nanopb.c; path = Crashlytics/Protogen/nanopb/crashlytics.nanopb.c; sourceTree = "<group>"; };
 		3B5C39490B9B21638F84AD25A296268E /* ProductListSceneView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProductListSceneView.swift; path = MaisonKit/Classes/Scenes/Catalog/ProductListScene/Views/ProductListSceneView.swift; sourceTree = "<group>"; };
 		3B6DA316F6D7283B2009DE555E4AA812 /* MakeViewProviding.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MakeViewProviding.swift; path = Sources/Private/EmbeddedLibraries/EpoxyCore/Model/Providers/MakeViewProviding.swift; sourceTree = "<group>"; };
 		3B76AE38AEC98EC921111FC7D4B590D1 /* CombineExpectations */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = CombineExpectations; path = CombineExpectations.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -4879,7 +4882,7 @@
 		4852C2A56334FA5AF6B516E797BFDCFC /* FormWizardStepViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FormWizardStepViewController.swift; path = MaisonKit/Classes/Scenes/GenericForm/Wizard/Steps/FormWizardStepViewController.swift; sourceTree = "<group>"; };
 		485318B0614ED8D71D17204A2AA26CAB /* FormField+dateAndSlot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "FormField+dateAndSlot.swift"; path = "MaisonKit/Classes/Scenes/GenericForm/Field Types/Dates/FormField+dateAndSlot.swift"; sourceTree = "<group>"; };
 		48593D79AA384374F939E91A34938696 /* RCNConfigValue_Internal.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = RCNConfigValue_Internal.h; path = FirebaseRemoteConfig/Sources/RCNConfigValue_Internal.h; sourceTree = "<group>"; };
-		4887725170C9CEA188A354119C7A6829 /* es.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = es.lproj; path = MaisonKit/Assets/Localizations/es.lproj; sourceTree = "<group>"; };
+		4887725170C9CEA188A354119C7A6829 /* es.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = es.lproj; path = MaisonKit/Assets/Localizations/es.lproj; sourceTree = "<group>"; };
 		489227B9968AD7F2FC60F48A3DE0F7E1 /* nmbr-icu-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "nmbr-icu-dummy.m"; sourceTree = "<group>"; };
 		48D168FBC66892DC9BA6EECCEA5E9096 /* FilterButtonStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FilterButtonStyle.swift; path = MaisonKit/Classes/Views/Filters/Buttons/FilterButtonStyle.swift; sourceTree = "<group>"; };
 		48D225FF40CCF43D3E17A98153B4FF67 /* TabbedToolbar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TabbedToolbar.swift; path = MaisonKit/Classes/Views/TabbedToolbar.swift; sourceTree = "<group>"; };
@@ -4926,7 +4929,7 @@
 		4CA82AB42B217255524ABBD170729D2A /* RecentlySearchedView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RecentlySearchedView.swift; path = MaisonKit/Classes/Views/RecentlySearchedView.swift; sourceTree = "<group>"; };
 		4CE941CCBDBACBC50A04B1A5C23E3B0E /* ProductStockRouter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProductStockRouter.swift; path = MaisonKit/Classes/Scenes/Catalog/ProductStockDetailsScene/ProductStockRouter.swift; sourceTree = "<group>"; };
 		4CEC657F761BDFD256EC304090D3D9A7 /* StandardSelectionListViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StandardSelectionListViewController.swift; path = MaisonKit/Classes/Views/List/StandardSelectionList/StandardSelectionListViewController.swift; sourceTree = "<group>"; };
-		4CFD7CD3B6B1749B4BBB3CBF458A0E4C /* FIRCLSCrashedMarkerFile.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSCrashedMarkerFile.c; path = Crashlytics/Crashlytics/Components/FIRCLSCrashedMarkerFile.c; sourceTree = "<group>"; };
+		4CFD7CD3B6B1749B4BBB3CBF458A0E4C /* FIRCLSCrashedMarkerFile.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSCrashedMarkerFile.c; path = Crashlytics/Crashlytics/Components/FIRCLSCrashedMarkerFile.c; sourceTree = "<group>"; };
 		4D15AE8879FAE38B8697E5F5370914DC /* FIRInstallationsErrorUtil.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRInstallationsErrorUtil.h; path = FirebaseInstallations/Source/Library/Errors/FIRInstallationsErrorUtil.h; sourceTree = "<group>"; };
 		4D1C1D149F5F59245F5ADDA209B1AD89 /* BookAppointmentScene.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BookAppointmentScene.swift; path = MaisonKit/Classes/Scenes/Appointments/BookAppointmentScene/BookAppointmentScene.swift; sourceTree = "<group>"; };
 		4D5B979F985D60A41D56860878BB76E8 /* RequestTaskMap.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RequestTaskMap.swift; path = Source/RequestTaskMap.swift; sourceTree = "<group>"; };
@@ -4946,7 +4949,7 @@
 		4E11919B93D03CDE97CA91EBEDE476EC /* FIRCLSAsyncOperation_Private.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRCLSAsyncOperation_Private.h; path = Crashlytics/Crashlytics/Operations/FIRCLSAsyncOperation_Private.h; sourceTree = "<group>"; };
 		4E25E3E36878238DB50B60436480210C /* MaisonKitAuth-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "MaisonKitAuth-Info.plist"; sourceTree = "<group>"; };
 		4E3082CEFECBE83489307BF249ABC6E0 /* FIRInstallationsItem+RegisterInstallationAPI.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "FIRInstallationsItem+RegisterInstallationAPI.h"; path = "FirebaseInstallations/Source/Library/InstallationsAPI/FIRInstallationsItem+RegisterInstallationAPI.h"; sourceTree = "<group>"; };
-		4E5BEB0397705D497FC310F3362FC083 /* FIRCLSSignal.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSSignal.c; path = Crashlytics/Crashlytics/Handlers/FIRCLSSignal.c; sourceTree = "<group>"; };
+		4E5BEB0397705D497FC310F3362FC083 /* FIRCLSSignal.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSSignal.c; path = Crashlytics/Crashlytics/Handlers/FIRCLSSignal.c; sourceTree = "<group>"; };
 		4E5F0E554E596EE6F5EA399A954C8D0B /* Image.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Image.swift; path = Sources/Image/Image.swift; sourceTree = "<group>"; };
 		4E664A28C8DFB41A7BDA98D8ACAE545B /* TimelineCellDateView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TimelineCellDateView.swift; path = MaisonKit/Classes/Views/Timeline/TimelineCellDateView.swift; sourceTree = "<group>"; };
 		4E69A2B53CA7B0DBEE943CE20E08B86D /* Entry+ZIP64.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Entry+ZIP64.swift"; path = "Sources/Private/EmbeddedLibraries/ZipFoundation/Entry+ZIP64.swift"; sourceTree = "<group>"; };
@@ -4971,7 +4974,7 @@
 		4FCA0AD299BB3BA3B6FE73FDD20A0711 /* lottie-ios-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "lottie-ios-prefix.pch"; sourceTree = "<group>"; };
 		4FEDB002F2A6E6554A0B674151321618 /* ProductDetailsAccordion.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProductDetailsAccordion.swift; path = MaisonKit/Classes/Scenes/Catalog/ProductDetailsScene/Views/Subviews/ProductDetailsAccordion.swift; sourceTree = "<group>"; };
 		4FEDFB0B5BF9F0A016BCAF405F9E2FFF /* ProductCuratorScene.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProductCuratorScene.swift; path = MaisonKit/Classes/Scenes/Curator/ProductCuratorScene/ProductCuratorScene.swift; sourceTree = "<group>"; };
-		5008FB93AAFDEEF1ABE568DFA4044DAF /* FIRCLSProfiling.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSProfiling.c; path = Crashlytics/Crashlytics/Helpers/FIRCLSProfiling.c; sourceTree = "<group>"; };
+		5008FB93AAFDEEF1ABE568DFA4044DAF /* FIRCLSProfiling.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSProfiling.c; path = Crashlytics/Crashlytics/Helpers/FIRCLSProfiling.c; sourceTree = "<group>"; };
 		500EB78FD7A2C3169866BEA3A062196F /* Atomic.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Atomic.swift; path = Sources/Moya/Atomic.swift; sourceTree = "<group>"; };
 		5012074B068296DDED217770C82EDE28 /* FBLPromise.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FBLPromise.h; path = Sources/FBLPromises/include/FBLPromise.h; sourceTree = "<group>"; };
 		503D514A42A5C04BE6FA10E3FFE4A810 /* FPRNetworkTrace.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FPRNetworkTrace.h; path = FirebasePerformance/Sources/Instrumentation/FPRNetworkTrace.h; sourceTree = "<group>"; };
@@ -5027,8 +5030,8 @@
 		55A22FFC4C9FF809DD1DAC41D014EF93 /* Pods-tiffany-clienteling-ios-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-tiffany-clienteling-ios-acknowledgements.plist"; sourceTree = "<group>"; };
 		55AC88A846F26D80EC2C37D8DE27BB9D /* ABTConstants.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = ABTConstants.h; path = FirebaseABTesting/Sources/ABTConstants.h; sourceTree = "<group>"; };
 		55AD3A25315B681CE6EAA7D012DCFECA /* AdditionalDetailsSection.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AdditionalDetailsSection.swift; path = MaisonKit/Classes/Scenes/Clients/Client360/TransactionScene/Model/AdditionalDetailsSection.swift; sourceTree = "<group>"; };
-		55CD83A169D56754D09B0A64B4E761A5 /* it.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = it.lproj; path = MaisonKit/Assets/Localizations/it.lproj; sourceTree = "<group>"; };
-		55E19C269C8BF85DA79B758818C7E689 /* fr.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = fr.lproj; path = MaisonKit/Assets/Localizations/fr.lproj; sourceTree = "<group>"; };
+		55CD83A169D56754D09B0A64B4E761A5 /* it.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = it.lproj; path = MaisonKit/Assets/Localizations/it.lproj; sourceTree = "<group>"; };
+		55E19C269C8BF85DA79B758818C7E689 /* fr.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = fr.lproj; path = MaisonKit/Assets/Localizations/fr.lproj; sourceTree = "<group>"; };
 		562037E2FCA61BE66512C8B46C4FA1DC /* FiltersSceneView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FiltersSceneView.swift; path = "MaisonKit/Classes/Shared Scenes/FiltersScene/Views/FiltersSceneView.swift"; sourceTree = "<group>"; };
 		56624CCBD82FD30F2BF9C983707C3B91 /* KeychainAccess.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = KeychainAccess.release.xcconfig; sourceTree = "<group>"; };
 		566474E3D4542EF0206A4E4A28EC34B8 /* ImageView+Kingfisher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "ImageView+Kingfisher.swift"; path = "Sources/Extensions/ImageView+Kingfisher.swift"; sourceTree = "<group>"; };
@@ -5037,7 +5040,7 @@
 		568837B9B4D47B89E5CA1113AC3B8AF5 /* OIDGrantTypes.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = OIDGrantTypes.h; path = Source/AppAuthCore/OIDGrantTypes.h; sourceTree = "<group>"; };
 		568AF80AE61DD56C1E1DCD2935E9E22F /* PersonalClientListsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PersonalClientListsView.swift; path = MaisonKit/Classes/Scenes/Clients/ClientList/ClientListsScene/Views/PersonalClientListsView.swift; sourceTree = "<group>"; };
 		56AE4E34D6BC9FABEBBC7F9BF5F3EC0C /* TabSwitch.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TabSwitch.swift; path = MaisonKitUI/Classes/Views/TabSwitch/TabSwitch.swift; sourceTree = "<group>"; };
-		56B8D3F9A283C0EDE24D79E99D8AB85D /* FIRCLSDwarfUnwind.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSDwarfUnwind.c; path = Crashlytics/Crashlytics/Unwind/Dwarf/FIRCLSDwarfUnwind.c; sourceTree = "<group>"; };
+		56B8D3F9A283C0EDE24D79E99D8AB85D /* FIRCLSDwarfUnwind.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSDwarfUnwind.c; path = Crashlytics/Crashlytics/Unwind/Dwarf/FIRCLSDwarfUnwind.c; sourceTree = "<group>"; };
 		56BA2ECE8267A3F3B0A901CED5AF236A /* nanopb-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "nanopb-prefix.pch"; sourceTree = "<group>"; };
 		56D62D348AD0F1B5FC3FCC0E4C530452 /* FPRDiagnostics.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FPRDiagnostics.h; path = FirebasePerformance/Sources/Common/FPRDiagnostics.h; sourceTree = "<group>"; };
 		56E82EDD6A116351327844277E1FC22E /* AnimatedButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AnimatedButton.swift; path = Sources/Public/Controls/AnimatedButton.swift; sourceTree = "<group>"; };
@@ -5108,7 +5111,7 @@
 		5B49309A0F9865ABC26FE3E6D0DD19B2 /* StylistIdentifier+Variant.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "StylistIdentifier+Variant.swift"; path = "MaisonKit/Classes/Utilities/StylistIdentifier+Variant.swift"; sourceTree = "<group>"; };
 		5B654B4B042BA7DC93766943A643E42B /* FirebaseMessaging */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = FirebaseMessaging; path = FirebaseMessaging.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5BF03EB59B3C4C480D9296DF8F07C6BE /* StylableSwiftUI-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "StylableSwiftUI-prefix.pch"; sourceTree = "<group>"; };
-		5BF32DB84DFB40AE4D33919DD220F457 /* external_privacy_context.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; name = external_privacy_context.nanopb.c; path = GoogleDataTransport/GDTCCTLibrary/Protogen/nanopb/external_privacy_context.nanopb.c; sourceTree = "<group>"; };
+		5BF32DB84DFB40AE4D33919DD220F457 /* external_privacy_context.nanopb.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = external_privacy_context.nanopb.c; path = GoogleDataTransport/GDTCCTLibrary/Protogen/nanopb/external_privacy_context.nanopb.c; sourceTree = "<group>"; };
 		5C062A74BE338CF565BB7722B8191D42 /* FPRCounterList.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FPRCounterList.h; path = FirebasePerformance/Sources/Timer/FPRCounterList.h; sourceTree = "<group>"; };
 		5C090FEC67D2A95FD9297020166F61B3 /* PromiseError.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PromiseError.swift; path = Sources/Promises/PromiseError.swift; sourceTree = "<group>"; };
 		5C17970DFD017DA822A411A79A711411 /* TimelineClientEventViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TimelineClientEventViewModel.swift; path = MaisonKit/Classes/Scenes/Clients/Client360/TimelineClientEventScene/TimelineClientEventViewModel.swift; sourceTree = "<group>"; };
@@ -5395,7 +5398,7 @@
 		72C008347D0C518FD1F2DCA6DD26E26D /* FBLPromise+Validate.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "FBLPromise+Validate.m"; path = "Sources/FBLPromises/FBLPromise+Validate.m"; sourceTree = "<group>"; };
 		72C23625BD6809E1C79C60DA37A281A8 /* GDTCCTNanopbHelpers.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GDTCCTNanopbHelpers.h; path = GoogleDataTransport/GDTCCTLibrary/Private/GDTCCTNanopbHelpers.h; sourceTree = "<group>"; };
 		72D9988E3B711BD78A407229C4564933 /* FIRComponentType.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRComponentType.h; path = FirebaseCore/Extension/FIRComponentType.h; sourceTree = "<group>"; };
-		72E963034728DC5B6ADB46D13E4950EA /* FIRCLSMachException.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSMachException.c; path = Crashlytics/Crashlytics/Handlers/FIRCLSMachException.c; sourceTree = "<group>"; };
+		72E963034728DC5B6ADB46D13E4950EA /* FIRCLSMachException.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSMachException.c; path = Crashlytics/Crashlytics/Handlers/FIRCLSMachException.c; sourceTree = "<group>"; };
 		731D86106C251FC29529B316A04AF18C /* ActionSheetViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ActionSheetViewController.swift; path = "MaisonKit/Classes/Shared Scenes/ActionSheetScene/ActionSheetViewController.swift"; sourceTree = "<group>"; };
 		7328800A8B2446711A90C5DD762A5DDD /* PBLAttributesDisplayable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PBLAttributesDisplayable.swift; path = MaisonKit/Classes/Scenes/PayByLink/PBLAttributeSelectionScene/Model/PBLAttributesDisplayable.swift; sourceTree = "<group>"; };
 		73435D64DA154C3861128CD1739FE743 /* StylableView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StylableView.swift; path = StylableSwiftUI/Classes/Core/StylableView.swift; sourceTree = "<group>"; };
@@ -5410,7 +5413,7 @@
 		73F74CFEA60D5551D7821D196A67D3CD /* Graph+Style.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Graph+Style.swift"; path = "MaisonKitUI/Classes/Views/Graph/Graph+Style.swift"; sourceTree = "<group>"; };
 		73F83BBDE93E39B05A93E4F3CCC4BD80 /* NewsWidgetItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NewsWidgetItem.swift; path = MaisonKit/Classes/Scenes/Home/Widgets/News/NewsWidgetItem.swift; sourceTree = "<group>"; };
 		742C874471597A83F2B2F781885A5E60 /* lottie-ios-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "lottie-ios-umbrella.h"; sourceTree = "<group>"; };
-		744A00DF415668A70A9C316937C4DC8B /* FIRCLSDemangleOperation.mm */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSDemangleOperation.mm; path = Crashlytics/Crashlytics/Operations/Symbolication/FIRCLSDemangleOperation.mm; sourceTree = "<group>"; };
+		744A00DF415668A70A9C316937C4DC8B /* FIRCLSDemangleOperation.mm */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.objcpp; name = FIRCLSDemangleOperation.mm; path = Crashlytics/Crashlytics/Operations/Symbolication/FIRCLSDemangleOperation.mm; sourceTree = "<group>"; };
 		745271778C2480E5030F38F02582DC4E /* HTMLViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HTMLViewModel.swift; path = "MaisonKit/Classes/Shared Scenes/HTMLScene/HTMLViewModel.swift"; sourceTree = "<group>"; };
 		74649624AFD81B70445494AB8C584733 /* VirtualConsultationRouteDescriptor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = VirtualConsultationRouteDescriptor.swift; path = "MaisonKit/Classes/Route Descriptors/VirtualConsultation/VirtualConsultationRouteDescriptor.swift"; sourceTree = "<group>"; };
 		7466CE2BE1EEA0A08699E3468FEE765A /* ClientListCreationContext.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ClientListCreationContext.swift; path = MaisonKit/Classes/Scenes/Clients/ClientList/Model/ClientListCreationContext.swift; sourceTree = "<group>"; };
@@ -5473,7 +5476,7 @@
 		78D6EA3FCD9DC9713E74265353509239 /* ColorExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ColorExtension.swift; path = Sources/Private/Utility/Primitives/ColorExtension.swift; sourceTree = "<group>"; };
 		78E5E592A04A9A85023DE4FE49687133 /* TextAnimator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TextAnimator.swift; path = Sources/Private/Model/Text/TextAnimator.swift; sourceTree = "<group>"; };
 		794C1F3BA473EB2884573FEA513FB7BE /* FPRConsoleURLGenerator.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FPRConsoleURLGenerator.h; path = FirebasePerformance/Sources/Common/FPRConsoleURLGenerator.h; sourceTree = "<group>"; };
-		794E88D16754CD9D6F7F86A313652B7D /* ko.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = ko.lproj; path = MaisonKit/Assets/Localizations/ko.lproj; sourceTree = "<group>"; };
+		794E88D16754CD9D6F7F86A313652B7D /* ko.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = ko.lproj; path = MaisonKit/Assets/Localizations/ko.lproj; sourceTree = "<group>"; };
 		79631EC436168450110683419E5FE469 /* NavigationBarAction+notificationCenter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "NavigationBarAction+notificationCenter.swift"; path = "MaisonKit/Classes/Scenes/NotificationCenter/NotificationCenterScene/NavigationBarAction+notificationCenter.swift"; sourceTree = "<group>"; };
 		797B05EC85B3C14C9126B3CE08D52E36 /* FPRClassInstrumentor.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FPRClassInstrumentor.h; path = FirebasePerformance/Sources/Instrumentation/FPRClassInstrumentor.h; sourceTree = "<group>"; };
 		798191A61DED96E1038B7390055E7076 /* ImageCache.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageCache.swift; path = StylableSwiftUI/Classes/Core/ImageCache/ImageCache.swift; sourceTree = "<group>"; };
@@ -5496,7 +5499,7 @@
 		7AD25751732ACB97C1EB90C36374A9BF /* FPRAppActivityTracker.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FPRAppActivityTracker.h; path = FirebasePerformance/Sources/AppActivity/FPRAppActivityTracker.h; sourceTree = "<group>"; };
 		7AE7580F769DBB45F07FA7520B781C26 /* DateComponents+Comparable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "DateComponents+Comparable.swift"; path = "MaisonKit/Classes/Utilities/DateComponents+Comparable.swift"; sourceTree = "<group>"; };
 		7B18A14AF545881B6C21233C226EDC9D /* FIRCLSUnwind_arch.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRCLSUnwind_arch.h; path = Crashlytics/Crashlytics/Unwind/FIRCLSUnwind_arch.h; sourceTree = "<group>"; };
-		7B1D214DB9CFDA0BF2CA5AA251F7CFB5 /* FirebaseAnalytics.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = FirebaseAnalytics.xcframework; path = Frameworks/FirebaseAnalytics.xcframework; sourceTree = "<group>"; };
+		7B1D214DB9CFDA0BF2CA5AA251F7CFB5 /* FirebaseAnalytics.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; name = FirebaseAnalytics.xcframework; path = Frameworks/FirebaseAnalytics.xcframework; sourceTree = "<group>"; };
 		7B33DD06478C2F8E43EAD25922481B56 /* MaisonKitNotifications.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MaisonKitNotifications.swift; path = MaisonKit/Classes/Utilities/Notifications/MaisonKitNotifications.swift; sourceTree = "<group>"; };
 		7B396C1F1A6F021C672A29AD3D6268A2 /* ConfirmOrderDisplayable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConfirmOrderDisplayable.swift; path = MaisonKit/Classes/Scenes/PayByLink/PBLConfirmOrderScene/Model/ConfirmOrderDisplayable.swift; sourceTree = "<group>"; };
 		7B432EC50CFCDAC3CE911E05FF5C16CF /* SelectClientRouteDescriptor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SelectClientRouteDescriptor.swift; path = "MaisonKit/Classes/Route Descriptors/Clients/ClientList/SelectClientRouteDescriptor.swift"; sourceTree = "<group>"; };
@@ -5554,7 +5557,7 @@
 		7FD84664CE9735852438F0CCFF712853 /* GDTCOREvent+GDTCCTSupport.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "GDTCOREvent+GDTCCTSupport.m"; path = "GoogleDataTransport/GDTCCTLibrary/GDTCOREvent+GDTCCTSupport.m"; sourceTree = "<group>"; };
 		7FDC41A1A7B0CBE9BE0C581C56FBAE3D /* FPRDiagnostics.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FPRDiagnostics.m; path = FirebasePerformance/Sources/Common/FPRDiagnostics.m; sourceTree = "<group>"; };
 		7FE76F234F3334552BAEBBAD1299AD8E /* OrderFieldsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OrderFieldsView.swift; path = MaisonKit/Classes/Views/Orders/OrderFieldsView.swift; sourceTree = "<group>"; };
-		7FF5D9CA07156ABBE9A33723FC8FB60F /* FIRCLSUnwind_arm.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSUnwind_arm.c; path = Crashlytics/Crashlytics/Unwind/FIRCLSUnwind_arm.c; sourceTree = "<group>"; };
+		7FF5D9CA07156ABBE9A33723FC8FB60F /* FIRCLSUnwind_arm.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSUnwind_arm.c; path = Crashlytics/Crashlytics/Unwind/FIRCLSUnwind_arm.c; sourceTree = "<group>"; };
 		802DFAE28383CAF5F5018D1EC60B2198 /* Response.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Response.swift; path = Sources/Moya/Response.swift; sourceTree = "<group>"; };
 		803729A4FE33F9B60CCA51A96FE076E7 /* TaskDetailsDisplayable+CustomFieldProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "TaskDetailsDisplayable+CustomFieldProvider.swift"; path = "MaisonKit/Classes/Scenes/Tasks/TaskDetailsScene/Models/TaskDetailsDisplayable+CustomFieldProvider.swift"; sourceTree = "<group>"; };
 		806275ED20F133C1C9A6829653C3ECCF /* FiltersDataSource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FiltersDataSource.swift; path = "MaisonKit/Classes/Shared Scenes/FiltersScene/FiltersDataSource.swift"; sourceTree = "<group>"; };
@@ -5618,7 +5621,7 @@
 		8550C65A94F50CE305CAC6D13D2B83B5 /* TransactionDetailsScene.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TransactionDetailsScene.swift; path = MaisonKit/Classes/Scenes/Clients/Client360/TransactionScene/TransactionDetailsScene.swift; sourceTree = "<group>"; };
 		855CCE38694489951BA56EF2582D77AE /* ProductAttributeCarousel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProductAttributeCarousel.swift; path = MaisonKit/Classes/Scenes/Catalog/ProductDetailsScene/AttributeRow/Carousel/ProductAttributeCarousel.swift; sourceTree = "<group>"; };
 		856B5CD56F194FAD26EA91620B66D614 /* GoogleDataTransport */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = GoogleDataTransport; path = GoogleDataTransport.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		856B6492FF71DAFBF33E01857B36C6D8 /* en.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = en.lproj; path = MaisonKit/Assets/Localizations/en.lproj; sourceTree = "<group>"; };
+		856B6492FF71DAFBF33E01857B36C6D8 /* en.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = en.lproj; path = MaisonKit/Assets/Localizations/en.lproj; sourceTree = "<group>"; };
 		85907F2104397A41B29A16B5C43F048B /* StrokeRenderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StrokeRenderer.swift; path = Sources/Private/MainThread/NodeRenderSystem/Nodes/OutputNodes/Renderables/StrokeRenderer.swift; sourceTree = "<group>"; };
 		85C597610BAB06E7D3739DA1BD15AA58 /* FirebasePerformance-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "FirebasePerformance-Info.plist"; sourceTree = "<group>"; };
 		85F20EA2763DDFD19368B1AB47CC4169 /* ProductDetailsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProductDetailsView.swift; path = MaisonKit/Classes/Scenes/Catalog/ProductDetailsScene/Views/ProductDetailsView.swift; sourceTree = "<group>"; };
@@ -5687,7 +5690,7 @@
 		8B1DA2C912DA956FF10FEFC3A59D0356 /* WebViewNavigationDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WebViewNavigationDelegate.swift; path = MaisonKitUI/Classes/Views/WebView/WebViewNavigationDelegate.swift; sourceTree = "<group>"; };
 		8B255617CCA0BA709E681212415AEAD6 /* OIDServiceDiscovery.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = OIDServiceDiscovery.m; path = Source/AppAuthCore/OIDServiceDiscovery.m; sourceTree = "<group>"; };
 		8B2DD095BCE387C73CB8F325037964EE /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SettingsView.swift; path = MaisonKit/Classes/Scenes/Settings/SettingsScene/Views/SettingsView.swift; sourceTree = "<group>"; };
-		8B3E0059784B4926138F758BF05FE004 /* pb_encode.c */ = {isa = PBXFileReference; includeInIndex = 1; path = pb_encode.c; sourceTree = "<group>"; };
+		8B3E0059784B4926138F758BF05FE004 /* pb_encode.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; path = pb_encode.c; sourceTree = "<group>"; };
 		8B5697694584943B4108CED0AC938896 /* OIDAuthState.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = OIDAuthState.h; path = Source/AppAuthCore/OIDAuthState.h; sourceTree = "<group>"; };
 		8B7D8B19CFCCE2CB2186060570A537FC /* StylableViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StylableViewController.swift; path = MaisonKit/Classes/Routing/StylableViewController.swift; sourceTree = "<group>"; };
 		8B7E8B70296EF211287E13E2A7FD7B2C /* UIColorExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = UIColorExtension.swift; path = Sources/Public/iOS/UIColorExtension.swift; sourceTree = "<group>"; };
@@ -5810,11 +5813,11 @@
 		95D7E58E377C95694B093B2FE59F0103 /* AppointmentToAssignInboundItemRegistration.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppointmentToAssignInboundItemRegistration.swift; path = MaisonKit/Classes/Scenes/Appointments/Notifications/AppointmentToAssignInboundItemRegistration.swift; sourceTree = "<group>"; };
 		95D9F64FB47AE1FDD7D42C2E6964E91C /* PBLCreateOrderView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PBLCreateOrderView.swift; path = MaisonKit/Classes/Scenes/PayByLink/PBLCreateOrderScene/Views/PBLCreateOrderView.swift; sourceTree = "<group>"; };
 		96020173F11C1DF0DAE131015B8AB742 /* AppointmentsDisplayable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppointmentsDisplayable.swift; path = MaisonKit/Classes/Scenes/Appointments/AppointmentsScene/Model/AppointmentsDisplayable.swift; sourceTree = "<group>"; };
-		960333F641DA17F3D4B44EDEF3F24409 /* FIRCLSUnwind_x86.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSUnwind_x86.c; path = Crashlytics/Crashlytics/Unwind/FIRCLSUnwind_x86.c; sourceTree = "<group>"; };
+		960333F641DA17F3D4B44EDEF3F24409 /* FIRCLSUnwind_x86.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSUnwind_x86.c; path = Crashlytics/Crashlytics/Unwind/FIRCLSUnwind_x86.c; sourceTree = "<group>"; };
 		960D0ADF9DBB3554C160AA4D6BD711F3 /* StrokeNode.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StrokeNode.swift; path = Sources/Private/MainThread/NodeRenderSystem/Nodes/RenderNodes/StrokeNode.swift; sourceTree = "<group>"; };
 		9632E5607E22513551A4225BDD7C602D /* Router.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Router.swift; path = MaisonKit/Classes/Routing/Router.swift; sourceTree = "<group>"; };
 		96489335C69BE334953C9E438FAA5B71 /* ProductSearchRouteDescriptor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProductSearchRouteDescriptor.swift; path = MaisonKit/Classes/Scenes/Catalog/ProductListScene/ProductSearchRouteDescriptor.swift; sourceTree = "<group>"; };
-		965548B7738890F94D78025CF1DCDF7D /* zh-Hant.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = "zh-Hant.lproj"; path = "MaisonKit/Assets/Localizations/zh-Hant.lproj"; sourceTree = "<group>"; };
+		965548B7738890F94D78025CF1DCDF7D /* zh-Hant.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = "zh-Hant.lproj"; path = "MaisonKit/Assets/Localizations/zh-Hant.lproj"; sourceTree = "<group>"; };
 		966E8D7E3EF4D5E1CE1D7E89AA90AC4E /* GFEditedFieldView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GFEditedFieldView.swift; path = "MaisonKit/Classes/Scenes/GenericForm/Field Types/GFEditedField/GFEditedFieldView.swift"; sourceTree = "<group>"; };
 		966E9C8EACE16DC37DBF5B6AC1E975E2 /* FPRDiagnostics_Private.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FPRDiagnostics_Private.h; path = FirebasePerformance/Sources/Common/FPRDiagnostics_Private.h; sourceTree = "<group>"; };
 		967C968F3D1C9F23FB490BABB243D2D4 /* FPRConfigurations.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FPRConfigurations.m; path = FirebasePerformance/Sources/Configurations/FPRConfigurations.m; sourceTree = "<group>"; };
@@ -5889,11 +5892,11 @@
 		9D63DD8B10F2874C3820973F239AF57C /* OutreachValidator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OutreachValidator.swift; path = "MaisonKit/Classes/Route Descriptors/Outreach/Models/OutreachValidator.swift"; sourceTree = "<group>"; };
 		9D64C4F3F97B586DBFD1026F54BB2C0A /* AppAuth.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = AppAuth.release.xcconfig; sourceTree = "<group>"; };
 		9D78565970D4AA9AC42E5E22087D7672 /* FIRAnalyticsInterop.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRAnalyticsInterop.h; path = Interop/Analytics/Public/FIRAnalyticsInterop.h; sourceTree = "<group>"; };
-		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
+		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		9DB28EDE1E0C9118673BC0F223F48BFD /* FSCalendarCollectionViewLayout.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FSCalendarCollectionViewLayout.h; path = FSCalendar/FSCalendarCollectionViewLayout.h; sourceTree = "<group>"; };
 		9DB57B303C6E5792E74666751CCF5D07 /* AdditionalInformationAction.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AdditionalInformationAction.swift; path = MaisonKit/Classes/Scenes/Clients/Client360/Model/Actions/AdditionalInformationAction.swift; sourceTree = "<group>"; };
 		9DBFD8EEEADF2F3B11D83AAB7F0F1686 /* OIDRegistrationResponse.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = OIDRegistrationResponse.h; path = Source/AppAuthCore/OIDRegistrationResponse.h; sourceTree = "<group>"; };
-		9DD0786FE26497E8A19C4BF146E50604 /* FIRCLSException.mm */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSException.mm; path = Crashlytics/Crashlytics/Handlers/FIRCLSException.mm; sourceTree = "<group>"; };
+		9DD0786FE26497E8A19C4BF146E50604 /* FIRCLSException.mm */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.objcpp; name = FIRCLSException.mm; path = Crashlytics/Crashlytics/Handlers/FIRCLSException.mm; sourceTree = "<group>"; };
 		9DF91353061562E6FB0C507F774C6559 /* Pods-tiffany-clienteling-iosTests.dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-tiffany-clienteling-iosTests.dev.xcconfig"; sourceTree = "<group>"; };
 		9DFB7846B89BE4697D6DC01CDACEF261 /* ShareDataAdapter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ShareDataAdapter.swift; path = "MaisonKit/Classes/Route Descriptors/Outreach/Models/ShareDataAdapter.swift"; sourceTree = "<group>"; };
 		9E0D4C4226B72267B62B3DFFD5A38697 /* FormTypeState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FormTypeState.swift; path = "MaisonKitUI/Classes/Views/Forms/Form Types/FormTypeState.swift"; sourceTree = "<group>"; };
@@ -5947,11 +5950,11 @@
 		A1D5DADE91DB3EAF505FC53EE047E369 /* ProductAttributeItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProductAttributeItem.swift; path = MaisonKit/Classes/Utilities/ProductAttributes/ProductAttributeItem.swift; sourceTree = "<group>"; };
 		A1DA4A636B9E2010A050F4255C3BCB36 /* TasksView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TasksView.swift; path = MaisonKit/Classes/Scenes/Tasks/TasksScene/Views/TasksView.swift; sourceTree = "<group>"; };
 		A1EEA0DF6151CBFF31D29C2832BA7220 /* SMSComposerScene.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SMSComposerScene.swift; path = MaisonKit/Classes/Scenes/Outreach/SMSScene/SMSComposerScene.swift; sourceTree = "<group>"; };
-		A1EFB745348F844EE32F3663D1E3250F /* pb_common.c */ = {isa = PBXFileReference; includeInIndex = 1; path = pb_common.c; sourceTree = "<group>"; };
+		A1EFB745348F844EE32F3663D1E3250F /* pb_common.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; path = pb_common.c; sourceTree = "<group>"; };
 		A1F40CAF6B171345A25E39C966E47DAD /* FIRInstallationsAuthTokenResult.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FIRInstallationsAuthTokenResult.m; path = FirebaseInstallations/Source/Library/FIRInstallationsAuthTokenResult.m; sourceTree = "<group>"; };
 		A1FDF4D4C7F5A6BFEC4B47C8FAD1D43D /* Progress.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Progress.swift; path = MaisonKitUI/Classes/Views/Progress.swift; sourceTree = "<group>"; };
 		A20265157797B0D60E559EC0F104BF7A /* AlertButtonStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AlertButtonStyle.swift; path = MaisonKitUI/Classes/Views/Button/Styles/AlertButtonStyle.swift; sourceTree = "<group>"; };
-		A2032FE1E98E33B23088514669D6EA02 /* zh-Hans.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = "zh-Hans.lproj"; path = "MaisonKit/Assets/Localizations/zh-Hans.lproj"; sourceTree = "<group>"; };
+		A2032FE1E98E33B23088514669D6EA02 /* zh-Hans.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = "zh-Hans.lproj"; path = "MaisonKit/Assets/Localizations/zh-Hans.lproj"; sourceTree = "<group>"; };
 		A2111CA980EC829CFD80BE5E36F9AEB3 /* Text+Styles.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Text+Styles.swift"; path = "MaisonKitUI/Classes/Views/Text+Styles.swift"; sourceTree = "<group>"; };
 		A21542EBFC40D79EFBCFD28B91175BE2 /* GIFAnimatedImage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GIFAnimatedImage.swift; path = Sources/Image/GIFAnimatedImage.swift; sourceTree = "<group>"; };
 		A24BD36F0A2763AC6E8E74A8D5C5CCE2 /* FBLPromise+Timeout.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "FBLPromise+Timeout.m"; path = "Sources/FBLPromises/FBLPromise+Timeout.m"; sourceTree = "<group>"; };
@@ -5981,7 +5984,7 @@
 		A4494C05C201003C9E19E737ACD978DD /* FIRMessagingPendingTopicsList.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRMessagingPendingTopicsList.h; path = FirebaseMessaging/Sources/FIRMessagingPendingTopicsList.h; sourceTree = "<group>"; };
 		A4812D34B3717F4B76AAF5ED2869CAD6 /* ClientAwarenessTimelineItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ClientAwarenessTimelineItem.swift; path = MaisonKit/Classes/Scenes/Clients/Client360/Model/TimelineItems/ClientAwarenessTimelineItem.swift; sourceTree = "<group>"; };
 		A4857FDB1D76AFCD86027332236B6438 /* PBLCreateOrderRouter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PBLCreateOrderRouter.swift; path = MaisonKit/Classes/Scenes/PayByLink/PBLCreateOrderScene/PBLCreateOrderRouter.swift; sourceTree = "<group>"; };
-		A4D13D477D8D46C27F8426B171D424F6 /* ru.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = ru.lproj; path = MaisonKit/Assets/Localizations/ru.lproj; sourceTree = "<group>"; };
+		A4D13D477D8D46C27F8426B171D424F6 /* ru.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = ru.lproj; path = MaisonKit/Assets/Localizations/ru.lproj; sourceTree = "<group>"; };
 		A4E07A5D68B0BD1CD9A033EDC39B3089 /* LottieAnimation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LottieAnimation.swift; path = Sources/Public/Animation/LottieAnimation.swift; sourceTree = "<group>"; };
 		A4FADD22F739E1BB66F540E2B990A84A /* DashboardViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DashboardViewController.swift; path = MaisonKit/Classes/Scenes/Dashboard/DashboardScene/DashboardViewController.swift; sourceTree = "<group>"; };
 		A50D6230C3A8F4D16AAE8D713BF181AD /* QuaternaryTagStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QuaternaryTagStyle.swift; path = MaisonKitUI/Classes/Views/Tag/Styles/QuaternaryTagStyle.swift; sourceTree = "<group>"; };
@@ -6162,7 +6165,7 @@
 		B1D716D72A2502F5B67D668A555F203C /* DefaultBlockStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DefaultBlockStyle.swift; path = MaisonKitUI/Classes/Views/Block/Styles/DefaultBlockStyle.swift; sourceTree = "<group>"; };
 		B1DE84481549ECECCFAF7C16C5425344 /* ProductCatalogScene.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProductCatalogScene.swift; path = MaisonKit/Classes/Scenes/Catalog/ProductCatalogScene/ProductCatalogScene.swift; sourceTree = "<group>"; };
 		B1EB130893E8BE4BF5E21A92802CF487 /* FIRCLSConstants.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRCLSConstants.h; path = Crashlytics/Shared/FIRCLSConstants.h; sourceTree = "<group>"; };
-		B22111B89C3B851575CCC5C899DDEAAB /* FIRCLSUnwind.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSUnwind.c; path = Crashlytics/Crashlytics/Unwind/FIRCLSUnwind.c; sourceTree = "<group>"; };
+		B22111B89C3B851575CCC5C899DDEAAB /* FIRCLSUnwind.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSUnwind.c; path = Crashlytics/Crashlytics/Unwind/FIRCLSUnwind.c; sourceTree = "<group>"; };
 		B240EE8D8E219FE34933391286DE8733 /* BaseAnimationLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BaseAnimationLayer.swift; path = Sources/Private/CoreAnimation/Layers/BaseAnimationLayer.swift; sourceTree = "<group>"; };
 		B27C2E017EBEE5ED3E961F2FEF929D24 /* TaskDetailsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TaskDetailsView.swift; path = MaisonKit/Classes/Scenes/Tasks/TaskDetailsScene/Views/TaskDetailsView.swift; sourceTree = "<group>"; };
 		B297BAE936CCCACA25F5F095ADEFB083 /* IconBlockStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = IconBlockStyle.swift; path = MaisonKitUI/Classes/Views/Block/Styles/IconBlockStyle.swift; sourceTree = "<group>"; };
@@ -6342,7 +6345,7 @@
 		C0521FDA1254BDA091853EFDCBAFDB48 /* InstructionsScene.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = InstructionsScene.swift; path = MaisonKit/Classes/Scenes/Outreach/InstructionsScene/InstructionsScene.swift; sourceTree = "<group>"; };
 		C06B18F1DAB00F025B0C7A84689F40DA /* WebStylist.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WebStylist.swift; path = MaisonKit/Classes/Utilities/WebStylist.swift; sourceTree = "<group>"; };
 		C098AC8D513606E7D5249ED894B73A48 /* AppointmentDetailsRouteDescriptor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppointmentDetailsRouteDescriptor.swift; path = "MaisonKit/Classes/Route Descriptors/Appointments/AppointmentDetailsRouteDescriptor.swift"; sourceTree = "<group>"; };
-		C099CF04327A25B3A42A0B1C3086687B /* BambuserLiveShoppingOnetoOne.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = BambuserLiveShoppingOnetoOne.xcframework; path = MaisonKit/Classes/Scenes/VirtualConsultation/BambuserLiveShoppingOnetoOne.xcframework; sourceTree = "<group>"; };
+		C099CF04327A25B3A42A0B1C3086687B /* BambuserLiveShoppingOnetoOne.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; name = BambuserLiveShoppingOnetoOne.xcframework; path = MaisonKit/Classes/Scenes/VirtualConsultation/BambuserLiveShoppingOnetoOne.xcframework; sourceTree = "<group>"; };
 		C0A50F901E9AA0C59388553B9182149C /* GFTextAreaFieldView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GFTextAreaFieldView.swift; path = "MaisonKit/Classes/Scenes/GenericForm/Field Types/TextAreaField/GFTextAreaFieldView.swift"; sourceTree = "<group>"; };
 		C0B71F057AE149EB5495134413BA2597 /* GULApplication.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GULApplication.h; path = GoogleUtilities/AppDelegateSwizzler/Public/GoogleUtilities/GULApplication.h; sourceTree = "<group>"; };
 		C0B7E6B49274A45FBB6BD616E14453C8 /* Recorder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Recorder.swift; path = Sources/CombineExpectations/Recorder.swift; sourceTree = "<group>"; };
@@ -6386,7 +6389,7 @@
 		C44BF44E1C3B209E7231FF1D562186FF /* FIRCLSSignal.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRCLSSignal.h; path = Crashlytics/Crashlytics/Handlers/FIRCLSSignal.h; sourceTree = "<group>"; };
 		C46DDD5DF187A5213E14073B2C4AC138 /* RootAnimationLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RootAnimationLayer.swift; path = Sources/Private/RootAnimationLayer.swift; sourceTree = "<group>"; };
 		C47B87F54A470A8681D1592007FEED05 /* FIRLibrary.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRLibrary.h; path = FirebaseCore/Extension/FIRLibrary.h; sourceTree = "<group>"; };
-		C4969A7C71D1FE7F4CD832A81BED1307 /* FIRCLSDataParsing.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSDataParsing.c; path = Crashlytics/Crashlytics/Unwind/Dwarf/FIRCLSDataParsing.c; sourceTree = "<group>"; };
+		C4969A7C71D1FE7F4CD832A81BED1307 /* FIRCLSDataParsing.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSDataParsing.c; path = Crashlytics/Crashlytics/Unwind/Dwarf/FIRCLSDataParsing.c; sourceTree = "<group>"; };
 		C4AFAC2726B193F4C8EBCB52ADB33C13 /* FirebaseMessaging-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "FirebaseMessaging-Info.plist"; sourceTree = "<group>"; };
 		C4C60A7B7D991095C6A1ABCA7B127453 /* GDTCORTransformer.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = GDTCORTransformer.m; path = GoogleDataTransport/GDTCORLibrary/GDTCORTransformer.m; sourceTree = "<group>"; };
 		C4F6209BE0A3427C85826264F0BE11F3 /* TasksWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TasksWidget.swift; path = MaisonKit/Classes/Scenes/Tasks/Widget/TasksWidget.swift; sourceTree = "<group>"; };
@@ -6472,7 +6475,7 @@
 		CAF799619A260361A710C302B2DB2EEE /* Request.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Request.swift; path = Source/Request.swift; sourceTree = "<group>"; };
 		CAF8543068204E223898665B0F082EC6 /* GFTextFieldView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GFTextFieldView.swift; path = "MaisonKit/Classes/Scenes/GenericForm/Field Types/Text/GFTextField/GFTextFieldView.swift"; sourceTree = "<group>"; };
 		CB1A86B53B68CA92BDF53B89BD439635 /* ViewType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ViewType.swift; path = Sources/Private/EmbeddedLibraries/EpoxyCore/Views/ViewType.swift; sourceTree = "<group>"; };
-		CB27D1695C8DBC4865318E0EDF4A9D08 /* ja.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = ja.lproj; path = MaisonKit/Assets/Localizations/ja.lproj; sourceTree = "<group>"; };
+		CB27D1695C8DBC4865318E0EDF4A9D08 /* ja.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = ja.lproj; path = MaisonKit/Assets/Localizations/ja.lproj; sourceTree = "<group>"; };
 		CB2AD47CBA8907BE64BD680ECD9644B8 /* LVMHMoyaPlugins-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "LVMHMoyaPlugins-Info.plist"; sourceTree = "<group>"; };
 		CB32478C6573541CF40087A242A3D904 /* Promise.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Promise.swift; path = Sources/Promises/Promise.swift; sourceTree = "<group>"; };
 		CB8C4CC6D4E0D082FB11BED3BAA97928 /* ClientAwarenessViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ClientAwarenessViewModel.swift; path = MaisonKit/Classes/Scenes/Appointments/ClientAwarenessScene/ClientAwarenessViewModel.swift; sourceTree = "<group>"; };
@@ -6519,7 +6522,7 @@
 		CF4D2AA5F348B7A94F2A304EA17B7BD5 /* FIRCLSInstallIdentifierModel.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FIRCLSInstallIdentifierModel.m; path = Crashlytics/Crashlytics/Models/FIRCLSInstallIdentifierModel.m; sourceTree = "<group>"; };
 		CF7351781724C8DE0F5AFA6042A46CD5 /* GDTCORUploader.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GDTCORUploader.h; path = GoogleDataTransport/GDTCORLibrary/Internal/GDTCORUploader.h; sourceTree = "<group>"; };
 		CFE7A504BFBF2DFE29F8767B4AABD95A /* GoogleDataTransport-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "GoogleDataTransport-Info.plist"; sourceTree = "<group>"; };
-		CFF155C5A6BEF254AC540CA2572795EC /* pb_decode.c */ = {isa = PBXFileReference; includeInIndex = 1; path = pb_decode.c; sourceTree = "<group>"; };
+		CFF155C5A6BEF254AC540CA2572795EC /* pb_decode.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; path = pb_decode.c; sourceTree = "<group>"; };
 		D0198CDC35B47B0FF88C8FBDE37F1EC7 /* AppointmentCancelButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppointmentCancelButton.swift; path = MaisonKit/Classes/Scenes/Appointments/AppointmentForm/AppointmentCancelButton.swift; sourceTree = "<group>"; };
 		D01F2EB122D5C88502745E1D53B08EE6 /* SelectClientViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SelectClientViewModel.swift; path = MaisonKit/Classes/Scenes/Clients/ClientList/SelectClientScene/SelectClientViewModel.swift; sourceTree = "<group>"; };
 		D04FE198D010CF2C21D35226A387BD5C /* ProductRow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProductRow.swift; path = MaisonKitUI/Classes/Views/ProductRow/ProductRow.swift; sourceTree = "<group>"; };
@@ -6683,7 +6686,7 @@
 		DF19F5C62332BFE7E70ED31ED5C366EB /* LabeledIconBlockStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LabeledIconBlockStyle.swift; path = MaisonKitUI/Classes/Views/Block/Styles/LabeledIconBlockStyle.swift; sourceTree = "<group>"; };
 		DF3CFF7DA6F680E44D9A7DEDC73A1070 /* PromisesSwift-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "PromisesSwift-Info.plist"; sourceTree = "<group>"; };
 		DF526244ACFA90EAC957FA9E8A9D5D0F /* lottie-ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "lottie-ios.release.xcconfig"; sourceTree = "<group>"; };
-		DF7AEA4ADC059021E2094AE03032BA6B /* FIRCLSInternalLogging.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSInternalLogging.c; path = Crashlytics/Crashlytics/Helpers/FIRCLSInternalLogging.c; sourceTree = "<group>"; };
+		DF7AEA4ADC059021E2094AE03032BA6B /* FIRCLSInternalLogging.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSInternalLogging.c; path = Crashlytics/Crashlytics/Helpers/FIRCLSInternalLogging.c; sourceTree = "<group>"; };
 		DF8A6A80147850B3475CED3200D51A86 /* KeyframeExtensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KeyframeExtensions.swift; path = Sources/Private/Utility/Interpolatable/KeyframeExtensions.swift; sourceTree = "<group>"; };
 		DF92453241828628602996ADAC85C739 /* CGSize+TileSize.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "CGSize+TileSize.swift"; path = "MaisonKitUI/Classes/Views/Carousel/TileCarousel/CGSize+TileSize.swift"; sourceTree = "<group>"; };
 		DF9570B207ED2D18D5E7B9C35E1573F3 /* GDTCORUploadBatch.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GDTCORUploadBatch.h; path = GoogleDataTransport/GDTCORLibrary/Private/GDTCORUploadBatch.h; sourceTree = "<group>"; };
@@ -6721,12 +6724,12 @@
 		E20E2D357A6BD8DFABBC1A9686616EBA /* Cancellable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Cancellable.swift; path = Sources/Moya/Cancellable.swift; sourceTree = "<group>"; };
 		E2139A665D54B150C029303DDE65883F /* GradientRenderLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GradientRenderLayer.swift; path = Sources/Private/CoreAnimation/Layers/GradientRenderLayer.swift; sourceTree = "<group>"; };
 		E23042AC58C6F957301943A9E5897C3F /* FIRHeartbeatLogger.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FIRHeartbeatLogger.m; path = FirebaseCore/Sources/FIRHeartbeatLogger.m; sourceTree = "<group>"; };
-		E2466268CD9292D0ECEC08E354BB37F2 /* FIRCLSAllocate.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSAllocate.c; path = Crashlytics/Crashlytics/Helpers/FIRCLSAllocate.c; sourceTree = "<group>"; };
+		E2466268CD9292D0ECEC08E354BB37F2 /* FIRCLSAllocate.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSAllocate.c; path = Crashlytics/Crashlytics/Helpers/FIRCLSAllocate.c; sourceTree = "<group>"; };
 		E2484967C4CECAF9DA11BA87EAA1E9E5 /* LottieAnimationHelpers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LottieAnimationHelpers.swift; path = Sources/Public/Animation/LottieAnimationHelpers.swift; sourceTree = "<group>"; };
 		E255A64577F208CF2F4B5C0965659C4A /* EllipseNode.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EllipseNode.swift; path = Sources/Private/MainThread/NodeRenderSystem/Nodes/PathNodes/EllipseNode.swift; sourceTree = "<group>"; };
 		E262E5FE81C6D7AA3216FCBB3652894F /* FirebaseSharedSwift-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "FirebaseSharedSwift-dummy.m"; sourceTree = "<group>"; };
 		E299B88E955A447E87EF1B561F277A0E /* FIRConfiguration.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRConfiguration.h; path = FirebaseCore/Sources/Public/FirebaseCore/FIRConfiguration.h; sourceTree = "<group>"; };
-		E2A9AD59CD0237634B5E228EE5C964E4 /* NMBRFormatter.mm */ = {isa = PBXFileReference; includeInIndex = 1; name = NMBRFormatter.mm; path = nmbr/Classes/NMBRFormatter.mm; sourceTree = "<group>"; };
+		E2A9AD59CD0237634B5E228EE5C964E4 /* NMBRFormatter.mm */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.objcpp; name = NMBRFormatter.mm; path = nmbr/Classes/NMBRFormatter.mm; sourceTree = "<group>"; };
 		E2B63D462DB7F827C4B11FD51E4F8E2D /* FirebaseCore */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = FirebaseCore; path = FirebaseCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		E2C29836860F983EEC473B8D43C31C81 /* FBLPromise+Wrap.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "FBLPromise+Wrap.h"; path = "Sources/FBLPromises/include/FBLPromise+Wrap.h"; sourceTree = "<group>"; };
 		E2CF53A20F8D8D4BB56EE20C2B6922A4 /* FPRNetworkInstrumentHelpers.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FPRNetworkInstrumentHelpers.m; path = FirebasePerformance/Sources/Instrumentation/Network/FPRNetworkInstrumentHelpers.m; sourceTree = "<group>"; };
@@ -6853,7 +6856,7 @@
 		ECC907B15F81550C123D671E13FC1F8E /* SearchClientsSceneView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SearchClientsSceneView.swift; path = MaisonKit/Classes/Scenes/Clients/ClientList/ClientSearchScene/Views/SearchClientsSceneView.swift; sourceTree = "<group>"; };
 		ECE03F72703213EA21EBC4D3FAC31426 /* Notifications+Register.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Notifications+Register.swift"; path = "MaisonKit/Classes/Inbound Items/Notifications+Register.swift"; sourceTree = "<group>"; };
 		ECE18718EF1922543802FEA15E0A6057 /* UIViewController+StatusBarStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UIViewController+StatusBarStyle.swift"; path = "MaisonKit/Classes/Utilities/UIViewController+StatusBarStyle.swift"; sourceTree = "<group>"; };
-		ED0F44CCB096F9475ADBD49A53F05413 /* GoogleAppMeasurement.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = GoogleAppMeasurement.xcframework; path = Frameworks/GoogleAppMeasurement.xcframework; sourceTree = "<group>"; };
+		ED0F44CCB096F9475ADBD49A53F05413 /* GoogleAppMeasurement.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; name = GoogleAppMeasurement.xcframework; path = Frameworks/GoogleAppMeasurement.xcframework; sourceTree = "<group>"; };
 		ED23701E95B798F51AD97859E6614142 /* SelectClientView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SelectClientView.swift; path = MaisonKit/Classes/Scenes/Clients/ClientList/SelectClientScene/SelectClientView.swift; sourceTree = "<group>"; };
 		ED32ABC7693A407F0685A15EA46698F4 /* FIRCLSContextInitData.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FIRCLSContextInitData.m; path = Crashlytics/Crashlytics/Helpers/FIRCLSContextInitData.m; sourceTree = "<group>"; };
 		ED5261DC8956BCDB60E72D76AEC8E920 /* PairedInformationView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PairedInformationView.swift; path = MaisonKit/Classes/Views/PairedInformationView/PairedInformationView.swift; sourceTree = "<group>"; };
@@ -6966,10 +6969,10 @@
 		F55600103C17C6DC119DB97473592569 /* FirebaseRemoteConfig.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = FirebaseRemoteConfig.release.xcconfig; sourceTree = "<group>"; };
 		F55F85F80806DF1A9DA8FA6BF169B525 /* DateFormatter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DateFormatter.swift; path = MaisonKit/Classes/Formatters/DateFormatter.swift; sourceTree = "<group>"; };
 		F55F92B9651348A896F0BC5CB1B31D6D /* SMSComposeViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SMSComposeViewModel.swift; path = MaisonKit/Classes/Scenes/Outreach/SMSScene/SMSComposeViewModel.swift; sourceTree = "<group>"; };
-		F5A1C88A71271FA2499FB84329E343A0 /* FIRCLSDwarfExpressionMachine.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSDwarfExpressionMachine.c; path = Crashlytics/Crashlytics/Unwind/Dwarf/FIRCLSDwarfExpressionMachine.c; sourceTree = "<group>"; };
+		F5A1C88A71271FA2499FB84329E343A0 /* FIRCLSDwarfExpressionMachine.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSDwarfExpressionMachine.c; path = Crashlytics/Crashlytics/Unwind/Dwarf/FIRCLSDwarfExpressionMachine.c; sourceTree = "<group>"; };
 		F5C55EBA07578193CF0E5B02BA3DBD77 /* ABTExperimentPayload.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = ABTExperimentPayload.h; path = FirebaseABTesting/Sources/Private/ABTExperimentPayload.h; sourceTree = "<group>"; };
 		F5C6E8C33C05906775EC56D34ACC7270 /* PlainFilterButtonStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PlainFilterButtonStyle.swift; path = MaisonKit/Classes/Views/Filters/Buttons/PlainFilterButtonStyle.swift; sourceTree = "<group>"; };
-		F603257AA0C8850E316722BB47F68E84 /* ICU.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; path = ICU.xcframework; sourceTree = "<group>"; };
+		F603257AA0C8850E316722BB47F68E84 /* ICU.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; path = ICU.xcframework; sourceTree = "<group>"; };
 		F614C517171C17917EC5A8C126B83018 /* FBLPromise+Any.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "FBLPromise+Any.h"; path = "Sources/FBLPromises/include/FBLPromise+Any.h"; sourceTree = "<group>"; };
 		F620C8DE2921FF93ECB44107F0B1BFE9 /* FPRScreenTraceTracker.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FPRScreenTraceTracker.m; path = FirebasePerformance/Sources/AppActivity/FPRScreenTraceTracker.m; sourceTree = "<group>"; };
 		F63895DE0F60FC01D13440ACD3F745BF /* FBLPromise+Always.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "FBLPromise+Always.h"; path = "Sources/FBLPromises/include/FBLPromise+Always.h"; sourceTree = "<group>"; };
@@ -7025,7 +7028,7 @@
 		FA9590D37C648D4FED52C62F6FFD7055 /* FIRMessagingConstants.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FIRMessagingConstants.m; path = FirebaseMessaging/Sources/FIRMessagingConstants.m; sourceTree = "<group>"; };
 		FAAF0CD39A3103F13257C559E1E00030 /* StylableSwiftUI-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "StylableSwiftUI-umbrella.h"; sourceTree = "<group>"; };
 		FABA73914EF2E399AC712B15332DD028 /* NSError+FIRMessaging.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "NSError+FIRMessaging.m"; path = "FirebaseMessaging/Sources/NSError+FIRMessaging.m"; sourceTree = "<group>"; };
-		FABC9B9C84A939193FCF78B6ED429E42 /* FIRCLSProcess.c */ = {isa = PBXFileReference; includeInIndex = 1; name = FIRCLSProcess.c; path = Crashlytics/Crashlytics/Components/FIRCLSProcess.c; sourceTree = "<group>"; };
+		FABC9B9C84A939193FCF78B6ED429E42 /* FIRCLSProcess.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; name = FIRCLSProcess.c; path = Crashlytics/Crashlytics/Components/FIRCLSProcess.c; sourceTree = "<group>"; };
 		FAC89DD05272B0C4E2A9E2E60B2E19C1 /* WebView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WebView.swift; path = MaisonKitUI/Classes/Views/WebView/WebView.swift; sourceTree = "<group>"; };
 		FAFBE85C0ACD2822EBB7FF68430A20CE /* Validation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Validation.swift; path = Source/Validation.swift; sourceTree = "<group>"; };
 		FB346DA043CBD7CC6FDBE8B2FFA7B4ED /* WechatOutreachAction.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WechatOutreachAction.swift; path = "MaisonKit/Classes/Scenes/Outreach/Models/Outreach/External actions/WechatOutreachAction.swift"; sourceTree = "<group>"; };
@@ -7035,7 +7038,7 @@
 		FB802C35949E32DCC9840BD06BCE5072 /* BookAppointmentViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BookAppointmentViewModel.swift; path = MaisonKit/Classes/Scenes/Appointments/BookAppointmentScene/BookAppointmentViewModel.swift; sourceTree = "<group>"; };
 		FB85F511E08C207ED1AD4681EAC6AF7D /* Kingfisher-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Kingfisher-umbrella.h"; sourceTree = "<group>"; };
 		FBA87699F57AE22D835DAE6AC49E8D56 /* SettingsCell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SettingsCell.swift; path = MaisonKit/Classes/Scenes/Settings/SettingsScene/Model/SettingsCell.swift; sourceTree = "<group>"; };
-		FBB82AB12EAB10DA1823CEB650C6DB5D /* de.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = de.lproj; path = MaisonKit/Assets/Localizations/de.lproj; sourceTree = "<group>"; };
+		FBB82AB12EAB10DA1823CEB650C6DB5D /* de.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = de.lproj; path = MaisonKit/Assets/Localizations/de.lproj; sourceTree = "<group>"; };
 		FBC01F8134A71BAD31E5F11B2446B5AC /* TasksWidgetDisplayable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TasksWidgetDisplayable.swift; path = MaisonKit/Classes/Scenes/Tasks/Widget/TasksWidgetDisplayable.swift; sourceTree = "<group>"; };
 		FBC24E5FCD1A99C984F39998FEB464DC /* FIRCLSLaunchMarkerModel.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRCLSLaunchMarkerModel.h; path = Crashlytics/Crashlytics/Models/FIRCLSLaunchMarkerModel.h; sourceTree = "<group>"; };
 		FBDA7472E06E250C819FA903EEEA271E /* NPSKPIItemTitle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NPSKPIItemTitle.swift; path = MaisonKit/Classes/Scenes/Clients/Client360/Client360ProfileScene/Views/NPSKPIItemTitle.swift; sourceTree = "<group>"; };
@@ -7606,7 +7609,6 @@
 				9447EB8233D15329136B8E53C9D0206F /* FIRStackFrame_Private.h */,
 				3889C27139DC243A657FB2AE78E193E6 /* Support Files */,
 			);
-			name = FirebaseCrashlytics;
 			path = FirebaseCrashlytics;
 			sourceTree = "<group>";
 		};
@@ -7639,7 +7641,6 @@
 				EFC574F3E8101F688004C71B94CFAAEF /* RecordingError.swift */,
 				4F237082093259D6174005E55DEBC7EB /* Support Files */,
 			);
-			name = CombineExpectations;
 			path = CombineExpectations;
 			sourceTree = "<group>";
 		};
@@ -7933,7 +7934,6 @@
 				AFE106371B8D604F6EA476885FE83D1B /* Value.swift */,
 				8C401B551E62EDDDC556375691A09B01 /* Support Files */,
 			);
-			name = FirebaseRemoteConfig;
 			path = FirebaseRemoteConfig;
 			sourceTree = "<group>";
 		};
@@ -7951,7 +7951,6 @@
 				D050B94ECF053D6EAA83663EDE976396 /* encode */,
 				D300FB92B35DD6BB29E0D00C2C2646C1 /* Support Files */,
 			);
-			name = nanopb;
 			path = nanopb;
 			sourceTree = "<group>";
 		};
@@ -8038,7 +8037,6 @@
 				0D27249C8A3AC55A30853E9DD8D389AF /* Core */,
 				34687C11683619986F91C5A8E91DAF0A /* Support Files */,
 			);
-			name = StylableSwiftUI;
 			path = StylableSwiftUI;
 			sourceTree = "<group>";
 		};
@@ -8073,7 +8071,6 @@
 				79D8736CA68A5CF34D48012466E58874 /* WeakContainer.swift */,
 				2465B6D1C4A71ECE0E014136E1DBD9D4 /* Support Files */,
 			);
-			name = FirebaseCoreInternal;
 			path = FirebaseCoreInternal;
 			sourceTree = "<group>";
 		};
@@ -8122,7 +8119,6 @@
 				07FA2EC2798B80259FF5C31D993AC4CB /* ExternalUserAgent */,
 				E7B0AABC7646E31BF37C9090A0446F55 /* Support Files */,
 			);
-			name = AppAuth;
 			path = AppAuth;
 			sourceTree = "<group>";
 		};
@@ -8132,7 +8128,6 @@
 				0984AF40908AE37C3315B2B80A150E49 /* AdIdSupport */,
 				F2449A5942DB5D706BB921C924B051C7 /* Support Files */,
 			);
-			name = FirebaseAnalytics;
 			path = FirebaseAnalytics;
 			sourceTree = "<group>";
 		};
@@ -8199,7 +8194,6 @@
 				42641C1811DAED9E6E14871E54F10F99 /* FIROptionsInternal.h */,
 				F053042656A3EB40CE7327FD0DD5301C /* Support Files */,
 			);
-			name = FirebaseInstallations;
 			path = FirebaseInstallations;
 			sourceTree = "<group>";
 		};
@@ -8216,7 +8210,6 @@
 				19D48E7ED20AEF51A246E50C73CE8B2F /* Token.swift */,
 				1F1F1323B0E2B5B57A794405E72EEF1A /* Support Files */,
 			);
-			name = MaisonKitAuth;
 			path = MaisonKitAuth;
 			sourceTree = "<group>";
 		};
@@ -8268,7 +8261,6 @@
 				8AEA2B800727C561D993E63C3F1B967A /* FIROptionsInternal.h */,
 				08447C24CA3CFD59C473877A82BB488A /* Support Files */,
 			);
-			name = FirebaseCoreExtension;
 			path = FirebaseCoreExtension;
 			sourceTree = "<group>";
 		};
@@ -8446,7 +8438,6 @@
 				DB03A8D99154FEC38D66401E075F6294 /* RCNConfigSettings.h */,
 				02E4A3D0D73248E26F031FDCFCB28C79 /* Support Files */,
 			);
-			name = FirebasePerformance;
 			path = FirebasePerformance;
 			sourceTree = "<group>";
 		};
@@ -8512,7 +8503,6 @@
 				7AB0305C7AF11004CB530E74D9EC8D45 /* Support Files */,
 				48149F3150368B60F71E20AA0B783653 /* UserDefaults */,
 			);
-			name = GoogleUtilities;
 			path = GoogleUtilities;
 			sourceTree = "<group>";
 		};
@@ -8624,7 +8614,6 @@
 				18DC0FF8259655AFF708AF3A347A870C /* FSCalendarWeekdayView.m */,
 				2059891C0EDBCA189A9716D8EB868022 /* Support Files */,
 			);
-			name = FSCalendar;
 			path = FSCalendar;
 			sourceTree = "<group>";
 		};
@@ -8755,7 +8744,6 @@
 				FABA73914EF2E399AC712B15332DD028 /* NSError+FIRMessaging.m */,
 				B411F61332EF5BB91F10900A41AE12D5 /* Support Files */,
 			);
-			name = FirebaseMessaging;
 			path = FirebaseMessaging;
 			sourceTree = "<group>";
 		};
@@ -8765,7 +8753,6 @@
 				E62C432487C149A1DBBF029F8DB319AF /* Keychain.swift */,
 				B540D0081168FDCC349F1ED149F2D8EE /* Support Files */,
 			);
-			name = KeychainAccess;
 			path = KeychainAccess;
 			sourceTree = "<group>";
 		};
@@ -8811,7 +8798,6 @@
 				7669A7A6718985B5C20081B59D7BC9B9 /* Time.swift */,
 				89110A6D595D598991C753A9A7668E42 /* Support Files */,
 			);
-			name = FirebaseSessions;
 			path = FirebaseSessions;
 			sourceTree = "<group>";
 		};
@@ -9265,7 +9251,6 @@
 				DC8B1783B647BD42A3C46D1085717A9D /* WrappedHStack.swift */,
 				5B0D4728CF7E237332007AD41DE21877 /* Support Files */,
 			);
-			name = MaisonKitUI;
 			path = MaisonKitUI;
 			sourceTree = "<group>";
 		};
@@ -9353,7 +9338,6 @@
 				293723E9A23B785F9E1F1A8A709B8CC6 /* VirtualConsultation */,
 				574ACBE03C539D1823566E2C9850B59B /* VirtualConsultationRouteDescriptors */,
 			);
-			name = MaisonKit;
 			path = MaisonKit;
 			sourceTree = "<group>";
 		};
@@ -9452,7 +9436,6 @@
 				FAFBE85C0ACD2822EBB7FF68430A20CE /* Validation.swift */,
 				A41D96CF970665C3D74A010942B03BD2 /* Support Files */,
 			);
-			name = Alamofire;
 			path = Alamofire;
 			sourceTree = "<group>";
 		};
@@ -9550,11 +9533,11 @@
 				0691B90F91D1226E4C5FEBF950142F81 /* Date+Extension.swift */,
 				02134DE8533A8A519B0793875A94E147 /* DateAndSlot.swift */,
 				7AE7580F769DBB45F07FA7520B781C26 /* DateComponents+Comparable.swift */,
+				CCB90E91BA49C980C324704A0F584B19 /* Divider.swift */,
 				F55F85F80806DF1A9DA8FA6BF169B525 /* DateFormatter.swift */,
 				8F3557562B8C69569AA250C7C07A12FD /* DefaultCarouselItemView.swift */,
 				33A02E7EEE5DE9E9B6F65821CE66D809 /* DefaultToastViewStyle.swift */,
 				8AA6122F954292B1D175A272AC492653 /* Deprecations.swift */,
-				CCB90E91BA49C980C324704A0F584B19 /* Divider.swift */,
 				700A8AAA10ADD6782CA0AB083D6C12B2 /* DynamicViewDisplayable.swift */,
 				A858F23E640DE36AE2E5FC15D8A59A17 /* EmailData.swift */,
 				DE9435050236425B6BFBDC9B38C84475 /* Environment+ScrollView.swift */,
@@ -10037,7 +10020,6 @@
 				9095715DB67BBAD729B5D8D36E4B197F /* GoogleDataTransport.h */,
 				0DAB6A282EE2EE310F05ED9C54A42236 /* Support Files */,
 			);
-			name = GoogleDataTransport;
 			path = GoogleDataTransport;
 			sourceTree = "<group>";
 		};
@@ -10049,7 +10031,6 @@
 				B54F266AC37056CC261BCD2FB0151CB6 /* UrlReplacerPlugin.swift */,
 				50514F01F1B6F9C356D0B47E0D301DE4 /* Support Files */,
 			);
-			name = LVMHMoyaPlugins;
 			path = LVMHMoyaPlugins;
 			sourceTree = "<group>";
 		};
@@ -10218,7 +10199,6 @@
 				5C090FEC67D2A95FD9297020166F61B3 /* PromiseError.swift */,
 				948DA26E35DCF0A4F0ADFD412AD51AAE /* Support Files */,
 			);
-			name = PromisesSwift;
 			path = PromisesSwift;
 			sourceTree = "<group>";
 		};
@@ -10303,7 +10283,6 @@
 				63467B3C646AF3D531686FC3ADFE40A1 /* FBLPromises.h */,
 				E762334D255C5B23B9501235E7361E50 /* Support Files */,
 			);
-			name = PromisesObjC;
 			path = PromisesObjC;
 			sourceTree = "<group>";
 		};
@@ -10376,7 +10355,6 @@
 				96E73D8735923241289281FFCE1B688E /* CoreOnly */,
 				88E849DDE5484B5BCD3748F8BC54A6FF /* Support Files */,
 			);
-			name = Firebase;
 			path = Firebase;
 			sourceTree = "<group>";
 		};
@@ -10447,7 +10425,6 @@
 				BF78B8EE4D8D449D929474C4E2761216 /* Resources */,
 				287013902D6849EFC4A7349FD9AAD28C /* Support Files */,
 			);
-			name = Kingfisher;
 			path = Kingfisher;
 			sourceTree = "<group>";
 		};
@@ -10459,7 +10436,6 @@
 				8EDD9FFD0BB78C1D16DA2D3A329C86DC /* Frameworks */,
 				E20666DCB7657A9604CDBD1D08C421E1 /* Support Files */,
 			);
-			name = "nmbr-icu";
 			path = "nmbr-icu";
 			sourceTree = "<group>";
 		};
@@ -10501,7 +10477,6 @@
 				258905F89ACCF7F8C35C79F1AE11601C /* FIROptionsInternal.h */,
 				0A1280B8641386DFD71E9BA83BA7B358 /* Support Files */,
 			);
-			name = FirebaseABTesting;
 			path = FirebaseABTesting;
 			sourceTree = "<group>";
 		};
@@ -10566,7 +10541,6 @@
 				67F10495E194D3D031844B33058131DE /* FIRVersion.m */,
 				E448E41ADE30EE94B833A25A01CCEC9F /* Support Files */,
 			);
-			name = FirebaseCore;
 			path = FirebaseCore;
 			sourceTree = "<group>";
 		};
@@ -10747,7 +10721,6 @@
 				DECF912021532F9E0EC522EA6ABAEB88 /* Support Files */,
 				FB1C006061CBD91CC28FB9BFC71267F8 /* WithoutAdIdSupport */,
 			);
-			name = GoogleAppMeasurement;
 			path = GoogleAppMeasurement;
 			sourceTree = "<group>";
 		};
@@ -10875,7 +10848,6 @@
 				812EF8319C8CDAC48C651C7CE4D0138B /* Core */,
 				1C93956919553302ECACF9F982EF794F /* Support Files */,
 			);
-			name = Moya;
 			path = Moya;
 			sourceTree = "<group>";
 		};
@@ -11193,7 +11165,6 @@
 				5F9938E6713BB37891D8BFDC2928D220 /* Resources */,
 				5D829FA2C42ECBE74610A325571A8BAD /* Support Files */,
 			);
-			name = "lottie-ios";
 			path = "lottie-ios";
 			sourceTree = "<group>";
 		};
@@ -11545,7 +11516,6 @@
 				9925943CD41BD94DB1046B01525E8C05 /* Memoize.swift */,
 				8B0D16499472C8907B6397046ABC331E /* Support Files */,
 			);
-			name = Biodag;
 			path = Biodag;
 			sourceTree = "<group>";
 		};
@@ -11592,7 +11562,6 @@
 				9899956F396A7EB216DAEAE1EC6AAB33 /* FirebaseRemoteConfigValueDecoding.swift */,
 				35718F1919C6F46E849DDFA2ACB07505 /* Support Files */,
 			);
-			name = FirebaseSharedSwift;
 			path = FirebaseSharedSwift;
 			sourceTree = "<group>";
 		};
@@ -29322,6 +29291,7 @@
 			children = (
 				91085398F1E79B2124D04D0EFB3F0356 /* local.xcdatamodel */,
 			);
+			currentVersion = 91085398F1E79B2124D04D0EFB3F0356 /* local.xcdatamodel */;
 			name = local.xcdatamodeld;
 			path = "MaisonKit/Classes/Storage Management/local.xcdatamodeld";
 			sourceTree = "<group>";

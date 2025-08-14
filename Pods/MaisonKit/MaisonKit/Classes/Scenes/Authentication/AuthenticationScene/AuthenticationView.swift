@@ -21,7 +21,7 @@ struct AuthenticationView: View {
         // String constants
         static let loginError = MKLocalizedString("login.error.title", comment: "The text to show when an error occures when logging in")
         static let loginProcessing = MKLocalizedString("login.processing.title", comment: "The text to show while we are getting the user's data after logging in")
-        static let loginButton = MKLocalizedString("login.button.title", comment: "The title of the login button in the login screen")
+        static let loginButton = MKLocalizedString("login.button.title_", comment: "The title of the login button in the login screen")
     }
 
     /// Creates a new `AuthenticationView`.
